@@ -1019,8 +1019,8 @@ void Scaleform_Render_Hairliner_GetMesh(Object* apThis, void*, Arg2* apArg2)
 	apArg2->u0 = 0;
 	apArg2->uc = 0;
 	apArg2->u14 = 0;
-	unsigned int v0 = apThis->u78;
-	apArg2->u18 = v0;
+	unsigned int u782 = apThis->u78;
+	apArg2->u18 = u782;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_GetMesh
 
@@ -4234,16 +4234,16 @@ namespace Scaleform
             ArrayPaged<FanEdgeType, 4, 16> FanEdges;
         };
 
-        void Hairliner::emitEdge(unsigned v1, unsigned v2)
+        void Hairliner::emitEdge(unsigned self, unsigned v2)
         {
             FanEdgeType e;
-            e.node1 = v1;
+            e.node1 = self;
             e.node2 = v2;
-            e.slope = Math2D::SlopeRatio(OutVertices[v1], OutVertices[v2]);
+            e.slope = Math2D::SlopeRatio(OutVertices[self], OutVertices[v2]);
             FanEdges.PushBack(e);
 
             e.node1 = v2;
-            e.node2 = v1;
+            e.node2 = self;
             e.slope -= 1;
             if (e.slope < -1.0f)
             {
@@ -4269,12 +4269,12 @@ void Scaleform_Render_Hairliner_emitEdge(unsigned __int64, unsigned int);
 
 void Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType(unsigned __int64 auiArg0, Arg1* apArg1, unsigned int auiArg2)
 {
-	unsigned int v0 = apArg1->u10;
-	if (v0 != 0xffffffff)
+	unsigned int u102 = apArg1->u10;
+	if (u102 != 0xffffffff)
 	{
-	if (v0 != (unsigned int)auiArg2)
+	if (u102 != (unsigned int)auiArg2)
 	{
-	Scaleform_Render_Hairliner_emitEdge(auiArg0, v0);
+	Scaleform_Render_Hairliner_emitEdge(auiArg0, u102);
 	}
 	}
 	apArg1->u10 = (unsigned int)auiArg2;
@@ -4295,12 +4295,12 @@ void Scaleform_Render_Hairliner_emitEdge(unsigned __int64, unsigned int);
 
 void Scaleform_Render_Hairliner_emitEdge_MonoChainType(unsigned __int64 auiArg0, Arg1* apArg1, unsigned int auiArg2)
 {
-	unsigned int v0 = apArg1->u18;
-	if (v0 != 0xffffffff)
+	unsigned int u182 = apArg1->u18;
+	if (u182 != 0xffffffff)
 	{
-	if (v0 != (unsigned int)auiArg2)
+	if (u182 != (unsigned int)auiArg2)
 	{
-	Scaleform_Render_Hairliner_emitEdge(auiArg0, v0);
+	Scaleform_Render_Hairliner_emitEdge(auiArg0, u182);
 	}
 	}
 	apArg1->u18 = (unsigned int)auiArg2;

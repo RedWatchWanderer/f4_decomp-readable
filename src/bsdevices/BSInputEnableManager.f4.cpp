@@ -1201,11 +1201,11 @@ public:
 
 extern "C" bool BSInputEnableManager_lambda_6bafdd82_operator_call(void* arg1);
 
-void BSInputEnableManager_NotifyLayerChanged_lambda_6bafdd82(BSInputEnableManager* self, void* arg1, uint32_t arg2) {
+void BSInputEnableManager_NotifyLayerChanged_lambda_6bafdd82(BSInputEnableManager* self, void* akFunctor, uint32_t aeSender) {
     uint32_t oldA = 0, newA = 0, oldB = 0, newB = 0;
     {
         BSAutoLock<BSSpinLock> g1(self->lock128);
-        if (BSInputEnableManager_lambda_6bafdd82_operator_call(arg1)) {
+        if (BSInputEnableManager_lambda_6bafdd82_operator_call(akFunctor)) {
             BSAutoLock<BSSpinLock> g2(self->lock110);
             oldA = self->val118;
             oldB = self->val11C;
@@ -1215,10 +1215,10 @@ void BSInputEnableManager_NotifyLayerChanged_lambda_6bafdd82(BSInputEnableManage
         }
     }
     if (oldA != newA) {
-        self->source008.Notify(UserEventEnabledEvent(newA, oldA, arg2));
+        self->source008.Notify(UserEventEnabledEvent(newA, oldA, aeSender));
     }
     if (oldB != newB) {
-        self->source060.Notify(OtherEventEnabledEvent(newB, oldB, arg2));
+        self->source060.Notify(OtherEventEnabledEvent(newB, oldB, aeSender));
     }
 }
 }   // namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_6bafdd82

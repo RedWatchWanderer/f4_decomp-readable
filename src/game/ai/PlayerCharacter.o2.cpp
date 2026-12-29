@@ -1957,12 +1957,12 @@ namespace ns_SortedInsert_TESObjectREFR_lambda_2a26719a_BSScrapArrayAllocator {
 extern "C" int32_t FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(void* self, void* param_rdx, void* param_r8, void** out);
 extern "C" void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(void* self, uint32_t index, void* value);
 
-extern "C" int32_t SortedInsert_TESObjectREFR_lambda_2a26719a_BSScrapArrayAllocator(void* self, void* param_rdx, void* param_r8)
+extern "C" int32_t SortedInsert_TESObjectREFR_lambda_2a26719a_BSScrapArrayAllocator(void* self, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(self, param_rdx, param_r8, &local);
+    int32_t index = FindFirstGreaterEqualSorted_TESObjectREFR_BSScrapArrayAllocator_lambda_2a26719a_bool(self, arValue, arFunctor, &local);
     if (index != -1) {
-        BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(self, (uint32_t)index, param_rdx);
+        BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert(self, (uint32_t)index, arValue);
     }
     return index;
 }
@@ -10257,15 +10257,15 @@ int32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSMovem
 namespace ns_AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTransformDeltaEvent {
 uint64_t BSTArray_Add_BSTransformDeltaEvent(uint64_t, uint64_t);
 
-uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTransformDeltaEvent(uint64_t arg1, uint64_t arg2)
+uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTransformDeltaEvent(uint64_t self, uint64_t aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
     if (value1 == 0) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     BSTArray_Add_BSTransformDeltaEvent(value2, value1);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 1;
+    *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
     return 1;
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTransformDeltaEvent
@@ -12684,9 +12684,9 @@ struct Type3_0
 
 unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{

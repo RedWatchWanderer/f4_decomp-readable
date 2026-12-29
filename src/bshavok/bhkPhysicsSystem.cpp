@@ -21,6 +21,7 @@
 #include "hknpCollisionTypes.h"
 #include "NiObject.h"
 #include "shared/hknpBodyIdDiscriminant.h"
+#include "fields/bhkPhysicsSystem.h"
 
 // @f4 0x141d83730
 namespace ns_bhkPhysicsSystem_LoadBinary {
@@ -126,9 +127,9 @@ void bhkStream_SaveBinary_hkClass(unsigned __int64, unsigned __int64, unsigned _
 
 void bhkPhysicsSystem_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u10;
-	unsigned __int64 r0 = hknpPhysicsSystemData_staticClass();
-	bhkStream_SaveBinary_hkClass(auiArg1, v0, r0);
+	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 staticClass = hknpPhysicsSystemData_staticClass();
+	bhkStream_SaveBinary_hkClass(auiArg1, u102, staticClass);
 }
 }   // namespace ns_bhkPhysicsSystem_SaveBinary
 
@@ -528,10 +529,10 @@ struct Acc6d0_uint64_t {
 bool bhkPhysicsSystem_RemoveFromWorld(uint8_t* self)
 {
     uint64_t v0;
-    if ((*(uint64_t*)(self + 0x18) != (uint64_t)0)) {
-            v0 = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x18) + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x18) + 0x18)))->Get() : (uint64_t)0;
+    if ((*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr != (uint64_t)0)) {
+            v0 = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18)))->Get() : (uint64_t)0;
         if ((v0 != (uint64_t)0)) {
-            bhkWorld_RemovePhysicsSystem((uint8_t*)v0, (uint8_t*)*(uint64_t*)(self + 0x18));
+            bhkWorld_RemovePhysicsSystem((uint8_t*)v0, (uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr);
             return true;
         } else {
             return false;
@@ -733,7 +734,7 @@ namespace ns_bhkPhysicsSystem_AccessSystemData {
 
 void* bhkPhysicsSystem_AccessSystemData(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x10);
+    return *(void* *)&((fields::bhkPhysicsSystem *)self)->spSystemData_m_pntr;
 }
 }   // namespace ns_bhkPhysicsSystem_AccessSystemData
 
@@ -819,9 +820,9 @@ void bhkStream_SaveBinary_hkClass(unsigned __int64, unsigned __int64, unsigned _
 
 void bhkRagdollSystem_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u10;
-	unsigned __int64 r0 = hknpRagdollData_staticClass();
-	bhkStream_SaveBinary_hkClass(auiArg1, v0, r0);
+	unsigned __int64 u102 = apThis->u10;
+	unsigned __int64 staticClass = hknpRagdollData_staticClass();
+	bhkStream_SaveBinary_hkClass(auiArg1, u102, staticClass);
 }
 }   // namespace ns_bhkRagdollSystem_SaveBinary
 

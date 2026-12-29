@@ -244,7 +244,7 @@ extern "C" void BSTScatterTableBase_dtor_NiObject_bool_256(__int64);
 extern "C" int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 extern "C" __int64 NiObject_Clone_NiCloningProcess(void*, void*);
 
-__int64 BSInstanceGroup_Add(__int64 a0, __int64 a1)
+__int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
 {
     struct { __int64 q[17]; } lframe;
     __int64 v1004;
@@ -255,7 +255,7 @@ __int64 BSInstanceGroup_Add(__int64 a0, __int64 a1)
     __int64 v1009;
     __int64 v1010;
     unsigned int v1011;
-    unsigned int v1016;
+    unsigned int addUninitialized;
     __int64 v1025;
     __int64 v1026;
     __int64 v1027;
@@ -270,7 +270,7 @@ __int64 BSInstanceGroup_Add(__int64 a0, __int64 a1)
     unsigned int v1036;
     __int64 v1037;
     __int64 v1038;
-    __int64 v1043;
+    __int64 niCloningProcess;
     __int64 v1052;
     __int64 v1053;
     __int64 v1067;
@@ -285,9 +285,9 @@ __int64 BSInstanceGroup_Add(__int64 a0, __int64 a1)
     __int64 t17;
     int t19;
     __int64 v_w_rsp;
-    v1004 = (__int64)((__int64)(a0) + (__int64)352);
-    v1005 = (__int64)((__int64)(a1));
-    v1006 = (__int64)((__int64)(a0));
+    v1004 = (__int64)((__int64)(self) + (__int64)352);
+    v1005 = (__int64)((__int64)(apGeom));
+    v1006 = (__int64)((__int64)(self));
     v1007 = (unsigned int)(*(int*)((char*)(v1004) + 8));
     v1008 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     v1009 = (__int64)((__int64)&lframe);
@@ -295,9 +295,9 @@ __int64 BSInstanceGroup_Add(__int64 a0, __int64 a1)
     v1011 = (unsigned int)((int)8);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1008);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1004);
-    v1016 = (int)BSTArrayBase_AddUninitialized((__int64)(v1010), (__int64)(v1009), (int)((int)(v1007)), (int)((int)(v1011)));
-    if (v1016 != (unsigned int)(-1)) {
-        v1025 = (unsigned int)(v1016);
+    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1010), (__int64)(v1009), (int)((int)(v1007)), (int)((int)(v1011)));
+    if (addUninitialized != (unsigned int)(-1)) {
+        v1025 = (unsigned int)(addUninitialized);
         v1026 = (__int64)(*(__int64*)((char*)(v1004)));
         t6 = (__int64)(v1025 << (int)3);
         v1027 = (__int64)(v1026 + t6);
@@ -331,14 +331,14 @@ __int64 BSInstanceGroup_Add(__int64 a0, __int64 a1)
         v1037 = (__int64)(*(__int64*)((char*)(v1005) + 312));
         v1038 = (__int64)((__int64)&lframe + (__int64)16);
         *(unsigned char*)((char*)((__int64)&lframe) + 116) = (unsigned char)((unsigned char)(v1036));
-        v1043 = (__int64)NiObject_Clone_NiCloningProcess((void*)v1037, (void*)v1038);
+        niCloningProcess = (__int64)NiObject_Clone_NiCloningProcess((void*)v1037, (void*)v1038);
         v1052 = (__int64)(*(__int64*)((char*)(v1006) + 312));
-        if (v1052 != v1043) {
-            if (v1043 != (__int64)0) {
-                t13 = (__int64)((__int64)&*(int*)((char*)(v1043) + 8));
+        if (v1052 != niCloningProcess) {
+            if (niCloningProcess != (__int64)0) {
+                t13 = (__int64)((__int64)&*(int*)((char*)(niCloningProcess) + 8));
                 t15 = (int)_InterlockedIncrement((long*)(t13));
             }
-            *(__int64*)((char*)(v1006) + 312) = (__int64)(v1043);
+            *(__int64*)((char*)(v1006) + 312) = (__int64)(niCloningProcess);
             if (v1052 != (__int64)0) {
                 t17 = (__int64)((__int64)&*(int*)((char*)(v1052) + 8));
                 t19 = (int)_InterlockedDecrement((long*)(t17));
@@ -620,13 +620,13 @@ struct Cls {
     uint8_t data20[1];
 };
 
-extern "C" void BSInstanceGroupPass_Render_BSShaderAccumulator(Cls* self, uint32_t arg2, uint32_t arg3)
+extern "C" void BSInstanceGroupPass_Render_BSShaderAccumulator(Cls* self, uint32_t apAccumulator, uint32_t aeAccumHint)
 {
     void* p = self->ptr08;
     if (p == nullptr) {
         return;
     }
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x4c) != arg3) {
+    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x4c) != aeAccumHint) {
         return;
     }
     uint32_t count = self->count10;

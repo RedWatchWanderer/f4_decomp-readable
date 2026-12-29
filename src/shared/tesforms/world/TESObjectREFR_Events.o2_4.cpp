@@ -8286,13 +8286,13 @@ void BSTEventSource_TESHitEvent_UnregisterSink(ObjectLists* lists, ListedObject*
 
 // @f4 0x140479da0
 namespace ns_BSStorageDefs_StreamBuffer_Write {
-void BSStorageDefs_StreamBuffer_Write(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSStorageDefs_StreamBuffer_Write(uint64_t self, uint64_t aSize, uint64_t apData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(value1), static_cast<size_t>(((value2 - value1) + value3)), reinterpret_cast<const void*>(arg3), static_cast<size_t>(arg2)));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x10) + arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(value1), static_cast<size_t>(((value2 - value1) + value3)), reinterpret_cast<const void*>(apData), static_cast<size_t>(aSize)));
+    *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) + aSize);
     return;
 }
 }   // namespace ns_BSStorageDefs_StreamBuffer_Write

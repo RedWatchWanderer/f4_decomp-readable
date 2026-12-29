@@ -1720,13 +1720,13 @@ void Array::BSTArray_InitialReserve_Interactions(uint32_t count)
 namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel {
 uint64_t ActorCopyGraphVariableChannel_Actor_int_operator_call(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint32_t BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel(uint64_t arg1, uint64_t arg2)
+uint32_t BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel(uint64_t self, uint64_t abAllowEventQueuesC)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    ActorCopyGraphVariableChannel_Actor_int_operator_call((arg1 + 0x20), arg1 + 0x10, static_cast<uint32_t>(static_cast<uint8_t>(arg2)), value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    ActorCopyGraphVariableChannel_Actor_int_operator_call((self + 0x20), self + 0x10, static_cast<uint32_t>(static_cast<uint8_t>(abAllowEventQueuesC)), value1, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value3;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value3;
     return value3;
 }
 }   // namespace ns_BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel

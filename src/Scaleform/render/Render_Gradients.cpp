@@ -245,16 +245,16 @@ public:
 extern unsigned char Scaleform_Render_GradientData_vftable[];
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_Render_GradientData_dtor(uint64_t arg1)
+uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_Render_GradientData_vftable);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_GradientData_vftable);
     if (!(value61 == 0)) {
         const uint64_t value281 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281);
         reinterpret_cast<DispatchInterface_26*>(value281)->Invoke(value61);
     }
-    return Scaleform_RefCountImplCore_dtor(arg1);
+    return Scaleform_RefCountImplCore_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_GradientData_dtor
 
@@ -278,15 +278,15 @@ void Scaleform_Render_Image_dtor(Object*);
 void Scaleform_Render_GradientImage_dtor(Object* apThis)
 {
 	apThis->p0 = Scaleform_Render_GradientImage_vftable;
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	Scaleform_Render_PrimitiveFillManager_removeGradient(v0, apThis);
+	Scaleform_Render_PrimitiveFillManager_removeGradient(u282, apThis);
 	}
-	unsigned __int64 v1 = apThis->u30;
-	if (v1)
+	unsigned __int64 u302 = apThis->u30;
+	if (u302)
 	{
-	Scaleform_RefCountImpl_Release(v1);
+	Scaleform_RefCountImpl_Release(u302);
 	}
 	Scaleform_Render_Image_dtor(apThis);
 }
@@ -524,15 +524,15 @@ void Scaleform_Render_Image_dtor(Object*);
 Object* Scaleform_Render_GradientImage_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
 {
 	apThis->p0 = Scaleform_Render_GradientImage_vftable;
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	Scaleform_Render_PrimitiveFillManager_removeGradient(v0, apThis);
+	Scaleform_Render_PrimitiveFillManager_removeGradient(u282, apThis);
 	}
-	unsigned __int64 v1 = apThis->u30;
-	if (v1)
+	unsigned __int64 u302 = apThis->u30;
+	if (u302)
 	{
-	Scaleform_RefCountImpl_Release(v1);
+	Scaleform_RefCountImpl_Release(u302);
 	}
 	Scaleform_Render_Image_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
@@ -1653,7 +1653,7 @@ void GradientData::SetLerp(const GradientData* data1, const GradientData* data2,
 namespace ns_Scaleform_Render_Matrix2x4_float_SetParlToRect {
 uint64_t Scaleform_Render_Matrix2x4_float_SetParlToParl(float, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_Matrix2x4_float_SetParlToRect(uint64_t arg1, uint64_t arg2, float arg3, float arg4, float arg5, float arg6)
+uint64_t Scaleform_Render_Matrix2x4_float_SetParlToRect(uint64_t self, uint64_t parl, float x1, float y1, float x2, float y2)
 {
     struct LocalHelperState1 {
         float value1;
@@ -1664,13 +1664,13 @@ uint64_t Scaleform_Render_Matrix2x4_float_SetParlToRect(uint64_t arg1, uint64_t 
         float value6;
     };
     LocalHelperState1 localState1;
-    localState1.value1 = arg3;
-    localState1.value3 = arg5;
-    localState1.value5 = arg5;
-    localState1.value6 = arg6;
-    localState1.value2 = arg4;
-    localState1.value4 = arg4;
-    const uint64_t callResult1 = Scaleform_Render_Matrix2x4_float_SetParlToParl(arg6, arg2, reinterpret_cast<uintptr_t>(&localState1));
+    localState1.value1 = x1;
+    localState1.value3 = x2;
+    localState1.value5 = x2;
+    localState1.value6 = y2;
+    localState1.value2 = y1;
+    localState1.value4 = y1;
+    const uint64_t callResult1 = Scaleform_Render_Matrix2x4_float_SetParlToParl(y2, parl, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_SetParlToRect
@@ -1830,10 +1830,10 @@ extern "C" float floorf(float aValue);
 
 // Scales the byte through the power curve.
 // src: reasoned name
-long long Scaleform_Render_GradientRamp_applyGammaDir_uchar(unsigned char a1, float a2)
+long long Scaleform_Render_GradientRamp_applyGammaDir_uchar(unsigned char a1, float gamma)
 {
     float v = (float)a1 / real_437f0000;
-    float p = powf(v, a2);
+    float p = powf(v, gamma);
     return (long long)floorf(p * real_477fff00 + real_3f000000);
 }
 }   // namespace ns_Scaleform_Render_GradientRamp_applyGammaDir_uchar
@@ -1857,37 +1857,37 @@ extern "C" float floorf(float aValue);
 
 // Scales the byte through the power curve.
 // src: reasoned name
-long long Scaleform_Render_GradientRamp_applyGammaInv(unsigned short a1, float a2)
+long long Scaleform_Render_GradientRamp_applyGammaInv(unsigned short a1, float gamma)
 {
     float v = (float)a1 / real_477fff00;
-    float p = powf(v, a2);
+    float p = powf(v, gamma);
     return (long long)floorf(p * real_437f0000 + real_3f000000);
 }
 }   // namespace ns_Scaleform_Render_GradientRamp_applyGammaInv
 
 // @f4 0x142368550
 namespace ns_Scaleform_Render_GradientRamp_blendColors_Render_Gradients {
-void Scaleform_Render_GradientRamp_blendColors(char *argument1,uint16_t *argument2,uint16_t *argument3,int argument4,uint32_t argument5)
+void Scaleform_Render_GradientRamp_blendColors(char *c,uint16_t *c1,uint16_t *c2,int ratio,uint32_t maxRatio)
 
 {
 
-  argument5 = argument5 | argument5 << 8;
+  maxRatio = maxRatio | maxRatio << 8;
 
-  *argument1 = (char)((int)(((uint32_t)*argument3 - (uint32_t)*argument2) * argument4) / (int)argument5) +
+  *c = (char)((int)(((uint32_t)*c2 - (uint32_t)*c1) * ratio) / (int)maxRatio) +
 
-             (char)*argument2;
+             (char)*c1;
 
-  argument1[1] = (char)((int)(((uint32_t)argument3[1] - (uint32_t)argument2[1]) * argument4) / (int)argument5) +
+  c[1] = (char)((int)(((uint32_t)c2[1] - (uint32_t)c1[1]) * ratio) / (int)maxRatio) +
 
-               (char)argument2[1];
+               (char)c1[1];
 
-  argument1[2] = (char)((int)(((uint32_t)argument3[2] - (uint32_t)argument2[2]) * argument4) / (int)argument5) +
+  c[2] = (char)((int)(((uint32_t)c2[2] - (uint32_t)c1[2]) * ratio) / (int)maxRatio) +
 
-               (char)argument2[2];
+               (char)c1[2];
 
-  argument1[3] = (char)((int)(((uint32_t)argument3[3] - (uint32_t)argument2[3]) * argument4) / (int)argument5) +
+  c[3] = (char)((int)(((uint32_t)c2[3] - (uint32_t)c1[3]) * ratio) / (int)maxRatio) +
 
-               (char)argument2[3];
+               (char)c1[3];
 
   return;
 

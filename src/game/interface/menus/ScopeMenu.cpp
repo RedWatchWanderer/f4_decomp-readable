@@ -19,6 +19,7 @@
 #include "NiAVObject.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
+#include "fields/ScopeMenu.h"
 
 // @f4 0x140bb6d50
 namespace ns_ScopeMenu_lambda_3917b636_operator_call {
@@ -78,39 +79,39 @@ extern char ScopeMenu_vftable_BSInputEventUser[];
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScopeMenu_dtor(char* arg0)
+void ScopeMenu_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
-    *reinterpret_cast<char**>(((arg0 + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>(((self + 0x48) - 0x48)) = ScopeMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>(((self + 0x48) - 0x38)) = ScopeMenu_vftable_BSInputEventUser;
     char* value1 = pPlayer_2;
     *reinterpret_cast<uint8_t*>((value1 + 0xE01)) &= 0xF7;
-    char* result2 = Interface3D_Renderer_GetByName((arg0 + 0x48));
+    char* result2 = Interface3D_Renderer_GetByName((self + 0x48));
     if (result2 != 0) {
         Interface3D_Renderer_Disable(result2);
         Interface3D_Renderer_Release(result2);
     }
-    char* value6 = *reinterpret_cast<char**>((arg0 + 0xF0));
+    char* value6 = *reinterpret_cast<char**>((self + 0xF0));
     if (value6 != 0) {
         ImageSpaceModifierInstance_Stop(value6);
-        char* value8 = *reinterpret_cast<char**>((arg0 + 0xF0));
+        char* value8 = *reinterpret_cast<char**>((self + 0xF0));
         if (value8 != 0) {
-            *reinterpret_cast<char**>((arg0 + 0xF0)) = 0;
-            long value9 = _InterlockedDecrement(reinterpret_cast<long*>((value8 + 0x8)));
-            if (value9 == 0) {
+            *reinterpret_cast<char**>((self + 0xF0)) = 0;
+            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value8 + 0x8)));
+            if (interlockedDecrement == 0) {
                 char* value10 = *reinterpret_cast<char**>(value8);
                 (*reinterpret_cast<void (***)(char*)>(value8))[1](value8);
             }
         }
     }
-    char* value15 = *reinterpret_cast<char**>((arg0 + 0xF0));
+    char* value15 = *reinterpret_cast<char**>((self + 0xF0));
     if (value15 != 0) {
-        long value16 = _InterlockedDecrement(reinterpret_cast<long*>((value15 + 0x8)));
-        if (value16 == 0) {
+        long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value15 + 0x8)));
+        if (interlockedDecrement2 == 0) {
             char* value17 = *reinterpret_cast<char**>(value15);
             (*reinterpret_cast<void (***)(char*)>(value15))[1](value15);
         }
     }
-    char* value21 = *reinterpret_cast<char**>((arg0 + 0xE8));
+    char* value21 = *reinterpret_cast<char**>((self + 0xE8));
     if (value21 != 0) {
         uint32_t result22 = BSInputEnableLayer_DecRef(value21);
         if (result22 == 0) {
@@ -121,15 +122,15 @@ void ScopeMenu_dtor(char* arg0)
             MemoryManager_Instance_cbuffer.Deallocate(value21, false);
         }
     }
-    char* value29 = *reinterpret_cast<char**>((arg0 + 0xE0));
+    char* value29 = *reinterpret_cast<char**>((self + 0xE0));
     if (value29 != 0) {
-        long value30 = _InterlockedDecrement(reinterpret_cast<long*>((value29 + 0x8)));
-        if (value30 == 0) {
+        long interlockedDecrement3 = _InterlockedDecrement(reinterpret_cast<long*>((value29 + 0x8)));
+        if (interlockedDecrement3 == 0) {
             char* value31 = *reinterpret_cast<char**>(value29);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value29))[0](value29, 1);
         }
     }
-    GameMenuBase_dtor(arg0);
+    GameMenuBase_dtor(self);
 }
 }   // namespace ns_ScopeMenu_dtor
 
@@ -635,28 +636,28 @@ void IMenu_SetMenuCanBeVisible(uint8_t*, bool);
 void ScopeMenu_OnExitingFade(uint8_t* self)
 {
     uint64_t t0;
-    bool r1;
+    bool cameraEquals;
     uint64_t t2;
-    uint8_t* r3;
-    bool r4;
+    uint8_t* vATSMenu;
+    bool bSFixedString;
     uint64_t t5;
     uint64_t t6;
     uint64_t r7;
     uint64_t t8;
-    int32_t r9;
+    int32_t interlockedDecrement;
     IMenu_SetMenuCanBeVisible(self, false);
     t0 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-    r1 = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
-    if (((uint8_t)r1 == (uint8_t)0x0)) {
+    cameraEquals = PlayerCamera_QCameraEquals((uint8_t*)t0, 0xc);
+    if (((uint8_t)cameraEquals == (uint8_t)0x0)) {
         t2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-        r3 = InterfaceStrings_QVATSMenu();
-        r4 = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, r3);
-        if (((uint8_t)r4 == (uint8_t)0x0)) {
+        vATSMenu = InterfaceStrings_QVATSMenu();
+        bSFixedString = UI_GetMenuOpen_BSFixedString((uint8_t*)t2, vATSMenu);
+        if (((uint8_t)bSFixedString == (uint8_t)0x0)) {
             t5 = pPlayer_2;
             t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5);
             r7 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x600))(t5, 0);
             if (((uint8_t)r7 == (uint8_t)0x0)) {
-                if ((*(uint8_t*)(self + 0xf8) != (uint8_t)0x0)) {
+                if ((*(uint8_t *)&((fields::ScopeMenu *)self)->bWasIn3rdPerson != (uint8_t)0x0)) {
                     PlayerCamera_Force3rdPerson((uint8_t*)BSTSingletonSDMBase_pinstanceS_PlayerCamera);
                 } else {
                     TaskQueueInterface_QueueCullPlayerGeometry((uint8_t*)TaskQueueInterface_pInstance, true, false);
@@ -664,13 +665,13 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
             }
         }
     }
-    if ((*(uint64_t*)(self + 0xf0) != (uint64_t)0)) {
-        ImageSpaceModifierInstance_Stop((uint8_t*)*(uint64_t*)(self + 0xf0));
-        t8 = *(uint64_t*)(self + 0xf0);
+    if ((*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject != (uint64_t)0)) {
+        ImageSpaceModifierInstance_Stop((uint8_t*)*(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject);
+        t8 = *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject;
         if ((t8 != (uint64_t)0)) {
-            *(uint64_t*)(self + 0xf0) = (uint64_t)0;
-            r9 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t8 + 0x8));
-            if ((r9 == 0)) {
+            *(uint64_t *)&((fields::ScopeMenu *)self)->spImageSpaceMod_m_pObject = (uint64_t)0;
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t8 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t8) + 0x8))();
             }
         }
@@ -945,13 +946,13 @@ void Scaleform_RefCountImpl_Release(char*);
 extern char IFadeDoneCallback_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScopeMenuUtil_FadeCallback_dtor(char* arg0)
+void ScopeMenuUtil_FadeCallback_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((self + 0x18));
     if (value1 != 0) {
         Scaleform_RefCountImpl_Release(value1);
     }
-    *reinterpret_cast<char**>(arg0) = IFadeDoneCallback_vftable;
+    *reinterpret_cast<char**>(self) = IFadeDoneCallback_vftable;
 }
 }   // namespace ns_ScopeMenuUtil_FadeCallback_dtor
 

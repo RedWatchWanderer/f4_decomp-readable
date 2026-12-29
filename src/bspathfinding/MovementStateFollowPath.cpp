@@ -860,14 +860,14 @@ public:
     Cls* AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor(void* p2, uint8_t flag);
 };
 
-Cls* Cls::AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor(void* p2, uint8_t flag)
+Cls* Cls::AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor(void* self, uint8_t flag)
 {
     Cls* v = this;
     vtbl = &AutoRegisterFactory_vftable_MovementStateFollowPath;
-    R161* r = (R161*)BSTSingletonImplicit_QInstance_MovementAgent(this, p2);
-    BSTScatterTableBase_SetAtImpl_MovementAgent(&r->f08, p2, &v);
+    R161* r = (R161*)BSTSingletonImplicit_QInstance_MovementAgent(this, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&r->f08, self, &v);
     vtbl = &AutoRegisterMovementAgentCreator_MovementStateFollowPath_vftable;
-    MovementAgent_RegisterSaveType(flag, p2);
+    MovementAgent_RegisterSaveType(flag, self);
     return this;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementStateFollowPath_ctor

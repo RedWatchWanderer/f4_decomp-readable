@@ -12,20 +12,20 @@ uint64_t BSNavmeshSearch_ctor();
 
 extern unsigned char NavMeshSearchSLPoint_vftable[];
 
-uint64_t NavMeshSearchSLPoint_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t NavMeshSearchSLPoint_ctor(uint64_t self, uint64_t arRequest, uint64_t arHighLevelSolution, uint64_t arBadNodeArray)
 {
     BSNavmeshSearch_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1e0) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1e8) = arg4;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1f0) = arg3;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NavMeshSearchSLPoint_vftable);
-    const float value6 = *reinterpret_cast<const float*>(arg2 + 0x178);
-    const float value7 = *reinterpret_cast<const float*>(arg2 + 0x8c);
-    *reinterpret_cast<float*>(arg1 + 0x1f8) = (value6 + value7);
-    const float value9 = *reinterpret_cast<const float*>(arg2 + 0x17c);
-    const float value10 = *reinterpret_cast<const float*>(arg2 + 0x8c);
-    *reinterpret_cast<float*>(arg1 + 0x1fc) = (value9 + value10);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x1e0) = arRequest;
+    *reinterpret_cast<uint64_t*>(self + 0x1e8) = arBadNodeArray;
+    *reinterpret_cast<uint64_t*>(self + 0x1f0) = arHighLevelSolution;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NavMeshSearchSLPoint_vftable);
+    const float value6 = *reinterpret_cast<const float*>(arRequest + 0x178);
+    const float value7 = *reinterpret_cast<const float*>(arRequest + 0x8c);
+    *reinterpret_cast<float*>(self + 0x1f8) = (value6 + value7);
+    const float value9 = *reinterpret_cast<const float*>(arRequest + 0x17c);
+    const float value10 = *reinterpret_cast<const float*>(arRequest + 0x8c);
+    *reinterpret_cast<float*>(self + 0x1fc) = (value9 + value10);
+    return self;
 }
 }   // namespace ns_NavMeshSearchSLPoint_ctor
 

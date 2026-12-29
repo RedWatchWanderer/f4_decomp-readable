@@ -603,7 +603,7 @@ namespace ns_BSGFxObject_InvokeT_char {
 uint64_t BSGFxObject_Invoke_uint(uint64_t, uint64_t, uint32_t, uint64_t, uint32_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
-void BSGFxObject_InvokeT_char(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSGFxObject_InvokeT_char(uint64_t self, uint64_t apMemberName, uint64_t aArg0)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -611,17 +611,17 @@ void BSGFxObject_InvokeT_char(uint64_t arg1, uint64_t arg2, uint64_t arg3)
         uint64_t value3;
     };
     LocalHelperState1 localState1;
-    localState1.value3 = arg3;
+    localState1.value3 = aArg0;
     localState1.value1 = 0;
     localState1.value2 = 6;
-    BSGFxObject_Invoke_uint(arg1, arg2, 0, reinterpret_cast<uintptr_t>(&localState1), 1);
-    const uint32_t value5 = localState1.value2;
-    if ((static_cast<uint8_t>((value5 >> 6)) & 1) == 0) {
+    BSGFxObject_Invoke_uint(self, apMemberName, 0, reinterpret_cast<uintptr_t>(&localState1), 1);
+    const uint32_t value22 = localState1.value2;
+    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
         return;
     }
-    const uint64_t value6 = localState1.value3;
-    const uint64_t value7 = localState1.value1;
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value7, reinterpret_cast<uintptr_t>(&localState1), value6);
+    const uint64_t value32 = localState1.value3;
+    const uint64_t value12 = localState1.value1;
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&localState1), value32);
     return;
 }
 }   // namespace ns_BSGFxObject_InvokeT_char
@@ -1124,22 +1124,22 @@ extern uint8_t BSTFunction_HUDPerkVaultBoy_vftable[];
 void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t *
-BSTFunction_HUDPerkVaultBoy_ctor(uint64_t *argument1,int64_t argument2,uint64_t *argument3,uint64_t argument4,
-             uint64_t argument5)
+BSTFunction_HUDPerkVaultBoy_ctor(uint64_t *self,int64_t arParentObject,uint64_t *apMemberFunc,uint64_t arFuncName,
+             uint64_t arFlashTarget)
 
 {
   int64_t value1;
 
-  value1 = argument2;
-  if (argument2 != 0) {
-    value1 = argument2 + 0x28;
+  value1 = arParentObject;
+  if (arParentObject != 0) {
+    value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(argument4),(uint64_t)(argument5));
-  *argument1 = (uint64_t)BSTFunction_HUDPerkVaultBoy_vftable;
-  argument1[4] = *argument3;
-  argument1[5] = argument3[1];
-  argument1[6] = argument2;
-  return argument1;
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  *self = (uint64_t)BSTFunction_HUDPerkVaultBoy_vftable;
+  self[4] = *apMemberFunc;
+  self[5] = apMemberFunc[1];
+  self[6] = arParentObject;
+  return self;
 }
 }   // namespace ns_BSTFunction_HUDPerkVaultBoy_ctor
 

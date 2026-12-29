@@ -50,8 +50,8 @@ void NiPSysModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	NiObject_CopyMembers();
 	BSFixedString_operator_assign(&apArg1->k10, &apThis->k10);
 	apArg1->u18 = apThis->u18;
-	unsigned char v0 = apThis->u28;
-	apArg1->u28 = (unsigned char)v0;
+	unsigned char u282 = apThis->u28;
+	apArg1->u28 = (unsigned char)u282;
 }
 }   // namespace ns_NiPSysModifier_CopyMembers
 
@@ -582,11 +582,11 @@ extern unsigned char NiPSysModifier_vftable[];
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 
-uint64_t NiPSysModifier_dtor(uint64_t arg1)
+uint64_t NiPSysModifier_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = reinterpret_cast<uintptr_t>(NiPSysModifier_vftable);
-    BSFixedString_dtor((arg1 + 16));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
+    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = reinterpret_cast<uintptr_t>(NiPSysModifier_vftable);
+    BSFixedString_dtor((self + 16));
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
 }

@@ -105,10 +105,10 @@ void hkpWrappedConstraintData_ctor_hkpConstraintData(void* self, void* arg2);
 void hknpBridgeConstraintAtom_ctor(ConstraintSub* sub);
 void hknpBridgeConstraintAtom_init(Holder*, Target*, uint8_t);
 
-MalleableConstraint* hknpMalleableConstraintData_ctor_hkpConstraintData(MalleableConstraint* self, void* arg2, bool flag)
+MalleableConstraint* hknpMalleableConstraintData_ctor_hkpConstraintData(MalleableConstraint* self, void* constraintData, bool flag)
 {
     bool savedFlag = flag;
-    hkpWrappedConstraintData_ctor_hkpConstraintData(self, arg2);
+    hkpWrappedConstraintData_ctor_hkpConstraintData(self, constraintData);
     self->vtable = hknpMalleableConstraintData_vftable;
     hknpBridgeConstraintAtom_ctor(&self->sub);
     (&self->flag)[0] = savedFlag;

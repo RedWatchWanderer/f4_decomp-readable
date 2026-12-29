@@ -30,6 +30,7 @@
 #include "NiPoint3A.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/ScatterEntry.h"
+#include "fields/TESObjectMISC.h"
 
 // @f4 0x140344340
 namespace ns_TESObjectMISC_ctor {
@@ -1225,7 +1226,7 @@ struct ComponentArray : BSTArrayHeapAllocator, BSTArrayBase
 // Returns the sum of component values where the form's type is 8.
 unsigned int __fastcall TESObjectMISC_GetComponentsValue(void* thisPtr)
 {
-    ComponentArray* pComponentDataA = *(ComponentArray**)((char*)thisPtr + 0x158);
+    ComponentArray* pComponentDataA = *(ComponentArray* *)&((fields::TESObjectMISC *)thisPtr)->pComponentDataA;
     unsigned int result = 0;
 
     if (pComponentDataA != nullptr)
@@ -1277,18 +1278,18 @@ void* TESObjectMISC_lambda_caf8147c_ctor(void** self, void* value) { *self = val
 
 // @f4 0x140344ff0
 namespace ns_TESObjectMISC_lambda_caf8147c_operator_call {
-uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t TESObjectMISC_lambda_caf8147c_operator_call(uint64_t self, uint64_t apForm, uint64_t auiCount)
 {
-    if (arg2 == 0) {
+    if (apForm == 0) {
         return 1;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1a);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apForm + 0x1a);
     if (value1 != 8) {
         return 1;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x80);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint32_t*>(value3) = (*reinterpret_cast<const uint32_t*>(value3) + (value2 * static_cast<uint32_t>(arg3)));
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apForm + 0x80);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint32_t*>(value3) = (*reinterpret_cast<const uint32_t*>(value3) + (value2 * static_cast<uint32_t>(auiCount)));
     return 1;
 }
 }   // namespace ns_TESObjectMISC_lambda_caf8147c_operator_call

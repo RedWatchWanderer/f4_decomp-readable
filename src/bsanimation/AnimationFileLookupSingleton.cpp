@@ -306,10 +306,10 @@ static __forceinline void ClearB(Pool_AnimationFileLookupSingletonHelper_Process
     pool->free = pool->count;
 }
 
-uint64_t AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent(int64_t a1)
+uint64_t AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent(int64_t self)
 {
-    ClearA((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *)(a1 + 0x18));
-    ClearB((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *)(a1 + 0x48));
+    ClearA((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *)(self + 0x18));
+    ClearB((Pool_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent *)(self + 0x48));
     return 0;
 }
 }   // namespace ns_AnimationFileLookupSingletonHelper_ProcessEvent_AnimationDataCleanupEvent

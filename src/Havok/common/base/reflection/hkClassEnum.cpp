@@ -209,31 +209,31 @@ extern void hkOArchive_dtor(uint64_t);
 extern void hkOArchive_write32(uint64_t, uint32_t);
 extern void hkOArchive_writeRaw(uint64_t, uint64_t, uint32_t);
 
-void hkClassEnum_writeSignature(uint64_t *argument1,uint64_t argument2)
+void hkClassEnum_writeSignature(uint64_t *self,uint64_t w)
 {
   int value1;
   uint64_t value2;
   int64_t value3;
-  uint32_t value4;
-  int64_t value5;
+  uint32_t strLen;
+  int64_t index;
   int64_t value6;
   uint8_t buffer38 [32];
 
-  hkOArchive_ctor_hkStreamWriter((uint64_t)(buffer38), (uint64_t)(argument2), (uint64_t)(0));
-  value2 = *argument1;
-  value4 = (uint32_t)hkString_strLen((uint64_t)(value2));
-  hkOArchive_writeRaw((uint64_t)(buffer38), (uint64_t)(value2), (uint32_t)(value4));
-  value1 = *(int *)(argument1 + 2);
+  hkOArchive_ctor_hkStreamWriter((uint64_t)(buffer38), (uint64_t)(w), (uint64_t)(0));
+  value2 = *self;
+  strLen = (uint32_t)hkString_strLen((uint64_t)(value2));
+  hkOArchive_writeRaw((uint64_t)(buffer38), (uint64_t)(value2), (uint32_t)(strLen));
+  value1 = *(int *)(self + 2);
   value6 = (int64_t)value1;
   if (0 < value1) {
-    value5 = 0;
+    index = 0;
     do {
-      value3 = argument1[1];
-      value2 = *(uint64_t *)(value3 + 8 + value5);
-      value4 = (uint32_t)hkString_strLen((uint64_t)(value2));
-      hkOArchive_writeRaw((uint64_t)(buffer38), (uint64_t)(value2), (uint32_t)(value4));
-      hkOArchive_write32((uint64_t)(buffer38), (uint32_t)(*(uint32_t *)(value3 + value5)));
-      value5 = value5 + 0x10;
+      value3 = self[1];
+      value2 = *(uint64_t *)(value3 + 8 + index);
+      strLen = (uint32_t)hkString_strLen((uint64_t)(value2));
+      hkOArchive_writeRaw((uint64_t)(buffer38), (uint64_t)(value2), (uint32_t)(strLen));
+      hkOArchive_write32((uint64_t)(buffer38), (uint32_t)(*(uint32_t *)(value3 + index)));
+      index = index + 0x10;
       value6 = value6 + -1;
     } while (value6 != 0);
   }

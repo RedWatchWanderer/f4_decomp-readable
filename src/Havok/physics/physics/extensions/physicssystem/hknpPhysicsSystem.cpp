@@ -33,6 +33,7 @@
 #include "shared/hkFixedArray.h"
 #include "shared/hkSignal.h"
 #include "hkcdRay.h"
+#include "fields/hknpPhysicsSystemData.h"
 
 // @f4 0x1414dc4b0
 namespace ns_hknpPhysicsSystemData_findBodyByName {
@@ -425,12 +426,12 @@ static inline void Help_2(uint64_t*& dst, uint64_t* arr2, uint64_t r14, uint64_t
     } while (count != 0);
 }
 
-void hknpPhysicsSystemData_removeConstraint(void* a1, int a2)
+void hknpPhysicsSystemData_removeConstraint(void* self, int constraintIdx)
 {
-    uint64_t* rsi = *(uint64_t**)(0x50 + (uint8_t*)a1);
+    uint64_t* rsi = *(uint64_t**)(0x50 + (uint8_t*)self);
 
     uint64_t idx3;
-    int rdi = a2;
+    int rdi = constraintIdx;
     idx3 = (uint64_t)rdi + (uint64_t)rdi * 2;
     uint64_t r14 = 8 * idx3;
     {
@@ -441,12 +442,12 @@ void hknpPhysicsSystemData_removeConstraint(void* a1, int a2)
       }
     }
     *(uint64_t*)((uint8_t*)rsi + r14) = 0;
-    *(int*)((uint8_t*)a1 + 0x58) = *(int*)(0x58 + (uint8_t*)a1) - 1;
-    int newSize = *(int*)((uint8_t*)a1 + 0x58);
+    ((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_size = *(int*)(0x58 + (uint8_t*)self) - 1;
+    int newSize = ((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_size;
     if (newSize != rdi)
     {
 
-        uint64_t* arr2 = *(uint64_t**)((uint8_t*)a1 + 0x50);
+        uint64_t* arr2 = *(uint64_t* *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data;
         uint64_t* r8 = arr2 + ((int64_t)newSize + (int64_t)newSize * 2);
         uint64_t* src = r8;
         uint64_t* dst;
@@ -459,23 +460,23 @@ void hknpPhysicsSystemData_removeConstraint(void* a1, int a2)
 namespace ns_hknpPhysicsSystemData_disableCollisionsBetweenConstraintBodies {
 extern void updateConstraintBodiesCollisionFilters(uint64_t, uint64_t, uint32_t, uint64_t);
 
-void hknpPhysicsSystemData_disableCollisionsBetweenConstraintBodies(int64_t argument1,uint32_t argument2)
+void hknpPhysicsSystemData_disableCollisionsBetweenConstraintBodies(int64_t self,uint32_t groupFilterSystemGroup)
 {
-  int value1;
-  int64_t value2;
+  int index;
+  int64_t index2;
   uint32_t buffer8 [2];
 
-  value1 = 0;
+  index = 0;
   buffer8[0] = 0;
-  if (0 < *(int *)(argument1 + 0x58)) {
-    value2 = 0;
+  if (0 < ((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_size) {
+    index2 = 0;
     do {
-      updateConstraintBodiesCollisionFilters((uint64_t)((int64_t)*(int *)(*(int64_t *)(argument1 + 0x50) + 8 + value2) * 0x60 +
-                    *(int64_t *)(argument1 + 0x40) + 0x14), (uint64_t)(*(int64_t *)(argument1 + 0x40) + 0x14 +
-                    (int64_t)*(int *)(*(int64_t *)(argument1 + 0x50) + 0xc + value2) * 0x60), (uint32_t)(argument2), (uint64_t)(buffer8));
-      value1 = value1 + 1;
-      value2 = value2 + 0x18;
-    } while (value1 < *(int *)(argument1 + 0x58));
+      updateConstraintBodiesCollisionFilters((uint64_t)((int64_t)*(int *)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data + 8 + index2) * 0x60 +
+                    *(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_bodyCinfos_m_data + 0x14), (uint64_t)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_bodyCinfos_m_data + 0x14 +
+                    (int64_t)*(int *)(*(int64_t *)&((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_data + 0xc + index2) * 0x60), (uint32_t)(groupFilterSystemGroup), (uint64_t)(buffer8));
+      index = index + 1;
+      index2 = index2 + 0x18;
+    } while (index < ((fields::hknpPhysicsSystemData *)self)->m_constraintCinfos_m_size);
   }
   return;
 }

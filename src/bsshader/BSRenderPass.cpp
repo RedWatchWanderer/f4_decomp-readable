@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "Setting.h"
+#include "fields/BSRenderPass.h"
 
 // @f4 0x14287d2a0
 namespace ns_BSRenderPass_ctor {
@@ -107,7 +108,7 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void BSGraphics_Renderer_CleanupCommandBuffer(uint8_t*, uint8_t*);
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(uint8_t*, uint8_t*);
 
-void BSRenderPass_dtor(uint8_t* a0)
+void BSRenderPass_dtor(uint8_t* self)
 {
     uint64_t v0;
     uint64_t v1;
@@ -115,11 +116,11 @@ void BSRenderPass_dtor(uint8_t* a0)
     uint64_t t1;
     uint64_t t2;
     uint64_t t3;
-    int32_t r4;
-    t0 = *(uint64_t*)(a0 + 0x30);
-    *(uint32_t*)(a0 + 0x48) = 0;
+    int32_t interlockedDecrement;
+    t0 = *(uint64_t *)&((fields::BSRenderPass *)self)->ppSceneLights;
+    ((fields::BSRenderPass *)self)->uiPassEnum = 0;
     if ((t0 != (uint64_t)0)) {
-        if ((*(uint8_t*)(a0 + 0x50) <= (uint8_t)0x4)) {
+        if ((((fields::BSRenderPass *)self)->ucNumLights <= (uint8_t)0x4)) {
             BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics((uint8_t*)pLightArrayCacheAlloc, (uint8_t*)t0);
         } else {
             if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
@@ -131,12 +132,12 @@ void BSRenderPass_dtor(uint8_t* a0)
     } else {
         v0 = (uint64_t)0;
     }
-    t1 = *(uint64_t*)(a0);
-    *(uint64_t*)(a0 + 0x30) = (uint64_t)0;
-    *(uint8_t*)(a0 + 0x4d) = (uint8_t)0x0;
+    t1 = *(uint64_t*)(self);
+    *(uint64_t *)&((fields::BSRenderPass *)self)->ppSceneLights = (uint64_t)0;
+    ((fields::BSRenderPass *)self)->ucExtraParam = (uint8_t)0x0;
     if ((t1 != (uint64_t)0)) {
         BSGraphics_Renderer_CleanupCommandBuffer(BSGraphics_gRenderer, (uint8_t*)t1);
-        t2 = *(uint64_t*)(a0);
+        t2 = *(uint64_t*)(self);
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
@@ -145,11 +146,11 @@ void BSRenderPass_dtor(uint8_t* a0)
     } else {
         v1 = v0;
     }
-    t3 = *(uint64_t*)(a0 + 0x28);
-    *(uint64_t*)(a0) = (uint64_t)0;
+    t3 = *(uint64_t *)&((fields::BSRenderPass *)self)->pDebrisInstanceGroupPass_m_pObject;
+    *(uint64_t*)(self) = (uint64_t)0;
     if ((t3 != (uint64_t)0)) {
-        r4 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-        if ((r4 == 0)) {
+        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+        if ((interlockedDecrement == 0)) {
             ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
         }
     }

@@ -34,7 +34,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void GameScript_BindTESEffectShaderToScript(uint8_t *a1)
+void GameScript_BindTESEffectShaderToScript(uint8_t *apVM)
 {
     uint8_t *self;
     uint64_t v2;
@@ -50,12 +50,12 @@ void GameScript_BindTESEffectShaderToScript(uint8_t *a1)
     self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
     v3 = 0;
     v2 = v3;
-    (*(void (**)(int64_t *, uint64_t))(**(int64_t **)a1 + 0xd8))(*(int64_t **)a1,(self != (uint8_t *)0x0 ? BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_float_ctor (self,"Play","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Play),a1) : v2));
+    (*(void (**)(int64_t *, uint64_t))(**(int64_t **)apVM + 0xd8))(*(int64_t **)apVM,(self != (uint8_t *)0x0 ? BSScript_NativeFunction2_TESEffectShader_void_TESObjectREFR_float_ctor (self,"Play","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Play),apVM) : v2));
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
     this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false)));
-    (*(void (**)(int64_t *, uint64_t))(**(int64_t **)a1 + 0xd8))(*(int64_t **)a1,(this_00 != (uint8_t *)0x0 ? BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_ctor (this_00,"Stop","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Stop),a1) : v3));
+    (*(void (**)(int64_t *, uint64_t))(**(int64_t **)apVM + 0xd8))(*(int64_t **)apVM,(this_00 != (uint8_t *)0x0 ? BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_ctor (this_00,"Stop","EffectShader",(vfunc_t (__cdecl *))(GameScript_mem_EffectShader_Stop),apVM) : v3));
     return;
 }
 }   // namespace ns_GameScript_BindTESEffectShaderToScript

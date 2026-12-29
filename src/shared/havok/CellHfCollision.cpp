@@ -25,6 +25,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "shared/Sink.h"
+#include "fields/hknpShape.h"
 
 // @f4 0x14005b720
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -89,12 +90,12 @@ extern unsigned char CellHfCollision_vftable[];
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 
-uint64_t CellHfCollision_dtor(uint64_t arg1)
+uint64_t CellHfCollision_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CellHfCollision_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CellHfCollision_vftable);
     CellHfCollision_Kill();
-    BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor(arg1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
+    BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_dtor(self + 0x10);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
 }
@@ -356,9 +357,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t CellHfCollision_lambda_99ec5571_operator_call(uint64_t self, uint64_t pcolObj)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
     if (!(value61 == 0)) {
         const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
         if (!(value151 == 0)) {
@@ -434,9 +435,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t arg1)
+uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
     if (!(value61 == 0)) {
         const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
         if (!(value151 == 0)) {
@@ -672,14 +673,14 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint32_t CellHfCollision_lambda_d499f39c_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t CellHfCollision_lambda_d499f39c_operator_call(uint64_t self, uint64_t pcolObj)
 {
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    reinterpret_cast<DispatchInterface_21*>(arg2)->Invoke(0);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(arg1);
-    (*reinterpret_cast<const MemberCallback_30*>(value391 + 0x170))(arg2, value421);
-    reinterpret_cast<DispatchInterface_3f*>(arg2)->Invoke(value181);
+    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
+    reinterpret_cast<DispatchInterface_21*>(pcolObj)->Invoke(0);
+    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(pcolObj);
+    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(self);
+    (*reinterpret_cast<const MemberCallback_30*>(value391 + 0x170))(pcolObj, value421);
+    reinterpret_cast<DispatchInterface_3f*>(pcolObj)->Invoke(value181);
     return 1;
 }
 }   // namespace ns_CellHfCollision_lambda_d499f39c_operator_call
@@ -1397,15 +1398,15 @@ typedef uint64_t (*HelperCallback_4e)(uint64_t, uint64_t, uint64_t);
 
 extern uint64_t hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-void hkObjectResource_stealContents_hknpShape(uint64_t arg1)
+void hkObjectResource_stealContents_hknpShape(uint64_t self)
 {
     const uint64_t value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>(value1)->Invoke();
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = hknpShape_staticClass();
     const uint64_t callResult3 = hkClass_getName(callResult2);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
-    reinterpret_cast<HelperCallback_4e>(value7)(arg1, callResult3, callResult1);
+    reinterpret_cast<HelperCallback_4e>(value7)(self, callResult3, callResult1);
     return;
 }
 }   // namespace ns_hkObjectResource_stealContents_hknpShape
@@ -4908,16 +4909,16 @@ void hkRefCountedProperties_addPropertyInternal(void* object, uint16_t index, vo
 
 void hknpShape_setProperty(void* self, uint16_t index, void* value)
 {
-    if (*(void**)((uint8_t*)self + 0x20) == 0)
+    if (*(void* *)&((fields::hknpShape *)self)->m_properties == 0)
     {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         TlsAllocator* allocator = (TlsAllocator*)tls->unk58;
         void* object = allocator->unk08(0x10);
         if (object)
             object = hkRefCountedProperties_ctor(object);
-        *(void**)((uint8_t*)self + 0x20) = object;
+        *(void* *)&((fields::hknpShape *)self)->m_properties = object;
     }
-    hkRefCountedProperties_addPropertyInternal(*(void**)((uint8_t*)self + 0x20), index, value, 0);
+    hkRefCountedProperties_addPropertyInternal(*(void* *)&((fields::hknpShape *)self)->m_properties, index, value, 0);
 }
 }   // namespace ns_hknpShape_setProperty
 

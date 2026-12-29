@@ -92,15 +92,15 @@ bool Object::GameScript_Store_GetIsEOS()
 // @f4 0x141358440
 namespace ns_GameScript_Store_GetSize {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t GameScript_Store_GetSize(char* arg0)
+uint32_t GameScript_Store_GetSize(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[9](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[9](self);
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[10](arg0);
+        char* value3 = *reinterpret_cast<char**>(self);
+        uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[10](self);
         if (result4 != 0) {
-            char* value5 = *reinterpret_cast<char**>((arg0 + 0x28));
+            char* value5 = *reinterpret_cast<char**>((self + 0x28));
             uint32_t value6 = *reinterpret_cast<uint32_t*>((value5 + 0x8));
             return value6;
         }
@@ -140,14 +140,14 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t GameScript_Store_GetPosition(uint64_t arg1)
+uint64_t GameScript_Store_GetPosition(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_19*>(arg1)->Invoke();
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_19*>(self)->Invoke();
         if (!(static_cast<uint8_t>(callResult2) == 0)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x20);
             return value5;
         }
         return (callResult2 | 0xffffffffffffffffULL);

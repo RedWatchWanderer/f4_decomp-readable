@@ -324,9 +324,9 @@ extern uint64_t hkThread_getMyThreadId(void);
 
 uint32_t hknpThreadSafetyCheck_getThreadId(void)
 {
-  uint32_t value1;
+  uint32_t myThreadId;
 
-  value1 = (uint32_t)hkThread_getMyThreadId();
-  return value1 & 0xffffff;
+  myThreadId = (uint32_t)hkThread_getMyThreadId();
+  return myThreadId & 0xffffff;
 }
 }   // namespace ns_hknpThreadSafetyCheck_getThreadId

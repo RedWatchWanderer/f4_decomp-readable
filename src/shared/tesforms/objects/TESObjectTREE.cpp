@@ -65,33 +65,33 @@ extern unsigned char TESObjectTREE_vftable_BGSModelMaterialSwap[];
 extern unsigned char TESObjectTREE_vftable_TESFullName[];
 extern unsigned char TESObjectTREE_vftable_TESProduceForm[];
 
-uint64_t TESObjectTREE_ctor(uint64_t arg1)
+uint64_t TESObjectTREE_ctor(uint64_t self)
 {
     TESBoundObject_ctor();
-    BGSModelMaterialSwap_ctor(arg1 + 0x68);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xa8) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
-    BGSLocalizedString_ctor(arg1 + 0xb0);
-    TESProduceForm_ctor(arg1 + 0xb8);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESBoundObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x108) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x28;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xa8) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESFullName);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xd8) = 0x3f800000;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESProduceForm);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xdc) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xe0) = 0x3cf5c28f;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xe4) = 0x3f19999a;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xe8) = 0x3e4ccccd;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xec) = 0x3ecccccd;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xf0) = 0x3d99999a;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xf4) = 0x3ccccccd;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xf8) = 0x3d0f5c29;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xfc) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x100) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x104) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x110) = 2;
-    return arg1;
+    BGSModelMaterialSwap_ctor(self + 0x68);
+    *reinterpret_cast<uint64_t*>(self + 0xa8) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
+    BGSLocalizedString_ctor(self + 0xb0);
+    TESProduceForm_ctor(self + 0xb8);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESBoundObject);
+    *reinterpret_cast<uint64_t*>(self + 0x108) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_BGSModelMaterialSwap);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x28;
+    *reinterpret_cast<uint64_t*>(self + 0xa8) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESFullName);
+    *reinterpret_cast<uint32_t*>(self + 0xd8) = 0x3f800000;
+    *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(TESObjectTREE_vftable_TESProduceForm);
+    *reinterpret_cast<uint32_t*>(self + 0xdc) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(self + 0xe0) = 0x3cf5c28f;
+    *reinterpret_cast<uint32_t*>(self + 0xe4) = 0x3f19999a;
+    *reinterpret_cast<uint32_t*>(self + 0xe8) = 0x3e4ccccd;
+    *reinterpret_cast<uint32_t*>(self + 0xec) = 0x3ecccccd;
+    *reinterpret_cast<uint32_t*>(self + 0xf0) = 0x3d99999a;
+    *reinterpret_cast<uint32_t*>(self + 0xf4) = 0x3ccccccd;
+    *reinterpret_cast<uint32_t*>(self + 0xf8) = 0x3d0f5c29;
+    *reinterpret_cast<uint32_t*>(self + 0xfc) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(self + 0x100) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(self + 0x104) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(self + 0x110) = 2;
+    return self;
 }
 }   // namespace ns_TESObjectTREE_ctor
 

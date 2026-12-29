@@ -769,10 +769,10 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
 namespace ns_CombatManager_QCombatMusicStarted {
 extern float real_ff7fffff;
 
-uint8_t CombatManager_QCombatMusicStarted(uint64_t arg1)
+uint8_t CombatManager_QCombatMusicStarted(uint64_t self)
 {
     const float value1 = real_ff7fffff;
-    const float value81 = *reinterpret_cast<const float*>(arg1 + 0x40);
+    const float value81 = *reinterpret_cast<const float*>(self + 0x40);
     if (!(value1 == value81)) {
         return 1;
     } else {

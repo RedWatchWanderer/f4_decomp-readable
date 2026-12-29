@@ -292,14 +292,14 @@ namespace ns_ScriptCompileData_VerifyReferencedObjectList {
 extern uint8_t str_empty[];
 extern uint64_t ScriptCompiler_ScriptError(uint64_t, uint64_t, uint64_t);
 
-uint8_t ScriptCompileData_VerifyReferencedObjectList(int64_t argument1)
+uint8_t ScriptCompileData_VerifyReferencedObjectList(int64_t self)
 {
   uint64_t *value1;
   uint64_t *value2;
-  uint64_t value3;
+  uint64_t scriptError;
   uint8_t *value4;
 
-  value2 = (uint64_t *)(argument1 + 0x60);
+  value2 = (uint64_t *)(self + 0x60);
   do {
     if ((value2 == (uint64_t *)0x0) ||
        (value1 = (uint64_t *)*value2, value1 == (uint64_t *)0x0)) {
@@ -311,8 +311,8 @@ uint8_t ScriptCompileData_VerifyReferencedObjectList(int64_t argument1)
   if ((uint8_t *)*value1 != (uint8_t *)0x0) {
     value4 = (uint8_t *)*value1;
   }
-  value3 = ScriptCompiler_ScriptError((uint64_t)(argument1), (uint64_t)("Unknown referenced object \'%s\'."), (uint64_t)(value4));
-  return (uint8_t)(value3 & 0xffffffffffffff00);
+  scriptError = ScriptCompiler_ScriptError((uint64_t)(self), (uint64_t)("Unknown referenced object \'%s\'."), (uint64_t)(value4));
+  return (uint8_t)(scriptError & 0xffffffffffffff00);
 }
 }   // namespace ns_ScriptCompileData_VerifyReferencedObjectList
 
@@ -540,16 +540,16 @@ extern "C" void ScriptCompileData_ctor(ScriptCompileData*);
 void ScriptCompileData_dtor(ScriptCompileData*);
 uint8_t ScriptCompiler_Compile(void*, void*, ScriptCompileData*);
 
-uint8_t ScriptCompiler_CompilePartialScript(void* a1, void* a2, uint64_t a3, int a4)
+uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t apOwnerObject, int index)
 {
     __declspec(align(8)) ScriptCompileData compileData;
-    void* saved = a2;
+    void* saved = apScript;
 
     ScriptCompileData_ctor(&compileData);
-    compileData.m0c = a4;
+    compileData.m0c = index;
     compileData.m24 = 1;
     compileData.m70 = saved;
-    if (a4 != 1)
+    if (index != 1)
     {
         uint64_t vtable = *(uint64_t*)saved;
         if ((((int(*)(void*))((void**)vtable)[0x1c8 / 8])(saved)) != 0)
@@ -565,7 +565,7 @@ uint8_t ScriptCompiler_CompilePartialScript(void* a1, void* a2, uint64_t a3, int
     BSStringT_char_1_DynamicMemoryManagementPol_Set(compileData.m10, str, 0);
 done:
     compileData.m0 = (void *)(*(uint64_t*)((uint8_t*)saved + 0x38));
-    uint8_t result = ScriptCompiler_Compile(a1, saved, &compileData);
+    uint8_t result = ScriptCompiler_Compile(self, saved, &compileData);
     ScriptCompileData_dtor(&compileData);
     return result;
 }
@@ -2165,8 +2165,8 @@ unsigned char ScriptCompiler_IsValidVariableName(Object* apThis)
 	kLocalm228.u210 = r0;
 	memset(&kLocalm228, 0, 0x200);
 	strcpy_s((char*)&kLocalm228, 0x200, (const char*)apThis);
-	unsigned char r3 = ScriptCompiler_GetFunction(&kLocalm228);
-	return !(unsigned char)r3;
+	unsigned char function = ScriptCompiler_GetFunction(&kLocalm228);
+	return !(unsigned char)function;
 	}
 	}
 	}
@@ -3822,15 +3822,15 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_88fa2f79_lambda_0eb64fde(ItemList* 
 namespace ns_SCRIPT_LINE_ctor {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-uint64_t SCRIPT_LINE_ctor(uint64_t arg1)
+uint64_t SCRIPT_LINE_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(arg1) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x204) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x40c) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x418) = 0;
-    memset_2((arg1 + 4), 0, 0x200);
-    memset_2(arg1 + 0x20c, 0, 0x200);
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x204) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x40c) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x418) = 0;
+    memset_2((self + 4), 0, 0x200);
+    memset_2(self + 0x20c, 0, 0x200);
+    return self;
 }
 }   // namespace ns_SCRIPT_LINE_ctor
 
@@ -3838,14 +3838,14 @@ uint64_t SCRIPT_LINE_ctor(uint64_t arg1)
 namespace ns_SCRIPT_WORD_ctor {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-uint64_t SCRIPT_WORD_ctor(uint64_t arg1)
+uint64_t SCRIPT_WORD_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x200) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x208) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x204) = static_cast<uint8_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x210) = static_cast<uint64_t>(0);
-    memset_2(arg1, 0, 0x200);
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x200) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x208) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint8_t*>(self + 0x204) = static_cast<uint8_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x210) = static_cast<uint64_t>(0);
+    memset_2(self, 0, 0x200);
+    return self;
 }
 }   // namespace ns_SCRIPT_WORD_ctor
 
@@ -3909,8 +3909,8 @@ unsigned int FindMovementIdleEnumHelper_operator_call_CurrentState(Object* apThi
 {
 	Localm118 kLocalm118;
 	MovementLargeDelta_GenerateIdleSelectionString_CurrentState(apArg1, &kLocalm118, 0x104);
-	unsigned int r1 = (unsigned int)_stricmp((const char*)&kLocalm118, (const char*)apThis->u18);
-	unsigned char v0 = !(unsigned int)r1;
+	unsigned int u182 = (unsigned int)_stricmp((const char*)&kLocalm118, (const char*)apThis->u18);
+	unsigned char v0 = !(unsigned int)u182;
 	apThis->u20 = v0;
 	if (v0)
 	{
@@ -3956,8 +3956,8 @@ unsigned int FindMovementIdleEnumHelper_operator_call_DesiredState(Object* apThi
 {
 	Localm118 kLocalm118;
 	MovementLargeDelta_GenerateIdleSelectionString_DesiredState(apArg1, &kLocalm118, 0x104);
-	unsigned int r1 = (unsigned int)_stricmp((const char*)&kLocalm118, (const char*)apThis->u18);
-	unsigned char v0 = !(unsigned int)r1;
+	unsigned int u182 = (unsigned int)_stricmp((const char*)&kLocalm118, (const char*)apThis->u18);
+	unsigned char v0 = !(unsigned int)u182;
 	apThis->u20 = v0;
 	if (v0)
 	{
@@ -4261,15 +4261,15 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t FindObjectTypeHelper_VisitFactory(uint64_t arg1, uint64_t arg2)
+uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arFactory)->Invoke();
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value3), reinterpret_cast<const char*>(callResult1)));
     if (!(callResult2 != 0)) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arg2)->Invoke();
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(callResult3);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arFactory);
+        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arFactory)->Invoke();
+        *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(callResult3);
         return 0;
     }
     return 1;

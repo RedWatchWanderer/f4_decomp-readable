@@ -25,18 +25,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiSingleInterpController_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
     const uint64_t callResult241 = NiInterpController_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (!(value291 == 0)) {
-        const uint64_t callResult411 = NiObject_CreateSharedClone(value291, arg3);
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(arg2 + 0x48);
+        const uint64_t callResult411 = NiObject_CreateSharedClone(value291, kCloning);
+        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(pkDest + 0x48);
         if (!(value461 == callResult411)) {
             if (!(callResult411 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult411)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg2 + 0x48) = callResult411;
+            *reinterpret_cast<uint64_t*>(pkDest + 0x48) = callResult411;
             if (!(value461 == 0)) {
                 const uint32_t atomicValue731 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value461)->value));
                 if (!(atomicValue731 != 0)) {

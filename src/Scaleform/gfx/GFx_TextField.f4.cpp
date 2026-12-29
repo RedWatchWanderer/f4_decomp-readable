@@ -1468,13 +1468,9 @@ TextField::TextField(TextFieldDef* def,
         fontMgr = proot->FindFontManager();
 
     pDocument =
-#ifdef __clang__
         // The reduced vtable omits slots before GetLog. The original ctor
         // calls DisplayObjectBase::GetLog directly.
         *new(proot->GetMovieHeap()) Render::Text::DocView(ptextAllocator, fontMgr, DisplayObjectBase::GetLog());
-#else
-        *new(proot->GetMovieHeap()) Render::Text::DocView(ptextAllocator, fontMgr, GetLog());
-#endif
     pDocument->SetDocumentListener(&TextDocListener);
     pDocument->GetStyledText()->SetNewLine0D(); // Flash uses '\x0D' ('\r', #13) as a new-line char
     pDocument->EnableBidirectionalText();

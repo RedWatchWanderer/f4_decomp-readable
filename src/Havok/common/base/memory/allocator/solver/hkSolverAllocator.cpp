@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkSolverAllocator.h"
 
 // @f4 0x141e207d0
 namespace ns_hkSolverAllocator_ctor {
@@ -343,12 +344,12 @@ bool hkSolverAllocator::canAllocSingleBlock(int numBytes)
 
 // @f4 0x141e20be0
 namespace ns_hkSolverAllocator_getMemoryStatistics {
-void hkSolverAllocator_getMemoryStatistics(int64_t argument1,int64_t *argument2)
+void hkSolverAllocator_getMemoryStatistics(int64_t self,int64_t *u)
 {
-  *argument2 = *(int64_t *)(argument1 + 0x10) - *(int64_t *)(argument1 + 8);
-  argument2[3] = *(int64_t *)(argument1 + 0x10) - *(int64_t *)(argument1 + 0x18);
-  argument2[1] = *(int64_t *)(argument1 + 0x18) - *(int64_t *)(argument1 + 8);
-  argument2[2] = *(int64_t *)(argument1 + 0x28);
+  *u = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferEnd - *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferStart;
+  u[3] = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferEnd - *(int64_t *)&((fields::hkSolverAllocator *)self)->m_currentEnd;
+  u[1] = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_currentEnd - *(int64_t *)&((fields::hkSolverAllocator *)self)->m_bufferStart;
+  u[2] = *(int64_t *)&((fields::hkSolverAllocator *)self)->m_peakUse;
   return;
 }
 }   // namespace ns_hkSolverAllocator_getMemoryStatistics

@@ -18,6 +18,7 @@
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
 #include "shared/IFormFactory.h"
+#include "fields/BGSSoundOutput.h"
 
 // @f4 0x1404bfb90
 namespace ns_BGSSoundOutput_ctor {
@@ -505,26 +506,26 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void BGSSoundOutput_ClearData(int64_t argument1)
+void BGSSoundOutput_ClearData(int64_t self)
 
 {
-  uint64_t *value1;
-  uint64_t value2;
+  uint64_t *pAttenuation2;
+  uint64_t pSpeakerOutputArrays2;
 
-  *(uint64_t *)(argument1 + 0x40) = 0;
-  *(uint16_t *)(argument1 + 0x48) = 0;
-  value1 = *(uint64_t **)(argument1 + 0x28);
-  if (value1 != (uint64_t *)0x0) {
-    (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(1));
+  *(uint64_t *)(self + 0x40) = 0;
+  ((fields::BGSSoundOutput *)self)->uiStaticAttenuation = 0;
+  pAttenuation2 = *(uint64_t * *)&((fields::BGSSoundOutput *)self)->pAttenuation;
+  if (pAttenuation2 != (uint64_t *)0x0) {
+    (*reinterpret_cast<const StoredCallback1*>(*pAttenuation2))((uint64_t)(pAttenuation2), (uint64_t)(1));
   }
-  value2 = *(uint64_t *)(argument1 + 0x30);
-  *(uint64_t *)(argument1 + 0x28) = 0;
+  pSpeakerOutputArrays2 = *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays;
+  *(uint64_t *)&((fields::BGSSoundOutput *)self)->pAttenuation = 0;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
-  *(uint64_t *)(argument1 + 0x30) = 0;
-  *(uint64_t *)(argument1 + 0x38) = 0;
+  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(pSpeakerOutputArrays2),(uint64_t)(0));
+  *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays = 0;
+  *(uint64_t *)&((fields::BGSSoundOutput *)self)->pEffectChain = 0;
   return;
 }
 }   // namespace ns_BGSSoundOutput_ClearData
@@ -595,11 +596,11 @@ DynamicAttenuationCharacteristics* BGSSoundOutput_DynamicAttenuationCharacterist
 namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance {
 extern float fAbsoluteMaxDistC;
 
-float BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance(uint64_t arg1)
+float BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1f);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1f);
     if (!(value1 != 0)) {
-        const float value2 = *reinterpret_cast<const float*>(arg1 + 0x14);
+        const float value2 = *reinterpret_cast<const float*>(self + 0x14);
         return value2;
     }
     const float value2 = fAbsoluteMaxDistC;
@@ -1091,14 +1092,14 @@ uint32_t BSTObjectArena_Add_BSISoundOutputModel(PointList* list, float x, float 
 namespace ns_TESFile_GetChunkFormID_BGSAudioEffectChain {
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
-uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t arg1, uint64_t arg2)
+uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpFormPtr)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    const uint64_t callResult1 = TESFile_GetChunkData_uint(arg1, reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    const uint64_t callResult1 = TESFile_GetChunkData_uint(self, reinterpret_cast<uintptr_t>(&outputValue1), 4);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         const uint32_t value3 = outputValue1;
-        *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(value3);
+        *reinterpret_cast<uint64_t*>(arpFormPtr) = static_cast<uint64_t>(value3);
         return callResult1;
     }
     return callResult1;
@@ -1205,10 +1206,10 @@ ConcreteFormFactory<BGSSoundOutput, 135>::ConcreteFormFactory(const char* name)
 namespace ns_BGSSoundOutput_SpeakerArrays_ctor {
 extern unsigned char BGSSoundOutput_SpeakerArrays_defaultA[];
 
-uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t arg1)
+uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t self)
 {
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(arg1), static_cast<size_t>(0x18), reinterpret_cast<const void*>(reinterpret_cast<uintptr_t>(BGSSoundOutput_SpeakerArrays_defaultA)), static_cast<size_t>(0x18)));
-    return arg1;
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(self), static_cast<size_t>(0x18), reinterpret_cast<const void*>(reinterpret_cast<uintptr_t>(BGSSoundOutput_SpeakerArrays_defaultA)), static_cast<size_t>(0x18)));
+    return self;
 }
 }   // namespace ns_BGSSoundOutput_SpeakerArrays_ctor
 
@@ -1311,9 +1312,9 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSAudioEffectChain_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t TESForm_DefaultFormIDResolver_BGSAudioEffectChain_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t TESForm_DefaultFormIDResolver_BGSAudioEffectChain_operator_call(uint64_t self, uint64_t auiID)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiID);
     const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSAudioEffectChain_RTTI_Type_Descriptor), 0);
     return callResult2;
@@ -1715,13 +1716,13 @@ void OLD_ATTN_DATA_ConvertToNewData(OLD_ATTN_DATA* self, DynamicAttenuationChara
     uint8_t value0f = self->c;
     uint8_t value0e = self->b;
     uint8_t value0d = self->a;
-    float value08 = self->fMax;
-    float value04 = self->fMin;
+    float fMax2 = self->fMax;
+    float fMin2 = self->fMin;
 
     arNewData.Data.fFadeInStart = 0;
     arNewData.Data.fFadeInEnd = 0;
-    arNewData.Data.fFadeOutStart = value04;
-    arNewData.Data.fFadeOutEnd = value08;
+    arNewData.Data.fFadeOutStart = fMin2;
+    arNewData.Data.fFadeOutEnd = fMax2;
     arNewData.Data.ucFadeInCurveA[0] = 0;
     arNewData.Data.ucFadeInCurveA[1] = 0;
     arNewData.Data.ucFadeInCurveA[2] = 0;

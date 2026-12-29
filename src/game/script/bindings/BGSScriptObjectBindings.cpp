@@ -85,7 +85,7 @@ static inline void Help_1(__int64& v1069, __int64& v1060, __int64& v1023, __int6
     *(__int64*)((char*)(v1060) + 16) = (__int64)(v1005);
 }
 
-unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 a0, int a1, __int64 a2, __int64 a3, __int64 a4)
+unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 apVM, int auiStackID, __int64 apSelf, __int64 arg1, __int64 arg2)
 {
     __int64 v1009;
     struct { __int64 q[4]; } lframe;
@@ -99,11 +99,11 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 a0, int a1,
     __int64 v1024;
     __int64 v1025;
     __int64 v1039;
-    __int64 v1044;
+    __int64 threadScrapHeap;
     unsigned int v1053;
     unsigned int v1054;
     __int64 v1055;
-    __int64 v1060;
+    __int64 allocate;
     __int64 v1069;
     __int64 v1070;
     __int64 v1084;
@@ -112,7 +112,7 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 a0, int a1,
     __int64 v1087;
     __int64 v1101;
     __int64 v1102;
-    unsigned int v1107;
+    unsigned int decRef;
     __int64 v1116;
     __int64 v1130;
     __int64 v1131;
@@ -125,32 +125,32 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 a0, int a1,
     unsigned char v1164;
     __int64 v1178;
     __int64 v1192;
-    unsigned char v1197;
+    unsigned char cleanup;
     unsigned char v1209;
-    v1005 = (__int64)((__int64)(a0));
-    v1006 = (unsigned int)((unsigned int)(a1));
+    v1005 = (__int64)((__int64)(apVM));
+    v1006 = (unsigned int)((unsigned int)(auiStackID));
     v1007 = (__int64)((__int64)&v_lh0);
-    v1008 = (__int64)((__int64)(a3));
-    v1009 = (__int64)((__int64)(a2));
+    v1008 = (__int64)((__int64)(arg1));
+    v1009 = (__int64)((__int64)(apSelf));
     v_lh0 = (int)((int)0);
     BSFixedString_ctor_2((__int64)(v1007), (__int64)(v1008));
-    v1023 = (__int64)((__int64)(a4));
+    v1023 = (__int64)((__int64)(arg2));
     if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
         v1024 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
         v1025 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
         MemoryManager_UpdateInitState((__int64)(v1025), (__int64)(v1024));
     }
     v1039 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-    v1044 = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1039));
+    threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1039));
     v1053 = (unsigned int)((int)32);
     v1054 = (unsigned int)(v1053 + (unsigned int)(-24));
-    v1055 = (__int64)(v1044);
-    v1060 = (__int64)ScrapHeap_Allocate((__int64)(v1055), (int)((int)(v1053)), (int)((int)(v1054)));
-    if (v1060 != (__int64)0) {
-        Help_1(v1069, v1060, v1023, v1005);
+    v1055 = (__int64)(threadScrapHeap);
+    allocate = (__int64)ScrapHeap_Allocate((__int64)(v1055), (int)((int)(v1053)), (int)((int)(v1054)));
+    if (allocate != (__int64)0) {
+        Help_1(v1069, allocate, v1023, v1005);
     }
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1060);
-    a4 = (__int64)(v1009);
+    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(allocate);
+    arg2 = (__int64)(v1009);
     if (v1009 != (__int64)0) {
         v1070 = (__int64)(v1009);
         BSScript_Object_IncRef((__int64)(v1070));
@@ -158,13 +158,13 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 a0, int a1,
     v1084 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_GameVM));
     v1085 = (__int64)((__int64)&lframe);
     v1086 = (__int64)((__int64)&v_lh0);
-    v1087 = (__int64)((__int64)&a4);
+    v1087 = (__int64)((__int64)&arg2);
     GameVM_CallMemberFunctionLatent((__int64)(v1084), (__int64)(v1087), (__int64)(v1086), (__int64)(v1085), (int)((int)(v1006)));
-    v1101 = (__int64)((__int64)(a4));
+    v1101 = (__int64)((__int64)(arg2));
     if (v1101 != (__int64)0) {
         v1102 = (__int64)(v1101);
-        v1107 = (int)BSScript_Object_DecRef((__int64)(v1102));
-        if (v1107 == (unsigned int)0) {
+        decRef = (int)BSScript_Object_DecRef((__int64)(v1102));
+        if (decRef == (unsigned int)0) {
             v1116 = (__int64)(v1101);
             BSScript_Object_dtor((__int64)(v1116));
             if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
@@ -188,7 +188,7 @@ unsigned char GameScript_latentMem_ScriptObject_CallFunction(__int64 a0, int a1,
     v1178 = (__int64)((__int64)&v_lh0);
     BSFixedString_dtor((__int64)(v1178));
     v1192 = (__int64)(v1023);
-    v1197 = (unsigned char)BSScript_Variable_Cleanup((__int64)(v1192));
+    cleanup = (unsigned char)BSScript_Variable_Cleanup((__int64)(v1192));
     v1209 = (unsigned char)((unsigned char)1);
     return (unsigned char)(v1209);
 }
@@ -920,9 +920,9 @@ public:
 };
 
 // Logs an invalid stat registration and forwards the message.  src: reasoned name
-BSFixedString& BGSScriptObjectBindings_lambda_87513c01_operator_call(void** arg1, BSFixedString* out)
+BSFixedString& BGSScriptObjectBindings_lambda_87513c01_operator_call(void** self, BSFixedString* out)
 {
-    void* object = *arg1;
+    void* object = *self;
 
     FixedString text;
     text.ptr = 0;
@@ -1145,7 +1145,7 @@ void MemoryManager_Deallocate(void* report, void* object, int flags);
 
 // Resolve an object through the global table; release it and report a
 // diagnostic when the resolved object is no longer valid.
-void GameScript_mem_ScriptObject_RemoveInventoryEventFilter(void* arg1, void* arg2, void* object, void* arg4)
+void GameScript_mem_ScriptObject_RemoveInventoryEventFilter(void* apVM, void* auiStackID, void* object, void* arg4)
 {
     void* found = object;
     void** slot = &found;
@@ -3162,11 +3162,11 @@ namespace ns_BSAutoLock_BSScript_Array_BSAutoLockDefaultPolicy_ctor {
 void BSSpinLock_Lock(char*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSAutoLock_BSScript_Array_BSAutoLockDefaultPolicy_ctor(char* p0, char* p1)
+char* BSAutoLock_BSScript_Array_BSAutoLockDefaultPolicy_ctor(char* self, char* arLock)
 {
-    *reinterpret_cast<char**>(p0) = p1;
-    BSSpinLock_Lock((p1 + 0x10), 0);
-    return p0;
+    *reinterpret_cast<char**>(self) = arLock;
+    BSSpinLock_Lock((arLock + 0x10), 0);
+    return self;
 }
 }   // namespace ns_BSAutoLock_BSScript_Array_BSAutoLockDefaultPolicy_ctor
 
@@ -4320,11 +4320,11 @@ namespace ns_GameScript_AnimCallbackMgr_AnimEvent_ctor_uint {
 void BSFixedString_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_AnimCallbackMgr_AnimEvent_ctor_uint(char* p0, uint32_t p1, void* p2)
+char* GameScript_AnimCallbackMgr_AnimEvent_ctor_uint(char* self, uint32_t auiFormID, void* asEventName)
 {
-    *reinterpret_cast<uint32_t*>(p0) = p1;
-    BSFixedString_ctor_2((p0 + 0x8), p2);
-    return p0;
+    *reinterpret_cast<uint32_t*>(self) = auiFormID;
+    BSFixedString_ctor_2((self + 0x8), asEventName);
+    return self;
 }
 }   // namespace ns_GameScript_AnimCallbackMgr_AnimEvent_ctor_uint
 
@@ -6422,12 +6422,12 @@ char* BSScript_Object_GetHandle(char*);
 extern char* BSScript_Object_pHandlePolicy;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool BSScript_Object_GetBoundToCObject(char* arg0)
+bool BSScript_Object_GetBoundToCObject(char* self)
 {
     char* value1 = BSScript_Object_pHandlePolicy;
     char* value2 = *reinterpret_cast<char**>(value1);
     char* result3 = (*reinterpret_cast<char* (***)(char*)>(value1))[6](value1);
-    char* result4 = BSScript_Object_GetHandle(arg0);
+    char* result4 = BSScript_Object_GetHandle(self);
     bool value5 = result4 != result3;
     return value5;
 }
@@ -6482,8 +6482,8 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_87513c01_GetErrorMsg(Cached
         v6.sLen = 0u;
 
         BSStringPool::Entry* pTypeName = *self->Functor;
-        BSStringPool::Entry* v5 = BSFixedString_QString(pTypeName);
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, "\"%s\" is not a valid stat, registration ignored", v5);
+        BSStringPool::Entry* string = BSFixedString_QString(pTypeName);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, "\"%s\" is not a valid stat, registration ignored", string);
 
         if (v6.pString != nullptr)
             pString = v6.pString;
@@ -7580,7 +7580,7 @@ extern "C" void atexit_atonexit(void*);
 extern "C" void BSFixedString_ctor_char(TextValue*, const char*);
 uint64_t BSScript_NativeFunction2_StubHandler_CallStub_Object_int(void* arg2, void* value, Object* name, uint32_t extra, uint64_t arg3, uint32_t arg4, uint64_t arg5);
 
-uint64_t BSScript_NativeFunction2_MarshallAndDispatch_Object_int(Source* source, void* arg2, uint64_t arg3, uint32_t arg4, uint64_t arg5, Context* context)
+uint64_t BSScript_NativeFunction2_MarshallAndDispatch_Object_int(Source* source, void* arSelf, uint64_t arVM, uint32_t auiStackID, uint64_t arRetVal, Context* context)
 {
     uint32_t index = BSScript_Stack_GetPageForFrame(context->target, reinterpret_cast<LocalContext*>(context));
     Object* name;
@@ -7609,7 +7609,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_Object_int(Source* source,
         extra = 0;
     }
 
-    return BSScript_NativeFunction2_StubHandler_CallStub_Object_int(arg2, source->value, name, extra, arg3, arg4, arg5);
+    return BSScript_NativeFunction2_StubHandler_CallStub_Object_int(arSelf, source->value, name, extra, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_int
 
@@ -7981,7 +7981,7 @@ void atexit_atonexit(char* target);
 int BSScript_NativeFunction2_StubHandler_CallStub_Object_BSFixedString_0(void* a1, void* a2, void* a3, BSFixedString* a4, void* a5, uint32_t a6, void* a7);
 }
 
-int BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString(Context* ctx, void* arg2, void* arg3, uint32_t arg4, void* arg5, Data* data)
+int BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString(Context* ctx, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, Data* data)
 {
     uint32_t index = BSScript_Stack_GetPageForFrame(data->unk00, data);
 
@@ -8008,7 +8008,7 @@ int BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString(Context* c
         }
     }
 
-    return BSScript_NativeFunction2_StubHandler_CallStub_Object_BSFixedString_0(arg2, ctx->unk50, first, second, arg3, arg4, arg5);
+    return BSScript_NativeFunction2_StubHandler_CallStub_Object_BSFixedString_0(arSelf, ctx->unk50, first, second, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_Object_BSFixedString_BGSScriptObjectBindings_2
 
@@ -9121,11 +9121,11 @@ namespace ns_std_Func_impl_Do_call_lambda_0b964dbe {
 void BSScript_ArrayWrapper_GetArrayCopy(char*, void*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint8_t std_Func_impl_Do_call_lambda_0b964dbe(char* p0, void* p1)
+uint8_t std_Func_impl_Do_call_lambda_0b964dbe(char* self, void* _V0)
 {
-    char* v1 = *reinterpret_cast<char**>((p0 + 0x10));
-    char* v2 = *reinterpret_cast<char**>((p0 + 0x8));
-    BSScript_ArrayWrapper_GetArrayCopy(v2, p1, v1);
+    char* v1 = *reinterpret_cast<char**>((self + 0x10));
+    char* v2 = *reinterpret_cast<char**>((self + 0x8));
+    BSScript_ArrayWrapper_GetArrayCopy(v2, _V0, v1);
     return 1;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0b964dbe
@@ -9135,11 +9135,11 @@ namespace ns_std_Func_impl_Do_call_lambda_6b0764d4 {
 void BSScript_ArrayWrapper_GetArrayCopy(char*, void*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint8_t std_Func_impl_Do_call_lambda_6b0764d4(char* p0, void* p1)
+uint8_t std_Func_impl_Do_call_lambda_6b0764d4(char* self, void* _V0)
 {
-    char* v1 = *reinterpret_cast<char**>((p0 + 0x10));
-    char* v2 = *reinterpret_cast<char**>((p0 + 0x8));
-    BSScript_ArrayWrapper_GetArrayCopy(v2, p1, v1);
+    char* v1 = *reinterpret_cast<char**>((self + 0x10));
+    char* v2 = *reinterpret_cast<char**>((self + 0x8));
+    BSScript_ArrayWrapper_GetArrayCopy(v2, _V0, v1);
     return 1;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_6b0764d4

@@ -1037,25 +1037,25 @@ uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-uint64_t GatherKeysFunctor_ctor(uint64_t arg1)
+uint64_t GatherKeysFunctor_ctor(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x18) - 0x8) = 0;
-    BSTArrayBase_ctor((arg1 + 0x18));
+    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
+    BSTArrayBase_ctor((self + 0x18));
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    localState1.value2 = arg1;
-    BSTArrayBase_InitialReserve(arg1 + 0x18, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(8) - 0x6), 8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x28) = 0;
+    localState1.value2 = self;
+    BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(8) - 0x6), 8);
+    *reinterpret_cast<uint8_t*>(self + 0x28) = 0;
     const uint64_t callResult3 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(callResult3 + 0x40);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value10;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = value10;
+    return self;
 }
 }   // namespace ns_GatherKeysFunctor_ctor
 

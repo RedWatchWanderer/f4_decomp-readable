@@ -715,7 +715,7 @@ struct CoverPath {
     uint16_t count92;
 };
 
-void BSPSysArrayEmitter_GetAPoint(CoverPath* self, float* out, void* arg3)
+void BSPSysArrayEmitter_GetAPoint(CoverPath* self, float* out, void* arVel)
 {
     uint32_t count = self->count92;
     void* item;
@@ -730,7 +730,7 @@ void BSPSysArrayEmitter_GetAPoint(CoverPath* self, float* out, void* arg3)
     }
 
     if (self->unk78 != 0) {
-        BSPSysArrayEmitter_GetPointFromObject(self, item, out, arg3);
+        BSPSysArrayEmitter_GetPointFromObject(self, item, out, arVel);
     } else {
         out[0] = NiPoint3_ZERO;
         out[1] = NiPoint3_ZERO_y;
@@ -850,12 +850,12 @@ uint64_t NiPSysModifier_dtor(uint64_t);
 
 extern unsigned char NiTArray_vftable_NiPointer_NiAVObject[];
 
-uint64_t BSPSysArrayEmitter_dtor(uint64_t arg1)
+uint64_t BSPSysArrayEmitter_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiPointer_NiAVObject);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x88);
+    *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiPointer_NiAVObject);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x88);
     NiFree_NiMemoryDefines(value2);
-    return NiPSysModifier_dtor(arg1);
+    return NiPSysModifier_dtor(self);
 }
 }   // namespace ns_BSPSysArrayEmitter_dtor
 

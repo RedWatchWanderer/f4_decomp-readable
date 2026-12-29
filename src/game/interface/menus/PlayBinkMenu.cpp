@@ -23,14 +23,14 @@ extern char PlayBinkMenu_vftable_BSInputEventUser[];
 extern char PlayBinkMenu_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PlayBinkMenu_dtor(char* arg0)
+void PlayBinkMenu_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0xF8)) = PlayBinkMenu_vftable_SWFToCodeFunctionHandler;
-    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0xE8)) = PlayBinkMenu_vftable_BSInputEventUser;
-    *reinterpret_cast<char**>(((arg0 + 0xF8) - 0x18)) = PlayBinkMenu_vftable;
-    BSFixedString_dtor((arg0 + 0xF8));
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = BSTEventSink_BinkMovieStoppedPlayingEvent_vftable;
-    GameMenuBase_dtor(arg0);
+    *reinterpret_cast<char**>(((self + 0xF8) - 0xF8)) = PlayBinkMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>(((self + 0xF8) - 0xE8)) = PlayBinkMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>(((self + 0xF8) - 0x18)) = PlayBinkMenu_vftable;
+    BSFixedString_dtor((self + 0xF8));
+    *reinterpret_cast<char**>((self + 0xE0)) = BSTEventSink_BinkMovieStoppedPlayingEvent_vftable;
+    GameMenuBase_dtor(self);
 }
 }   // namespace ns_PlayBinkMenu_dtor
 
@@ -144,9 +144,9 @@ uint64_t SendUIMessage_SetImmediateWhiteFullFade();
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
-uint32_t PlayBinkMenu_ProcessEvent(uint64_t arg1)
+uint32_t PlayBinkMenu_ProcessEvent(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     if ((static_cast<uint8_t>((value1 >> 4)) & 1) == 0) {
         const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const uint64_t callResult1 = InterfaceStrings_QPlayBinkMenu();
@@ -220,10 +220,10 @@ bool GetSuffixForLanguage(int apArg1, void* apArg2)
 // @f4 0x140ba1980
 namespace ns_nsPlayBinkMenu_GetInitDataFromMessage {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* nsPlayBinkMenu_GetInitDataFromMessage(char* arg0)
+char* nsPlayBinkMenu_GetInitDataFromMessage(char* arMessage)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[1](arg0);
+    char* value1 = *reinterpret_cast<char**>(arMessage);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[1](arMessage);
     return (result2 + 0x18);
 }
 }   // namespace ns_nsPlayBinkMenu_GetInitDataFromMessage

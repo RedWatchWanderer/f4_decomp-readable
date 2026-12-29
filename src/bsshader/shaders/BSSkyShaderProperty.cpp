@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "shared/FixedString.h"
+#include "fields/BSSkyShaderProperty.h"
 
 // @f4 0x14287beb0
 namespace ns_BSSkyShaderProperty_CreateClone {
@@ -73,9 +74,9 @@ int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 obj2)
         cursor = cursor + 8;
         count = count - 1;
     } while (count != 0);
-    *(int*)((char*)obj2 + 0xa0) = (unsigned int)*(int*)((char*)obj + 0xa0);
-    unsigned int result = *(int*)((char*)obj + 0xa8);
-    *(int*)((char*)obj2 + 0xa8) = result;
+    *(int *)&((fields::BSSkyShaderProperty *)obj2)->fBlendValue = (unsigned int)*(int *)&((fields::BSSkyShaderProperty *)obj)->fBlendValue;
+    unsigned int result = ((fields::BSSkyShaderProperty *)obj)->SkyObjectType;
+    ((fields::BSSkyShaderProperty *)obj2)->SkyObjectType = result;
     return result;
 }
 }   // namespace ns_BSSkyShaderProperty_CopyMembers

@@ -91,9 +91,9 @@ public:
     virtual void vf05();
     virtual void vf06();
     virtual void vf07();
-    virtual void InitItem();
+    virtual void vf08();
     virtual void vf09();
-    virtual void Load();
+    virtual void vf10();
     virtual const BSFixedString& GetTypeName() const;
 };
 

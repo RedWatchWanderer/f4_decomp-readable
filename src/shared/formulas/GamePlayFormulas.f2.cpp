@@ -117,17 +117,17 @@ extern "C" float GamePlayFormulas_GetExperienceReward(int a, int b, float c)
             xmm8 = p->unk08;
         }
     }
-    void* r1 = BSTSingletonImplicit_ActorValue_QInstance();
+    void* instance = BSTSingletonImplicit_ActorValue_QInstance();
     float xmm6 = real_3f800000;
-    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r1) + 0xd0);
-    void* r2 = BSTSingletonImplicit_ActorValue_QInstance();
-    if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r2) + 0xd8)) {
+    void* rbx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance) + 0xd0);
+    void* instance2 = BSTSingletonImplicit_ActorValue_QInstance();
+    if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance2) + 0xd8)) {
         Cls* p = *reinterpret_cast<Cls**>(
             lambda_1472f570_operator_call_helper + static_cast<int64_t>(b) * 8 + 0x3729f50);
         xmm6 = p->unk08;
     } else {
-        void* r3 = BSTSingletonImplicit_ActorValue_QInstance();
-        if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r3) + 0xd0)) {
+        void* instance3 = BSTSingletonImplicit_ActorValue_QInstance();
+        if (rbx == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(instance3) + 0xd0)) {
             Cls* p = *reinterpret_cast<Cls**>(
                 lambda_1472f570_operator_call_helper + static_cast<int64_t>(b) * 8 + 0x3729f88);
             xmm6 = p->unk08;
@@ -155,9 +155,9 @@ extern "C" Item8* pDiffMultEffectDuration[];
 // src: PC_PDB_2019 0x140664d40
 void target(int32_t idx, bool inv, float* out1, float* out2) {
     float one = real_3f800000;
-    float v1 = pDiffMultEffectMagnitude[idx]->val8;
-    *out1 = (inv && v1 != 0.0f) ? (one / v1) : v1;
-    float v2 = pDiffMultEffectDuration[idx]->val8;
-    *out2 = (inv && v2 != 0.0f) ? (one / v2) : v2;
+    float val82 = pDiffMultEffectMagnitude[idx]->val8;
+    *out1 = (inv && val82 != 0.0f) ? (one / val82) : val82;
+    float val83 = pDiffMultEffectDuration[idx]->val8;
+    *out2 = (inv && val83 != 0.0f) ? (one / val83) : val83;
 }
 }   // namespace ns_GamePlayFormulas_GetDifficultyEffectMultipliers

@@ -682,12 +682,12 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&arPoint;
     int64_t *v1;
-    uint8_t *v2;
+    uint8_t *movementControllerNPC;
     int64_t *v3;
 
     if (*(uint8_t **)(self + 8) != (uint8_t *)0x0) {
-        v2 = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
-        v1 = *(int64_t **)v2;
+        movementControllerNPC = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
+        v1 = *(int64_t **)movementControllerNPC;
         if (v1 != (int64_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v1 + 1));
             if (v1 > 0) {
@@ -732,14 +732,14 @@ bool ActorMover::HasLookAtTarget() const
 {
     uint8_t *self = (uint8_t *)this;
     int64_t *v1;
-    uint8_t *v2;
+    uint8_t *movementControllerNPC;
     int64_t *v3;
     int *v4;
     bool v5;
 
     v5 = false;
-    v2 = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
-    v1 = *(int64_t **)v2;
+    movementControllerNPC = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
+    v1 = *(int64_t **)movementControllerNPC;
     if (v1 != (int64_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(v1 + 1));
         if (v1 > 0) {
@@ -779,11 +779,11 @@ void ActorMover::ClearLookAtTarget()
 {
     uint8_t *self = (uint8_t *)this;
     int64_t *v1;
-    uint8_t *v2;
+    uint8_t *movementControllerNPC;
     int64_t *v3;
 
-    v2 = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
-    v1 = *(int64_t **)v2;
+    movementControllerNPC = Actor_QMovementControllerNPC(*(uint8_t **)(self + 8));
+    v1 = *(int64_t **)movementControllerNPC;
     if (v1 != (int64_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(v1 + 1));
         if (v1 > 0) {

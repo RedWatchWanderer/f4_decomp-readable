@@ -582,12 +582,12 @@ namespace ns_BGSAttachParentArray_lambda_930cf47e_operator_call {
 struct H_47a20 { void* f0; void* f8; };
 extern "C" uint32_t BGSAttachParentArray_GetParentGroupNumber(void*, void*);
 extern "C" void BGSAttachParentArray_SetParentGroupNumber(void*, void*, uint32_t);
-int BGSAttachParentArray_lambda_930cf47e_operator_call(H_47a20* self, void* a2)
+int BGSAttachParentArray_lambda_930cf47e_operator_call(H_47a20* self, void* apKeyword)
 {
     void** p = (void**)self->f0;
-    uint32_t r = BGSAttachParentArray_GetParentGroupNumber(*p, a2);
+    uint32_t r = BGSAttachParentArray_GetParentGroupNumber(*p, apKeyword);
     if (r)
-        BGSAttachParentArray_SetParentGroupNumber(self->f8, a2, r);
+        BGSAttachParentArray_SetParentGroupNumber(self->f8, apKeyword, r);
     return 1;
 }
 }   // namespace ns_BGSAttachParentArray_lambda_930cf47e_operator_call
@@ -718,10 +718,10 @@ uint32_t BSCRC32_CRC_BGSAttachParentArray(uint64_t* value, uint32_t seed)
 // @f4 0x140047c50
 namespace ns_BSCRC32_CRC_BGSAttachParentArray_BSIntToType {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t*, void*, uint32_t);
-uint32_t BSCRC32_CRC_BGSAttachParentArray_BSIntToType(void** a1, uint32_t a2, uint32_t a3)
+uint32_t BSCRC32_CRC_BGSAttachParentArray_BSIntToType(void** aData, uint32_t aInitialValue, uint32_t a3)
 {
     uint32_t out;
-    BSCRC32_GenerateCRC_uint64(&out, *a1, a2);
+    BSCRC32_GenerateCRC_uint64(&out, *aData, aInitialValue);
     return out;
 }
 }   // namespace ns_BSCRC32_CRC_BGSAttachParentArray_BSIntToType

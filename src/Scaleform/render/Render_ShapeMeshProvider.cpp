@@ -774,14 +774,14 @@ struct Object
 bool Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase(Object* object);
 bool Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase(Object* object, void* arg, float a, float b, uint64_t p1, uint64_t p2);
 
-bool Scaleform_Render_HitTestFillAndStrokes_Scaleform_Render_TransformerBase(Object* object, void* arg, float a, float b, uint64_t p1, uint64_t p2)
+bool Scaleform_Render_HitTestFillAndStrokes_Scaleform_Render_TransformerBase(Object* object, void* arg, float a, float b, uint64_t gen, uint64_t tol)
 {
     if (Scaleform_Render_HitTestFill_Scaleform_Render_TransformerBase(object))
         return true;
 
     if (object->unk18() != 0) {
         object->unk38();
-        return Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase(object, arg, a, b, p1, p2);
+        return Scaleform_Render_HitTestShapeStrokes_Scaleform_Render_TransformerBase(object, arg, a, b, gen, tol);
     }
 
     return false;
@@ -4308,13 +4308,13 @@ void Scaleform_Render_ShapeMeshProvider_GetStrokeStyleCount(Object* apArg1)
 
 // @f4 0x1421d80d0
 namespace ns_Scaleform_Render_ShapeMeshProvider_GetStyleByFillIdx {
-uint32_t Scaleform_Render_ShapeMeshProvider_GetStyleByFillIdx(int64_t argument1,uint64_t argument2,int argument3)
+uint32_t Scaleform_Render_ShapeMeshProvider_GetStyleByFillIdx(int64_t self,uint64_t drawLayer,int fillIdx)
 {
   return *(uint32_t *)
-          (*(int64_t *)(argument1 + 0x40) +
+          (*(int64_t *)(self + 0x40) +
           (uint64_t)
-          (uint32_t)(*(int *)(*(int64_t *)(argument1 + 0x28) + 4 + (argument2 & 0xffffffff) * 0x14) +
-                argument3) * 4);
+          (uint32_t)(*(int *)(*(int64_t *)(self + 0x28) + 4 + (drawLayer & 0xffffffff) * 0x14) +
+                fillIdx) * 4);
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetStyleByFillIdx
 
@@ -4378,10 +4378,10 @@ const StrokeSorter::VertexType& StrokeSorter::GetVertex(unsigned int pathIdx,
 
 // @f4 0x1421d8140
 namespace ns_Scaleform_Render_VertexPath_GetVertex {
-int64_t Scaleform_Render_VertexPath_GetVertex(int64_t argument1,uint32_t argument2)
+int64_t Scaleform_Render_VertexPath_GetVertex(int64_t self,uint32_t idx)
 {
-  return *(int64_t *)(*(int64_t *)(argument1 + 0x28) + (uint64_t)(argument2 >> 4) * 8) +
-         (uint64_t)(argument2 & 0xf) * 8;
+  return *(int64_t *)(*(int64_t *)(self + 0x28) + (uint64_t)(idx >> 4) * 8) +
+         (uint64_t)(idx & 0xf) * 8;
 }
 }   // namespace ns_Scaleform_Render_VertexPath_GetVertex
 
@@ -4415,10 +4415,10 @@ namespace Scaleform
 
 // @f4 0x1421d8170
 namespace ns_Scaleform_Render_StrokeSorter_GetVertexCount_uint {
-uint32_t Scaleform_Render_StrokeSorter_GetVertexCount_uint(int64_t argument1,uint32_t argument2)
+uint32_t Scaleform_Render_StrokeSorter_GetVertexCount_uint(int64_t self,uint32_t pathIdx)
 {
-  return *(uint32_t *)(*(int64_t *)(*(int64_t *)(argument1 + 0xc0) + (uint64_t)(argument2 >> 4) * 8) + 4
-                  + (uint64_t)(argument2 & 0xf) * 8) & 0xfffffff;
+  return *(uint32_t *)(*(int64_t *)(*(int64_t *)(self + 0xc0) + (uint64_t)(pathIdx >> 4) * 8) + 4
+                  + (uint64_t)(pathIdx & 0xf) * 8) & 0xfffffff;
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_GetVertexCount_uint
 
@@ -7491,17 +7491,17 @@ void Scaleform_Render_TransformerWrapper_Transform_Scale9GridInfo(Object* apArg1
 
 // @f4 0x1421da560
 namespace ns_Scaleform_Render_TransformerWrapper_Transform_Matrix2x4 {
-void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(int64_t argument1,float *argument2,float *argument3)
+void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(int64_t self,float *x,float *y)
 {
   float value1;
   float value2;
   float *value3;
 
-  value3 = *(float **)(argument1 + 8);
-  value1 = *argument2;
-  value2 = *argument3;
-  *argument2 = value2 * value3[1] + value1 * *value3 + value3[3];
-  *argument3 = value2 * value3[5] + value1 * value3[4] + value3[7];
+  value3 = *(float **)(self + 8);
+  value1 = *x;
+  value2 = *y;
+  *x = value2 * value3[1] + value1 * *value3 + value3[3];
+  *y = value2 * value3[5] + value1 * value3[4] + value3[7];
   return;
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_Transform_Matrix2x4

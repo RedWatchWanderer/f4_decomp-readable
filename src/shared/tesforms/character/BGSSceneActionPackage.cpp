@@ -283,13 +283,13 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BGSSceneActionPackage_EndAction(uint64_t arg1)
+uint64_t BGSSceneActionPackage_EndAction(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14059bf50_c*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface14059bf50_c*>(self)->Invoke();
     if (static_cast<uint8_t>(callResult1) != 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x14) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x14) | 2);
+    *reinterpret_cast<uint8_t*>(self + 0x14) = (*reinterpret_cast<const uint8_t*>(self + 0x14) | 2);
     return callResult1;
 }
 }   // namespace ns_BGSSceneActionPackage_EndAction

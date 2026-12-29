@@ -447,7 +447,7 @@ void PipboyArray::AddElement(PipboyValue* value) {
             Entry* entry = bucket;
             do {
                 if (entry->key == key) {
-                    goto done;
+                    return SetDirty();
                 }
                 entry = entry->next;
             } while (entry != ids.end);
@@ -474,7 +474,6 @@ void PipboyArray::AddElement(PipboyValue* value) {
         }
         ids.Rehash();
     }
-done:
     return SetDirty();
 }
 }   // namespace ns_PipboyArray_AddElement

@@ -46,6 +46,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSLocalizedString.h"
 #include "shared/Form.h"
+#include "fields/TESObjectACTI.h"
 
 // @f4 0x1403278f0
 namespace ns_TESObjectACTI_lambda_3917b636_operator_call {
@@ -809,7 +810,7 @@ void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
 
 void* TESObjectACTI_GetConditions(uint8_t* self)
 {
-    uint32_t key = *(uint32_t*)(self + 0x14);
+    uint32_t key = ((fields::TESObjectACTI *)self)->iFormID;
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     void* value = 0;
@@ -1721,10 +1722,10 @@ unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, unsigned char a
 	return 3;
 	}
 	}
-	unsigned char r1 = TESObjectACTI_GetCanInteract(apArg1, auiArg3);
-	if (!(unsigned char)r1)
+	unsigned char canInteract = TESObjectACTI_GetCanInteract(apArg1, auiArg3);
+	if (!(unsigned char)canInteract)
 	{
-	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->u300, apArg1, 4, 0x14, pPlayer_2, 0, (unsigned char)r1, (unsigned char)r1, 1, (unsigned char)r1);
+	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->u300, apArg1, 4, 0x14, pPlayer_2, 0, (unsigned char)canInteract, (unsigned char)canInteract, 1, (unsigned char)canInteract);
 	AIProcess_SetDoingCommand(apArg1->u300, 0);
 	return 2;
 	}
@@ -1934,9 +1935,9 @@ extern HashTable0 RadioReceiverDataMap;
 
 void TESObjectACTI_QReceiverData(Object* apThis, Value2* apArg1)
 {
-	unsigned int v0 = apThis->u14;
+	unsigned int u142 = apThis->u14;
 	Value2* hv0;
-	bool r0 = Get(RadioReceiverDataMap, v0, hv0);
+	bool r0 = Get(RadioReceiverDataMap, u142, hv0);
 	if (r0)
 		*apArg1 = *hv0;
 }
@@ -2250,9 +2251,9 @@ extern HashTable0 RadioReceiverDataMap;
 
 unsigned char TESObjectACTI_GetRadioDoesntPlayStatic(Object* apThis)
 {
-	unsigned int v0 = apThis->u14;
+	unsigned int u142 = apThis->u14;
 	Value1* hv0;
-	bool r0 = Get(RadioReceiverDataMap, v0, hv0);
+	bool r0 = Get(RadioReceiverDataMap, u142, hv0);
 	if (r0)
 	{
 	return (unsigned char)hv0->u11;
@@ -2342,9 +2343,9 @@ extern HashTable0 RadioReceiverDataMap;
 
 unsigned __int64 TESObjectACTI_QRadioOutputOverride(Object* apThis)
 {
-	unsigned int v0 = apThis->u14;
+	unsigned int u142 = apThis->u14;
 	Value1* hv0;
-	bool r0 = Get(RadioReceiverDataMap, v0, hv0);
+	bool r0 = Get(RadioReceiverDataMap, u142, hv0);
 	if (r0)
 	{
 	return hv0->u0;
@@ -4315,11 +4316,11 @@ uint64_t IFormFactory_dtor(uint64_t);
 
 extern unsigned char ConcreteFormFactory_TESObjectACTI_27_vftable[];
 
-uint64_t ConcreteObjectFormFactory_TESObjectACTI_27_0_3_dtor(uint64_t arg1)
+uint64_t ConcreteObjectFormFactory_TESObjectACTI_27_0_3_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_TESObjectACTI_27_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_TESObjectACTI_27_vftable);
     IFormFactory_UnregisterFormFactory(0x1b);
-    return IFormFactory_dtor(arg1);
+    return IFormFactory_dtor(self);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectACTI_27_0_3_dtor
 
@@ -4331,9 +4332,9 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESWaterForm_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t TESForm_DefaultFormIDResolver_TESWaterForm_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t TESForm_DefaultFormIDResolver_TESWaterForm_operator_call(uint64_t self, uint64_t auiID)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiID);
     const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESWaterForm_RTTI_Type_Descriptor), 0);
     return callResult2;
@@ -5005,13 +5006,13 @@ void* UintBGSLocalizedStringEntryAllocator::BSTScatterTableHeapAllocator_Allocat
 namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BGSLocalizedString {
 uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
-void BSTScatterTableKernel_ConstructEntry_uint_BGSLocalizedString(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_uint_BGSLocalizedString(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(arg1 == 0)) {
-        const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arg3);
-        *reinterpret_cast<uint32_t*>(arg1) = value151;
-        BSFixedStringCS_ctor_2((arg1 + 8), arg4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
+    if (!(apEntry == 0)) {
+        const uint32_t value151 = *reinterpret_cast<const uint32_t*>(aKey);
+        *reinterpret_cast<uint32_t*>(apEntry) = value151;
+        BSFixedStringCS_ctor_2((apEntry + 8), aValue);
+        *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BGSLocalizedString

@@ -11,6 +11,7 @@
 #include "shared/FixedString.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
+#include "fields/HUDMarkerData.h"
 
 // @f4 0x140a385e0
 namespace ns_HUDMarkerData_lambda_3917b636_operator_call {
@@ -471,12 +472,12 @@ extern float fQuestMarkerMaxPercentSize_uValue_str;
 extern float fQuestMarkerFullSizeDistance_uValue_str;
 extern float fQuestMarkerMinSizeDistance_uValue_str;
 
-float HUDMarkerData_CalculateQuestMarkerDisplayScale(int64_t argument1)
+float HUDMarkerData_CalculateQuestMarkerDisplayScale(int64_t self)
 {
   float value1;
   float value2;
 
-  value2 = ((*(float *)(argument1 + 0x20) - fQuestMarkerFullSizeDistance_uValue_str) / (fQuestMarkerMinSizeDistance_uValue_str - fQuestMarkerFullSizeDistance_uValue_str)) *
+  value2 = ((((fields::HUDMarkerData *)self)->fMarkerDisplayDistance - fQuestMarkerFullSizeDistance_uValue_str) / (fQuestMarkerMinSizeDistance_uValue_str - fQuestMarkerFullSizeDistance_uValue_str)) *
           (fQuestMarkerMinPercentSize_uValue_str - fQuestMarkerMaxPercentSize_uValue_str) + fQuestMarkerMaxPercentSize_uValue_str;
   if (fQuestMarkerMaxPercentSize_uValue_str < value2) {
     return fQuestMarkerMaxPercentSize_uValue_str;

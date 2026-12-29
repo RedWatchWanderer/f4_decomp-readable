@@ -114,8 +114,8 @@ void NiBSPNode_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u140 = apThis->u140;
 	apArg1->u144 = apThis->u144;
 	apArg1->u148 = apThis->u148;
-	unsigned int v0 = apThis->u14c;
-	apArg1->u14c = v0;
+	unsigned int u14c2 = apThis->u14c;
+	apArg1->u14c = u14c2;
 }
 }   // namespace ns_NiBSPNode_CopyMembers
 

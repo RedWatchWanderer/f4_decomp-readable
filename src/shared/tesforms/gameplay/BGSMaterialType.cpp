@@ -1648,10 +1648,10 @@ struct Cap150 {
     uint32_t f04;           // +0x04 capacity
 };
 
-void* BSTScatterTableKernel_HashToEntry_BGSMaterialType(Cap150* p1, void* table, uint32_t key)
+void* BSTScatterTableKernel_HashToEntry_BGSMaterialType(Cap150* self, void* table, uint32_t key)
 {
     Elem150* t = (Elem150*)table;
-    return &t[(p1->f04 - 1) & key];
+    return &t[(self->f04 - 1) & key];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMaterialType
 

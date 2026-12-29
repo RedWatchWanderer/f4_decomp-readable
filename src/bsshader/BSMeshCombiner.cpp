@@ -946,16 +946,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_BSTriShape_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *pp;
     LocalA a;
     a.f8 = 0;
     int status = 0;
     LocalS s;
-    s.f0 = p5;
+    s.f0 = arPreviousValue;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_BSTriShape_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -2070,9 +2070,9 @@ struct Type3_0
 
 unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{

@@ -1488,11 +1488,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419f3d20
-void hkgpCgoInternal::getPlanes(int v0, int v1, hkArray<hkVector4f>& planes) const {
+void hkgpCgoInternal::getPlanes(int self, int v1, hkArray<hkVector4f>& planes) const {
     hkArray<CgoFace*> ring;
-    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(m_vertices[v0].m_ring, m_vertices[v1].m_ring, ring);
+    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(m_vertices[self].m_ring, m_vertices[v1].m_ring, ring);
     hkArray<int> pidx;
-    computeUnionOfSortedArray_int(m_vertices[v0].m_planes, m_vertices[v1].m_planes, pidx);
+    computeUnionOfSortedArray_int(m_vertices[self].m_planes, m_vertices[v1].m_planes, pidx);
     planes.clear();
     planes.reserve(ring.getSize() + pidx.getSize());
     for (int i = 0; i < ring.getSize(); ++i)

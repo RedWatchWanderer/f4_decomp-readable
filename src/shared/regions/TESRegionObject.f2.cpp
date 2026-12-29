@@ -119,13 +119,13 @@ extern "C" bool TESRegionObject_SetDensity(void* self, float value)
 namespace ns_TESRegionObject_SetMinimumZ {
 uint64_t TESRegionObject_ConstrainData();
 
-uint8_t TESRegionObject_SetMinimumZ(uint64_t arg1, float arg2)
+uint8_t TESRegionObject_SetMinimumZ(uint64_t self, float afMinimumZ)
 {
-    const float value41 = *reinterpret_cast<const float*>(arg1 + 0x1c);
-    if (!(arg2 == value41)) {
-        const float value101 = *reinterpret_cast<const float*>(arg1 + 0x20);
-        if (!(arg2 > value101)) {
-            *reinterpret_cast<float*>(arg1 + 0x1c) = arg2;
+    const float value41 = *reinterpret_cast<const float*>(self + 0x1c);
+    if (!(afMinimumZ == value41)) {
+        const float value101 = *reinterpret_cast<const float*>(self + 0x20);
+        if (!(afMinimumZ > value101)) {
+            *reinterpret_cast<float*>(self + 0x1c) = afMinimumZ;
             TESRegionObject_ConstrainData();
             return 1;
         } else {
@@ -141,13 +141,13 @@ uint8_t TESRegionObject_SetMinimumZ(uint64_t arg1, float arg2)
 namespace ns_TESRegionObject_SetMaximumZ {
 uint64_t TESRegionObject_ConstrainData();
 
-uint8_t TESRegionObject_SetMaximumZ(uint64_t arg1, float arg2)
+uint8_t TESRegionObject_SetMaximumZ(uint64_t self, float afMaximumZ)
 {
-    const float value41 = *reinterpret_cast<const float*>(arg1 + 0x20);
-    if (!(arg2 == value41)) {
-        const float value101 = *reinterpret_cast<const float*>(arg1 + 0x1c);
-        if (!(arg2 < value101)) {
-            *reinterpret_cast<float*>(arg1 + 0x20) = arg2;
+    const float value41 = *reinterpret_cast<const float*>(self + 0x20);
+    if (!(afMaximumZ == value41)) {
+        const float value101 = *reinterpret_cast<const float*>(self + 0x1c);
+        if (!(afMaximumZ < value101)) {
+            *reinterpret_cast<float*>(self + 0x20) = afMaximumZ;
             TESRegionObject_ConstrainData();
             return 1;
         } else {

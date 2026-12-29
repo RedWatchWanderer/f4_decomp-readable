@@ -237,7 +237,7 @@ extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatil
 
 // @f4 0x141d35a40
 namespace ns_BSGraphics_Renderer_IsFormatSRGB {
-uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t argument1)
+uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t auiFormat)
 
 {
 
@@ -245,7 +245,7 @@ uint8_t BSGraphics_Renderer_IsFormatSRGB(uint32_t argument1)
 
   value1 = 0;
 
-  switch(argument1) {
+  switch(auiFormat) {
 
   case 0x1d:
 

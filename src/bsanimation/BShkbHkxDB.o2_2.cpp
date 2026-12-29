@@ -188,13 +188,13 @@ struct Object {
     void* list;
 };
 
-void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(Object* self, void** arg2, void* arg3)
+void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(Object* self, void** aKey, void* aValue)
 {
     uint32_t scratch;
-    BSCRC32_GenerateCRC_uint64(&scratch, *arg2, false);
+    BSCRC32_GenerateCRC_uint64(&scratch, *aKey, false);
     uint32_t value = scratch;
     uint8_t out;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->list, value, arg2, arg3, &out))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->list, value, aKey, aValue, &out))
         BSTScatterTableBase_Rehash_BSAnimationDBData(self);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2
@@ -479,20 +479,20 @@ public:
     virtual uint64_t Invoke(uint64_t, int64_t, uint64_t) = 0;
 };
 
-uint64_t BShkbHkxDB_StreamAdaptor_read(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BShkbHkxDB_StreamAdaptor_read(uint64_t self, uint64_t apBuf, uint64_t aiBytes)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xc);
     if (!((value2 & 1) != 0)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_1e*>(value1)->Invoke(arg2, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3))), reinterpret_cast<uintptr_t>(&outputValue1));
+        reinterpret_cast<DispatchInterface_1e*>(value1)->Invoke(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))), reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value5 = outputValue1;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x18) + value5);
+        *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + value5);
         return value5;
     }
     const uint64_t value3 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x18) + value3);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + value3);
     return value3;
 }
 }   // namespace ns_BShkbHkxDB_StreamAdaptor_read

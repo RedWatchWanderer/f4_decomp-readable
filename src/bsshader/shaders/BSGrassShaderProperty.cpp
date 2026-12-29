@@ -29,8 +29,8 @@ void BSGrassShaderProperty_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	BSLightingShaderProperty_CopyMembers();
 	apArg1->uf0 = apThis->uf0;
-	unsigned int v0 = apThis->uf4;
-	apArg1->uf4 = v0;
+	unsigned int uf42 = apThis->uf4;
+	apArg1->uf4 = uf42;
 }
 }   // namespace ns_BSGrassShaderProperty_CopyMembers
 

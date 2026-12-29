@@ -12,16 +12,16 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkString_memSet(uint64_t, uint64_t, uint64_t);
 
-uint64_t * hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint64_t *argument1)
+uint64_t * hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint64_t *self)
 {
   uint64_t value1;
 
   value1 = ((Callback2R)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 8)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(0x180));
-  *argument1 = value1;
+  *self = value1;
   hkString_memSet((uint64_t)(value1), (uint64_t)(0xff), (uint64_t)(0x180));
-  *(uint32_t *)(argument1 + 1) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0xc) = 0xf;
-  return argument1;
+  *(uint32_t *)(self + 1) = 0;
+  *(uint32_t *)((int64_t)self + 0xc) = 0xf;
+  return self;
 }
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor
 
@@ -591,10 +591,10 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t value1;
+  uint64_t findKey;
 
-  value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1));
+  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_hasKey

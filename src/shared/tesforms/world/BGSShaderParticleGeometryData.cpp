@@ -575,21 +575,21 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-float BGSShaderParticleGeometryData_GetWindVector(float arg1, float arg2, uint64_t arg3)
+float BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float afWindAngle, uint64_t arWindVectorOut)
 {
     const float value61 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arg3) = value61;
+    *reinterpret_cast<float*>(arWindVectorOut) = value61;
     const float value291 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>(arg3 + 0x4) = value291;
+    *reinterpret_cast<float*>(arWindVectorOut + 0x4) = value291;
     const float value551 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>(arg3 + 0x8) = value551;
-    const float callResult691 = cosf_2(arg2, arg2, value551, value291);
-    *reinterpret_cast<float*>(arg3) = (callResult691 * arg1);
-    const float callResult851 = sinf_2(arg2);
-    const float value991 = *reinterpret_cast<const float*>(arg3 + 0x8);
-    *reinterpret_cast<float*>(arg3 + 0x4) = (callResult851 * arg1);
-    *reinterpret_cast<float*>(arg3 + 0x8) = (arg1 * value991);
-    return (callResult851 * arg1);
+    *reinterpret_cast<float*>(arWindVectorOut + 0x8) = value551;
+    const float callResult691 = cosf_2(afWindAngle, afWindAngle, value551, value291);
+    *reinterpret_cast<float*>(arWindVectorOut) = (callResult691 * afWindMagnitude);
+    const float callResult851 = sinf_2(afWindAngle);
+    const float value991 = *reinterpret_cast<const float*>(arWindVectorOut + 0x8);
+    *reinterpret_cast<float*>(arWindVectorOut + 0x4) = (callResult851 * afWindMagnitude);
+    *reinterpret_cast<float*>(arWindVectorOut + 0x8) = (afWindMagnitude * value991);
+    return (callResult851 * afWindMagnitude);
 }
 }   // namespace ns_BGSShaderParticleGeometryData_GetWindVector
 
@@ -613,12 +613,12 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSShaderParticleGeometryData_59_vftable[];
 
-uint64_t ConcreteFormFactory_BGSShaderParticleGeometryData_59_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t ConcreteFormFactory_BGSShaderParticleGeometryData_59_ctor(uint64_t self, uint64_t apName)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSShaderParticleGeometryData_59_vftable);
-    IFormFactory_RegisterFormFactory(0x3b, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apName;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSShaderParticleGeometryData_59_vftable);
+    IFormFactory_RegisterFormFactory(0x3b, self);
+    return self;
 }
 }   // namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_ctor
 

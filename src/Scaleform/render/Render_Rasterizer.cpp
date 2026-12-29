@@ -648,8 +648,8 @@ unsigned __int64 Scaleform_Render_Rasterizer_setGamma(Object*, unsigned int, flo
 
 void Scaleform_Render_Rasterizer_SetGamma1(Object* apThis, float afArg1)
 {
-	unsigned __int64 r0 = Scaleform_Render_Rasterizer_setGamma(apThis, 0, afArg1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(apThis, 0, afArg1);
+	unsigned __int64 v0 = setGamma;
 	apThis->f34 = afArg1;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma1
@@ -668,8 +668,8 @@ unsigned __int64 Scaleform_Render_Rasterizer_setGamma(Object*, unsigned int, flo
 
 void Scaleform_Render_Rasterizer_SetGamma2(Object* apThis, float afArg1)
 {
-	unsigned __int64 r0 = Scaleform_Render_Rasterizer_setGamma(apThis, 1, afArg1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(apThis, 1, afArg1);
+	unsigned __int64 v0 = setGamma;
 	apThis->f38 = afArg1;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma2
@@ -1435,11 +1435,11 @@ public:
     int32_t     maxY;            // +0x2b4
 };
 
-void CellRasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, int32_t x2, int32_t y2)
+void CellRasterizer::Scaleform_Render_Rasterizer_line(int32_t self, int32_t y1, int32_t x2, int32_t y2)
 {
-    int32_t dx = x2 - x1;
+    int32_t dx = x2 - self;
     int32_t dy = y2 - y1;
-    int32_t ex1 = x1 >> 8;
+    int32_t ex1 = self >> 8;
     int32_t ey1 = y1 >> 8;
     int32_t ex2 = x2 >> 8;
     int32_t ey2 = y2 >> 8;
@@ -1474,14 +1474,14 @@ void CellRasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, in
     }
 
     if (ey1 == ey2) {
-        Scaleform_Render_Rasterizer_horLine(ey1, x1, fy1, x2, fy2);
+        Scaleform_Render_Rasterizer_horLine(ey1, self, fy1, x2, fy2);
         return;
     }
 
     incr = 1;
     if (dx == 0) {
-        int32_t ex = x1 >> 8;
-        int32_t two_fx = (x1 - (ex << 8)) << 1;
+        int32_t ex = self >> 8;
+        int32_t two_fx = (self - (ex << 8)) << 1;
         int32_t area;
 
         first = 0x100;
@@ -1543,8 +1543,8 @@ void CellRasterizer::Scaleform_Render_Rasterizer_line(int32_t x1, int32_t y1, in
         mod += dy;
     }
 
-    int32_t x_from = x1 + delta;
-    Scaleform_Render_Rasterizer_horLine(ey1, x1, fy1, x_from, first);
+    int32_t x_from = self + delta;
+    Scaleform_Render_Rasterizer_horLine(ey1, self, fy1, x_from, first);
 
     ey1 += incr;
     if ((current.x - (x_from >> 8)) | (current.y - ey1)) {

@@ -203,9 +203,8 @@ float CombatCoverSegment_CalculateDistance(FloatRange* self, float value)
     if (value > self->m_fMax)
         return value - self->m_fMax;
     if (!(value >= self->m_fMin))
-        goto neg;
+        return self->m_fMin - value;
     return 0.0f;
-neg:
     return self->m_fMin - value;
 }
 }   // namespace ns_CombatCoverSegment_CalculateDistance
@@ -939,8 +938,8 @@ struct Obj {
     uint8_t m_o88[1];
 };
 
-void AddCoverOffset(Obj* self, float arg2, uint32_t arg3, uint8_t arg4) {
-    CombatCoverUtilities_SetCoverOffsetData(&arg2, arg3, arg4);
+void AddCoverOffset(Obj* self, float afOffset, uint32_t auiDirection, uint8_t abEdge) {
+    CombatCoverUtilities_SetCoverOffsetData(&afOffset, auiDirection, abEdge);
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
     functor.allocator = self;
@@ -949,7 +948,7 @@ void AddCoverOffset(Obj* self, float arg2, uint32_t arg3, uint8_t arg4) {
         float* base = (self->m_o0 & 0x80000000) ? (float*)&self->m_o8 : (float*)self->m_o8;
         float* elem = base + idx;
         if (elem) {
-            *elem = arg2;
+            *elem = afOffset;
         }
     }
 }

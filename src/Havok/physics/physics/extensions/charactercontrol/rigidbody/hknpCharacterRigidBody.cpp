@@ -1851,10 +1851,10 @@ struct vc0 {
     virtual void s4();
 };
 
-void hknpCharacterRigidBody_onCollisionDetectedForwarder(__int64 a0)
+void hknpCharacterRigidBody_onCollisionDetectedForwarder(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s4();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_hknpCharacterRigidBody_onCollisionDetectedForwarder

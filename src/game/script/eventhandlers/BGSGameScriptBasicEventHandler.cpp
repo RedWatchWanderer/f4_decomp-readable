@@ -2694,10 +2694,10 @@ bool PackStruct(const Src& src, VarArray& outArr) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 2);
     {
-        uint32_t v0 = src.p0->f10;
+        uint32_t f102 = src.p0->f10;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
-            tmp.value = v0;
+            tmp.value = f102;
         }
         tmp.Swap(outArr.data[0]);
     }
@@ -2773,10 +2773,10 @@ bool PackStruct(const Src& src, VarArray& outArr) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 2);
     {
-        uint32_t v0 = src.p0->f10;
+        uint32_t f102 = src.p0->f10;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
-            tmp.value = v0;
+            tmp.value = f102;
         }
         tmp.Swap(outArr.data[0]);
     }

@@ -296,9 +296,9 @@ public:
     virtual void Forward(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, int a7);
 };
 
-void hknpTriggerCollisionDetector_destructAndKillJacobian(void* pThis, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, int a7)
+void hknpTriggerCollisionDetector_destructAndKillJacobian(void* pThis, void* tl, void* sharedData, void* cacheToDestruct, void* childCdCacheStream, void* childCdCacheStreamPpu, void* cdBodyA, void* cdBodyB, int reason)
 {
-    ((IForwarder*)pThis)->Forward(a0, a1, a2, a3, a4, a5, a6, a7);
+    ((IForwarder*)pThis)->Forward(tl, sharedData, cacheToDestruct, childCdCacheStream, childCdCacheStreamPpu, cdBodyA, cdBodyB, reason);
 }
 }   // namespace ns_hknpTriggerCollisionDetector_destructAndKillJacobian
 

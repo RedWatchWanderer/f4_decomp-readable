@@ -169,10 +169,10 @@ void TESRegionData_dtor(Object*);
 void TESRegionDataObjects_dtor(Object* apThis)
 {
 	apThis->pVtable = TESRegionDataObjects_vftable;
-	Type1_10* v0 = apThis->p10;
-	if (v0)
+	Type1_10* p102 = apThis->p10;
+	if (p102)
 	{
-	v0->V0(1);
+	p102->V0(1);
 	}
 	TESRegionData_dtor(apThis);
 }

@@ -208,16 +208,16 @@ __int64 BGSTerrainVisibilityDataDB_Demand(__int64 value, __int64 obj, __int64 va
         __int64 item36;
     } locals;
     __int64 result;
-    __int64 value3 = BSResource_PrepareName((__int64)&locals.third, 260, value, (__int64)str_vis);
+    __int64 prepareName = BSResource_PrepareName((__int64)&locals.third, 260, value, (__int64)str_vis);
     __int64 value4 = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
     __int64 value5 = (__int64)&locals;
-    __int64 value6 = value3;
-    __int64 value7 = value3;
-    locals.item36 = value3;
-    __int64 value8 = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(value4 + 384, BSResource_ID_ctor_char_BSResourceID(value5, value6), (__int64)BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData_address);
-    __int64 value9 = value8;
-    if (value8 != 0) {
-        if (*(__int64*)obj == value8) {
+    __int64 value6 = prepareName;
+    __int64 value7 = prepareName;
+    locals.item36 = prepareName;
+    __int64 bGSTerrainVisibilityDataDB = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(value4 + 384, BSResource_ID_ctor_char_BSResourceID(value5, value6), (__int64)BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData_address);
+    __int64 value9 = bGSTerrainVisibilityDataDB;
+    if (bGSTerrainVisibilityDataDB != 0) {
+        if (*(__int64*)obj == bGSTerrainVisibilityDataDB) {
             BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(obj, 0);
         }
         result = BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB(value4 + 256, value7, value9, obj, value2, 1);
@@ -2424,9 +2424,9 @@ extern "C" void BGSTerrainVisibilityDataDB_DBTraits_Create(void* a1, void* a2, v
 
 // Forwards the operation to the target sub-object.
 // src: reasoned name
-void BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB(void* a1, void* a2, void* a3, void* a4, TargetRef ref)
+void BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB(void* self, void* arspCurr, void* apNameText, void* arUserArgs, TargetRef ref)
 {
-    BGSTerrainVisibilityDataDB_DBTraits_Create(a2, a3, a4, (char*)ref.m_pTarget + 0x20);
+    BGSTerrainVisibilityDataDB_DBTraits_Create(arspCurr, apNameText, arUserArgs, (char*)ref.m_pTarget + 0x20);
 }
 }   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSTerrainVisibilityDataDB
 
@@ -2832,10 +2832,10 @@ struct TempBuffer {
 void* BSResource_ID_ctor_char_BSResourceID(TempBuffer* buffer);
 void BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(void* target, void* a, void* b, void* c, bool flag, void* extra);
 
-void BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData(void* target, void* arg2, void* arg3, bool arg4, void* arg5)
+void BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData(void* target, void* apNameNext, void* arResult, bool abCreateIfNotExist, void* arUserArgs)
 {
     TempBuffer buffer;
-    BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(target, arg2, BSResource_ID_ctor_char_BSResourceID(&buffer), arg3, arg4, arg5);
+    BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(target, apNameNext, BSResource_ID_ctor_char_BSResourceID(&buffer), arResult, abCreateIfNotExist, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData
 
@@ -4762,8 +4762,8 @@ void BSResource_Streamer_UnscheduleRequest_BGSTerrainVisibilityData(Object* apTh
 {
 	if (auiArg1 == apThis->u2490)
 	{
-	unsigned __int64 r0 = BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(auiArg1);
-	apThis->u2490 = r0;
+	unsigned __int64 bGSTerrainVisibilityData = BSTIntrusiveRBTree_Iterate_BGSTerrainVisibilityData(auiArg1);
+	apThis->u2490 = bGSTerrainVisibilityData;
 	}
 	BSTIntrusiveRBTree_Remove_BGSTerrainVisibilityData(auiArg1);
 }

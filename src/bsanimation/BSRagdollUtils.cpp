@@ -997,12 +997,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void BSTScatterTableHeapAllocator_Allocate_short(uint64_t argument1,uint32_t argument2)
+void BSTScatterTableHeapAllocator_Allocate_short(uint64_t self,uint32_t auiCount)
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)argument2 << 4), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount << 4), (uint64_t)(0), (uint64_t)(0));
   return;
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_short
@@ -1095,9 +1095,9 @@ const Slot* BSTScatterTableKernel_GetOccupied_short(const Slot* a, const Slot* e
 
 // @f4 0x141735b40
 namespace ns_BSTScatterTableKernel_HashToEntry_short {
-int64_t BSTScatterTableKernel_HashToEntry_short(int64_t argument1,int64_t argument2,uint32_t argument3)
+int64_t BSTScatterTableKernel_HashToEntry_short(int64_t self,int64_t apTable,uint32_t auiHashValue)
 {
-  return (uint64_t)(*(int *)(argument1 + 4) - 1U & argument3) * 0x10 + argument2;
+  return (uint64_t)(*(int *)(self + 4) - 1U & auiHashValue) * 0x10 + apTable;
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_short
 

@@ -321,23 +321,23 @@ void TESCustomPackageData_dtor(Object* apThis)
 	apThis->pVtable = TESCustomPackageData_vftable;
 	if (!apThis->u30)
 	{
-	Type1_20* v0 = apThis->p20;
-	if (v0)
+	Type1_20* p202 = apThis->p20;
+	if (p202)
 	{
-	v0->V0(1);
+	p202->V0(1);
 	}
 	}
-	Type2_28* v1 = apThis->p28;
-	if (v1)
+	Type2_28* p282 = apThis->p28;
+	if (p282)
 	{
-	if (!_InterlockedDecrement(&v1->u0))
+	if (!_InterlockedDecrement(&p282->u0))
 	{
-	BGSPackageDataNameMap_dtor(v1);
+	BGSPackageDataNameMap_dtor(p282);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p282, false);
 	}
 	}
 	BGSPackageDataList_dtor(&apThis->k8);
@@ -560,14 +560,14 @@ struct Self
 
 // Looks up and applies the value.
 // src: reasoned name
-void TESCustomPackageData_SetName(Self* self, void* a2, void* a3)
+void TESCustomPackageData_SetName(Self* self, void* apPackData, void* acName)
 {
-    unsigned char value = BGSPackageDataList_GetUIDForData((char*)self + 8, a2, a3);
+    unsigned char value = BGSPackageDataList_GetUIDForData((char*)self + 8, apPackData, acName);
     if (value != 0xff)
     {
         void* target = self->m_p28;
         if (target != NULL)
-            BGSPackageDataNameMap_SetName(target, value, a3);
+            BGSPackageDataNameMap_SetName(target, value, acName);
     }
 }
 }   // namespace ns_TESCustomPackageData_SetName
@@ -3077,10 +3077,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t CustomUtils_HasForceGreetVisitor_VisitProcedure(uint64_t arg1, uint64_t arg2)
+uint64_t CustomUtils_HasForceGreetVisitor_VisitProcedure(uint64_t self, uint64_t apProcedure)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(arg2)->Invoke();
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(callResult1);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apProcedure)->Invoke();
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
 }   // namespace ns_CustomUtils_HasForceGreetVisitor_VisitProcedure

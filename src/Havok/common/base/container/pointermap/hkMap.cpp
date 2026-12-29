@@ -183,23 +183,23 @@ void hkMapBase_operator_delete_hkMapOperations(void* p, uint64_t __formal)
 
 // @f4 0x1416dc6e0
 namespace ns_hkMapBase_clear_uint64 {
-void hkMapBase_clear_uint64(int64_t *argument1)
+void hkMapBase_clear_uint64(int64_t *self)
 {
   int value1;
-  int64_t value2;
+  int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)argument1 + 0xc) + 1;
+  value1 = *(int *)((int64_t)self + 0xc) + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
-    value2 = 0;
+    index = 0;
     do {
-      *(uint64_t *)(value2 + *argument1) = 0xffffffffffffffff;
+      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
       value3 = value3 + -1;
-      value2 = value2 + 0x10;
+      index = index + 0x10;
     } while (value3 != 0);
   }
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
+  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
 }   // namespace ns_hkMapBase_clear_uint64
@@ -257,22 +257,22 @@ template void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsi
 
 // @f4 0x1416dc770
 namespace ns_hkMapBase_findKey_uint64 {
-uint64_t hkMapBase_findKey_uint64(int64_t *argument1,uint64_t argument2)
+uint64_t hkMapBase_findKey_uint64(int64_t *self,uint64_t key)
 {
   uint32_t value1;
   uint64_t value2;
   uint32_t value3;
 
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
   if (0 < (int)value1) {
-    value3 = (int)(argument2 >> 4) * -0x61c8864f & value1;
-    value2 = *(uint64_t *)(*argument1 + (uint64_t)value3 * 0x10);
+    value3 = (int)(key >> 4) * -0x61c8864f & value1;
+    value2 = *(uint64_t *)(*self + (uint64_t)value3 * 0x10);
     while (value2 != 0xffffffffffffffff) {
-      if (value2 == argument2) {
+      if (value2 == key) {
         return (uint64_t)value3;
       }
       value3 = value3 + 1 & value1;
-      value2 = *(uint64_t *)(*argument1 + (uint64_t)value3 * 0x10);
+      value2 = *(uint64_t *)(*self + (uint64_t)value3 * 0x10);
     }
   }
   return (int64_t)(int)(value1 + 1);
@@ -918,9 +918,9 @@ namespace ns_hkMap_tryInsert_uint64 {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkMapBase_tryInsert_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkMap_tryInsert_uint64(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+void hkMap_tryInsert_uint64(uint64_t self,uint64_t key,uint64_t val,uint64_t res)
 {
-  hkMapBase_tryInsert_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
+  hkMapBase_tryInsert_uint64((uint64_t)(self), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(key), (uint64_t)(val), (uint64_t)(res));
   return;
 }
 }   // namespace ns_hkMap_tryInsert_uint64
@@ -936,7 +936,7 @@ struct Map {
 extern int* hkMapBase_resizeTable_uint64(Map* map, int* local, void* key, int32_t newSize);
 extern int hkMapBase_insert_uint64(Map* map, void* key, void* arg3, void* arg4);
 
-int hkMapBase_tryInsert_uint64(Map* map, void* key, void* arg3, void* arg4, int* out)
+int hkMapBase_tryInsert_uint64(Map* map, void* key, void* arg3, void* val, int* out)
 {
     int32_t capacity = (map->bucketCount & 0x7fffffff) * 2;
     int32_t count = map->itemCount;
@@ -952,6 +952,6 @@ int hkMapBase_tryInsert_uint64(Map* map, void* key, void* arg3, void* arg4, int*
     {
         *out = 0;
     }
-    return hkMapBase_insert_uint64(map, key, arg3, arg4);
+    return hkMapBase_insert_uint64(map, key, arg3, val);
 }
 }   // namespace ns_hkMapBase_tryInsert_uint64

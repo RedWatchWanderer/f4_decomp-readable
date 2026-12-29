@@ -32,6 +32,7 @@
 #include "shared/SmartPtr.h"
 #include "IMovementInterface.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "fields/MovementControllerNPC.h"
 
 // @f4 0x140f27460
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -731,14 +732,14 @@ unsigned char BGSAnimationSystemUtils_IsIdleLoading(unsigned __int64, unsigned _
 
 unsigned char MovementControllerNPC_IsWaitingForIdle(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u58;
-	if (v0)
+	unsigned __int64 u582 = apThis->u58;
+	if (u582)
 	{
-	unsigned __int64 v1 = apThis->u60;
-	if (v1)
+	unsigned __int64 u602 = apThis->u60;
+	if (u602)
 	{
-	unsigned char r0 = BGSAnimationSystemUtils_IsIdleLoading(v1, v0 + 0xa0);
-	unsigned __int64 v2 = r0;
+	unsigned char idleLoading = BGSAnimationSystemUtils_IsIdleLoading(u602, u582 + 0xa0);
+	unsigned __int64 v2 = idleLoading;
 	if ((unsigned char)v2)
 	{
 	return 1;
@@ -1234,11 +1235,11 @@ bool MovementControllerNPC::GetGraphDriven()
 namespace ns_MovementControllerNPC_SetAnimationDrivenMotionFeedbackAllowed {
 uint64_t Actor_FreezeGraphLocomotionChannel(uint64_t, bool);
 
-void MovementControllerNPC_SetAnimationDrivenMotionFeedbackAllowed(uint64_t arg1, uint64_t arg2)
+void MovementControllerNPC_SetAnimationDrivenMotionFeedbackAllowed(uint64_t self, uint64_t abAllowFeedback)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
     if (!(value1 == 0)) {
-        Actor_FreezeGraphLocomotionChannel(value1, static_cast<uint8_t>(arg2) == 0);
+        Actor_FreezeGraphLocomotionChannel(value1, static_cast<uint8_t>(abAllowFeedback) == 0);
     }
 }
 }   // namespace ns_MovementControllerNPC_SetAnimationDrivenMotionFeedbackAllowed
@@ -1294,7 +1295,7 @@ namespace ns_MovementControllerNPC_GetControlsDriven {
 // src: reasoned - read byte at offset 0x1a1
 unsigned char MovementControllerNPC_GetControlsDriven(void* self)
 {
-    return *(unsigned char*)((char*)self + 0x1a1);
+    return *(unsigned char *)&((fields::MovementControllerNPC *)self)->bControlsDriven;
 }
 }   // namespace ns_MovementControllerNPC_GetControlsDriven
 
@@ -2154,14 +2155,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenLand(uint64_t arg1)
+uint64_t MovementControllerNPC_DoSetMotionDrivenLand(uint64_t self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(arg1, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 2;
+    *reinterpret_cast<uint32_t*>(self + 0x198) = 2;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenLand
@@ -2172,14 +2173,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenFlight(uint64_t arg1)
+uint64_t MovementControllerNPC_DoSetMotionDrivenFlight(uint64_t self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(arg1, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 3;
+    *reinterpret_cast<uint32_t*>(self + 0x198) = 3;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenFlight
@@ -2428,24 +2429,24 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
 
-uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(uint64_t arg1)
+uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>((arg1 + 0x128))->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>((self + 0x128))->Invoke();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t callResult2 = MovementControllerAI_ActivateSet(arg1, value3);
+        const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value3);
         if (static_cast<uint8_t>(callResult2) == 0) {
             return callResult2;
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 4;
+        *reinterpret_cast<uint32_t*>(self + 0x198) = 4;
         return callResult2;
     }
     const uint64_t value4 = BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription;
-    const uint64_t callResult2 = MovementControllerAI_ActivateSet(arg1, value4);
+    const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value4);
     if (static_cast<uint8_t>(callResult2) == 0) {
         return callResult2;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 4;
+    *reinterpret_cast<uint32_t*>(self + 0x198) = 4;
     return callResult2;
 }
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation
@@ -2468,24 +2469,24 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription;
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription;
 
-uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(uint64_t arg1)
+uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>((arg1 + 0x128))->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>((self + 0x128))->Invoke();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t callResult2 = MovementControllerAI_ActivateSet(arg1, value3);
+        const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value3);
         if (static_cast<uint8_t>(callResult2) == 0) {
             return callResult2;
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 5;
+        *reinterpret_cast<uint32_t*>(self + 0x198) = 5;
         return callResult2;
     }
     const uint64_t value4 = BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowControlsRotationActorDescription;
-    const uint64_t callResult2 = MovementControllerAI_ActivateSet(arg1, value4);
+    const uint64_t callResult2 = MovementControllerAI_ActivateSet(self, value4);
     if (static_cast<uint8_t>(callResult2) == 0) {
         return callResult2;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 5;
+    *reinterpret_cast<uint32_t*>(self + 0x198) = 5;
     return callResult2;
 }
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation
@@ -2520,14 +2521,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription;
 
-uint64_t MovementControllerNPC_DoSetDirectControl(uint64_t arg1)
+uint64_t MovementControllerNPC_DoSetDirectControl(uint64_t self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForDirectControlActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(arg1, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 7;
+    *reinterpret_cast<uint32_t*>(self + 0x198) = 7;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetDirectControl
@@ -2538,14 +2539,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription;
 
-uint64_t MovementControllerNPC_DoSetPlannerDirectControl(uint64_t arg1)
+uint64_t MovementControllerNPC_DoSetPlannerDirectControl(uint64_t self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(arg1, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 8;
+    *reinterpret_cast<uint32_t*>(self + 0x198) = 8;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetPlannerDirectControl
@@ -2568,15 +2569,15 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription;
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription;
 
-uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation(uint64_t arg1)
+uint64_t MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>((arg1 + 0x128))->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>((self + 0x128))->Invoke();
     const uint64_t value3 = BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription;
     if (static_cast<uint8_t>(callResult1) != 0) {
-        return MovementControllerAI_ActivateSet(arg1, value3);
+        return MovementControllerAI_ActivateSet(self, value3);
     }
     const uint64_t value4 = BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription;
-    return MovementControllerAI_ActivateSet(arg1, value4);
+    return MovementControllerAI_ActivateSet(self, value4);
 }
 }   // namespace ns_MovementControllerNPC_DoSetAnimationDrivenAllowDirectControlRotation
 
@@ -2586,14 +2587,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenLandLow(uint64_t arg1)
+uint64_t MovementControllerNPC_DoSetMotionDrivenLandLow(uint64_t self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(arg1, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 10;
+    *reinterpret_cast<uint32_t*>(self + 0x198) = 10;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenLandLow
@@ -2604,14 +2605,14 @@ uint64_t MovementControllerAI_ActivateSet(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription;
 
-uint64_t MovementControllerNPC_DoSetMotionDrivenFlightLow(uint64_t arg1)
+uint64_t MovementControllerNPC_DoSetMotionDrivenFlightLow(uint64_t self)
 {
     const uint64_t value1 = BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription;
-    const uint64_t callResult1 = MovementControllerAI_ActivateSet(arg1, value1);
+    const uint64_t callResult1 = MovementControllerAI_ActivateSet(self, value1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x198) = 11;
+    *reinterpret_cast<uint32_t*>(self + 0x198) = 11;
     return callResult1;
 }
 }   // namespace ns_MovementControllerNPC_DoSetMotionDrivenFlightLow
@@ -3685,18 +3686,18 @@ unsigned char MovementControllerNPC_GetGraphMovementDelta(Object* apThis, Arg1* 
 	apArg1->f4 = v0;
 	float v1 = NiPoint3_ZERO_z;
 	apArg1->f8 = v1;
-	unsigned __int64 v2 = apThis->p48->u300;
+	unsigned __int64 u3002 = apThis->p48->u300;
 	kLocal8.f0 = 0.0f;
 	unsigned __int64 v3;
 	v3 = (unsigned __int64)apThis->p48;
-	if (v2)
+	if (u3002)
 	{
-	unsigned char r0 = AIProcess_GetAnimationGraphDelta(v2, v0, &kLocal8);
-	if ((unsigned char)r0)
+	unsigned char animationGraphDelta = AIProcess_GetAnimationGraphDelta(u3002, v0, &kLocal8);
+	if ((unsigned char)animationGraphDelta)
 	{
 	return 1;
 	}
-	v3 = r0;
+	v3 = animationGraphDelta;
 	}
 	return 0;
 }
@@ -3765,16 +3766,16 @@ unsigned int Actor_GetDesiredProcessLevel(Type1_190*);
 
 unsigned int MovementControllerNPC_ProcessMessageAndCheckProcessLevel(Object* apThis, void*, unsigned int auiArg2)
 {
-	unsigned int r0 = Actor_ProcessMessage(apThis->p190);
-	unsigned __int64 v0 = r0;
+	unsigned int p1902 = Actor_ProcessMessage(apThis->p190);
+	unsigned __int64 v0 = p1902;
 	unsigned int v1 = (unsigned int)v0;
-	unsigned int r1 = Actor_GetDesiredProcessLevel(apThis->p190);
-	if ((unsigned int)r1 == (unsigned int)auiArg2)
+	unsigned int p1903 = Actor_GetDesiredProcessLevel(apThis->p190);
+	if ((unsigned int)p1903 == (unsigned int)auiArg2)
 	{
-	unsigned int v2 = apThis->p190->u10;
-	if (!((unsigned char)(v2 >> 0xb) & 1))
+	unsigned int u102 = apThis->p190->u10;
+	if (!((unsigned char)(u102 >> 0xb) & 1))
 	{
-	if (!((unsigned char)(v2 >> 5) & 1))
+	if (!((unsigned char)(u102 >> 5) & 1))
 	{
 	return v1;
 	}
@@ -5221,49 +5222,49 @@ void* BSTObjectArena_ctor_IdleResultMovementData(void* apArg1)
 
 // @f4 0x140f2ce80
 namespace ns_IdleMovementData_ctor_MovementControllerNPC {
-uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t arg1, uint64_t arg2)
+uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t self, uint64_t arg2)
 {
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(arg2));
-    _mm_store_ps(reinterpret_cast<float*>(arg1), value1);
+    _mm_store_ps(reinterpret_cast<float*>(self), value1);
     const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), value3);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value3);
     const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), value5);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value5);
     const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x30), value7);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value7);
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x40));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x40), value9);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x40), value9);
     const __m128 value11 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x50));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x50), value11);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x50), value11);
     const __m128 value13 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x60));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x60), value13);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x60), value13);
     const __m128 value15 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x70));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x70), value15);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x70), value15);
     const __m128 value17 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x80));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x80), value17);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x80), value17);
     const __m128 value19 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x90), value19);
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x90), value19);
     const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = value21;
+    *reinterpret_cast<uint32_t*>(self + 0xa0) = value21;
     const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa4) = value23;
+    *reinterpret_cast<uint32_t*>(self + 0xa4) = value23;
     const uint32_t value25 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa8) = value25;
+    *reinterpret_cast<uint32_t*>(self + 0xa8) = value25;
     const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xac) = value27;
+    *reinterpret_cast<uint32_t*>(self + 0xac) = value27;
     const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = value29;
+    *reinterpret_cast<uint32_t*>(self + 0xb0) = value29;
     const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb4) = value31;
+    *reinterpret_cast<uint32_t*>(self + 0xb4) = value31;
     const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb8) = value33;
+    *reinterpret_cast<uint32_t*>(self + 0xb8) = value33;
     const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xbc) = value35;
+    *reinterpret_cast<uint32_t*>(self + 0xbc) = value35;
     const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc0) = value37;
+    *reinterpret_cast<uint32_t*>(self + 0xc0) = value37;
     const uint8_t value39 = *reinterpret_cast<const uint8_t*>(arg2 + 0xc4);
-    *reinterpret_cast<uint8_t*>(arg1 + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(value39));
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(value39));
+    return self;
 }
 }   // namespace ns_IdleMovementData_ctor_MovementControllerNPC
 
@@ -6616,20 +6617,20 @@ struct Array {
     uint8_t m_o18[1];
 };
 
-uint32_t BSTArray_OptWarpToMessage_BSScrapArrayAllocator_Add(Array* a1, const Elem* a2) {
+uint32_t BSTArray_OptWarpToMessage_BSScrapArrayAllocator_Add(Array* self, const Elem* aValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.m_o8 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&a1->m_o18, &functor, a1->m_o10, 0x40);
+    functor.m_o8 = self;
+    uint32_t idx = BSTArrayBase_AddUninitialized(&self->m_o18, &functor, self->m_o10, 0x40);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xffffffff) {
-        Elem* elem = a1->m_o8 + idx;
+        Elem* elem = self->m_o8 + idx;
         if (elem) {
-            BSPathingLocation_ctor_2(elem, a2);
-            elem->m_o30 = a2->m_o30;
-            elem->m_o34 = a2->m_o34;
-            elem->m_o38 = a2->m_o38;
-            elem->m_o3c = a2->m_o3c;
+            BSPathingLocation_ctor_2(elem, aValue);
+            elem->m_o30 = aValue->m_o30;
+            elem->m_o34 = aValue->m_o34;
+            elem->m_o38 = aValue->m_o38;
+            elem->m_o3c = aValue->m_o3c;
         }
     }
     return idx;
@@ -6719,18 +6720,18 @@ uint64_t BSTObjectArena_Reserve_IdleResultMovementData();
 uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t, uint64_t);
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_Add_IdleResultMovementData(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_Add_IdleResultMovementData(uint64_t self, uint64_t arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_IdleResultMovementData();
     if (!(callResult1 == 0)) {
-        IdleMovementData_ctor_MovementControllerNPC(callResult1, arg2);
-        BSFixedString_ctor_2(callResult1 + 0xd0, arg2 + 0xd0);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0xd8);
+        IdleMovementData_ctor_MovementControllerNPC(callResult1, arElem);
+        BSFixedString_ctor_2(callResult1 + 0xd0, arElem + 0xd0);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arElem + 0xd8);
         *reinterpret_cast<uint32_t*>(callResult1 + 0xd8) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         return (value6 - 1);
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     return (value2 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_IdleResultMovementData
@@ -7841,18 +7842,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_MoveItems_MovementMessage(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_MoveItems_MovementMessage(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,
@@ -9252,17 +9253,17 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint8_t BSPathingStream_Trait_OptWarpToMessage_Write(uint64_t arg1, uint64_t arg2)
+uint8_t BSPathingStream_Trait_OptWarpToMessage_Write(uint64_t arStream, uint64_t arVal)
 {
-    BSPathingLocation_Write(arg2, arg1);
-    const float value3 = *reinterpret_cast<const float*>(arg2 + 0x30);
-    reinterpret_cast<DispatchInterface_26*>(arg1)->Invoke(value3);
-    const float value6 = *reinterpret_cast<const float*>(arg2 + 0x34);
-    reinterpret_cast<DispatchInterface_34*>(arg1)->Invoke(value6);
-    const float value9 = *reinterpret_cast<const float*>(arg2 + 0x38);
-    reinterpret_cast<DispatchInterface_42*>(arg1)->Invoke(value9);
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arg2 + 0x3c);
-    reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(value12);
+    BSPathingLocation_Write(arVal, arStream);
+    const float value3 = *reinterpret_cast<const float*>(arVal + 0x30);
+    reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(value3);
+    const float value6 = *reinterpret_cast<const float*>(arVal + 0x34);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->Invoke(value6);
+    const float value9 = *reinterpret_cast<const float*>(arVal + 0x38);
+    reinterpret_cast<DispatchInterface_42*>(arStream)->Invoke(value9);
+    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arVal + 0x3c);
+    reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(value12);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_OptWarpToMessage_Write

@@ -487,12 +487,12 @@ void hkDisplaySerializeOStream_writeAabb(void* apArg1, Object* apArg2)
 namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkGeometry {
 extern uint64_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(uint64_t);
 
-int hkDisplaySerializeOStream_computeBytesRequired_hkGeometry(int64_t argument1)
+int hkDisplaySerializeOStream_computeBytesRequired_hkGeometry(int64_t g)
 {
-  int value1;
+  int hkArrayBase;
 
-  value1 = (int)hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase((uint64_t)(argument1 + 0x10));
-  return value1 + *(int *)(argument1 + 0x28) * 0xc + 4;
+  hkArrayBase = (int)hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase((uint64_t)(g + 0x10));
+  return hkArrayBase + *(int *)(g + 0x28) * 0xc + 4;
 }
 }   // namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkGeometry
 

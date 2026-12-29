@@ -10,7 +10,7 @@ struct ScriptVariable
 
     uint64_t unk00; // +0x00
     uint64_t unk08; // +0x08
-    uint64_t cName_pString; // +0x10
+    uint64_t unk10; // +0x10
     uint64_t unk18; // +0x18
 };
 

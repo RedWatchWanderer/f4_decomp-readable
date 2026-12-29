@@ -1543,26 +1543,26 @@ void StartAddress_helper_15(Object* apThis, Arg1* apArg1, unsigned char auiArg2)
 	unsigned short r15 = get2BytesLe(&apArg1->kf);
 	apThis->ue = (unsigned short)r15;
 	}
-	unsigned short r16 = get2BytesLe(&apArg1->k11);
-	apThis->u10 = (unsigned short)r16;
-	unsigned short r17 = get2BytesLe(&apArg1->k13);
-	apThis->u12 = (unsigned short)r17;
-	unsigned short r18 = get2BytesLe(&apArg1->k15);
-	apThis->u14 = (unsigned short)r18;
-	unsigned short r19 = get2BytesLe(&apArg1->k17);
-	apThis->u16 = (unsigned short)r19;
-	unsigned short r20 = get2BytesLe(&apArg1->k19);
-	apThis->u18 = (unsigned short)r20;
-	unsigned short r21 = get2BytesLe(&apArg1->k1b);
-	apThis->u1a = (unsigned short)r21;
-	unsigned short r22 = get2BytesLe(&apArg1->k1d);
-	apThis->u1c = (unsigned short)r22;
-	unsigned short r23 = get2BytesLe(&apArg1->k1f);
-	apThis->u1e = (unsigned short)r23;
-	unsigned short r24 = get2BytesLe(&apArg1->k21);
-	apThis->u20 = (unsigned short)r24;
-	unsigned short r25 = get2BytesLe(&apArg1->k23);
-	apThis->u22 = (unsigned short)r25;
+	unsigned short k112 = get2BytesLe(&apArg1->k11);
+	apThis->u10 = (unsigned short)k112;
+	unsigned short k132 = get2BytesLe(&apArg1->k13);
+	apThis->u12 = (unsigned short)k132;
+	unsigned short k152 = get2BytesLe(&apArg1->k15);
+	apThis->u14 = (unsigned short)k152;
+	unsigned short k172 = get2BytesLe(&apArg1->k17);
+	apThis->u16 = (unsigned short)k172;
+	unsigned short k192 = get2BytesLe(&apArg1->k19);
+	apThis->u18 = (unsigned short)k192;
+	unsigned short k1b2 = get2BytesLe(&apArg1->k1b);
+	apThis->u1a = (unsigned short)k1b2;
+	unsigned short k1d2 = get2BytesLe(&apArg1->k1d);
+	apThis->u1c = (unsigned short)k1d2;
+	unsigned short k1f2 = get2BytesLe(&apArg1->k1f);
+	apThis->u1e = (unsigned short)k1f2;
+	unsigned short k212 = get2BytesLe(&apArg1->k21);
+	apThis->u20 = (unsigned short)k212;
+	unsigned short k232 = get2BytesLe(&apArg1->k23);
+	apThis->u22 = (unsigned short)k232;
 }
 }   // namespace ns_StartAddress_helper_15
 
@@ -1644,24 +1644,24 @@ void StartAddress_helper_16(Object* apThis, Arg1* apArg1)
 	apThis->u1bc = apArg1->u9;
 	apThis->u1c4 = apArg1->u11;
 	apThis->u1cc = apArg1->u19;
-	unsigned __int64 v0 = apArg1->u19;
-	unsigned short r0 = get2BytesLe(&apArg1->k21);
-	apThis->u1d4 = (unsigned short)r0;
-	unsigned __int64 v1 = r0;
-	unsigned short r1 = get2BytesLe(&apArg1->k23);
-	apThis->u1d6 = (unsigned short)r1;
-	unsigned __int64 v2 = r1;
-	unsigned int r2 = get4BytesLe(&apArg1->k25);
-	apThis->u1d8 = (unsigned int)r2;
-	unsigned __int64 v3 = r2;
-	unsigned short r3 = get2BytesLe(&apArg1->k29);
-	apThis->u1dc = (unsigned short)r3;
-	unsigned __int64 v4 = r3;
-	unsigned short r4 = get2BytesLe(&apArg1->k2b);
-	apThis->u1de = (unsigned short)r4;
-	unsigned __int64 v5 = r4;
-	unsigned int r5 = get4BytesLe(&apArg1->k2d);
-	unsigned __int64 v6 = r5;
+	unsigned __int64 u192 = apArg1->u19;
+	unsigned short k212 = get2BytesLe(&apArg1->k21);
+	apThis->u1d4 = (unsigned short)k212;
+	unsigned __int64 v1 = k212;
+	unsigned short k232 = get2BytesLe(&apArg1->k23);
+	apThis->u1d6 = (unsigned short)k232;
+	unsigned __int64 v2 = k232;
+	unsigned int k252 = get4BytesLe(&apArg1->k25);
+	apThis->u1d8 = (unsigned int)k252;
+	unsigned __int64 v3 = k252;
+	unsigned short k292 = get2BytesLe(&apArg1->k29);
+	apThis->u1dc = (unsigned short)k292;
+	unsigned __int64 v4 = k292;
+	unsigned short k2b2 = get2BytesLe(&apArg1->k2b);
+	apThis->u1de = (unsigned short)k2b2;
+	unsigned __int64 v5 = k2b2;
+	unsigned int k2d2 = get4BytesLe(&apArg1->k2d);
+	unsigned __int64 v6 = k2d2;
 	apThis->u1e0 = (unsigned int)v6;
 }
 }   // namespace ns_StartAddress_helper_16
@@ -1740,7 +1740,7 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
         if (value2 != -1) {
             ptr2 = StartAddress_helper_17(obj, value, value2);
             ptr3 = ptr2;
-            if (ptr2 == 0) goto done;
+            if (ptr2 == 0) return;
             if (StartAddress_data != 0) {
                 value4 = ((Callback2)imp_beginthread)((__int64)StartAddress_helper_9, 0, ptr2);
                 *(__int64*)((char*)ptr3 + 0x18) = value4;
@@ -1764,7 +1764,6 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
         libpadDeleteDevice((unsigned int)*(int*)((char*)obj + 8));
     }
     StartAddress_helper_8(obj);
-    done:
     return;
 }
 }   // namespace ns_StartAddress_helper_18

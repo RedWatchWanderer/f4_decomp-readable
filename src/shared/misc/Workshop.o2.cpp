@@ -5290,18 +5290,18 @@ void BSTArrayHeapAllocator_dtor(void*);
 void Workshop_PlacementItemData_dtor(Object* apThis)
 {
 	Workshop_PlacementItemData_Clear();
-	Type1_50* v0 = apThis->p50;
-	if (v0)
+	Type1_50* p502 = apThis->p50;
+	if (p502)
 	{
-	if (!_InterlockedDecrement(&v0->u0))
+	if (!_InterlockedDecrement(&p502->u0))
 	{
-	v0->k10.~BSFixedString();
-	v0->k8.~BSFixedString();
+	p502->k10.~BSFixedString();
+	p502->k8.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p502, false);
 	}
 	}
 	BSTArray_Clear_BSConnectPoint(&apThis->k38, 1);
@@ -6494,10 +6494,10 @@ int BSContainer_HashMapDeleter_operator_call_BSTSet(void* owner, void* unused, N
 namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_06d9d0e3_operator_call {
 uint64_t Workshop_ExtraData_RemoveConnection(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
 
-uint32_t BSTScrapSet_SetForEachConstShimFunctor_lambda_06d9d0e3_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSTScrapSet_SetForEachConstShimFunctor_lambda_06d9d0e3_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(akKey);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     if (value1 == 0) {
         return 1;
     }
@@ -6517,9 +6517,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSTSetBase_SetForEachConstShimFunctor_lambda_0befc65d_operator_call(uint64_t arg1)
+uint64_t BSTSetBase_SetForEachConstShimFunctor_lambda_0befc65d_operator_call(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
     if (!(value3 != 0)) {
@@ -6579,10 +6579,10 @@ BSContainer::ForEachResult BSTScrapSet_TESObjectREFR_ptr_SetForEachConstShimFunc
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_6c7925db_operator_call {
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 
-bool BSTSetBase_SetForEachConstShimFunctor_lambda_6c7925db_operator_call(uint64_t arg1, uint64_t arg2)
+bool BSTSetBase_SetForEachConstShimFunctor_lambda_6c7925db_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(akKey);
     const uint64_t callResult1 = TESForm_GetFormByNumericID(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
     *reinterpret_cast<uint64_t*>(value4) = callResult1;
@@ -9678,20 +9678,20 @@ uint32_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Add_Workshop_2
 namespace ns_BSTObjectArena_Add_PowerUtils {
 uint64_t BSTObjectArena_Reserve_PowerUtils();
 
-uint32_t BSTObjectArena_Add_PowerUtils(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_Add_PowerUtils(uint64_t self, uint64_t arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_PowerUtils();
     if (!(callResult1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arElem);
         *reinterpret_cast<uint32_t*>(callResult1) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arElem + 0x4);
         *reinterpret_cast<uint32_t*>(callResult1 + 0x4) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arElem + 0x8);
         *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = value6;
-        const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+        const uint32_t value8 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         return (value8 - 1);
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     return (value2 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_PowerUtils
@@ -9775,21 +9775,21 @@ void PowerUtils_PowerGrid_AddEdgeToNode(unsigned __int64, unsigned int, unsigned
 
 void PowerUtils_PowerGrid_AddEdge_TESObjectREFR(unsigned __int64 auiArg0, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
 {
-	unsigned int v0;
+	unsigned int u142;
 	if (apArg3)
 	{
-	v0 = apArg3->u14;
+	u142 = apArg3->u14;
 	}
 	else
 	{
-	v0 = 0;
+	u142 = 0;
 	}
-	unsigned int v1 = apArg2->u14;
-	unsigned int v2 = apArg1->u14;
-	if (v2 != v1)
+	unsigned int u143 = apArg2->u14;
+	unsigned int u144 = apArg1->u14;
+	if (u144 != u143)
 	{
-	PowerUtils_PowerGrid_AddEdgeToNode(auiArg0, v2, v1, v0);
-	PowerUtils_PowerGrid_AddEdgeToNode(auiArg0, v1, v2, v0);
+	PowerUtils_PowerGrid_AddEdgeToNode(auiArg0, u144, u143, u142);
+	PowerUtils_PowerGrid_AddEdgeToNode(auiArg0, u143, u144, u142);
 	}
 }
 }   // namespace ns_PowerUtils_PowerGrid_AddEdge_TESObjectREFR
@@ -12656,15 +12656,15 @@ void* PowerUtils_PowerGrid_FindRadiatorToPowerItem(void* self, void* arRefr)
 namespace ns_PowerUtils_GridAdjacencyMapNode_ForEachGridConnection {
 uint64_t BSTScatterTableBase_ForEachImpl_lambda_0befc65d(uint64_t, uint64_t);
 
-void PowerUtils_GridAdjacencyMapNode_ForEachGridConnection(uint64_t arg1, uint64_t arg2)
+void PowerUtils_GridAdjacencyMapNode_ForEachGridConnection(uint64_t self, uint64_t arVisitor)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value1 == 0) {
         return;
     }
-    outputValue1 = arg2;
+    outputValue1 = arVisitor;
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     BSTScatterTableBase_ForEachImpl_lambda_0befc65d((value1 + 8), reinterpret_cast<uintptr_t>(&outputValue2));
     return;

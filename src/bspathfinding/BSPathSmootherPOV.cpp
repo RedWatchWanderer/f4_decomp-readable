@@ -25,6 +25,7 @@
 #include "shared/BSPrecisionTimer.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/BSTArrayIterator.h"
+#include "fields/BSPathSmootherPOVSearch.h"
 
 // @f4 0x1424cc740
 namespace ns_BSPathSmootherPOVSearch_ctor {
@@ -305,32 +306,32 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
-void BSPathSmootherPOVSearch_ClearPOVList(int64_t argument1)
+void BSPathSmootherPOVSearch_ClearPOVList(int64_t self)
 
 {
   uint64_t value1;
-  uint64_t value2;
+  uint64_t threadScrapHeap;
 
-  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(argument1 + 0x228),(uint8_t)(1));
-  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(argument1 + 0x248),(uint8_t)(1));
-  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(argument1 + 0x268),(uint8_t)(1));
-  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(argument1 + 0x288),(uint8_t)(1));
-  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(argument1 + 0x2a8),(uint8_t)(1));
-  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(argument1 + 0x2c8),(uint8_t)(1));
-  value1 = *(uint64_t *)(argument1 + 0x2e8);
+  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x228),(uint8_t)(1));
+  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x248),(uint8_t)(1));
+  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x268),(uint8_t)(1));
+  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x288),(uint8_t)(1));
+  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x2a8),(uint8_t)(1));
+  ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator((uint64_t)(self + 0x2c8),(uint8_t)(1));
+  value1 = *(uint64_t *)&((fields::BSPathSmootherPOVSearch *)self)->pStartPov;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  value2 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-  ScrapHeap_Deallocate((uint64_t)(value2),(uint64_t)(value1));
-  value1 = *(uint64_t *)(argument1 + 0x2f0);
-  *(uint64_t *)(argument1 + 0x2e8) = 0;
+  threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
+  ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value1));
+  value1 = *(uint64_t *)&((fields::BSPathSmootherPOVSearch *)self)->pGoalPov;
+  *(uint64_t *)&((fields::BSPathSmootherPOVSearch *)self)->pStartPov = 0;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  value2 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-  ScrapHeap_Deallocate((uint64_t)(value2),(uint64_t)(value1));
-  *(uint64_t *)(argument1 + 0x2f0) = 0;
+  threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
+  ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value1));
+  *(uint64_t *)&((fields::BSPathSmootherPOVSearch *)self)->pGoalPov = 0;
   return;
 }
 }   // namespace ns_BSPathSmootherPOVSearch_ClearPOVList
@@ -781,33 +782,33 @@ bool BSPathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(Query* query) {
 namespace ns_BSPathSmootherPOVSearch_CheckAndAddNodeConnections {
 void BSPathSmootherPOVSearch_CheckAndAddNodeConnection(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void BSPathSmootherPOVSearch_CheckAndAddNodeConnections(uint64_t argument1,int64_t argument2,int64_t argument3,uint64_t argument4)
+void BSPathSmootherPOVSearch_CheckAndAddNodeConnections(uint64_t self,int64_t arArray,int64_t apNode,uint64_t arRetNodes)
 
 {
 
   int64_t value1;
 
-  int64_t value2;
+  int64_t index;
 
   uint64_t value3;
 
-  if (*(uint32_t *)(argument2 + 0x18) != 0) {
+  if (*(uint32_t *)(arArray + 0x18) != 0) {
 
-    value3 = (uint64_t)*(uint32_t *)(argument2 + 0x18);
+    value3 = (uint64_t)*(uint32_t *)(arArray + 0x18);
 
-    value2 = 0;
+    index = 0;
 
     do {
 
-      value1 = *(int64_t *)(value2 + *(int64_t *)(argument2 + 8));
+      value1 = *(int64_t *)(index + *(int64_t *)(arArray + 8));
 
-      if ((value1 != 0) && (value1 != *(int64_t *)(argument3 + 8))) {
+      if ((value1 != 0) && (value1 != *(int64_t *)(apNode + 8))) {
 
-        BSPathSmootherPOVSearch_CheckAndAddNodeConnection((uint64_t)(argument1),(uint64_t)(argument3),(uint64_t)(value1),(uint64_t)(argument4));
+        BSPathSmootherPOVSearch_CheckAndAddNodeConnection((uint64_t)(self),(uint64_t)(apNode),(uint64_t)(value1),(uint64_t)(arRetNodes));
 
       }
 
-      value2 = value2 + 8;
+      index = index + 8;
 
       value3 = value3 - 1;
 
@@ -1209,25 +1210,25 @@ void ArrayQuickSortRecursive_AngleSinCosArc(Sorter* sorter, void* data, uint32_t
 namespace ns_ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator {
 void BSTArrayInternal_SwapElements(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator(int64_t argument1,uint32_t argument2,uint32_t argument3)
+void ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator(int64_t arArray,uint32_t auiStart,uint32_t auiEnd)
 
 {
 
   uint8_t value1 [96];
 
-  if (argument2 < argument3) {
+  if (auiStart < auiEnd) {
 
     do {
 
-      BSTArrayInternal_SwapElements((uint64_t)((uint64_t)argument2 * 0x60 + *(int64_t *)(argument1 + 8)),(uint64_t)(
+      BSTArrayInternal_SwapElements((uint64_t)((uint64_t)auiStart * 0x60 + *(int64_t *)(arArray + 8)),(uint64_t)(
 
-                    (uint64_t)argument3 * 0x60 + *(int64_t *)(argument1 + 8)),(uint64_t)(value1),(uint64_t)(0x60));
+                    (uint64_t)auiEnd * 0x60 + *(int64_t *)(arArray + 8)),(uint64_t)(value1),(uint64_t)(0x60));
 
-      argument2 = argument2 + 1;
+      auiStart = auiStart + 1;
 
-      argument3 = argument3 - 1;
+      auiEnd = auiEnd - 1;
 
-    } while (argument2 < argument3);
+    } while (auiStart < auiEnd);
 
   }
 

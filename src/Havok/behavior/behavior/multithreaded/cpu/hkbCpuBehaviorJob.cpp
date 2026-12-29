@@ -38,13 +38,13 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* self, Job
     uint8_t* rbx = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(job) + 0x10);
 
     TlsSlot* tls = static_cast<TlsSlot*>(TlsGetValue(hkMonitorStream_m_instance));
-    uint8_t* r8 = tls->cursor;
-    if (r8 < tls->limit) {
-        *reinterpret_cast<const char**>(r8) = "LtprocessGenerateBehaviorGraphJob";
-        *reinterpret_cast<const char**>(r8 + 0x10) = "Stgenerate";
+    uint8_t* cursor2 = tls->cursor;
+    if (cursor2 < tls->limit) {
+        *reinterpret_cast<const char**>(cursor2) = "LtprocessGenerateBehaviorGraphJob";
+        *reinterpret_cast<const char**>(cursor2 + 0x10) = "Stgenerate";
         uint64_t tsc = __rdtsc();
-        *reinterpret_cast<uint32_t*>(r8 + 8) = static_cast<uint32_t>(tsc);
-        tls->cursor = r8 + 0x18;
+        *reinterpret_cast<uint32_t*>(cursor2 + 8) = static_cast<uint32_t>(tsc);
+        tls->cursor = cursor2 + 0x18;
     }
 
     float f = *reinterpret_cast<float*>(rbx + 0x48);

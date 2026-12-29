@@ -25,6 +25,8 @@
 #include "NiPointer.h"
 #include "shared/RefCounted.h"
 #include "shared/NiFrustum.h"
+#include "fields/BSCullingGroup.h"
+#include "fields/NiCullingProcess.h"
 
 // @f4 0x141ccb850
 namespace ns_CullingJob_QBatchEnabled {
@@ -77,9 +79,9 @@ namespace ns_CullingJob_AddGroupToBatch {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BatchCull;
 extern "C" void CullingJob_BatchCull_AddGroupToBatch(void* self, void* a2, uint8_t a3, uint8_t a4, void* a5, void* a6, void* a7);
 
-extern "C" void CullingJob_AddGroupToBatch(void* a1, uint8_t a2, uint8_t a3, void* a4, void* a5, void* a6)
+extern "C" void CullingJob_AddGroupToBatch(void* apGroup, uint8_t abFirstStageOnly, uint8_t abUseExistingVis, void* apAccumulator, void* apCustomCamera, void* apCustomPlanes)
 {
-    CullingJob_BatchCull_AddGroupToBatch(BSTSingletonSDMBase_pinstanceS_BatchCull, a1, a2, a3, a4, a5, a6);
+    CullingJob_BatchCull_AddGroupToBatch(BSTSingletonSDMBase_pinstanceS_BatchCull, apGroup, abFirstStageOnly, abUseExistingVis, apAccumulator, apCustomCamera, apCustomPlanes);
 }
 }   // namespace ns_CullingJob_AddGroupToBatch
 
@@ -231,13 +233,13 @@ void BSCuller_Process(Object* apThis, unsigned char auiArg1)
 {
 	if (apThis->u3a68 > 0)
 	{
-	unsigned char r0 = BSPreCulledObjects_QEnabled();
-	if (!(unsigned char)r0 || apThis->u3a6f)
+	unsigned char enabled = BSPreCulledObjects_QEnabled();
+	if (!(unsigned char)enabled || apThis->u3a6f)
 	{
-	Type1_3a60* v0 = apThis->p3a60;
-	if (v0)
+	Type1_3a60* p3a602 = apThis->p3a60;
+	if (p3a602)
 	{
-	if (v0->uc4)
+	if (p3a602->uc4)
 	{
 	BSCuller_ProcessCompoundFrustum(apThis, (unsigned char)((unsigned char)auiArg1));
 	return;
@@ -2030,13 +2032,13 @@ void BSCullingProcess_AppendNonAccum(BSCullingProcess*)
 
 // @f4 0x141cce570
 namespace ns_BSCullingProcess_PushCullMode {
-uint32_t BSCullingProcess_PushCullMode(uint64_t arg1, uint64_t arg2)
+uint32_t BSCullingProcess_PushCullMode(uint64_t self, uint64_t aeType)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x184);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x158);
-    *reinterpret_cast<uint32_t*>(arg1 + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x184) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x184) + 1);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x158) = static_cast<uint32_t>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x184);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x158);
+    *reinterpret_cast<uint32_t*>(self + (static_cast<uint64_t>(value1) * 4) + 0x15c) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x184) = (*reinterpret_cast<const uint32_t*>(self + 0x184) + 1);
+    *reinterpret_cast<uint32_t*>(self + 0x158) = static_cast<uint32_t>(aeType);
     return value2;
 }
 }   // namespace ns_BSCullingProcess_PushCullMode
@@ -2291,16 +2293,16 @@ PairB220* BSCullingProcess_lambda_b7c0f22d_ctor(PairB220* self, void* first, voi
 namespace ns_BSCullingProcess_lambda_b7c0f22d_operator_call {
 uint64_t BSCullingGroup_AddP1(uint64_t, uint64_t, uint64_t, uint8_t, uint8_t, uint8_t, uint64_t);
 
-uint8_t BSCullingProcess_lambda_b7c0f22d_operator_call(uint64_t arg1, uint64_t arg2)
+uint8_t BSCullingProcess_lambda_b7c0f22d_operator_call(uint64_t self, uint64_t arData)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x18);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arData + 0x18);
     if (!((value1 & 1) != 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x18);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-        BSCullingGroup_AddP1(value4, value6, arg2, (static_cast<uint8_t>((value2 >> 2)) & 1), (static_cast<uint8_t>((value2 >> 4)) & 1), (static_cast<uint8_t>((value2 >> 3)) & 1), value5);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
+        BSCullingGroup_AddP1(value4, value6, arData, (static_cast<uint8_t>((value2 >> 2)) & 1), (static_cast<uint8_t>((value2 >> 4)) & 1), (static_cast<uint8_t>((value2 >> 3)) & 1), value5);
         return 1;
     }
     return 1;
@@ -3795,25 +3797,25 @@ typedef uint64_t code_t(...);
 
 extern "C" uint64_t BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add(int64_t *a1);
 
-void CullingJob_BatchCull_AddGroupToBatch(int64_t a1, uint64_t a2, uint8_t a3, uint8_t a4,
-                   int64_t *a5, uint64_t a6, uint64_t a7)
+void CullingJob_BatchCull_AddGroupToBatch(int64_t self, uint64_t apGroup, uint8_t abFirstStageOnly, uint8_t abUseExistingVis,
+                   int64_t *apAccumulator, uint64_t apCustomCamera, uint64_t apCustomPlanes)
 {
     uint32_t u3;
     uint64_t *pu4;
     int64_t *pl2;
 
-    if (*(uint32_t *)(a1 + 0x18) < *(uint32_t *)(a1 + 0x10)) {
-        u3 = (uint32_t)BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add((int64_t *)(a1 + 8));
-        pu4 = (uint64_t *)((uint64_t)u3 * 0x68 + *(int64_t *)(a1 + 8));
-        *(pu4 + 1) = a6;
-        *pu4 = a2;
-        *(pu4 + 2) = a7;
+    if (*(uint32_t *)(self + 0x18) < *(uint32_t *)(self + 0x10)) {
+        u3 = (uint32_t)BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add((int64_t *)(self + 8));
+        pu4 = (uint64_t *)((uint64_t)u3 * 0x68 + *(int64_t *)(self + 8));
+        *(pu4 + 1) = apCustomCamera;
+        *pu4 = apGroup;
+        *(pu4 + 2) = apCustomPlanes;
         pl2 = (int64_t *)pu4[3];
-        if (pl2 != a5) {
-            if (a5 != (int64_t *)0) {
-                _InterlockedIncrement((long *)((uint8_t *)a5 + 8));
+        if (pl2 != apAccumulator) {
+            if (apAccumulator != (int64_t *)0) {
+                _InterlockedIncrement((long *)((uint8_t *)apAccumulator + 8));
             }
-            pu4[3] = (uint64_t)a5;
+            pu4[3] = (uint64_t)apAccumulator;
             if (pl2 != (int64_t *)0) {
                 long refCount = _InterlockedDecrement((long *)((uint8_t *)pl2 + 8));
                 if (refCount == 0) {
@@ -3821,8 +3823,8 @@ void CullingJob_BatchCull_AddGroupToBatch(int64_t a1, uint64_t a2, uint8_t a3, u
                 }
             }
         }
-        *(uint8_t *)((uint8_t *)pu4 + 0x65) = a3;
-        *(uint8_t *)((uint8_t *)pu4 + 0x64) = a4;
+        *(uint8_t *)((uint8_t *)pu4 + 0x65) = abFirstStageOnly;
+        *(uint8_t *)((uint8_t *)pu4 + 0x64) = abUseExistingVis;
     }
 }
 }   // namespace ns_CullingJob_BatchCull_AddGroupToBatch
@@ -3886,12 +3888,12 @@ struct Context
 };
 
 // src: reasoned name
-void BSCullingGroup_AddP1Node(void* self, void* arg2, void* arg3)
+void BSCullingGroup_AddP1Node(void* self, void* apNode, void* apSubGroup)
 {
     Context context;
     context.m_pSelf = self;
-    context.m_pArgs = &arg3;
-    NiNode_ForEachChild_lambda_e672c220(arg2, &context, arg3);
+    context.m_pArgs = &apSubGroup;
+    NiNode_ForEachChild_lambda_e672c220(apNode, &context, apSubGroup);
 }
 }   // namespace ns_BSCullingGroup_AddP1Node
 
@@ -5827,7 +5829,7 @@ namespace ns_BSCullingGroup_QCallFadeNodeOnVisible {
 
 unsigned char BSCullingGroup_QCallFadeNodeOnVisible(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x169);
+    return *(unsigned char *)&((fields::BSCullingGroup *)self)->bCallFadeNodeOnVisible;
 }
 }   // namespace ns_BSCullingGroup_QCallFadeNodeOnVisible
 
@@ -6164,7 +6166,7 @@ namespace ns_NiCullingProcess_QUseCustomCullPlanes {
 
 unsigned char NiCullingProcess_QUseCustomCullPlanes(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x11f);
+    return *(unsigned char *)&((fields::NiCullingProcess *)self)->bCustomCullPlanes;
 }
 }   // namespace ns_NiCullingProcess_QUseCustomCullPlanes
 
@@ -6294,31 +6296,31 @@ uint64_t CullingJob_SubGroupScrapHeap_Deallocate(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
 
-uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(uint64_t arg1, uint64_t arg2)
+uint64_t BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_RemoveHeadPage(uint64_t self, uint64_t abFreeMemory)
 {
     uint64_t result;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value131 + 0x3a70);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value131 != value231)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg1;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = self;
+        *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
     } else {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = value161;
+        *reinterpret_cast<uint64_t*>(self + 0x28) = value161;
     }
-    if (!(static_cast<uint8_t>(arg2) == 0)) {
+    if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
         const uint64_t value601 = BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap;
         const uint64_t callResult671 = CullingJob_SubGroupScrapHeap_Deallocate(value601, value131);
-        *reinterpret_cast<uint64_t*>(arg1) = value161;
+        *reinterpret_cast<uint64_t*>(self) = value161;
         result = callResult671;
     } else {
-        const uint64_t value861 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+        const uint64_t value861 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         *reinterpret_cast<uint64_t*>(value131 + 0x3a70) = value861;
-        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(arg1);
-        *reinterpret_cast<uint64_t*>(arg1) = value161;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value971;
+        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(self);
+        *reinterpret_cast<uint64_t*>(self) = value161;
+        *reinterpret_cast<uint64_t*>(self + 0x18) = value971;
         result = value971;
     }
     return result;

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "fields/hkbNode.h"
 
 // @f4 0x141881c50
 namespace ns_hkMath_quadAsin_hkbUtils {
@@ -163,7 +164,7 @@ uint64_t hkMapBase_dtor_uint64(uint64_t);
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-uint64_t hkbUtils_collectNodesLeafFirst(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t hkbUtils_collectNodesLeafFirst(uint64_t rootNode, uint64_t behavior, uint64_t flags, uint64_t nodeInfo)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -174,7 +175,7 @@ uint64_t hkbUtils_collectNodesLeafFirst(uint64_t arg1, uint64_t arg2, uint64_t a
     localState1.value3 = 0xffffffffu;
     localState1.value1 = static_cast<uint64_t>(0);
     localState1.value2 = 0;
-    hkbUtils_collectNodesLeafFirstInternal(arg1, arg2, arg3, arg4, reinterpret_cast<uintptr_t>(&localState1));
+    hkbUtils_collectNodesLeafFirstInternal(rootNode, behavior, flags, nodeInfo, reinterpret_cast<uintptr_t>(&localState1));
     hkMapBase_clearAndDeallocate_uint64(reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc));
     const uint64_t callResult3 = hkMapBase_dtor_uint64(reinterpret_cast<uintptr_t>(&localState1));
     return callResult3;
@@ -355,7 +356,7 @@ void hkStringPtr_dtor(void*);
 
 extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nodeClone, __int64 nodeClones)
 {
-    __int64 info = *(__int64*)((char*)nodeClone + 72);
+    __int64 info = *(__int64 *)&((fields::hkbNode *)nodeClone)->m_nodeInfo;
     __int64 clones = nodeClones;
     __int64 node = nodeClone;
     __int64 count = (__int64)*(int*)((char*)info + 48);
@@ -811,18 +812,18 @@ struct hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct
     uint32_t unk0c;
 };
 
-extern "C" void hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack(hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct* self, void* param_rdx, uint64_t* param_r8)
+extern "C" void hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack(hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct* self, void* alloc, uint64_t* t)
 {
     uint32_t capacity = self->unk0c & 0x3FFFFFFF;
     if (self->size == capacity) {
-        hkArrayUtil_reserveMore(param_rdx, self, 0x10);
+        hkArrayUtil_reserveMore(alloc, self, 0x10);
     }
     int64_t index = static_cast<int64_t>(static_cast<int32_t>(self->size));
     uint64_t* slot = reinterpret_cast<uint64_t*>(
         reinterpret_cast<uint8_t*>(self->data) + index * 16);
     if (slot != nullptr) {
-        slot[0] = param_r8[0];
-        slot[1] = param_r8[1];
+        slot[0] = t[0];
+        slot[1] = t[1];
     }
     ++self->size;
 }

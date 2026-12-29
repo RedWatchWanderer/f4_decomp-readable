@@ -1451,15 +1451,15 @@ void hknpShapeManager::processMutatedShapes(hknpWorld* world)
 
 // @f4 0x141750190
 namespace ns_hknpShapeManager_MutableShapeInfo_ctor {
-uint64_t * hknpShapeManager_MutableShapeInfo_ctor(uint64_t *argument1,uint64_t argument2)
+uint64_t * hknpShapeManager_MutableShapeInfo_ctor(uint64_t *self,uint64_t shapeManager)
 {
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  argument1[1] = 0;
-  *(uint8_t *)(argument1 + 4) = 0;
-  *argument1 = argument2;
-  return argument1;
+  *(uint32_t *)((int64_t)self + 0x1c) = 0x80000000;
+  self[2] = 0;
+  *(uint32_t *)(self + 3) = 0;
+  self[1] = 0;
+  *(uint8_t *)(self + 4) = 0;
+  *self = shapeManager;
+  return self;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_ctor
 
@@ -1868,13 +1868,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkSignal1_MemberSlot_operator_delete_uchar(int64_t argument1)
+void hkSignal1_MemberSlot_operator_delete_uchar(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }
@@ -1886,13 +1886,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkSignal0_MemberSlot_operator_delete(int64_t argument1)
+void hkSignal0_MemberSlot_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }

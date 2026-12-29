@@ -263,18 +263,18 @@ BSDirectAtModifier::BSDirectAtModifier(hkFinishLoadedObjectFlag flag):hkbModifie
 
 // @f4 0x141f65ad0
 namespace ns_BSDirectAtModifier_activate {
-float BSDirectAtModifier_activate(uint64_t arg1)
+float BSDirectAtModifier_activate(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x50);
-    const float value2 = *reinterpret_cast<const float*>(arg1 + 0x84);
-    const float value3 = *reinterpret_cast<const float*>(arg1 + 0x88);
-    *reinterpret_cast<uint8_t*>(arg1 + 0xb1) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8c);
-    *reinterpret_cast<float*>(arg1 + 0xc4) = value2;
-    *reinterpret_cast<float*>(arg1 + 0xc8) = value3;
-    *reinterpret_cast<float*>(arg1 + 0xb4) = value2;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xbc) = value5;
-    *reinterpret_cast<float*>(arg1 + 0xb8) = value3;
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x50);
+    const float value2 = *reinterpret_cast<const float*>(self + 0x84);
+    const float value3 = *reinterpret_cast<const float*>(self + 0x88);
+    *reinterpret_cast<uint8_t*>(self + 0xb1) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x8c);
+    *reinterpret_cast<float*>(self + 0xc4) = value2;
+    *reinterpret_cast<float*>(self + 0xc8) = value3;
+    *reinterpret_cast<float*>(self + 0xb4) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0xbc) = value5;
+    *reinterpret_cast<float*>(self + 0xb8) = value3;
     return value3;
 }
 }   // namespace ns_BSDirectAtModifier_activate
@@ -347,15 +347,15 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned
 
 void BSDirectAtModifier_getActiveEvents(Object* apThis, unsigned __int64 auiArg1)
 {
-	int v0 = apThis->u98;
-	if ((int)((unsigned int)v0) >= 0)
+	int u982 = apThis->u98;
+	if ((int)((unsigned int)u982) >= 0)
 	{
-	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, v0, 1);
+	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, u982, 1);
 	}
-	int v1 = apThis->ua0;
-	if ((int)((unsigned int)v1) >= 0)
+	int ua02 = apThis->ua0;
+	if ((int)((unsigned int)ua02) >= 0)
 	{
-	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, v1, 1);
+	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, ua02, 1);
 	}
 }
 }   // namespace ns_BSDirectAtModifier_getActiveEvents

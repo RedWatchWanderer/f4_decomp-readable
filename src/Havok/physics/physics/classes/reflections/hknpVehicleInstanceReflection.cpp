@@ -17,11 +17,11 @@ void cleanupLoadedObjecthknpVehicleInstanceWheelInfo() {
 namespace ns_finishLoadedObjecthknpVehicleInstance {
 extern uint8_t hknpVehicleInstance_vftable[];
 
-void finishLoadedObjecthknpVehicleInstance(uint64_t *argument1)
+void finishLoadedObjecthknpVehicleInstance(uint64_t *p)
 {
-  if (argument1 != (uint64_t *)0x0) {
-    argument1[4] = 0;
-    *argument1 = reinterpret_cast<uint64_t>(hknpVehicleInstance_vftable);
+  if (p != (uint64_t *)0x0) {
+    p[4] = 0;
+    *p = reinterpret_cast<uint64_t>(hknpVehicleInstance_vftable);
   }
   return;
 }

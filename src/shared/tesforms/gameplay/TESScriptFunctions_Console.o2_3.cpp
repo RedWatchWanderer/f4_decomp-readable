@@ -106,10 +106,10 @@ void CombatDebugManager_ToggleDebug()
 
 // @f4 0x140551750
 namespace ns_UI_ToggleMenuSystemVisible {
-void UI_ToggleMenuSystemVisible(uint64_t arg1)
+void UI_ToggleMenuSystemVisible(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x248);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x248) = static_cast<uint8_t>(value1 == 0);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x248);
+    *reinterpret_cast<uint8_t*>(self + 0x248) = static_cast<uint8_t>(value1 == 0);
 }
 }   // namespace ns_UI_ToggleMenuSystemVisible
 
@@ -126,11 +126,11 @@ void ToggleGlobalSetting()
 
 // @f4 0x140551780
 namespace ns_ShadowSceneNode_ToggleWireframe {
-void ShadowSceneNode_ToggleWireframe(uint64_t arg1)
+void ShadowSceneNode_ToggleWireframe(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x226);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x227) = 0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x226) = static_cast<uint8_t>(value1 == 0);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x226);
+    *reinterpret_cast<uint8_t*>(self + 0x227) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x226) = static_cast<uint8_t>(value1 == 0);
 }
 }   // namespace ns_ShadowSceneNode_ToggleWireframe
 
@@ -3586,7 +3586,7 @@ void* std_Func_impl_Get_SetPapyrusVarFunctor(UnkObject* self) {
 
 // @f4 0x140553650
 namespace ns_std_basic_stringbuf_Getstate {
-uint32_t std_basic_stringbuf_Getstate(uint64_t argument1,uint8_t argument2)
+uint32_t std_basic_stringbuf_Getstate(uint64_t self,uint8_t _Mode)
 
 {
 
@@ -3594,25 +3594,25 @@ uint32_t std_basic_stringbuf_Getstate(uint64_t argument1,uint8_t argument2)
 
   value1 = 0;
 
-  if ((argument2 & 1) == 0) {
+  if ((_Mode & 1) == 0) {
 
     value1 = 4;
 
   }
 
-  if ((argument2 & 2) == 0) {
+  if ((_Mode & 2) == 0) {
 
     value1 = value1 | 2;
 
   }
 
-  if ((argument2 & 8) != 0) {
+  if ((_Mode & 8) != 0) {
 
     value1 = value1 | 8;
 
   }
 
-  if ((argument2 & 4) != 0) {
+  if ((_Mode & 4) != 0) {
 
     value1 = value1 | 0x10;
 

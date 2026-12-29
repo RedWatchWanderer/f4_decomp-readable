@@ -551,10 +551,10 @@ struct SourceObject
 
 SourceObject* hkClass_getMemberByName(void* arg3, void* arg4);
 
-void hkClassMemberAccessor_connect_hkClass(Result* result, uint8_t* base, void* arg3, void* arg4)
+void hkClassMemberAccessor_connect_hkClass(Result* result, uint8_t* base, void* klass, void* memberName)
 {
     result->data = 0;
-    SourceObject* source = hkClass_getMemberByName(arg3, arg4);
+    SourceObject* source = hkClass_getMemberByName(klass, memberName);
     result->object = source;
     if (source != 0)
         result->data = base + source->offset;

@@ -122,47 +122,47 @@ extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BGSScene_dtor(uint64_t *argument1)
+void BGSScene_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(BGSScene_vftable_TESForm);
-  argument1[4] = reinterpret_cast<uint64_t>(BGSScene_vftable_IKeywordFormBase);
-  if (argument1[0x15] != 0) {
-    TESQuest_RemoveScene((uint64_t)(argument1[0x15]), (uint64_t)(argument1));
+  *self = reinterpret_cast<uint64_t>(BGSScene_vftable_TESForm);
+  self[4] = reinterpret_cast<uint64_t>(BGSScene_vftable_IKeywordFormBase);
+  if (self[0x15] != 0) {
+    TESQuest_RemoveScene((uint64_t)(self[0x15]), (uint64_t)(self));
   }
-  BGSScene_ClearData((uint64_t)(argument1));
-  TESCondition_dtor((uint64_t)(argument1 + 0x18));
-  if (argument1[0x12] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0x12));
-    *(uint32_t *)(argument1 + 0x14) = 0;
+  BGSScene_ClearData((uint64_t)(self));
+  TESCondition_dtor((uint64_t)(self + 0x18));
+  if (self[0x12] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x12));
+    *(uint32_t *)(self + 0x14) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x14));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0x12));
-  if (argument1[0xf] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0xf));
-    *(uint32_t *)(argument1 + 0x11) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 0x14));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x12));
+  if (self[0xf] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0xf));
+    *(uint32_t *)(self + 0x11) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x11));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0xf));
-  if (argument1[0xc] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0xc));
-    *(uint32_t *)(argument1 + 0xe) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 0x11));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xf));
+  if (self[0xc] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0xc));
+    *(uint32_t *)(self + 0xe) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0xe));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0xc));
-  if (argument1[9] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 9));
-    *(uint32_t *)(argument1 + 0xb) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 0xe));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xc));
+  if (self[9] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 9));
+    *(uint32_t *)(self + 0xb) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0xb));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 9));
-  if (argument1[6] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 6));
-    *(uint32_t *)(argument1 + 8) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 0xb));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 9));
+  if (self[6] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 6));
+    *(uint32_t *)(self + 8) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 8));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 6));
-  IKeywordFormBase_dtor((uint64_t)(argument1 + 4));
-  TESForm_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 8));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 6));
+  IKeywordFormBase_dtor((uint64_t)(self + 4));
+  TESForm_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BGSScene_dtor
@@ -644,7 +644,7 @@ extern unsigned char BGSScene_AllKeywordDataMap_pTerminator[];
 extern unsigned char BGSScene_AllKeywordDataMap_pTable[];
 unsigned char BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 
-bool BGSScene_HasKeyword(__int64 a0, __int64 a1, __int64 a2)
+bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
 {
     __int64 v1004;
     __int64 v1005;
@@ -669,9 +669,9 @@ bool BGSScene_HasKeyword(__int64 a0, __int64 a1, __int64 a2)
     bool v1043;
     __int64 t5;
     __int64 t6;
-    v1004 = (__int64)((__int64)(a0) + (__int64)(-32));
-    v1005 = (__int64)((__int64)(a2));
-    v1006 = (__int64)((__int64)(a1));
+    v1004 = (__int64)((__int64)(self) + (__int64)(-32));
+    v1005 = (__int64)((__int64)(apData));
+    v1006 = (__int64)((__int64)(apKeyword));
     v1007 = (__int64)((__int64)&v_lh0);
     v1008 = (unsigned int)((unsigned int)0);
     v1009 = (__int64)(v1004);
@@ -2325,16 +2325,16 @@ bool BGSScene::CanActorsRunScene() {
 namespace ns_BGSScene_CheckforScenePackage {
 uint64_t BSTArray_ForEach_CalculateActorScenePackageFunctor(uint64_t, uint64_t);
 
-uint64_t BGSScene_CheckforScenePackage(uint64_t arg1, uint64_t arg2)
+uint64_t BGSScene_CheckforScenePackage(uint64_t self, uint64_t apActor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg2;
-    localState1.value1 = arg1;
-    const uint64_t callResult1 = BSTArray_ForEach_CalculateActorScenePackageFunctor((arg1 + 0x90), reinterpret_cast<uintptr_t>(&localState1));
+    localState1.value2 = apActor;
+    localState1.value1 = self;
+    const uint64_t callResult1 = BSTArray_ForEach_CalculateActorScenePackageFunctor((self + 0x90), reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 }   // namespace ns_BGSScene_CheckforScenePackage

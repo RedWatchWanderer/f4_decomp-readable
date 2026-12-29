@@ -525,9 +525,9 @@ unsigned int TESIdleManager_AddIdleAnimRoot_TESIdleForm(unsigned __int64 auiArg0
 {
 	if (apArg1)
 	{
-	unsigned __int64 r0 = BSFixedString_QString(&apArg1->k48);
-	unsigned __int64 v0 = r0;
-	return TESIdleManager_AddIdleAnimRoot_char(auiArg0, r0);
+	unsigned __int64 k482 = BSFixedString_QString(&apArg1->k48);
+	unsigned __int64 v0 = k482;
+	return TESIdleManager_AddIdleAnimRoot_char(auiArg0, k482);
 
 	}
 	return 0;
@@ -1373,19 +1373,19 @@ void* BSFixedString_operator_assign(void* target, void* source);
 bool TESNPC_GetRootBehaviorGraphName(void* npc, void* argA, void* argB);
 
 // Dispatches a per-form request to the handler for the record's type tag.
-void TESIdleManager_GetBehaviorGraphNameForForm(void* self, void* a2, void* a3)
+void TESIdleManager_GetBehaviorGraphNameForForm(void* self, void* aOutName, void* ap3d)
 {
     unsigned int formType = *((const unsigned char*)self + 0x1a);
 
     switch (formType) {
     case 0x2d:
-        TESNPC_GetRootBehaviorGraphName(self, a2, a3);
+        TESNPC_GetRootBehaviorGraphName(self, aOutName, ap3d);
         break;
     case 0x51:
-        BSFixedString_operator_assign(a2, (char*)self + 0x48);
+        BSFixedString_operator_assign(aOutName, (char*)self + 0x48);
         break;
     default:
-        TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(TESModel_GetModel_TESForm(self), a3, a2);
+        TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(TESModel_GetModel_TESForm(self), ap3d, aOutName);
         break;
     }
 }
@@ -1560,13 +1560,13 @@ void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 obj, __int64 valu
         int item147;
     } locals;
     __int64 value3;
-    __int64 value4;
-    __int64 value5;
-    __int64 value6;
+    __int64 item342;
+    __int64 item343;
+    __int64 item382;
     __int64 value7;
-    __int64 value8;
-    __int64 value9;
-    __int64 value10;
+    __int64 item1082;
+    __int64 item712;
+    __int64 item713;
     BSFixedString_operator_assign_2(value2, BSFixedString_ctor_char((__int64)&value3, 0));
     BSFixedString_dtor((__int64)&value3);
     if (obj != 0) {
@@ -1586,19 +1586,19 @@ void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(__int64 obj, __int64 valu
                 BSFixedString_dtor((__int64)&value3);
             } else {
                 FilePathUtilities_SplitPath(obj, (__int64)&locals.item75, (__int64)&locals);
-                value4 = locals.item34;
-                FilePathUtilities_SplitExt(value4 != 0 ? value4 : (__int64)str_empty, (__int64)&locals, (__int64)&locals.item112);
+                item342 = locals.item34;
+                FilePathUtilities_SplitExt(item342 != 0 ? item342 : (__int64)str_empty, (__int64)&locals, (__int64)&locals.item112);
                 BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign((__int64)&locals, (__int64)str_hkx);
             }
-            value5 = locals.item34;
-            value6 = (__int64)&locals.item38;
-            value7 = value5 != 0 ? value5 : (__int64)str_empty;
-            value8 = locals.item108;
-            if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject(value8 != 0 ? value8 : (__int64)str_empty, value7, value6) != 0) {
-                value9 = locals.item71;
-                FilePathUtilities_NormPath(value9 != 0 ? value9 : (__int64)str_empty, (__int64)&locals.item38, 1);
-                value10 = locals.item71;
-                BSFixedString_operator_assign_2(value2, BSFixedString_ctor_char((__int64)&value3, value10 != 0 ? value10 : (__int64)str_empty));
+            item343 = locals.item34;
+            item382 = (__int64)&locals.item38;
+            value7 = item343 != 0 ? item343 : (__int64)str_empty;
+            item1082 = locals.item108;
+            if (AnimationSystemUtils_GetRootBehaviorFilenameFromProject(item1082 != 0 ? item1082 : (__int64)str_empty, value7, item382) != 0) {
+                item712 = locals.item71;
+                FilePathUtilities_NormPath(item712 != 0 ? item712 : (__int64)str_empty, (__int64)&locals.item38, 1);
+                item713 = locals.item71;
+                BSFixedString_operator_assign_2(value2, BSFixedString_ctor_char((__int64)&value3, item713 != 0 ? item713 : (__int64)str_empty));
                 BSFixedString_dtor((__int64)&value3);
             }
         }
@@ -1669,19 +1669,19 @@ TESIdleForm* TESIdleManager::GetIdleForSequence(BGSActionData* apActionData, TES
 namespace ns_TESIdleManager_lambda_88342bdd_operator_call {
 uint64_t TESForm_InitItem(uint64_t);
 
-uint32_t TESIdleManager_lambda_88342bdd_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t TESIdleManager_lambda_88342bdd_operator_call(uint64_t self, uint64_t pidle, uint64_t abRemove)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(pidle);
     if (!(value1 == 0)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
         if (!((static_cast<uint8_t>((value2 >> 3)) & 1) != 0)) {
             TESForm_InitItem(value1);
             return 1;
         }
-        *reinterpret_cast<uint8_t*>(arg3) = 1;
+        *reinterpret_cast<uint8_t*>(abRemove) = 1;
         return 1;
     }
-    *reinterpret_cast<uint8_t*>(arg3) = 1;
+    *reinterpret_cast<uint8_t*>(abRemove) = 1;
     return 1;
 }
 }   // namespace ns_TESIdleManager_lambda_88342bdd_operator_call

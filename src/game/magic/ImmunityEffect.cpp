@@ -275,20 +275,20 @@ char* ActiveEffect_QEffectSetting(char*);
 extern char ImmunityEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* ImmunityEffect_ctor(char* arg0)
+char* ImmunityEffect_ctor(char* self)
 {
     ValueModifierEffect_ctor();
-    *reinterpret_cast<char**>(arg0) = ImmunityEffect_vftable;
-    char* result2 = ActiveEffect_QEffectSetting(arg0);
+    *reinterpret_cast<char**>(self) = ImmunityEffect_vftable;
+    char* result2 = ActiveEffect_QEffectSetting(self);
     char* value3 = *reinterpret_cast<char**>((result2 + 0x78));
     if (value3 != 0) {
         uint8_t value4 = *reinterpret_cast<uint8_t*>((value3 + 0x1A));
         if (value4 == 0xC) {
             char* value5 = *reinterpret_cast<char**>((value3 + 0x20));
-            *reinterpret_cast<char**>((arg0 + 0x98)) = value5;
+            *reinterpret_cast<char**>((self + 0x98)) = value5;
         }
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_ImmunityEffect_ctor
 

@@ -1131,7 +1131,7 @@ extern "C" void PipboyObject_AddMember(void* self, void* a2, void* a3);
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;
 
-extern "C" void* PipboyObject_CreateMember_PipboyArray(void* self, void* a2)
+extern "C" void* PipboyObject_CreateMember_PipboyArray(void* self, void* arName)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1143,7 +1143,7 @@ extern "C" void* PipboyObject_CreateMember_PipboyArray(void* self, void* a2)
     } else {
         obj = nullptr;
     }
-    PipboyObject_AddMember(self, a2, obj);
+    PipboyObject_AddMember(self, arName, obj);
     return obj;
 }
 }   // namespace ns_PipboyObject_CreateMember_PipboyArray
@@ -2661,31 +2661,31 @@ extern char BSTEventSink_PlayerDifficultySettingChanged_Event_vftable[];
 extern void* imp_DeleteCriticalSection;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyInventoryData_dtor(char* arg0)
+void PipboyInventoryData_dtor(char* self)
 {
-    BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy((arg0 + 0x170));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x150));
+    BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy((self + 0x170));
+    char* value2 = *reinterpret_cast<char**>((self + 0x150));
     if (value2 != 0) {
-        BSTArrayHeapAllocator_Deallocate((arg0 + 0x150));
-        *reinterpret_cast<uint32_t*>((arg0 + 0x160)) = 0;
+        BSTArrayHeapAllocator_Deallocate((self + 0x150));
+        *reinterpret_cast<uint32_t*>((self + 0x160)) = 0;
     }
-    BSTArrayBase_dtor((arg0 + 0x160));
-    BSTArrayHeapAllocator_dtor((arg0 + 0x150));
-    BSTScatterTableBase_dtor_BGSComponent((arg0 + 0x128));
-    BSTScatterTableBase_dtor_PipboyInventoryData((arg0 + 0xF8));
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = BSTEventSink_PlayerDifficultySettingChanged_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xD8)) = BSTEventSink_FavoriteMgr_Events_ComponentFavoriteEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xD0)) = BSTEventSink_BGSInventoryItemEvent_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xC8)) = BSTEventSink_HolotapeStateChanged_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xC0)) = BSTEventSink_InventoryInterface_FavoriteChangedEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xB8)) = BSTEventSink_PerkValueEvents_PerkValueChangedEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xB0)) = BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xA8)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_ActorEquipManagerEvent_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
-    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
-    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
-    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+    BSTArrayBase_dtor((self + 0x160));
+    BSTArrayHeapAllocator_dtor((self + 0x150));
+    BSTScatterTableBase_dtor_BGSComponent((self + 0x128));
+    BSTScatterTableBase_dtor_PipboyInventoryData((self + 0xF8));
+    *reinterpret_cast<char**>((self + 0xE0)) = BSTEventSink_PlayerDifficultySettingChanged_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xD8)) = BSTEventSink_FavoriteMgr_Events_ComponentFavoriteEvent_vftable;
+    *reinterpret_cast<char**>((self + 0xD0)) = BSTEventSink_BGSInventoryItemEvent_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xC8)) = BSTEventSink_HolotapeStateChanged_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xC0)) = BSTEventSink_InventoryInterface_FavoriteChangedEvent_vftable;
+    *reinterpret_cast<char**>((self + 0xB8)) = BSTEventSink_PerkValueEvents_PerkValueChangedEvent_vftable;
+    *reinterpret_cast<char**>((self + 0xB0)) = BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent_vftable;
+    *reinterpret_cast<char**>((self + 0xA8)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>((self + 0xA0)) = BSTEventSink_ActorEquipManagerEvent_Event_vftable;
+    *reinterpret_cast<char**>((self + 0x98)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
+    *reinterpret_cast<char**>(self) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((self + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((self + 0x8));
 }
 }   // namespace ns_PipboyInventoryData_dtor
 
@@ -2731,39 +2731,39 @@ extern char BSTEventSink_TESLocationClearedEvent_vftable[];
 extern void* imp_DeleteCriticalSection;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyMapData_dtor(char* arg0)
+void PipboyMapData_dtor(char* self)
 {
-    BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((arg0 + 0x1B8));
-    BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((arg0 + 0x188));
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x168));
+    BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((self + 0x1B8));
+    BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject((self + 0x188));
+    char* value3 = *reinterpret_cast<char**>((self + 0x168));
     if (value3 != 0) {
-        BSTArrayHeapAllocator_Deallocate((arg0 + 0x168));
-        *reinterpret_cast<uint32_t*>((arg0 + 0x178)) = 0;
+        BSTArrayHeapAllocator_Deallocate((self + 0x168));
+        *reinterpret_cast<uint32_t*>((self + 0x178)) = 0;
     }
-    BSTArrayBase_dtor((arg0 + 0x178));
-    BSTArrayHeapAllocator_dtor((arg0 + 0x168));
-    char* value8 = *reinterpret_cast<char**>((arg0 + 0x150));
+    BSTArrayBase_dtor((self + 0x178));
+    BSTArrayHeapAllocator_dtor((self + 0x168));
+    char* value8 = *reinterpret_cast<char**>((self + 0x150));
     if (value8 != 0) {
-        BSTArrayHeapAllocator_Deallocate((arg0 + 0x150));
-        *reinterpret_cast<uint32_t*>((arg0 + 0x160)) = 0;
+        BSTArrayHeapAllocator_Deallocate((self + 0x150));
+        *reinterpret_cast<uint32_t*>((self + 0x160)) = 0;
     }
-    BSTArrayBase_dtor((arg0 + 0x160));
-    BSTArrayHeapAllocator_dtor((arg0 + 0x150));
-    BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR((arg0 + 0x128));
-    BSTScatterTableBase_dtor_MapMarkerData((arg0 + 0xF8));
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xD8)) = BSTEventSink_TESLocationClearedEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xD0)) = BSTEventSink_LocalMapCameraUpdate_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xC8)) = BSTEventSink_LocationMarkerArrayUpdate_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xC0)) = BSTEventSink_CustomMarkerUpdate_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xB8)) = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xB0)) = BSTEventSink_TESQuestEvent_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xA8)) = BSTEventSink_BGSActorCellEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_PlayerUpdateEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_TravelMarkerStateChange_Event_vftable;
-    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
-    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
-    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+    BSTArrayBase_dtor((self + 0x160));
+    BSTArrayHeapAllocator_dtor((self + 0x150));
+    BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_TESObjectREFR((self + 0x128));
+    BSTScatterTableBase_dtor_MapMarkerData((self + 0xF8));
+    *reinterpret_cast<char**>((self + 0xE0)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>((self + 0xD8)) = BSTEventSink_TESLocationClearedEvent_vftable;
+    *reinterpret_cast<char**>((self + 0xD0)) = BSTEventSink_LocalMapCameraUpdate_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xC8)) = BSTEventSink_LocationMarkerArrayUpdate_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xC0)) = BSTEventSink_CustomMarkerUpdate_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xB8)) = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xB0)) = BSTEventSink_TESQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xA8)) = BSTEventSink_BGSActorCellEvent_vftable;
+    *reinterpret_cast<char**>((self + 0xA0)) = BSTEventSink_PlayerUpdateEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x98)) = BSTEventSink_TravelMarkerStateChange_Event_vftable;
+    *reinterpret_cast<char**>(self) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((self + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((self + 0x8));
 }
 }   // namespace ns_PipboyMapData_dtor
 
@@ -2836,24 +2836,24 @@ extern char BSTEventSink_SPECIALMenuEvent_NameChangedEvent_vftable[];
 extern void* imp_DeleteCriticalSection;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyPlayerInfoData_dtor(char* arg0)
+void PipboyPlayerInfoData_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x98)) = BSTEventSink_PlayerDifficultySettingChanged_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x90)) = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x88)) = BSTEventSink_PlayerActiveEffectChanged_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x80)) = BSTEventSink_BGSInventoryItemEvent_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x78)) = BSTEventSink_PlayerUpdateEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x70)) = BSTEventSink_SPECIALMenuEvent_NameChangedEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x68)) = BSTEventSink_HourPassed_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x60)) = BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x58)) = BSTEventSink_PerkPointIncreaseEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x50)) = BSTEventSink_LevelIncrease_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x48)) = BSTEventSink_ActorEquipManagerEvent_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x40)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x38)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) - 0x60)) = PipboyDataGroup_vftable;
-    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
-    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+    *reinterpret_cast<char**>(((self + 0x60) + 0x98)) = BSTEventSink_PlayerDifficultySettingChanged_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x90)) = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x88)) = BSTEventSink_PlayerActiveEffectChanged_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x80)) = BSTEventSink_BGSInventoryItemEvent_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x78)) = BSTEventSink_PlayerUpdateEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x70)) = BSTEventSink_SPECIALMenuEvent_NameChangedEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x68)) = BSTEventSink_HourPassed_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x60)) = BSTEventSink_PerkValueEvents_PerkEntryUpdatedEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x58)) = BSTEventSink_PerkPointIncreaseEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x50)) = BSTEventSink_LevelIncrease_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x48)) = BSTEventSink_ActorEquipManagerEvent_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x40)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x38)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) - 0x60)) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((self + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((self + 0x8));
 }
 }   // namespace ns_PipboyPlayerInfoData_dtor
 
@@ -2867,14 +2867,14 @@ extern char BSTEventSink_PlayerCharacterQuestEvent_Event_vftable[];
 extern void* imp_DeleteCriticalSection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyQuestData_dtor(char* arg0)
+void PipboyQuestData_dtor(char* self)
 {
-    BSTScatterTableBase_dtor_BGSInstancedQuestObjective((arg0 + 0xC0));
-    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_TESQuestEvent_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
-    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
-    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
-    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+    BSTScatterTableBase_dtor_BGSInstancedQuestObjective((self + 0xC0));
+    *reinterpret_cast<char**>((self + 0xA0)) = BSTEventSink_TESQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>((self + 0x98)) = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
+    *reinterpret_cast<char**>(self) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((self + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((self + 0x8));
 }
 }   // namespace ns_PipboyQuestData_dtor
 
@@ -2887,13 +2887,13 @@ extern char BSTEventSink_RadioManager_PipboyRadioTuningEvent_vftable[];
 extern void* imp_DeleteCriticalSection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyRadioData_dtor(char* arg0)
+void PipboyRadioData_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x40)) = BSTEventSink_RadioManager_PipboyRadioTuningEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x38)) = BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) - 0x60)) = PipboyDataGroup_vftable;
-    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
-    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+    *reinterpret_cast<char**>(((self + 0x60) + 0x40)) = BSTEventSink_RadioManager_PipboyRadioTuningEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x38)) = BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) - 0x60)) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((self + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((self + 0x8));
 }
 }   // namespace ns_PipboyRadioData_dtor
 
@@ -2905,12 +2905,12 @@ extern char BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable[];
 extern void* imp_DeleteCriticalSection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboySpecialData_dtor(char* arg0)
+void PipboySpecialData_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x38)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) - 0x60)) = PipboyDataGroup_vftable;
-    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
-    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+    *reinterpret_cast<char**>(((self + 0x60) + 0x38)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) - 0x60)) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((self + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((self + 0x8));
 }
 }   // namespace ns_PipboySpecialData_dtor
 
@@ -2929,19 +2929,19 @@ extern char BSTEventSink_ActorItemEquipped_Event_vftable[];
 extern void* imp_DeleteCriticalSection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyStatsData_dtor(char* arg0)
+void PipboyStatsData_dtor(char* self)
 {
-    BSTScatterTableBase_dtor_ActiveEffect((arg0 + 0x110));
-    BSTScatterTableBase_dtor_MagicItem_PipboyObject((arg0 + 0xE0));
-    *reinterpret_cast<char**>((arg0 + 0xC0)) = BSTEventSink_BGSInventoryItemEvent_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xB8)) = BSTEventSink_ActorItemEquipped_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xB0)) = BSTEventSink_ConditionBoyEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xA8)) = BSTEventSink_PlayerActiveEffectChanged_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
-    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
-    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
-    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+    BSTScatterTableBase_dtor_ActiveEffect((self + 0x110));
+    BSTScatterTableBase_dtor_MagicItem_PipboyObject((self + 0xE0));
+    *reinterpret_cast<char**>((self + 0xC0)) = BSTEventSink_BGSInventoryItemEvent_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xB8)) = BSTEventSink_ActorItemEquipped_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xB0)) = BSTEventSink_ConditionBoyEvent_vftable;
+    *reinterpret_cast<char**>((self + 0xA8)) = BSTEventSink_PlayerActiveEffectChanged_Event_vftable;
+    *reinterpret_cast<char**>((self + 0xA0)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
+    *reinterpret_cast<char**>((self + 0x98)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>(self) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((self + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((self + 0x8));
 }
 }   // namespace ns_PipboyStatsData_dtor
 
@@ -2959,18 +2959,18 @@ extern char BSTEventSink_LoadingStatusChanged_Event_vftable[];
 extern void* imp_DeleteCriticalSection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyStatusData_dtor(char* arg0)
+void PipboyStatusData_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x68)) = BSTEventSink_UserEventEnabledEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x60)) = BSTEventSink_VATSEvents_ModeChange_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x58)) = BSTEventSink_LoadingStatusChanged_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x50)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x48)) = BSTEventSink_MenuOpenCloseEvent_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x40)) = BSTEventSink_PlayerInDialogueChanged_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) + 0x38)) = BSTEventSink_PlayerLifeStateChanged_Event_vftable;
-    *reinterpret_cast<char**>(((arg0 + 0x60) - 0x60)) = PipboyDataGroup_vftable;
-    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
-    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+    *reinterpret_cast<char**>(((self + 0x60) + 0x68)) = BSTEventSink_UserEventEnabledEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x60)) = BSTEventSink_VATSEvents_ModeChange_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x58)) = BSTEventSink_LoadingStatusChanged_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x50)) = BSTEventSink_BGSInventoryListEvent_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x48)) = BSTEventSink_MenuOpenCloseEvent_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x40)) = BSTEventSink_PlayerInDialogueChanged_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) + 0x38)) = BSTEventSink_PlayerLifeStateChanged_Event_vftable;
+    *reinterpret_cast<char**>(((self + 0x60) - 0x60)) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((self + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((self + 0x8));
 }
 }   // namespace ns_PipboyStatusData_dtor
 
@@ -2986,16 +2986,16 @@ extern char BSTEventSink_Workshop_WorkshopModeEvent_vftable[];
 extern void* imp_DeleteCriticalSection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyWorkshopData_dtor(char* arg0)
+void PipboyWorkshopData_dtor(char* self)
 {
-    BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR((arg0 + 0x118));
-    BSTScatterTableBase_dtor_BSFixedStringCS_int((arg0 + 0xE8));
-    BSTScatterTableBase_dtor_uint_PipboyObject((arg0 + 0xB8));
-    *reinterpret_cast<char**>((arg0 + 0xA0)) = BSTEventSink_Workshop_WorkshopModeEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x98)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
-    *reinterpret_cast<char**>(arg0) = PipboyDataGroup_vftable;
-    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((arg0 + 0x60));
-    BSTEventSource_PipboyValueChangedEvent_dtor((arg0 + 0x8));
+    BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR((self + 0x118));
+    BSTScatterTableBase_dtor_BSFixedStringCS_int((self + 0xE8));
+    BSTScatterTableBase_dtor_uint_PipboyObject((self + 0xB8));
+    *reinterpret_cast<char**>((self + 0xA0)) = BSTEventSink_Workshop_WorkshopModeEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x98)) = BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable;
+    *reinterpret_cast<char**>(self) = PipboyDataGroup_vftable;
+    reinterpret_cast<void (*)(char*)>(imp_DeleteCriticalSection)((self + 0x60));
+    BSTEventSource_PipboyValueChangedEvent_dtor((self + 0x8));
 }
 }   // namespace ns_PipboyWorkshopData_dtor
 

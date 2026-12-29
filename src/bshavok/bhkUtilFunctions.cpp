@@ -3369,11 +3369,11 @@ namespace ns_BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28 {
 uint64_t bhkUtilFunctions_lambda_352b0f28_operator_call(uint64_t, uint32_t);
 uint64_t BSTBTreePolicy_IterateNode_lambda_352b0f28(uint64_t, uint64_t);
 
-void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t arg1, uint64_t arg2)
+void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t arFunctor)
 {
     uint64_t outputValue1;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    outputValue1 = arg2;
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    outputValue1 = arFunctor;
     if (value61 == 0) {
         return;
     } else {
@@ -6169,15 +6169,15 @@ template uint32_t BSTArray<bhkPhysicsSystem*, BSScrapArrayAllocator>::Add(bhkPhy
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add {
 extern uint64_t BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve(void);
 
-int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add(int64_t argument1,uint64_t *argument2)
+int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add(int64_t self,uint64_t *amValue)
 {
   uint64_t *value1;
 
   value1 = (uint64_t *)BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve();
   if (value1 != (uint64_t *)0x0) {
-    *value1 = *argument2;
+    *value1 = *amValue;
   }
-  return *(int *)(argument1 + 0x38) + -1;
+  return *(int *)(self + 0x38) + -1;
 }
 }   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add
 

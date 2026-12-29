@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "stddef.h"
 
 // @f4 0x141dcb240
 #pragma push_macro("VSLOT")
@@ -121,10 +122,8 @@ public:
     hkUint8 pad1b0[0x460 - 0x1b0];
     bhkCharacterRigidBody CharRigidBody;         // 460
 };
-#ifdef __clang__
-static_assert(__builtin_offsetof(bhkCharRigidBodyController, kCenterOffset) == 0x1a0, "controller center");
-static_assert(__builtin_offsetof(bhkCharRigidBodyController, CharRigidBody.pCharacterRigidBody) == 0x470, "controller body");
-#endif
+static_assert(offsetof(bhkCharRigidBodyController, kCenterOffset) == 0x1a0, "controller center");
+static_assert(offsetof(bhkCharRigidBodyController, CharRigidBody.pCharacterRigidBody) == 0x470, "controller body");
 
 // src: PC_PDB_2019 0x141dcb240
 void bhkCharRigidBodyController::GetPositionImpl(hkVector4f& arPos, bool abApplyCenterOffset) const

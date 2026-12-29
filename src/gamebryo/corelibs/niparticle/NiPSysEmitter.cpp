@@ -66,8 +66,8 @@ void NiPSysEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u5c = apThis->u5c;
 	apArg1->u64 = apThis->u64;
 	apArg1->u68 = apThis->u68;
-	unsigned int v0 = apThis->u60;
-	apArg1->u60 = v0;
+	unsigned int u602 = apThis->u60;
+	apArg1->u60 = u602;
 }
 }   // namespace ns_NiPSysEmitter_CopyMembers
 
@@ -269,39 +269,39 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiPSysEmitter_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiPSysEmitter_SaveBinary(uint64_t self, uint64_t kStream)
 {
     NiPSysModifier_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(arg1 + 0x34, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(self + 0x34, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(arg1 + 0x38, 4);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(self + 0x38, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->Invoke(arg1 + 0x3c, 4);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->Invoke(self + 0x3c, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_8b*>(value14)->Invoke(arg1 + 0x40, 4);
+    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_8b*>(value14)->Invoke(self + 0x40, 4);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
-    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_a9*>(value18)->Invoke(arg1 + 0x44, 4);
+    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_a9*>(value18)->Invoke(self + 0x44, 4);
     *reinterpret_cast<uint64_t*>(value18 + 0x8) = (*reinterpret_cast<const uint64_t*>(value18 + 0x8) + callResult6);
-    const uint64_t value22 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_c7*>(value22)->Invoke(arg1 + 0x48, 4);
+    const uint64_t value22 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_c7*>(value22)->Invoke(self + 0x48, 4);
     *reinterpret_cast<uint64_t*>(value22 + 0x8) = (*reinterpret_cast<const uint64_t*>(value22 + 0x8) + callResult7);
-    NiColorA_SaveBinary(arg1 + 0x4c, arg2);
-    const uint64_t value27 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult9 = reinterpret_cast<DispatchInterface_f1*>(value27)->Invoke(arg1 + 0x5c, 4);
+    NiColorA_SaveBinary(self + 0x4c, kStream);
+    const uint64_t value27 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult9 = reinterpret_cast<DispatchInterface_f1*>(value27)->Invoke(self + 0x5c, 4);
     *reinterpret_cast<uint64_t*>(value27 + 0x8) = (*reinterpret_cast<const uint64_t*>(value27 + 0x8) + callResult9);
-    const uint64_t value31 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult10 = reinterpret_cast<DispatchInterface_10f*>(value31)->Invoke(arg1 + 0x60, 4);
+    const uint64_t value31 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult10 = reinterpret_cast<DispatchInterface_10f*>(value31)->Invoke(self + 0x60, 4);
     *reinterpret_cast<uint64_t*>(value31 + 0x8) = (*reinterpret_cast<const uint64_t*>(value31 + 0x8) + callResult10);
-    const uint64_t value35 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult11 = reinterpret_cast<DispatchInterface_12d*>(value35)->Invoke(arg1 + 0x64, 4);
+    const uint64_t value35 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult11 = reinterpret_cast<DispatchInterface_12d*>(value35)->Invoke(self + 0x64, 4);
     *reinterpret_cast<uint64_t*>(value35 + 0x8) = (*reinterpret_cast<const uint64_t*>(value35 + 0x8) + callResult11);
-    const uint64_t value39 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult12 = reinterpret_cast<DispatchInterface_14b*>(value39)->Invoke(arg1 + 0x68, 4);
+    const uint64_t value39 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult12 = reinterpret_cast<DispatchInterface_14b*>(value39)->Invoke(self + 0x68, 4);
     *reinterpret_cast<uint64_t*>(value39 + 0x8) = (*reinterpret_cast<const uint64_t*>(value39 + 0x8) + callResult12);
     return callResult12;
 }

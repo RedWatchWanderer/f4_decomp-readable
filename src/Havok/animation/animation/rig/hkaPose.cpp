@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <emmintrin.h>
+#include "fields/hkaPose.h"
 
 // @f4 0x1418bc810
 namespace ns_hkaPose_ctor_hkArrayBase {
@@ -1365,21 +1366,21 @@ template hkResult hkArrayBase<float>::_reserveExactly(hkMemoryAllocator& alloc, 
 namespace ns_hkaPose_makeFirstChildrenModelSpace {
 extern void hkaPose_calculateBoneModelSpace(uint64_t, uint32_t);
 
-void hkaPose_makeFirstChildrenModelSpace(int64_t *argument1,int argument2)
+void hkaPose_makeFirstChildrenModelSpace(int64_t *self,int boneIdx)
 {
   int value1;
   int64_t value2;
   int value3;
 
-  value3 = argument2 + 1;
-  value1 = *(int *)(*argument1 + 0x30);
+  value3 = boneIdx + 1;
+  value1 = *(int *)(*self + 0x30);
   for (value2 = (int64_t)value3; value2 < value1; value2 = value2 + 1) {
-    if (*(short *)(*(int64_t *)(*argument1 + 0x18) + value2 * 2) == argument2) {
-      if ((*(uint8_t *)(argument1[5] + value2 * 4) & 2) != 0) {
-        hkaPose_calculateBoneModelSpace((uint64_t)(argument1), (uint32_t)(value3));
+    if (*(short *)(*(int64_t *)(*self + 0x18) + value2 * 2) == boneIdx) {
+      if ((*(uint8_t *)(self[5] + value2 * 4) & 2) != 0) {
+        hkaPose_calculateBoneModelSpace((uint64_t)(self), (uint32_t)(value3));
       }
-      *(uint32_t *)(argument1[5] + value2 * 4) = 1;
-      *(uint8_t *)((int64_t)argument1 + 0x39) = 0;
+      *(uint32_t *)(self[5] + value2 * 4) = 1;
+      *(uint8_t *)&((fields::hkaPose *)self)->m_localInSync_m_bool = 0;
     }
     value3 = value3 + 1;
   }

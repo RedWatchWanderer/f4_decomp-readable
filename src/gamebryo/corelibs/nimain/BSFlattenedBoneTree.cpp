@@ -187,15 +187,15 @@ unsigned char BSFlattenedBoneTree_RemoveAVObjectFromScenegraph(unsigned __int64 
 	{
 	if (apArg1)
 	{
-	unsigned __int64 r0 = BSFlattenedBoneTree_Find_2(auiArg0, 1);
-	if (r0)
+	unsigned __int64 find = BSFlattenedBoneTree_Find_2(auiArg0, 1);
+	if (find)
 	{
-	unsigned int r1 = BSFlattenedBoneTree_GetBoneIndex(r0, &apArg1->k10);
-	if ((int)((unsigned int)r1) < 0)
+	unsigned int k102 = BSFlattenedBoneTree_GetBoneIndex(find, &apArg1->k10);
+	if ((int)((unsigned int)k102) < 0)
 	{
 	return 0;
 	}
-	BSFlattenedBoneTree_RemoveBone(r0, (unsigned int)r1);
+	BSFlattenedBoneTree_RemoveBone(find, (unsigned int)k102);
 	return 1;
 	}
 	NiAVObject_DetachFromScenegraph(apArg1);
@@ -1005,13 +1005,9 @@ public:
 };
 class NiAVObject {
 public:
-#ifdef __clang__
   // A synthetic virtual destructor shifts the aligned transform by 16
   // bytes under the Clang MS ABI. Only the data layout is used here.
   void* vptr;
-#else
-  virtual ~NiAVObject();
-#endif
   char pad8[0x68];
   NiTransform m_kWorld;
 };
@@ -1036,10 +1032,8 @@ protected:
   void UpdateBoneArray();
 };
 
-#ifdef __clang__
 static_assert(offsetof(NiAVObject, m_kWorld) == 0x70, "world transform offset");
 static_assert(offsetof(BSFlattenedBoneTree, pBoneA) == 0x148, "bone array offset");
-#endif
 // src: PC_PDB_2019 0x141ba2090
 void BSFlattenedBoneTree::UpdateBoneArray() {
   unsigned int uiCount = iBoneCount;

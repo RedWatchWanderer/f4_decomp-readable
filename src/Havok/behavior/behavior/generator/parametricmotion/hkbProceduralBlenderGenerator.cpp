@@ -331,15 +331,15 @@ extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_dtor(uint64_t);
 extern void hkbProceduralBlenderGenerator_createBlender(uint64_t, uint64_t);
 
-void hkbProceduralBlenderGenerator_precompute(int64_t *argument1,uint64_t argument2)
+void hkbProceduralBlenderGenerator_precompute(int64_t *self,uint64_t context)
 {
   char value1;
   uint8_t buffer8 [8];
 
   hkStringPtr_ctor((uint64_t)(buffer8));
-  value1 = (char)(((Callback3R)(*(uint64_t *)(*argument1 + 0x68)))((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(buffer8)));
+  value1 = (char)(((Callback3R)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(0), (uint64_t)(buffer8)));
   if (value1 != '\0') {
-    hkbProceduralBlenderGenerator_createBlender((uint64_t)(argument1), (uint64_t)(argument2));
+    hkbProceduralBlenderGenerator_createBlender((uint64_t)(self), (uint64_t)(context));
   }
   hkStringPtr_dtor((uint64_t)(buffer8));
   return;

@@ -153,7 +153,7 @@ typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t NiBoolInterpolator_ms_RTTI[];
 void NiBoolInterpolator_SetPoseValue(uint64_t, uint64_t);
 
-void NiPSysModifierBoolCtlr_SynchronizePoseInterpolator(int64_t *argument1,int64_t *argument2)
+void NiPSysModifierBoolCtlr_SynchronizePoseInterpolator(int64_t *self,int64_t *pkInterp)
 
 {
   bool value1;
@@ -161,11 +161,11 @@ void NiPSysModifierBoolCtlr_SynchronizePoseInterpolator(int64_t *argument1,int64
   int64_t *value3;
   uint8_t auStackX_8 [8];
 
-  if (argument2 == (int64_t *)0x0) {
+  if (pkInterp == (int64_t *)0x0) {
     value3 = (int64_t *)0x0;
   }
   else {
-    for (value2 = (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x10)))((uint64_t)(argument2)); value2 != 0;
+    for (value2 = (*reinterpret_cast<const StoredCallback1*>((*pkInterp + 0x10)))((uint64_t)(pkInterp)); value2 != 0;
         value2 = *(int64_t *)(value2 + 8)) {
       if (value2 == reinterpret_cast<uintptr_t>(NiBoolInterpolator_ms_RTTI)) {
         value1 = true;
@@ -176,10 +176,10 @@ void NiPSysModifierBoolCtlr_SynchronizePoseInterpolator(int64_t *argument1,int64
 finish:
     value3 = (int64_t *)0x0;
     if (value1) {
-      value3 = argument2;
+      value3 = pkInterp;
     }
   }
-  (*reinterpret_cast<const StoredCallback2*>((*argument1 + 0x208)))((uint64_t)(argument1), (uint64_t)(auStackX_8));
+  (*reinterpret_cast<const StoredCallback2*>((*self + 0x208)))((uint64_t)(self), (uint64_t)(auStackX_8));
   NiBoolInterpolator_SetPoseValue((uint64_t)(value3),(uint64_t)(auStackX_8[0]));
   return;
 }

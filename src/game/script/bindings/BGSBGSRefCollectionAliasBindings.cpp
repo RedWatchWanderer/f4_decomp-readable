@@ -243,16 +243,16 @@ void GameScript_LogAliasError(char*, const char*, char*, uint32_t, uint32_t);
 void TESQuest_RemoveRefFromCollectionAlias(char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_mem_RefCollectionAlias_RemoveRef(char* arg0, uint32_t arg1, char* arg2, char* arg3)
+void GameScript_mem_RefCollectionAlias_RemoveRef(char* apVM, uint32_t auiStackID, char* apSelf, char* arg3)
 {
     if (arg3 != 0) {
-        char* value2 = *reinterpret_cast<char**>((arg2 + 0x10));
+        char* value2 = *reinterpret_cast<char**>((apSelf + 0x10));
         if (value2 != 0) {
-            TESQuest_RemoveRefFromCollectionAlias(value2, arg2, arg3);
+            TESQuest_RemoveRefFromCollectionAlias(value2, apSelf, arg3);
         }
         return;
     }
-    GameScript_LogAliasError(arg2, "Cannot remove a None reference from the alias", arg0, arg1, 0x2);
+    GameScript_LogAliasError(apSelf, "Cannot remove a None reference from the alias", apVM, auiStackID, 0x2);
 }
 }   // namespace ns_GameScript_mem_RefCollectionAlias_RemoveRef
 

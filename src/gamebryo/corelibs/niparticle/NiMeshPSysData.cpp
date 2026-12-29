@@ -167,17 +167,17 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t NiMeshPSysData_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
     NiPSysData_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0xb0);
-    const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(value291)->Invoke(arg3);
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arg2 + 0xb0);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xb0);
+    const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(value291)->Invoke(kCloning);
+    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(pkDest + 0xb0);
     if (!(value481 == callResult421)) {
         if (!(callResult421 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg2 + 0xb0) = callResult421;
+        *reinterpret_cast<uint64_t*>(pkDest + 0xb0) = callResult421;
         if (!(value481 == 0)) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
             if (!(atomicValue811 != 0)) {
@@ -186,8 +186,8 @@ uint32_t NiMeshPSysData_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
             }
         }
     }
-    const uint8_t value931 = *reinterpret_cast<const uint8_t*>(arg1 + 0xb8);
-    *reinterpret_cast<uint8_t*>(arg2 + 0xb8) = static_cast<uint8_t>(static_cast<uint32_t>(value931));
+    const uint8_t value931 = *reinterpret_cast<const uint8_t*>(self + 0xb8);
+    *reinterpret_cast<uint8_t*>(pkDest + 0xb8) = static_cast<uint8_t>(static_cast<uint32_t>(value931));
     return static_cast<uint32_t>(value931);
 }
 }   // namespace ns_NiMeshPSysData_CopyMembers
@@ -342,18 +342,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiMeshPSysData_LinkObject(uint64_t arg1, uint64_t arg2)
+uint64_t NiMeshPSysData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiPSysData_LinkObject();
-    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arg2);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0xb0);
+    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xb0);
     if (value291 == callResult241) {
         return callResult241;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0xb0) = callResult241;
+        *reinterpret_cast<uint64_t*>(self + 0xb0) = callResult241;
         if (value291 == 0) {
             return callResult241;
         } else {
@@ -736,12 +736,12 @@ void ResetMeshes(NiMeshPSysData* data)
 
 // @f4 0x141c66d50
 namespace ns_NiMeshPSysData_GetPool {
-uint64_t NiMeshPSysData_GetPool(uint64_t arg1, uint64_t arg2)
+uint64_t NiMeshPSysData_GetPool(uint64_t self, uint64_t auiPool)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg1 + 0xd2);
-    if (!(static_cast<uint32_t>(arg2) >= static_cast<uint32_t>(value1))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0xd2);
+    if (!(static_cast<uint32_t>(auiPool) >= static_cast<uint32_t>(value1))) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xc8);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiPool)) * 8));
         return value3;
     }
     return static_cast<uint64_t>(0);

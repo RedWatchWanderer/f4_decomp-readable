@@ -19,6 +19,7 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "BSFixedString.h"
 #include "shared/BSTDerivedCreator.h"
+#include "fields/MovementPathManagerArbiter.h"
 
 // @f4 0x1424fee20
 namespace ns_IMovementPathManagerAgent_AddRestrictionsForRepath {
@@ -355,22 +356,22 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
     *(uint8_t ***)(self + 0x18) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementSetGoal);
     *(uint8_t ***)(self + 0x20) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementQueryPathingState);
     ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-    v2 = *(int64_t **)(self + 0x40);
+    v2 = *(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface;
     if (v2 != (int64_t *)0x0) {
         (*(void (**)(int64_t *, uint8_t *))(*v2 + 0x20))(v2,&IMovementSetGoal_TypeString);
-        (*(void (**)(int64_t *, uint8_t *))(**(int64_t **)(self + 0x40) + 0x20))(*(int64_t **)(self + 0x40),&IMovementQueryPathingState_TypeString);
-        *(uint64_t *)(self + 0x40) = 0;
+        (*(void (**)(int64_t *, uint8_t *))(**(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface + 0x20))(*(int64_t * *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface,&IMovementQueryPathingState_TypeString);
+        *(uint64_t *)&((fields::MovementPathManagerArbiter *)self)->pRegisterInterface = 0;
     }
     if (w_this_00.v != (uint8_t *)0x0) {
         ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
     }
-    this_01 = *(uint8_t **)(self + 0x60);
+    this_01 = *(uint8_t * *)&((fields::MovementPathManagerArbiter *)self)->spMessageQueue_pPtr;
     if (this_01 != (uint8_t *)0x0) {
         if (_InterlockedDecrement((long *)&*(int *)this_01) == 0) {
             BSActorPathingMessageQueue_scalar_deleting_dtor(this_01,1);
         }
     }
-    this_02 = *(uint8_t **)(self + 0x58);
+    this_02 = *(uint8_t * *)&((fields::MovementPathManagerArbiter *)self)->spPath_pPtr;
     if (this_02 != (uint8_t *)0x0) {
         if (_InterlockedDecrement((long *)&*(int *)this_02) == 0) {
             BSPathingSolution_dtor(this_02);
@@ -380,16 +381,16 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_02), false);
         }
     }
-    v3 = *(uint64_t **)(self + 0x50);
+    v3 = *(uint64_t * *)&((fields::MovementPathManagerArbiter *)self)->spRequest_pPtr;
     if (v3 != (uint64_t *)0x0) {
         v1 = (int *)(v3 + 1);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
             (*(void (**)(uint64_t *, uint64_t))*v3)(v3,1);
         }
     }
-    if (*(int64_t *)(self + 0x28) != 0) {
+    if (*(int64_t *)&((fields::MovementPathManagerArbiter *)self)->pAgentsA_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate((uint8_t *)(self + 0x28));
-        *(uint32_t *)(self + 0x38) = 0;
+        ((fields::MovementPathManagerArbiter *)self)->pAgentsA_iSize = 0;
     }
     BSTArrayBase_dtor((uint8_t *)(self + 0x38));
     BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x28));
@@ -551,25 +552,25 @@ public:
 extern unsigned char IMovementSetGoal_TypeString[];
 extern unsigned char IMovementQueryPathingState_TypeString[];
 
-uint64_t MovementPathManagerArbiter_UnregisterWithController(uint64_t arg1)
+uint64_t MovementPathManagerArbiter_UnregisterWithController(uint64_t self)
 {
-    const uint64_t callResult1 = BSReadWriteLock_LockForWrite(arg1 + 0x68);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t callResult1 = BSReadWriteLock_LockForWrite(self + 0x68);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (value2 == 0) {
-        if (arg1 + 0x68 == 0) {
+        if (self + 0x68 == 0) {
             return callResult1;
         }
-        const uint64_t callResult2 = BSReadWriteLock_UnlockWrite(arg1 + 0x68);
+        const uint64_t callResult2 = BSReadWriteLock_UnlockWrite(self + 0x68);
         return callResult2;
     }
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetGoal_TypeString));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_3d*>(value5)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryPathingState_TypeString));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = 0;
-    if (arg1 + 0x68 == 0) {
+    *reinterpret_cast<uint64_t*>(self + 0x40) = 0;
+    if (self + 0x68 == 0) {
         return callResult3;
     }
-    const uint64_t callResult4 = BSReadWriteLock_UnlockWrite(arg1 + 0x68);
+    const uint64_t callResult4 = BSReadWriteLock_UnlockWrite(self + 0x68);
     return callResult4;
 }
 }   // namespace ns_MovementPathManagerArbiter_UnregisterWithController
@@ -1684,7 +1685,7 @@ __int64 BSPathingLocation_ctor(__int64);
 void BSPathingLocation_dtor(__int64);
 __int64 MovementPathManagerArbiter_ProcessAgentResult(__int64, int, __int64);
 
-struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter_UpdateProcessingPath(__int64 a0, __int64 a1)
+struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter_UpdateProcessingPath(__int64 self, __int64 arUpdateData)
 {
     U_lframe lframe;
     unsigned int v1011; int v_pre108;
@@ -1729,7 +1730,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     __int64 v1114;
     unsigned int v1115;
     __int64 v1116;
-    __int64 v1121;
+    __int64 processAgentResult;
     unsigned int v1130;
     __int64 v1131;
     __int64 v1132;
@@ -1748,15 +1749,15 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     __int64 v1186;
     unsigned char t22;
     unsigned char t30;
-    v1011 = (unsigned int)(*(int*)((char*)((__int64)(a0)) + 56));
+    v1011 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 56));
     v1012 = (unsigned int)((unsigned int)0);
-    v1013 = (__int64)((__int64)(a0));
+    v1013 = (__int64)((__int64)(self));
     v1014 = (__int64)((__int64)&lframe + (__int64)40);
-    v1015 = (__int64)((__int64)(a1));
+    v1015 = (__int64)((__int64)(arUpdateData));
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1012);
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1012);
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1012));
-    v_pre102 = *(int*)((char*)((__int64)(a0)) + 56); v_pre108 = *(int*)((char*)((__int64)(a0)) + 56); BSTArrayBase_ctor((__int64)(v1014));
+    v_pre102 = *(int*)((char*)((__int64)(self)) + 56); v_pre108 = *(int*)((char*)((__int64)(self)) + 56); BSTArrayBase_ctor((__int64)(v1014));
     v1029 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     v1030 = (unsigned int)(((unsigned int)(v_pre102)));
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1029);
@@ -1827,7 +1828,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     v1115 = (unsigned int)(v1066);
     v1116 = (__int64)(v1013);
     *(unsigned char*)&v_lh0 = (unsigned char)((unsigned char)(v1012));
-    v1121 = (__int64)MovementPathManagerArbiter_ProcessAgentResult((__int64)(v1116), (int)((int)(v1115)), (__int64)(v1114));
+    processAgentResult = (__int64)MovementPathManagerArbiter_ProcessAgentResult((__int64)(v1116), (int)((int)(v1115)), (__int64)(v1114));
     if ((unsigned char)(v_lh0) != (unsigned char)(v1012)) {
         v1130 = (unsigned int)((unsigned int)(v1012));
         if ((unsigned int)*(int*)((char*)(v1013) + 56) > v1130) {
@@ -2078,10 +2079,10 @@ Result3* MovementMessageSetStaticPath_ctor_bool(unsigned __int64, unsigned int);
 void MovementPathManagerArbiter_SetStaticPathState(Object* apThis, unsigned char auiArg1)
 {
 	Local8 kLocal8;
-	Type1_40* v0 = (Type1_40*)apThis->p40;
-	if (v0)
+	Type1_40* p402 = (Type1_40*)apThis->p40;
+	if (p402)
 	{
-	Result0* r0 = v0->V3(IMovementMessageInterface_TypeString);
+	Result0* r0 = p402->V3(IMovementMessageInterface_TypeString);
 	if (r0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -2572,7 +2573,7 @@ struct MovementMessageNewPath {
     RefCounted* ref;
 };
 
-extern "C" MovementMessageNewPath* MovementMessageNewPath_ctor(MovementMessageNewPath* self, void* a2, RefCounted** src)
+extern "C" MovementMessageNewPath* MovementMessageNewPath_ctor(MovementMessageNewPath* self, void* aspRequest, RefCounted** src)
 {
     MovementMessagePathEvent_ctor(self);
     self->vtable = &MovementMessageNewPath_vftable;
@@ -2598,13 +2599,13 @@ struct MovementMessageNewPath {
     volatile long* ref18;
 };
 
-extern "C" MovementMessageNewPath* MovementMessageUpdateRequestImmediate_ctor(MovementMessageNewPath* self, void* a2, void** a3)
+extern "C" MovementMessageNewPath* MovementMessageUpdateRequestImmediate_ctor(MovementMessageNewPath* self, void* aspRequest, void** arspPath)
 {
     MovementMessagePathEvent_ctor(self);
     self->vtable = &MovementMessageNewPath_vftable;
-    long* p = static_cast<long*>(*a3);
+    long* p = static_cast<long*>(*arspPath);
     self->ref18 = p;
-    long* q = static_cast<long*>(*a3);
+    long* q = static_cast<long*>(*arspPath);
     if (q != nullptr) {
         _InterlockedIncrement(q);
     }
@@ -3371,26 +3372,26 @@ namespace ns_BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_C
 void BSPathingLocation_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear(int64_t argument1,char argument2)
+void BSTArray_MovementPathManagerAgentReturnData_BSScrapArrayAllocator_Clear(int64_t self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  if (*(int64_t *)(argument1 + 8) != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value1 = *(int64_t *)(argument1 + 8) + 8;
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+  if (*(int64_t *)(self + 8) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value1 = *(int64_t *)(self + 8) + 8;
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSPathingLocation_dtor((uint64_t)(value1));
         value1 = value1 + 0x40;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
   }
   return;
 }

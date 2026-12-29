@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "shared/HandleManager.h"
+#include "fields/PackageTarget.h"
 
 // @f4 0x140729090
 namespace ns_PackageTarget_lambda_3763db3e_ctor {
@@ -662,7 +663,7 @@ extern "C" void PackageTarget_SetTargReference(uint8_t* self, Param* param)
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value);
     }
     if (*self == 0) {
-        *(uint32_t*)(self + 8) = value;
+        *(uint32_t *)&((fields::PackageTarget *)self)->eInterruptTarg = value;
     }
 }
 }   // namespace ns_PackageTarget_SetTargReference

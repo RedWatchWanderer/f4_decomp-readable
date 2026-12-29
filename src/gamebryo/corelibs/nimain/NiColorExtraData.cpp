@@ -43,8 +43,8 @@ void NiColorExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u18 = apThis->u18;
 	apArg1->u1c = apThis->u1c;
 	apArg1->u20 = apThis->u20;
-	unsigned int v0 = apThis->u24;
-	apArg1->u24 = v0;
+	unsigned int u242 = apThis->u24;
+	apArg1->u24 = u242;
 }
 }   // namespace ns_NiColorExtraData_CopyMembers
 
@@ -269,21 +269,21 @@ extern uint32_t NiColorA_BLACK_g;
 extern uint32_t NiColorA_BLACK_b;
 extern uint32_t NiColorA_BLACK_a;
 
-uint64_t NiColorExtraData_ctor(uint64_t arg1)
+uint64_t NiColorExtraData_ctor(uint64_t self)
 {
     NiExtraData_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiColorExtraData_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiColorExtraData_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint32_t value5 = NiColorA_BLACK;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value5;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value5;
     const uint32_t value7 = NiColorA_BLACK_g;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value7;
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value7;
     const uint32_t value9 = NiColorA_BLACK_b;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value9;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
     const uint32_t value11 = NiColorA_BLACK_a;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value11;
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value11;
+    return self;
 }
 }   // namespace ns_NiColorExtraData_ctor
 

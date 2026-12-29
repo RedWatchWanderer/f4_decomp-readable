@@ -31,6 +31,7 @@
 #include "BSTEventSink.h"
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
+#include "fields/PlayerCharacter.h"
 
 // @f4 0x140e9ea70
 namespace ns_PlayerCharacter_UpdateISM {
@@ -463,16 +464,16 @@ namespace ns_PlayerCharacter_ModPickPocketWarning {
 extern float real_bf800000;
 extern float fWarningTimer_uValue_str;
 
-float PlayerCharacter_ModPickPocketWarning(uint64_t arg1)
+float PlayerCharacter_ModPickPocketWarning(uint64_t self)
 {
     const float value1 = real_bf800000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xa10) + 1);
-    const float value141 = *reinterpret_cast<const float*>(arg1 + 0xa14);
+    *reinterpret_cast<uint32_t*>(self + 0xa10) = (*reinterpret_cast<const uint32_t*>(self + 0xa10) + 1);
+    const float value141 = *reinterpret_cast<const float*>(self + 0xa14);
     if (value1 != value141) {
         return value1;
     } else {
         const float value231 = fWarningTimer_uValue_str;
-        *reinterpret_cast<float*>(arg1 + 0xa14) = value231;
+        *reinterpret_cast<float*>(self + 0xa14) = value231;
         return value231;
     }
 }
@@ -1104,7 +1105,7 @@ void PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo(uint8_t*);
 void FireLowHealthIMod(float);
 void ProcessLists_RebuildActorsCloseToPlayer(uint8_t*);
 
-void PlayerCharacter_UpdateTimers(uint8_t* self, float a1)
+void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
 {
     float v0;
     float v1;
@@ -1122,7 +1123,7 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float a1)
     float t0;
     float t1;
     uint64_t t2;
-    float r3;
+    float detectionModifierTimer;
     uint64_t t4;
     float t5;
     float t6;
@@ -1131,107 +1132,107 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float a1)
     uint64_t t9;
     float t10;
     float t11;
-    float r12;
+    float healthPercentage;
     float t13;
     float t14;
-    uint8_t* r15;
+    uint8_t* concussion;
     float t16;
     uint64_t t17;
-    float r18;
+    float greetingTimer;
     uint64_t t19;
     float t20;
-    float r21;
+    float greetingTimer2;
     float t22;
     float t23;
     float t24;
-    t0 = *(float*)(self + 0x3a0);
+    t0 = ((fields::PlayerCharacter *)self)->fTimeronAction;
     if (!(t0 <= 0.0f)) {
         t1 = appTimer_fDelta;
-        *(float*)(self + 0x3a0) = (t0 - t1);
+        ((fields::PlayerCharacter *)self)->fTimeronAction = (t0 - t1);
         v0 = (t0 - t1);
     } else {
-        *(uint32_t*)(self + 0x39c) = 0;
+        *(uint32_t *)&((fields::PlayerCharacter *)self)->iActionValue = 0;
         v0 = t0;
     }
-    t2 = *(uint64_t*)(self + 0x300);
-    r3 = AIProcess_GetDetectionModifierTimer((uint8_t*)t2);
-    t4 = *(uint64_t*)(self + 0x300);
-    if (!(r3 <= 0.0f)) {
+    t2 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
+    detectionModifierTimer = AIProcess_GetDetectionModifierTimer((uint8_t*)t2);
+    t4 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
+    if (!(detectionModifierTimer <= 0.0f)) {
         AIProcess_ModDetectionModifierTimer((uint8_t*)t4);
     } else {
         AIProcess_SetDetectionModifier((uint8_t*)t4, 0.0f);
     }
     if (((uint8_t)(*(uint8_t*)(self + 0xdfe) & (uint8_t)0x8) != (uint8_t)0x0)) {
         if ((*(uint8_t*)((uint8_t*)(uint8_t*)BSTSingletonSDMBase_pinstanceS_MenuTopicManager + 0x4c) == (uint8_t)0x0)) {
-            t5 = *(float*)(self + 0xcbc);
+            t5 = ((fields::PlayerCharacter *)self)->fChaseTimer;
             if (!(t5 > 0.0f)) {
                 PlayerCharacter_CheckGetAwayFromGuards(self);
                 v1 = fChaseDetectionTimerSetting_uValue_str;
             } else {
                 v1 = (t5 - appTimer_fDelta);
             }
-            *(float*)(self + 0xcbc) = v1;
+            ((fields::PlayerCharacter *)self)->fChaseTimer = v1;
         }
     }
-    t6 = *(float*)(self + 0xa0c);
+    t6 = ((fields::PlayerCharacter *)self)->fStealWarningTimer;
     if (!(t6 <= 0.0f)) {
-        *(float*)(self + 0xa0c) = (t6 - a1);
-        v2 = (t6 - a1);
+        ((fields::PlayerCharacter *)self)->fStealWarningTimer = (t6 - afDelta);
+        v2 = (t6 - afDelta);
     } else {
-        *(uint32_t*)(self + 0xa0c) = 0xbf800000u;
+        *(uint32_t *)&((fields::PlayerCharacter *)self)->fStealWarningTimer = 0xbf800000u;
         v2 = t6;
     }
-    t7 = *(float*)(self + 0xa14);
+    t7 = ((fields::PlayerCharacter *)self)->fPickPocketWarningTimer;
     if (!(t7 <= 0.0f)) {
-        *(float*)(self + 0xa14) = (t7 - a1);
-        v3 = (t7 - a1);
+        ((fields::PlayerCharacter *)self)->fPickPocketWarningTimer = (t7 - afDelta);
+        v3 = (t7 - afDelta);
     } else {
-        *(uint32_t*)(self + 0xa14) = 0xbf800000u;
+        *(uint32_t *)&((fields::PlayerCharacter *)self)->fPickPocketWarningTimer = 0xbf800000u;
         v3 = t7;
     }
-    t8 = *(float*)(self + 0xbbc);
+    t8 = ((fields::PlayerCharacter *)self)->fSortActorDistanceTimer;
     if (!(t8 > 0.0f)) {
         ProcessLists_RebuildActorsCloseToPlayer((uint8_t*)BSTSingletonSDMBase_pinstanceS_ProcessLists);
         v4 = fSortActorDistanceListTimer_uValue_str;
     } else {
-        v4 = (t8 - a1);
+        v4 = (t8 - afDelta);
     }
-    t9 = *(uint64_t*)(self + 0x300);
-    *(float*)(self + 0xbbc) = v4;
+    t9 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
+    ((fields::PlayerCharacter *)self)->fSortActorDistanceTimer = v4;
     AIProcess_HandleExtraArrow3DUpdate((uint8_t*)t9, self, true);
     PlayerCharacter_UpdateTopicInfoSayOnce(self);
     PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo(self);
     if (((uint8_t)((uint8_t)*(uint8_t*)(self + 0xdfe) & (uint8_t)0x1) == (uint8_t)0x0)) {
         if (((uint8_t)(*(uint8_t*)(self + 0xdfd) & (uint8_t)0x80) == (uint8_t)0x0)) {
             if (((uint8_t)((uint8_t)*(uint8_t*)(self + 0xdfe) & (uint8_t)0x2) == (uint8_t)0x0)) {
-                AIProcess_UpdateTimers((uint8_t*)*(uint64_t*)(self + 0x300), self, a1);
+                AIProcess_UpdateTimers((uint8_t*)*(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess, self, afDelta);
             }
         }
     }
     TESObjectREFR_GetWeightInContainer(self);
-    t10 = *(float*)(self + 0xb9c);
+    t10 = ((fields::PlayerCharacter *)self)->fPowerAttackTimer;
     if (!(t10 <= 0.0f)) {
-        if (!((t10 - a1) >= 0.0f)) {
+        if (!((t10 - afDelta) >= 0.0f)) {
             v5 = 0.0f;
         } else {
-            v5 = (t10 - a1);
+            v5 = (t10 - afDelta);
         }
-        *(float*)(self + 0xb9c) = v5;
+        ((fields::PlayerCharacter *)self)->fPowerAttackTimer = v5;
         v6 = v5;
     } else {
         v6 = t10;
     }
     if ((bshouldPlayLowHealthIMod != (uint8_t)0x0)) {
         t11 = fLowHealthIModTimer;
-        fLowHealthIModTimer = (t11 - a1);
-        if (!((t11 - a1) > 0.0f)) {
-            r12 = Actor_GetHealthPercentage(self);
-            FireLowHealthIMod(r12);
+        fLowHealthIModTimer = (t11 - afDelta);
+        if (!((t11 - afDelta) > 0.0f)) {
+            healthPercentage = Actor_GetHealthPercentage(self);
+            FireLowHealthIMod(healthPercentage);
             t13 = fLowHealthIModInterval_uValue_str;
             fLowHealthIModTimer = t13;
             v7 = t13;
         } else {
-            v7 = (t11 - a1);
+            v7 = (t11 - afDelta);
         }
         v8 = v7;
     } else {
@@ -1239,42 +1240,42 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float a1)
     }
     if ((bShouldPlayConcussionIMod != (uint8_t)0x0)) {
         t14 = fConcussionIModTimer;
-        fConcussionIModTimer = (t14 - a1);
-        if (!((t14 - a1) >= 0.0f)) {
-            r15 = TESImageSpaceModifier_GetConcussion();
-            ImageSpaceModifierInstanceForm_Trigger(r15, real_3fc00000, 0);
+        fConcussionIModTimer = (t14 - afDelta);
+        if (!((t14 - afDelta) >= 0.0f)) {
+            concussion = TESImageSpaceModifier_GetConcussion();
+            ImageSpaceModifierInstanceForm_Trigger(concussion, real_3fc00000, 0);
             t16 = fConcussionIModInterval_uValue_str;
             fConcussionIModTimer = t16;
             v9 = t16;
         } else {
-            v9 = (t14 - a1);
+            v9 = (t14 - afDelta);
         }
         v10 = v9;
     } else {
         v10 = v8;
     }
-    t17 = *(uint64_t*)(self + 0x300);
-    r18 = AIProcess_GetGreetingTimer((uint8_t*)t17);
-    if (!(r18 <= 0.0f)) {
-        t19 = *(uint64_t*)(self + 0x300);
+    t17 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
+    greetingTimer = AIProcess_GetGreetingTimer((uint8_t*)t17);
+    if (!(greetingTimer <= 0.0f)) {
+        t19 = *(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess;
         t20 = appTimer_fDelta;
-        r21 = AIProcess_GetGreetingTimer((uint8_t*)t19);
-        AIProcess_SetGreetingTimer(*(uint64_t*)(self + 0x300), (r21 - t20));
+        greetingTimer2 = AIProcess_GetGreetingTimer((uint8_t*)t19);
+        AIProcess_SetGreetingTimer(*(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess, (greetingTimer2 - t20));
     } else {
-        *(uint32_t*)(self + 0xd78) = BSUntypedPointerHandle_21_5_hNull;
+        ((fields::PlayerCharacter *)self)->hHelloActor_iBits = BSUntypedPointerHandle_21_5_hNull;
     }
-    t22 = *(float*)(self + 0xd8c);
+    t22 = ((fields::PlayerCharacter *)self)->fDialogueCameraResumeTimer;
     if (!(t22 <= 0.0f)) {
-        *(float*)(self + 0xd8c) = (t22 - a1);
-        v11 = (t22 - a1);
+        ((fields::PlayerCharacter *)self)->fDialogueCameraResumeTimer = (t22 - afDelta);
+        v11 = (t22 - afDelta);
     } else {
-        *(uint32_t*)(self + 0xd8c) = 0xbf800000u;
+        *(uint32_t *)&((fields::PlayerCharacter *)self)->fDialogueCameraResumeTimer = 0xbf800000u;
         v11 = t22;
     }
-    t23 = *(float*)(self + 0xce0);
+    t23 = ((fields::PlayerCharacter *)self)->fFireWeaponEventTimer;
     if (!(t23 <= 0.0f)) {
         t24 = appTimer_fDelta;
-        *(float*)(self + 0xce0) = (t23 - t24);
+        ((fields::PlayerCharacter *)self)->fFireWeaponEventTimer = (t23 - t24);
         v12 = (t23 - t24);
     } else {
         v12 = t23;

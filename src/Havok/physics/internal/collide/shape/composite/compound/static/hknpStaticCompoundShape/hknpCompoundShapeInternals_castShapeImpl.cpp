@@ -92,10 +92,10 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void vf08();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-    virtual void getType();
-    virtual void calcSize();
+    virtual void vf10();
+    virtual void vf18();
+    virtual void vf20();
+    virtual void vf28();
     virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
 };
 

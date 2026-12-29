@@ -37,6 +37,7 @@
 #include "TESForm.h"
 #include "shared/NiBinaryStream.h"
 #include "ENUM_FORM_ID.h"
+#include "fields/TESFile.h"
 
 // @f4 0x14012d650
 namespace ns_TESPageCache_ctor {
@@ -1006,7 +1007,7 @@ namespace ns_TESFile_GetCompileIndex {
 
 unsigned char TESFile_GetCompileIndex(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x370);
+    return ((fields::TESFile *)self)->cCompileIndex;
 }
 }   // namespace ns_TESFile_GetCompileIndex
 
@@ -1015,15 +1016,15 @@ namespace ns_TESFile_SetCompileIndex {
 extern uint64_t BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS;
 extern void BSFile_SetPageCache(uint64_t, uint64_t, uint64_t);
 
-void TESFile_SetCompileIndex(uint64_t argument1,uint8_t argument2)
+void TESFile_SetCompileIndex(uint64_t self,uint8_t acIndex)
 {
-  *(uint32_t *)(argument1 + 0x330) = *(uint32_t *)(argument1 + 0x330) % 0x1000000u;
-  *(uint8_t *)(argument1 + 0x370) = argument2;
-  *(uint32_t *)(argument1 + 0x330) = *(uint32_t *)(argument1 + 0x330) | (uint32_t)argument2 << 0x18;
-  if (((*(uint64_t *)(argument1 + 0x50) == 0) || (BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS == 0)) || (argument2 == 0xfe)) {
+  ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID = ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID % 0x1000000u;
+  ((fields::TESFile *)self)->cCompileIndex = acIndex;
+  ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID = ((fields::TESFile *)self)->fileHeaderInfo_iNextFormID | (uint32_t)acIndex << 0x18;
+  if (((*(uint64_t *)&((fields::TESFile *)self)->m_pFile == 0) || (BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS == 0)) || (acIndex == 0xfe)) {
     return;
   }
-  BSFile_SetPageCache((uint64_t)(*(uint64_t *)(argument1 + 0x50)), (uint64_t)(BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS), (uint64_t)(argument2));
+  BSFile_SetPageCache((uint64_t)(*(uint64_t *)&((fields::TESFile *)self)->m_pFile), (uint64_t)(BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS), (uint64_t)(acIndex));
   return;
 }
 }   // namespace ns_TESFile_SetCompileIndex
@@ -3297,25 +3298,25 @@ typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t NiFile_ms_iSeekSet;
 
-uint64_t TESFile_CloseForm(uint32_t *argument1)
+uint64_t TESFile_CloseForm(uint32_t *self)
 {
   int64_t *value1;
   uint64_t value2;
 
-  argument1[0xcb] = argument1[0xcb] + 1;
-  argument1[0xb4] = argument1[0xba];
-  ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x14) + 0x38)))((uint64_t)(*(int64_t **)(argument1 + 0x14)), (uint64_t)(argument1[0xb9]), (uint64_t)(NiFile_ms_iSeekSet));
-  if (argument1 + 0xb3 != (uint32_t *)0x0) {
-    value1 = *(int64_t **)(argument1 + 0x14);
-    value2 = ((Callback3R)(*(uint64_t *)(*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument1 + 0xb3), (uint64_t)(0x18));
+  self[0xcb] = self[0xcb] + 1;
+  self[0xb4] = self[0xba];
+  ((Callback3V)(*(uint64_t *)(**(int64_t **)(self + 0x14) + 0x38)))((uint64_t)(*(int64_t **)(self + 0x14)), (uint64_t)(self[0xb9]), (uint64_t)(NiFile_ms_iSeekSet));
+  if (self + 0xb3 != (uint32_t *)0x0) {
+    value1 = *(int64_t **)(self + 0x14);
+    value2 = ((Callback3R)(*(uint64_t *)(*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0xb3), (uint64_t)(0x18));
     value1[1] = value1[1] + value2;
     if (value2 < 0x18) {
       _errno();
-      *argument1 = 10;
+      *self = 10;
       return 10;
     }
   }
-  *argument1 = 0;
+  *self = 0;
   return 0;
 }
 }   // namespace ns_TESFile_CloseForm
@@ -3756,16 +3757,16 @@ struct Type1_50
 
 float TESFile_GetPercentage(Object* apThis)
 {
-	Type1_50* v0 = apThis->p50;
-	if (!v0)
+	Type1_50* p502 = apThis->p50;
+	if (!p502)
 	{
 	return 0.0f;
 	}
 	unsigned int v1;
-	v1 = v0->u60;
-	if (v0->u60 == 0xffffffff)
+	v1 = p502->u60;
+	if (p502->u60 == 0xffffffff)
 	{
-	v1 = v0->u180;
+	v1 = p502->u180;
 	}
 	return (float)((__int64)((unsigned __int64)v1)) / (float)((__int64)((unsigned __int64)apThis->u2bc));
 }
@@ -7176,11 +7177,11 @@ uint64_t FileFinder_Exist(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern uint64_t FileFinder_pFinder;
 
-uint64_t FileFinder_Locate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t FileFinder_Locate(uint64_t apName, uint64_t apFilePath, uint64_t aiFlags, uint64_t aiArchiveType)
 {
     const uint64_t value1 = FileFinder_pFinder;
     if (!(value1 == 0)) {
-        const uint64_t callResult1 = FileFinder_Exist(value1, arg1, arg2, static_cast<uint32_t>(arg3), static_cast<uint32_t>(arg4));
+        const uint64_t callResult1 = FileFinder_Exist(value1, apName, apFilePath, static_cast<uint32_t>(aiFlags), static_cast<uint32_t>(aiArchiveType));
         return callResult1;
     }
     return static_cast<uint64_t>(0);

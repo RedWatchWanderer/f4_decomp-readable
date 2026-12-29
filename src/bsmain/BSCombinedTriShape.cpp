@@ -295,8 +295,8 @@ unsigned __int64 BSGraphics_Renderer_CreateStructuredBuffer(void*, unsigned int,
 void BSCombinedTriShape_LinkObject(Object* apThis)
 {
 	BSTriShape_LinkObject();
-	unsigned __int64 r1 = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, apThis->u1fc, apThis->u1f8, 1, 1, apThis->p1f0->u8, 0, 0);
-	unsigned __int64 v0 = r1;
+	unsigned __int64 createStructuredBuffer = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, apThis->u1fc, apThis->u1f8, 1, 1, apThis->p1f0->u8, 0, 0);
+	unsigned __int64 v0 = createStructuredBuffer;
 	apThis->u1e8 = v0;
 }
 }   // namespace ns_BSCombinedTriShape_LinkObject
@@ -1511,10 +1511,10 @@ unsigned int* GetIndirectDwordElement(unsigned int* const* values, unsigned int 
 
 // @f4 0x141d01d60
 namespace ns_BSTArray_operator_index_BSCombinedTriShape {
-uint64_t BSTArray_operator_index_BSCombinedTriShape(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_operator_index_BSCombinedTriShape(uint64_t self, uint64_t aiIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    return ((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 0xf0) + value1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    return ((static_cast<uint64_t>(static_cast<uint32_t>(aiIndex)) * 0xf0) + value1);
 }
 }   // namespace ns_BSTArray_operator_index_BSCombinedTriShape
 
@@ -1653,13 +1653,13 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGraphics_Text
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add {
 uint64_t BSTArray_ConstructItems_BSCombinedTriShape(uint64_t, uint32_t, uint32_t, uint64_t);
 
-uint32_t BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add(uint64_t arg1, uint64_t arg2)
+uint32_t BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(arg1));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((arg1 + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xf0));
+    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
+    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xf0));
     if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_BSCombinedTriShape(arg1, callResult571, 1, arg2);
+        BSTArray_ConstructItems_BSCombinedTriShape(self, callResult571, 1, aValue);
     }
     return callResult571;
 }

@@ -5772,10 +5772,10 @@ struct ScopedValue {
   uint32_t saved;
 };
 
-bool std_Func_impl_Do_call_lambda_3265f8f8(int64_t argument1, uint64_t argument2)
+bool std_Func_impl_Do_call_lambda_3265f8f8(int64_t self, uint64_t _V0)
 {
   ScopedValue guard;
-  BSTArray_CopyTo_TESScriptFunctions_Console(*(uint64_t *)(argument1 + 8), argument2);
+  BSTArray_CopyTo_TESScriptFunctions_Console(*(uint64_t *)(self + 8), _V0);
   return 1;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_3265f8f8

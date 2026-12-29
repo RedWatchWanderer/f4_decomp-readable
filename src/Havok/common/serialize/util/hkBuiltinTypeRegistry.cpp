@@ -1634,12 +1634,12 @@ struct Object
 void* hkClass_getName(void* self);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void* self, void* arg1, void* arg2);
 
-void hkDynamicClassNameRegistry_registerClass(Object* self, void* arg1, void* arg2)
+void hkDynamicClassNameRegistry_registerClass(Object* self, void* klass, void* name)
 {
-    if (arg2 == 0)
-        arg2 = hkClass_getName(arg1);
+    if (name == 0)
+        name = hkClass_getName(klass);
 
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((char*)self + 0x18, arg2, arg1);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((char*)self + 0x18, name, klass);
 }
 }   // namespace ns_hkDynamicClassNameRegistry_registerClass
 

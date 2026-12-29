@@ -105,10 +105,10 @@ struct vc0 {
 };
 
 
-void CombatAnimation_Execute(__int64 a0)
+void CombatAnimation_Execute(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_CombatAnimation_Execute
@@ -354,12 +354,12 @@ unsigned char CombatAnimation_ExecuteTween_NiPoint3(Object* apThis, unsigned __i
 {
 	Localm18 kLocalm18;
 	float r0 = apThis->p8->V199();
-	unsigned __int64 v0 = apThis->u48;
+	unsigned __int64 u482 = apThis->u48;
 	Type1_8* v1 = apThis->p8;
 	kLocalm18.f8 = r0;
 	kLocalm18.u0 = 0;
-	unsigned char r1 = Actor_SetupTweenerForNextIdleTargetLocAndOrient(v1, v0, auiArg1, &kLocalm18);
-	if ((unsigned char)r1)
+	unsigned char setupTweenerForNextIdleTargetLocAndOrient = Actor_SetupTweenerForNextIdleTargetLocAndOrient(v1, u482, auiArg1, &kLocalm18);
+	if ((unsigned char)setupTweenerForNextIdleTargetLocAndOrient)
 	{
 	unsigned char r2 = apThis->V5();
 	unsigned int v2 = (unsigned char)r2;
@@ -798,14 +798,14 @@ extern "C" float CombatAnimation_GetLength(Self* self)
 namespace ns_CombatAnimation_FindAnimation {
 void CombatAnimation_FindAnimation_lambda_0dd91ace(__int64, __int64);
 
-void CombatAnimation_FindAnimation(__int64 a0)
+void CombatAnimation_FindAnimation(__int64 self)
 {
     __int64 v1001;
     {
       __int64 v_lh1;
       v1001 = (__int64)((__int64)&v_lh1);
     }
-    CombatAnimation_FindAnimation_lambda_0dd91ace((__int64)((__int64)(a0)), (__int64)(v1001));
+    CombatAnimation_FindAnimation_lambda_0dd91ace((__int64)((__int64)(self)), (__int64)(v1001));
     return;
 }
 }   // namespace ns_CombatAnimation_FindAnimation

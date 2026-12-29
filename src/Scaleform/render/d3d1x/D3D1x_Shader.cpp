@@ -29,9 +29,9 @@ struct Self
 
 // Returns the record for the argument, or null when there is none.
 // src: reasoned name
-Entry* Scaleform_HashSetBase_GetAlt_SourceFormatHash(Self* self, void* a2)
+Entry* Scaleform_HashSetBase_GetAlt_SourceFormatHash(Self* self, void* key)
 {
-    long long index = Scaleform_HashSetBase_findIndexAlt_SourceFormatHash(self, a2);
+    long long index = Scaleform_HashSetBase_findIndexAlt_SourceFormatHash(self, key);
     if (index >= 0)
         return (Entry*)((char*)self->m_pArray + 0x20 + index * 0x38);
     return NULL;
@@ -456,22 +456,22 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRe
 
 // @f4 0x14233a630
 namespace ns_Scaleform_HashSetBase_findIndexCore_Render_SourceFormatHash_ResultFormat_FixedSizeHash {
-int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash(int64_t *argument1,int *argument2,int64_t argument3)
+int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash(int64_t *self,int *key,int64_t hashValue)
 {
   int64_t *value1;
-  int64_t value2 = argument3;
+  int64_t value2 = hashValue;
 
-  value1 = (int64_t *)(argument3 * 0x38 + 0x10 + *argument1);
-  if ((*value1 != -2) && (value1[1] == argument3)) {
+  value1 = (int64_t *)(hashValue * 0x38 + 0x10 + *self);
+  if ((*value1 != -2) && (value1[1] == hashValue)) {
     while( true ) {
-      if ((value1[1] == argument3) &&
-         (((*argument2 == (int)value1[2] && (*(int64_t *)(argument2 + 2) == value1[3])) &&
-          (argument2[1] == *(int *)((int64_t)value1 + 0x14))))) {
+      if ((value1[1] == hashValue) &&
+         (((*key == (int)value1[2] && (*(int64_t *)(key + 2) == value1[3])) &&
+          (key[1] == *(int *)((int64_t)value1 + 0x14))))) {
         return value2;
       }
       value2 = *value1;
       if (value2 == -1) break;
-      value1 = (int64_t *)(value2 * 0x38 + 0x10 + *argument1);
+      value1 = (int64_t *)(value2 * 0x38 + 0x10 + *self);
     }
   }
   return -1;
@@ -518,21 +518,21 @@ Block40_Scaleform_HashNode_ctor_D3D1x_Shader* Block40_Scaleform_HashNode_ctor_D3
 
 // @f4 0x14233a6f0
 namespace ns_Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef {
-uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef(uint64_t self, uint64_t src)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    *reinterpret_cast<uint64_t*>(arg1) = value2;
+    *reinterpret_cast<uint64_t*>(self) = value2;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(src + 0x8);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value7;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value7;
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value6 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value9;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value9;
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value6 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value11;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = value11;
+    return self;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef
 
@@ -1082,18 +1082,18 @@ template VertexFormat* MultiKeyCollection<VertexElement, VertexFormat, 32, 8>::A
 namespace ns_Scaleform_Render_PagedItemBuffer_AddItem_MultiKeyCollection {
 extern void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(uint64_t, uint64_t);
 
-int64_t Scaleform_Render_PagedItemBuffer_AddItem(int64_t argument1)
+int64_t Scaleform_Render_PagedItemBuffer_AddItem(int64_t self)
 {
   int *value1;
   int64_t value2;
 
-  Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection((uint64_t)(argument1), (uint64_t)(1));
-  value2 = *(int64_t *)(argument1 + 8) +
-           ((uint64_t)*(uint32_t *)(*(int64_t *)(argument1 + 8) + 8) * 5 + 2) * 8;
+  Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection((uint64_t)(self), (uint64_t)(1));
+  value2 = *(int64_t *)(self + 8) +
+           ((uint64_t)*(uint32_t *)(*(int64_t *)(self + 8) + 8) * 5 + 2) * 8;
   if (value2 != 0) {
     *(uint64_t *)(value2 + 0x20) = 0;
   }
-  value1 = (int *)(*(int64_t *)(argument1 + 8) + 8);
+  value1 = (int *)(*(int64_t *)(self + 8) + 8);
   *value1 = *value1 + 1;
   return value2;
 }
@@ -2665,15 +2665,15 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t arg1)
+void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
         return;
     }
     reinterpret_cast<DispatchInterface_15*>(value1)->Invoke();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
     return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_VertexShader_Shutdown
@@ -2775,30 +2775,30 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(uint64_t arg1, uint64_t arg2)
+void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(uint64_t self, uint64_t count)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 != 0)) {
         const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(arg1, 0x150, 0);
-        *reinterpret_cast<uint64_t*>(arg1) = callResult1;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2c*>(value2)->Invoke(self, 0x150, 0);
+        *reinterpret_cast<uint64_t*>(self) = callResult1;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         *reinterpret_cast<uint32_t*>(value8 + 0x8) = 0;
         return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-    if (!((value2 + static_cast<uint32_t>(arg2)) <= 8)) {
+    if (!((value2 + static_cast<uint32_t>(count)) <= 8)) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->Invoke(arg1, 0x150, 0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->Invoke(self, 0x150, 0);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         *reinterpret_cast<uint64_t*>(value1) = callResult1;
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         *reinterpret_cast<uint64_t*>(value8) = static_cast<uint64_t>(0);
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         *reinterpret_cast<uint32_t*>(value10 + 0x8) = 0;
         return;
     }

@@ -6,45 +6,46 @@
 #include <xmmintrin.h>
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
+#include "fields/hkbSyncVariableSetup.h"
 
 // @f4 0x1418d1690
 namespace ns_hkbSyncVariableSetup_setRootBehavior {
-void hkbSyncVariableSetup_setRootBehavior(uint64_t *argument1,int64_t argument2)
+void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
 {
   int64_t value1;
 
-  *argument1 = *(uint64_t *)(argument2 + 0x110);
-  value1 = *(int64_t *)(argument2 + 200);
+  *self = *(uint64_t *)(rootBehavior + 0x110);
+  value1 = *(int64_t *)(rootBehavior + 200);
   if (value1 == 0) {
-    argument1[6] = 0;
-    *(uint32_t *)(argument1 + 8) = 0;
+    self[6] = 0;
+    *(uint32_t *)(self + 8) = 0;
     return;
   }
-  argument1[6] = *(uint64_t *)(value1 + 0x50);
-  *(uint32_t *)(argument1 + 8) = *(uint32_t *)(value1 + 0x58);
+  self[6] = *(uint64_t *)(value1 + 0x50);
+  *(uint32_t *)(self + 8) = *(uint32_t *)(value1 + 0x58);
   return;
 }
 }   // namespace ns_hkbSyncVariableSetup_setRootBehavior
 
 // @f4 0x1418d16d0
 namespace ns_hkbSyncVariableSetup_setCurrentBehavior {
-void hkbSyncVariableSetup_setCurrentBehavior(int64_t argument1,int64_t argument2)
+void hkbSyncVariableSetup_setCurrentBehavior(int64_t self,int64_t currentBehavior)
 {
   int64_t value1;
 
-  *(uint64_t *)(argument1 + 0x10) = *(uint64_t *)(argument2 + 0x178);
-  *(uint64_t *)(argument1 + 0x18) = *(uint64_t *)(argument2 + 0x188);
-  value1 = *(int64_t *)(argument2 + 200);
+  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableIdMap = *(uint64_t *)(currentBehavior + 0x178);
+  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_characterPropertyIdMap = *(uint64_t *)(currentBehavior + 0x188);
+  value1 = *(int64_t *)(currentBehavior + 200);
   if (value1 == 0) {
-    *(uint64_t *)(argument1 + 0x20) = 0;
-    *(uint64_t *)(argument1 + 0x28) = 0;
-    *(uint64_t *)(argument1 + 0x38) = 0;
+    *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableInfos = 0;
+    *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_characterPropertyInfos = 0;
+    *(uint64_t *)(self + 0x38) = 0;
     return;
   }
-  *(uint64_t *)(argument1 + 0x20) = *(uint64_t *)(value1 + 0x20);
-  *(uint64_t *)(argument1 + 0x28) = *(uint64_t *)(value1 + 0x30);
-  *(uint32_t *)(argument1 + 0x38) = *(uint32_t *)(value1 + 0x28);
-  *(uint32_t *)(argument1 + 0x3c) = *(uint32_t *)(value1 + 0x38);
+  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_variableInfos = *(uint64_t *)(value1 + 0x20);
+  *(uint64_t *)&((fields::hkbSyncVariableSetup *)self)->m_characterPropertyInfos = *(uint64_t *)(value1 + 0x30);
+  *(uint32_t *)&((fields::hkbSyncVariableSetup *)self)->m_numVariableInfos = *(uint32_t *)(value1 + 0x28);
+  *(uint32_t *)&((fields::hkbSyncVariableSetup *)self)->m_numCharacterPropertyInfos = *(uint32_t *)(value1 + 0x38);
   return;
 }
 }   // namespace ns_hkbSyncVariableSetup_setCurrentBehavior

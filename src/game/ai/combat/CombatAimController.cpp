@@ -45,6 +45,7 @@
 #include "NiAVObject.h"
 #include "BSTArray_inst.h"
 #include "shared/BSTDerivedCreator.h"
+#include "fields/CombatProjectileAimController.h"
 
 // @f4 0x140fef050
 namespace ns_CombatAimController_lambda_3917b636_operator_call {
@@ -2321,16 +2322,16 @@ namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex_A
 extern void ActorUtils_ApplyActorRotation(uint64_t, uint64_t);
 extern uint8_t CombatProjectileAimController_CalculateFireLocationOffset(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64_t argument1, uint64_t argument2, uint64_t argument3, float *argument4, uint64_t argument5, uint64_t argument6, float *argument7)
+uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64_t apActor, uint64_t aEquipIndex, uint64_t arStance, float *arActorLocation, uint64_t arActorRotation, uint64_t arAimAngles, float *arFireLocation)
 {
-  uint32_t value1;
+  uint32_t calculateFireLocationOffset;
 
-  value1 = CombatProjectileAimController_CalculateFireLocationOffset(argument1, argument2, argument3, argument6, (uint64_t)argument7);
-  ActorUtils_ApplyActorRotation(argument5, (uint64_t)argument7);
-  *argument7 = *argument4 + *argument7;
-  argument7[1] = argument4[1] + argument7[1];
-  argument7[2] = argument4[2] + argument7[2];
-  return value1;
+  calculateFireLocationOffset = CombatProjectileAimController_CalculateFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, (uint64_t)arFireLocation);
+  ActorUtils_ApplyActorRotation(arActorRotation, (uint64_t)arFireLocation);
+  *arFireLocation = *arActorLocation + *arFireLocation;
+  arFireLocation[1] = arActorLocation[1] + arFireLocation[1];
+  arFireLocation[2] = arActorLocation[2] + arFireLocation[2];
+  return calculateFireLocationOffset;
 }
 }   // namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex_ActorStance_NiPoint2
 
@@ -2567,7 +2568,7 @@ __int64 AIProcess_GetWeaponBone(__int64, __int64, __int64, int);
 void BSFixedString_ctor_char(__int64, __int64);
 void* BSUtilities_GetObjectByName(void*, void*, bool, bool);
 
-__int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
+__int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
 {
     struct { __int64 q[8]; } lframe;
     unsigned int v1007;
@@ -2578,8 +2579,8 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
     __int64 v1039;
     HandleManager* v1040;
     __int64 v1041;
-    unsigned int v1042;
-    __int64 v1043;
+    unsigned int count2;
+    __int64 table2;
     __int64 v1044;
     int v_lh0;
     __int64 v1045;
@@ -2608,7 +2609,7 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
     __int64 v1129;
     __int64 v1130;
     unsigned int v1131;
-    __int64 v1136;
+    __int64 objectByName;
     __int64 v1145;
     __int64 v1146;
     __int64 v1160;
@@ -2618,7 +2619,7 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
     __int64 t31;
     unsigned int t33;
     v1007 = (unsigned int)((int)(*(int*)BSFixedString_QEmptyString_local_static_guard));
-    v1008 = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(self));
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
         v1009 = (unsigned int)(v1007 | (unsigned int)1);
@@ -2633,13 +2634,13 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
         v1040 = *(HandleManager**)((char*)(v1008) + 16);
         v1041 = (unsigned int)((unsigned int)0);
         if (v1040 != (__int64)0) {
-            v1042 = (unsigned int)v1040->count;
-            v1043 = (__int64)v1040->table;
+            count2 = (unsigned int)v1040->count;
+            table2 = (__int64)v1040->table;
             v1044 = (__int64)((__int64)BSUntypedPointerHandle_21_5_hNull);
-            v_lh0 = (int)(v1042);
+            v_lh0 = (int)(count2);
             v1045 = (__int64)((__int64)&v_lh0);
-            v1046 = (__int64)((v1043 != (__int64)0) ? v1044 : v1045);
-            *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1043);
+            v1046 = (__int64)((table2 != (__int64)0) ? v1044 : v1045);
+            *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(table2);
             v1047 = (unsigned int)(*(int*)((char*)(v1046)));
             *(int*)((char*)((__int64)&lframe) + 24) = (int)(v1047);
             v1048 = (__int64)((__int64)&lframe + (__int64)16);
@@ -2691,9 +2692,9 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
                     v1129 = (__int64)(v1008 + (__int64)200);
                     v1130 = (__int64)(v1104);
                     v1131 = (unsigned int)(v1128);
-                    v1136 = (__int64)BSUtilities_GetObjectByName((void*)(v1130), (void*)(v1129), true, true);
+                    objectByName = (__int64)BSUtilities_GetObjectByName((void*)(v1130), (void*)(v1129), true, true);
                     v1145 = (__int64)(v1008 + (__int64)184);
-                    v1146 = (__int64)(v1136);
+                    v1146 = (__int64)(objectByName);
                     v1039 = (__int64)NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra((__int64)(v1145), (__int64)(v1146));
                 }
             }
@@ -5122,62 +5123,62 @@ extern uint8_t CombatProjectileAimController_vftable[];
 extern uint32_t NiRefObject_ms_uiObjects;
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *argument1,int64_t argument2)
+uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self,int64_t argument2)
 
 {
   int64_t value1;
 
-  *(uint32_t *)(argument1 + 1) = 0;
-  *argument1 = (uint64_t)NiRefObject_vftable;
+  *(uint32_t *)(self + 1) = 0;
+  *self = (uint64_t)NiRefObject_vftable;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
-  *argument1 = (uint64_t)CombatAimController_vftable;
-  argument1[2] = *(uint64_t *)(argument2 + 0x10);
-  *(uint32_t *)(argument1 + 3) = *(uint32_t *)(argument2 + 0x18);
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = *(uint32_t *)(argument2 + 0x1c);
-  *(uint32_t *)(argument1 + 4) = *(uint32_t *)(argument2 + 0x20);
-  *(uint32_t *)((int64_t)argument1 + 0x24) = *(uint32_t *)(argument2 + 0x24);
-  *(uint32_t *)(argument1 + 5) = *(uint32_t *)(argument2 + 0x28);
-  *(uint32_t *)((int64_t)argument1 + 0x2c) = *(uint32_t *)(argument2 + 0x2c);
-  *(uint32_t *)(argument1 + 6) = *(uint32_t *)(argument2 + 0x30);
-  *(uint32_t *)((int64_t)argument1 + 0x34) = *(uint32_t *)(argument2 + 0x34);
-  argument1[7] = *(uint64_t *)(argument2 + 0x38);
-  *argument1 = (uint64_t)CombatProjectileAimController_vftable;
-  argument1[8] = *(uint64_t *)(argument2 + 0x40);
-  *(uint32_t *)(argument1 + 9) = *(uint32_t *)(argument2 + 0x48);
-  *(uint32_t *)((int64_t)argument1 + 0x4c) = *(uint32_t *)(argument2 + 0x4c);
-  *(uint32_t *)(argument1 + 10) = *(uint32_t *)(argument2 + 0x50);
-  *(uint32_t *)((int64_t)argument1 + 0x54) = *(uint32_t *)(argument2 + 0x54);
-  *(uint32_t *)(argument1 + 0xb) = *(uint32_t *)(argument2 + 0x58);
-  *(uint32_t *)((int64_t)argument1 + 0x5c) = *(uint32_t *)(argument2 + 0x5c);
-  *(uint32_t *)(argument1 + 0xc) = *(uint32_t *)(argument2 + 0x60);
-  *(uint32_t *)((int64_t)argument1 + 100) = *(uint32_t *)(argument2 + 100);
-  *(uint32_t *)(argument1 + 0xd) = *(uint32_t *)(argument2 + 0x68);
-  *(uint64_t *)((int64_t)argument1 + 0x6c) = *(uint64_t *)(argument2 + 0x6c);
-  *(uint32_t *)((int64_t)argument1 + 0x74) = *(uint32_t *)(argument2 + 0x74);
-  *(uint32_t *)(argument1 + 0xf) = *(uint32_t *)(argument2 + 0x78);
-  *(uint32_t *)((int64_t)argument1 + 0x7c) = *(uint32_t *)(argument2 + 0x7c);
-  *(uint32_t *)(argument1 + 0x10) = *(uint32_t *)(argument2 + 0x80);
-  *(uint32_t *)((int64_t)argument1 + 0x84) = *(uint32_t *)(argument2 + 0x84);
-  *(uint32_t *)(argument1 + 0x11) = *(uint32_t *)(argument2 + 0x88);
-  *(uint32_t *)((int64_t)argument1 + 0x8c) = *(uint32_t *)(argument2 + 0x8c);
-  *(uint32_t *)(argument1 + 0x12) = *(uint32_t *)(argument2 + 0x90);
-  *(uint32_t *)((int64_t)argument1 + 0x94) = *(uint32_t *)(argument2 + 0x94);
-  *(uint32_t *)(argument1 + 0x13) = *(uint32_t *)(argument2 + 0x98);
-  *(uint32_t *)((int64_t)argument1 + 0x9c) = *(uint32_t *)(argument2 + 0x9c);
-  *(uint32_t *)(argument1 + 0x14) = *(uint32_t *)(argument2 + 0xa0);
-  *(uint32_t *)((int64_t)argument1 + 0xa4) = *(uint32_t *)(argument2 + 0xa4);
-  *(uint32_t *)(argument1 + 0x15) = *(uint32_t *)(argument2 + 0xa8);
-  *(uint64_t *)((int64_t)argument1 + 0xac) = *(uint64_t *)(argument2 + 0xac);
-  *(uint32_t *)((int64_t)argument1 + 0xb4) = *(uint32_t *)(argument2 + 0xb4);
-  argument1[0x17] = *(uint64_t *)(argument2 + 0xb8);
+  *self = (uint64_t)CombatAimController_vftable;
+  self[2] = *(uint64_t *)(argument2 + 0x10);
+  *(uint32_t *)(self + 3) = *(uint32_t *)(argument2 + 0x18);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AimLocation_y = *(uint32_t *)(argument2 + 0x1c);
+  *(uint32_t *)(self + 4) = *(uint32_t *)(argument2 + 0x20);
+  ((fields::CombatProjectileAimController *)self)->hTarget_iBits = *(uint32_t *)(argument2 + 0x24);
+  *(uint32_t *)(self + 5) = *(uint32_t *)(argument2 + 0x28);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->eCurrentPriority = *(uint32_t *)(argument2 + 0x2c);
+  *(uint32_t *)(self + 6) = *(uint32_t *)(argument2 + 0x30);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->Flags_Flags = *(uint32_t *)(argument2 + 0x34);
+  self[7] = *(uint64_t *)(argument2 + 0x38);
+  *self = (uint64_t)CombatProjectileAimController_vftable;
+  self[8] = *(uint64_t *)(argument2 + 0x40);
+  *(uint32_t *)(self + 9) = *(uint32_t *)(argument2 + 0x48);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fProjectileRadius = *(uint32_t *)(argument2 + 0x4c);
+  *(uint32_t *)(self + 10) = *(uint32_t *)(argument2 + 0x50);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedLocation_x = *(uint32_t *)(argument2 + 0x54);
+  *(uint32_t *)(self + 0xb) = *(uint32_t *)(argument2 + 0x58);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedLocation_z = *(uint32_t *)(argument2 + 0x5c);
+  *(uint32_t *)(self + 0xc) = *(uint32_t *)(argument2 + 0x60);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedRotation_y = *(uint32_t *)(argument2 + 100);
+  *(uint32_t *)(self + 0xd) = *(uint32_t *)(argument2 + 0x68);
+  *(uint64_t *)((int64_t)self + 0x6c) = *(uint64_t *)(argument2 + 0x6c);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedFireLocation_x = *(uint32_t *)(argument2 + 0x74);
+  *(uint32_t *)(self + 0xf) = *(uint32_t *)(argument2 + 0x78);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedFireLocation_z = *(uint32_t *)(argument2 + 0x7c);
+  *(uint32_t *)(self + 0x10) = *(uint32_t *)(argument2 + 0x80);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->TargetLocation_y = *(uint32_t *)(argument2 + 0x84);
+  *(uint32_t *)(self + 0x11) = *(uint32_t *)(argument2 + 0x88);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->TargetLocationOffset_x = *(uint32_t *)(argument2 + 0x8c);
+  *(uint32_t *)(self + 0x12) = *(uint32_t *)(argument2 + 0x90);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->TargetLocationOffset_z = *(uint32_t *)(argument2 + 0x94);
+  *(uint32_t *)(self + 0x13) = *(uint32_t *)(argument2 + 0x98);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AimOffset_y = *(uint32_t *)(argument2 + 0x9c);
+  *(uint32_t *)(self + 0x14) = *(uint32_t *)(argument2 + 0xa0);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fImpactTime = *(uint32_t *)(argument2 + 0xa4);
+  *(uint32_t *)(self + 0x15) = *(uint32_t *)(argument2 + 0xa8);
+  *(uint64_t *)((int64_t)self + 0xac) = *(uint64_t *)(argument2 + 0xac);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fAimVariance = *(uint32_t *)(argument2 + 0xb4);
+  self[0x17] = *(uint64_t *)(argument2 + 0xb8);
   value1 = *(int64_t *)(argument2 + 0xb8);
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }
-  argument1[0x17] = value1;
-  *(uint32_t *)(argument1 + 0x18) = *(uint32_t *)(argument2 + 0xc0);
-  BSFixedString_ctor_2((uint64_t)(argument1 + 0x19),(uint64_t)(argument2 + 200));
-  return argument1;
+  self[0x17] = value1;
+  *(uint32_t *)(self + 0x18) = *(uint32_t *)(argument2 + 0xc0);
+  BSFixedString_ctor_2((uint64_t)(self + 0x19),(uint64_t)(argument2 + 200));
+  return self;
 }
 }   // namespace ns_CombatProjectileAimController_ctor_CombatAimController
 
@@ -5351,44 +5352,44 @@ public:
 extern unsigned char CombatAimController_vftable[];
 extern unsigned char CombatAimControllerBase_vftable[];
 
-uint64_t CombatProjectileAimController_dtor(uint64_t arg1)
+uint64_t CombatProjectileAimController_dtor(uint64_t self)
 {
-    BSFixedString_dtor((arg1 + 0xc8));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0xb8);
+    BSFixedString_dtor((self + 0xc8));
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
     if (value2 == 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
         if (value3 == 0) {
-            *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
-            return CombatObjectBase_dtor(arg1);
+            *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
+            return CombatObjectBase_dtor(self);
         }
-        const uint64_t callResult2 = CombatController_RemoveAimController(value3, arg1);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
-        return CombatObjectBase_dtor(arg1);
+        const uint64_t callResult2 = CombatController_RemoveAimController(value3, self);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
+        return CombatObjectBase_dtor(self);
     }
     const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
         if (value4 == 0) {
-            *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
-            return CombatObjectBase_dtor(arg1);
+            *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
+            return CombatObjectBase_dtor(self);
         }
-        const uint64_t callResult2 = CombatController_RemoveAimController(value4, arg1);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
-        return CombatObjectBase_dtor(arg1);
+        const uint64_t callResult2 = CombatController_RemoveAimController(value4, self);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
+        return CombatObjectBase_dtor(self);
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2a*>(value2)->Invoke();
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
     if (value6 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
-        return CombatObjectBase_dtor(arg1);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
+        return CombatObjectBase_dtor(self);
     }
-    CombatController_RemoveAimController(value6, arg1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
-    return CombatObjectBase_dtor(arg1);
+    CombatController_RemoveAimController(value6, self);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
+    return CombatObjectBase_dtor(self);
 }
 }   // namespace ns_CombatProjectileAimController_dtor
 

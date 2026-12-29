@@ -2191,7 +2191,7 @@ static inline const char* GetName(WorkshopRef* ref)
     return ((const char* (*)(WorkshopRef*))ref->vtable[0x1d0 / 8])(ref);
 }
 
-bool Script_EnterWorkshopMode(void* a1, void* a2, void* a3, void* a4)
+bool Script_EnterWorkshopMode(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer)
 {
     int8_t state = 1;
     WorkshopRef* ref = Workshop_StartNearbyWorkshop(&state);
@@ -2515,20 +2515,20 @@ struct Arg {
     uint8_t flag;
 };
 
-extern "C" void PrintStringArray(const char* format, const char* text, void* a3, Cls* a4)
+extern "C" void PrintStringArray(const char* format, const char* text, void* asSeperator, Cls* arkStringArray)
 {
     char buffer[0x100];
     Arg arg;
     buffer[0] = 0;
     memset_2(buffer + 1, 0, 0xff);
     BSsprintf_char_uint64(buffer, 0x100, format);
-    if (a4->unk38 > 0) {
+    if (arkStringArray->unk38 > 0) {
         void* args[3];
         args[0] = &arg;
         args[1] = buffer;
-        args[2] = &a3;
+        args[2] = &asSeperator;
         arg.flag = 1;
-        BSTObjectArena_ForEach_lambda_1eb910b8(a4, args);
+        BSTObjectArena_ForEach_lambda_1eb910b8(arkStringArray, args);
     } else {
         reinterpret_cast<int(__cdecl*)(char*, size_t, const char*)>(imp_strcat_s)(buffer, 0x100, text);
     }
@@ -3597,16 +3597,16 @@ uint64_t ConsoleLog_PrintLine(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 extern unsigned char str_Function_s_parameter_u_failed_conversion[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-uint64_t TESScriptFunctions_Console_lambda_cd91c756_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t TESScriptFunctions_Console_lambda_cd91c756_operator_call(uint64_t self, uint64_t aMessage)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_19*>(value2)->Invoke();
     const uint64_t callResult2 = BSFixedString_QString(callResult1);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6);
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    const uint64_t callResult3 = ConsoleLog_PrintLine(value8, reinterpret_cast<uintptr_t>(str_Function_s_parameter_u_failed_conversion), callResult2, (value7 + 1), arg2);
+    const uint64_t callResult3 = ConsoleLog_PrintLine(value8, reinterpret_cast<uintptr_t>(str_Function_s_parameter_u_failed_conversion), callResult2, (value7 + 1), aMessage);
     return callResult3;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_cd91c756_operator_call
@@ -4630,11 +4630,11 @@ struct FlagObj {
     uint8_t flag00;
 };
 
-uint32_t call_v460_v168(FlagObj* self, FormV460* a2) {
-    if (a2) {
-        FormV460* casted = (a2->type1a == 0x41) ? a2 : nullptr;
-        if (casted && a2->v460()) {
-            a2->v460()->v168(self->flag00 == 0);
+uint32_t call_v460_v168(FlagObj* self, FormV460* apRef) {
+    if (apRef) {
+        FormV460* casted = (apRef->type1a == 0x41) ? apRef : nullptr;
+        if (casted && apRef->v460()) {
+            apRef->v460()->v168(self->flag00 == 0);
         }
     }
     return 1;
@@ -4744,14 +4744,14 @@ uint64_t BGSStoryTeller_BeginStartUpQuest(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
-uint32_t StartQuestsFunctor(uint64_t arg1)
+uint32_t StartQuestsFunctor(uint64_t apForm)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0xf4);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apForm + 0xf4);
     if ((value1 & 1) != 0) {
         return 1;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-    BGSStoryTeller_BeginStartUpQuest(value2, arg1);
+    BGSStoryTeller_BeginStartUpQuest(value2, apForm);
     return 1;
 }
 }   // namespace ns_StartQuestsFunctor
@@ -4857,10 +4857,10 @@ extern "C" {
     void TESQuestStage_SetDone(void* param_rcx, void* param_rdx, uint8_t param_r8);
 }
 
-int32_t TESScriptFunctions_Console_lambda_d9673309_operator_call(void* param_rcx, void* param_rdx)
+int32_t TESScriptFunctions_Console_lambda_d9673309_operator_call(void* self, void* apStage)
 {
-    void* param_rcx_deref = *(void**)param_rcx;
-    void* param_rdx_val = param_rdx;
+    void* param_rcx_deref = *(void**)self;
+    void* param_rdx_val = apStage;
 
     TESQuestStage_SetDone(param_rdx_val, param_rcx_deref, 1);
 
@@ -4986,14 +4986,14 @@ uint64_t BSFaceGenPendingHeadData_ctor(uint64_t, uint64_t, uint64_t, uint64_t, u
 
 extern unsigned char Script_ModifyFaceGen_ReplaceHeadTask_vftable[];
 
-uint64_t Script_ModifyFaceGen_ReplaceHeadTask_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t Script_ModifyFaceGen_ReplaceHeadTask_ctor(uint64_t self, uint64_t apNPC, uint64_t ahActor, uint64_t abChargen)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg3);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahActor);
     outputValue1 = value1;
-    BSFaceGenPendingHeadData_ctor(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1), arg4, 1, static_cast<uint8_t>(0), 0, static_cast<uint64_t>(0));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Script_ModifyFaceGen_ReplaceHeadTask_vftable);
-    return arg1;
+    BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(0), 0, static_cast<uint64_t>(0));
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Script_ModifyFaceGen_ReplaceHeadTask_vftable);
+    return self;
 }
 }   // namespace ns_Script_ModifyFaceGen_ReplaceHeadTask_ctor
 
@@ -5848,8 +5848,8 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_operator_call(void*, Arg
 	apArg1->V177(0);
 	if ((apArg1->u1a == 0x41 ? apArg1 : 0))
 	{
-	unsigned char r1 = TES_IsCellLoaded(tes_2, apArg1->ub8, 0);
-	if ((unsigned char)r1)
+	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, apArg1->ub8, 0);
+	if ((unsigned char)cellLoaded)
 	{
 	ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apArg1, 2, 0);
 	}
@@ -6063,8 +6063,8 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_helper_func_cdecl(Object
 	apThis->V177(0);
 	if ((apThis->u1a == 0x41 ? apThis : 0))
 	{
-	unsigned char r1 = TES_IsCellLoaded(tes_2, apThis->ub8, 0);
-	if ((unsigned char)r1)
+	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, apThis->ub8, 0);
+	if ((unsigned char)cellLoaded)
 	{
 	ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apThis, 2, 0);
 	}
@@ -6421,8 +6421,8 @@ void ConsoleLog_PrintLine(unsigned __int64, void*, unsigned __int64, unsigned in
 
 unsigned int TESScriptFunctions_Console_lambda_1dc2a7e0_operator_call(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 r0 = BSFixedString_QString(auiArg2);
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_08X_08X_s, auiArg1 >> 0x20, (unsigned int)auiArg1, r0);
+	unsigned __int64 string = BSFixedString_QString(auiArg2);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_08X_08X_s, auiArg1 >> 0x20, (unsigned int)auiArg1, string);
 	return 1;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_1dc2a7e0_operator_call
@@ -6436,8 +6436,8 @@ void ConsoleLog_PrintLine(unsigned __int64, void*, unsigned __int64, unsigned in
 
 unsigned int TESScriptFunctions_Console_lambda_1dc2a7e0_helper_func_cdecl(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = BSFixedString_QString(auiArg1);
-	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_08X_08X_s, auiArg0 >> 0x20, (unsigned int)auiArg0, r0);
+	unsigned __int64 string = BSFixedString_QString(auiArg1);
+	ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, str_08X_08X_s, auiArg0 >> 0x20, (unsigned int)auiArg0, string);
 	return 1;
 }
 }   // namespace ns_TESScriptFunctions_Console_lambda_1dc2a7e0_helper_func_cdecl
@@ -8840,20 +8840,20 @@ namespace ns_std_Func_impl_ctor_TESScriptFunctions_Console_2 {
 extern uint8_t std_Func_impl_vftable_SetPapyrusVarFunctor[];
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t * std_Func_impl_ctor_TESScriptFunctions_Console_2(uint64_t *argument1,int64_t *argument2)
+uint64_t * std_Func_impl_ctor_TESScriptFunctions_Console_2(uint64_t *self,int64_t *_Val)
 
 {
   int *value1;
 
-  *argument1 = (uint64_t)std_Func_impl_vftable_SetPapyrusVarFunctor;
-  argument1[1] = *argument2;
-  if (*argument2 != 0) {
-    value1 = (int *)(*argument2 + 8);
+  *self = (uint64_t)std_Func_impl_vftable_SetPapyrusVarFunctor;
+  self[1] = *_Val;
+  if (*_Val != 0) {
+    value1 = (int *)(*_Val + 8);
     _InterlockedIncrement((long *)(value1));
   }
-  BSFixedString_ctor_2((uint64_t)(argument1 + 2),(uint64_t)(argument2 + 1));
-  argument1[3] = argument2[2];
-  return argument1;
+  BSFixedString_ctor_2((uint64_t)(self + 2),(uint64_t)(_Val + 1));
+  self[3] = _Val[2];
+  return self;
 }
 }   // namespace ns_std_Func_impl_ctor_TESScriptFunctions_Console_2
 
@@ -12067,7 +12067,7 @@ uint32_t List::TESContainer_ForEachContainerObject_lambda_4015a807(Visitor* visi
 namespace ns_TESContainer_ForEachContainerObject_lambda_bbe79b56 {
 void BGSInventoryItem_ForEachStack_lambda_37053430(__int64, __int64, int);
 
-int TESContainer_ForEachContainerObject_lambda_bbe79b56(__int64 a0, __int64 a1)
+int TESContainer_ForEachContainerObject_lambda_bbe79b56(__int64 self, __int64 arFunc)
 {
     struct { __int64 q[4]; } lframe;
     unsigned int v1007;
@@ -12092,10 +12092,10 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(__int64 a0, __int64 a1)
     __int64 v1025;
     unsigned int v1039;
     v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)(a1));
-    v1009 = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(arFunc));
+    v1009 = (__int64)((__int64)(self));
     v1010 = (unsigned int)(v1007);
-    if ((unsigned int)*(int*)((char*)((__int64)(a0)) + 16) > v1010) {
+    if ((unsigned int)*(int*)((char*)((__int64)(self)) + 16) > v1010) {
         v1011 = (unsigned int)(v1007 + (unsigned int)1);
         do {
             v1012 = (__int64)(*(__int64*)((char*)(v1009) + 8));

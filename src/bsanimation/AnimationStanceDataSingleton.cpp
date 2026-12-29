@@ -122,7 +122,7 @@ extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(FixedString
 extern void FilePathUtilities_Join(const char*, const char*, FixedStringBuffer260*);
 extern void* BShkbHkxDB_QueuedHandles_AddRequest(void*, const char*, uint32_t, void*);
 
-void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(uint64_t* a1, void* a2) {
+void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(uint64_t* arIdentifierC, void* arQueuedHandles) {
     FixedStringBuffer260 buf1;
     buf1.m_o108 = nullptr;
     buf1.m_o110 = 0;
@@ -131,11 +131,11 @@ void* AnimationStanceDataSingleton_QueueStanceDataForSubgraph(uint64_t* a1, void
     buf2.m_o108 = nullptr;
     buf2.m_o110 = 0;
 
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&buf1, "%llu.txt", *a1);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&buf1, "%llu.txt", *arIdentifierC);
     const char* s1 = buf1.m_o108 ? buf1.m_o108 : &str_empty;
     FilePathUtilities_Join("Meshes\\AnimTextData\\AnimationStanceData", s1, &buf2);
     const char* s2 = buf2.m_o108 ? buf2.m_o108 : &str_empty;
-    return BShkbHkxDB_QueuedHandles_AddRequest(a2, s2, 0, &AnimationStanceDBDataNameSC);
+    return BShkbHkxDB_QueuedHandles_AddRequest(arQueuedHandles, s2, 0, &AnimationStanceDBDataNameSC);
 }
 }   // namespace ns_AnimationStanceDataSingleton_QueueStanceDataForSubgraph
 
@@ -2633,7 +2633,7 @@ void init_registerAnimationStanceDataSingletonDBData(void)
     {
         __int64 v1003;
         __int64 v_lh2;
-        __int64 v1008;
+        __int64 bSAnimationDBData;
         __int64 v1017;
         __int64 v1018;
         unsigned int v1019;
@@ -2646,7 +2646,7 @@ void init_registerAnimationStanceDataSingletonDBData(void)
         unsigned int v1038;
         __int64 v1039;
         __int64 v1040;
-        unsigned char v1045;
+        unsigned char bShkbHkxDB;
         __int64 v1054;
         __int64 v1068;
         __int64 v1069;
@@ -2654,15 +2654,15 @@ void init_registerAnimationStanceDataSingletonDBData(void)
         __int64 v1071;
         unsigned int v1072;
         __int64 v1073;
-        unsigned char v1078;
+        unsigned char bShkbHkxDB2;
         char v_lh0;
         v1003 = (__int64)((__int64)registerAnimationStanceDataSingletonDBData);
         v_lh2 = (__int64)(v1003);
-        v1008 = (__int64)BSTSingletonImplicit_QInstance_BSAnimationDBData();
+        bSAnimationDBData = (__int64)BSTSingletonImplicit_QInstance_BSAnimationDBData();
         v1017 = (__int64)((__int64)(*(__int64*)AnimationStanceDBDataNameSC));
         v1018 = (__int64)((__int64)&v_lh1);
         v1019 = (unsigned int)((unsigned int)0);
-        v1020 = (__int64)(v1008 + (__int64)8);
+        v1020 = (__int64)(bSAnimationDBData + (__int64)8);
         BSCRC32_GenerateCRC_uint64((__int64)(v1018), (__int64)(v1017), (int)((int)(v1019)));
         v1034 = (unsigned int)(v_lh1);
         v1035 = (__int64)(*(__int64*)((char*)(v1020) + 792));
@@ -2671,8 +2671,8 @@ void init_registerAnimationStanceDataSingletonDBData(void)
         v1038 = (unsigned int)(v1034);
         v1039 = (__int64)((__int64)&v_lh2);
         v1040 = (__int64)(v1020);
-        v1045 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
-        if (v1045 == (unsigned char)0) {
+        bShkbHkxDB = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
+        if (bShkbHkxDB == (unsigned char)0) {
             do {
                 v1054 = (__int64)(v1020);
                 BSTScatterTableBase_Rehash_BSAnimationDBData((__int64)(v1054));
@@ -2682,8 +2682,8 @@ void init_registerAnimationStanceDataSingletonDBData(void)
                 v1071 = (__int64)((__int64)AnimationStanceDBDataNameSC);
                 v1072 = (unsigned int)(v1034);
                 v1073 = (__int64)(v1020);
-                v1078 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
-            } while (v1078 == (unsigned char)0);
+                bShkbHkxDB2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
+            } while (bShkbHkxDB2 == (unsigned char)0);
         }
     }
     __int64 v1087 = (__int64)((__int64)AutoRegisterCreator_vftable_AnimationStanceDataSingletonDBData);

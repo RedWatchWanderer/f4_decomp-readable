@@ -578,9 +578,9 @@ void CombatTargetSelectorStandard_FinishLoadGame(Object* apThis)
 	{
 	CombatPtr_ctor(&kLocalm28, apThis);
 	unsigned int v0 = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
-	unsigned __int64 v1 = apThis->u10;
+	unsigned __int64 u102 = apThis->u10;
 	kLocalm28.pfn10 = CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
-	CombatEventSource_Register(v1, v0, &kLocalm28);
+	CombatEventSource_Register(u102, v0, &kLocalm28);
 	}
 }
 }   // namespace ns_CombatTargetSelectorStandard_FinishLoadGame
@@ -808,12 +808,12 @@ Result0* Actor_GetActorHandle(unsigned __int64, void*);
 Result0* CombatTargetSelectorStandard_ProcessEvent(Object* apThis, Arg1* apArg1)
 {
 	Local8 kLocal8;
-	Result0* r0 = Actor_GetActorHandle(apArg1->u8, &kLocal8);
-	if (r0->u0 == apThis->u18)
+	Result0* actorHandle = Actor_GetActorHandle(apArg1->u8, &kLocal8);
+	if (actorHandle->u0 == apThis->u18)
 	{
 	apThis->u2c = 0xbf800000;
 	}
-	return r0;
+	return actorHandle;
 }
 }   // namespace ns_CombatTargetSelectorStandard_ProcessEvent
 

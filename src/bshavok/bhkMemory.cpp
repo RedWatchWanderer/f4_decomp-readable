@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include "shared/DispatchObject.h"
 #include "BSFixedString.h"
+#include "fields/hkMemoryRouter.h"
 
 // @f4 0x141dd62b0
 namespace ns_bhkThreadMemoryRouter_ctor {
@@ -23,22 +24,22 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 void bhkThreadMemoryRouter_Init(uint64_t);
 
 uint32_t *
-bhkThreadMemoryRouter_ctor(uint32_t *argument1,uint64_t argument2,uint32_t argument3,char argument4,
-             uint32_t argument5)
+bhkThreadMemoryRouter_ctor(uint32_t *self,uint64_t arName,uint32_t auiStackSize,char abPostponeInit,
+             uint32_t aeMemFlags)
 
 {
-  *argument1 = 0;
-  hkThreadMemory_ctor((uint64_t)(argument1 + 2));
-  hkMemoryRouter_ctor((uint64_t)(argument1 + 0x70));
-  argument1[0x90] = argument5;
-  BSFixedString_ctor_2((uint64_t)(argument1 + 0x92),(uint64_t)(argument2));
-  argument1[0x94] = argument3;
-  argument1[0x95] = 0;
-  *(uint8_t *)(argument1 + 0x96) = 0;
-  if (argument4 == '\0') {
-    bhkThreadMemoryRouter_Init((uint64_t)(argument1));
+  *self = 0;
+  hkThreadMemory_ctor((uint64_t)(self + 2));
+  hkMemoryRouter_ctor((uint64_t)(self + 0x70));
+  self[0x90] = aeMemFlags;
+  BSFixedString_ctor_2((uint64_t)(self + 0x92),(uint64_t)(arName));
+  self[0x94] = auiStackSize;
+  self[0x95] = 0;
+  *(uint8_t *)(self + 0x96) = 0;
+  if (abPostponeInit == '\0') {
+    bhkThreadMemoryRouter_Init((uint64_t)(self));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_bhkThreadMemoryRouter_ctor
 
@@ -346,8 +347,8 @@ unsigned __int64 bhkMemoryAllocator_bufAlloc(void*, Arg1* apArg1)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned int r3 = MemoryManager_Size(&MemoryManager_Instance_cbuffer, r1);
-	apArg1->u0 = (unsigned int)r3;
+	unsigned int size = MemoryManager_Size(&MemoryManager_Instance_cbuffer, r1);
+	apArg1->u0 = (unsigned int)size;
 	return r1;
 }
 }   // namespace ns_bhkMemoryAllocator_bufAlloc
@@ -1117,7 +1118,7 @@ namespace ns_hkMemoryRouter_getUserData {
 
 void* hkMemoryRouter_getUserData(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x70);
+    return *(void* *)&((fields::hkMemoryRouter *)self)->m_userData;
 }
 }   // namespace ns_hkMemoryRouter_getUserData
 
@@ -1125,9 +1126,9 @@ void* hkMemoryRouter_getUserData(void* self, void* a2)
 namespace ns_hkMemoryRouter_setDebug {
 // mov qword ptr [rcx + 0x60], rdx. // src: reasoned name
 
-void hkMemoryRouter_setDebug(void* self, void* a2, void* a3, void* a4)
+void hkMemoryRouter_setDebug(void* self, void* a, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x60) = a2;
+    *(void* *)&((fields::hkMemoryRouter *)self)->m_debug = a;
 }
 }   // namespace ns_hkMemoryRouter_setDebug
 
@@ -1135,9 +1136,9 @@ void hkMemoryRouter_setDebug(void* self, void* a2, void* a3, void* a4)
 namespace ns_hkMemoryRouter_setHeap {
 // mov qword ptr [rcx + 0x58], rdx. // src: reasoned name
 
-void hkMemoryRouter_setHeap(void* self, void* a2, void* a3, void* a4)
+void hkMemoryRouter_setHeap(void* self, void* a, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x58) = a2;
+    *(void* *)&((fields::hkMemoryRouter *)self)->m_heap = a;
 }
 }   // namespace ns_hkMemoryRouter_setHeap
 
@@ -1145,9 +1146,9 @@ void hkMemoryRouter_setHeap(void* self, void* a2, void* a3, void* a4)
 namespace ns_hkMemoryRouter_setSolver {
 // mov qword ptr [rcx + 0x68], rdx. // src: reasoned name
 
-void hkMemoryRouter_setSolver(void* self, void* a2, void* a3, void* a4)
+void hkMemoryRouter_setSolver(void* self, void* a, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x68) = a2;
+    *(void* *)&((fields::hkMemoryRouter *)self)->m_solver = a;
 }
 }   // namespace ns_hkMemoryRouter_setSolver
 

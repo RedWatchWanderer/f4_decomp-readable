@@ -11,12 +11,12 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerHeapAllocator_Allocator_getAllocatedSize(uint64_t argument1,uint64_t argument2,uint32_t argument3)
+void hkContainerHeapAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t obj,uint32_t nbytes)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x48)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument2), (uint64_t)(argument3));
+                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x48)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(obj), (uint64_t)(nbytes));
   return;
 }
 }   // namespace ns_hkContainerHeapAllocator_Allocator_getAllocatedSize
@@ -27,12 +27,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerDebugAllocator_Allocator_blockAlloc(uint64_t argument1,uint32_t argument2)
+void hkContainerDebugAllocator_Allocator_blockAlloc(uint64_t self,uint32_t numBytes)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(argument2));
+                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(numBytes));
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_blockAlloc
@@ -43,12 +43,12 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerDebugAllocator_Allocator_blockFree(uint64_t argument1,uint64_t argument2,uint32_t argument3)
+void hkContainerDebugAllocator_Allocator_blockFree(uint64_t self,uint64_t p,uint32_t numBytes)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(argument2), (uint64_t)(argument3));
+                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(p), (uint64_t)(numBytes));
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_blockFree
@@ -59,12 +59,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerDebugAllocator_Allocator_bufAlloc(uint64_t argument1,uint64_t argument2)
+void hkContainerDebugAllocator_Allocator_bufAlloc(uint64_t self,uint64_t reqNumBytesInOut)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x18)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(argument2));
+                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x18)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(reqNumBytesInOut));
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_bufAlloc
@@ -75,12 +75,12 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerDebugAllocator_Allocator_bufFree(uint64_t argument1,uint64_t argument2,uint32_t argument3)
+void hkContainerDebugAllocator_Allocator_bufFree(uint64_t self,uint64_t p,uint32_t numBytes)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x20)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(argument2), (uint64_t)(argument3));
+                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x20)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(p), (uint64_t)(numBytes));
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_bufFree
@@ -121,12 +121,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerDebugAllocator_Allocator_getMemoryStatistics(uint64_t argument1,uint64_t argument2)
+void hkContainerDebugAllocator_Allocator_getMemoryStatistics(uint64_t self,uint64_t u)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x40)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(argument2));
+                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x40)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(u));
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_getMemoryStatistics
@@ -137,12 +137,12 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkContainerDebugAllocator_Allocator_getAllocatedSize(uint64_t argument1,uint64_t argument2,uint32_t argument3)
+void hkContainerDebugAllocator_Allocator_getAllocatedSize(uint64_t self,uint64_t obj,uint32_t nbytes)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x48)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(argument2), (uint64_t)(argument3));
+                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x60) + 0x48)))((uint64_t)(*(int64_t **)(value1 + 0x60)), (uint64_t)(obj), (uint64_t)(nbytes));
   return;
 }
 }   // namespace ns_hkContainerDebugAllocator_Allocator_getAllocatedSize

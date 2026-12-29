@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/BSTweenerModifier.h"
 
 // @f4 0x141f762e0
 namespace ns_BSTweenerModifier_ctor {
@@ -168,7 +169,7 @@ extern "C" void BSTweenerModifier_activate(void* self, BSTweenerModifier_activat
 namespace ns_BSTweenerModifier_update {
 // Adds the delta to the float stored at offset 0xC0 of the modifier.
 void BSTweenerModifier_update(uint8_t* self, int unused, float delta) {
-    *(float*)(self + 0xC0) = delta + *(float*)(self + 0xC0);
+    ((fields::BSTweenerModifier *)self)->m_time = delta + ((fields::BSTweenerModifier *)self)->m_time;
 }
 }   // namespace ns_BSTweenerModifier_update
 

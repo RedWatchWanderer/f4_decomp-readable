@@ -2623,7 +2623,7 @@ bool RemoveFirstEqual_NiPointer(PointerArray* array, void* const* item)
 
 // @f4 0x1403d1630
 namespace ns_BSTBTreePolicy_Search_CollectedObjectData {
-unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 a0, __int64 a1, __int64 a2)
+unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 arKey, __int64 arFunctor)
 {
     __int64 v1004;
     __int64 v1005;
@@ -2645,8 +2645,8 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 a0, __int64 a1, 
     __int64 v1024;
     unsigned char v1025;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    v1004 = (__int64)((__int64)(a1));
-    v1005 = (__int64)((__int64)(a0));
+    v1004 = (__int64)((__int64)(arKey));
+    v1005 = (__int64)((__int64)(apNode));
     do {
         v1006 = (unsigned int)(*(int*)((char*)(v1005) + 248));
         v1007 = (unsigned int)((unsigned int)0);
@@ -2676,7 +2676,7 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 a0, __int64 a1, 
     v1016 = (unsigned char)((unsigned char)0);
     return (unsigned char)(v1016);
     LocalL:;
-    v1019 = (__int64)(*(__int64*)((char*)((__int64)(a2))));
+    v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
     v1022 = (unsigned int)(v1008);
     v1023 = (__int64)(v1022 + v1022);
     v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
@@ -3278,7 +3278,7 @@ struct Object {
 
 int bhkNPCollisionObject_SetVelocity(void* a, void* b, void* c);
 
-int Object::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* arg2)
+int Object::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* apAVObject)
 {
     uint32_t i = 0;
     int result = 0;
@@ -3298,7 +3298,7 @@ int Object::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* arg2)
                         break;
                     }
                     Object* child = *(Object**)(*(uint8_t**)((uint8_t*)inner + 0x128) + (uint64_t)i * 8);
-                    result = child->BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(arg2);
+                    result = child->BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(apAVObject);
                     ++i;
                 } while (i < count);
             }
@@ -4886,13 +4886,13 @@ void** DecalApplier_ctor(void** apThis)
 namespace ns_CELLJobs_TransUpdateFunctor_ctor {
 uint64_t CELLJobs_TransUpdateFunctor_operator_call(uint64_t, uint64_t);
 
-uint64_t CELLJobs_TransUpdateFunctor_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t CELLJobs_TransUpdateFunctor_ctor(uint64_t self, uint64_t arData, uint64_t arUpdateData)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    CELLJobs_TransUpdateFunctor_operator_call(arg1, value3);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = arData;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = arUpdateData;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData);
+    CELLJobs_TransUpdateFunctor_operator_call(self, value3);
+    return self;
 }
 }   // namespace ns_CELLJobs_TransUpdateFunctor_ctor
 
@@ -5408,7 +5408,7 @@ void BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_dtor(Collect
         } while (--aArena->Size != 0);
     }
 
-    ArenaPage** v9 = &aArena->pHead;
+    ArenaPage** pHead2 = &aArena->pHead;
     while (aArena->pHead != nullptr)
     {
         ArenaPage* pNextPage = aArena->pHead->pNext;
@@ -5416,7 +5416,7 @@ void BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_dtor(Collect
         {
             aArena->pCurrAddPos = nullptr;
             aArena->pCurrHeadPos = nullptr;
-            aArena->ppTail = v9;
+            aArena->ppTail = pHead2;
             aArena->pCurr = nullptr;
         }
         else
@@ -5430,7 +5430,7 @@ void BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_dtor(Collect
     aArena->pCurr = nullptr;
     aArena->pCurrAddPos = nullptr;
     aArena->pCurrHeadPos = nullptr;
-    aArena->ppTail = v9;
+    aArena->ppTail = pHead2;
     if (aArena->pAvail != nullptr)
     {
         ArenaPage* pNext;
@@ -5543,7 +5543,7 @@ void BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_dtor(BodyC
         } while (--aArena->Size != 0);
     }
 
-    ArenaPage** v9 = &aArena->pHead;
+    ArenaPage** pHead2 = &aArena->pHead;
     while (aArena->pHead != nullptr)
     {
         ArenaPage* pNextPage = aArena->pHead->pNext;
@@ -5551,7 +5551,7 @@ void BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_dtor(BodyC
         {
             aArena->pCurrAddPos = nullptr;
             aArena->pCurrHeadPos = nullptr;
-            aArena->ppTail = v9;
+            aArena->ppTail = pHead2;
             aArena->pCurr = nullptr;
         }
         else
@@ -5565,7 +5565,7 @@ void BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_dtor(BodyC
     aArena->pCurr = nullptr;
     aArena->pCurrAddPos = nullptr;
     aArena->pCurrHeadPos = nullptr;
-    aArena->ppTail = v9;
+    aArena->ppTail = pHead2;
     if (aArena->pAvail != nullptr)
     {
         ArenaPage* pNext;
@@ -7218,8 +7218,8 @@ void BGSObjectVisibilityManager_RemoveReference(unsigned __int64, unsigned __int
 unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_27a055d1_operator_call(void*, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apArg1->u0;
-	unsigned __int64 r0 = BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
-	BGSObjectVisibilityManager_RemoveReference(r0, v0);
+	unsigned __int64 instance = BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
+	BGSObjectVisibilityManager_RemoveReference(instance, v0);
 	return 1;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_27a055d1_operator_call
@@ -7228,9 +7228,9 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_27a055d1_operator_call
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_2f03e60b_operator_call {
 uint64_t TESObjectCELL_AddReference_TESObjectCELL_Reference(uint64_t, uint64_t, uint32_t);
 
-uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_2f03e60b_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_2f03e60b_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(akKey);
     if (value1 == 0) {
         return 1;
     }
@@ -7251,10 +7251,10 @@ struct InterlockedWord4At28 {
     volatile long value;
 };
 
-uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_b592087f_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_b592087f_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(akKey);
     const uint64_t value121 = *reinterpret_cast<const uint64_t*>(value61);
     const uint64_t callResult151 = BSTObjectArena_Reserve_TESObjectREFR_64(value121);
     if (!(callResult151 == 0)) {
@@ -7282,8 +7282,8 @@ void BGSObjectVisibilityManager_AddReference(unsigned __int64, unsigned __int64)
 unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_bb39035f_operator_call(void*, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apArg1->u0;
-	unsigned __int64 r0 = BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
-	BGSObjectVisibilityManager_AddReference(r0, v0);
+	unsigned __int64 instance = BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
+	BGSObjectVisibilityManager_AddReference(instance, v0);
 	return 1;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_bb39035f_operator_call
@@ -7292,9 +7292,9 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_bb39035f_operator_call
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_e6907606_operator_call {
 uint64_t TESForm_InitItem(uint64_t);
 
-uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_e6907606_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_e6907606_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(akKey);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
     if ((static_cast<uint8_t>((value2 >> 3)) & 1) != 0) {
         return 1;
@@ -8422,9 +8422,9 @@ struct Type3_0
 
 unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	unsigned int v1 = (unsigned int)r0;
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
 	if (v2)
@@ -10356,21 +10356,21 @@ uint64_t BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(ui
 uint64_t BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(uint64_t);
 uint64_t BSTObjectArena_RemoveHeadPage_CollectedObjectData(uint64_t, uint32_t);
 
-void BSTObjectArena_ClearFront_CollectedObjectData(uint64_t arg1, uint8_t arg2)
+void BSTObjectArena_ClearFront_CollectedObjectData(uint64_t self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     BSTObjectArena_NiPointer_BSLeafAnimNode_BSTObjectArenaScrapAlloc_32_dtor(value1 + 0x80);
     BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor(value1 + 0x40);
     BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(value1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x30) + 0xc0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 0xc0);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value7 < (value5 + 0x3000))) {
-        BSTObjectArena_RemoveHeadPage_CollectedObjectData(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg2))));
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+        BSTObjectArena_RemoveHeadPage_CollectedObjectData(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
     return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_CollectedObjectData
@@ -12518,15 +12518,15 @@ void NiPointerTESObjectREFRArray::MoveItems(uint32_t destIndex, uint32_t srcInde
 
 // @f4 0x1403db820
 namespace ns_BSTBTreePolicy_MoveToNode_CollectedObjectData {
-void BSTBTreePolicy_MoveToNode_CollectedObjectData(int64_t argument1,uint32_t argument2,int64_t argument3,uint64_t argument4,uint32_t argument5)
+void BSTBTreePolicy_MoveToNode_CollectedObjectData(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
 
 {
 
-  if (argument5 != 0) {
+  if (auiCount != 0) {
 
-    memcpy_s((void*)((uint64_t)argument2 * 0x10 + argument1), (size_t)((uint64_t)argument5 << 4), (const void*)((argument4 & 0xffffffff) * 0x10 + argument3), (size_t)((uint64_t)argument5 << 4));
+    memcpy_s((void*)((uint64_t)auiDestIndex * 0x10 + apDestNode), (size_t)((uint64_t)auiCount << 4), (const void*)((auiSourceIndex & 0xffffffff) * 0x10 + apSourceNode), (size_t)((uint64_t)auiCount << 4));
 
-    memcpy_s((void*)(argument1 + ((uint64_t)argument2 + 0x15) * 8), (size_t)((uint64_t)argument5 * 8), (const void*)((argument4 & 0xffffffff) * 8 + 0xa8 + argument3), (size_t)((uint64_t)argument5 * 8));
+    memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 0x15) * 8), (size_t)((uint64_t)auiCount * 8), (const void*)((auiSourceIndex & 0xffffffff) * 8 + 0xa8 + apSourceNode), (size_t)((uint64_t)auiCount * 8));
 
   }
 
@@ -12779,9 +12779,9 @@ extern "C" {
     void TESObjectCELL_UpdateAllDecals(void* param);
 }
 
-int32_t DecalApplier_ProcessEvent(void* param_rcx, void** param_rdx)
+int32_t DecalApplier_ProcessEvent(void* self, void** arEvt)
 {
-    void* ptr = *param_rdx;
+    void* ptr = *arEvt;
 
     if (ptr != nullptr)
     {

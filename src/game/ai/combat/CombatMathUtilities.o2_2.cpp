@@ -1241,8 +1241,8 @@ void CombatMathUtilities_SaveShape_AABB(void* object, char* record)
 namespace ns_CombatMathUtilities_SaveShape_Box {
 void BGSSaveGameBuffer_SaveDataEndian(void* a1, const char* a2, unsigned int a3, unsigned int a4, unsigned int a5);
 
-void CombatMathUtilities_SaveShape_Box(void* a1, const char* a2) {
-    BGSSaveGameBuffer_SaveDataEndian(a1, a2 + 4, 0x9c, 4, 0);
+void CombatMathUtilities_SaveShape_Box(void* apSaveGameBuffer, const char* arShape) {
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, arShape + 4, 0x9c, 4, 0);
 }
 }   // namespace ns_CombatMathUtilities_SaveShape_Box
 
@@ -22316,7 +22316,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const Shape* a, const Shape* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -22326,7 +22326,7 @@ uint64_t DispatchRelativeShapeQuery(const Shape* a, const Shape* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistance_SweptShape_Point_6(&q, &b->inner);
     }
@@ -22390,7 +22390,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -22400,7 +22400,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_AABB_5(&q, &b->inner);
     }
@@ -22517,7 +22517,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -22527,7 +22527,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Capsule_5(&q, &b->inner);
     }
@@ -22591,7 +22591,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -22601,7 +22601,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Cone_5(&q, &b->inner);
     }
@@ -22665,7 +22665,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -22675,7 +22675,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_HalfSpace_5(&q, &b->inner);
     }
@@ -22739,7 +22739,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -22749,7 +22749,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_4(&q, &b->inner);
     }
@@ -22813,7 +22813,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -22823,7 +22823,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_Point_Sphere_5(&q, &b->inner);
     }
@@ -22887,7 +22887,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -22897,7 +22897,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6(&q, &b->inner);
     }
@@ -22962,7 +22962,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -22972,7 +22972,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_6(&q, &b->inner);
     }
@@ -23036,7 +23036,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -23046,7 +23046,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6(&q, &b->inner);
     }
@@ -23110,7 +23110,7 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
     if (IsPairFlagSet(a->flags) && IsPairFlagSet(b->flags)) {
-        Vec3 v08 = a->inner.v08;
+        Vec3 v082 = a->inner.v08;
         Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -23120,7 +23120,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* a, const ShapeB* b) {
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6(&q, &b->inner);
     }
@@ -23184,7 +23184,7 @@ inline bool IsPairFlagSet_14099c030(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery_14099c030(const _14099c030_ShapeA* a, const _14099c030_ShapeB* b) {
     if (IsPairFlagSet_14099c030(a->flags) && IsPairFlagSet_14099c030(b->flags)) {
-        _14099c030_Vec3 v08 = a->inner.v08;
+        _14099c030_Vec3 v082 = a->inner.v08;
         _14099c030_Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -23194,7 +23194,7 @@ uint64_t DispatchRelativeShapeQuery_14099c030(const _14099c030_ShapeA* a, const 
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6(&q, &b->inner);
     }
@@ -23258,7 +23258,7 @@ inline bool IsPairFlagSet_14099c0e0(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery_14099c0e0(const _14099c0e0_ShapeA* a, const _14099c0e0_ShapeB* b) {
     if (IsPairFlagSet_14099c0e0(a->flags) && IsPairFlagSet_14099c0e0(b->flags)) {
-        _14099c0e0_Vec3 v08 = a->inner.v08;
+        _14099c0e0_Vec3 v082 = a->inner.v08;
         _14099c0e0_Vec3 diff;
         diff.x = a->inner.pos.x - b->inner.pos.x;
         diff.y = a->inner.pos.y - b->inner.pos.y;
@@ -23268,7 +23268,7 @@ uint64_t DispatchRelativeShapeQuery_14099c0e0(const _14099c0e0_ShapeA* a, const 
         q.u00 = 0;
         q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = a->inner.u04;
-        q.v08 = v08;
+        q.v08 = v082;
         q.pos = diff;
         return CombatMathUtilities_CalculateDistanceDispatcher2_CalculateDistance_SweptShape_Point_Sphere_2(&q, &b->inner);
     }

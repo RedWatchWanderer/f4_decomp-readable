@@ -162,25 +162,25 @@ public:
     virtual uint64_t Invoke(bool) = 0;
 };
 
-void NVFlex_DebrisInstanceData_Read(uint64_t arg1, uint64_t arg2)
+void NVFlex_DebrisInstanceData_Read(uint64_t self, uint64_t reader)
 {
-    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(arg2 + 0x18);
+    const uint64_t value121 = *reinterpret_cast<const uint64_t*>(reader + 0x18);
     if (!(value121 != 0)) {
         std::_Xbad_function_call();
     } else {
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value121);
-        reinterpret_cast<DispatchInterface_23*>(value121)->Invoke((arg1 + 16));
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(arg2 + 0x18);
+        reinterpret_cast<DispatchInterface_23*>(value121)->Invoke((self + 16));
+        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(reader + 0x18);
         if (!(value381 == 0)) {
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-            reinterpret_cast<DispatchInterface_38*>(value381)->Invoke(value381 != arg2);
-            *reinterpret_cast<uint64_t*>(arg2 + 0x18) = 0;
+            reinterpret_cast<DispatchInterface_38*>(value381)->Invoke(value381 != reader);
+            *reinterpret_cast<uint64_t*>(reader + 0x18) = 0;
         }
-        const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg2 + 0x18);
+        const uint64_t value671 = *reinterpret_cast<const uint64_t*>(reader + 0x18);
         if (!(value671 == 0)) {
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value671);
-            reinterpret_cast<DispatchInterface_55*>(value671)->Invoke(value671 != arg2);
-            *reinterpret_cast<uint64_t*>(arg2 + 0x18) = 0;
+            reinterpret_cast<DispatchInterface_55*>(value671)->Invoke(value671 != reader);
+            *reinterpret_cast<uint64_t*>(reader + 0x18) = 0;
         }
         return;
     }
@@ -205,16 +205,16 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NVFlex_DebrisInstanceData_DeleteThis(uint64_t arg1)
+uint64_t NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value61 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
-        const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+        const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(value191 == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0;
+            *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
         }
-        const uint64_t callResult391 = NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(value61, arg1);
+        const uint64_t callResult391 = NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(value61, self);
         const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value));
         if (!(atomicValue441 != 0)) {
             const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61);
@@ -223,8 +223,8 @@ uint64_t NVFlex_DebrisInstanceData_DeleteThis(uint64_t arg1)
             return callResult391;
         }
     } else {
-        const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arg1);
-        return reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(1);
+        const uint64_t value651 = *reinterpret_cast<const uint64_t*>(self);
+        return reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(1);
     }
 }
 }   // namespace ns_NVFlex_DebrisInstanceData_DeleteThis

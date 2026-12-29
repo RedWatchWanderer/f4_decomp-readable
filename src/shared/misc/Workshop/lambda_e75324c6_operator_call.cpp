@@ -141,7 +141,7 @@ public:
     ObjectRefHandle GetHandle();
 
     uint64_t unk00;   // 0x0
-    uint64_t SourceFiles_pArray;   // 0x8
+    uint64_t unk08;   // 0x8
     uint64_t unk10;   // 0x10
     uint64_t unk18;   // 0x18
     uint64_t unk20;   // 0x20

@@ -183,8 +183,8 @@ void PathingRequestHide_CopyTo(Object* apThis, Arg1* apArg1)
 {
 	BSPathingRequest_CopyTo();
 	BSPathingLocation_operator_assign(&apArg1->k140, &apThis->k140);
-	unsigned int v0 = apThis->u170;
-	apArg1->u170 = v0;
+	unsigned int u1702 = apThis->u170;
+	apArg1->u170 = u1702;
 }
 }   // namespace ns_PathingRequestHide_CopyTo
 

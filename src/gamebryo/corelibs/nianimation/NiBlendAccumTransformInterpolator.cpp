@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiObject.h"
 #include "shared/Container.h"
+#include "fields/NiBlendAccumTransformInterpolator.h"
 
 // @f4 0x141c27800
 namespace ns_NiBlendAccumTransformInterpolator_CreateClone {
@@ -285,13 +286,13 @@ void NiBlendInterpolator_dtor(Object*);
 
 void NiBlendAccumTransformInterpolator_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u68;
+	unsigned __int64 u682 = apThis->u68;
 	apThis->pVtable = NiBlendAccumTransformInterpolator_vftable;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u682, false);
 	NiBlendInterpolator_dtor(apThis);
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_dtor
@@ -403,21 +404,21 @@ extern uint32_t NiQuatTransform_INVALID_ROTATE_m_fY;
 extern uint32_t NiQuatTransform_INVALID_ROTATE_m_fZ;
 extern void NiBlendInterpolator_ctor(void);
 
-uint64_t * NiBlendAccumTransformInterpolator_ctor(uint64_t *argument1)
+uint64_t * NiBlendAccumTransformInterpolator_ctor(uint64_t *self)
 {
   NiBlendInterpolator_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(NiBlendAccumTransformInterpolator_vftable);
-  *(float *)(argument1 + 9) = NiQuatTransform_INVALID_TRANSLATE;
-  *(float *)((int64_t)argument1 + 0x4c) = NiQuatTransform_INVALID_TRANSLATE_y;
-  *(float *)(argument1 + 10) = NiQuatTransform_INVALID_TRANSLATE_z;
-  *(uint32_t *)((int64_t)argument1 + 0x54) = NiQuatTransform_INVALID_ROTATE;
-  *(uint32_t *)(argument1 + 0xb) = NiQuatTransform_INVALID_ROTATE_m_fX;
-  *(uint32_t *)((int64_t)argument1 + 0x5c) = NiQuatTransform_INVALID_ROTATE_m_fY;
-  *(uint32_t *)(argument1 + 0xc) = NiQuatTransform_INVALID_ROTATE_m_fZ;
-  *(float *)((int64_t)argument1 + 100) = NiQuatTransform_INVALID_SCALE;
-  argument1[0xd] = 0;
-  *(uint8_t *)(argument1 + 0xe) = 0;
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(NiBlendAccumTransformInterpolator_vftable);
+  *(float *)(self + 9) = NiQuatTransform_INVALID_TRANSLATE;
+  ((fields::NiBlendAccumTransformInterpolator *)self)->m_kAccumulatedTransformValue_m_kTranslate_y = NiQuatTransform_INVALID_TRANSLATE_y;
+  *(float *)(self + 10) = NiQuatTransform_INVALID_TRANSLATE_z;
+  *(uint32_t *)&((fields::NiBlendAccumTransformInterpolator *)self)->m_kAccumulatedTransformValue_m_kRotate_m_fW = NiQuatTransform_INVALID_ROTATE;
+  *(uint32_t *)(self + 0xb) = NiQuatTransform_INVALID_ROTATE_m_fX;
+  *(uint32_t *)&((fields::NiBlendAccumTransformInterpolator *)self)->m_kAccumulatedTransformValue_m_kRotate_m_fY = NiQuatTransform_INVALID_ROTATE_m_fY;
+  *(uint32_t *)(self + 0xc) = NiQuatTransform_INVALID_ROTATE_m_fZ;
+  ((fields::NiBlendAccumTransformInterpolator *)self)->m_kAccumulatedTransformValue_m_fScale = NiQuatTransform_INVALID_SCALE;
+  self[0xd] = 0;
+  *(uint8_t *)(self + 0xe) = 0;
+  return self;
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_ctor
 

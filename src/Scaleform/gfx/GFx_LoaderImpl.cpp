@@ -579,12 +579,12 @@ namespace ns_Scaleform_GFx_SWFProcessInfo_ctor {
 extern void Scaleform_GFx_MovieHeaderData_ctor(uint64_t);
 extern void Scaleform_GFx_Stream_ctor_File(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t argument1,uint64_t argument2)
+int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t self,uint64_t pheap)
 {
-  Scaleform_GFx_Stream_ctor_File((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(argument2), (uint64_t)(0), (uint64_t)(0));
-  Scaleform_GFx_MovieHeaderData_ctor((uint64_t)(argument1 + 0x280));
-  *(uint16_t *)(argument1 + 0x300) = 0;
-  return argument1;
+  Scaleform_GFx_Stream_ctor_File((uint64_t)(self), (uint64_t)(0), (uint64_t)(pheap), (uint64_t)(0), (uint64_t)(0));
+  Scaleform_GFx_MovieHeaderData_ctor((uint64_t)(self + 0x280));
+  *(uint16_t *)(self + 0x300) = 0;
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_SWFProcessInfo_ctor
 
@@ -2220,22 +2220,22 @@ public:
 
 uint8_t * Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(uint8_t *, uint8_t *, uint32_t, uint8_t * *, bool, uint8_t *, uint64_t);
 
-uint8_t * Scaleform_GFx_LoaderImpl_CreateMovie_LoadState(uint8_t *a1,uint8_t *a2,uint32_t a3,uint64_t a4)
+uint8_t * Scaleform_GFx_LoaderImpl_CreateMovie_LoadState(uint8_t *pls,uint8_t *pmd,uint32_t loadConstants,uint64_t memoryArena)
 {
     struct { uint8_t *v; } w_v1;
-    uint8_t *v2;
+    uint8_t *createMovieDefImpl;
     uint8_t *v3;
     uint8_t *home_10;
 
-    if (a2 != (uint8_t *)0x0) {
-        ((Scaleform::GFx::LoadStates *)(a1))->SetRelativePathForDataDef((Scaleform::GFx::MovieDataDef *)(a2));
+    if (pmd != (uint8_t *)0x0) {
+        ((Scaleform::GFx::LoadStates *)(pls))->SetRelativePathForDataDef((Scaleform::GFx::MovieDataDef *)(pmd));
     }
     v3 = (uint8_t *)0x0;
     home_10 = (uint8_t *)0x0;
-    v2 = Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(a1,a2,a3,&home_10,false,(uint8_t *)0x0, a4);
+    createMovieDefImpl = Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(pls,pmd,loadConstants,&home_10,false,(uint8_t *)0x0, memoryArena);
     w_v1.v = home_10;
-    if (v2 != (uint8_t *)0x0) {
-        v3 = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(v2), (Scaleform::GFx::MovieBindProcess *)(home_10), (Scaleform::GFx::LoadStates *)(a1), a3, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
+    if (createMovieDefImpl != (uint8_t *)0x0) {
+        v3 = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(home_10), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
     }
     if (w_v1.v != (uint8_t *)0x0) {
         ((Scaleform::RefCountVImpl *)(w_v1.v))->Release();
@@ -3910,21 +3910,21 @@ extern void Scaleform_UTF8Util_DecodeString(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_GFx_Translator_TranslateInfo_SetResult_char(int64_t argument1,int64_t argument2,int64_t argument3)
+void Scaleform_GFx_Translator_TranslateInfo_SetResult_char(int64_t self,int64_t presultTextUTF8,int64_t resultUTF8Len)
 {
-  int value1;
+  int length;
 
-  if (argument2 != 0) {
-    if (argument3 == -1) {
-      argument3 = -1;
+  if (presultTextUTF8 != 0) {
+    if (resultUTF8Len == -1) {
+      resultUTF8Len = -1;
       do {
-        argument3 = argument3 + 1;
-      } while (*(char *)(argument2 + argument3) != '\0');
+        resultUTF8Len = resultUTF8Len + 1;
+      } while (*(char *)(presultTextUTF8 + resultUTF8Len) != '\0');
     }
-    value1 = (int)Scaleform_UTF8Util_GetLength((uint64_t)(argument2), (uint64_t)(0xffffffffffffffff));
-    Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)((int64_t)(value1 + 1)));
-    Scaleform_UTF8Util_DecodeString((uint64_t)(**(uint64_t **)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
-    *(uint8_t *)(argument1 + 0x18) = *(uint8_t *)(argument1 + 0x18) | 1;
+    length = (int)Scaleform_UTF8Util_GetLength((uint64_t)(presultTextUTF8), (uint64_t)(0xffffffffffffffff));
+    Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)((int64_t)(length + 1)));
+    Scaleform_UTF8Util_DecodeString((uint64_t)(**(uint64_t **)(self + 8)), (uint64_t)(presultTextUTF8), (uint64_t)(resultUTF8Len));
+    *(uint8_t *)(self + 0x18) = *(uint8_t *)(self + 0x18) | 1;
   }
   return;
 }
@@ -3936,15 +3936,15 @@ extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern void Scaleform_SFwcsncpy(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_WStringBuffer_Resize(uint64_t, uint64_t);
 
-void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t(int64_t argument1,int64_t argument2,int64_t argument3)
+void Scaleform_GFx_Translator_TranslateInfo_SetResult_wchar_t(int64_t self,int64_t presultText,int64_t resultLen)
 {
-  if (argument2 != 0) {
-    if (argument3 == -1) {
-      argument3 = Scaleform_SFwcslen((uint64_t)(argument2));
+  if (presultText != 0) {
+    if (resultLen == -1) {
+      resultLen = Scaleform_SFwcslen((uint64_t)(presultText));
     }
-    Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument3 + 1));
-    Scaleform_SFwcsncpy((uint64_t)(**(uint64_t **)(argument1 + 8)), (uint64_t)(argument3 + 1), (uint64_t)(argument2), (uint64_t)(argument3));
-    *(uint8_t *)(argument1 + 0x18) = *(uint8_t *)(argument1 + 0x18) | 1;
+    Scaleform_WStringBuffer_Resize((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(resultLen + 1));
+    Scaleform_SFwcsncpy((uint64_t)(**(uint64_t **)(self + 8)), (uint64_t)(resultLen + 1), (uint64_t)(presultText), (uint64_t)(resultLen));
+    *(uint8_t *)(self + 0x18) = *(uint8_t *)(self + 0x18) | 1;
   }
   return;
 }

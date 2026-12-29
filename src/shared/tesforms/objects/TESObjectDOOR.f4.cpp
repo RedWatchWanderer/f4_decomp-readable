@@ -3099,12 +3099,12 @@ extern bool ShouldRefMoveWithTransCell(void* item);
 extern bool TESObjectDOOR_IsRefInTransitionCell(void* item, void* a);
 extern void MoveRefToLinkedCell(void* a, void* b, void* c, void* item);
 
-int TESObjectCELL_ForEachReference_lambda_789b5c97(Self* self, Arg* arg2) {
+int TESObjectCELL_ForEachReference_lambda_789b5c97(Self* self, Arg* aFunc) {
     LockGuard guard(&self->lock);
     for (int64_t i = static_cast<int32_t>(self->count) - 1; i >= 0; --i) {
         void* item = self->arr[i];
-        if (item && item != TESObjectREFR_pPlayerRefr && ShouldRefMoveWithTransCell(item) && TESObjectDOOR_IsRefInTransitionCell(item, *arg2->p0)) {
-            MoveRefToLinkedCell(arg2->p8, *arg2->p0, *arg2->p10, item);
+        if (item && item != TESObjectREFR_pPlayerRefr && ShouldRefMoveWithTransCell(item) && TESObjectDOOR_IsRefInTransitionCell(item, *aFunc->p0)) {
+            MoveRefToLinkedCell(aFunc->p8, *aFunc->p0, *aFunc->p10, item);
         }
     }
     return 1;

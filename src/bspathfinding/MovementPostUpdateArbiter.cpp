@@ -14,6 +14,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/FactoryBase.h"
 #include "shared/MovementArbiter.h"
+#include "stddef.h"
 
 // @f4 0x1425391d0
 namespace ns_IMovementQueryDeltas_dtor {
@@ -504,15 +505,15 @@ void MovementPostUpdateArbiter_SaveGame(Object* apThis, Arg1* apArg1)
 	apArg1->V1(apThis->f80);
 	apArg1->V1(apThis->f84);
 	apArg1->V1(apThis->f88);
-	unsigned __int64 r14 = apArg1->V10(apThis->u9c);
+	unsigned __int64 u9c2 = apArg1->V10(apThis->u9c);
 	unsigned __int64 v0;
-	v0 = r14;
+	v0 = u9c2;
 	if (apThis->u9c)
 	{
 	apArg1->V1(apThis->f90);
 	apArg1->V1(apThis->f94);
-	unsigned __int64 r17 = apArg1->V1(apThis->f98);
-	v0 = r17;
+	unsigned __int64 f982 = apArg1->V1(apThis->f98);
+	v0 = f982;
 	}
 }
 }   // namespace ns_MovementPostUpdateArbiter_SaveGame
@@ -533,7 +534,6 @@ public:
     void ReadPoint(NiPoint3& p) { Read(p.x); Read(p.y); Read(p.z); }
 };
 struct __declspec(align(16)) MovementVector { NiPoint3 value; };
-#ifdef __clang__
 // The interface portion ends at 0x30 before the aligned state.
 struct ArbiterHeader {
     virtual void LoadGame(BSPathingStreamRead&) = 0;
@@ -542,12 +542,6 @@ struct ArbiterHeader {
 class MovementPostUpdateArbiter : public ArbiterHeader {
 public:
     virtual void LoadGame(BSPathingStreamRead&);
-#else
-class MovementPostUpdateArbiter {
-public:
-    virtual void LoadGame(BSPathingStreamRead&);
-    char movementInterfaces[40];
-#endif
     struct StateData {
         MovementVector delta, angle;
         float time;
@@ -563,10 +557,8 @@ extern const NiPoint3 NiPoint3_ZERO;
 
 // src: PC_PDB_2019 0x1425397e0
 void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
-#ifdef __clang__
-    static_assert(__builtin_offsetof(MovementPostUpdateArbiter, State) == 0x30, "state");
-    static_assert(__builtin_offsetof(MovementPostUpdateArbiter, bLastDeltaRequestedStored) == 0x9c, "flag");
-#endif
+    static_assert(offsetof(MovementPostUpdateArbiter, State) == 0x30, "state");
+    static_assert(offsetof(MovementPostUpdateArbiter, bLastDeltaRequestedStored) == 0x9c, "flag");
     arStream.ReadPoint(State.delta.value);
     arStream.Read(State.time);
     arStream.ReadPoint(State.angle.value);

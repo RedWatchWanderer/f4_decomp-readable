@@ -529,10 +529,10 @@ struct vc0 {
 };
 
 
-void NiObject_GetStreamableRTTI(__int64 a0)
+void NiObject_GetStreamableRTTI(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s2();
     return;
 }
 }   // namespace ns_NiObject_GetStreamableRTTI
@@ -582,13 +582,13 @@ extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 extern unsigned char NiObject_vftable[];
 
-uint64_t NiObject_ctor(uint64_t arg1)
+uint64_t NiObject_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiObject_vftable);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiObject_vftable);
+    return self;
 }
 }   // namespace ns_NiObject_ctor
 
@@ -1594,11 +1594,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t DeepCopyStream_SaveHeader(uint64_t arg1)
+uint64_t DeepCopyStream_SaveHeader(uint64_t self)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x32c);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
     outputValue1 = value1;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_28*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult1);

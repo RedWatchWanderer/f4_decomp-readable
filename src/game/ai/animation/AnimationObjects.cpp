@@ -271,10 +271,10 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
     uint64_t v1;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
+    int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
-    int32_t r5;
+    int32_t interlockedDecrement2;
     *(uint32_t*)(self + 0x1c) = *(uint32_t*)(a1 + 0x1c);
     *(uint64_t*)(self + 0x20) = *(uint64_t*)(a1 + 0x20);
     t0 = *(uint64_t*)(self + 0x28);
@@ -288,8 +288,8 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x28) = v0;
         if ((t0 != (uint64_t)0)) {
-            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((r2 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
             }
         }
@@ -305,8 +305,8 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x30) = v1;
         if ((t3 != (uint64_t)0)) {
-            r5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x30));
-            if ((r5 == 0)) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x30));
+            if ((interlockedDecrement2 == 0)) {
                 ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3)))(t3, 1);
             }
         }
@@ -386,17 +386,17 @@ void BSTArray_dtor_AnimationObject(void*);
 
 void AnimationObjects_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u20;
-	if (v0)
+	unsigned __int64 u202 = apThis->u20;
+	if (u202)
 	{
-	unsigned int r0 = BSInputEnableLayer_DecRef(v0);
-	if (!(unsigned int)r0)
+	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
+	if (!(unsigned int)decRef)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u202, false);
 	}
 	}
 	BSTArray_dtor_AnimationObject(&apThis->k8);

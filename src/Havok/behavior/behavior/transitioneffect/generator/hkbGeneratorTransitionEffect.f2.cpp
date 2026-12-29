@@ -5,6 +5,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "fields/hkbGeneratorTransitionEffect.h"
 
 // @f4 0x1418d32a0
 namespace ns_hkbGeneratorTransitionEffect_activate {
@@ -415,11 +416,11 @@ void hkbGeneratorTransitionEffect::updateSync(const hkbContext &context) {
 
 // @f4 0x1418d3b50
 namespace ns_hkbGeneratorTransitionEffect_isDone {
-uint8_t hkbGeneratorTransitionEffect_isDone(int64_t argument1)
+uint8_t hkbGeneratorTransitionEffect_isDone(int64_t self)
 {
-  if (((0.0 < *(float *)(argument1 + 0xbc)) &&
-      (*(float *)(argument1 + 0xc0) - *(float *)(argument1 + 0xbc) <= 0.0)) &&
-     (*(char *)(argument1 + 0xcc) == '\x03')) {
+  if (((0.0 < ((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition) &&
+      (((fields::hkbGeneratorTransitionEffect *)self)->m_duration - ((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition <= 0.0)) &&
+     (*(char *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorState_m_storage == '\x03')) {
     return 1;
   }
   return 0;

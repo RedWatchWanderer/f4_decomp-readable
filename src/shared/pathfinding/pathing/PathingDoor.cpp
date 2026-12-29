@@ -17,6 +17,7 @@
 #include "NiPoint3.h"
 #include "shared/HandleManager.h"
 #include "BSIntrusiveRefCounted.h"
+#include "fields/PathingDoor.h"
 
 // @f4 0x1407779a0
 namespace ns_PathingDoor_dtor {
@@ -834,8 +835,8 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
     __int64 ptr6;
     value = BSUntypedPointerHandle_21_5_hNull;
     result = (float)0;
-    if (*(int*)((char*)obj + 0x14) == (int)value) {
-        ptr = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, (unsigned int)*(int*)((char*)obj + 0x10));
+    if (*(int *)&((fields::PathingDoor *)obj)->hDoor_iBits == (int)value) {
+        ptr = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, (unsigned int)*(int *)&((fields::PathingDoor *)obj)->DoorID);
         ptr2 = 0;
         if (ptr != 0) {
             ptr2 = *(unsigned char*)((char*)ptr + 0x1a) == 64 ? ptr : ptr2;
@@ -850,9 +851,9 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((__int64)&value3, ptr2);
         value2 = value3;
         done:
-        *(int*)((char*)obj + 0x14) = value2;
+        *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits = value2;
     }
-    value4 = *(int*)((char*)obj + 0x14);
+    value4 = *(int *)&((fields::PathingDoor *)obj)->hDoor_iBits;
     value5 = (__int64)&ptr3;
     value6 = (__int64)&value7;
     value7 = value4;

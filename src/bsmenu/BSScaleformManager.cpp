@@ -217,28 +217,28 @@ extern unsigned char str_Programs_s[];
 extern unsigned char str_Programs_s_2[];
 extern unsigned char str_Interface_Exported_s_gfx[];
 
-uint64_t BSScaleformManager_GetMovieFilename(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSScaleformManager_GetMovieFilename(uint64_t self, uint64_t apMenuName, uint64_t arFilepath)
 {
-    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arg3, reinterpret_cast<uintptr_t>(str_Interface_s_swf), arg2);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg3 + 0x108);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>(str_Interface_s_swf), apMenuName);
+    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
     const uint64_t callResult631 = BSScaleformFileOpener_ExistsIn((value391 != 0) ? value391 : reinterpret_cast<uintptr_t>(str_empty));
     if (static_cast<uint8_t>(callResult631) != 0) {
         return callResult631;
     } else {
-        BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arg3, reinterpret_cast<uintptr_t>(str_Programs_s), arg2);
-        const uint64_t value941 = *reinterpret_cast<const uint64_t*>(arg3 + 0x108);
+        BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>(str_Programs_s), apMenuName);
+        const uint64_t value941 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
         const uint64_t callResult1111 = BSScaleformFileOpener_ExistsIn((value941 != 0) ? value941 : reinterpret_cast<uintptr_t>(str_empty));
         if (static_cast<uint8_t>(callResult1111) != 0) {
             return callResult1111;
         } else {
-            BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arg3, reinterpret_cast<uintptr_t>(str_Programs_s_2), arg2);
-            const uint64_t value1381 = *reinterpret_cast<const uint64_t*>(arg3 + 0x108);
+            BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>(str_Programs_s_2), apMenuName);
+            const uint64_t value1381 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
             const uint64_t callResult1551 = BSScaleformFileOpener_ExistsIn((value1381 != 0) ? value1381 : reinterpret_cast<uintptr_t>(str_empty));
             if (static_cast<uint8_t>(callResult1551) != 0) {
                 return callResult1551;
             } else {
-                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arg3, reinterpret_cast<uintptr_t>(str_Interface_Exported_s_gfx), arg2);
-                const uint64_t value1821 = *reinterpret_cast<const uint64_t*>(arg3 + 0x108);
+                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(arFilepath, reinterpret_cast<uintptr_t>(str_Interface_Exported_s_gfx), apMenuName);
+                const uint64_t value1821 = *reinterpret_cast<const uint64_t*>(arFilepath + 0x108);
                 const uint64_t callResult1991 = BSScaleformFileOpener_ExistsIn((value1821 != 0) ? value1821 : reinterpret_cast<uintptr_t>(str_empty));
                 return callResult1991;
             }
@@ -586,14 +586,14 @@ BSScaleformAllocatorPaged::BSScaleformAllocatorPaged()
 // @f4 0x142112360
 namespace ns_BSStreamParser_char_dtor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSStreamParser_char_dtor(char* arg0)
+void BSStreamParser_char_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x108));
+    char* value1 = *reinterpret_cast<char**>((self + 0x108));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
     }
-    *reinterpret_cast<char**>((arg0 + 0x108)) = 0;
+    *reinterpret_cast<char**>((self + 0x108)) = 0;
 }
 }   // namespace ns_BSStreamParser_char_dtor
 
@@ -1586,7 +1586,7 @@ struct Object {
     virtual void unkc0(Object2& config, uint8_t flag, void* arg4, void* arg5) = 0;
 };
 
-void Scaleform_GFx_MovieDef_CreateInstance(Object* __restrict self, uint8_t flag, void* ptr, void* arg4, void* arg5)
+void Scaleform_GFx_MovieDef_CreateInstance(Object* __restrict self, uint8_t flag, void* ptr, void* actionControl, void* queue)
 {
     Object2 config;
     config.unk00 = 0;
@@ -1604,7 +1604,7 @@ void Scaleform_GFx_MovieDef_CreateInstance(Object* __restrict self, uint8_t flag
     config.unk50 = 0xffffffff;
     config.unk54 = 0xffffffff;
     config.unk58 = 0xffffffff;
-    self->unkc0(config, flag, arg4, arg5);
+    self->unkc0(config, flag, actionControl, queue);
 }
 }   // namespace ns_Scaleform_GFx_MovieDef_CreateInstance
 

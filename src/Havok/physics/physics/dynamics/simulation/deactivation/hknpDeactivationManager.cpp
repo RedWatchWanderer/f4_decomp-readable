@@ -30,29 +30,31 @@
 #include "hknpCollisionTypes.h"
 #include "hkAabb16.h"
 #include "shared/hkSignal.h"
+#include "fields/hknpDeactivatedIsland.h"
+#include "fields/hknpCollisionCache.h"
 
 // @f4 0x141754e40
 namespace ns_hknpDeactivatedIsland_ctor {
 // src: PC_PDB_2019 0x141754e40 (declaration types; members are read and written at byte offsets)
 
-uint64_t hknpDeactivatedIsland_ctor(uint8_t* a0)
+uint64_t hknpDeactivatedIsland_ctor(uint8_t* self)
 {
-    *(uint32_t*)(a0 + 0x1c) = 0;
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x28) = 0;
-    ((uint32_t*)(a0 + 0x2c))[0] = 0x80000000u;
-    *(uint64_t*)(a0 + 0x30) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x38) = 0;
-    ((uint32_t*)(a0 + 0x3c))[0] = 0x80000000u;
-    *(uint64_t*)(a0 + 0x40) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x48) = 0;
-    ((uint64_t*)(a0 + 0x4c))[0] = 0xffffffff80000000ull;
-    *(uint64_t*)(a0) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0xc) = 0;
-    *(uint16_t*)(a0 + 0x58) = (uint16_t)0;
-    *(uint16_t*)(a0 + 0x56) = (uint16_t)0xffff;
-    *(uint16_t*)(a0 + 0x54) = (uint16_t)0xffff;
-    return (uint64_t)a0;
+    *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_inactiveChildCaches_m_numElements = 0;
+    *(uint64_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyIds_m_data = (uint64_t)0;
+    *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyIds_m_size = 0;
+    ((uint32_t*)(self + 0x2c))[0] = 0x80000000u;
+    *(uint64_t *)&((fields::hknpDeactivatedIsland *)self)->m_activationListeners_m_data = (uint64_t)0;
+    *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_activationListeners_m_size = 0;
+    ((uint32_t*)(self + 0x3c))[0] = 0x80000000u;
+    *(uint64_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyPairsWithoutCache_m_data = (uint64_t)0;
+    *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyPairsWithoutCache_m_size = 0;
+    ((uint64_t*)(self + 0x4c))[0] = 0xffffffff80000000ull;
+    *(uint64_t*)(self) = (uint64_t)0;
+    *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_inactiveCaches_m_numElements = 0;
+    *(uint16_t*)(self + 0x58) = (uint16_t)0;
+    ((fields::hknpDeactivatedIsland *)self)->m_garbageIndex = (uint16_t)0xffff;
+    ((fields::hknpDeactivatedIsland *)self)->m_headConnectedIslandId_m_value = (uint16_t)0xffff;
+    return (uint64_t)self;
 }
 }   // namespace ns_hknpDeactivatedIsland_ctor
 
@@ -11017,18 +11019,18 @@ Object* hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_expandOne(Entry
 namespace ns_hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers {
 typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64_t argument1,int64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5)
+void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64_t cache,int64_t tl,uint64_t childCdCacheStream,uint64_t childCdCacheStreamPpu, uint64_t childCdCacheWriter)
 {
   int64_t *value1;
 
   value1 = *(int64_t **)
-            (*(int64_t *)(argument2 + 0x30) + 0x5a8 + (uint64_t)*(uint8_t *)(argument1 + 8) * 8);
-  if ((*(uint8_t *)(argument1 + 8) == 1) && (2 < *(uint8_t *)(argument1 + 9))) {
-    *(uint64_t *)(argument1 + 0x28) = 0;
-    *(uint16_t *)(argument1 + 0x30) = 0;
+            (*(int64_t *)(tl + 0x30) + 0x5a8 + (uint64_t)((fields::hknpCollisionCache *)cache)->m_type_m_storage * 8);
+  if ((((fields::hknpCollisionCache *)cache)->m_type_m_storage == 1) && (2 < ((fields::hknpCollisionCache *)cache)->m_sizeDiv16)) {
+    *(uint64_t *)(cache + 0x28) = 0;
+    *(uint16_t *)(cache + 0x30) = 0;
   }
   if ((int)value1[1] != 0) {
-    ((Callback6V)(*(uint64_t *)(*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5));
+    ((Callback6V)(*(uint64_t *)(*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(tl), (uint64_t)(cache), (uint64_t)(childCdCacheStream), (uint64_t)(childCdCacheStreamPpu), (uint64_t)(childCdCacheWriter));
   }
   return;
 }

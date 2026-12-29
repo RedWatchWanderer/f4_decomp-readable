@@ -98,13 +98,13 @@ public:
     }
 
     unsigned __int64 unk00;
-    unsigned __int64 pSinksA_pBuffer;
+    unsigned __int64 unk08;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
-    unsigned __int64 pPendingRegistersA_pBuffer;
+    unsigned __int64 unk20;
     unsigned __int64 unk28;
     unsigned __int64 unk30;
-    unsigned __int64 pPendingUnregistersA_pBuffer;
+    unsigned __int64 unk38;
     unsigned __int64 unk40;
     unsigned __int64 unk48;
     unsigned __int64 unk50;

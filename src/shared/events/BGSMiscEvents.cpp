@@ -10,6 +10,8 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/HandleManager.h"
+#include "fields/BGSChangeLocationEvent.h"
+#include "fields/TESObjectREFR.h"
 
 // @f4 0x1407e71d0
 namespace ns_BGSChangeLocationEvent_ctor {
@@ -18,20 +20,20 @@ namespace ns_BGSChangeLocationEvent_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint64_t);
 
-uint32_t * BGSChangeLocationEvent_ctor(uint32_t * __restrict argument1,int64_t argument2,uint64_t argument3,uint64_t argument4)
+uint32_t * BGSChangeLocationEvent_ctor(uint32_t * __restrict self,int64_t apActor,uint64_t apOldLocation,uint64_t apNewLocation)
 {
   uint32_t handleStorage [2];
 
-  *argument1 = 0;
-  if ((argument2 == 0) || ((*(uint32_t *)(argument2 + 0x28) & 0x3ff) != 0)) {
+  *self = 0;
+  if ((apActor == 0) || ((((fields::TESObjectREFR *)apActor)->m_uiRefCount & 0x3ff) != 0)) {
     BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint64_t)(handleStorage));
   } else {
     handleStorage[0] = BSUntypedPointerHandle_21_5_hNull;
   }
-  *argument1 = handleStorage[0];
-  *(uint64_t *)((uint8_t *)argument1 + 8) = argument3;
-  *(uint64_t *)(&argument1[4]) = argument4;
-  return (uint32_t *)((uint64_t)argument1);
+  *self = handleStorage[0];
+  *(uint64_t *)&((fields::BGSChangeLocationEvent *)self)->pOldLocation = apOldLocation;
+  *(uint64_t *)(&self[4]) = apNewLocation;
+  return (uint32_t *)((uint64_t)self);
 }
 }   // namespace ns_BGSChangeLocationEvent_ctor
 
@@ -428,7 +430,7 @@ extern int BSUntypedPointerHandle_21_5_hNull;
 
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(int* out, Object* object);
 
-Result* BGSCraftItemEvent_ctor(Result* result, Object* object, void* arg3, void* arg4)
+Result* BGSCraftItemEvent_ctor(Result* result, Object* object, void* apLocation, void* apBaseObject)
 {
     int value;
     result->value = 0;
@@ -438,8 +440,8 @@ Result* BGSCraftItemEvent_ctor(Result* result, Object* object, void* arg3, void*
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value, object);
     }
     result->value = value;
-    result->fields[0] = arg3;
-    result->fields[1] = arg4;
+    result->fields[0] = apLocation;
+    result->fields[1] = apBaseObject;
     return result;
 }
 }   // namespace ns_BGSCraftItemEvent_ctor
@@ -716,10 +718,10 @@ public:
 
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*);
 
-Cls* Cls::BGSIntimidateNPCEvent_ctor(LocalP2* p2)
+Cls* Cls::BGSIntimidateNPCEvent_ctor(LocalP2* self)
 {
     f00 = 0;
-    if (p2 != 0 && (p2->f28 & 0x3ff) == 0) {
+    if (self != 0 && (self->f28 & 0x3ff) == 0) {
         f00 = BSUntypedPointerHandle_21_5_hNull;
         return this;
     }
@@ -789,10 +791,10 @@ public:
 
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*);
 
-Cls* Cls::BGSFlatterNPCEvent_ctor(LocalP2* p2)
+Cls* Cls::BGSFlatterNPCEvent_ctor(LocalP2* self)
 {
     f00 = 0;
-    if (p2 != 0 && (p2->f28 & 0x3ff) == 0) {
+    if (self != 0 && (self->f28 & 0x3ff) == 0) {
         f00 = BSUntypedPointerHandle_21_5_hNull;
         return this;
     }
@@ -822,10 +824,10 @@ public:
 
 extern void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*);
 
-Cls* Cls::BGSPlayerGetsFavorEvent_ctor(LocalP2* p2)
+Cls* Cls::BGSPlayerGetsFavorEvent_ctor(LocalP2* self)
 {
     f00 = 0;
-    if (p2 != 0 && (p2->f28 & 0x3ff) == 0) {
+    if (self != 0 && (self->f28 & 0x3ff) == 0) {
         f00 = BSUntypedPointerHandle_21_5_hNull;
         return this;
     }
@@ -1192,17 +1194,17 @@ struct Param {
     uint32_t flags;
 };
 
-extern "C" Cls* BGSOnActorAttachEvent_ctor(Cls* self, void* a2, Param* a3)
+extern "C" Cls* BGSOnActorAttachEvent_ctor(Cls* self, void* apLocation, Param* apRef)
 {
     self->unk08 = 0;
     uint32_t val;
-    if (a3 != nullptr && (a3->flags & 0x3ff) == 0) {
+    if (apRef != nullptr && (apRef->flags & 0x3ff) == 0) {
         val = BSUntypedPointerHandle_21_5_hNull;
     } else {
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&val, a3);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&val, apRef);
     }
     self->unk08 = val;
-    self->unk00 = a2;
+    self->unk00 = apLocation;
     return self;
 }
 }   // namespace ns_BGSOnActorAttachEvent_ctor

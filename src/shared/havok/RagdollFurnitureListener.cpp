@@ -141,18 +141,18 @@ unsigned int RagdollFurnitureListener_lambda_cf1d6310_operator_call(Object* apTh
 	Local10 kLocal10;
 	if (auiArg1)
 	{
-	Result0* r0 = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal10);
-	if (r0->u0 != 0x7fffffff)
+	Result0* bodyId = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal10);
+	if (bodyId->u0 != 0x7fffffff)
 	{
-	Result1* r1 = bhkNPCollisionObject_AccessBody(auiArg1);
-	if (r1)
+	Result1* accessBody = bhkNPCollisionObject_AccessBody(auiArg1);
+	if (accessBody)
 	{
 	if (apThis->u0)
 	{
-	r1->u40 = r1->u40 | 0x20000;
+	accessBody->u40 = accessBody->u40 | 0x20000;
 	return 0;
 	}
-	r1->u40 = r1->u40 & 0xfffdffff;
+	accessBody->u40 = accessBody->u40 & 0xfffdffff;
 	}
 	}
 	}

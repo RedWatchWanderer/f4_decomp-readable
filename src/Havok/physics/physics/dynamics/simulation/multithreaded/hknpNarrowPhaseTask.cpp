@@ -91,16 +91,16 @@ void hknpNarrowPhaseTask::ThreadOutput::init(const hknpSimulationThreadContext& 
 namespace ns_hknpNarrowPhaseTask_ThreadOutput_clear {
 extern void hkBlockStreamBase_Stream_clear(uint64_t, uint64_t);
 
-void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t argument1,int64_t argument2,int argument3)
+void hknpNarrowPhaseTask_ThreadOutput_clear(int64_t self,int64_t threadContext,int inputType)
 {
-  hkBlockStreamBase_Stream_clear((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument2 + 0x278)));
-  hkBlockStreamBase_Stream_clear((uint64_t)(argument1 + 0x200), (uint64_t)(*(uint64_t *)(argument2 + 0x278)));
-  hkBlockStreamBase_Stream_clear((uint64_t)(argument1 + 0x100), (uint64_t)(*(uint64_t *)(argument2 + 0x278)));
-  hkBlockStreamBase_Stream_clear((uint64_t)(argument1 + 0x300), (uint64_t)(*(uint64_t *)(argument2 + 0x278)));
-  if (argument3 == 1) {
-    hkBlockStreamBase_Stream_clear((uint64_t)(argument1 + 0x400), (uint64_t)(*(uint64_t *)(argument2 + 0x278)));
-    hkBlockStreamBase_Stream_clear((uint64_t)(argument1 + 0x500), (uint64_t)(*(uint64_t *)(argument2 + 0x278)));
-    hkBlockStreamBase_Stream_clear((uint64_t)(argument1 + 0x600), (uint64_t)(*(uint64_t *)(argument2 + 0x280)));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x200), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x100), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x300), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
+  if (inputType == 1) {
+    hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x400), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
+    hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x500), (uint64_t)(*(uint64_t *)(threadContext + 0x278)));
+    hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x600), (uint64_t)(*(uint64_t *)(threadContext + 0x280)));
   }
   return;
 }
@@ -125,17 +125,17 @@ void hknpNarrowPhaseTask_getName(Object* self, void* target)
 
 // @f4 0x1418fb200
 namespace ns_hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask {
-void hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask(int64_t argument1,int argument2)
+void hkArrayUtil_construct_hknpNarrowPhaseTask_ExistingPairsSubTask(int64_t t,int n)
 {
   int64_t value1;
 
-  value1 = (int64_t)argument2;
-  if (0 < argument2) {
+  value1 = (int64_t)n;
+  if (0 < n) {
     do {
-      if (argument1 != 0) {
-        *(uint32_t *)(argument1 + 0xc) = 0;
+      if (t != 0) {
+        *(uint32_t *)(t + 0xc) = 0;
       }
-      argument1 = argument1 + 0x20;
+      t = t + 0x20;
       value1 = value1 + -1;
     } while (value1 != 0);
   }

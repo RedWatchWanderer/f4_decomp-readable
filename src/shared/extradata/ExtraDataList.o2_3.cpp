@@ -14,6 +14,7 @@
 #include "NiRefObject.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "fields/BSExtraData.h"
 
 // @f4 0x1400b5a30
 namespace ns_BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
@@ -267,11 +268,11 @@ void SetFlagMask(Flags18* s, uint32_t mask, bool set) { if (set) s->flags |= mas
 
 // @f4 0x1400b5e40
 namespace ns_BSExtraData_SetFlags {
-void BSExtraData_SetFlags(int64_t argument1,uint16_t argument2,char argument3)
+void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
 {
-  *(uint16_t *)(argument1 + 0x10) = argument3 != '\0'
-    ? (*(uint16_t *)(argument1 + 0x10) | argument2)
-    : (*(uint16_t *)(argument1 + 0x10) & ~argument2);
+  ((fields::BSExtraData *)self)->usFlags = abTF != '\0'
+    ? (((fields::BSExtraData *)self)->usFlags | ausFlags)
+    : (((fields::BSExtraData *)self)->usFlags & ~ausFlags);
   return;
 }
 }   // namespace ns_BSExtraData_SetFlags

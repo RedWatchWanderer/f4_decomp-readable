@@ -4111,11 +4111,11 @@ namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call
 void CombatArea_lambda_7ac1b119_operator_call(char*, uint32_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call(char* arg0, char* arg1)
+void BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call(char* self, char* akKey)
 {
     uint32_t out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg0);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(akKey);
+    char* value2 = *reinterpret_cast<char**>(self);
     out1 = value1;
     CombatArea_lambda_7ac1b119_operator_call(value2, &out1);
 }
@@ -5269,16 +5269,16 @@ struct Array {
 extern uint32_t BSTArrayBase_AddUninitialized(void* a1, Functor* a2, uint32_t a3, uint32_t a4);
 extern void CombatAreaHoldPosition_Area_ctor(void* a1, const void* a2);
 
-uint32_t BSTArray_Add_CombatAreaHoldPosition(Array* a1, const Elem* a2) {
+uint32_t BSTArray_Add_CombatAreaHoldPosition(Array* self, const Elem* amValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.m_o08 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a1->m_o10, &functor, a1->m_o08, 0xb8);
+    functor.m_o08 = self;
+    uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o10, &functor, self->m_o08, 0xb8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    Elem* dst = a1->m_o00 + idx;
+    Elem* dst = self->m_o00 + idx;
     if (dst) {
-        dst->m_o00 = a2->m_o00;
-        CombatAreaHoldPosition_Area_ctor(dst->m_o08, a2->m_o08);
+        dst->m_o00 = amValue->m_o00;
+        CombatAreaHoldPosition_Area_ctor(dst->m_o08, amValue->m_o08);
     }
     return idx;
 }

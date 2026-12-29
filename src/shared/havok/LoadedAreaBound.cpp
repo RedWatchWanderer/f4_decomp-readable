@@ -32,6 +32,7 @@
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "fields/LoadedAreaBound.h"
 
 // @f4 0x1406364b0
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
@@ -160,16 +161,16 @@ void BSTArrayHeapAllocator_Deallocate(uint8_t *);
 void LoadedAreaBound_dtor(uint8_t *self)
 {
     struct { uint32_t v; } w_v1;
-    uint32_t v3;
+    uint32_t index;
 
     *(uint8_t ***)self = (uint8_t **)(&LoadedAreaBound_vftable);
     w_v1.v = etMemContextS;
-    v3 = 0;
+    index = 0;
     etMemContextS = 0x32;
     do {
-        ((LoadedAreaBound *)(self))->ClearBound(v3);
-        v3 = v3 + 1;
-    } while (v3 < 6);
+        ((LoadedAreaBound *)(self))->ClearBound(index);
+        index = index + 1;
+    } while (index < 6);
     if (LoadedAreaBound_HitListS != 0) {
         BSTArrayHeapAllocator_Deallocate((uint8_t *)&LoadedAreaBound_HitListS);
         LoadedAreaBound_HitListS_iSize = 0;
@@ -197,17 +198,17 @@ extern float NiPoint3_ZERO_z;
 void LoadedAreaBound_ClearBound(uint64_t, uint32_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void LoadedAreaBound_Clear(int64_t argument1)
+void LoadedAreaBound_Clear(int64_t self)
 
 {
-  uint32_t value1;
+  uint32_t index;
 
-  *(uint64_t *)(argument1 + 0x30) = 0;
-  value1 = 0;
+  *(uint64_t *)&((fields::LoadedAreaBound *)self)->pCurrentCell = 0;
+  index = 0;
   do {
-    LoadedAreaBound_ClearBound((uint64_t)(argument1),(uint32_t)(value1));
-    value1 = value1 + 1;
-  } while (value1 < 6);
+    LoadedAreaBound_ClearBound((uint64_t)(self),(uint32_t)(index));
+    index = index + 1;
+  } while (index < 6);
   LoadedAreaBound_MaxExtent = NiPoint3_ZERO;
   LoadedAreaBound_MaxExtent_y = NiPoint3_ZERO_y;
   LoadedAreaBound_MaxExtent_z = NiPoint3_ZERO_z;
@@ -1062,9 +1063,9 @@ unsigned char LoadedAreaBound_lambda_87f288ee_operator_call(Object* apThis, unsi
 	if (auiArg1)
 	{
 	unsigned int v0 = apThis->u0;
-	Result0* r0 = bhkNPCollisionObject_AccessBody(auiArg1);
-	Result0* v1 = r0;
-	if (r0->u60 == v0)
+	Result0* accessBody = bhkNPCollisionObject_AccessBody(auiArg1);
+	Result0* v1 = accessBody;
+	if (accessBody->u60 == v0)
 	{
 	return 1;
 	}
@@ -2049,10 +2050,10 @@ Entry* BSTScatterTableKernel_GetOccupied_hknpBodyId(Entry* position, Entry* end)
 
 // @f4 0x14063a610
 namespace ns_BSTScatterTableKernel_HashToEntry_hknpBodyId {
-uint64_t BSTScatterTableKernel_HashToEntry_hknpBodyId(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableKernel_HashToEntry_hknpBodyId(uint64_t self, uint64_t apTable, uint64_t auiHashValue)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
-    return (((static_cast<uint64_t>((value1 - 1)) & static_cast<uint64_t>(static_cast<uint32_t>(arg3))) << 4) + arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x4);
+    return (((static_cast<uint64_t>((value1 - 1)) & static_cast<uint64_t>(static_cast<uint32_t>(auiHashValue))) << 4) + apTable);
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_hknpBodyId
 

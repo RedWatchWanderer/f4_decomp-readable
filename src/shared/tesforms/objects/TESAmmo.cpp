@@ -160,34 +160,34 @@ extern void TESWeightForm_dtor(uint64_t);
 extern void TESBoundObject_dtor(uint64_t);
 extern void BSFixedStringCS_dtor(uint64_t);
 
-void TESAmmo_dtor(uint64_t *argument1)
+void TESAmmo_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESBoundObject);
-  argument1[0xd] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESFullName);
-  argument1[0xf] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BGSModelMaterialSwap);
-  argument1[0x17] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESIcon);
-  argument1[0x19] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BGSMessageIcon);
-  argument1[0x1c] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESValueForm);
-  argument1[0x1e] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BGSDestructibleObjectForm);
-  argument1[0x20] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BGSPickupPutdownSounds);
-  argument1[0x23] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESDescription);
-  argument1[0x26] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BaseFormComponent);
-  argument1[0x27] = reinterpret_cast<uint64_t>(TESAmmo_vftable_IKeywordFormBase);
-  argument1[0x2a] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESWeightForm);
-  TESModel_dtor((uint64_t)(argument1 + 0x30));
-  BSFixedStringCS_dtor((uint64_t)(argument1 + 0x2f));
-  TESWeightForm_dtor((uint64_t)(argument1 + 0x2a));
-  BGSKeywordForm_dtor((uint64_t)(argument1 + 0x26));
-  argument1[0x23] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  BGSPickupPutdownSounds_dtor((uint64_t)(argument1 + 0x20));
-  BGSDestructibleObjectForm_dtor((uint64_t)(argument1 + 0x1e));
-  TESValueForm_dtor((uint64_t)(argument1 + 0x1c));
-  BGSMessageIcon_dtor((uint64_t)(argument1 + 0x19));
-  TESTexture_dtor((uint64_t)(argument1 + 0x17));
-  BGSModelMaterialSwap_dtor((uint64_t)(argument1 + 0xf));
-  BSFixedStringCS_dtor((uint64_t)(argument1 + 0xe));
-  argument1[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  TESBoundObject_dtor((uint64_t)(argument1));
+  *self = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESBoundObject);
+  self[0xd] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESFullName);
+  self[0xf] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BGSModelMaterialSwap);
+  self[0x17] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESIcon);
+  self[0x19] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BGSMessageIcon);
+  self[0x1c] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESValueForm);
+  self[0x1e] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BGSDestructibleObjectForm);
+  self[0x20] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BGSPickupPutdownSounds);
+  self[0x23] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESDescription);
+  self[0x26] = reinterpret_cast<uint64_t>(TESAmmo_vftable_BaseFormComponent);
+  self[0x27] = reinterpret_cast<uint64_t>(TESAmmo_vftable_IKeywordFormBase);
+  self[0x2a] = reinterpret_cast<uint64_t>(TESAmmo_vftable_TESWeightForm);
+  TESModel_dtor((uint64_t)(self + 0x30));
+  BSFixedStringCS_dtor((uint64_t)(self + 0x2f));
+  TESWeightForm_dtor((uint64_t)(self + 0x2a));
+  BGSKeywordForm_dtor((uint64_t)(self + 0x26));
+  self[0x23] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  BGSPickupPutdownSounds_dtor((uint64_t)(self + 0x20));
+  BGSDestructibleObjectForm_dtor((uint64_t)(self + 0x1e));
+  TESValueForm_dtor((uint64_t)(self + 0x1c));
+  BGSMessageIcon_dtor((uint64_t)(self + 0x19));
+  TESTexture_dtor((uint64_t)(self + 0x17));
+  BGSModelMaterialSwap_dtor((uint64_t)(self + 0xf));
+  BSFixedStringCS_dtor((uint64_t)(self + 0xe));
+  self[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  TESBoundObject_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_TESAmmo_dtor
@@ -500,22 +500,22 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSProjectile_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void TESAmmo_InitItemImpl(uint64_t arg1, uint64_t arg2)
+void TESAmmo_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
-        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg1 + 0x160);
+        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x160);
         outputValue1 = value191;
         if (!(value191 == 0)) {
-            const uint64_t callResult361 = TESForm_GetFile(arg1, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+            const uint64_t callResult361 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult361);
             const uint32_t value541 = outputValue1;
             const uint64_t callResult581 = TESForm_GetFormByNumericID(value541);
             const uint64_t callResult901 = RTDynamicCast(callResult581, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSProjectile_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x160) = callResult901;
+            *reinterpret_cast<uint64_t*>(self + 0x160) = callResult901;
         }
-        TESForm_SetInitialized(arg1, 1);
+        TESForm_SetInitialized(self, 1);
     }
 }
 }   // namespace ns_TESAmmo_InitItemImpl
@@ -1609,7 +1609,7 @@ static __forceinline void Help_1(__int64& v1009, __int64& a0, __int64& v1010, __
     v1010 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
 }
 
-int TESAmmo_lambda_ac199c06_operator_call(__int64 a0, __int64 a1)
+int TESAmmo_lambda_ac199c06_operator_call(__int64 self, __int64 arData)
 {
     int ret_p2;
     __int64 v1011;
@@ -1648,22 +1648,22 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 a0, __int64 a1)
     __int64 v1084;
 
 
-    int v1091;
+    int ad6e;
     int v1106;
     unsigned int v1109;
 
     {
         __int64& v1009_in1 = v1009;
-        __int64& a0_in1 = a0;
+        __int64& a0_in1 = self;
         __int64& v1010_in1 = v1010;
-        __int64& a1_in1 = a1;
+        __int64& a1_in1 = arData;
         v1010_in1 = (__int64)(*(__int64*)((char*)((__int64)(a1_in1))));
         v1009_in1 = ((__int64)(a0_in1));
         v1010_in1 = (__int64)(*(__int64*)((char*)((__int64)(a1_in1))));
     }
-    v1011 = (__int64)((__int64)(a1));
+    v1011 = (__int64)((__int64)(arData));
     v1012 = (__int64)(*(__int64*)((char*)(v1010)));
-    v1013 = (__int64)((__int64)(a1) + (__int64)8);
+    v1013 = (__int64)((__int64)(arData) + (__int64)8);
     v1018 = (__int64)((vc0*)(v1010))->s40((__int64)(v1013));
     v_lh2 = (__int64)(v1018);
     __int64 v1071;
@@ -1718,8 +1718,8 @@ int TESAmmo_lambda_ac199c06_operator_call(__int64 a0, __int64 a1)
                                 v1086 = (__int64)(*(__int64*)((char*)(v1083) + v1084));
                                 v1085 = (__int64)((__int64)&lframe);
                                 v1086 = (__int64)(*(__int64*)((char*)(v1083) + v1084));
-                                v1091 = (int)BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855((__int64)(v1086), (__int64)(v1085));
-                                v1032 = (unsigned int)(v1091);
+                                ad6e = (int)BSVisit_TraverseScenegraphNPCollision_lambda_ad6e5855((__int64)(v1086), (__int64)(v1085));
+                                v1032 = (unsigned int)(ad6e);
                                 v1082 = (unsigned int)(v1082 + (int)1);
                                 v1083 = (__int64)(v1083 + (__int64)8);
 
@@ -2266,15 +2266,15 @@ namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dto
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor(int64_t argument1)
+void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor(int64_t self)
 {
   uint32_t *value1;
   uint64_t value2;
 
-  if (*(int64_t *)(argument1 + 8) != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value1 = (uint32_t *)(*(int64_t *)(argument1 + 8) + 0x20);
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+  if (*(int64_t *)(self + 8) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value1 = (uint32_t *)(*(int64_t *)(self + 8) + 0x20);
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         if (*(int64_t *)(value1 + -4) != 0) {
           BSScrapArrayAllocator_Deallocate((uint64_t)(value1 + -6));
@@ -2285,10 +2285,10 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor(int64_
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    BSScrapArrayAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 0x18) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x18));
+  BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor
@@ -2563,16 +2563,16 @@ namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Cle
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 
-void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear(int64_t argument1,char argument2)
+void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear(int64_t self,char abFreeMemory)
 
 {
   uint32_t *destination1;
   uint64_t value2;
 
-  if (*(int64_t *)(argument1 + 8) != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      destination1 = (uint32_t *)(*(int64_t *)(argument1 + 8) + 0x20);
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+  if (*(int64_t *)(self + 8) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      destination1 = (uint32_t *)(*(int64_t *)(self + 8) + 0x20);
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         if (*(int64_t *)(destination1 + -4) != 0) {
           BSScrapArrayAllocator_Deallocate((uint64_t)(destination1 + -6));
@@ -2583,10 +2583,10 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear(int64
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
   }
   return;
 }

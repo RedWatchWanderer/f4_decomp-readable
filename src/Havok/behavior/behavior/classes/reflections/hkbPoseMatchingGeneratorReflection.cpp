@@ -23,11 +23,11 @@ namespace ns_finishLoadedObjecthkbPoseMatchingGenerator {
 extern uint8_t hkbPoseMatchingGenerator_vftable[];
 extern void hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag(void);
 
-void finishLoadedObjecthkbPoseMatchingGenerator(uint64_t *argument1)
+void finishLoadedObjecthkbPoseMatchingGenerator(uint64_t *p)
 {
-  if (argument1 != (uint64_t *)0x0) {
+  if (p != (uint64_t *)0x0) {
     hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag();
-    *argument1 = reinterpret_cast<uint64_t>(hkbPoseMatchingGenerator_vftable);
+    *p = reinterpret_cast<uint64_t>(hkbPoseMatchingGenerator_vftable);
   }
   return;
 }

@@ -420,10 +420,10 @@ void Scaleform_Render_D3D1x_MeshCache_dtor(Object* apThis)
 	apThis->p0 = Scaleform_Render_D3D1x_MeshCache_vftable_CacheBase;
 	apThis->p8 = Scaleform_Render_D3D1x_MeshCache_vftable_MeshCacheConfig;
 	Scaleform_Render_D3D1x_MeshCache_Reset();
-	Type1_218* v0 = (Type1_218*)apThis->p218;
-	if (v0)
+	Type1_218* p2182 = (Type1_218*)apThis->p218;
+	if (p2182)
 	{
-	v0->V2();
+	p2182->V2();
 	}
 	apThis->p198 = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
 	Scaleform_AllocAddr_dtor(&apThis->k1b8);
@@ -431,15 +431,15 @@ void Scaleform_Render_D3D1x_MeshCache_dtor(Object* apThis)
 	apThis->p150 = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
 	Scaleform_AllocAddr_dtor(&apThis->k170);
 	Scaleform_Memory_pGlobalHeap->V12(apThis->u158);
-	Type3_a8* v1 = (Type3_a8*)apThis->pa8;
-	if (v1)
+	Type3_a8* pa82 = (Type3_a8*)apThis->pa8;
+	if (pa82)
 	{
-	v1->V2();
+	pa82->V2();
 	}
-	Type4_a0* v2 = (Type4_a0*)apThis->pa0;
-	if (v2)
+	Type4_a0* pa02 = (Type4_a0*)apThis->pa0;
+	if (pa02)
 	{
-	v2->V2();
+	pa02->V2();
 	}
 	Scaleform_Render_MeshCache_dtor(apThis);
 }
@@ -830,16 +830,16 @@ extern "C" Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffe
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_Alloc {
 uint64_t Scaleform_AllocAddr_Alloc(uint64_t, uint64_t);
 
-uint8_t Scaleform_Render_D3D1x_MeshBufferSet_Alloc(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Scaleform_Render_D3D1x_MeshBufferSet_Alloc(uint64_t self, uint64_t size, uint64_t pbuffer, uint64_t poffset)
 {
-    const uint64_t callResult1 = Scaleform_AllocAddr_Alloc((arg1 + 0x20), ((arg2 + 15) >> 4));
+    const uint64_t callResult1 = Scaleform_AllocAddr_Alloc((self + 0x20), ((size + 15) >> 4));
     if (!(callResult1 != 0xffffffffffffffffULL)) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((callResult1 >> 0x18) * 8));
-    *reinterpret_cast<uint64_t*>(arg3) = value3;
-    *reinterpret_cast<uint64_t*>(arg4) = (static_cast<uint64_t>((static_cast<uint32_t>(callResult1) & 0xffffff)) << 4);
+    *reinterpret_cast<uint64_t*>(pbuffer) = value3;
+    *reinterpret_cast<uint64_t*>(poffset) = (static_cast<uint64_t>((static_cast<uint32_t>(callResult1) & 0xffffff)) << 4);
     return 1;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferSet_Alloc
@@ -1205,13 +1205,13 @@ namespace Scaleform
                 // Make room: first from items already destroyed but not freed, then by LRU swapping, growth,
                 // MRU swapping of the previous frame and finally by waiting for the current frame's items.
                 if (CacheList.EvictPendingFree(mbs.Allocator))
-                    goto roomFound;
+                    return mbs.Alloc(size, pbuffer, poffset) != 0;
 
                 if (getTotalSize() + MinSupportedGranularity <= Params.MemLimit)
                 {
                     if (CacheList.EvictLRUTillLimit(CacheList.GetSlot(MCL_LRUTail), mbs.Allocator, size,
                                                     Params.LRUTailSize))
-                        goto roomFound;
+                        return mbs.Alloc(size, pbuffer, poffset) != 0;
 
                     if (size > mbs.Granularity)
                         return false;
@@ -1225,13 +1225,13 @@ namespace Scaleform
                         if (pnew)
                         {
                             ChunkBuffers.PushBack(pnew);
-                            goto roomFound;
+                            return mbs.Alloc(size, pbuffer, poffset) != 0;
                         }
                     }
                 }
 
                 if (CacheList.EvictLRU(CacheList.GetSlot(MCL_LRUTail), mbs.Allocator, size))
-                    goto roomFound;
+                    return mbs.Alloc(size, pbuffer, poffset) != 0;
 
                 if (VBSizeEvictedInLock > Params.VBLockEvictSizeLimit)
                     return false;
@@ -1244,7 +1244,7 @@ namespace Scaleform
                         if (!pitem->GPUFence || !pitem->GPUFence->IsPending(FenceType_Vertex))
                         {
                             if (Evict(pitem, &mbs.Allocator) >= size)
-                                goto roomFound;
+                                return mbs.Alloc(size, pbuffer, poffset) != 0;
                             pitem = prevFrameList.GetFirst();
                         }
                         else
@@ -1260,13 +1260,12 @@ namespace Scaleform
                         if (pitem->GPUFence)
                             pitem->GPUFence->WaitFence(FenceType_Vertex);
                         if (Evict(pitem, &mbs.Allocator) >= size)
-                            goto roomFound;
+                            return mbs.Alloc(size, pbuffer, poffset) != 0;
                         pitem = thisFrameList.GetFirst();
                     }
                 }
                 return false;
 
-            roomFound:
                 return mbs.Alloc(size, pbuffer, poffset) != 0;
             }
 
@@ -1685,19 +1684,19 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t arg1, uint64_t arg2, uint8_t arg3, uint64_t arg4)
+void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t self, uint64_t pbuffer, uint8_t deleteBuffer, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    Scaleform_AllocAddr_RemoveSegment((arg1 + 0x20), (value2 << 0x18), ((value1 + 15) >> 4), arg4);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x40) - value4);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(pbuffer + 0x20);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pbuffer + 0x30);
+    Scaleform_AllocAddr_RemoveSegment((self + 0x20), (value2 << 0x18), ((value1 + 15) >> 4), arg4);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(pbuffer + 0x20);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = (*reinterpret_cast<const uint64_t*>(self + 0x40) - value4);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(pbuffer + 0x30);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value7 + (value6 * 8)) = 0;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(arg3)) == 0)) {
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg2);
-        reinterpret_cast<DispatchInterface_5e*>(arg2)->Invoke(1);
+    if (!(static_cast<uint8_t>(static_cast<uint32_t>(deleteBuffer)) == 0)) {
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(pbuffer);
+        reinterpret_cast<DispatchInterface_5e*>(pbuffer)->Invoke(1);
         return;
     }
     return;
@@ -1840,11 +1839,11 @@ struct Object
 
 unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer(Object* apThis, Arg1* apArg1)
 {
-	unsigned int r0 = apArg1->V14(apThis->u40, 0, 5, 0, &apThis->k48);
-	if ((int)((unsigned int)r0) >= 0)
+	unsigned int k482 = apArg1->V14(apThis->u40, 0, 5, 0, &apThis->k48);
+	if ((int)((unsigned int)k482) >= 0)
 	{
-	unsigned __int64 v0 = *(unsigned __int64*)&apThis->k48;
-	apThis->u28 = v0;
+	unsigned __int64 k483 = *(unsigned __int64*)&apThis->k48;
+	apThis->u28 = k483;
 	return 1;
 	}
 	return 0;
@@ -1893,11 +1892,11 @@ struct Object
 
 unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer(Object* apThis, Arg1* apArg1)
 {
-	unsigned int r0 = apArg1->V14(apThis->u40, 0, 5, 0, &apThis->k48);
-	if ((int)((unsigned int)r0) >= 0)
+	unsigned int k482 = apArg1->V14(apThis->u40, 0, 5, 0, &apThis->k48);
+	if ((int)((unsigned int)k482) >= 0)
 	{
-	unsigned __int64 v0 = *(unsigned __int64*)&apThis->k48;
-	apThis->u28 = v0;
+	unsigned __int64 k483 = *(unsigned __int64*)&apThis->k48;
+	apThis->u28 = k483;
 	return 1;
 	}
 	return 0;
@@ -2734,11 +2733,11 @@ void* Scaleform_Render_D3D1x_MeshBuffer_Lock(ChainNode* owner, ChainHead* list, 
 
 // @f4 0x142338b10
 namespace ns_Scaleform_Render_D3D1x_MeshCache_LockBuffers {
-uint8_t Scaleform_Render_D3D1x_MeshCache_LockBuffers(uint64_t arg1)
+uint8_t Scaleform_Render_D3D1x_MeshCache_LockBuffers(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1e0) = 1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1e8) = 0;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    *reinterpret_cast<uint8_t*>(self + 0x1e0) = 1;
+    *reinterpret_cast<uint64_t*>(self + 0x1e8) = 0;
     if (value1 == 0) {
         return 1;
     }
@@ -3373,31 +3372,31 @@ void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_VertexBuffer(void *holder, Vir
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 
-void Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll(int64_t *argument1,uint64_t argument2)
+void Scaleform_Render_D3D1x_MeshBuffer_LockList_UnlockAll(int64_t *self,uint64_t pcontext)
 
 {
 
   int64_t *value1;
 
-  value1 = (int64_t *)*argument1;
+  value1 = (int64_t *)*self;
 
   if (value1 != (int64_t *)0x0) {
 
     do {
 
-      (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x18)))((uint64_t)(value1), (uint64_t)(argument2));
+      (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x18)))((uint64_t)(value1), (uint64_t)(pcontext));
 
       value1 = (int64_t *)value1[7];
 
     } while (value1 != (int64_t *)0x0);
 
-    *argument1 = 0;
+    *self = 0;
 
     return;
 
   }
 
-  *argument1 = 0;
+  *self = 0;
 
   return;
 

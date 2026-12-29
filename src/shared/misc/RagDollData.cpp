@@ -11,6 +11,7 @@
 #include "NiMatrix3.h"
 #include "NiPoint4.h"
 #include "NiPointer.h"
+#include "stddef.h"
 
 // @f4 0x1401e3110
 namespace ns_RagDollData_ctor {
@@ -267,11 +268,9 @@ class NiNode : public NiAVObject {
 public:
   NiTObjectArray<NiAVObject *> children;
 };
-#ifdef __clang__
-static_assert(__builtin_offsetof(NiAVObject, local) == 0x30, "local");
-static_assert(__builtin_offsetof(NiAVObject, flags) == 0x108, "flags");
-static_assert(__builtin_offsetof(NiNode, children) == 0x120, "children");
-#endif
+static_assert(offsetof(NiAVObject, local) == 0x30, "local");
+static_assert(offsetof(NiAVObject, flags) == 0x108, "flags");
+static_assert(offsetof(NiNode, children) == 0x120, "children");
 
 class CFilter {
   unsigned int iFilter;

@@ -9,22 +9,23 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "shared/IFormFactory.h"
+#include "fields/BGSVoiceType.h"
 
 // @f4 0x1405a1270
 namespace ns_BGSVoiceType_ctor {
 extern uint8_t BGSVoiceType_vftable[];
 void TESForm_ctor();
 
-uint64_t * BGSVoiceType_ctor(uint64_t *argument1)
+uint64_t * BGSVoiceType_ctor(uint64_t *self)
 
 {
   TESForm_ctor();
-  *argument1 = (uint64_t)BGSVoiceType_vftable;
-  argument1[5] = 0;
-  *(uint32_t *)(argument1 + 6) = 0;
-  *(uint8_t *)(argument1 + 4) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x1a) = 0x65;
-  return argument1;
+  *self = (uint64_t)BGSVoiceType_vftable;
+  self[5] = 0;
+  *(uint32_t *)(self + 6) = 0;
+  *(uint8_t *)(self + 4) = 0;
+  ((fields::BGSVoiceType *)self)->cFormType = 0x65;
+  return self;
 }
 }   // namespace ns_BGSVoiceType_ctor
 
@@ -50,14 +51,14 @@ void BGSVoiceType_dtor(Object* apThis)
 {
 	apThis->pVtable = BGSVoiceType_vftable;
 	TESForm_ClearData();
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u282, false);
 	apThis->u28 = 0;
 	}
 	TESForm_dtor(apThis);

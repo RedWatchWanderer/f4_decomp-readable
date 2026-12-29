@@ -45,6 +45,7 @@
 #include "shared/HandleOwner.h"
 #include "NiObjectNET.h"
 #include "shared/Visitor.h"
+#include "fields/ProcessLists.h"
 
 // @f4 0x14033ac40
 namespace ns_TESObjectDOOR_lambda_3763db3e_ctor {
@@ -255,34 +256,34 @@ extern unsigned char TESObjectDOOR_vftable_BaseFormComponent[];
 extern unsigned char TESObjectDOOR_vftable_IKeywordFormBase[];
 extern unsigned char TESObjectDOOR_vftable_BGSNativeTerminalForm[];
 
-uint64_t TESObjectDOOR_ctor(uint64_t arg1)
+uint64_t TESObjectDOOR_ctor(uint64_t self)
 {
     TESBoundAnimObject_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
-    BGSLocalizedString_ctor(arg1 + 0x70);
-    BGSModelMaterialSwap_ctor(arg1 + 0x78);
-    BGSDestructibleObjectForm_ctor(arg1 + 0xb8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(BGSOpenCloseForm_vftable);
-    BGSKeywordForm_ctor(arg1 + 0xd0);
-    BGSNativeTerminalForm_ctor(arg1 + 0xf0);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_TESBoundAnimObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_TESFullName);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BGSDestructibleObjectForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BGSOpenCloseForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd0) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BaseFormComponent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_IKeywordFormBase);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BGSNativeTerminalForm);
-    BGSLocalizedString_ctor(arg1 + 0x108);
-    BGSLocalizedString_ctor(arg1 + 0x110);
-    BSTArrayHeapAllocator_ctor(arg1 + 0x138);
-    BSTArrayBase_ctor(arg1 + 0x148);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x118) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x120) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x130) = static_cast<uint8_t>(0);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x20;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
+    BGSLocalizedString_ctor(self + 0x70);
+    BGSModelMaterialSwap_ctor(self + 0x78);
+    BGSDestructibleObjectForm_ctor(self + 0xb8);
+    *reinterpret_cast<uint64_t*>(self + 0xc8) = reinterpret_cast<uintptr_t>(BGSOpenCloseForm_vftable);
+    BGSKeywordForm_ctor(self + 0xd0);
+    BGSNativeTerminalForm_ctor(self + 0xf0);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_TESBoundAnimObject);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_TESFullName);
+    *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BGSModelMaterialSwap);
+    *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BGSDestructibleObjectForm);
+    *reinterpret_cast<uint64_t*>(self + 0xc8) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BGSOpenCloseForm);
+    *reinterpret_cast<uint64_t*>(self + 0xd0) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>(self + 0xd8) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(self + 0xf0) = reinterpret_cast<uintptr_t>(TESObjectDOOR_vftable_BGSNativeTerminalForm);
+    BGSLocalizedString_ctor(self + 0x108);
+    BGSLocalizedString_ctor(self + 0x110);
+    BSTArrayHeapAllocator_ctor(self + 0x138);
+    BSTArrayBase_ctor(self + 0x148);
+    *reinterpret_cast<uint64_t*>(self + 0x118) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x120) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x128) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint8_t*>(self + 0x130) = static_cast<uint8_t>(0);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x20;
+    return self;
 }
 }   // namespace ns_TESObjectDOOR_ctor
 
@@ -308,33 +309,33 @@ extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 extern void BSFixedStringCS_dtor(uint64_t);
 
-void TESObjectDOOR_dtor(uint64_t *argument1)
+void TESObjectDOOR_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_TESBoundAnimObject);
-  argument1[0xd] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_TESFullName);
-  argument1[0xf] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSModelMaterialSwap);
-  argument1[0x17] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSDestructibleObjectForm);
-  argument1[0x19] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSOpenCloseForm);
-  argument1[0x1a] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BaseFormComponent);
-  argument1[0x1b] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_IKeywordFormBase);
-  argument1[0x1e] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSNativeTerminalForm);
+  *self = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_TESBoundAnimObject);
+  self[0xd] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_TESFullName);
+  self[0xf] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSModelMaterialSwap);
+  self[0x17] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSDestructibleObjectForm);
+  self[0x19] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSOpenCloseForm);
+  self[0x1a] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BaseFormComponent);
+  self[0x1b] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_IKeywordFormBase);
+  self[0x1e] = reinterpret_cast<uint64_t>(TESObjectDOOR_vftable_BGSNativeTerminalForm);
   TESObjectDOOR_ClearData();
-  if (argument1[0x27] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0x27));
-    *(uint32_t *)(argument1 + 0x29) = 0;
+  if (self[0x27] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x27));
+    *(uint32_t *)(self + 0x29) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x29));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0x27));
-  BSFixedStringCS_dtor((uint64_t)(argument1 + 0x22));
-  BSFixedStringCS_dtor((uint64_t)(argument1 + 0x21));
-  argument1[0x1e] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  BGSKeywordForm_dtor((uint64_t)(argument1 + 0x1a));
-  argument1[0x19] = reinterpret_cast<uint64_t>(BGSOpenCloseForm_vftable);
-  BGSDestructibleObjectForm_dtor((uint64_t)(argument1 + 0x17));
-  BGSModelMaterialSwap_dtor((uint64_t)(argument1 + 0xf));
-  BSFixedStringCS_dtor((uint64_t)(argument1 + 0xe));
-  argument1[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  TESBoundAnimObject_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 0x29));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x27));
+  BSFixedStringCS_dtor((uint64_t)(self + 0x22));
+  BSFixedStringCS_dtor((uint64_t)(self + 0x21));
+  self[0x1e] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  BGSKeywordForm_dtor((uint64_t)(self + 0x1a));
+  self[0x19] = reinterpret_cast<uint64_t>(BGSOpenCloseForm_vftable);
+  BGSDestructibleObjectForm_dtor((uint64_t)(self + 0x17));
+  BGSModelMaterialSwap_dtor((uint64_t)(self + 0xf));
+  BSFixedStringCS_dtor((uint64_t)(self + 0xe));
+  self[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  TESBoundAnimObject_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_TESObjectDOOR_dtor
@@ -1389,17 +1390,17 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, Arg1* apArg1, void*, unsigned
 {
 	if (apArg1)
 	{
-	unsigned __int64 r0 = TESObjectREFR_GetTeleport(apArg1);
+	unsigned __int64 teleport = TESObjectREFR_GetTeleport(apArg1);
 	unsigned __int64 v2;
-	v2 = r0;
-	if (!r0)
+	v2 = teleport;
+	if (!teleport)
 	{
 	if (!(unsigned char)((unsigned char)auiArg3))
 	{
 	if (apThis->u50)
 	{
-	unsigned char r1 = PlayerCharacter_IsSleepingorResting(pPlayer_2);
-	if (!(unsigned char)r1)
+	unsigned char sleepingorResting = PlayerCharacter_IsSleepingorResting(pPlayer_2);
+	if (!(unsigned char)sleepingorResting)
 	{
 	TESObjectREFR_PlayOneShotSoundAtRef(apArg1, apThis->u50);
 	}
@@ -1414,8 +1415,8 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, Arg1* apArg1, void*, unsigned
 	v0 = (unsigned __int64)apArg1->pe0;
 	if (!((unsigned char)(apArg1->pe0->u10 >> 4) & 1))
 	{
-	unsigned __int64 r4 = BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(apArg1->u14, 1);
-	v0 = r4;
+	unsigned __int64 setDoorIDOpen = BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(apArg1->u14, 1);
+	v0 = setDoorIDOpen;
 	}
 	v1 = v0;
 	}
@@ -2184,21 +2185,21 @@ uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 
-uint32_t TESObjectDOOR_lambda_2be1e6d6_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t TESObjectDOOR_lambda_2be1e6d6_operator_call(uint64_t self, uint64_t pform, uint64_t abRemove)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pform);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint32_t*>(value1) = value2;
     if (!(value2 == 0)) {
         if (!(value3 == 0)) {
-            const uint64_t callResult1 = TESForm_GetFile(value3, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+            const uint64_t callResult1 = TESForm_GetFile(value3, (static_cast<uint32_t>(pform) | 0xffffffffu));
             TESForm_AddCompileIndex(value1, callResult1);
             const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value1);
             const uint64_t callResult3 = TESForm_GetFormByNumericID(value7);
-            *reinterpret_cast<uint64_t*>(arg2) = callResult3;
+            *reinterpret_cast<uint64_t*>(pform) = callResult3;
             if (!(callResult3 != 0)) {
-                *reinterpret_cast<uint8_t*>(arg3) = static_cast<uint8_t>(1);
+                *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(1);
                 return 1;
             }
             return 1;
@@ -5766,7 +5767,7 @@ namespace ns_ProcessLists_GetUpdateInPlayerCell {
 
 unsigned char ProcessLists_GetUpdateInPlayerCell(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x217);
+    return *(unsigned char *)&((fields::ProcessLists *)self)->bUpdateActorsInPlayerCell;
 }
 }   // namespace ns_ProcessLists_GetUpdateInPlayerCell
 

@@ -16,6 +16,9 @@
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
 #include "hkAabb16.h"
+#include "fields/hknpHybridBroadPhaseTaskContext.h"
+#include "fields/hknpHBPUpdateTreeTask.h"
+#include "fields/hknpHBPTreeVsTreeTask.h"
 
 // @f4 0x14191aa90
 #pragma push_macro("HK_FORCE_INLINE")
@@ -184,21 +187,21 @@ hknpHybridBroadPhaseTaskContext::hknpHybridBroadPhaseTaskContext()
 namespace ns_hknpHybridBroadPhaseTaskContext_dtor {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
-void hknpHybridBroadPhaseTaskContext_dtor(int64_t argument1)
+void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
 {
   uint64_t *value1;
   int64_t *value2;
   int64_t value3;
 
-  value1 = *(uint64_t **)(argument1 + 0x28);
+  value1 = *(uint64_t * *)&((fields::hknpHybridBroadPhaseTaskContext *)self)->m_updateDirtyBodiesTask;
   if (value1 != (uint64_t *)0x0) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
   }
-  value1 = *(uint64_t **)(argument1 + 0xf0);
+  value1 = *(uint64_t * *)&((fields::hknpHybridBroadPhaseTaskContext *)self)->m_finishUpdateTask;
   if (value1 != (uint64_t *)0x0) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
   }
-  value2 = (int64_t *)(argument1 + 0x30);
+  value2 = (int64_t *)(self + 0x30);
   value3 = 8;
   do {
     value1 = (uint64_t *)*value2;
@@ -208,7 +211,7 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t argument1)
     value2 = value2 + 1;
     value3 = value3 + -1;
   } while (value3 != 0);
-  value2 = (int64_t *)(argument1 + 0x70);
+  value2 = (int64_t *)(self + 0x70);
   value3 = 0x10;
   do {
     value1 = (uint64_t *)*value2;
@@ -390,8 +393,8 @@ void hknpHBPUpdateTreeTask_process(void* apArg1)
         cur->m8 = (int)__rdtsc();
         result2->m8 = (Object2*)((uint8_t*)cur + 0x10);
     }
-    void* tree = *(void**)((uint8_t*)apArg1 + 0x10);
-    int32_t index = *(int*)((uint8_t*)apArg1 + 0x18);
+    void* tree = *(void* *)&((fields::hknpHBPUpdateTreeTask *)apArg1)->m_context;
+    int32_t index = ((fields::hknpHBPUpdateTreeTask *)apArg1)->m_treeIndex;
     uint8_t* table = *(uint8_t**)((uint8_t*)tree + 8);
     void* body = *(void**)(table + index * 8 + 0x10);
     if (*(int*)((uint8_t*)body + 0x28) > 0)
@@ -1650,14 +1653,14 @@ void hknpHBPFinishUpdateTask_getName(void* apArg1, void* apArg2)
 namespace ns_hknpHBPTreeVsTreeTask_getName {
 extern void hkStringBuf_printf(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpHBPTreeVsTreeTask_getName(int64_t argument1,uint64_t argument2)
+void hknpHBPTreeVsTreeTask_getName(int64_t self,uint64_t nameOut)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = (int64_t)(*(int *)(argument1 + 0x18) * 2);
-  value1 = *(int64_t *)(*(int64_t *)(*(int64_t *)(argument1 + 0x10) + 8) + 0x68);
-  hkStringBuf_printf((uint64_t)(argument2), (uint64_t)("Broad phase: Collide layers %i vs %i"), (uint64_t)(*(uint32_t *)(value1 + value2 * 4)), (uint64_t)(*(uint32_t *)(value1 + 4 + value2 * 4)));
+  value2 = (int64_t)(((fields::hknpHBPTreeVsTreeTask *)self)->m_treePairIndex * 2);
+  value1 = *(int64_t *)(*(int64_t *)(*(int64_t *)&((fields::hknpHBPTreeVsTreeTask *)self)->m_context + 8) + 0x68);
+  hkStringBuf_printf((uint64_t)(nameOut), (uint64_t)("Broad phase: Collide layers %i vs %i"), (uint64_t)(*(uint32_t *)(value1 + value2 * 4)), (uint64_t)(*(uint32_t *)(value1 + 4 + value2 * 4)));
   return;
 }
 }   // namespace ns_hknpHBPTreeVsTreeTask_getName

@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hkbExtrapolatingTransitionEffect.h"
 
 // @f4 0x141de3590
 namespace ns_finishLoadedObjecthkbExtrapolatingTransitionEffect {
@@ -59,22 +60,22 @@ extern void hkbGeneratorPartitionInfo_ctor(uint64_t);
 extern void hkbGeneratorSyncInfo_ctor(uint64_t);
 extern void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void);
 
-uint64_t * hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(uint64_t *argument1)
+uint64_t * hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(uint64_t *self)
 {
   hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag();
-  *argument1 = reinterpret_cast<uint64_t>(hkbExtrapolatingTransitionEffect_vftable);
-  hkbGeneratorSyncInfo_ctor((uint64_t)(argument1 + 0x28));
-  hkbGeneratorPartitionInfo_ctor((uint64_t)(argument1 + 0x3d));
-  *(uint32_t *)((int64_t)argument1 + 0x27c) = 0x80000000;
-  argument1[0x4e] = 0;
-  *(uint32_t *)(argument1 + 0x4f) = 0;
-  argument1[0x50] = 0;
-  *(uint32_t *)(argument1 + 0x51) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x28c) = 0x80000000;
-  argument1[0x52] = 0;
-  *(uint32_t *)(argument1 + 0x53) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x29c) = 0x80000000;
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(hkbExtrapolatingTransitionEffect_vftable);
+  hkbGeneratorSyncInfo_ctor((uint64_t)(self + 0x28));
+  hkbGeneratorPartitionInfo_ctor((uint64_t)(self + 0x3d));
+  *(uint32_t *)&((fields::hkbExtrapolatingTransitionEffect *)self)->m_pose_m_capacityAndFlags = 0x80000000;
+  self[0x4e] = 0;
+  *(uint32_t *)(self + 0x4f) = 0;
+  self[0x50] = 0;
+  *(uint32_t *)(self + 0x51) = 0;
+  *(uint32_t *)&((fields::hkbExtrapolatingTransitionEffect *)self)->m_additivePose_m_capacityAndFlags = 0x80000000;
+  self[0x52] = 0;
+  *(uint32_t *)(self + 0x53) = 0;
+  *(uint32_t *)&((fields::hkbExtrapolatingTransitionEffect *)self)->m_boneWeights_m_capacityAndFlags = 0x80000000;
+  return self;
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag
 

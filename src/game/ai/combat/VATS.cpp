@@ -42,6 +42,7 @@
 #include "BSTEventSource.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/TESObjectWEAP.h"
+#include "fields/VATS.h"
 
 // @f4 0x140fdf760
 namespace ns_VATS_lambda_3917b636_operator_call {
@@ -1522,7 +1523,7 @@ namespace ns_VATS_SetForce1stPerson {
 // VATS_SetForce1stPerson: set a byte on the sub-object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then byte store (Q4).
 void VATS_SetForce1stPerson(void* self, unsigned char v) {
-    void* inner = *(void**)((char*)self + 0x48);
+    void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
     *(unsigned char*)((char*)inner + 0x6d) = v;
 }
 }   // namespace ns_VATS_SetForce1stPerson
@@ -2055,7 +2056,7 @@ namespace ns_VATS_SetForceCameraPath {
 // VATS_SetForceCameraPath: set qword at the object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then qword store (Q4).
 void VATS_SetForceCameraPath(void* self, long long v) {
-    void* inner = *(void**)((char*)self + 0x48);
+    void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
     *(long long*)inner = v;
 }
 }   // namespace ns_VATS_SetForceCameraPath
@@ -2522,21 +2523,21 @@ public:
 
 extern uint64_t BSShaderManager_St;
 
-void VATS_DestroyVATSLight(uint64_t arg1)
+void VATS_DestroyVATSLight(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x78);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x78);
     if (!(value61 == 0)) {
         const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value61 + 0xb8);
         const uint64_t value251 = BSShaderManager_St;
         ShadowSceneNode_RemoveLight_NiLight(value251, value181);
         const uint64_t value371 = BSShaderManager_St;
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1 + 0x78);
+        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x78);
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value371);
         const uint64_t value511 = *reinterpret_cast<const uint64_t*>(value441 + 0xb8);
         (*reinterpret_cast<const MemberCallback_3a*>(value481 + 0x1e8))(value371, value511);
-        const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg1 + 0x78);
+        const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x78);
         if (!(value641 == 0)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x78) = 0;
+            *reinterpret_cast<uint64_t*>(self + 0x78) = 0;
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
             if (!(atomicValue811 != 0)) {
                 const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value641);
@@ -3206,21 +3207,21 @@ public:
 
 extern uint64_t pPlayer_2;
 
-void VATS_EvaluateCommand(uint64_t arg1, uint64_t arg2)
+void VATS_EvaluateCommand(uint64_t self, uint64_t aspCommand)
 {
     uint64_t outputValue1;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(aspCommand);
     if (!(value101 == 0)) {
         const uint32_t value281 = *reinterpret_cast<const uint32_t*>(value101 + 0x4);
         const uint64_t callResult311 = ActionPoints_IsAttackAction(value281);
         if (!(static_cast<uint8_t>(callResult311) == 0)) {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg2);
+            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(aspCommand);
             HitData_ClearData((value441 + 0x20));
-            const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arg2);
+            const uint64_t value561 = *reinterpret_cast<const uint64_t*>(aspCommand);
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(value561 + 0x4);
             const uint64_t callResult621 = ActionPoints_IsMeleeAttackAction(value591);
             if (!(static_cast<uint8_t>(callResult621) == 0)) {
-                const uint64_t value711 = *reinterpret_cast<const uint64_t*>(arg2);
+                const uint64_t value711 = *reinterpret_cast<const uint64_t*>(aspCommand);
                 const uint8_t value741 = *reinterpret_cast<const uint8_t*>(value711 + 0x122);
                 if (!((value741 & 2) == 0)) {
                     const uint64_t value831 = pPlayer_2;
@@ -3228,7 +3229,7 @@ void VATS_EvaluateCommand(uint64_t arg1, uint64_t arg2)
                     const uint64_t callResult991 = Actor_GetAttackDataMap(value831);
                     const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(callResult991);
                     BGSAttackDataMap_GetBestAttackData(value1091, reinterpret_cast<uintptr_t>(&outputValue1));
-                    const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(arg2);
+                    const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(aspCommand);
                     HitData_SetAttackData((value1171 + 0x20), reinterpret_cast<uintptr_t>(&outputValue1));
                     const uint64_t value1341 = outputValue1;
                     if (!(value1341 == 0)) {
@@ -3240,15 +3241,15 @@ void VATS_EvaluateCommand(uint64_t arg1, uint64_t arg2)
                     }
                 }
             }
-            const uint64_t value1561 = *reinterpret_cast<const uint64_t*>(arg2);
-            HitData_InitializeHitData_BSTSmartPointer((value1561 + 0x20), arg2);
-            const uint64_t value1711 = *reinterpret_cast<const uint64_t*>(arg2);
+            const uint64_t value1561 = *reinterpret_cast<const uint64_t*>(aspCommand);
+            HitData_InitializeHitData_BSTSmartPointer((value1561 + 0x20), aspCommand);
+            const uint64_t value1711 = *reinterpret_cast<const uint64_t*>(aspCommand);
             const uint8_t value1741 = *reinterpret_cast<const uint8_t*>(value1711 + 0x121);
             if (!((value1741 & 1) == 0)) {
                 *reinterpret_cast<uint32_t*>(value1711 + 0xe4) = (*reinterpret_cast<const uint32_t*>(value1711 + 0xe4) | 0x20);
             }
-            *reinterpret_cast<uint32_t*>(arg1 + 0x68) = 0;
-            *reinterpret_cast<uint8_t*>(arg1 + 0xc8) = 0;
+            *reinterpret_cast<uint32_t*>(self + 0x68) = 0;
+            *reinterpret_cast<uint8_t*>(self + 0xc8) = 0;
         }
     }
 }
@@ -3262,10 +3263,10 @@ uint64_t Actor_GetCharController(uint64_t);
 extern uint8_t bVATSDisable_uValue_str;
 extern uint64_t pPlayer_2;
 
-bool VATS_CanPlayerStartVATS(uint64_t arg1)
+bool VATS_CanPlayerStartVATS(uint64_t self)
 {
     bool result;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x40);
     if (!(value61 != 0)) {
         const uint8_t value151 = bVATSDisable_uValue_str;
         if (!(value151 != 0)) {
@@ -3277,7 +3278,7 @@ bool VATS_CanPlayerStartVATS(uint64_t arg1)
                 if (!(callResult471 == 0)) {
                     const uint32_t value571 = *reinterpret_cast<const uint32_t*>(callResult471 + 0x300);
                     if (!((static_cast<uint8_t>((value571 >> 8)) & 1) == 0)) {
-                        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arg1 + 0xa8);
+                        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0xa8);
                         result = value701 == 0;
                     } else {
                         result = static_cast<bool>(0);
@@ -3539,13 +3540,13 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 obj2, __int64 obj3, __int64 
         *(unsigned char*)((char*)obj3 + 0x121) &= (unsigned char)239;
         *(unsigned char*)((char*)obj3 + 0x121) |= (unsigned char)((unsigned char)(flag & 1) << 4);
         if ((*(unsigned char*)((char*)obj3 + 0x121) & 16) != 0) {
-            if (*(unsigned char*)((char*)obj + 0xca) == 0) {
+            if (*(unsigned char *)&((fields::VATS *)obj)->bFirstAttackExecuted == 0) {
                 if (ActionPoints_IsAttackAction((unsigned int)*(int*)((char*)obj3 + 4)) != 0) {
-                    *(unsigned char*)((char*)obj + 0xca) = 1;
-                    if (*(__int64*)((char*)obj + 0x90) != 0) {
+                    *(unsigned char *)&((fields::VATS *)obj)->bFirstAttackExecuted = 1;
+                    if (*(__int64 *)&((fields::VATS *)obj)->spVATSTarget_m_pObject != 0) {
                         if (ActionPoints_IsMeleeAttackAction((unsigned int)*(int*)((char*)obj3 + 4)) != 0) {
                             if (Actor_IsSneaking(obj2) != 0) {
-                                ptr = *(__int64*)((char*)obj + 0x90);
+                                ptr = *(__int64 *)&((fields::VATS *)obj)->spVATSTarget_m_pObject;
                                 value = *(unsigned char*)((char*)ptr + 0x1a) == 65 ? ptr : 0;
                                 if (value != 0) {
                                     if ((int)(unsigned int)Actor_RequestDetectionLevel(value, obj2, 3) <= 0) {
@@ -4299,15 +4300,15 @@ void Actor_SettleActorAtLocation(Type3_0*);
 void VATSUtils_ApplyPathStraightLine(Object* apThis, Arg1* apArg1, float afArg2)
 {
 	Localm18 kLocalm18;
-	unsigned char r0 = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, apThis->p0, apArg1->p0, afArg2, &kLocalm18);
-	if (!(unsigned char)r0)
+	unsigned char tESObjectREFR = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, apThis->p0, apArg1->p0, afArg2, &kLocalm18);
+	if (!(unsigned char)tESObjectREFR)
 	{
 	Type1_0* v0 = apArg1->p0;
 	kLocalm18.f0 = apArg1->p0->fd0;
-	float v1 = v0->fd4;
-	kLocalm18.f4 = v1;
-	float v2 = v0->fd8;
-	kLocalm18.f8 = v2;
+	float fd42 = v0->fd4;
+	kLocalm18.f4 = fd42;
+	float fd82 = v0->fd8;
+	kLocalm18.f8 = fd82;
 	}
 	Type3_0* v3 = apThis->p0;
 	if (v3)
@@ -8194,8 +8195,8 @@ unsigned __int64 BSTArray_DestructItems_VATSCommand(Object*, unsigned int, unsig
 
 void BSTArray_RemoveLast_VATSCommand(Object* apThis)
 {
-	unsigned __int64 r0 = BSTArray_DestructItems_VATSCommand(apThis, apThis->u10 - 1, 1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 vATSCommand = BSTArray_DestructItems_VATSCommand(apThis, apThis->u10 - 1, 1);
+	unsigned __int64 v0 = vATSCommand;
 	--apThis->u10;
 }
 }   // namespace ns_BSTArray_RemoveLast_VATSCommand

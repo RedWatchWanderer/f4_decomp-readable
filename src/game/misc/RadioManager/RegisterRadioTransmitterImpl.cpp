@@ -115,7 +115,7 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t pFlags;
+    uint64_t unk10;
 };
 
 class ExtraDataList {
@@ -612,7 +612,7 @@ struct RepeaterData {
 struct TransmitterData {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t pFlags;
+    uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     float fMinRange;

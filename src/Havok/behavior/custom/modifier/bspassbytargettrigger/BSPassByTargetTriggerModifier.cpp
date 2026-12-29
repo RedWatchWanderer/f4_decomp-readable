@@ -86,12 +86,12 @@ struct Self
 
 // Initialises the modifier.
 // src: reasoned name
-Self* BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef a2)
+Self* BSPassByTargetTriggerModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef flag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, a2.m_value);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_value);
     self->m_u30 |= 1;
     self->m_pVtbl = BSPassByTargetTriggerModifier_vftable;
-    if (a2.m_value != 0)
+    if (flag.m_value != 0)
         self->m_b43 = 0x76;
     return self;
 }

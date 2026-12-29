@@ -59,41 +59,41 @@ public:
 
 extern uint64_t IRendererResourceManager_pInstance;
 
-void NiParticles_CopyMembers(uint64_t arg1, uint64_t arg2)
+void NiParticles_CopyMembers(uint64_t self, uint64_t pDest)
 {
     BSGeometry_CopyMembers();
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(arg1 + 0x168);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x148);
-    *reinterpret_cast<uint16_t*>(arg2 + 0x168) = static_cast<uint16_t>(static_cast<uint32_t>(value2));
-    const uint16_t value5 = *reinterpret_cast<const uint16_t*>(arg1 + 0x16a);
-    *reinterpret_cast<uint16_t*>(arg2 + 0x16a) = static_cast<uint16_t>(static_cast<uint32_t>(value5));
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(arg1 + 0x16c);
-    *reinterpret_cast<uint16_t*>(arg2 + 0x16c) = static_cast<uint16_t>(static_cast<uint32_t>(value7));
-    const uint16_t value9 = *reinterpret_cast<const uint16_t*>(arg1 + 0x16e);
-    *reinterpret_cast<uint16_t*>(arg2 + 0x16e) = static_cast<uint16_t>(static_cast<uint32_t>(value9));
+    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0x168);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(pDest + 0x148);
+    *reinterpret_cast<uint16_t*>(pDest + 0x168) = static_cast<uint16_t>(static_cast<uint32_t>(value2));
+    const uint16_t value5 = *reinterpret_cast<const uint16_t*>(self + 0x16a);
+    *reinterpret_cast<uint16_t*>(pDest + 0x16a) = static_cast<uint16_t>(static_cast<uint32_t>(value5));
+    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(self + 0x16c);
+    *reinterpret_cast<uint16_t*>(pDest + 0x16c) = static_cast<uint16_t>(static_cast<uint32_t>(value7));
+    const uint16_t value9 = *reinterpret_cast<const uint16_t*>(self + 0x16e);
+    *reinterpret_cast<uint16_t*>(pDest + 0x16e) = static_cast<uint16_t>(static_cast<uint32_t>(value9));
     if (value3 == 0) {
-        const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg1 + 0x148);
+        const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self + 0x148);
         if (value11 == 0) {
             return;
         }
         const uint64_t value12 = IRendererResourceManager_pInstance;
         const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value12)->Invoke(value11);
-        const uint64_t value15 = *reinterpret_cast<const uint64_t*>(arg1 + 0x148);
-        const uint64_t callResult3 = BSGeometry_SetRendererData(arg2, value15);
+        const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x148);
+        const uint64_t callResult3 = BSGeometry_SetRendererData(pDest, value15);
         return;
     }
     const uint64_t value11 = IRendererResourceManager_pInstance;
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_63*>(value11)->Invoke(value3);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(arg1 + 0x148);
+    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(self + 0x148);
     if (value14 == 0) {
         return;
     }
     const uint64_t value15 = IRendererResourceManager_pInstance;
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->Invoke(value14);
-    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(arg1 + 0x148);
-    BSGeometry_SetRendererData(arg2, value18);
+    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x148);
+    BSGeometry_SetRendererData(pDest, value18);
     return;
 }
 }   // namespace ns_NiParticles_CopyMembers
@@ -1039,13 +1039,13 @@ void NiAVObject_SetFlags(Obj* self, void* v) { self->m_value = v; }
 
 // @f4 0x141bb7420
 namespace ns_BSGeometry_SetNeedsCustomRender {
-uint64_t BSGeometry_SetNeedsCustomRender(uint64_t arg1, uint64_t arg2)
+uint64_t BSGeometry_SetNeedsCustomRender(uint64_t self, uint64_t abTF)
 {
-    if (!(static_cast<uint8_t>(arg2) == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x108) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x108) | 0x400000000ULL);
+    if (!(static_cast<uint8_t>(abTF) == 0)) {
+        *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) | 0x400000000ULL);
         return 0x400000000ULL;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x108) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x108) & 0xfffffffbffffffffULL);
+    *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) & 0xfffffffbffffffffULL);
     return 0xfffffffbffffffffULL;
 }
 }   // namespace ns_BSGeometry_SetNeedsCustomRender

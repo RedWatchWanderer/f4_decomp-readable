@@ -12,6 +12,7 @@
 #include "NiObject.h"
 #include "NiAVObject.h"
 #include "shared/NiTFlags.h"
+#include "fields/NiBlendInterpolator.h"
 
 // @f4 0x141c29d10
 namespace ns_NiBlendInterpolator_LinkObject {
@@ -110,51 +111,51 @@ namespace ns_NiBlendInterpolator_SaveBinary {
 void NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t, uint64_t);
 void NiInterpolator_SaveBinary(void);
 
-void NiBlendInterpolator_SaveBinary(int64_t arg1,int64_t *arg2)
+void NiBlendInterpolator_SaveBinary(int64_t self,int64_t *kStream)
 {
   int64_t *value1;
   int64_t value2;
   uint8_t value3;
 
   NiInterpolator_SaveBinary();
-  value1 = (int64_t *)arg2[0x74];
-  value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x18), (uint64_t)(1));
+  value1 = (int64_t *)kStream[0x74];
+  value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x18), (uint64_t)(1));
   value1[1] = value1[1] + value2;
-  value1 = (int64_t *)arg2[0x74];
-  value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x19), (uint64_t)(1));
+  value1 = (int64_t *)kStream[0x74];
+  value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x19), (uint64_t)(1));
   value1[1] = value1[1] + value2;
-  value1 = (int64_t *)arg2[0x74];
-  value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x30), (uint64_t)(4));
+  value1 = (int64_t *)kStream[0x74];
+  value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x30), (uint64_t)(4));
   value1[1] = value1[1] + value2;
-  if ((*(uint8_t *)(arg1 + 0x18) & 1) == 0) {
-    value1 = (int64_t *)arg2[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x1a), (uint64_t)(1));
+  if ((((fields::NiBlendInterpolator *)self)->m_uFlags_Flags & 1) == 0) {
+    value1 = (int64_t *)kStream[0x74];
+    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x1a), (uint64_t)(1));
     value1[1] = value1[1] + value2;
-    value1 = (int64_t *)arg2[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x1b), (uint64_t)(1));
+    value1 = (int64_t *)kStream[0x74];
+    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x1b), (uint64_t)(1));
     value1[1] = value1[1] + value2;
-    value1 = (int64_t *)arg2[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x1c), (uint64_t)(1));
+    value1 = (int64_t *)kStream[0x74];
+    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x1c), (uint64_t)(1));
     value1[1] = value1[1] + value2;
-    value1 = (int64_t *)arg2[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x1d), (uint64_t)(1));
+    value1 = (int64_t *)kStream[0x74];
+    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x1d), (uint64_t)(1));
     value1[1] = value1[1] + value2;
-    value1 = (int64_t *)arg2[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x34), (uint64_t)(4));
+    value1 = (int64_t *)kStream[0x74];
+    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x34), (uint64_t)(4));
     value1[1] = value1[1] + value2;
-    value1 = (int64_t *)arg2[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x38), (uint64_t)(4));
+    value1 = (int64_t *)kStream[0x74];
+    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x38), (uint64_t)(4));
     value1[1] = value1[1] + value2;
-    value1 = (int64_t *)arg2[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x3c), (uint64_t)(4));
+    value1 = (int64_t *)kStream[0x74];
+    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x3c), (uint64_t)(4));
     value1[1] = value1[1] + value2;
-    value1 = (int64_t *)arg2[0x74];
-    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(arg1 + 0x40), (uint64_t)(4));
+    value1 = (int64_t *)kStream[0x74];
+    value2 = (*(uint64_t (**)(uint64_t,uint64_t,uint64_t))(*value1 + 0x30))((uint64_t)(value1), (uint64_t)(self + 0x40), (uint64_t)(4));
     value1[1] = value1[1] + value2;
-    for (value3 = 0; value3 < *(uint8_t *)(arg1 + 0x19); ++value3) {
-      NiBlendInterpolator_InterpArrayItem_SaveBinary((uint64_t)((uint64_t)value3 * 0x20 + *(int64_t *)(arg1 + 0x20)), (uint64_t)(arg2));
+    for (value3 = 0; value3 < ((fields::NiBlendInterpolator *)self)->m_ucArraySize; ++value3) {
+      NiBlendInterpolator_InterpArrayItem_SaveBinary((uint64_t)((uint64_t)value3 * 0x20 + *(int64_t *)&((fields::NiBlendInterpolator *)self)->m_pkInterpArray), (uint64_t)(kStream));
     }
-    (*(void (**)(uint64_t,uint64_t))(*arg2 + 0x58))((uint64_t)(arg2), (uint64_t)(*(uint64_t *)(arg1 + 0x28)));
+    (*(void (**)(uint64_t,uint64_t))(*kStream + 0x58))((uint64_t)(kStream), (uint64_t)(*(uint64_t *)&((fields::NiBlendInterpolator *)self)->m_pkSingleInterpolator));
   }
   return;
 }
@@ -1142,15 +1143,15 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t self, uint64_t kStream)
 {
-    const uint64_t callResult241 = NiStream_ResolveLinkID(arg2);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t callResult241 = NiStream_ResolveLinkID(kStream);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value291 == callResult241)) {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1) = callResult241;
+        *reinterpret_cast<uint64_t*>(self) = callResult241;
         if (!(value291 == 0)) {
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (!(atomicValue541 != 0)) {
@@ -1159,17 +1160,17 @@ uint64_t NiBlendInterpolator_InterpArrayItem_LoadBinary(uint64_t arg1, uint64_t 
             }
         }
     }
-    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult891 = reinterpret_cast<DispatchInterface_59*>(value661)->Invoke(arg1 + 0x8, 4);
+    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult891 = reinterpret_cast<DispatchInterface_59*>(value661)->Invoke(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value661 + 0x8) = (*reinterpret_cast<const uint64_t*>(value661 + 0x8) + callResult891);
-    const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult1191 = reinterpret_cast<DispatchInterface_77*>(value1061)->Invoke(arg1 + 0xc, 4);
+    const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult1191 = reinterpret_cast<DispatchInterface_77*>(value1061)->Invoke(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value1061 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1061 + 0x8) + callResult1191);
-    const uint64_t value1361 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult1491 = reinterpret_cast<DispatchInterface_95*>(value1361)->Invoke(arg1 + 0x10, 1);
+    const uint64_t value1361 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult1491 = reinterpret_cast<DispatchInterface_95*>(value1361)->Invoke(self + 0x10, 1);
     *reinterpret_cast<uint64_t*>(value1361 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1361 + 0x8) + callResult1491);
-    const uint64_t value1661 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult1791 = reinterpret_cast<DispatchInterface_b3*>(value1661)->Invoke(arg1 + 0x14, 4);
+    const uint64_t value1661 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult1791 = reinterpret_cast<DispatchInterface_b3*>(value1661)->Invoke(self + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value1661 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1661 + 0x8) + callResult1791);
     return callResult1791;
 }
@@ -1233,21 +1234,21 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiBlendInterpolator_InterpArrayItem_SaveBinary(uint64_t self, uint64_t kStream)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    reinterpret_cast<DispatchInterface_1e*>(arg2)->Invoke(value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_38*>(value4)->Invoke(arg1 + 0x8, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    reinterpret_cast<DispatchInterface_1e*>(kStream)->Invoke(value2);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_38*>(value4)->Invoke(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult2);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_56*>(value8)->Invoke(arg1 + 0xc, 4);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_56*>(value8)->Invoke(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_74*>(value12)->Invoke(arg1 + 0x10, 1);
+    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_74*>(value12)->Invoke(self + 0x10, 1);
     *reinterpret_cast<uint64_t*>(value12 + 0x8) = (*reinterpret_cast<const uint64_t*>(value12 + 0x8) + callResult4);
-    const uint64_t value16 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_92*>(value16)->Invoke(arg1 + 0x14, 4);
+    const uint64_t value16 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_92*>(value16)->Invoke(self + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value16 + 0x8) = (*reinterpret_cast<const uint64_t*>(value16 + 0x8) + callResult5);
     return callResult5;
 }

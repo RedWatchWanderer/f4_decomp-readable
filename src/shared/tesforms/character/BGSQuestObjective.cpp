@@ -135,13 +135,13 @@ uint64_t BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor();
 
 extern uint32_t uQuestTargetRepathInterval_uValue_str;
 
-uint64_t QuestTargetArray_ctor(uint64_t arg1)
+uint64_t QuestTargetArray_ctor(uint64_t self)
 {
     BSTArray_TESQuestTarget_BSTArrayHeapAllocator_ctor();
     const uint64_t callResult2 = GetTickCount64();
     const uint32_t value3 = uQuestTargetRepathInterval_uValue_str;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult2);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult2);
+    return self;
 }
 }   // namespace ns_QuestTargetArray_ctor
 
@@ -149,13 +149,13 @@ uint64_t QuestTargetArray_ctor(uint64_t arg1)
 namespace ns_QuestTargetArray_CheckRepath {
 extern uint32_t uQuestTargetRepathInterval_uValue_str;
 
-uint8_t QuestTargetArray_CheckRepath(uint64_t arg1)
+uint8_t QuestTargetArray_CheckRepath(uint64_t self)
 {
     const uint64_t callResult1 = GetTickCount64();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(callResult1 < value2)) {
         const uint32_t value3 = uQuestTargetRepathInterval_uValue_str;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult1);
+        *reinterpret_cast<uint64_t*>(self + 0x18) = (static_cast<uint64_t>((value3 * 0x3e8)) + callResult1);
         return 1;
     }
     return 0;
@@ -228,8 +228,8 @@ unsigned __int64 BGSLocalizedString_SetString(Object*, void*);
 void BGSQuestObjective_InitializeData(Object* apThis)
 {
 	apThis->u1c = 0;
-	unsigned __int64 r0 = BGSLocalizedString_SetString(apThis, str_empty);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 setString = BGSLocalizedString_SetString(apThis, str_empty);
+	unsigned __int64 v0 = setString;
 	apThis->u1e = 0;
 	apThis->u8 = 0;
 	apThis->u20 = 0;
@@ -778,7 +778,7 @@ namespace ns_ObjectiveState_NotifyOfObjectiveState {
 uint64_t ObjectiveState_QEventSource();
 uint64_t BSTEventSource_ObjectiveState_Event_Notify(uint64_t, uint64_t);
 
-void ObjectiveState_NotifyOfObjectiveState(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void ObjectiveState_NotifyOfObjectiveState(uint64_t apObjective, uint64_t aePrevState, uint64_t aeNewState)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -786,12 +786,12 @@ void ObjectiveState_NotifyOfObjectiveState(uint64_t arg1, uint64_t arg2, uint64_
         uint64_t value3;
     };
     LocalHelperState1 localState1;
-    if (arg1 == 0) {
+    if (apObjective == 0) {
         return;
     }
-    localState1.value1 = static_cast<uint32_t>(arg2);
-    localState1.value2 = static_cast<uint32_t>(arg3);
-    localState1.value3 = arg1;
+    localState1.value1 = static_cast<uint32_t>(aePrevState);
+    localState1.value2 = static_cast<uint32_t>(aeNewState);
+    localState1.value3 = apObjective;
     const uint64_t callResult1 = ObjectiveState_QEventSource();
     BSTEventSource_ObjectiveState_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&localState1));
     return;
@@ -2290,18 +2290,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_TESQuestTarget_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_TESQuestTarget_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,

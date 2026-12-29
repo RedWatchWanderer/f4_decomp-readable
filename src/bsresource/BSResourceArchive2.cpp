@@ -49,14 +49,14 @@ void* BSResource_UnregisterArchiveRegisteredEventSink(void* value)
 namespace ns_BSResource_RegisterArchiveMemoryCacheList {
 void BSResource_TraverseNameTextList_lambda_427b6610(__int64, __int64);
 
-void BSResource_RegisterArchiveMemoryCacheList(__int64 a0)
+void BSResource_RegisterArchiveMemoryCacheList(__int64 apNameTextList)
 {
     __int64 v1001;
     {
       __int64 v_lh1;
       v1001 = (__int64)((__int64)&v_lh1);
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(a0)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveMemoryCacheList
@@ -65,14 +65,14 @@ void BSResource_RegisterArchiveMemoryCacheList(__int64 a0)
 namespace ns_BSResource_RegisterArchive2MemoryCacheList {
 void BSResource_TraverseNameTextList_lambda_427b6610(__int64, __int64);
 
-void BSResource_RegisterArchive2MemoryCacheList(__int64 a0)
+void BSResource_RegisterArchive2MemoryCacheList(__int64 apNameTextList)
 {
     __int64 v1001;
     {
       __int64 v_lh1;
       v1001 = (__int64)((__int64)&v_lh1);
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(a0)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
     return;
 }
 }   // namespace ns_BSResource_RegisterArchive2MemoryCacheList
@@ -81,14 +81,14 @@ void BSResource_RegisterArchive2MemoryCacheList(__int64 a0)
 namespace ns_BSResource_RegisterArchiveRetainFileNameList {
 void BSResource_TraverseNameTextList_lambda_31941621(__int64, __int64);
 
-void BSResource_RegisterArchiveRetainFileNameList(__int64 a0)
+void BSResource_RegisterArchiveRetainFileNameList(__int64 apNameTextList)
 {
     __int64 v1001;
     {
       __int64 v_lh1;
       v1001 = (__int64)((__int64)&v_lh1);
     }
-    BSResource_TraverseNameTextList_lambda_31941621((__int64)((__int64)(a0)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_31941621((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveRetainFileNameList
@@ -834,10 +834,10 @@ namespace ns_BSResource_Archive2_ReaderStream_DoGetName {
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSFixedString_QLength(uint64_t);
 
-bool BSResource_Archive2_ReaderStream_DoGetName(uint64_t arg1, uint64_t arg2)
+bool BSResource_Archive2_ReaderStream_DoGetName(uint64_t self, uint64_t arResult)
 {
-    BSFixedString_operator_assign(arg2, arg1 + 0x28);
-    const uint64_t callResult2 = BSFixedString_QLength(arg1 + 0x28);
+    BSFixedString_operator_assign(arResult, self + 0x28);
+    const uint64_t callResult2 = BSFixedString_QLength(self + 0x28);
     return static_cast<uint32_t>(callResult2) != 0;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DoGetName
@@ -1034,32 +1034,32 @@ uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void BSResource_Archive2_ReaderStream_DestroyStandardContext(int64_t argument1)
+void BSResource_Archive2_ReaderStream_DestroyStandardContext(int64_t self)
 
 {
   uint64_t value1;
 
-  inflateEnd_2((uint64_t)(*(uint64_t *)(argument1 + 0x18)));
-  if ((*(uint32_t *)(argument1 + 0x3c) >> 10 & 1) != 0) {
-    BSResource_ReadBuffer_Deallocate((uint64_t)(*(uint64_t *)(argument1 + 0x18)));
-    *(uint64_t *)(argument1 + 0x18) = 0;
+  inflateEnd_2((uint64_t)(*(uint64_t *)(self + 0x18)));
+  if ((*(uint32_t *)(self + 0x3c) >> 10 & 1) != 0) {
+    BSResource_ReadBuffer_Deallocate((uint64_t)(*(uint64_t *)(self + 0x18)));
+    *(uint64_t *)(self + 0x18) = 0;
     return;
   }
-  if ((*(uint32_t *)(argument1 + 0x3c) >> 0xb & 1) != 0) {
+  if ((*(uint32_t *)(self + 0x3c) >> 0xb & 1) != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(value1),(uint64_t)(*(uint64_t *)(argument1 + 0x18)));
-    *(uint64_t *)(argument1 + 0x18) = 0;
+    ScrapHeap_Deallocate((uint64_t)(value1),(uint64_t)(*(uint64_t *)(self + 0x18)));
+    *(uint64_t *)(self + 0x18) = 0;
     return;
   }
-  value1 = *(uint64_t *)(argument1 + 0x18);
+  value1 = *(uint64_t *)(self + 0x18);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
   MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-  *(uint64_t *)(argument1 + 0x18) = 0;
+  *(uint64_t *)(self + 0x18) = 0;
   return;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext
@@ -4294,17 +4294,17 @@ struct Cls {
     uint32_t unkac;
 };
 
-extern "C" Cls* BSResource_Archive2_ReaderStream_StandardContext_ctor(Cls* self, void* ptr, uint32_t width, uint32_t height, uint32_t a5, uint32_t a6)
+extern "C" Cls* BSResource_Archive2_ReaderStream_StandardContext_ctor(Cls* self, void* ptr, uint32_t width, uint32_t height, uint32_t aOutputBufferSize, uint32_t aCompressedSize)
 {
     uint32_t r10d = width * height;
     self->unk68 = static_cast<uint8_t*>(ptr) + r10d;
     self->unk78 = BSSystemFileStreamer_GetThreadEventFlag(self);
     self->unk90 = width;
-    self->unk94 = a5;
+    self->unk94 = aOutputBufferSize;
     self->unk98 = 0;
-    self->unk9c = a6;
+    self->unk9c = aCompressedSize;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    self->unka0 = a6;
+    self->unka0 = aCompressedSize;
     self->unka4 = 0;
     self->unka8 = 0;
     self->unkac = 0;
@@ -6793,34 +6793,34 @@ namespace ns_BSTObjectArena_ClearFront_Archive2 {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BSTObjectArena_RemoveHeadPage_Archive2(uint64_t, uint32_t);
 
-void BSTObjectArena_ClearFront_Archive2(uint64_t arg1, uint8_t arg2)
+void BSTObjectArena_ClearFront_Archive2(uint64_t self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0xe);
     if (!(value2 != 0)) {
         const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x18);
         const uint64_t callResult2 = BSFixedString_dtor(value1 + 0x20);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x30) + 0x28);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 0x28);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         if (!(value7 < (value5 + 0x500))) {
-            BSTObjectArena_RemoveHeadPage_Archive2(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg2))));
-            *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+            BSTObjectArena_RemoveHeadPage_Archive2(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+            *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
             return;
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
         return;
     }
     const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x20);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x30) + 0x28);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 0x28);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value6 < (value4 + 0x500))) {
-        const uint64_t callResult2 = BSTObjectArena_RemoveHeadPage_Archive2(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg2))));
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+        const uint64_t callResult2 = BSTObjectArena_RemoveHeadPage_Archive2(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
     return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_Archive2
@@ -6836,13 +6836,13 @@ public:
     virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t, uint8_t, uint64_t) = 0;
 };
 
-uint64_t BSResource_Location_CreateAsyncStream(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, uint64_t arpResult, uint64_t abWritable, uint64_t apTraverser)
 {
     uint64_t outputValue1;
     outputValue1 = 0;
-    if (!(arg2 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_29*>(arg1)->Invoke(arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint8_t>(arg4), arg5);
+    if (!(apPath == 0)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_29*>(self)->Invoke(apPath, arpResult, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint8_t>(abWritable), apTraverser);
         return callResult1;
     }
     return static_cast<uint64_t>(2);
@@ -9419,14 +9419,14 @@ void PageBasics<BSResource::ID, 4096>::MoveToNode(InteriorNode* __restrict apDes
 namespace ns_BSBTreeFile_BPTree_NewPage_Archive2 {
 uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
 
-uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t arg1, uint64_t arg2)
+uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
     const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value4 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arg2) = value4;
+    *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewPage_Archive2

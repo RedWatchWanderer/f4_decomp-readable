@@ -41,6 +41,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "ActorState.h"
+#include "fields/CombatBehaviorThread.h"
 
 // @f4 0x1411646d0
 namespace ns_CombatBehaviorMelee_lambda_3763db3e_ctor {
@@ -1706,13 +1707,13 @@ void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextMelee(Obje
 	v3 = (Elem2_0*)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)((Elem2_0*)apThis->k0.data);
-	Elem2_0* v2 = (Elem2_0*)&v1[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* data2 = (Elem2_0*)((Elem2_0*)apThis->k0.data);
+	Elem2_0* v2 = (Elem2_0*)&data2[(unsigned __int64)((unsigned int)r0)];
 	if (v2)
 	{
 	v2->p0 = apArg1;
 	}
-	v3 = (Elem2_0*)v1;
+	v3 = (Elem2_0*)data2;
 	}
 	apThis->u18 = apThis->u18 + ((((v0 + 3) & 0xfffffffc) - v0) + 8);
 }
@@ -3193,8 +3194,8 @@ Object* CombatStaticBlackboardMember_ctor_CombatBehaviorContextMelee(Object* apT
 	CombatBlackboardMemberBase_ctor();
 	apThis->pVtable = CombatStaticBlackboardMember_vftable_CombatBehaviorContextMelee;
 	apThis->u10 = 0;
-	unsigned __int64 r1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee();
-	CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextMelee(r1, apThis, 0x70);
+	unsigned __int64 combatBehaviorContextMelee = BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee();
+	CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextMelee(combatBehaviorContextMelee, apThis, 0x70);
 	return apThis;
 }
 }   // namespace ns_CombatStaticBlackboardMember_ctor_CombatBehaviorContextMelee
@@ -5753,10 +5754,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_LoadGame(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_LoadGame
 
@@ -5790,18 +5791,18 @@ struct Context {
     void CombatStaticBlackboard_LoadGame_CombatBehaviorContextMelee(void* arg2);
 };
 
-void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMelee(void* arg2)
+void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMelee(void* self)
 {
     void* arg1 = this;
     uint64_t local;
     ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(arg1);
-    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
+    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(self);
     if (num == 0) return;
 
     uint64_t count = num;
     do {
         BSFixedString_ctor(&local);
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(arg2, &local);
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(self, &local);
 
         uint32_t n = list->count;
         uint32_t index = 0xffffffff;
@@ -5816,16 +5817,16 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMelee(void* a
         else
             item = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
-        uint32_t oldVal = ((ShapeOwner*)arg2)->value;
+        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(self);
+        uint32_t oldVal = ((ShapeOwner*)self)->value;
         if (item) {
             void** vt = *(void***)item;
             uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, arg2, off);
+            ((void(*)(void*, void*, uintptr_t))vt[7])(item, self, off);
         }
         uint32_t total = oldVal + newVal;
-        if (((ShapeOwner*)arg2)->value < total)
-            ((ShapeOwner*)arg2)->value = total;
+        if (((ShapeOwner*)self)->value < total)
+            ((ShapeOwner*)self)->value = total;
 
         BSFixedString_dtor(&local);
     } while (--count != 0);

@@ -73,12 +73,12 @@ struct Vtbl2 {
     void* (__fastcall* call38)(Obj* self, uint32_t a2, void* a3);
 };
 
-extern "C" void GameScript_mem_InputEnableLayer_Delete(Cls* self, uint32_t a2, void* a3)
+extern "C" void GameScript_mem_InputEnableLayer_Delete(Cls* self, uint32_t auiStackID, void* apSelf)
 {
     void* r = reinterpret_cast<Vtbl*>(self->vtbl)->get198(self);
     void* g = BSTSingletonSDMBase_pinstanceS_GameVM;
     Obj* obj = static_cast<Obj*>(r);
-    void* out = reinterpret_cast<Vtbl2*>(obj->vtbl)->call38(obj, 0xa4, a3);
+    void* out = reinterpret_cast<Vtbl2*>(obj->vtbl)->call38(obj, 0xa4, apSelf);
     GameVM_ForceReleaseObject(g, out);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_Delete
@@ -524,11 +524,11 @@ unsigned char BSInputEnableManager_UserEventEnabled_2(unsigned __int64, unsigned
 
 unsigned char GameScript_mem_InputEnableLayer_IsMovementEnabled(void*, void*, Arg2* apArg2)
 {
-	unsigned char r0 = BSInputEnableManager_UserEventEnabled_2(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apArg2->u0, 1);
-	if ((unsigned char)r0)
+	unsigned char userEventEnabled = BSInputEnableManager_UserEventEnabled_2(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apArg2->u0, 1);
+	if ((unsigned char)userEventEnabled)
 	{
-	unsigned char r1 = BSInputEnableManager_UserEventEnabled_2(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apArg2->u0, 0x400);
-	unsigned __int64 v0 = r1;
+	unsigned char userEventEnabled2 = BSInputEnableManager_UserEventEnabled_2(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apArg2->u0, 0x400);
+	unsigned __int64 v0 = userEventEnabled2;
 	if ((unsigned char)v0)
 	{
 	return 1;
@@ -1683,9 +1683,9 @@ void GameVM_GetStackFrame(void*, uint32_t, uint32_t, void*);
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls GameVM_GetStackFrame).
-void BSInputEnableManager_DebugNameFunctor_lambda_3f645720_operator_call(void* p0, void* p1)
+void BSInputEnableManager_DebugNameFunctor_lambda_3f645720_operator_call(void* self, void* arArg)
 {
-    GameVM_GetStackFrame(BSTSingletonSDMBase_pinstanceS_GameVM, *static_cast<uint32_t*>(*static_cast<void**>(*reinterpret_cast<void**>(static_cast<char*>(p0) + 0x8))), 0x1, p1);
+    GameVM_GetStackFrame(BSTSingletonSDMBase_pinstanceS_GameVM, *static_cast<uint32_t*>(*static_cast<void**>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x8))), 0x1, arArg);
 }
 }   // namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_3f645720_operator_call
 
@@ -1846,24 +1846,24 @@ typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputEnableLayer(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputEnableLayer(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(arg2)(arg3, static_cast<uint32_t>(arg4), 0);
-    BSScript_Internal_CreateVarFromValue(reinterpret_cast<uintptr_t>(&localState1), callResult1, arg3);
-    const uint64_t value3 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg5);
-    *reinterpret_cast<uint64_t*>(arg5) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg5 + 0x8);
+    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
+    BSScript_Internal_CreateVarFromValue(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
+    const uint64_t value12 = localState1.value1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
+    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
     localState1.value1 = value4;
-    const uint64_t value8 = localState1.value2;
+    const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arg5 + 0x8) = value8;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arg5);
+    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputEnableLayer

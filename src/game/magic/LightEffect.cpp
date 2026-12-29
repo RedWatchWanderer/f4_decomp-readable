@@ -10,6 +10,7 @@
 #include "shared/NiRefObj.h"
 #include "NiAVObject.h"
 #include "shared/RefObject.h"
+#include "fields/LightEffect.h"
 
 // @f4 0x140c61830
 namespace ns_LightEffect_lambda_3917b636_operator_call {
@@ -432,14 +433,14 @@ void PlayerCharacter_SetLightTarget(unsigned __int64, unsigned int);
 void LightEffect_Finish(Object* apThis)
 {
 	LightEffect_DetachLight();
-	unsigned __int64 v0 = apThis->u58;
-	if (v0)
+	unsigned __int64 u582 = apThis->u58;
+	if (u582)
 	{
-	Result1* r1 = MagicTarget_GetTargetAsActor(v0);
-	Result1* v1 = r1;
+	Result1* targetAsActor = MagicTarget_GetTargetAsActor(u582);
+	Result1* v1 = targetAsActor;
 	if (v1)
 	{
-	LightEffect_AttachBestLightEffect(&r1->k110);
+	LightEffect_AttachBestLightEffect(&targetAsActor->k110);
 	}
 	}
 	unsigned int r3 = apThis->p48->V107();
@@ -576,36 +577,36 @@ void ShadowSceneNode_RemoveLight_NiLight(__int64, __int64);
 
 void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsigned char unused3)
 {
-    __int64 value2;
+    __int64 targetAsActor;
     __int64 value4;
     __int64 ptr;
     __int64 ptr2;
     unsigned int value5;
-    int value6;
-    __int64 value = *(__int64*)((char*)obj + 0x58);
+    int interlockedDecrement;
+    __int64 value = *(__int64 *)&((fields::LightEffect *)obj)->pTarget;
     if (value != 0) {
-        value2 = MagicTarget_GetTargetAsActor(value);
+        targetAsActor = MagicTarget_GetTargetAsActor(value);
     } else {
-        value2 = 0;
+        targetAsActor = 0;
     }
-    __int64 value3 = *(__int64*)((char*)obj + 0x98);
-    if (value3 != 0) {
+    __int64 spPointLight_m_pObject2 = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
+    if (spPointLight_m_pObject2 != 0) {
         value4 = *(__int64*)BSShaderManager_St;
         if (value4 != 0) {
-            ShadowSceneNode_RemoveLight_NiLight(value4, value3);
+            ShadowSceneNode_RemoveLight_NiLight(value4, spPointLight_m_pObject2);
         }
-        ptr = *(__int64*)((char*)obj + 0x98);
+        ptr = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
         if (*(__int64*)((char*)ptr + 0x28) != 0) {
             TaskQueueInterface_QueueNodeDetach(*(__int64*)TaskQueueInterface_pInstance, ptr);
         }
-        if (value2 != 0) {
-            TaskQueueInterface_QueueAddOrRemoveLight(*(__int64*)TaskQueueInterface_pInstance, value2, 0, 1);
+        if (targetAsActor != 0) {
+            TaskQueueInterface_QueueAddOrRemoveLight(*(__int64*)TaskQueueInterface_pInstance, targetAsActor, 0, 1);
         }
-        ptr2 = *(__int64*)((char*)obj + 0x98);
+        ptr2 = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
         if (ptr2 != 0) {
-            *(__int64*)((char*)obj + 0x98) = 0;
-            value6 = _InterlockedDecrement((long*)((char*)ptr2 + 8));
-            if (value6 == 0) {
+            *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject = 0;
+            interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr2 + 8));
+            if (interlockedDecrement == 0) {
                 ((VObject*)ptr2)->Unk_01();
             }
         }

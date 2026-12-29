@@ -234,27 +234,27 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void MovementPathManagerAgentLoadedAreaMonitor_ClearPath(Object* apThis)
 {
-	Type1_10* v0 = apThis->p10;
-	if (v0)
+	Type1_10* p102 = apThis->p10;
+	if (p102)
 	{
 	apThis->p10 = 0;
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p102->u8))
 	{
-	v0->V0(1);
+	p102->V0(1);
 	}
 	}
-	Type2_18* v1 = apThis->p18;
-	if (v1)
+	Type2_18* p182 = apThis->p18;
+	if (p182)
 	{
 	apThis->p18 = 0;
-	if (!_InterlockedDecrement(&v1->u0))
+	if (!_InterlockedDecrement(&p182->u0))
 	{
-	BSPathingSolution_dtor(v1);
+	BSPathingSolution_dtor(p182);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p182, false);
 	}
 	}
 }

@@ -19,6 +19,7 @@
 #include "NiAVObject.h"
 #include "shared/TESObjectWEAP.h"
 #include "shared/BGSEquipIndex.h"
+#include "fields/WeaponEnchantmentController.h"
 
 // @f4 0x140c7ce20
 namespace ns_ReferenceEffectControllers_lambda_3763db3e_ctor {
@@ -724,10 +725,10 @@ namespace ns_OwnedController_EffectShouldFaceTarget {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool OwnedController_EffectShouldFaceTarget(char* arg0)
+bool OwnedController_EffectShouldFaceTarget(char* self)
 {
     uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x24));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x24));
     bool value3 = value2 != value1;
     return value3;
 }
@@ -769,12 +770,12 @@ bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
 // @f4 0x140c7d270
 namespace ns_OwnedController_GetAttachRoot {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* OwnedController_GetAttachRoot(char* arg0)
+char* OwnedController_GetAttachRoot(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((self + 0x18));
     if (value1 == 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        char* result3 = (*reinterpret_cast<char* (***)(char*)>(arg0))[11](arg0);
+        char* value2 = *reinterpret_cast<char**>(self);
+        char* result3 = (*reinterpret_cast<char* (***)(char*)>(self))[11](self);
         if (result3 != 0) {
             char* value4 = *reinterpret_cast<char**>(result3);
             return (*reinterpret_cast<char* (***)(char*)>(result3))[140](result3);
@@ -1019,20 +1020,20 @@ void OwnedController_LoadGame(char*, char*);
 extern char* Main_spWeatherRoot;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void OwnedCameraEffectController_LoadGame(char* arg0, char* arg1)
+void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(arg1, (arg0 + 0x28), 1, 1);
-    OwnedController_LoadGame(arg0, arg1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0x28), 1, 1);
+    OwnedController_LoadGame(self, apLoadGameBuffer);
     char* value3 = Main_spWeatherRoot;
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value4 = *reinterpret_cast<char**>((self + 0x18));
     if (value4 != value3) {
         if (value3 != 0) {
-            long value5 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
         }
-        *reinterpret_cast<char**>((arg0 + 0x18)) = value3;
+        *reinterpret_cast<char**>((self + 0x18)) = value3;
         if (value4 != 0) {
-            long value6 = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
-            if (value6 == 0) {
+            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
+            if (interlockedDecrement == 0) {
                 char* value7 = *reinterpret_cast<char**>(value4);
                 (*reinterpret_cast<void (***)(char*)>(value4))[1](value4);
             }
@@ -1166,15 +1167,15 @@ uint64_t EffectSetting_IsHitEffectArtScaleOverridden(uint64_t);
 
 extern float real_3f800000;
 
-float ActiveEffectReferenceEffectController_GetScale(uint64_t arg1)
+float ActiveEffectReferenceEffectController_GetScale(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
     if (!((static_cast<uint8_t>((value2 >> 12)) & 1) == 0)) {
         const uint64_t callResult1 = ActiveEffect_QEffectSetting(value1);
         const uint64_t callResult2 = EffectSetting_IsHitEffectArtScaleOverridden(callResult1);
         if (!(static_cast<uint8_t>(callResult2) != 0)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t callResult3 = ActiveEffect_QEffectSetting(value5);
             const float value7 = *reinterpret_cast<const float*>(callResult3 + 0x128);
             return value7;
@@ -1229,9 +1230,9 @@ void Object::ActiveEffectReferenceEffectController_SwitchAttachedRoot()
 // @f4 0x140c7d890
 namespace ns_ActiveEffectReferenceEffectController_GetSourcePosition {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ActiveEffectReferenceEffectController_GetSourcePosition(char* arg0)
+char* ActiveEffectReferenceEffectController_GetSourcePosition(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     char* value2 = *reinterpret_cast<char**>((value1 + 0x40));
     return (value2 + 0xA0);
 }
@@ -1487,11 +1488,11 @@ namespace ns_ActiveEffectReferenceEffectController_RemoveHitEffect {
 void BSSimpleList_ReferenceEffect_Remove(char*, uint64_t*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActiveEffectReferenceEffectController_RemoveHitEffect(char* arg0, uint64_t arg1)
+void ActiveEffectReferenceEffectController_RemoveHitEffect(char* self, uint64_t apHitEffect)
 {
     uint64_t out1;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1 = arg1;
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    out1 = apHitEffect;
     char* value2 = *reinterpret_cast<char**>((value1 + 0x68));
     if (value2 != 0) {
         BSSimpleList_ReferenceEffect_Remove(value2, &out1, 0, 0);
@@ -2339,10 +2340,10 @@ struct Result0
 
 unsigned char WeaponEnchantmentController_IsReadyForAttach(Object* apThis)
 {
-	Type1_28* v0 = apThis->p28;
-	if (v0)
+	Type1_28* p282 = apThis->p28;
+	if (p282)
 	{
-	Result0* r0 = v0->V4();
+	Result0* r0 = p282->V4();
 	Result0* v1 = r0;
 	if (v1)
 	{
@@ -2369,7 +2370,7 @@ extern "C" uint64_t AIProcess_GetWeaponBone(uint64_t, uint64_t, uint64_t, int);
 extern "C" uint64_t AIProcess_GetTorchBone(uint64_t, uint64_t);
 extern "C" uint64_t BSShaderUtil_FindBloodDecalGeometry(uint64_t);
 
-void WeaponEnchantmentController_SetAttachRoot(int64_t a1)
+void WeaponEnchantmentController_SetAttachRoot(int64_t self)
 {
   uint32_t u4;
   uint64_t u9;
@@ -2385,8 +2386,8 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t a1)
   uint8_t h8 [8];
   struct { uint8_t m0[8]; uint64_t * m8; } s18;
 
-  u4 = (uint32_t)((**(code_t **)(**(int64_t **)(a1 + 8) + 0xb0))(*(int64_t **)(a1 + 8)));
-  u9 = *(uint64_t *)(a1 + 0x10);
+  u4 = (uint32_t)((**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster + 0xb0))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster));
+  u9 = *(uint64_t *)&((fields::WeaponEnchantmentController *)self)->pTarget;
   u6 = Actor_GetMagicEquipSlot(u9,u4);
   pu7 = (uint64_t *)TESObjectREFR_GetEquipIndex(u9,(uint64_t)(h8),u6);
   pl8 = (int64_t *)Actor_GetCurrentWeapon(u9,(uint64_t)(s18.m0),*(uint32_t *)pu7);
@@ -2401,19 +2402,19 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t a1)
   if (l2 == 0) {
     return;
   }
-  pl8 = *(int64_t **)(a1 + 0x10);
+  pl8 = *(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget;
   l10 = pl8[0x60];
   if ((pl8 != (int64_t *)TESObjectREFR_pPlayerRefr) || ((char)((**(code_t **)(*pl8 + 0x470))(pl8)) != '\0')) {
     iFirstPerson = 0;
   }
-  *(uint8_t *)(a1 + 0x38) = (uint8_t)iFirstPerson;
-  if ((*(char *)(l2 + 0x2cf) == '\a') || ((int)((**(code_t **)(**(int64_t **)(a1 + 8) + 0xb0))(*(int64_t **)(a1 + 8))) == 0)) {
-    u8 = (**(code_t **)(**(int64_t **)(a1 + 0x10) + 0x508))(*(int64_t **)(a1 + 0x10),*(uint8_t *)(a1 + 0x38));
+  *(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson = (uint8_t)iFirstPerson;
+  if ((*(char *)(l2 + 0x2cf) == '\a') || ((int)((**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster + 0xb0))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)) == 0)) {
+    u8 = (**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget + 0x508))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget,*(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson);
     pl8 = (int64_t *)AIProcess_GetTorchBone(l10,u8);
   }
   else {
-    u8 = (**(code_t **)(**(int64_t **)(a1 + 0x10) + 0x508))(*(int64_t **)(a1 + 0x10),*(uint8_t *)(a1 + 0x38));
-    pl8 = (int64_t *)AIProcess_GetWeaponBone(l10,*(uint64_t *)(a1 + 0x10),u8,BGSEquipIndex_DEFAULT);
+    u8 = (**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget + 0x508))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget,*(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson);
+    pl8 = (int64_t *)AIProcess_GetWeaponBone(l10,*(uint64_t *)&((fields::WeaponEnchantmentController *)self)->pTarget,u8,BGSEquipIndex_DEFAULT);
   }
   if (pl8 == (int64_t *)0x0) {
     return;
@@ -2425,7 +2426,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t a1)
   if (*(short *)(l10 + 0x134) == 0) {
     return;
   }
-  if ((*(uint8_t *)(*(int64_t *)(a1 + 0x18) + 0xeb) & 1) != 0) {
+  if ((*(uint8_t *)(*(int64_t *)&((fields::WeaponEnchantmentController *)self)->pShader + 0xeb) & 1) != 0) {
     pl11 = (int64_t *)BSShaderUtil_FindBloodDecalGeometry((uint64_t)(pl8));
     if (pl11 != (int64_t *)0x0) {
       pl8 = pl11;
@@ -2434,8 +2435,8 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t a1)
   else {
     pl8 = (int64_t *)(*(int64_t *)(*(int64_t *)(l10 + 0x128)));
   }
-  ((int64_t **)a1)[5] = pl8;
-  ((int64_t **)a1)[6] = (int64_t *)(l2);
+  ((int64_t **)self)[5] = pl8;
+  ((int64_t **)self)[6] = (int64_t *)(l2);
   return;
 }
 }   // namespace ns_WeaponEnchantmentController_SetAttachRoot
@@ -2914,10 +2915,10 @@ void BSSimpleList_ReferenceEffect_Remove(unsigned __int64, void*, unsigned int, 
 
 void ActiveEffect_RemoveHitEffect(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u68;
-	if (v0)
+	unsigned __int64 u682 = apThis->u68;
+	if (u682)
 	{
-	BSSimpleList_ReferenceEffect_Remove(v0, &auiArg1, 0, 0);
+	BSSimpleList_ReferenceEffect_Remove(u682, &auiArg1, 0, 0);
 	}
 }
 }   // namespace ns_ActiveEffect_RemoveHitEffect

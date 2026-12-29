@@ -164,14 +164,14 @@ namespace ns_NightEyeEffect_Finish {
 void ValueModifierEffect_Finish();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void NightEyeEffect_Finish(char* arg0)
+void NightEyeEffect_Finish(char* self)
 {
     ValueModifierEffect_Finish();
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x58));
+    char* value2 = *reinterpret_cast<char**>((self + 0x58));
     char* value3 = *reinterpret_cast<char**>(value2);
     char* result4 = (*reinterpret_cast<char* (***)(char*)>(value2))[2](value2);
     if (result4 != 0) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x58));
+        char* value5 = *reinterpret_cast<char**>((self + 0x58));
         char* value6 = *reinterpret_cast<char**>(value5);
         (*reinterpret_cast<void (***)(char*)>(value5))[2](value5);
     }

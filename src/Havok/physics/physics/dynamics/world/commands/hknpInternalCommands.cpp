@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "hknpCollisionTypes.h"
+#include "fields/hknpAddContactConstraintRangeCommand.h"
+#include "fields/hknpCellIndexModifiedCommand.h"
 
 // @f4 0x141772910
 namespace ns_hknpMotionWeldTOICommand_printCommand {
@@ -73,14 +75,14 @@ namespace ns_hknpAddContactConstraintRangeCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpAddContactConstraintRangeCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpAddContactConstraintRangeCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("hknpAddContactConstraintRangeCommand idA="));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpAddContactConstraintRangeCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("hknpAddContactConstraintRangeCommand idA="));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpAddContactConstraintRangeCommand_printCommand
@@ -437,22 +439,22 @@ extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_int(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpCellIndexModifiedCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpCellIndexModifiedCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint8_t value1;
-  uint8_t value2;
-  uint32_t value3;
+  uint8_t newCellIndex;
+  uint8_t oldCellIndex;
+  uint32_t bodyId_m_value;
   uint64_t value4;
 
-  value3 = *(uint32_t *)(argument1 + 8);
-  value1 = *(uint8_t *)(argument1 + 0xd);
-  value2 = *(uint8_t *)(argument1 + 0xc);
-  value4 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("CellIndexModifiedCommand Id="));
-  value4 = hkOstream_operator_shl_uint((uint64_t)(value4), (uint64_t)(value3));
+  bodyId_m_value = ((fields::hknpCellIndexModifiedCommand *)self)->m_bodyId_m_value;
+  newCellIndex = ((fields::hknpCellIndexModifiedCommand *)self)->m_newCellIndex;
+  oldCellIndex = ((fields::hknpCellIndexModifiedCommand *)self)->m_oldCellIndex;
+  value4 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("CellIndexModifiedCommand Id="));
+  value4 = hkOstream_operator_shl_uint((uint64_t)(value4), (uint64_t)(bodyId_m_value));
   value4 = hkOstream_operator_shl_char_2((uint64_t)(value4), (uint64_t)(" OldCellIndex="));
-  value4 = hkOstream_operator_shl_int((uint64_t)(value4), (uint64_t)(value2));
+  value4 = hkOstream_operator_shl_int((uint64_t)(value4), (uint64_t)(oldCellIndex));
   value4 = hkOstream_operator_shl_char_2((uint64_t)(value4), (uint64_t)(" NewCellIndex="));
-  hkOstream_operator_shl_int((uint64_t)(value4), (uint64_t)(value1));
+  hkOstream_operator_shl_int((uint64_t)(value4), (uint64_t)(newCellIndex));
   return;
 }
 }   // namespace ns_hknpCellIndexModifiedCommand_printCommand

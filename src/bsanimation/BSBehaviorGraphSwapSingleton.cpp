@@ -43,6 +43,7 @@
 #include "havok_base.h"
 #include "shared/SubgraphHandle.h"
 #include "shared/RefPtr.h"
+#include "fields/hkbSymbolIdMap.h"
 
 // @f4 0x1416f3220
 namespace ns_BSBehaviorGraphSwapSingleton_dtor {
@@ -53,13 +54,13 @@ extern unsigned char BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSwapSing
 extern unsigned char BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSymbolSwapSingleton[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
 
-uint64_t BSBehaviorGraphSwapSingleton_dtor(uint64_t arg1)
+uint64_t BSBehaviorGraphSwapSingleton_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSwapSingleton);
-    *reinterpret_cast<uint64_t*>((arg1 + 8)) = reinterpret_cast<uintptr_t>(BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSymbolSwapSingleton);
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSwapSingleton);
+    *reinterpret_cast<uint64_t*>((self + 8)) = reinterpret_cast<uintptr_t>(BSBehaviorGraphSwapSingleton_vftable_IBehaviorGraphSymbolSwapSingleton);
     BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton = 0;
-    IBehaviorGraphSymbolSwapSingleton_dtor((arg1 + 8));
-    return IBehaviorGraphSwapSingleton_dtor(arg1);
+    IBehaviorGraphSymbolSwapSingleton_dtor((self + 8));
+    return IBehaviorGraphSwapSingleton_dtor(self);
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_dtor
 
@@ -357,15 +358,15 @@ struct T
 
 extern "C" void* BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(void* a1, void* a2, void* a3);
 
-int BSBehaviorGraphSwapSingleton_GetInternalEventID(void* a1, void* a2, A3* a3, uint32_t a4)
+int BSBehaviorGraphSwapSingleton_GetInternalEventID(void* self, void* arRootBehavior, A3* arLocalTemplate, uint32_t aExternalID)
 {
-    if (a3->m_pField30)
+    if (arLocalTemplate->m_pField30)
     {
-        T* p = (T*)BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(a1, a2, a3);
+        T* p = (T*)BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(self, arRootBehavior, arLocalTemplate);
         if (p)
-            return p->V5(a4);
+            return p->V5(aExternalID);
     }
-    return a4;
+    return aExternalID;
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_GetInternalEventID
 
@@ -377,13 +378,13 @@ extern "C" void* BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(void* self
 typedef uint32_t (*VFunc)(void* self, uint32_t arg);
 
 // src: reasoned name
-uint32_t BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl(void* self, uint32_t a2, uint32_t a3, uint32_t a4)
+uint32_t BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl(void* self, uint32_t arRootBehavior, uint32_t arLocalTemplate, uint32_t aiInternalID)
 {
-    void* p = BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper((char*)self - 8, a2, a3, a4);
+    void* p = BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper((char*)self - 8, arRootBehavior, arLocalTemplate, aiInternalID);
     if (p)
-        return ((VFunc*)*(void***)p)[4](p, a4);
+        return ((VFunc*)*(void***)p)[4](p, aiInternalID);
 
-    return a4;
+    return aiInternalID;
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl
 
@@ -1676,8 +1677,8 @@ Result0* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve();
 
 unsigned int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_int(Object* apThis, unsigned int auiArg1)
 {
-	Result0* r0 = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve();
-	Result0* v0 = r0;
+	Result0* reserve = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve();
+	Result0* v0 = reserve;
 	if (v0)
 	{
 	v0->u0 = (unsigned int)auiArg1;
@@ -1690,15 +1691,15 @@ unsigned int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_int(Obj
 namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_32 {
 uint64_t BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve();
 
-uint32_t BSTObjectArena_Add_BShkbAnimationGraph_32(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_Add_BShkbAnimationGraph_32(uint64_t self, uint64_t aP0)
 {
     const uint64_t callResult1 = BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         return (value2 - 1);
     }
-    *reinterpret_cast<uint64_t*>(callResult1) = arg2;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    *reinterpret_cast<uint64_t*>(callResult1) = aP0;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     return (value3 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_32
@@ -2552,16 +2553,16 @@ struct SwapDataFields {
   uint64_t field28;
 };
 
-int64_t BShkbAnimationGraphSwapData_ctor(int64_t argument1,uint64_t argument2)
+int64_t BShkbAnimationGraphSwapData_ctor(int64_t self,uint64_t arInstanceDataLock)
 {
   BSTArrayHeapAllocator_ctor();
-  BSTArrayBase_ctor((uint64_t)(argument1 + 0x10));
-  SwapDataFields* fields = (SwapDataFields*)(argument1 + 0x18);
-  uint64_t* tail = (uint64_t*)(argument1 + 0x28);
+  BSTArrayBase_ctor((uint64_t)(self + 0x10));
+  SwapDataFields* fields = (SwapDataFields*)(self + 0x18);
+  uint64_t* tail = (uint64_t*)(self + 0x28);
   fields->field18 = 0;
   fields->field20 = 0;
-  *tail = argument2;
-  return argument1;
+  *tail = arInstanceDataLock;
+  return self;
 }
 }   // namespace ns_BShkbAnimationGraphSwapData_ctor
 
@@ -2584,9 +2585,9 @@ struct Self
 
 // Initialises the object from the source record.
 // src: reasoned name
-Self* BehaviorGraphSwapData_ctor(Self* self, void* a2)
+Self* BehaviorGraphSwapData_ctor(Self* self, void* arHandle)
 {
-    void* value = *(void**)a2;
+    void* value = *(void**)arHandle;
     self->m_p8 = NULL;
     void** p0 = &self->m_p0;
     *p0 = value;
@@ -3808,20 +3809,20 @@ uint64_t BSTArray_dtor_hkbBehaviorGraph(uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
 
-uint64_t BehaviorGraphSwapData_dtor(uint64_t arg1)
+uint64_t BehaviorGraphSwapData_dtor(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1 + 0x40);
+    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x40);
     if (value61 > 0) {
         const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
-        const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, arg1);
+        const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, self);
     } else {
-        const uint8_t value151 = *reinterpret_cast<const uint8_t*>(arg1 + 0x41);
+        const uint8_t value151 = *reinterpret_cast<const uint8_t*>(self + 0x41);
         if (!(value151 == 0)) {
             const uint64_t value241 = BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton;
-            const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, arg1);
+            const uint64_t callResult311 = BSSubBehaviorGraphSingleton_RemoveSubGraph(value241, self);
         }
     }
-    return BSTArray_dtor_hkbBehaviorGraph(arg1 + 0x10);
+    return BSTArray_dtor_hkbBehaviorGraph(self + 0x10);
 }
 }   // namespace ns_BehaviorGraphSwapData_dtor
 
@@ -4819,17 +4820,17 @@ uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable[];
 
-uint64_t BSTArray_AddUninitialized_hkbBehaviorGraph(uint64_t arg1)
+uint64_t BSTArray_AddUninitialized_hkbBehaviorGraph(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable);
-    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((arg1 + 0x28), reinterpret_cast<uintptr_t>(&localState1), (value1 & ~(1u << 31)), 0x20);
+    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 0x28), reinterpret_cast<uintptr_t>(&localState1), (value1 & ~(1u << 31)), 0x20);
     return callResult1;
 }
 }   // namespace ns_BSTArray_AddUninitialized_SymbolMapCollection
@@ -5995,10 +5996,10 @@ const void* BGSProcedureRangeExecState::CleanupQueue_GetName_GlobalTransitionDat
 
 // @f4 0x1416faf40
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr {
-uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(uint64_t arg1)
+uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x500);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x400);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x500);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x400);
     if (!(static_cast<int32_t>((value1 & 0x7f)) < static_cast<int32_t>((value2 & 0x7f)))) {
         return ((value1 & 0x7f) - (value2 & 0x7f));
     }
@@ -6008,10 +6009,10 @@ uint32_t BSTLocklessQueue_PtrMultiProdCons_GetNumElements_hkRefPtr(uint64_t arg1
 
 // @f4 0x1416faf60
 namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr {
-uint32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr(uint64_t arg1)
+uint32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x700);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x600);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x700);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x600);
     if (!(static_cast<int32_t>((value1 & 0x7f)) < static_cast<int32_t>((value2 & 0x7f)))) {
         return ((value1 & 0x7f) - (value2 & 0x7f));
     }
@@ -7277,12 +7278,12 @@ void hkArray_clearAndDeallocate_hkbBehaviorGraph(hkArray<Element>* array)
 
 // @f4 0x1416fc620
 namespace ns_hkbSymbolIdMap_getExternal {
-int hkbSymbolIdMap_getExternal(int64_t argument1,int argument2)
+int hkbSymbolIdMap_getExternal(int64_t self,int internal)
 {
-  if (argument2 < 0) {
-    return argument2;
+  if (internal < 0) {
+    return internal;
   }
-  return *(int *)(*(int64_t *)(argument1 + 0x10) + (int64_t)argument2 * 4);
+  return *(int *)(*(int64_t *)&((fields::hkbSymbolIdMap *)self)->m_internalToExternalMap_m_data + (int64_t)internal * 4);
 }
 }   // namespace ns_hkbSymbolIdMap_getExternal
 
@@ -7392,10 +7393,10 @@ int64_t hkPointerMap_int_short_hkContainerHeapAllocator_getIterator(Container* o
 
 // @f4 0x1416fc6d0
 namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getKey {
-uint32_t hkPointerMap_int_short_hkContainerHeapAllocator_getKey(uint64_t arg1, uint64_t arg2)
+uint32_t hkPointerMap_int_short_hkContainerHeapAllocator_getKey(uint64_t self, uint64_t i)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2))))) * 8));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(i))))) * 8));
     return value2;
 }
 }   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getKey

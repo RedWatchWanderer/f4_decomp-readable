@@ -18,6 +18,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "AIProcess.h"
 #include "Actor.h"
+#include "fields/BGSSceneActionPlayerDialogue.h"
 
 // @f4 0x1402c40d0
 namespace ns_BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call {
@@ -334,8 +335,8 @@ void BGSSceneActionPlayerDialogue_Copy(Object* apThis, Arg1* apArg1)
 	apThis->ua8 = apArg1->ua8;
 	apThis->uc8 = apArg1->uc8;
 	apThis->ub0 = apArg1->ub0;
-	unsigned __int64 v0 = apArg1->ud0;
-	apThis->ud0 = v0;
+	unsigned __int64 ud02 = apArg1->ud0;
+	apThis->ud0 = ud02;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_Copy
 
@@ -509,8 +510,8 @@ void BGSSceneActionPlayerDialogue_Revert(Object* apThis)
 {
 	apThis->u10 = apThis->u10 & 0xfdffbfff;
 	apThis->ud8 = 0;
-	unsigned __int64 r0 = BGSSceneAction_Revert();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 revert = BGSSceneAction_Revert();
+	unsigned __int64 v0 = revert;
 	apThis->ue0 = 4;
 	apThis->u88 = 0;
 }
@@ -828,21 +829,21 @@ bool DialogueItem_HasNextResponse(uint8_t*);
 float Actor_GetPercentVoiceDone(uint8_t*);
 uint8_t* AIProcess_GetGreetingInfo(uint8_t*);
 
-float BGSSceneActionPlayerDialogue_GetActionPercentDone(uint8_t* self, uint8_t* a1)
+float BGSSceneActionPlayerDialogue_GetActionPercentDone(uint8_t* self, uint8_t* apParentScene)
 {
     uint64_t t0;
     uint64_t t1;
-    uint8_t* r2;
-    bool r3;
+    uint8_t* greetingInfo;
+    bool hasNextResponse;
     uint64_t t4;
-    if (((uint8_t)((uint8_t)(*(uint32_t*)(self + 0x10) >> (uint8_t)0xe) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        if (((uint8_t)((uint8_t)(*(uint32_t*)(self + 0x10) >> (uint8_t)0x19) & (uint8_t)0x1) != (uint8_t)0x0)) {
+    if (((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0xe) & (uint8_t)0x1) == (uint8_t)0x0)) {
+        if (((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0x19) & (uint8_t)0x1) != (uint8_t)0x0)) {
             t0 = pPlayer_2;
             t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x300);
-            r2 = AIProcess_GetGreetingInfo((uint8_t*)t1);
-            if (((uint64_t)r2 != (uint64_t)0)) {
-                r3 = DialogueItem_HasNextResponse(r2);
-                if (((uint8_t)r3 == (uint8_t)0x0)) {
+            greetingInfo = AIProcess_GetGreetingInfo((uint8_t*)t1);
+            if (((uint64_t)greetingInfo != (uint64_t)0)) {
+                hasNextResponse = DialogueItem_HasNextResponse(greetingInfo);
+                if (((uint8_t)hasNextResponse == (uint8_t)0x0)) {
                     t4 = pPlayer_2;
                     return Actor_GetPercentVoiceDone((uint8_t*)t4);
                 } else {

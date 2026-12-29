@@ -135,21 +135,21 @@ public:
 uint64_t BGSProcessContext_SetNodeFailed(uint64_t);
 uint64_t BGSProcedureAcquire_ProcessHigh(uint64_t, uint64_t, uint64_t);
 
-uint64_t BGSProcedureAcquire_Process(uint64_t arg1, uint64_t arg2)
+uint64_t BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    reinterpret_cast<DispatchInterface_1c*>(arg1)->Invoke();
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    reinterpret_cast<DispatchInterface_1c*>(self)->Invoke();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
     if (!(value4 == 0)) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arContext);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0x300);
         if (!(value7 == 0)) {
-            return BGSProcedureAcquire_ProcessHigh(arg1, arg2, value6);
+            return BGSProcedureAcquire_ProcessHigh(self, arContext, value6);
         }
         return value5;
     }
-    const uint64_t callResult2 = BGSProcessContext_SetNodeFailed(arg2);
+    const uint64_t callResult2 = BGSProcessContext_SetNodeFailed(arContext);
     return callResult2;
 }
 }   // namespace ns_BGSProcedureAcquire_Process

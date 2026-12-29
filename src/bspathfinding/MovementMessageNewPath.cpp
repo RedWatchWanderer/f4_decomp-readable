@@ -53,18 +53,18 @@ extern char MovementMessage_vftable[];
 extern char MovementMessagePathEvent_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MovementMessagePathEvent_dtor(char* arg0)
+void MovementMessagePathEvent_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = MovementMessagePathEvent_vftable;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+    *reinterpret_cast<char**>(self) = MovementMessagePathEvent_vftable;
+    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
-    *reinterpret_cast<char**>(arg0) = MovementMessage_vftable;
+    *reinterpret_cast<char**>(self) = MovementMessage_vftable;
 }
 }   // namespace ns_MovementMessagePathEvent_dtor
 
@@ -367,25 +367,25 @@ namespace ns_MovementMessagePathFailed_ctor {
 extern uint8_t MovementMessagePathEvent_vftable[];
 extern uint8_t MovementMessagePathFailed_vftable[];
 
-uint64_t * MovementMessagePathFailed_ctor(uint64_t *argument1,int64_t *argument2,uint64_t *argument3)
+uint64_t * MovementMessagePathFailed_ctor(uint64_t *self,int64_t *aspRequest,uint64_t *aspPath)
 
 {
   int *value1;
 
-  *(uint32_t *)(argument1 + 1) = 0;
-  *argument1 = (uint64_t)MovementMessagePathEvent_vftable;
-  argument1[2] = *argument2;
-  if (*argument2 != 0) {
-    value1 = (int *)(*argument2 + 8);
+  *(uint32_t *)(self + 1) = 0;
+  *self = (uint64_t)MovementMessagePathEvent_vftable;
+  self[2] = *aspRequest;
+  if (*aspRequest != 0) {
+    value1 = (int *)(*aspRequest + 8);
     _InterlockedIncrement((long *)(value1));
   }
-  *argument1 = (uint64_t)MovementMessagePathFailed_vftable;
-  argument1[3] = *argument3;
-  value1 = (int *)*argument3;
+  *self = (uint64_t)MovementMessagePathFailed_vftable;
+  self[3] = *aspPath;
+  value1 = (int *)*aspPath;
   if (value1 != (int *)0x0) {
         _InterlockedIncrement((long *)(value1));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_MovementMessagePathFailed_ctor
 
@@ -474,25 +474,25 @@ namespace ns_MovementMessagePathCleared_ctor {
 extern uint8_t MovementMessagePathEvent_vftable[];
 extern uint8_t MovementMessagePathCleared_vftable[];
 
-uint64_t * MovementMessagePathCleared_ctor(uint64_t *argument1,int64_t *argument2,uint64_t *argument3)
+uint64_t * MovementMessagePathCleared_ctor(uint64_t *self,int64_t *aspRequest,uint64_t *aspPath)
 
 {
   int *value1;
 
-  *(uint32_t *)(argument1 + 1) = 0;
-  *argument1 = (uint64_t)MovementMessagePathEvent_vftable;
-  argument1[2] = *argument2;
-  if (*argument2 != 0) {
-    value1 = (int *)(*argument2 + 8);
+  *(uint32_t *)(self + 1) = 0;
+  *self = (uint64_t)MovementMessagePathEvent_vftable;
+  self[2] = *aspRequest;
+  if (*aspRequest != 0) {
+    value1 = (int *)(*aspRequest + 8);
     _InterlockedIncrement((long *)(value1));
   }
-  *argument1 = (uint64_t)MovementMessagePathCleared_vftable;
-  argument1[3] = *argument3;
-  value1 = (int *)*argument3;
+  *self = (uint64_t)MovementMessagePathCleared_vftable;
+  self[3] = *aspPath;
+  value1 = (int *)*aspPath;
   if (value1 != (int *)0x0) {
         _InterlockedIncrement((long *)(value1));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_MovementMessagePathCleared_ctor
 

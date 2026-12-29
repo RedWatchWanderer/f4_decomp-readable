@@ -1115,18 +1115,18 @@ bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy(Processor* processor)
 // @f4 0x140d33020
 namespace ns_DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* arg0, char* arg1, char* arg2)
+uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg2);
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(arProcessedItem);
+    char* value2 = *reinterpret_cast<char**>(aItem);
     if (value1 != value2) {
         if (value2 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
         }
-        *reinterpret_cast<char**>(arg2) = value2;
+        *reinterpret_cast<char**>(arProcessedItem) = value2;
         if (value1 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-            if (value4 == 0) {
+            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+            if (interlockedDecrement == 0) {
                 char* value5 = *reinterpret_cast<char**>(value1);
                 (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
             }
@@ -1139,18 +1139,18 @@ uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* arg0, char* 
 // @f4 0x140d33060
 namespace ns_DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow(char* arg0, char* arg1, char* arg2)
+uint32_t DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg2);
+    char* value1 = *reinterpret_cast<char**>(aItem);
+    char* value2 = *reinterpret_cast<char**>(arProcessedItem);
     if (value1 != value2) {
         if (value1 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
         }
-        *reinterpret_cast<char**>(arg2) = value1;
+        *reinterpret_cast<char**>(arProcessedItem) = value1;
         if (value2 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
-            if (value4 == 0) {
+            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
+            if (interlockedDecrement == 0) {
                 char* value5 = *reinterpret_cast<char**>(value2);
                 (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
             }
@@ -1174,18 +1174,18 @@ int DoNothingProcessPolicy_BipedAnimQueuePolicy_ProcessNow(void* apArg1, void* a
 // @f4 0x140d330d0
 namespace ns_DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* arg0, char* arg1, char* arg2)
+uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg2);
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(arProcessedItem);
+    char* value2 = *reinterpret_cast<char**>(aItem);
     if (value1 != value2) {
         if (value2 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
         }
-        *reinterpret_cast<char**>(arg2) = value2;
+        *reinterpret_cast<char**>(arProcessedItem) = value2;
         if (value1 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-            if (value4 == 0) {
+            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+            if (interlockedDecrement == 0) {
                 char* value5 = *reinterpret_cast<char**>(value1);
                 (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
             }
@@ -1198,18 +1198,18 @@ uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* arg0, 
 // @f4 0x140d33140
 namespace ns_DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* arg0, char* arg1, char* arg2)
+uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, char* aItem, char* arProcessedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg2);
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(arProcessedItem);
+    char* value2 = *reinterpret_cast<char**>(aItem);
     if (value1 != value2) {
         if (value2 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x30)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x30)));
         }
-        *reinterpret_cast<char**>(arg2) = value2;
+        *reinterpret_cast<char**>(arProcessedItem) = value2;
         if (value1 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x30)));
-            if (value4 == 0) {
+            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x30)));
+            if (interlockedDecrement == 0) {
                 char* value5 = *reinterpret_cast<char**>(value1);
                 (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
             }
@@ -1222,10 +1222,10 @@ uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* arg0, cha
 // @f4 0x140d33180
 namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow(char* arg0)
+uint32_t ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
     bool value3 = result2 == 0;
     return value3;
 }
@@ -1234,10 +1234,10 @@ uint32_t ProcessQueuePolicyBase_ReferenceQueuePolicy_ProcessNow(char* arg0)
 // @f4 0x140d331a0
 namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow(char* arg0)
+uint32_t ProcessQueuePolicyBase_TempEffectQueuePolicy_ProcessNow(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
     bool value3 = result2 == 0;
     return value3;
 }
@@ -1391,9 +1391,9 @@ namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push {
 void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint8_t ProcessQueuePolicyBase_TempEffectQueuePolicy_Push(char* arg0)
+uint8_t ProcessQueuePolicyBase_TempEffectQueuePolicy_Push(char* self)
 {
-    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push((arg0 + 0x80));
+    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push((self + 0x80));
     return 1;
 }
 }   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push

@@ -391,13 +391,13 @@ uint64_t NiExtraData_dtor(uint64_t);
 
 extern unsigned char NiFloatsExtraData_vftable[];
 
-uint64_t NiFloatsExtraData_dtor(uint64_t arg1)
+uint64_t NiFloatsExtraData_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiFloatsExtraData_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiFloatsExtraData_vftable);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     NiFree_NiMemoryDefines(value2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
-    return NiExtraData_dtor(arg1);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
+    return NiExtraData_dtor(self);
 }
 }   // namespace ns_NiFloatsExtraData_dtor
 

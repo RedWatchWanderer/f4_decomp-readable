@@ -277,17 +277,17 @@ uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
-uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor(uint64_t arg1)
+uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor(uint64_t self)
 {
     uint64_t result;
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (!(value91 == 0)) {
         Scaleform_RefCountImpl_Release(value91);
     }
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(value231 == 0)) {
         if (!((static_cast<uint8_t>(value231) & 1) == 0)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value231 - 0x1;
+            *reinterpret_cast<uint64_t*>(self + 0x18) = value231 - 0x1;
         } else {
             const uint32_t value581 = *reinterpret_cast<const uint32_t*>(value231 + 0x20);
             if (!((value581 & 0x3fffff) == 0)) {
@@ -296,7 +296,7 @@ uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor(uint64_t arg1)
             }
         }
     }
-    result = Scaleform_RefCountImplCore_dtor(arg1);
+    result = Scaleform_RefCountImplCore_dtor(self);
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor
@@ -1064,10 +1064,10 @@ uint64_t Scaleform_String_operator_assign_char(uint64_t, uint64_t);
 
 extern unsigned char str_empty[];
 
-bool Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath(uint64_t arg1, uint64_t arg2)
+bool Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath(uint64_t self, uint64_t candidateSwfPath)
 {
-    Scaleform_String_operator_assign_char(arg2, reinterpret_cast<uintptr_t>(str_empty));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    Scaleform_String_operator_assign_char(candidateSwfPath, reinterpret_cast<uintptr_t>(str_empty));
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(candidateSwfPath);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value2 & 0xfffffffffffffffcULL));
     return (value3 & 0x7fffffffffffffffULL) != 0;
 }
@@ -1368,18 +1368,18 @@ void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_OpenEventCallback()
 namespace ns_Scaleform_GFx_AS3_SPtr_Release_IMEEventEx {
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t, uint64_t);
 
-void Scaleform_GFx_AS3_SPtr_Release(uint64_t arg1)
+void Scaleform_GFx_AS3_SPtr_Release(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
         if (!((static_cast<uint8_t>(value1) & 1) == 0)) {
-            *reinterpret_cast<uint64_t*>(arg1) = value1 - 0x1;
+            *reinterpret_cast<uint64_t*>(self) = value1 - 0x1;
             return;
         }
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
         if (!((value2 & 0x3fffff) == 0)) {
             *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1, arg1);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1, self);
             return;
         }
         return;

@@ -985,15 +985,15 @@ namespace ns_Workshop_CollectScrapRewards {
 uint64_t Workshop_FreeBuild();
 uint64_t Workshop_ForEachScrapRewardItem_lambda_36dd993d(uint64_t, uint32_t, uint64_t);
 
-uint64_t Workshop_CollectScrapRewards(uint64_t arg1, uint64_t arg2)
+uint64_t Workshop_CollectScrapRewards(uint64_t arRef, uint64_t arRewardsA)
 {
     uint64_t outputValue1;
     const uint64_t callResult1 = Workshop_FreeBuild();
     if (static_cast<uint8_t>(callResult1) != 0) {
         return callResult1;
     }
-    outputValue1 = arg2;
-    const uint64_t callResult2 = Workshop_ForEachScrapRewardItem_lambda_36dd993d(arg1, 0, reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = arRewardsA;
+    const uint64_t callResult2 = Workshop_ForEachScrapRewardItem_lambda_36dd993d(arRef, 0, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
 }
 }   // namespace ns_Workshop_CollectScrapRewards
@@ -3262,25 +3262,25 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void Workshop_lambda_292d6e88_operator_call(uint64_t arg1, uint64_t arg2)
+void Workshop_lambda_292d6e88_operator_call(uint64_t self, uint64_t apEndPoint)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
+    if (!(apEndPoint == 0)) {
+        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
         const uint32_t value161 = *reinterpret_cast<const uint32_t*>(value131 + 0x14);
-        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(apEndPoint + 0x14);
         if (!(value191 != value161)) {
-            const uint64_t value241 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131 + 0x100);
             const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value241);
             const uint32_t value381 = *reinterpret_cast<const uint32_t*>(value351 + 0x14);
             const uint64_t callResult411 = ExtraDataList_IsPowerLink(value281, value381);
             if (!(static_cast<uint8_t>(callResult411) != 0)) {
-                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self);
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value501);
                 const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value541 + 0x100);
                 ExtraDataList_AddPowerLink(value631, value601, 0);
-                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self);
                 const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value751);
                 reinterpret_cast<DispatchInterface_56*>(value751)->Invoke(0x200);
             }
@@ -3387,13 +3387,13 @@ uint32_t Workshop_lambda_fa8d5452_operator_call(void*, EventTarget* target)
 namespace ns_Workshop_lambda_fa8d5452_helper_func_cdecl {
 uint64_t TESObjectREFR_Enable(uint64_t, uint32_t);
 
-uint32_t Workshop_lambda_fa8d5452_helper_func_cdecl(uint64_t arg1)
+uint32_t Workshop_lambda_fa8d5452_helper_func_cdecl(uint64_t arChild)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arChild + 0x10);
     if ((static_cast<uint8_t>((value1 >> 11)) & 1) == 0) {
         return 1;
     }
-    TESObjectREFR_Enable(arg1, 0);
+    TESObjectREFR_Enable(arChild, 0);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_fa8d5452_helper_func_cdecl
@@ -3402,18 +3402,18 @@ uint32_t Workshop_lambda_fa8d5452_helper_func_cdecl(uint64_t arg1)
 namespace ns_Workshop_lambda_81d1e7e1_operator_call {
 uint64_t BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(uint64_t);
 
-uint32_t Workshop_lambda_81d1e7e1_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t Workshop_lambda_81d1e7e1_operator_call(uint64_t self, uint64_t arChild)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arChild + 0x10);
     if ((static_cast<uint8_t>((value1 >> 11)) & 1) == 0) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult1 = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(value2);
     if (callResult1 == 0) {
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(callResult1) = arg2;
+    *reinterpret_cast<uint64_t*>(callResult1) = arChild;
     return 1;
 }
 }   // namespace ns_Workshop_lambda_81d1e7e1_operator_call
@@ -3449,13 +3449,13 @@ int32_t Workshop_lambda_77b646b0_operator_call_Functor::Workshop_lambda_77b646b0
 namespace ns_Workshop_lambda_77b646b0_helper_func_cdecl {
 uint64_t TESObjectREFR_Enable(uint64_t, uint32_t);
 
-uint32_t Workshop_lambda_77b646b0_helper_func_cdecl(uint64_t arg1)
+uint32_t Workshop_lambda_77b646b0_helper_func_cdecl(uint64_t arChild)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arChild + 0x10);
     if ((static_cast<uint8_t>((value1 >> 11)) & 1) == 0) {
         return 1;
     }
-    TESObjectREFR_Enable(arg1, 0);
+    TESObjectREFR_Enable(arChild, 0);
     return 1;
 }
 }   // namespace ns_Workshop_lambda_77b646b0_helper_func_cdecl

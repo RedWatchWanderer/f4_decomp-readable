@@ -116,9 +116,9 @@ void GameScript_LogFormError_TESForm(Arg2*, void*, unsigned __int64, unsigned in
 void GameScript_mem_Quest_CompleteQuest(unsigned __int64 auiArg0, unsigned int auiArg1, Arg2* apArg2)
 {
 	TESQuest_SetCompleted(apArg2, 1);
-	unsigned int v0 = apArg2->u14;
-	unsigned int r1 = GameScript_GetQuestFormIDToTrack(auiArg0);
-	if ((unsigned int)r1 == v0)
+	unsigned int u142 = apArg2->u14;
+	unsigned int questFormIDToTrack = GameScript_GetQuestFormIDToTrack(auiArg0);
+	if ((unsigned int)questFormIDToTrack == u142)
 	{
 	GameScript_LogFormError_TESForm(apArg2, str_Quest_completed, auiArg0, (unsigned int)auiArg1, 0);
 	}
@@ -4153,9 +4153,9 @@ uint64_t* BSScript_TypeTraits_BGSBaseAlias_QTypeInfo_BGSTESQuestBindings_2(uint6
 namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings {
 uint64_t GameScript_QuestCallbackMgr_WaitForQuestStartImpl(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint64_t);
 
-uint64_t GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings(uint64_t self, uint64_t auiQuestFormID, uint64_t auiStageToSet, uint64_t auiStackID, uint64_t apVM)
 {
-    const uint64_t callResult1 = GameScript_QuestCallbackMgr_WaitForQuestStartImpl(arg1, arg2, 1, static_cast<uint32_t>(arg3), static_cast<uint32_t>(arg4), arg5);
+    const uint64_t callResult1 = GameScript_QuestCallbackMgr_WaitForQuestStartImpl(self, auiQuestFormID, 1, static_cast<uint32_t>(auiStageToSet), static_cast<uint32_t>(auiStackID), apVM);
     return callResult1;
 }
 }   // namespace ns_GameScript_QuestCallbackMgr_WaitForQuestStart_BGSTESQuestBindings

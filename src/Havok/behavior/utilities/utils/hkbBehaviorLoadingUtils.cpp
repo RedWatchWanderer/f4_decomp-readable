@@ -181,10 +181,10 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 uint64_t hkStringMap_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t value1;
+  uint64_t findKey;
 
-  value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1));
+  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
 }   // namespace ns_hkStringMap_int_hkContainerHeapAllocator_hasKey
@@ -196,10 +196,10 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 uint64_t hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t value1;
+  uint64_t findKey;
 
-  value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1));
+  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
 }   // namespace ns_hkStringMap_hkbBehaviorGraph_hkContainerHeapAllocator_hasKey

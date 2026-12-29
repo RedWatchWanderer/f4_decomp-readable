@@ -165,26 +165,26 @@ extern uint8_t BGSVisitProceduresInitActorLocation_vftable[];
 uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 
-void BGSVisitProceduresInitActorLocation_dtor(uint64_t *argument1)
+void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
 
 {
   int64_t *value1;
   uint64_t value2;
-  uint64_t value3;
-  int64_t *value4;
+  uint64_t iAIWorldLocation;
+  int64_t *iAIWorldLocation2;
 
-  value1 = (int64_t *)argument1[1];
-  *argument1 = (uint64_t)BGSVisitProceduresInitActorLocation_vftable;
+  value1 = (int64_t *)self[1];
+  *self = (uint64_t)BGSVisitProceduresInitActorLocation_vftable;
   if (value1 != (int64_t *)0x0) {
     value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
-    value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
-    if (value4 != (int64_t *)0x0) {
-      (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+    iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
+    if (iAIWorldLocation2 != (int64_t *)0x0) {
+      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
     }
   }
-  argument1[1] = 0;
-  *argument1 = (uint64_t)IVisitProcedures_vftable;
+  self[1] = 0;
+  *self = (uint64_t)IVisitProcedures_vftable;
   return;
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_dtor
@@ -557,14 +557,14 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BGSVisitProceduresGetSandboxExecState_Visit(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apProcedure, uint64_t arContext)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apProcedure)->Invoke();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value3;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
     return value3;
 }
 }   // namespace ns_BGSVisitProceduresGetSandboxExecState_Visit

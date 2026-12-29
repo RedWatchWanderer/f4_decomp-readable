@@ -136,9 +136,9 @@ extern unsigned char BSMTAManager_Data[];
 extern __declspec(thread) uint64_t BSMTAManager_pJobDataTLS;
 extern uint32_t BSMTAManager_Mode;
 
-void BSMTAManager_BeginAccumulation(uint64_t arg1)
+void BSMTAManager_BeginAccumulation(uint64_t apAccumulator)
 {
-    BSMTAManager_pAccumulator = arg1;
+    BSMTAManager_pAccumulator = apAccumulator;
     BSMTAManager_pJobDataTLS = reinterpret_cast<uintptr_t>(BSMTAManager_Data);
     BSMTAManager_Mode = 1;
 }
@@ -284,7 +284,7 @@ uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
 extern __declspec(thread) uint64_t BSMTAManager_pJobDataTLS;
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t arg1, uint64_t arg2)
+uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t apBatchRenderer, uint64_t apRenderPass)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -301,8 +301,8 @@ uint64_t BSMTAManager_DeferRegisterBatchRendererPass(uint64_t arg1, uint64_t arg
     } else {
         const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(value461);
         if (!(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) == 0)) {
-            *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021)) = arg1;
-            *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) + 0x8) = arg2;
+            *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021)) = apBatchRenderer;
+            *reinterpret_cast<uint64_t*>(((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021) + 0x8) = apRenderPass;
         }
         return ((static_cast<uint64_t>(static_cast<uint32_t>(callResult861)) << 4) + value1021);
     }
@@ -653,9 +653,9 @@ struct Elem1_0
 
 unsigned int BSTArray_Add_RegisterObjectTask(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x38);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x38);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -1060,21 +1060,21 @@ extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSMTAManager_JobData_dtor(int64_t *argument1)
+void BSMTAManager_JobData_dtor(int64_t *self)
 {
-  CloseHandle((void *)(argument1[6]));
-  if (argument1[3] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 3));
-    *(uint32_t *)(argument1 + 5) = 0;
+  CloseHandle((void *)(self[6]));
+  if (self[3] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 3));
+    *(uint32_t *)(self + 5) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 5));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 3));
-  if (*argument1 != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 5));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 3));
+  if (*self != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSMTAManager_JobData_dtor
@@ -1335,8 +1335,8 @@ void BSBatchRenderer_RegisterGeometryGroupPass(unsigned __int64, unsigned __int6
 
 void BSMTAManager_RegisterGeometryGroupPassTask_Execute(Object* apThis)
 {
-	unsigned char v0 = apThis->u1c;
-	BSBatchRenderer_RegisterGeometryGroupPass(apThis->u0, apThis->u8, apThis->u18, apThis->u10, (unsigned char)v0);
+	unsigned char u1c2 = apThis->u1c;
+	BSBatchRenderer_RegisterGeometryGroupPass(apThis->u0, apThis->u8, apThis->u18, apThis->u10, (unsigned char)u1c2);
 }
 }   // namespace ns_BSMTAManager_RegisterGeometryGroupPassTask_Execute
 

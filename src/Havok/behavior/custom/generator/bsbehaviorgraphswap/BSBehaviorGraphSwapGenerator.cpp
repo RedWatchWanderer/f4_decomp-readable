@@ -434,12 +434,12 @@ extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(Host* self);
 
-void BSBehaviorGraphSwapGenerator_updateSync(Host* self, Arg2* arg2) {
+void BSBehaviorGraphSwapGenerator_updateSync(Host* self, Arg2* arContext) {
     void* p90 = self->unk90;
     if (p90) {
-        void* key = arg2->cached;
+        void* key = arContext->cached;
         if (!key) {
-            key = arg2->vtbl->fn80;
+            key = arContext->vtbl->fn80;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
         if (!self->obj78) {

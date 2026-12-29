@@ -90,12 +90,12 @@ struct Cls {
     uint32_t unk0c;
 };
 
-extern "C" void* hknpManifoldStatusEvent_printCommand(Cls* self, void* a2, void* a3)
+extern "C" void* hknpManifoldStatusEvent_printCommand(Cls* self, void* world, void* out)
 {
     uint32_t v0c = self->unk0c;
     uint32_t v08 = self->unk08;
     void* rbx = hknpManifoldStatusEvent_getStatusAsString(self);
-    void* r = hkOstream_operator_shl_char_2(a3, "hknpManifoldStatusEvent ");
+    void* r = hkOstream_operator_shl_char_2(out, "hknpManifoldStatusEvent ");
     r = hkOstream_operator_shl_char_2(r, static_cast<const char*>(rbx));
     r = hkOstream_operator_shl_char_2(r, " bodyIds=");
     r = hkOstream_operator_shl_uint(r, v08);

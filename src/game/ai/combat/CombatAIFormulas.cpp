@@ -75,10 +75,10 @@ namespace ns_CombatAIFormulas_CalcDefensiveMult {
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcDefensiveMult(void* p0)
+float CombatAIFormulas_CalcDefensiveMult(void* apActor)
 {
-    char* r1 = Actor_GetCombatStyle(p0);
-    float v2 = *reinterpret_cast<float*>((r1 + 0x24));
+    char* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = *reinterpret_cast<float*>((combatStyle + 0x24));
     return v2;
 }
 }   // namespace ns_CombatAIFormulas_CalcDefensiveMult

@@ -32,7 +32,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *a1)
+void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *arkFunction)
 {
     int *v1;
     uint32_t v3;
@@ -43,10 +43,10 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *a1)
 
     v6 = *(uint64_t **)(self + 0x20);
     if (v6 != (uint64_t *)0x0) {
-        v4 = *(uint64_t **)a1;
+        v4 = *(uint64_t **)arkFunction;
         if (v6 != v4) {
             _InterlockedIncrement((long *)&*(int *)(v6 + 1));
-            *(uint64_t **)a1 = v6;
+            *(uint64_t **)arkFunction = v6;
             if (v4 != (uint64_t *)0x0) {
                 v1 = (int *)(v4 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
@@ -78,12 +78,12 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *a1)
             else {
                 v6 = (uint64_t *)0x0;
             }
-            v4 = *(uint64_t **)a1;
+            v4 = *(uint64_t **)arkFunction;
             if (v6 != v4) {
                 if (v6 != (uint64_t *)0x0) {
                     _InterlockedIncrement((long *)&*(int *)(v6 + 1));
                 }
-                *(uint64_t **)a1 = v6;
+                *(uint64_t **)arkFunction = v6;
                 if (v4 != (uint64_t *)0x0) {
                     v1 = (int *)(v4 + 1);
                     if (_InterlockedDecrement((long *)&*v1) == 0) {
@@ -124,7 +124,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *a1)
+void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *arkFunction)
 {
     int *v1;
     uint32_t v3;
@@ -135,10 +135,10 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *a1)
 
     v6 = *(uint64_t **)(self + 0x28);
     if (v6 != (uint64_t *)0x0) {
-        v4 = *(uint64_t **)a1;
+        v4 = *(uint64_t **)arkFunction;
         if (v6 != v4) {
             _InterlockedIncrement((long *)&*(int *)(v6 + 1));
-            *(uint64_t **)a1 = v6;
+            *(uint64_t **)arkFunction = v6;
             if (v4 != (uint64_t *)0x0) {
                 v1 = (int *)(v4 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
@@ -170,12 +170,12 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *a1)
             else {
                 v6 = (uint64_t *)0x0;
             }
-            v4 = *(uint64_t **)a1;
+            v4 = *(uint64_t **)arkFunction;
             if (v6 != v4) {
                 if (v6 != (uint64_t *)0x0) {
                     _InterlockedIncrement((long *)&*(int *)(v6 + 1));
                 }
-                *(uint64_t **)a1 = v6;
+                *(uint64_t **)arkFunction = v6;
                 if (v4 != (uint64_t *)0x0) {
                     v1 = (int *)(v4 + 1);
                     if (_InterlockedDecrement((long *)&*v1) == 0) {

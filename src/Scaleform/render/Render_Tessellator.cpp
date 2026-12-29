@@ -14,86 +14,86 @@
 
 // @f4 0x14236eef0
 namespace ns_Scaleform_Render_TessBaseLineIterator_ctor_PendingEndType {
-int64_t * Scaleform_Render_TessBaseLineIterator_ctor_PendingEndType(int64_t *argument1,int64_t argument2,int64_t argument3,int64_t argument4)
+int64_t * Scaleform_Render_TessBaseLineIterator_ctor_PendingEndType(int64_t *self,int64_t e,int64_t bl,int64_t scanLeft)
 
 {
 
   uint32_t value1;
 
-  *argument1 = argument2;
+  *self = e;
 
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument3 + 0x10);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(bl + 0x10);
 
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)(argument3 + 0x14);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)(bl + 0x14);
 
-  value1 = *(uint32_t *)(argument3 + 0xc);
+  value1 = *(uint32_t *)(bl + 0xc);
 
-  argument1[3] = argument4;
+  self[3] = scanLeft;
 
-  *(uint32_t *)(argument1 + 2) = value1;
+  *(uint32_t *)(self + 2) = value1;
 
-  *(uint32_t *)(argument1 + 4) = *(uint32_t *)(argument3 + 8);
+  *(uint32_t *)(self + 4) = *(uint32_t *)(bl + 8);
 
-  *(uint32_t *)((int64_t)argument1 + 0x24) =
+  *(uint32_t *)((int64_t)self + 0x24) =
 
        *(uint32_t *)
 
         (*(int64_t *)
 
-          (*(int64_t *)(argument2 + 0x20) + (uint64_t)(*(uint32_t *)(argument3 + 0x10) >> 4) * 8) +
+          (*(int64_t *)(e + 0x20) + (uint64_t)(*(uint32_t *)(bl + 0x10) >> 4) * 8) +
 
-        (uint64_t)(*(uint32_t *)(argument3 + 0x10) & 0xf) * 0x10);
+        (uint64_t)(*(uint32_t *)(bl + 0x10) & 0xf) * 0x10);
 
-  value1 = *(uint32_t *)(argument3 + 4);
+  value1 = *(uint32_t *)(bl + 4);
 
-  *(uint8_t *)((int64_t)argument1 + 0x2c) = 1;
+  *(uint8_t *)((int64_t)self + 0x2c) = 1;
 
-  *(uint32_t *)(argument1 + 5) = value1;
+  *(uint32_t *)(self + 5) = value1;
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_Scaleform_Render_TessBaseLineIterator_ctor_PendingEndType
 
 // @f4 0x14236ef60
 namespace ns_Scaleform_Render_TessBaseLineIterator_ctor_ScanChainType {
-int64_t * Scaleform_Render_TessBaseLineIterator_ctor_ScanChainType(int64_t *argument1,int64_t argument2,int64_t argument3,int64_t argument4)
+int64_t * Scaleform_Render_TessBaseLineIterator_ctor_ScanChainType(int64_t *self,int64_t e,int64_t bl,int64_t scanLeft)
 
 {
 
   uint32_t value1;
 
-  *argument1 = argument2;
+  *self = e;
 
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument3 + 0x10);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(bl + 0x10);
 
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)(argument3 + 0x14);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)(bl + 0x14);
 
-  value1 = *(uint32_t *)(argument3 + 0xc);
+  value1 = *(uint32_t *)(bl + 0xc);
 
-  argument1[3] = argument4;
+  self[3] = scanLeft;
 
-  *(uint32_t *)(argument1 + 2) = value1;
+  *(uint32_t *)(self + 2) = value1;
 
-  *(uint32_t *)(argument1 + 4) = *(uint32_t *)(argument3 + 8);
+  *(uint32_t *)(self + 4) = *(uint32_t *)(bl + 8);
 
-  *(uint32_t *)((int64_t)argument1 + 0x24) =
+  *(uint32_t *)((int64_t)self + 0x24) =
 
        *(uint32_t *)
 
         (*(int64_t *)
 
-          (*(int64_t *)(argument2 + 0x20) + (uint64_t)(*(uint32_t *)(argument3 + 0x10) >> 4) * 8) + 0x10 +
+          (*(int64_t *)(e + 0x20) + (uint64_t)(*(uint32_t *)(bl + 0x10) >> 4) * 8) + 0x10 +
 
-        (uint64_t)(*(uint32_t *)(argument3 + 0x10) & 0xf) * 0x18);
+        (uint64_t)(*(uint32_t *)(bl + 0x10) & 0xf) * 0x18);
 
-  value1 = *(uint32_t *)(argument3 + 4);
+  value1 = *(uint32_t *)(bl + 4);
 
-  *(uint8_t *)((int64_t)argument1 + 0x2c) = 1;
+  *(uint8_t *)((int64_t)self + 0x2c) = 1;
 
-  *(uint32_t *)(argument1 + 5) = value1;
+  *(uint32_t *)(self + 5) = value1;
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_Scaleform_Render_TessBaseLineIterator_ctor_ScanChainType
@@ -193,14 +193,14 @@ namespace Scaleform
 namespace ns_Scaleform_Render_Math2D_LinePointDistance_TessVertex {
 uint64_t Scaleform_Render_Math2D_LinePointDistance_float(float, float, float, float, float, float);
 
-void Scaleform_Render_Math2D_LinePointDistance_TessVertex(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_Render_Math2D_LinePointDistance_TessVertex(uint64_t v1, uint64_t v2, uint64_t v)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg3 + 0x4);
-    const float value2 = *reinterpret_cast<const float*>(arg3);
-    const float value3 = *reinterpret_cast<const float*>(arg2 + 0x4);
-    const float value4 = *reinterpret_cast<const float*>(arg2);
-    const float value5 = *reinterpret_cast<const float*>(arg1);
-    const float value6 = *reinterpret_cast<const float*>(arg1 + 0x4);
+    const float value1 = *reinterpret_cast<const float*>(v + 0x4);
+    const float value2 = *reinterpret_cast<const float*>(v);
+    const float value3 = *reinterpret_cast<const float*>(v2 + 0x4);
+    const float value4 = *reinterpret_cast<const float*>(v2);
+    const float value5 = *reinterpret_cast<const float*>(v1);
+    const float value6 = *reinterpret_cast<const float*>(v1 + 0x4);
     Scaleform_Render_Math2D_LinePointDistance_float(value5, value6, value4, value3, value2, value1);
     return;
 }
@@ -2133,11 +2133,11 @@ uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount_Table::Scaleform_Rend
 
 // @f4 0x1423731f0
 namespace ns_Scaleform_Render_Tessellator_GetMeshVertexCount {
-uint32_t Scaleform_Render_Tessellator_GetMeshVertexCount(uint64_t arg1, uint64_t arg2)
+uint32_t Scaleform_Render_Tessellator_GetMeshVertexCount(uint64_t self, uint64_t meshIdx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x378);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) >> 4) * 8));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(arg2) & 15)) * 0x1c) + 0x18);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x378);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(meshIdx)) >> 4) * 8));
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(meshIdx) & 15)) * 0x1c) + 0x18);
     return value3;
 }
 }   // namespace ns_Scaleform_Render_Tessellator_GetMeshVertexCount
@@ -2522,7 +2522,7 @@ namespace Scaleform
             ArrayPaged<SrcVertexType, 4, 16> SrcVertices;
         };
 
-        void Tessellator::GetSrcBounds(float* x1, float* y1, float* x2, float* y2) const
+        void Tessellator::GetSrcBounds(float* self, float* y1, float* x2, float* y2) const
         {
             // start from an empty box and grow it around every source vertex
             float lowX = 1e30f;
@@ -2541,7 +2541,7 @@ namespace Scaleform
                 if (v.y > highY)
                     highY = v.y;
             }
-            *x1 = lowX;
+            *self = lowX;
             *y1 = lowY;
             *x2 = highX;
             *y2 = highY;
@@ -2732,9 +2732,9 @@ bool Scaleform::Render::Math2D::Intersection(float ax, float ay, float bx, float
 namespace ns_Scaleform_Render_Math2D_LinePointDistance_float {
 extern "C" float sqrtf_2(float x);
 
-extern "C" float Scaleform_Render_Math2D_LinePointDistance_float(float x0, float y0, float x1, float y1, float px, float py)
+extern "C" float Scaleform_Render_Math2D_LinePointDistance_float(float x0, float y0, float x2, float y1, float px, float py)
 {
-    float dx = x1 - x0;
+    float dx = x2 - x0;
     float dy = y1 - y0;
     float len = sqrtf_2(dy * dy + dx * dx);
     if (len == 0.0f) {
@@ -2742,7 +2742,7 @@ extern "C" float Scaleform_Render_Math2D_LinePointDistance_float(float x0, float
         float ey = py - y0;
         return sqrtf_2(ey * ey + ex * ex);
     }
-    float nx = px - x1;
+    float nx = px - x2;
     float ny = py - y1;
     return (nx * dy - ny * dx) / len;
 }
@@ -4883,14 +4883,14 @@ public:
     ArrayPaged<TessVertex, 4, 16> MeshVertices;     // 318
 };
 
-unsigned Tessellator::addEventVertex(const SrcVertexType& v1)
+unsigned Tessellator::addEventVertex(const SrcVertexType& self)
 {
-    float x = v1.x;
+    float x = self.x;
     if (x > LastX) {
         LastX = x;
         TessVertex v;
         v.x = x;
-        v.y = v1.y;
+        v.y = self.y;
         v.Idx[0] = v.Idx[1] = 0xFFFF;
         v.Styles[0] = v.Styles[1] = 0xFFFF;
         v.Flags = 2;
@@ -5895,7 +5895,7 @@ private:
 };
 
 //-----------------------------------------------------------------------
-void Tessellator::addTriangleAA(MonoVertexType* v1,
+void Tessellator::addTriangleAA(MonoVertexType* self,
                                 MonoVertexType* v2,
                                 MonoVertexType* v3,
                                 CoordType cp)
@@ -5906,10 +5906,10 @@ void Tessellator::addTriangleAA(MonoVertexType* v1,
     TriangleType tri;
     if (EdgeAAFlag)
     {
-        const TessVertex& refV1 = MeshVertices[verIdx(v1->srcVer)];
+        const TessVertex& refV1 = MeshVertices[verIdx(self->srcVer)];
         const TessVertex& refV2 = MeshVertices[verIdx(v2->srcVer)];
         const TessVertex& refV3 = MeshVertices[verIdx(v3->srcVer)];
-        TessVertex* aaV1 = &MeshVertices[verIdx(v1->aaVer)];
+        TessVertex* aaV1 = &MeshVertices[verIdx(self->aaVer)];
         TessVertex* aaV2 = &MeshVertices[verIdx(v2->aaVer)];
         TessVertex* aaV3 = &MeshVertices[verIdx(v3->aaVer)];
 
@@ -5925,13 +5925,13 @@ void Tessellator::addTriangleAA(MonoVertexType* v1,
         if (Math2D::CrossProduct(refV1, refV2, *aaV3) >= 0)
             moveVertexAA(refV3, aaV3, refV1, refV2);
 
-        tri.d.m.v1 = v1;
+        tri.d.m.v1 = self;
         tri.d.m.v2 = v2;
         tri.d.m.v3 = v3;
     }
     else
     {
-        tri.d.t.v1 = emitVertex(MeshIdx, verIdx(v1->srcVer), MonoStyle, FactorOneFlag);
+        tri.d.t.v1 = emitVertex(MeshIdx, verIdx(self->srcVer), MonoStyle, FactorOneFlag);
         tri.d.t.v2 = emitVertex(MeshIdx, verIdx(v2->srcVer), MonoStyle, FactorOneFlag);
         tri.d.t.v3 = emitVertex(MeshIdx, verIdx(v3->srcVer), MonoStyle, FactorOneFlag);
     }
@@ -7125,10 +7125,10 @@ bool Scaleform_Render_Tessellator_cmpMonoChains(const PositionedItem* first, con
 
 // @f4 0x142377490
 namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges {
-bool Scaleform_Render_Tessellator_cmpOuterEdges(uint64_t arg1, uint64_t arg2)
+bool Scaleform_Render_Tessellator_cmpOuterEdges(uint64_t a, uint64_t b)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(a);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(b);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     if (value3 != value4) {
@@ -7168,9 +7168,9 @@ extern "C" {
     bool Scaleform_Render_Tessellator_cmpStrokerNode1(uint32_t* param_rcx, uint32_t param_rdx);
 }
 
-extern "C" bool Scaleform_Render_Tessellator_cmpStrokerNode1(uint32_t* param_rcx, uint32_t param_rdx) {
-    uint32_t val_rcx = *param_rcx & 0x0FFFFFFF;
-    uint32_t val_rdx = param_rdx & 0x0FFFFFFF;
+extern "C" bool Scaleform_Render_Tessellator_cmpStrokerNode1(uint32_t* e, uint32_t node) {
+    uint32_t val_rcx = *e & 0x0FFFFFFF;
+    uint32_t val_rdx = node & 0x0FFFFFFF;
 
     return val_rcx < val_rdx;
 }
@@ -9218,10 +9218,10 @@ unsigned Tessellator::countFanEdges(MonotoneType* m)
 
     while(nextVer)
     {
-        unsigned v1 = verIdx(prevVer->srcVer);
-        unsigned v2 = verIdx(thisVer->srcVer);
-        unsigned v3 = verIdx(nextVer->srcVer);
-        if (v1 != v2 && v2 != v3 && v3 != v1)
+        unsigned srcVer2 = verIdx(prevVer->srcVer);
+        unsigned srcVer3 = verIdx(thisVer->srcVer);
+        unsigned srcVer4 = verIdx(nextVer->srcVer);
+        if (srcVer2 != srcVer3 && srcVer3 != srcVer4 && srcVer4 != srcVer2)
         {
             m->start = prevVer;
             break;
@@ -10698,10 +10698,10 @@ void Tessellator::emitTriangles()
             Alg::Swap(e1, e2);
             Alg::Swap(s1, s2);
         }
-        MonoVertexType* v1 = e1->cntVer;
-        MonoVertexType* v2 = e1->rayVer;
-        MonoVertexType* v3 = e2->cntVer;
-        MonoVertexType* v4 = e2->rayVer;
+        MonoVertexType* cntVer2 = e1->cntVer;
+        MonoVertexType* rayVer2 = e1->rayVer;
+        MonoVertexType* cntVer3 = e2->cntVer;
+        MonoVertexType* rayVer3 = e2->rayVer;
         unsigned s3 = s1;
         unsigned f3 = 0;
         if (TessStyleIsComplex(mesh.Flags1 ^ mesh.Flags2))
@@ -10709,17 +10709,17 @@ void Tessellator::emitTriangles()
             s3 = s2;
             f3 = TessStyleUseColor2;
         }
-        v1->aaVer = emitVertex(meshIdx, v1->aaVer, s1, s3, TessStyleOpaque | TessStyleFactorOne | f3);
-        v2->aaVer = emitVertex(meshIdx, v2->aaVer, s1, s3, TessStyleOpaque | TessStyleFactorOne | f3);
-        v3->aaVer = emitVertex(meshIdx, v3->aaVer, s2, TessStyleOpaque);
-        v4->aaVer = emitVertex(meshIdx, v4->aaVer, s2, TessStyleOpaque);
-        tri.d.t.v1 = verIdx(v1->aaVer);
-        tri.d.t.v2 = verIdx(v2->aaVer);
-        tri.d.t.v3 = verIdx(v3->aaVer);
+        cntVer2->aaVer = emitVertex(meshIdx, cntVer2->aaVer, s1, s3, TessStyleOpaque | TessStyleFactorOne | f3);
+        rayVer2->aaVer = emitVertex(meshIdx, rayVer2->aaVer, s1, s3, TessStyleOpaque | TessStyleFactorOne | f3);
+        cntVer3->aaVer = emitVertex(meshIdx, cntVer3->aaVer, s2, TessStyleOpaque);
+        rayVer3->aaVer = emitVertex(meshIdx, rayVer3->aaVer, s2, TessStyleOpaque);
+        tri.d.t.v1 = verIdx(cntVer2->aaVer);
+        tri.d.t.v2 = verIdx(rayVer2->aaVer);
+        tri.d.t.v3 = verIdx(cntVer3->aaVer);
         MeshTriangles.PushBack(meshIdx, tri);
-        tri.d.t.v1 = verIdx(v4->aaVer);
-        tri.d.t.v2 = verIdx(v3->aaVer);
-        tri.d.t.v3 = verIdx(v2->aaVer);
+        tri.d.t.v1 = verIdx(rayVer3->aaVer);
+        tri.d.t.v2 = verIdx(cntVer3->aaVer);
+        tri.d.t.v3 = verIdx(rayVer2->aaVer);
         MeshTriangles.PushBack(meshIdx, tri);
     }
     Alg::QuickSort(OuterEdges, cmpOuterEdges);
@@ -13788,53 +13788,53 @@ void Tessellator::processStrokerEdges()
 
 // @f4 0x142380f70
 namespace ns_Scaleform_Render_Tessellator_removeLastMonoVertex {
-void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t arg1, uint64_t arg2)
+void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(m + 0x8);
     if (!(value1 == 0xffffffffu)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x2f8);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2f8);
         if (!(value1 != (value2 - 1))) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2f8);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
             if (!(value3 == 0)) {
-                *reinterpret_cast<uint64_t*>(arg1 + 0x2f8) = (value3 - 1);
-                const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-                const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-                *reinterpret_cast<uint32_t*>(arg2 + 0x10) = 0xffffffffu;
-                *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
-                *reinterpret_cast<uint32_t*>(arg2 + 0xc) = value6;
+                *reinterpret_cast<uint64_t*>(self + 0x2f8) = (value3 - 1);
+                const uint32_t value5 = *reinterpret_cast<const uint32_t*>(m + 0xc);
+                const uint32_t value6 = *reinterpret_cast<const uint32_t*>(m + 0x10);
+                *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
+                *reinterpret_cast<uint32_t*>(m + 0x8) = value5;
+                *reinterpret_cast<uint32_t*>(m + 0xc) = value6;
                 if (!(value5 != 0xffffffffu)) {
-                    *reinterpret_cast<uint64_t*>(arg2) = 0;
+                    *reinterpret_cast<uint64_t*>(m) = 0;
                     return;
                 }
-                const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x310);
+                const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x310);
                 const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + ((static_cast<uint64_t>(value5) >> 4) * 8));
                 *reinterpret_cast<uint64_t*>(value11 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value5)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value5)) & 15))) * 8) + 0x8) = 0;
                 return;
             }
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-            *reinterpret_cast<uint32_t*>(arg2 + 0x10) = 0xffffffffu;
-            *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value4;
-            *reinterpret_cast<uint32_t*>(arg2 + 0xc) = value5;
+            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(m + 0xc);
+            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(m + 0x10);
+            *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
+            *reinterpret_cast<uint32_t*>(m + 0x8) = value4;
+            *reinterpret_cast<uint32_t*>(m + 0xc) = value5;
             if (!(value4 != 0xffffffffu)) {
-                *reinterpret_cast<uint64_t*>(arg2) = 0;
+                *reinterpret_cast<uint64_t*>(m) = 0;
                 return;
             }
-            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x310);
+            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x310);
             const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9 + ((static_cast<uint64_t>(value4) >> 4) * 8));
             *reinterpret_cast<uint64_t*>(value10 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value4)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value4)) & 15))) * 8) + 0x8) = 0;
             return;
         }
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-        *reinterpret_cast<uint32_t*>(arg2 + 0x10) = 0xffffffffu;
-        *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-        *reinterpret_cast<uint32_t*>(arg2 + 0xc) = value4;
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(m + 0xc);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(m + 0x10);
+        *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
+        *reinterpret_cast<uint32_t*>(m + 0x8) = value3;
+        *reinterpret_cast<uint32_t*>(m + 0xc) = value4;
         if (!(value3 != 0xffffffffu)) {
-            *reinterpret_cast<uint64_t*>(arg2) = 0;
+            *reinterpret_cast<uint64_t*>(m) = 0;
             return;
         }
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x310);
+        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x310);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + ((static_cast<uint64_t>(value3) >> 4) * 8));
         *reinterpret_cast<uint64_t*>(value9 + ((static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15)) + static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(value3)) & 15))) * 8) + 0x8) = 0;
         return;
@@ -13847,35 +13847,35 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t arg1, uint64_t a
 namespace ns_Scaleform_Render_Tessellator_replaceMonotone_PendingEndType {
 uint64_t Scaleform_Render_Tessellator_startMonotone(uint64_t, uint32_t);
 
-void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t argument1,int64_t argument2,int argument3)
+void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,int64_t pe,int style)
 
 {
   uint64_t *value1;
-  uint64_t value2;
+  uint64_t startMonotone;
   uint64_t *destination3;
   int64_t *destination4;
 
-  if (argument3 != 0) {
-    destination4 = *(int64_t **)(argument2 + 8);
+  if (style != 0) {
+    destination4 = *(int64_t **)(pe + 8);
     if (destination4 == (int64_t *)0x0) {
-      value2 = Scaleform_Render_Tessellator_startMonotone((uint64_t)(argument1),(uint32_t)(argument3));
-      *(uint64_t *)(argument2 + 8) = value2;
+      startMonotone = Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style));
+      *(uint64_t *)(pe + 8) = startMonotone;
       return;
     }
-    if ((*(int *)((int64_t)destination4 + 0x14) != argument3) && (*destination4 != 0)) {
-      destination3 = (uint64_t *)Scaleform_Render_Tessellator_startMonotone((uint64_t)(argument1),(uint32_t)(argument3));
-      value1 = *(uint64_t **)(argument2 + 8);
+    if ((*(int *)((int64_t)destination4 + 0x14) != style) && (*destination4 != 0)) {
+      destination3 = (uint64_t *)Scaleform_Render_Tessellator_startMonotone((uint64_t)(self),(uint32_t)(style));
+      value1 = *(uint64_t **)(pe + 8);
       *destination3 = *value1;
       destination3[1] = value1[1];
       destination3[2] = value1[2];
       destination3[3] = value1[3];
-      destination4 = *(int64_t **)(argument2 + 8);
+      destination4 = *(int64_t **)(pe + 8);
       *destination4 = 0;
       destination4[1] = -1;
       *(uint32_t *)(destination4 + 2) = 0xffffffff;
       destination4[3] = 0;
     }
-    *(int *)((int64_t)destination4 + 0x14) = argument3;
+    *(int *)((int64_t)destination4 + 0x14) = style;
   }
   return;
 }

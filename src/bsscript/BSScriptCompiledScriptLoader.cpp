@@ -167,7 +167,7 @@ char __fastcall BSScript_CompiledScriptLoader_ReadDocString(char* a_this, BSFixe
         return BSScript_Internal_ReadableStringTable_ReadString(&((BSScript_CompiledScriptLoader*)a_this)->StringTable, ((BSScript_CompiledScriptLoader*)a_this)->pScriptStore, a_arString);
     }
 
-    unsigned char v5 = BSScript_Internal_ReadableStringTable_SkipString(&((BSScript_CompiledScriptLoader*)a_this)->StringTable, ((BSScript_CompiledScriptLoader*)a_this)->pScriptStore);
+    unsigned char pScriptStore2 = BSScript_Internal_ReadableStringTable_SkipString(&((BSScript_CompiledScriptLoader*)a_this)->StringTable, ((BSScript_CompiledScriptLoader*)a_this)->pScriptStore);
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -177,7 +177,7 @@ char __fastcall BSScript_CompiledScriptLoader_ReadDocString(char* a_this, BSFixe
     }
 
     BSFixedString_operator_assign(a_arString, (BSFixedString*)BSFixedString_QEmptyString_empty);
-    return v5;
+    return pScriptStore2;
 }
 }   // namespace ns_BSScript_CompiledScriptLoader_ReadDocString
 
@@ -357,19 +357,19 @@ uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call(uint64_t *argument1,uint64_t argument2)
+void BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call(uint64_t *self,uint64_t arsWarning)
 
 {
-  uint64_t value1;
-  uint64_t value2;
-  uint64_t value3;
+  uint64_t string;
+  uint64_t string2;
+  uint64_t string3;
   uint8_t value4 [1024];
 
-  value1 = BSFixedString_QString((uint64_t)(argument1[1]));
-  value2 = BSFixedString_QString((uint64_t)(argument1[1] + 8));
-  value3 = BSFixedString_QString((uint64_t)(*argument1));
-  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Warning_Property_s_in_group_info_s_appea),(uint64_t)(value3),(uint64_t)(value2),(uint64_t)(value1));
-  BSFixedString_operator_shl((uint64_t)(argument2),(uint64_t)(value4));
+  string = BSFixedString_QString((uint64_t)(self[1]));
+  string2 = BSFixedString_QString((uint64_t)(self[1] + 8));
+  string3 = BSFixedString_QString((uint64_t)(*self));
+  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Warning_Property_s_in_group_info_s_appea),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(value4));
   return;
 }
 }   // namespace ns_BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call
@@ -1346,11 +1346,11 @@ struct Elem {
     void* unk10;
 };
 
-extern "C" void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Function_BSContainer(Cls* self, void* a2, uint8_t a3)
+extern "C" void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Function_BSContainer(Cls* self, void* aFunctor, uint8_t abFreeMemory)
 {
     Elem* rbx = static_cast<Elem*>(self->unk20);
     uint32_t r14d = 0;
-    uint8_t r15b = a3;
+    uint8_t r15b = abFreeMemory;
     if (rbx != nullptr) {
         uint32_t edi = self->unk04;
         if (edi != 0) {
@@ -1393,13 +1393,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_28(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_28(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1416,13 +1416,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_34(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_34(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1439,13 +1439,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_35(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_35(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1462,13 +1462,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_37_BSScriptCompiledScriptLoader(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_37_BSScriptCompiledScriptLoader(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1485,13 +1485,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_38(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_38(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1508,13 +1508,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_39(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_39(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1531,13 +1531,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_40(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_40(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1595,13 +1595,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_42(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_42(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1618,13 +1618,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_43(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_43(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1641,13 +1641,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_44_BSScriptCompiledScriptLoader(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_44_BSScriptCompiledScriptLoader(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1664,13 +1664,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_45_BSScriptCompiledScriptLoader(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_45_BSScriptCompiledScriptLoader(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1687,13 +1687,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_46(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_46(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1710,13 +1710,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_47(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_47(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1733,13 +1733,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_48(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_48(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1756,13 +1756,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_49(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_49(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1779,13 +1779,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_51(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_51(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1802,13 +1802,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_52_BSScriptCompiledScriptLoader(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_52_BSScriptCompiledScriptLoader(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1825,13 +1825,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_53_BSScriptCompiledScriptLoader(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_53_BSScriptCompiledScriptLoader(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1848,13 +1848,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_55_BSScriptCompiledScriptLoader(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_55_BSScriptCompiledScriptLoader(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1871,13 +1871,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_56_BSScriptCompiledScriptLoader(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_56_BSScriptCompiledScriptLoader(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1894,13 +1894,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_57_BSScriptCompiledScriptLoader(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_57_BSScriptCompiledScriptLoader(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1917,13 +1917,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_59(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_59(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -1940,13 +1940,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_char_71(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_char_71(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2008,13 +2008,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_17f62e19(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_17f62e19(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_17f62e19_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2031,13 +2031,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_23f83189(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_23f83189(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_23f83189_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2054,13 +2054,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_2581fa4f(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_2581fa4f(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_2581fa4f_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2106,13 +2106,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_48fabceb(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_48fabceb(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2129,13 +2129,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_495adafd(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_495adafd(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2152,13 +2152,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_4d2c9b90(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_4d2c9b90(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_4d2c9b90_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2175,13 +2175,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_53122849(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_53122849(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_53122849_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2198,13 +2198,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_67b458e3(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_67b458e3(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_67b458e3_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2221,13 +2221,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_6d057e03(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_6d057e03(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_6d057e03_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2244,13 +2244,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_6d40ed7e(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_6d40ed7e(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_6d40ed7e_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2267,13 +2267,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_71bc88c4(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_71bc88c4(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_71bc88c4_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2290,13 +2290,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_73eb13ee(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_73eb13ee(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_73eb13ee_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2324,15 +2324,15 @@ struct FunB {
     char bytes[0x10];
 };
 
-void BSScript_ErrorLogger_PostError_lambda_7ebb8ff6(void* p1, void* p2, void* p3, uint32_t p4)
+void BSScript_ErrorLogger_PostError_lambda_7ebb8ff6(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity)
 {
     FunA a;
-    BSScript_ICachedErrorMessage_ctor(&a, p2);
-    a.cap = p2;
+    BSScript_ICachedErrorMessage_ctor(&a, aFunctorOrString);
+    a.cap = aFunctorOrString;
     a.vtbl = &BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_vftable;
     FunB b;
     BSFixedString_ctor(&b);
-    BSScript_ErrorLogger_PostCachedError_char(p1, &a, p3, p4);
+    BSScript_ErrorLogger_PostCachedError_char(self, &a, apFilename, aSeverity);
     BSFixedString_dtor(&b);
     BSScript_ICachedErrorMessage_dtor(&a);
 }
@@ -2349,13 +2349,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_8e0f4ac9(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_8e0f4ac9(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_8e0f4ac9_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2372,13 +2372,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_ad73c806(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_ad73c806(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_ad73c806_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2395,13 +2395,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_b541d196(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_b541d196(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_b541d196_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2418,13 +2418,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_c5582e3d(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_c5582e3d(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_c5582e3d_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2441,13 +2441,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_c7ee88db(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_c7ee88db(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_c7ee88db_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2493,13 +2493,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_eb086da3(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_eb086da3(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_eb086da3_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2516,13 +2516,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_eca80361(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_eca80361(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_eca80361_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }
@@ -2539,13 +2539,13 @@ void BSFixedString_dtor(void* ptr);
 void BSScript_ICachedErrorMessage_dtor(void* ptr);
 }
 
-void BSScript_ErrorLogger_PostError_lambda_f393b1d3(void* self, void* arg1, void* arg2, uint32_t arg3) {
+void BSScript_ErrorLogger_PostError_lambda_f393b1d3(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSeverity) {
     void* tmp[4];
     BSScript_ICachedErrorMessage_ctor(tmp);
-    tmp[1] = arg1;
+    tmp[1] = aFunctorOrString;
     tmp[0] = BSScript_Internal_CachedErrorMessageImpl_lambda_f393b1d3_vftable;
     BSFixedString_ctor(tmp + 2);
-    BSScript_ErrorLogger_PostCachedError_char(self, tmp, arg2, arg3);
+    BSScript_ErrorLogger_PostCachedError_char(self, tmp, apFilename, aSeverity);
     BSFixedString_dtor(tmp + 2);
     BSScript_ICachedErrorMessage_dtor(tmp);
 }

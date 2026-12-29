@@ -216,20 +216,20 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSMod_Template_Item_SetName(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->u28;
+	unsigned __int64 u282 = apThis->u28;
 	apThis->u34 = 0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u282, false);
 	apThis->u28 = 0;
-	unsigned char v1 = apArg1->u28;
-	if ((unsigned char)v1)
+	unsigned char u283 = apArg1->u28;
+	if ((unsigned char)u283)
 	{
-	apThis->u34 = (unsigned char)v1;
-	unsigned __int64 v2 = apArg1->u18;
-	apThis->u28 = v2;
+	apThis->u34 = (unsigned char)u283;
+	unsigned __int64 u182 = apArg1->u18;
+	apThis->u28 = u182;
 	apArg1->u18 = 0;
 	apArg1->u28 = 0;
 	}

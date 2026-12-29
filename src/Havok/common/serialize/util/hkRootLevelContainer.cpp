@@ -76,36 +76,36 @@ void * hkRootLevelContainer::findObjectByType(char const * typeName, void const 
     char *v3;
     int64_t v4;
     int v5;
-    int64_t v6;
+    int64_t index;
 
     v5 = 0;
-    v6 = 0;
+    index = 0;
     do {
         if ((a2 == (uint8_t *)0x0) || (v5 >= *(int *)(self + 8))) break;
         v5 = v5 + 1;
-        v4 = *(int64_t *)self + v6;
-        v6 = v6 + 0x18;
+        v4 = *(int64_t *)self + index;
+        index = index + 0x18;
     } while (*(uint8_t **)(v4 + 0x10) != a2);
     for (; v5 < *(int *)(self + 8); v5 = v5 + 1) {
-        v6 = (int64_t)v5 * 0x18;
+        index = (int64_t)v5 * 0x18;
         v4 = *(int64_t *)self;
-        v2 = hkRefVariant_getClass((uint8_t *)(v4 + 0x10 + v6));
+        v2 = hkRefVariant_getClass((uint8_t *)(v4 + 0x10 + index));
         if (v2 != (uint8_t *)0x0) {
-            v2 = hkRefVariant_getClass((uint8_t *)(v4 + 0x10 + v6));
+            v2 = hkRefVariant_getClass((uint8_t *)(v4 + 0x10 + index));
             v3 = ((char *)(((hkClass *)(v2))->getName()));
         }
         else {
-            v3 = (char *)(*(uint64_t *)(v4 + 8 + v6) & 0xfffffffffffffffe);
+            v3 = (char *)(*(uint64_t *)(v4 + 8 + index) & 0xfffffffffffffffe);
         }
         if (v3 != (char *)0x0) {
             v4 = *(int64_t *)self;
-            v2 = hkRefVariant_getClass((uint8_t *)(v4 + 0x10 + v6));
+            v2 = hkRefVariant_getClass((uint8_t *)(v4 + 0x10 + index));
             if (v2 != (uint8_t *)0x0) {
-                v2 = hkRefVariant_getClass((uint8_t *)(v4 + 0x10 + v6));
+                v2 = hkRefVariant_getClass((uint8_t *)(v4 + 0x10 + index));
                 v3 = ((char *)(((hkClass *)(v2))->getName()));
             }
             else {
-                v3 = (char *)(*(uint64_t *)(v4 + 8 + v6) & 0xfffffffffffffffe);
+                v3 = (char *)(*(uint64_t *)(v4 + 8 + index) & 0xfffffffffffffffe);
             }
             v1 = hkString::strCmp((char const *)(a1), (char const *)(v3));
             if (v1 == 0) {
@@ -184,14 +184,14 @@ namespace ns_hasRootLevelContainer {
 extern uint64_t hkClass_getName(uint64_t);
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
-bool hasRootLevelContainer(int64_t argument1)
+bool hasRootLevelContainer(int64_t top)
 {
-  uint64_t value1;
-  int value2;
+  uint64_t name;
+  int strCmp;
 
-  value1 = hkClass_getName((uint64_t)(*(uint64_t *)(argument1 + 8)));
-  value2 = (int)hkString_strCmp((uint64_t)(value1), (uint64_t)("hkRootLevelContainer"));
-  return value2 == 0;
+  name = hkClass_getName((uint64_t)(*(uint64_t *)(top + 8)));
+  strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)("hkRootLevelContainer"));
+  return strCmp == 0;
 }
 }   // namespace ns_hasRootLevelContainer
 

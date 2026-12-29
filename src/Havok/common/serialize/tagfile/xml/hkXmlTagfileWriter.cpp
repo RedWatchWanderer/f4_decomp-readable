@@ -567,23 +567,23 @@ template void hkArrayBase<hkDataClass_MemberInfo>::_setSize(hkMemoryAllocator& a
 
 // @f4 0x1417f2980
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_clear {
-void hkMapBase_hkDataObject_Handle_int_HandleOps_clear(int64_t *argument1)
+void hkMapBase_hkDataObject_Handle_int_HandleOps_clear(int64_t *self)
 {
   int value1;
-  int64_t value2;
+  int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)argument1 + 0xc) + 1;
+  value1 = *(int *)((int64_t)self + 0xc) + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
-    value2 = 0;
+    index = 0;
     do {
-      *(uint64_t *)(value2 + *argument1) = 0xffffffffffffffff;
+      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
       value3 = value3 + -1;
-      value2 = value2 + 0x18;
+      index = index + 0x18;
     } while (value3 != 0);
   }
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
+  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_clear

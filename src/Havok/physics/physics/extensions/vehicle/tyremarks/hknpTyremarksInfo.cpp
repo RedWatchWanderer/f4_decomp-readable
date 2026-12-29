@@ -134,10 +134,10 @@ void hknpTyremarksWheel::setNumPoints(int num_points)
         hknpTyremarkPoint* dest = arr->data + arr->size;
         if (dest != nullptr)
         {
-            __m128 v0 = tyrePoint.data0;
-            __m128 v1 = tyrePoint.data1;
-            _mm_store_ps(reinterpret_cast<float*>(dest), v0);
-            _mm_store_ps(reinterpret_cast<float*>(dest) + 4, v1);
+            __m128 data02 = tyrePoint.data0;
+            __m128 data12 = tyrePoint.data1;
+            _mm_store_ps(reinterpret_cast<float*>(dest), data02);
+            _mm_store_ps(reinterpret_cast<float*>(dest) + 4, data12);
         }
 
         ++arr->size;

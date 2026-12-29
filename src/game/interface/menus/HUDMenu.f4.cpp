@@ -32,6 +32,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "shared/BSGFxDisplayObject.h"
+#include "fields/HUDLocationText.h"
 
 // @f4 0x141278970
 namespace ns_HUDMenu_ctor {
@@ -2823,7 +2824,7 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
     if (*(void**)(event + 0x18) == HUDCRC32_HDT_SHOW_LOCATION) {
         uint8_t* text = event + 0x28;
         BSFixedString name(BSFixedStringCS_QString(text));
-        bool matched = *(void**)(self + 0x108) == name.data;
+        bool matched = *(void* *)&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == name.data;
         if (!matched) {
             NameSet* set = (NameSet*)(self + 0x110);
             NameChunk* chunk = set->head;

@@ -2699,16 +2699,16 @@ namespace ns_CombatPathingGoalPolicyInvestigateLocation_Setup {
 uint64_t CombatCoverSearch_SetRequest(uint64_t, uint64_t);
 uint64_t CombatPathingGoalPolicyLocation_SetupGoal(uint64_t, uint64_t);
 
-void CombatPathingGoalPolicyInvestigateLocation_Setup(uint64_t arg1, uint64_t arg2)
+void CombatPathingGoalPolicyInvestigateLocation_Setup(uint64_t self, uint64_t apSearch)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x170);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    *reinterpret_cast<uint64_t*>(self) = apSearch;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apSearch + 0x170);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     CombatCoverSearch_SetRequest(value3, value2);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = apSearch;
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x170);
-    CombatPathingGoalPolicyLocation_SetupGoal(arg1 + 0x10, value7);
+    CombatPathingGoalPolicyLocation_SetupGoal(self + 0x10, value7);
     return;
 }
 }   // namespace ns_CombatPathingGoalPolicyInvestigateLocation_Setup

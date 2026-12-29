@@ -196,10 +196,10 @@ public:
 };
 uint64_t ReadInCCList();
 
-uint64_t BSGameDataSystemUtility_Initialize(uint64_t arg1)
+uint64_t BSGameDataSystemUtility_Initialize(uint64_t self)
 {
-    reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
-    reinterpret_cast<DispatchInterface_15*>(arg1)->Invoke();
+    reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    reinterpret_cast<DispatchInterface_15*>(self)->Invoke();
     return ReadInCCList();
 }
 }   // namespace ns_BSGameDataSystemUtility_Initialize
@@ -267,15 +267,15 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BSGameDataSystemUtility_DataInit(uint64_t arg1)
+void BSGameDataSystemUtility_DataInit(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x9);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x9);
     if (value1 != 0) {
         return;
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9) = 1;
-    reinterpret_cast<DispatchInterface_16*>(arg1)->Invoke();
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x9) = 1;
+    reinterpret_cast<DispatchInterface_16*>(self)->Invoke();
+    *reinterpret_cast<uint8_t*>(self + 0x9) = 0;
     return;
 }
 }   // namespace ns_BSGameDataSystemUtility_DataInit
@@ -410,23 +410,23 @@ extern uint8_t pInitialArchiveA[];
 extern uint8_t BSGameDataSystemUtility_RTTI_Type_Descriptor[];
 uint64_t BSstristr_BGSModelMaterialSwap(uint64_t, uint64_t);
 
-uint8_t BSGameDataSystemUtility_ShouldRegisterArchive(char *argument1)
+uint8_t BSGameDataSystemUtility_ShouldRegisterArchive(char *apArchiveFileName)
 
 {
 
-  int64_t value1;
+  int64_t bGSModelMaterialSwap;
 
   uint64_t *value2;
 
-  if ((argument1 != (char *)0x0) && (*argument1 != '\0')) {
+  if ((apArchiveFileName != (char *)0x0) && (*apArchiveFileName != '\0')) {
 
     value2 = (uint64_t *)reinterpret_cast<uintptr_t>(pInitialArchiveA);
 
     do {
 
-      value1 = BSstristr_BGSModelMaterialSwap((uint64_t)(argument1),(uint64_t)(*value2));
+      bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((uint64_t)(apArchiveFileName),(uint64_t)(*value2));
 
-      if (value1 != 0) {
+      if (bGSModelMaterialSwap != 0) {
 
         return 1;
 
@@ -450,10 +450,10 @@ namespace ns_BSGameDataSystemUtility_GetDLCMasterFile {
 extern unsigned char str_empty[];
 extern unsigned char pDLCMasterFileNamesA[];
 
-uint64_t BSGameDataSystemUtility_GetDLCMasterFile(uint64_t arg1)
+uint64_t BSGameDataSystemUtility_GetDLCMasterFile(uint64_t aIndex)
 {
-    if (!(static_cast<uint32_t>(arg1) >= 7)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pDLCMasterFileNamesA) + (static_cast<uint64_t>(static_cast<uint32_t>(arg1)) * 8));
+    if (!(static_cast<uint32_t>(aIndex) >= 7)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pDLCMasterFileNamesA) + (static_cast<uint64_t>(static_cast<uint32_t>(aIndex)) * 8));
         return value1;
     }
     return reinterpret_cast<uintptr_t>(str_empty);

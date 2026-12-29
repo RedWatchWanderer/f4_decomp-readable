@@ -362,20 +362,20 @@ struct Arg2 {
     Inner* ptr;
 };
 
-void BGSProcedureRange_Process(VClass* self, Arg2* arg2)
+void BGSProcedureRange_Process(VClass* self, Arg2* arContext)
 {
-    self->v9(arg2);
-    int v = arg2->ptr->field2c;
+    self->v9(arContext);
+    int v = arContext->ptr->field2c;
     if (v < 0)
         return;
     if (v > 1) {
         if (v <= 3)
-            BGSProcedureRange_ProcessLow(self, arg2);
+            BGSProcedureRange_ProcessLow(self, arContext);
     } else {
-        BGSProcedureRange_UpdateLeader(self, arg2);
-        BGSProcedureRange_UpdateStartIdlingCooldown(self, arg2);
-        if (!BGSProcedureRange_DoGuidedRanging(self, arg2))
-            BGSProcedureRange_DoDynamicRanging(self, arg2);
+        BGSProcedureRange_UpdateLeader(self, arContext);
+        BGSProcedureRange_UpdateStartIdlingCooldown(self, arContext);
+        if (!BGSProcedureRange_DoGuidedRanging(self, arContext))
+            BGSProcedureRange_DoDynamicRanging(self, arContext);
     }
 }
 }   // namespace ns_BGSProcedureRange_Process
@@ -1933,13 +1933,13 @@ namespace ns_RangeFollowerInfo_LoadGame {
 void AITimeStamp_LoadGame(void*, void*);
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
-void RangeFollowerInfo_LoadGame(int* self, void* arg2)
+void RangeFollowerInfo_LoadGame(int* self, void* apLoadGameBuffer)
 {
-    AITimeStamp_LoadGame(self, arg2);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, self + 1, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, self + 2, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, self + 3, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, self + 4, 4, 4);
+    AITimeStamp_LoadGame(self, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 1, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 2, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 3, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 4, 4, 4);
 }
 }   // namespace ns_RangeFollowerInfo_LoadGame
 
@@ -1955,13 +1955,13 @@ struct S {
     int* arr;
 };
 
-void RangeLeaderInfo_LoadGame(S* self, void* arg2)
+void RangeLeaderInfo_LoadGame(S* self, void* apLoadGameBuffer)
 {
-    AITimeStamp_LoadGame(self, arg2);
-    uint32_t n = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
+    AITimeStamp_LoadGame(self, apLoadGameBuffer);
+    uint32_t n = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_SetSize_Actor(&self->arr, n);
     for (uint32_t i = 0; i < n; i++)
-        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(arg2, &self->arr[i]);
+        BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &self->arr[i]);
 }
 }   // namespace ns_RangeLeaderInfo_LoadGame
 
@@ -2278,7 +2278,7 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_B
 void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 
-void BGSRangeFormationsSingleton_Revert(__int64 a0)
+void BGSRangeFormationsSingleton_Revert(__int64 self)
 {
     __int64 v1007;
     __int64 v1008;
@@ -2298,10 +2298,10 @@ void BGSRangeFormationsSingleton_Revert(__int64 a0)
     unsigned int v1049;
     {
         __int64 v_lh0;
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 56));
-    v1008 = (__int64)((__int64)(a0));
+    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 56));
+    v1008 = (__int64)((__int64)(self));
     if (v1007 != (__int64)0) {
-        v1009 = (unsigned int)(*(int*)((char*)((__int64)(a0)) + 28));
+        v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 28));
         if (v1009 == (unsigned int)0) goto LocalL;
         v1010 = (__int64)(v1007 + (__int64)16);
         v1011 = (unsigned int)((unsigned int)0);
@@ -2325,7 +2325,7 @@ void BGSRangeFormationsSingleton_Revert(__int64 a0)
         goto LocalL;
     }
     v1045 = (unsigned int)((unsigned int)0);
-    *(int*)((char*)((__int64)(a0)) + 28) = (int)(v1045);
+    *(int*)((char*)((__int64)(self)) + 28) = (int)(v1045);
     LocalL:;
     v1046 = (unsigned int)(*(int*)((char*)(v1008) + 28));
     v1047 = (__int64)(v1008 + (__int64)72);
@@ -2444,11 +2444,11 @@ int BGSProcedureRange_lambda_544a6126_operator_call(void* self, int* a, int* b)
 {
     int v;
     v = *a;
-    R* r1 = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
+    R* followerInfo = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
     v = *b;
-    R* r2 = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
-    uint32_t d1 = r1 ? r1->d : 0xffffffffu;
-    uint32_t d2 = r2 ? r2->d : 0xffffffffu;
+    R* followerInfo2 = BGSRangeFormationsSingleton_QFollowerInfo(BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton, &v);
+    uint32_t d1 = followerInfo ? followerInfo->d : 0xffffffffu;
+    uint32_t d2 = followerInfo2 ? followerInfo2->d : 0xffffffffu;
     int r = 0;
     if (d1 > d2) {
         r = 1;
@@ -2668,12 +2668,12 @@ namespace ns_AddUnique_BGSProcedureRangeExecState {
 extern int Find_BGSProcedureRangeExecState(void*, void*, int, void*);
 extern void BSTArray_Add_BGSProcedureRangeExecState(void*, void*);
 
-void AddUnique_BGSProcedureRangeExecState(void* p1, void* p2)
+void AddUnique_BGSProcedureRangeExecState(void* arArray, void* arValue)
 {
     uint64_t tmp;
-    int r = Find_BGSProcedureRangeExecState(p1, p2, 0, &tmp);
+    int r = Find_BGSProcedureRangeExecState(arArray, arValue, 0, &tmp);
     if (r == -1) {
-        BSTArray_Add_BGSProcedureRangeExecState(p1, p2);
+        BSTArray_Add_BGSProcedureRangeExecState(arArray, arValue);
     }
 }
 }   // namespace ns_AddUnique_BGSProcedureRangeExecState
@@ -3054,7 +3054,7 @@ struct M {
     P* list;
 };
 
-void BSTBTreePolicy_ClearNode_Setting(M* self, P** slot, void* arg3, bool flag)
+void BSTBTreePolicy_ClearNode_Setting(M* self, P** slot, void* arFunctor, bool flag)
 {
     P* p = *slot;
     if (p) {
@@ -3063,12 +3063,12 @@ void BSTBTreePolicy_ClearNode_Setting(M* self, P** slot, void* arg3, bool flag)
             P** a = (P**)((char*)p + 0x40);
             char* q = (char*)p;
             do {
-                BSTBTreePolicy_ClearNode_Setting(self, a, arg3, flag);
+                BSTBTreePolicy_ClearNode_Setting(self, a, arFunctor, flag);
                 BSFixedString_dtor(q);
                 q += 0x10;
                 a++;
             } while (--n);
-            BSTBTreePolicy_ClearNode_Setting(self, a, arg3, flag);
+            BSTBTreePolicy_ClearNode_Setting(self, a, arFunctor, flag);
         }
         if (flag) {
             BSTObjectArenaHeapAlloc_Deallocate(self, p);
@@ -3504,11 +3504,11 @@ extern Result* BGSProcedureBase_ParameterArray_GetParam_2(void*, uint32_t, void*
 struct Self { char pad[8]; char a; };
 struct Obj { char pad[0x10]; char b; };
 
-uint32_t BGSProcedureBase_GetParam_BGSPackageDataInt_int(Self* self, void** pp, uint32_t arg3, uint32_t def)
+uint32_t BGSProcedureBase_GetParam_BGSPackageDataInt_int(Self* self, void** pp, uint32_t auiParamIndex, uint32_t def)
 {
     Obj* obj = (Obj*)*pp;
     void* x = *(void**)((char*)obj + 0x10);
-    Result* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, arg3, x, def);
+    Result* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, auiParamIndex, x, def);
     if (r)
         return r->val;
     return def;
@@ -8443,9 +8443,9 @@ struct S {
     char pad2[8];
 };
 
-bool BSNavmeshRaycast_FindExitEdge(void* unused, S* s, void* arg3, void* arg4)
+bool BSNavmeshRaycast_FindExitEdge(void* unused, S* s, void* arRayStart, void* arRayEnd)
 {
-    int r = BSNavmesh_FindExitEdge(s->p0, s->f8, arg3, arg4, (char*)s + 0x18);
+    int r = BSNavmesh_FindExitEdge(s->p0, s->f8, arRayStart, arRayEnd, (char*)s + 0x18);
     s->f10 = r;
     return r != -1;
 }
@@ -8564,12 +8564,12 @@ struct Holder {
     void* ptr;
 };
 
-bool BSTHashMapBase_GetAt_Setting(Holder* self, void* arg2, void* arg3)
+bool BSTHashMapBase_GetAt_Setting(Holder* self, void* aKey, void* aValue)
 {
-    void* local = arg3;
+    void* local = aValue;
     void* p = self->ptr;
     if (p)
-        return BSTBTreePolicy_Search_Setting(p, arg2, &local);
+        return BSTBTreePolicy_Search_Setting(p, aKey, &local);
     return false;
 }
 }   // namespace ns_BSTHashMapBase_GetAt_Setting
@@ -8658,12 +8658,12 @@ struct Holder {
     void* ptr;
 };
 
-bool BSTBTreePolicy_GetAtImpl_BSFixedString(Holder* self, void* arg2, void* arg3)
+bool BSTBTreePolicy_GetAtImpl_BSFixedString(Holder* self, void* arKey, void* arValue)
 {
-    void* local = arg3;
+    void* local = arValue;
     void* p = self->ptr;
     if (p)
-        return BSTBTreePolicy_Search_Setting(p, arg2, &local);
+        return BSTBTreePolicy_Search_Setting(p, arKey, &local);
     return false;
 }
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_BSFixedString
@@ -9081,10 +9081,10 @@ struct vc0 {
 };
 
 
-void IMovementState_GetMovementSpeed(__int64 a0)
+void IMovementState_GetMovementSpeed(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_IMovementState_GetMovementSpeed
@@ -9197,10 +9197,10 @@ struct vc0 {
 };
 
 
-void IMovementState_GetPathingLocation(__int64 a0)
+void IMovementState_GetPathingLocation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s2();
     return;
 }
 }   // namespace ns_IMovementState_GetPathingLocation
@@ -10520,10 +10520,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_float_Read(__int64 a0)
+void BSPathingStream_Trait_float_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s1();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_float_Read
@@ -10548,10 +10548,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_Read_BSPathingRequest(__int64 a0)
+void BSPathingStream_Trait_Read_BSPathingRequest(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s13();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s13();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingRequest
@@ -11541,17 +11541,17 @@ struct Arr { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(Arr* self, uint32_t n);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(Arr* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer_SaveData_int(Arr* self, void* arg2, uint32_t type, uint32_t arg5)
+void BGSSaveGameBuffer_SaveData_int(Arr* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
 {
     if (type == 4) {
-        uint32_t value = *(uint32_t*)arg2;
+        uint32_t value = *(uint32_t*)apData;
         uint32_t n = self->pos + type;
         if (n > self->cap)
             BGSSaveGameBuffer_ExpandBuffer(self, n);
         *(uint32_t*)(self->data + self->pos) = value;
         self->pos = n;
     } else {
-        BGSSaveGameBuffer_SaveDataEndian(self, arg2, type, 4, arg5);
+        BGSSaveGameBuffer_SaveDataEndian(self, apData, type, 4, aiUnusuedMetaDataArg);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_int

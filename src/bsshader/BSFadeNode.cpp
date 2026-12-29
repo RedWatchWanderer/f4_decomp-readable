@@ -17,6 +17,7 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "fields/BSFadeNode.h"
 
 // @f4 0x1427d0380
 namespace ns_BSFadeNode_CreateClone {
@@ -957,17 +958,17 @@ void BSFadeNode_ClearGeomArray(uint8_t* self)
     uint64_t v2;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
-    t0 = *(uint64_t*)(self + 0x168);
+    int32_t interlockedDecrement;
+    t0 = *(uint64_t *)&((fields::BSFadeNode *)self)->kGeomArray_pBuffer;
     if ((t0 != (uint64_t)0)) {
-        if ((*(uint32_t*)(self + 0x178) != 0)) {
+        if ((((fields::BSFadeNode *)self)->kGeomArray_iSize != 0)) {
             v0 = (t0 + (uint64_t)0x10);
-            v1 = (uint64_t)*(uint32_t*)(self + 0x178);
+            v1 = (uint64_t)((fields::BSFadeNode *)self)->kGeomArray_iSize;
             do {
                 t1 = *(uint64_t*)((uint8_t*)(uint8_t*)v0);
                 if ((t1 != (uint64_t)0)) {
-                    r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-                    if ((r2 == 0)) {
+                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+                    if ((interlockedDecrement == 0)) {
                         ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
                     }
                 }
@@ -981,7 +982,7 @@ void BSFadeNode_ClearGeomArray(uint8_t* self)
         *(uint16_t*)((uint8_t*)(self + 0x178) + 2) = (uint16_t)0x0; *(uint16_t*)(self + 0x178) = (uint16_t)0x0;
         return;
     } else {
-        *(uint32_t*)(self + 0x178) = 0;
+        ((fields::BSFadeNode *)self)->kGeomArray_iSize = 0;
         return;
     }
 }
@@ -1525,9 +1526,9 @@ struct Type3_10
 
 unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x20);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -1540,12 +1541,12 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	v2->uc = apArg1->uc;
 	v2->uc = apArg1->uc;
 	v2->p10 = apArg1->p10;
-	Type3_10* v3 = (Type3_10*)apArg1->p10;
-	if (v3)
+	Type3_10* p102 = (Type3_10*)apArg1->p10;
+	if (p102)
 	{
-	_InterlockedIncrement(&v3->u8);
+	_InterlockedIncrement(&p102->u8);
 	}
-	v2->p10 = v3;
+	v2->p10 = p102;
 	v2->u18 = apArg1->u18;
 	}
 	}

@@ -1297,59 +1297,59 @@ PoolEntry* BSSmallBlockAllocator_AllocBlockPage(PagePool* pool, void** block, bo
 
 // @f4 0x141b1cd20
 namespace ns_BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage {
-uint64_t BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t apPage, uint64_t apOwner)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3 + 0x1ffff0);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = value1;
-    *reinterpret_cast<uint16_t*>(arg3 + 0x1ffff8) = (*reinterpret_cast<const uint16_t*>(arg3 + 0x1ffff8) + 1);
-    *reinterpret_cast<uint64_t*>(arg3 + 0x1ffff0) = arg2;
-    *reinterpret_cast<uint16_t*>(arg2 + 0x1e) = static_cast<uint16_t>(0xfeed);
-    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(arg3 + 0x1ffff8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1ffff0);
+    *reinterpret_cast<uint64_t*>(apPage + 0x8) = value1;
+    *reinterpret_cast<uint16_t*>(apOwner + 0x1ffff8) = (*reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8) + 1);
+    *reinterpret_cast<uint64_t*>(apOwner + 0x1ffff0) = apPage;
+    *reinterpret_cast<uint16_t*>(apPage + 0x1e) = static_cast<uint16_t>(0xfeed);
+    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8);
     if (!(value6 != 1)) {
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg3 + 0x1fffe8);
-        if (!(value7 == arg3)) {
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1250);
-            if (!(arg3 == value8)) {
-                const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg3 + 0x1fffe0);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe8);
+        if (!(value7 == apOwner)) {
+            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
+            if (!(apOwner == value8)) {
+                const uint64_t value9 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
                 *reinterpret_cast<uint64_t*>(value7 + 0x1fffe0) = value9;
-                const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg3 + 0x1fffe0);
+                const uint64_t value11 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
                 *reinterpret_cast<uint64_t*>(value11 + 0x1fffe8) = value7;
-                const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1250);
-                *reinterpret_cast<uint64_t*>(arg3 + 0x1fffe8) = value13;
-                const uint64_t value15 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1250);
+                const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
+                *reinterpret_cast<uint64_t*>(apOwner + 0x1fffe8) = value13;
+                const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
                 const uint64_t value16 = *reinterpret_cast<const uint64_t*>(value15 + 0x1fffe0);
-                *reinterpret_cast<uint64_t*>(arg3 + 0x1fffe0) = value16;
-                const uint64_t value18 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1250);
+                *reinterpret_cast<uint64_t*>(apOwner + 0x1fffe0) = value16;
+                const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
                 const uint64_t value19 = *reinterpret_cast<const uint64_t*>(value18 + 0x1fffe0);
-                *reinterpret_cast<uint64_t*>(value19 + 0x1fffe8) = arg3;
-                const uint64_t value21 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1250);
-                *reinterpret_cast<uint64_t*>(value21 + 0x1fffe0) = arg3;
-                *reinterpret_cast<uint64_t*>(arg1 + 0x1250) = arg3;
-                *reinterpret_cast<uint32_t*>(arg1 + 0x1260) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x1260) + 1);
-                const uint64_t value25 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1258);
+                *reinterpret_cast<uint64_t*>(value19 + 0x1fffe8) = apOwner;
+                const uint64_t value21 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
+                *reinterpret_cast<uint64_t*>(value21 + 0x1fffe0) = apOwner;
+                *reinterpret_cast<uint64_t*>(self + 0x1250) = apOwner;
+                *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
+                const uint64_t value25 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
                 if (!(value25 != 0)) {
-                    *reinterpret_cast<uint64_t*>(arg1 + 0x1258) = arg3;
+                    *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
                     return value21;
                 }
                 return value21;
             }
-            *reinterpret_cast<uint32_t*>(arg1 + 0x1260) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x1260) + 1);
-            const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1258);
+            *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
+            const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
             if (!(value10 != 0)) {
-                *reinterpret_cast<uint64_t*>(arg1 + 0x1258) = arg3;
+                *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
                 return static_cast<uint64_t>(0xfeed);
             }
             return static_cast<uint64_t>(0xfeed);
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x1260) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x1260) + 1);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1258);
+        *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
         if (!(value9 != 0)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x1258) = arg3;
+            *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
             return static_cast<uint64_t>(0xfeed);
         }
         return static_cast<uint64_t>(0xfeed);
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1260) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x1260) + 1);
+    *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
     return static_cast<uint64_t>(0xfeed);
 }
 }   // namespace ns_BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage
@@ -1381,12 +1381,12 @@ void* BSSmallBlockAllocator_lambda_52ba5854_ctor(void** self, void* value) { *se
 namespace ns_BSSmallBlockAllocator_lambda_52ba5854_operator_call {
 // src: PC_PDB_2019 0x141b1ce40 (declaration types; members are read and written at byte offsets)
 
-void BSSmallBlockAllocator_lambda_52ba5854_operator_call(uint8_t* a0, uint8_t* a1)
+void BSSmallBlockAllocator_lambda_52ba5854_operator_call(uint8_t* self, uint8_t* apPage)
 {
-    *(uint64_t*)(a1 + 0x1ffff0) = (uint64_t)0;
-    *(uint16_t*)(a1 + 0x1ffff8) = (uint16_t)0xff; *(uint16_t*)((uint8_t*)(a1 + 0x1ffff8) + 2) = (uint16_t)0x0;
-    *(uint8_t*)(a1 + 0x1ffffc) = (uint8_t)0x0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0) + 0x1260) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0) + 0x1260) + 0xff);
+    *(uint64_t*)(apPage + 0x1ffff0) = (uint64_t)0;
+    *(uint16_t*)(apPage + 0x1ffff8) = (uint16_t)0xff; *(uint16_t*)((uint8_t*)(apPage + 0x1ffff8) + 2) = (uint16_t)0x0;
+    *(uint8_t*)(apPage + 0x1ffffc) = (uint8_t)0x0;
+    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1260) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1260) + 0xff);
 }
 }   // namespace ns_BSSmallBlockAllocator_lambda_52ba5854_operator_call
 

@@ -241,11 +241,11 @@ struct Self {
 
 // Sets the object, through a temporary when no object is supplied.
 // src: reasoned name
-void TESQuestTarget_SetConditions(Self* self, void* a2)
+void TESQuestTarget_SetConditions(Self* self, void* apCond)
 {
-    if (a2)
+    if (apCond)
     {
-        TESCondition_Copy((char*)self + 8, a2, 0);
+        TESCondition_Copy((char*)self + 8, apCond, 0);
     }
     else
     {
@@ -870,11 +870,11 @@ struct Other
 
 // Compares the record id and runs the flag callback.
 // src: reasoned name
-int TESQuestTarget_lambda_4145e4e0_operator_call(Self* self, Other* a2)
+int TESQuestTarget_lambda_4145e4e0_operator_call(Self* self, Other* apData)
 {
-    if (a2->m_u50 == *self->m_p0)
+    if (apData->m_u50 == *self->m_p0)
     {
-        DeferredBuildPathToTarget(a2, (unsigned)(*self->m_p8 & 1) > 0, (unsigned)(*self->m_p8 & 4) > 0);
+        DeferredBuildPathToTarget(apData, (unsigned)(*self->m_p8 & 1) > 0, (unsigned)(*self->m_p8 & 4) > 0);
         return 0;
     }
     return 1;
@@ -1371,18 +1371,18 @@ namespace ns_TESQuestTarget_REF_DATA_dtor {
 uint64_t TeleportPath_dtor(uint64_t);
 uint64_t BSActorPathingMessageQueue_scalar_deleting_dtor(uint64_t, uint32_t);
 
-uint64_t TESQuestTarget_REF_DATA_dtor(uint64_t arg1)
+uint64_t TESQuestTarget_REF_DATA_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     if (value1 == 0) {
-        return TeleportPath_dtor(arg1);
+        return TeleportPath_dtor(self);
     }
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1)->fetch_sub(1) - 1);
     if (atomicValue2 != 0) {
-        return TeleportPath_dtor(arg1);
+        return TeleportPath_dtor(self);
     }
     BSActorPathingMessageQueue_scalar_deleting_dtor(value1, 1);
-    return TeleportPath_dtor(arg1);
+    return TeleportPath_dtor(self);
 }
 }   // namespace ns_TESQuestTarget_REF_DATA_dtor
 
@@ -1436,12 +1436,12 @@ unsigned int BSContainer_ArrayElementDeleter_TESQuestTarget_REF_DATA_operator_ca
 {
 	if (apArg1)
 	{
-	Type1_58* v0 = apArg1->p58;
-	if (v0)
+	Type1_58* p582 = apArg1->p58;
+	if (p582)
 	{
-	if (!_InterlockedDecrement(&v0->u0))
+	if (!_InterlockedDecrement(&p582->u0))
 	{
-	BSActorPathingMessageQueue_scalar_deleting_dtor(v0, 1);
+	BSActorPathingMessageQueue_scalar_deleting_dtor(p582, 1);
 	}
 	}
 	TeleportPath_dtor(apArg1);
@@ -1681,10 +1681,10 @@ unsigned __int64 BSPathingLocation_operator_assign(void*);
 
 void BSPathingRequest_SetDestination(Object* apThis)
 {
-	unsigned char v0 = apThis->u83;
-	unsigned __int64 r0 = BSPathingLocation_operator_assign(&apThis->k58);
-	unsigned __int64 v1 = r0;
-	apThis->u83 = (unsigned char)v0;
+	unsigned char u832 = apThis->u83;
+	unsigned __int64 k582 = BSPathingLocation_operator_assign(&apThis->k58);
+	unsigned __int64 v1 = k582;
+	apThis->u83 = (unsigned char)u832;
 }
 }   // namespace ns_BSPathingRequest_SetDestination
 
@@ -1708,10 +1708,10 @@ unsigned __int64 BSPathingLocation_operator_assign(void*);
 
 void BSPathingGoal_SetLocation(Object* apThis)
 {
-	unsigned char v0 = apThis->u3b;
-	unsigned __int64 r0 = BSPathingLocation_operator_assign(&apThis->k10);
-	unsigned __int64 v1 = r0;
-	apThis->u3b = (unsigned char)v0;
+	unsigned char u3b2 = apThis->u3b;
+	unsigned __int64 k102 = BSPathingLocation_operator_assign(&apThis->k10);
+	unsigned __int64 v1 = k102;
+	apThis->u3b = (unsigned char)u3b2;
 }
 }   // namespace ns_BSPathingGoal_SetLocation
 

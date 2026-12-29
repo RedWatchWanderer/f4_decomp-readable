@@ -57,6 +57,8 @@
 #include "shared/QueuedFile.h"
 #include "SEX.h"
 #include "shared/Form.h"
+#include "fields/BackgroundProcessThread.h"
+#include "fields/ModelLoader.h"
 
 // @f4 0x1400e0d10
 namespace ns_ModelLoader_lambda_3917b636_operator_call {
@@ -181,19 +183,19 @@ extern uint8_t QueuedModel_vftable_BSResource[];
 void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(uint64_t, uint64_t, uint64_t, uint8_t);
 void BSTArrayBase_ctor(uint64_t);
 
-uint64_t * QueuedModel_ctor(uint64_t *argument1,uint64_t argument2)
+uint64_t * QueuedModel_ctor(uint64_t *self,uint64_t aePriority)
 
 {
-  BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY((uint64_t)(argument1),(uint64_t)(argument2),(uint64_t)(0),(uint8_t)(1));
-  *argument1 = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
-  argument1[0xc] = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
-  *(uint32_t *)(argument1 + 0x11) = 0x80000000;
-  BSTArrayBase_ctor((uint64_t)(argument1 + 0x18));
-  *(uint32_t *)(argument1 + 0x19) = 0xffffffff;
-  *(uint32_t *)(argument1 + 0x1a) = 0xffffffff;
-  *argument1 = (uint64_t)QueuedModel_vftable_QueuedFile;
-  argument1[0xc] = (uint64_t)QueuedModel_vftable_BSResource;
-  return argument1;
+  BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY((uint64_t)(self),(uint64_t)(aePriority),(uint64_t)(0),(uint8_t)(1));
+  *self = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
+  self[0xc] = (uint64_t)BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
+  *(uint32_t *)(self + 0x11) = 0x80000000;
+  BSTArrayBase_ctor((uint64_t)(self + 0x18));
+  *(uint32_t *)(self + 0x19) = 0xffffffff;
+  *(uint32_t *)(self + 0x1a) = 0xffffffff;
+  *self = (uint64_t)QueuedModel_vftable_QueuedFile;
+  self[0xc] = (uint64_t)QueuedModel_vftable_BSResource;
+  return self;
 }
 }   // namespace ns_QueuedModel_ctor
 
@@ -201,15 +203,15 @@ uint64_t * QueuedModel_ctor(uint64_t *argument1,uint64_t argument2)
 namespace ns_QueuedModel_RequestBaseModel {
 uint64_t TESModelDB_TESQueuedHandles_AddRequest();
 
-uint64_t QueuedModel_RequestBaseModel(uint64_t arg1)
+uint64_t QueuedModel_RequestBaseModel(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc0);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
     const uint64_t callResult1 = TESModelDB_TESQueuedHandles_AddRequest();
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc0);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
     if (value1 >= value3) {
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0xd0) = value1;
+    *reinterpret_cast<uint32_t*>(self + 0xd0) = value1;
     return callResult1;
 }
 }   // namespace ns_QueuedModel_RequestBaseModel
@@ -331,7 +333,7 @@ unsigned char IAnimationGraphManagerHolder_HasAnimationGraphManager(__int64);
 void IAnimationGraphManagerLoadingTask_dtor(__int64);
 void BSModelDB_QueuedHandles_dtor(__int64);
 
-void QueuedReference_dtor(__int64 a0)
+void QueuedReference_dtor(__int64 self)
 {
     {
     struct { __int64 q[100]; } lframe;
@@ -347,7 +349,7 @@ void QueuedReference_dtor(__int64 a0)
     __int64 v1026;
     unsigned int v1027;
     __int64 v1028;
-    unsigned char v1033;
+    unsigned char hasAnimationGraphManager;
     __int64 v1042;
     unsigned int v1043;
     __int64 v1044;
@@ -355,12 +357,12 @@ void QueuedReference_dtor(__int64 a0)
     __int64 v1059;
     __int64 v1060;
     unsigned int v1061;
-    unsigned int v1063;
+    unsigned int interlockedDecrement;
     __int64 v1064;
     __int64 v1078;
     __int64 v1092;
     unsigned int v1093;
-    unsigned int v1095;
+    unsigned int interlockedDecrement2;
     __int64 v1096;
     __int64 v1110;
     unsigned int v1111;
@@ -378,13 +380,13 @@ void QueuedReference_dtor(__int64 a0)
     __int64 t33;
     int t35;
     v1006 = (__int64)((__int64)QueuedReference_vftable_QueuedFile);
-    v1007 = (__int64)((__int64)(a0));
+    v1007 = (__int64)((__int64)(self));
     v1008 = (__int64)((__int64)&v_lh2);
-    *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1006);
+    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1006);
     v1009 = (__int64)((__int64)QueuedReference_vftable_BSResource);
     v1010 = (unsigned int)((unsigned int)0);
-    *(__int64*)((char*)((__int64)(a0)) + 96) = (__int64)(v1009);
-    v1011 = (unsigned int)(*(int*)((char*)((__int64)(a0)) + 776));
+    *(__int64*)((char*)((__int64)(self)) + 96) = (__int64)(v1009);
+    v1011 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 776));
     v1012 = (__int64)((__int64)&v_lh0);
     v_lh0 = (int)(v1011);
     v_lh2 = (__int64)(v1010);
@@ -394,8 +396,8 @@ void QueuedReference_dtor(__int64 a0)
     if (v1026 != (__int64)0) {
         if ((__int64)*(__int64*)((char*)(v1026) + 240) == v1010) {
             v1028 = (__int64)(v1026 + (__int64)72);
-            v1033 = (unsigned char)IAnimationGraphManagerHolder_HasAnimationGraphManager((__int64)(v1028));
-            if (v1033 != (unsigned char)0) {
+            hasAnimationGraphManager = (unsigned char)IAnimationGraphManagerHolder_HasAnimationGraphManager((__int64)(v1028));
+            if (hasAnimationGraphManager != (unsigned char)0) {
                 v1042 = (__int64)(v1007 + (__int64)216);
                 v1043 = (unsigned int)((unsigned int)(v1010) + (unsigned int)2);
                 v1044 = (__int64)((__int64)&v_lh2);
@@ -406,8 +408,8 @@ void QueuedReference_dtor(__int64 a0)
                     v1060 = (__int64)(v1059 + (__int64)32);
                     v1061 = (unsigned int)(v1027);
                     t13 = (__int64)((__int64)&*(int*)((char*)(v1060) + 8));
-                    v1063 = (int)_InterlockedDecrement((long*)(t13));
-                    t15 = (unsigned int)(v1063 & (unsigned int)1023);
+                    interlockedDecrement = (int)_InterlockedDecrement((long*)(t13));
+                    t15 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                     if (t15 == (unsigned int)0) {
                         v1064 = (__int64)(*(__int64*)((char*)(v1060)));
                         ((vc0*)(v1060))->s1();
@@ -422,8 +424,8 @@ void QueuedReference_dtor(__int64 a0)
             v1092 = (__int64)(v1026 + (__int64)32);
             v1093 = (unsigned int)(v1027);
             t20 = (__int64)((__int64)&*(int*)((char*)(v1092) + 8));
-            v1095 = (int)_InterlockedDecrement((long*)(t20));
-            t22 = (unsigned int)(v1095 & (unsigned int)1023);
+            interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t20));
+            t22 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
             if (t22 == (unsigned int)0) {
                 v1096 = (__int64)(*(__int64*)((char*)(v1092)));
                 ((vc1*)(v1092))->s1();
@@ -459,9 +461,9 @@ void QueuedReference_dtor(__int64 a0)
         v1111 = (unsigned int)(v1111 - (unsigned int)1);
     } while ((int)(v1111) >= (int)0);
     }
-    *(__int64*)((char*)(a0)) = (__int64)TESModelDB_TESQueuedHandles_vftable_QueuedFile;
-    *(__int64*)((char*)(a0) + 96) = (__int64)TESModelDB_TESQueuedHandles_vftable_BSResource;
-    BSModelDB_QueuedHandles_dtor(a0);
+    *(__int64*)((char*)(self)) = (__int64)TESModelDB_TESQueuedHandles_vftable_QueuedFile;
+    *(__int64*)((char*)(self) + 96) = (__int64)TESModelDB_TESQueuedHandles_vftable_BSResource;
+    BSModelDB_QueuedHandles_dtor(self);
 }
 }   // namespace ns_QueuedReference_dtor
 
@@ -1483,7 +1485,7 @@ void BackgroundProcessThread_Pause(Widget* self)
     if (saved != imp_GetCurrentThreadId())
     {
         BSTaskThread_SignalTask(self);
-        imp_WaitForSingleObjectEx(*(void**)((char*)self + 0x1380), -1, 0);
+        imp_WaitForSingleObjectEx(*(void* *)&((fields::BackgroundProcessThread *)self)->PauseEvent_hEvent, -1, 0);
     }
 }
 }   // namespace ns_BackgroundProcessThread_Pause
@@ -1604,7 +1606,7 @@ void ModelLoader_dtor(uint8_t *self)
     if (uiLoaderShutdown == 0) {
         ((ModelLoader *)(self))->Shutdown();
     }
-    v2 = *(uint64_t **)(self + 0x1300);
+    v2 = *(uint64_t * *)&((fields::ModelLoader *)self)->pBackgroundProcessThread;
     if (v2 != (uint64_t *)0x0) {
         (*(void (**)(uint64_t *, uint64_t))*v2)(v2,1);
     }
@@ -1804,9 +1806,9 @@ void SignalAndWaitForWorker(void* self)
 namespace ns_ModelLoader_ResumeBackgroundProcessing {
 uint64_t BSTaskThread_SignalTask(uint64_t);
 
-uint32_t ModelLoader_ResumeBackgroundProcessing(uint64_t arg1)
+uint32_t ModelLoader_ResumeBackgroundProcessing(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1300);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x1300);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x40);
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
     if (value2 == callResult1) {
@@ -2289,17 +2291,17 @@ namespace ns_ModelLoader_LoadAddonNodes {
 uint64_t BSXFlags_Find(uint64_t);
 uint64_t ModelLoader_LoadAddons(uint64_t, uint64_t);
 
-void ModelLoader_LoadAddonNodes(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void ModelLoader_LoadAddonNodes(uint64_t self, uint64_t apRef, uint64_t apNode)
 {
-    if (!(arg3 == 0)) {
-        if (!(arg2 == 0)) {
-            const uint32_t value261 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    if (!(apNode == 0)) {
+        if (!(apRef == 0)) {
+            const uint32_t value261 = *reinterpret_cast<const uint32_t*>(apRef + 0x10);
             if (!((static_cast<uint8_t>((value261 >> 7)) & 1) != 0)) {
-                const uint64_t callResult391 = BSXFlags_Find(arg3);
+                const uint64_t callResult391 = BSXFlags_Find(apNode);
                 if (!(callResult391 == 0)) {
                     const uint32_t value491 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x18);
                     if (!((static_cast<uint8_t>((value491 >> 4)) & 1) == 0)) {
-                        ModelLoader_LoadAddons(arg1, arg3);
+                        ModelLoader_LoadAddons(self, apNode);
                     }
                 }
             }
@@ -2429,15 +2431,15 @@ uint64_t QueuedReference_ctor(uint64_t, uint64_t);
 extern unsigned char QueuedActor_vftable_QueuedFile[];
 extern unsigned char QueuedActor_vftable_BSResource[];
 
-uint64_t QueuedActor_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t QueuedActor_ctor(uint64_t self, uint64_t ahRef)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
     outputValue1 = value1;
-    QueuedReference_ctor(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_QueuedFile);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_BSResource);
-    return arg1;
+    QueuedReference_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_QueuedFile);
+    *reinterpret_cast<uint64_t*>(self + 0x60) = reinterpret_cast<uintptr_t>(QueuedActor_vftable_BSResource);
+    return self;
 }
 }   // namespace ns_QueuedActor_ctor
 
@@ -6553,17 +6555,17 @@ struct InterlockedWord4At8 {
 
 extern unsigned char AttachDistant3DTask_vftable[];
 
-uint64_t AttachDistant3DTask_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t AttachDistant3DTask_ctor(uint64_t self, uint64_t apRef, uint64_t apNode)
 {
-    IOTask_ctor(arg1, 0, 1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(AttachDistant3DTask_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = arg3;
-    if (arg3 == 0) {
-        return arg1;
+    IOTask_ctor(self, 0, 1);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = apRef;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(AttachDistant3DTask_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x48) = apNode;
+    if (apNode == 0) {
+        return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value);
-    return arg1;
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apNode)->value);
+    return self;
 }
 }   // namespace ns_AttachDistant3DTask_ctor
 
@@ -6765,14 +6767,14 @@ uint64_t QueuedFile_QueueMe(uint64_t);
 
 extern unsigned char BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable[];
 
-void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t arg1)
+void BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable);
+    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value191 == 0)) {
         QueuedFile_QueueMe(value191);
     }
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value331 == 0)) {
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
@@ -7510,18 +7512,18 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t QueuedCharacter_dtor(uint64_t arg1)
+uint64_t QueuedCharacter_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x328);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x328);
     if (value1 == 0) {
-        return QueuedReference_dtor(arg1);
+        return QueuedReference_dtor(self);
     }
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1);
     if (atomicValue2 != 0) {
-        return QueuedReference_dtor(arg1);
+        return QueuedReference_dtor(self);
     }
     reinterpret_cast<DispatchInterface_23*>(value1)->Invoke(1);
-    return QueuedReference_dtor(arg1);
+    return QueuedReference_dtor(self);
 }
 }   // namespace ns_QueuedCharacter_dtor
 
@@ -7696,11 +7698,11 @@ uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_Set(uint64_t, uint64_
 
 extern unsigned char str_empty[];
 
-uint64_t BSStaticStringT_260_operator_assign_ModelLoader(uint64_t arg1, uint64_t arg2)
+uint64_t BSStaticStringT_260_operator_assign_ModelLoader(uint64_t self, uint64_t arString)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x108);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(arg1, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty), 0);
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arString + 0x108);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    return self;
 }
 }   // namespace ns_BSStaticStringT_260_operator_assign_ModelLoader
 
@@ -9887,15 +9889,15 @@ namespace ns_BSResource_Streamer_AcquireEntry_ModelDB {
 extern void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign(uint64_t, uint64_t);
 extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
-uint64_t BSResource_Streamer_AcquireEntry_ModelDB(int64_t argument1,int64_t argument2,int64_t argument3)
+uint64_t BSResource_Streamer_AcquireEntry_ModelDB(int64_t self,int64_t apReq,int64_t arArgs)
 {
   uint64_t value1;
 
-  value1 = *(uint64_t *)(argument2 + 0x38);
-  argument1 = (((((argument2 - argument1) + -0x10000) >> 6) & 0xffffffffU) + 0x3820) * 0x20 + argument1;
-  BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign((uint64_t)(argument3), (uint64_t)(argument1));
-  BSFixedString_operator_assign((uint64_t)(argument3 + 0x18), (uint64_t)(argument1 + 0x18));
-  *(uint64_t *)(argument2 + 0x38) = 0;
+  value1 = *(uint64_t *)(apReq + 0x38);
+  self = (((((apReq - self) + -0x10000) >> 6) & 0xffffffffU) + 0x3820) * 0x20 + self;
+  BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign((uint64_t)(arArgs), (uint64_t)(self));
+  BSFixedString_operator_assign((uint64_t)(arArgs + 0x18), (uint64_t)(self + 0x18));
+  *(uint64_t *)(apReq + 0x38) = 0;
   return value1;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_ModelDB
@@ -9904,19 +9906,19 @@ uint64_t BSResource_Streamer_AcquireEntry_ModelDB(int64_t argument1,int64_t argu
 namespace ns_BSResource_Streamer_AcquireEntry_TRI {
 extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
-uint64_t BSResource_Streamer_AcquireEntry_TRI(int64_t argument1,int64_t argument2,int64_t argument3)
+uint64_t BSResource_Streamer_AcquireEntry_TRI(int64_t self,int64_t apReq,int64_t arArgs)
 {
   uint64_t value1;
 
-  value1 = *(uint64_t *)(argument2 + 0x38);
-  argument1 = argument1 + (((((argument2 - argument1) + -0x2000) >> 6) & 0xffffffffU) + 0x980) * 0x18;
-  *(uint8_t *)(argument3 + 0xc) = *(uint8_t *)(argument1 + 0xc);
-  *(uint32_t *)(argument3 + 8) = *(uint32_t *)(argument1 + 8);
-  *(uint8_t *)(argument3 + 0xd) = *(uint8_t *)(argument1 + 0xd);
-  *(uint8_t *)(argument3 + 0xe) = *(uint8_t *)(argument1 + 0xe);
-  BSFixedString_operator_assign((uint64_t)(argument3), (uint64_t)(argument1));
-  BSFixedString_operator_assign((uint64_t)(argument3 + 0x10), (uint64_t)(argument1 + 0x10));
-  *(uint64_t *)(argument2 + 0x38) = 0;
+  value1 = *(uint64_t *)(apReq + 0x38);
+  self = self + (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0x980) * 0x18;
+  *(uint8_t *)(arArgs + 0xc) = *(uint8_t *)(self + 0xc);
+  *(uint32_t *)(arArgs + 8) = *(uint32_t *)(self + 8);
+  *(uint8_t *)(arArgs + 0xd) = *(uint8_t *)(self + 0xd);
+  *(uint8_t *)(arArgs + 0xe) = *(uint8_t *)(self + 0xe);
+  BSFixedString_operator_assign((uint64_t)(arArgs), (uint64_t)(self));
+  BSFixedString_operator_assign((uint64_t)(arArgs + 0x10), (uint64_t)(self + 0x10));
+  *(uint64_t *)(apReq + 0x38) = 0;
   return value1;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_TRI
@@ -10591,9 +10593,9 @@ extern "C" void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* a1, void
 
 // Forwards the operation to the target sub-object.
 // src: reasoned name
-void BSResource_EntryDBBase_CallFactoryCreate_BGSCombinedCellGeometryDB(void* a1, void* a2, void* a3, void* a4, TargetRef ref)
+void BSResource_EntryDBBase_CallFactoryCreate_BGSCombinedCellGeometryDB(void* self, void* arspCurr, void* apNameText, void* arUserArgs, TargetRef ref)
 {
-    BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(a2, a3, a4, (char*)ref.m_pTarget + 0x20);
+    BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(arspCurr, apNameText, arUserArgs, (char*)ref.m_pTarget + 0x20);
 }
 }   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BGSCombinedCellGeometryDB
 
@@ -10610,9 +10612,9 @@ extern "C" void BSFaceGenDB_TRI_DBTraits_Create(void* a1, void* a2, void* a3, vo
 
 // Forwards the operation to the target sub-object.
 // src: reasoned name
-void BSResource_EntryDBBase_CallFactoryCreate_TRI(void* a1, void* a2, void* a3, void* a4, TargetRef ref)
+void BSResource_EntryDBBase_CallFactoryCreate_TRI(void* self, void* arspCurr, void* apNameText, void* arUserArgs, TargetRef ref)
 {
-    BSFaceGenDB_TRI_DBTraits_Create(a2, a3, a4, (char*)ref.m_pTarget + 0x20);
+    BSFaceGenDB_TRI_DBTraits_Create(arspCurr, apNameText, arUserArgs, (char*)ref.m_pTarget + 0x20);
 }
 }   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_TRI
 
@@ -11062,12 +11064,12 @@ void BSResource_REntryCache_Destroy_NiNode(void*, Arg1* apArg1)
 {
 	if (apArg1)
 	{
-	Type1_20* v0 = apArg1->p20;
-	if (v0)
+	Type1_20* p202 = apArg1->p20;
+	if (p202)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p202->u8))
 	{
-	v0->V1();
+	p202->V1();
 	}
 	}
 	BSResource_EntryBase_dtor(apArg1);
@@ -11350,11 +11352,11 @@ void AttachDistant3DTask_Finish()
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB {
 uint64_t BSResource_EntryBucketQueue_Process_lambda_73303f84(uint64_t, uint64_t);
 
-uint64_t BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB(uint64_t arg1)
+uint64_t BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB(uint64_t self)
 {
     uint64_t outputValue1;
-    outputValue1 = arg1;
-    const uint64_t callResult1 = BSResource_EntryBucketQueue_Process_lambda_73303f84((arg1 + 0x88600), reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = self;
+    const uint64_t callResult1 = BSResource_EntryBucketQueue_Process_lambda_73303f84((self + 0x88600), reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSModelDB
@@ -11470,9 +11472,7 @@ struct LookupOptions
 {
     uint64_t unk00;
     uint8_t unk08;
-#ifdef __clang__
     LocalString unk10;   // 0x10
-#endif
 };
 
 struct OwnerObject
@@ -11488,29 +11488,17 @@ void BSFixedString_dtor(void**);
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(OwnerObject* owner, void* key)
 {
-#ifdef __clang__
-#else
-    LocalString localString;
-#endif
     LookupOptions options;
     options.unk00 = 0;
     options.unk08 = 1;
 
-#ifdef __clang__
     BSFixedString_ctor(&options.unk10);
-#else
-    BSFixedString_ctor(&localString);
-#endif
 
     void* entry = BSResource_Streamer_PopMatchingEntry_NiTexture((void*)((uint8_t*)owner + 0x100), key, &options);
     if (entry != 0)
         BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(owner, key, &options, 0);
 
-#ifdef __clang__
     BSFixedString_dtor((void**)&options.unk10);
-#else
-    BSFixedString_dtor((void**)&localString);
-#endif
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB
 
@@ -11602,13 +11590,13 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint8_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void Scaleform_SysAllocMalloc_Free(uint64_t argument1,int64_t argument2)
+void Scaleform_SysAllocMalloc_Free(uint64_t self,int64_t ptr)
 {
-  if (argument2 != 0) {
+  if (ptr != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(argument2), (uint8_t)(1));
+    MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(ptr), (uint8_t)(1));
   }
   return;
 }
@@ -12393,10 +12381,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-bool NiObject_IsExactKindOf_ModelLoader(uint64_t arg1, uint64_t arg2)
+bool NiObject_IsExactKindOf_ModelLoader(uint64_t self, uint64_t pkRTTI)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
-    return callResult1 == arg2;
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    return callResult1 == pkRTTI;
 }
 }   // namespace ns_NiObject_IsExactKindOf_ModelLoader
 
@@ -13011,26 +12999,26 @@ uint64_t TESObjectREFR_SetHasTemp3D(uint64_t, uint8_t);
 
 extern uint64_t tes_2;
 
-void AttachDistant3DTask_PostProcess(uint64_t arg1)
+void AttachDistant3DTask_PostProcess(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (!(value1 == 0)) {
         const uint64_t callResult1 = TESObjectREFR_Get3D(value1);
         if (!(callResult1 != 0)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x40);
             TESObjectREFR_Set3DSimple(value4, value3, 1);
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x40);
             const uint64_t value7 = tes_2;
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6 + 0xb8);
             TES_AttachModel(value7, value6, value8, 0, 0, 0);
-            const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+            const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x40);
             TESObjectREFR_SetHasTemp3D(value10, 1);
             return;
         }
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x48);
         if (!(value3 == 0)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x48) = 0;
+            *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
             const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue5 != 0)) {
                 const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
@@ -13041,9 +13029,9 @@ void AttachDistant3DTask_PostProcess(uint64_t arg1)
         }
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (!(value2 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x48) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
         const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue4 != 0)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2);
@@ -15769,8 +15757,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 
 void BSPrecisionTimer_Reset(Object* apThis, float afArg1)
 {
-	unsigned __int64 r0 = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
+	unsigned __int64 v0 = timer;
 	apThis->u0 = v0;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afArg1);
 	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
@@ -16435,9 +16423,9 @@ struct ParamRCX {
     uint32_t unk904a0;
 };
 
-extern "C" void BSResource_Streamer_TableRemove_BGSCombinedCellGeometryDB(void* param_rcx, void* param_rdx) {
+extern "C" void BSResource_Streamer_TableRemove_BGSCombinedCellGeometryDB(void* param_rcx, void* apReq) {
     ParamRCX* self = (ParamRCX*)param_rcx;
-    ParamRDX* target = (ParamRDX*)param_rdx;
+    ParamRDX* target = (ParamRDX*)apReq;
 
     uint64_t val_to_store = self->field_90498;
     uint64_t* dest = (uint64_t*)target->field_30;
@@ -16465,9 +16453,9 @@ struct ParamRCX {
     uint32_t field_114a0;
 };
 
-extern "C" void BSResource_Streamer_TableRemove_BSTSmartPointer(void* param_rcx, void* param_rdx) {
+extern "C" void BSResource_Streamer_TableRemove_BSTSmartPointer(void* param_rcx, void* apReq) {
     ParamRCX* self = (ParamRCX*)param_rcx;
-    ParamRDX* target = (ParamRDX*)param_rdx;
+    ParamRDX* target = (ParamRDX*)apReq;
 
     uint64_t val_to_store = self->field_11498;
     uint64_t* dest = (uint64_t*)target->field_30;
@@ -16517,9 +16505,9 @@ extern "C" {
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
 }
 
-bool BSEventFlag_Test(void* param_rcx)
+bool BSEventFlag_Test(void* self)
 {
-    void* handle = *reinterpret_cast<void**>(param_rcx);
+    void* handle = *reinterpret_cast<void**>(self);
     uint32_t result = imp_WaitForSingleObject(handle, 0);
 
     return (result == 0);

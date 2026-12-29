@@ -447,14 +447,14 @@ uint64_t BSModifyOnceModifier_ctor_hkbBehaviorGraph(uint64_t, uint64_t, uint64_t
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-uint64_t BSModifyOnceModifier_cloneNode(uint64_t arg1, uint64_t arg2)
+uint64_t BSModifyOnceModifier_cloneNode(uint64_t self, uint64_t arRootBehavior)
 {
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_28*>(value3)->Invoke(0x80);
     if (!(callResult2 == 0)) {
-        return BSModifyOnceModifier_ctor_hkbBehaviorGraph(callResult2, arg1, arg2);
+        return BSModifyOnceModifier_ctor_hkbBehaviorGraph(callResult2, self, arRootBehavior);
     }
     return callResult2;
 }
@@ -625,11 +625,11 @@ Object* BSModifyOnceModifier_ctor_hkbBehaviorGraph(Object* apThis, Arg1* apArg1,
 	apThis->pVtable = hkbModifier_vftable;
 	apThis->u50 = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSModifyOnceModifier_vftable;
-	Type2_60* v0 = apArg1->p60;
+	Type2_60* p602 = apArg1->p60;
 	unsigned __int64 v1;
-	if (v0)
+	if (p602)
 	{
-	unsigned __int64 r1 = v0->V15(auiArg2);
+	unsigned __int64 r1 = p602->V15(auiArg2);
 	v1 = r1;
 	}
 	else
@@ -637,12 +637,12 @@ Object* BSModifyOnceModifier_ctor_hkbBehaviorGraph(Object* apThis, Arg1* apArg1,
 	v1 = 0;
 	}
 	apThis->u60 = v1;
-	Type3_70* v2 = apArg1->p70;
+	Type3_70* p702 = apArg1->p70;
 	unsigned __int64 v3;
 	v3 = 0;
-	if (v2)
+	if (p702)
 	{
-	unsigned __int64 r2 = v2->V15(auiArg2);
+	unsigned __int64 r2 = p702->V15(auiArg2);
 	v3 = r2;
 	}
 	apThis->u30 = apThis->u30 | 3;

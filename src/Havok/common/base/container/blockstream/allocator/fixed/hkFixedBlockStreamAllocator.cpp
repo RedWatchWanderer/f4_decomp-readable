@@ -11,6 +11,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkBlockStreamBase.h"
 #include "havok_base.h"
+#include "fields/hkFixedBlockStreamAllocator.h"
 
 // @f4 0x1419bf150
 namespace ns_hkFixedBlockStreamAllocator_blockFreeBatch {
@@ -246,20 +247,20 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkFixedBlockStreamAllocator_clear(int64_t argument1)
+void hkFixedBlockStreamAllocator_clear(int64_t self)
 {
-  uint64_t value1;
+  uint64_t blocks;
   int64_t value2;
 
-  if (*(char *)(argument1 + 0x60) == '\0') {
-    value1 = *(uint64_t *)(argument1 + 0x40);
+  if (((fields::hkFixedBlockStreamAllocator *)self)->m_dontDeallocate_m_bool == '\0') {
+    blocks = *(uint64_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_blocks;
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
+    hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(blocks));
   }
-  *(uint8_t *)(argument1 + 0x60) = 1;
-  *(uint32_t *)(argument1 + 0x50) = 0;
-  *(uint32_t *)(argument1 + 0x58) = 0;
-  *(uint64_t *)(argument1 + 0x40) = 0;
+  *(uint8_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_dontDeallocate_m_bool = 1;
+  *(uint32_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_freeList_m_size = 0;
+  *(uint32_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_capacity = 0;
+  *(uint64_t *)&((fields::hkFixedBlockStreamAllocator *)self)->m_blocks = 0;
   return;
 }
 }   // namespace ns_hkFixedBlockStreamAllocator_clear
@@ -530,12 +531,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkAlignedDeallocate_hkBlockStreamBase_Block(uint64_t argument1)
+void hkAlignedDeallocate_hkBlockStreamBase_Block(uint64_t ptr)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(argument1));
+  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
   return;
 }
 }   // namespace ns_hkAlignedDeallocate_hkBlockStreamBase_Block

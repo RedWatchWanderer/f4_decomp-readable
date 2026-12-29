@@ -793,25 +793,25 @@ namespace ns_NiTriStripsData_SetData {
 typedef uint64_t (*StoredCallback1)();
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 
-void NiTriStripsData_SetData(int64_t *argument1,uint16_t argument2,int64_t argument3,int64_t argument4)
+void NiTriStripsData_SetData(int64_t *self,uint16_t usStrips,int64_t pusStripLengths,int64_t pusStripLists)
 
 {
 
   int64_t value1;
 
-  value1 = (*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x128)))();
+  value1 = (*reinterpret_cast<const StoredCallback1*>((*self + 0x128)))();
 
   if (value1 != 0) {
 
-    (*reinterpret_cast<const StoredCallback2*>((*argument1 + 0x130)))((uint64_t)(argument1), (uint64_t)(0));
+    (*reinterpret_cast<const StoredCallback2*>((*self + 0x130)))((uint64_t)(self), (uint64_t)(0));
 
   }
 
-  *(uint16_t *)(argument1 + 0x10) = argument2;
+  *(uint16_t *)(self + 0x10) = usStrips;
 
-  argument1[0x11] = argument3;
+  self[0x11] = pusStripLengths;
 
-  argument1[0x12] = argument4;
+  self[0x12] = pusStripLists;
 
   return;
 

@@ -1208,10 +1208,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BGSStoryManagerQuestNode_uint_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_BGSStoryManagerQuestNode_uint_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(table);
     }
 }
@@ -1238,10 +1238,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_TESQuest_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_TESQuest_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_TESQuest_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_TESQuest_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TESQuest_BSTSetKeyValuePolicy(table);
     }
 }

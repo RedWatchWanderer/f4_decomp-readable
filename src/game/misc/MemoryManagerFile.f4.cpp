@@ -26,7 +26,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint8_t MemoryManagerFileFactory_Create(uint64_t a1,char *a2,uint64_t *a3)
+uint8_t MemoryManagerFileFactory_Create(uint64_t self,char *apFileName,uint64_t *arpResult)
 {
     uint64_t *v2;
     bool v4;
@@ -39,12 +39,12 @@ uint8_t MemoryManagerFileFactory_Create(uint64_t a1,char *a2,uint64_t *a3)
     v2 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false))));
     if (v2 != (uint64_t *)0x0) {
         *v2 = (uint64_t)(&MemoryManagerFile_vftable);
-        BSSystemFile_ctor_char((uint8_t *)(v2 + 1),a2,1,2,false,0,false);
+        BSSystemFile_ctor_char((uint8_t *)(v2 + 1),apFileName,1,2,false,0,false);
     }
     else {
         v2 = (uint64_t *)0x0;
     }
-    *a3 = (uint64_t)(v2);
+    *arpResult = (uint64_t)(v2);
     return v2 != (uint64_t *)0x0;
 }
 }   // namespace ns_MemoryManagerFileFactory_Create

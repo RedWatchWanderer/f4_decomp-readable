@@ -1015,7 +1015,7 @@ void ArrayStaticBuffPOD::PushBack(const Elem& val) {
 namespace ns_Scaleform_Render_Math2D_QuadCurvePath_QuadTo {
 uint64_t Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(float, uint64_t);
 
-uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t arg1, float arg2, float arg3, float arg4, float arg5)
+uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t self, float cx, float cy, float ax, float ay)
 {
     struct LocalHelperState1 {
         float value1;
@@ -1024,11 +1024,11 @@ uint64_t Scaleform_Render_Math2D_QuadCurvePath_QuadTo(uint64_t arg1, float arg2,
         float value4;
     };
     LocalHelperState1 localState1;
-    localState1.value1 = arg2;
-    localState1.value2 = arg3;
-    localState1.value3 = arg4;
-    localState1.value4 = arg5;
-    const uint64_t callResult1 = Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(arg5, reinterpret_cast<uintptr_t>(&localState1));
+    localState1.value1 = cx;
+    localState1.value2 = cy;
+    localState1.value3 = ax;
+    localState1.value4 = ay;
+    const uint64_t callResult1 = Scaleform_ArrayStaticBuffPOD_PushBack_Math2D(ay, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 }   // namespace ns_Scaleform_Render_Math2D_QuadCurvePath_QuadTo

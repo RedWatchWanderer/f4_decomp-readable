@@ -106,21 +106,21 @@ extern uint64_t BSFixedString_QString(uint64_t);
 extern uint64_t BSFixedString_QLength(uint64_t);
 extern void BSGFxDisplayObject_GotoAndPlay(uint64_t, uint64_t);
 
-void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *argument1)
+void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *self)
 {
   char value1;
   int value2;
   uint64_t value3;
 
-  value1 = (char)(((Callback0R)(*(uint64_t *)(*argument1 + 0x78)))());
-  if ((value1 != '\0') && (value2 = (int)BSFixedString_QLength((uint64_t)(argument1 + 0x7c)), value2 != 0)) {
-    value3 = BSFixedString_QString((uint64_t)(argument1 + 0x7c));
+  value1 = (char)(((Callback0R)(*(uint64_t *)(*self + 0x78)))());
+  if ((value1 != '\0') && (value2 = (int)BSFixedString_QLength((uint64_t)(self + 0x7c)), value2 != 0)) {
+    value3 = BSFixedString_QString((uint64_t)(self + 0x7c));
     UIUtils_PlayMenuSound_char((uint64_t)(value3));
   }
-  if ((char)argument1[0x80] == '\0') {
-    BSGFxDisplayObject_GotoAndPlay((uint64_t)(argument1 + 0x66), (uint64_t)("Start"));
+  if ((char)self[0x80] == '\0') {
+    BSGFxDisplayObject_GotoAndPlay((uint64_t)(self + 0x66), (uint64_t)("Start"));
   }
-                     ((Callback1V)(*(uint64_t *)(*argument1 + 0x60)))((uint64_t)(argument1));
+                     ((Callback1V)(*(uint64_t *)(*self + 0x60)))((uint64_t)(self));
   return;
 }
 }   // namespace ns_HUDActorValueMeterBase_BeginFlashingMeterBar
@@ -175,17 +175,17 @@ uint64_t BSFixedString_QLength(uint64_t);
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t UIUtils_PlayMenuSound_char(uint64_t);
 
-uint64_t HUDActorValueMeterBase_onBarFlashedDark(uint64_t arg1)
+uint64_t HUDActorValueMeterBase_onBarFlashedDark(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = BSFixedString_QLength(arg1 + 0x3f0);
+    const uint64_t callResult2 = BSFixedString_QLength(self + 0x3f0);
     if (static_cast<uint32_t>(callResult2) == 0) {
         return callResult2;
     }
-    const uint64_t callResult3 = BSFixedString_QString(arg1 + 0x3f0);
+    const uint64_t callResult3 = BSFixedString_QString(self + 0x3f0);
     return UIUtils_PlayMenuSound_char(callResult3);
 }
 }   // namespace ns_HUDActorValueMeterBase_onBarFlashedDark
@@ -249,10 +249,10 @@ struct vc0 {
     virtual void s13();
 };
 
-void HUDActorValueMeterBase_onBarFlashingDone(__int64 a0)
+void HUDActorValueMeterBase_onBarFlashingDone(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s13();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s13();
     return;
 }
 }   // namespace ns_HUDActorValueMeterBase_onBarFlashingDone
@@ -343,10 +343,10 @@ struct vc0 {
 };
 
 
-void HUDActorValueMeterBase_CanPlaySoundEffects(__int64 a0)
+void HUDActorValueMeterBase_CanPlaySoundEffects(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s7();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s7();
     return;
 }
 }   // namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects
@@ -577,10 +577,10 @@ struct MeterFunctionArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Binds a method of the meter into a new callback and appends it to the array (a null entry when allocation fails).
-void MeterFunctionArray::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* meter, MeterFunction::Method method, void* arg1, void* arg2)
+void MeterFunctionArray::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* meter, MeterFunction::Method method, void* pMemberFunc, void* arFuncName)
 {
     void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(MeterFunction), 0, false);
-    MeterFunction* function = memory ? ConstructMeterFunction(memory, meter, method, arg1, arg2) : 0;
+    MeterFunction* function = memory ? ConstructMeterFunction(memory, meter, method, pMemberFunc, arFuncName) : 0;
     PushBack(function);
 }
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase
@@ -591,22 +591,22 @@ extern uint8_t BSTFunction_HUDActorValueMeterBase_vftable[];
 void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t *
-BSTFunction_HUDActorValueMeterBase_ctor(uint64_t *argument1,int64_t argument2,uint64_t *argument3,uint64_t argument4,
-             uint64_t argument5)
+BSTFunction_HUDActorValueMeterBase_ctor(uint64_t *self,int64_t arParentObject,uint64_t *apMemberFunc,uint64_t arFuncName,
+             uint64_t arFlashTarget)
 
 {
   int64_t value1;
 
-  value1 = argument2;
-  if (argument2 != 0) {
-    value1 = argument2 + 0x28;
+  value1 = arParentObject;
+  if (arParentObject != 0) {
+    value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(argument4),(uint64_t)(argument5));
-  *argument1 = (uint64_t)BSTFunction_HUDActorValueMeterBase_vftable;
-  argument1[4] = *argument3;
-  argument1[5] = argument3[1];
-  argument1[6] = argument2;
-  return argument1;
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  *self = (uint64_t)BSTFunction_HUDActorValueMeterBase_vftable;
+  self[4] = *apMemberFunc;
+  self[5] = apMemberFunc[1];
+  self[6] = arParentObject;
+  return self;
 }
 }   // namespace ns_BSTFunction_HUDActorValueMeterBase_ctor
 

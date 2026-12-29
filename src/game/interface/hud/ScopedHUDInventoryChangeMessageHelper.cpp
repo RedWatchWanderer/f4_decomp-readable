@@ -61,7 +61,7 @@ struct InsertEntry
     unsigned int m_uiField14; // +0x14
 };
 
-void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(void* self, void* a2, unsigned int aCount)
+void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(void* self, void* arExtra, unsigned int aCount)
 {
     if (aCount == 0)
         return;

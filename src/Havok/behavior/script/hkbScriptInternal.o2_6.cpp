@@ -31,10 +31,10 @@ struct vc0 {
 };
 
 
-void hkbInternal_hks_Debugger_OnRuntimeProfileStats(__int64 a0)
+void hkbInternal_hks_Debugger_OnRuntimeProfileStats(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s12();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s12();
     return;
 }
 }   // namespace ns_hkbInternal_hks_Debugger_OnRuntimeProfileStats
@@ -1166,20 +1166,20 @@ void hkbInternal_hks_netTransport_dtor(Object* self)
 namespace ns_hkbInternal_hks_netTransport_testBufferOverFlow {
 extern uint64_t hkbInternal_hks_Debugger_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_netTransport_testBufferOverFlow(int64_t argument1,uint64_t argument2,char argument3)
+void hkbInternal_hks_netTransport_testBufferOverFlow(int64_t self,uint64_t reqSize,char copyContents)
 {
-  uint64_t value1;
+  uint64_t allocate;
 
-  if (*(uint64_t *)(argument1 + 0x20) < argument2) {
-    value1 = hkbInternal_hks_Debugger_Allocate((uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(0), (uint64_t)(0), (uint64_t)(argument2));
-    if (*(int64_t *)(argument1 + 0x18) != 0) {
-      if (argument3 != '\0') {
-        memcpy((void *)(value1), (const void *)(*(int64_t *)(argument1 + 0x18)), (size_t)(*(uint64_t *)(argument1 + 0x20)));
+  if (*(uint64_t *)(self + 0x20) < reqSize) {
+    allocate = hkbInternal_hks_Debugger_Allocate((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(0), (uint64_t)(0), (uint64_t)(reqSize));
+    if (*(int64_t *)(self + 0x18) != 0) {
+      if (copyContents != '\0') {
+        memcpy((void *)(allocate), (const void *)(*(int64_t *)(self + 0x18)), (size_t)(*(uint64_t *)(self + 0x20)));
       }
-      hkbInternal_hks_Debugger_Allocate((uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(*(uint64_t *)(argument1 + 0x18)), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(0));
+      hkbInternal_hks_Debugger_Allocate((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(*(uint64_t *)(self + 0x18)), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(0));
     }
-    *(uint64_t *)(argument1 + 0x18) = value1;
-    *(uint64_t *)(argument1 + 0x20) = argument2;
+    *(uint64_t *)(self + 0x18) = allocate;
+    *(uint64_t *)(self + 0x20) = reqSize;
   }
   return;
 }
@@ -1875,21 +1875,21 @@ extern void hkbInternal_lua_pushfstring(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbInternal_hks_obj_tolstring(uint64_t, uint64_t, uint64_t);
 extern void hkbInternal_LuaPlus_ReportStackTrace(uint64_t, uint64_t);
 
-void hkbInternal_LuaPlus_ReportBadArgument(int64_t argument1,uint32_t argument2)
+void hkbInternal_LuaPlus_ReportBadArgument(int64_t L,uint32_t narg)
 {
-  uint64_t value1;
+  uint64_t tolstring;
   uint64_t value2;
 
-  hkbInternal_lua_pushfstring((uint64_t)(argument1), (uint64_t)("bad argument #%d"), (uint64_t)(argument2));
-  value2 = *(int64_t *)(argument1 + 0x48) - 0x10;
-  if (value2 < *(uint64_t *)(argument1 + 0x50)) {
-    value1 = 0;
+  hkbInternal_lua_pushfstring((uint64_t)(L), (uint64_t)("bad argument #%d"), (uint64_t)(narg));
+  value2 = *(int64_t *)(L + 0x48) - 0x10;
+  if (value2 < *(uint64_t *)(L + 0x50)) {
+    tolstring = 0;
   }
   else {
-    value1 = hkbInternal_hks_obj_tolstring((uint64_t)(argument1), (uint64_t)(value2), (uint64_t)(0));
+    tolstring = hkbInternal_hks_obj_tolstring((uint64_t)(L), (uint64_t)(value2), (uint64_t)(0));
   }
-  hkbInternal_LuaPlus_ReportStackTrace((uint64_t)(argument1), (uint64_t)(value1));
-  *(int64_t *)(argument1 + 0x48) = *(int64_t *)(argument1 + 0x48) + -0x10;
+  hkbInternal_LuaPlus_ReportStackTrace((uint64_t)(L), (uint64_t)(tolstring));
+  *(int64_t *)(L + 0x48) = *(int64_t *)(L + 0x48) + -0x10;
   return;
 }
 }   // namespace ns_hkbInternal_LuaPlus_ReportBadArgument
@@ -3387,41 +3387,41 @@ void hkbInternal_LuaPlus_LuaObject_RegisterHelper(BuildContext* context, void* s
 
 // @f4 0x141a16b00
 namespace ns_hkbInternal_LuaPlus_LuaObject_AddToLinkedList {
-void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(int64_t *argument1,int64_t argument2)
+void hkbInternal_LuaPlus_LuaObject_AddToLinkedList(int64_t *self,int64_t state)
 {
   int64_t value1;
 
-  *argument1 = argument2;
-  value1 = *(int64_t *)(*(int64_t *)(argument2 + 0x10) + 0x588);
+  *self = state;
+  value1 = *(int64_t *)(*(int64_t *)(state + 0x10) + 0x588);
   if (value1 == 0) {
-    *(int64_t **)(*(int64_t *)(argument2 + 0x10) + 0x588) = argument1;
-    argument1[3] = 0;
-    argument1[4] = 0;
+    *(int64_t **)(*(int64_t *)(state + 0x10) + 0x588) = self;
+    self[3] = 0;
+    self[4] = 0;
     return;
   }
-  argument1[3] = value1;
-  *(int64_t **)(*(int64_t *)(argument2 + 0x10) + 0x588) = argument1;
-  *(int64_t **)(argument1[3] + 0x20) = argument1;
-  argument1[4] = 0;
+  self[3] = value1;
+  *(int64_t **)(*(int64_t *)(state + 0x10) + 0x588) = self;
+  *(int64_t **)(self[3] + 0x20) = self;
+  self[4] = 0;
   return;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_AddToLinkedList
 
 // @f4 0x141a16b50
 namespace ns_hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList {
-void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(int64_t *argument1)
+void hkbInternal_LuaPlus_LuaObject_RemoveFromLinkedList(int64_t *self)
 {
-  if (*argument1 != 0) {
-    if (argument1[4] == 0) {
-      *(int64_t *)(*(int64_t *)(*argument1 + 0x10) + 0x588) = argument1[3];
+  if (*self != 0) {
+    if (self[4] == 0) {
+      *(int64_t *)(*(int64_t *)(*self + 0x10) + 0x588) = self[3];
     }
     else {
-      *(int64_t *)(argument1[4] + 0x18) = argument1[3];
+      *(int64_t *)(self[4] + 0x18) = self[3];
     }
-    if (argument1[3] != 0) {
-      *(int64_t *)(argument1[3] + 0x20) = argument1[4];
+    if (self[3] != 0) {
+      *(int64_t *)(self[3] + 0x20) = self[4];
     }
-    *argument1 = 0;
+    *self = 0;
   }
   return;
 }
@@ -3607,12 +3607,12 @@ int hksf_feof(HksFile* file)
 namespace ns_hkbInternal_hksf_wrapFileHandle {
 extern uint64_t hkbInternal_allocateFile(uint64_t, uint64_t);
 
-void hkbInternal_hksf_wrapFileHandle(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+void hkbInternal_hksf_wrapFileHandle(uint64_t file,uint64_t allocator,uint64_t allocatorUD)
 {
   uint64_t *value1;
 
-  value1 = (uint64_t *)hkbInternal_allocateFile((uint64_t)(argument2), (uint64_t)(argument3));
-  *value1 = argument1;
+  value1 = (uint64_t *)hkbInternal_allocateFile((uint64_t)(allocator), (uint64_t)(allocatorUD));
+  *value1 = file;
   return;
 }
 }   // namespace ns_hkbInternal_hksf_wrapFileHandle
@@ -3933,17 +3933,17 @@ int hksf_patchFilename(char* outbuffer, const char* filename)
 
 // @f4 0x141a16f90
 namespace ns_hkbInternal_replace_with_slash {
-void hkbInternal_replace_with_slash(char *argument1,char argument2,char argument3)
+void hkbInternal_replace_with_slash(char *pname,char oldchar,char newchar)
 {
   char value1;
 
-  value1 = *argument1;
+  value1 = *pname;
   while (value1 != '\0') {
-    if (*argument1 == argument2) {
-      *argument1 = argument3;
+    if (*pname == oldchar) {
+      *pname = newchar;
     }
-    argument1 = argument1 + 1;
-    value1 = *argument1;
+    pname = pname + 1;
+    value1 = *pname;
   }
   return;
 }
@@ -4079,13 +4079,13 @@ extern char str_wb;
 void* hkbInternal_lua_getallocf(void* arg, void** out);
 void* hkbInternal_hksf_fopen(void* arg, const char* name, void* a, void* b);
 
-bool hkbInternal_LuaPlus_LuaStateOutFile_Open(Object* self, void* arg1, void* arg2)
+bool hkbInternal_LuaPlus_LuaStateOutFile_Open(Object* self, void* s, void* fileName)
 {
     self->unk10();
 
     void* local;
-    void* result = hkbInternal_lua_getallocf(arg1, &local);
-    void* created = hkbInternal_hksf_fopen(arg2, &str_wb, result, local);
+    void* result = hkbInternal_lua_getallocf(s, &local);
+    void* created = hkbInternal_hksf_fopen(fileName, &str_wb, result, local);
     self->field08 = created;
     return created != 0;
 }

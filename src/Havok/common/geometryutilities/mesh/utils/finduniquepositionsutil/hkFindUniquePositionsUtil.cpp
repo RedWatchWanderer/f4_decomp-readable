@@ -190,13 +190,13 @@ int hkFindUniquePositionsUtil::addPosition(const hkVector4f& position)
 namespace ns_hkFindUniquePositionsUtil_addPositions {
 extern void hkFindUniquePositionsUtil_addPosition(uint64_t, uint64_t);
 
-void hkFindUniquePositionsUtil_addPositions(uint64_t argument1,int64_t argument2,int argument3)
+void hkFindUniquePositionsUtil_addPositions(uint64_t self,int64_t pos,int numPos)
 {
   int64_t value1;
 
-  value1 = (int64_t)argument3 * 0x10 + argument2;
-  for (; argument2 != value1; argument2 = argument2 + 0x10) {
-    hkFindUniquePositionsUtil_addPosition((uint64_t)(argument1), (uint64_t)(argument2));
+  value1 = (int64_t)numPos * 0x10 + pos;
+  for (; pos != value1; pos = pos + 0x10) {
+    hkFindUniquePositionsUtil_addPosition((uint64_t)(self), (uint64_t)(pos));
   }
   return;
 }

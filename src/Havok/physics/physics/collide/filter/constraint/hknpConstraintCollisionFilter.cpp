@@ -211,10 +211,10 @@ void hknpConstraintCollisionFilter_onConstraintDisabledSignal();
 void hknpConstraintCollisionFilter_subscribeToWorld(Object* apThis, Arg1* apArg1)
 {
 	hknpConstraintCollisionFilter_unsubscribeFromWorld();
-	unsigned __int64 r1 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k560, apThis, hknpConstraintCollisionFilter_onConstraintEnabledSignal, str_hknpConstraintCollisionFilter);
-	unsigned __int64 v0 = r1;
-	unsigned __int64 r2 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k568, apThis, hknpConstraintCollisionFilter_onConstraintDisabledSignal, str_hknpConstraintCollisionFilter);
-	unsigned __int64 v1 = r2;
+	unsigned __int64 hknpConstraintCollisionFilter = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k560, apThis, hknpConstraintCollisionFilter_onConstraintEnabledSignal, str_hknpConstraintCollisionFilter);
+	unsigned __int64 v0 = hknpConstraintCollisionFilter;
+	unsigned __int64 hknpConstraintCollisionFilter2 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k568, apThis, hknpConstraintCollisionFilter_onConstraintDisabledSignal, str_hknpConstraintCollisionFilter);
+	unsigned __int64 v1 = hknpConstraintCollisionFilter2;
 	apThis->p30 = apArg1;
 }
 }   // namespace ns_hknpConstraintCollisionFilter_subscribeToWorld

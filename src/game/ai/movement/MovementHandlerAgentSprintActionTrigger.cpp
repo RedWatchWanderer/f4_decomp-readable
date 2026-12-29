@@ -375,13 +375,13 @@ void MovementHandlerAgentSprintActionTrigger_Activate(Object* apThis)
 	unsigned int r0 = apThis->p10->V1();
 	unsigned int v0 = (unsigned int)r0;
 	apThis->u28 = (unsigned int)r0;
-	Result1* r1 = TESForm_GetFormByNumericID(v0);
-	if (r1)
+	Result1* formByNumericID = TESForm_GetFormByNumericID(v0);
+	if (formByNumericID)
 	{
-	if (r1->u1a == 0x41)
+	if (formByNumericID->u1a == 0x41)
 	{
-	Result2* r2 = Actor_GetActorHandle(r1, &kLocal8);
-	apThis->u2c = r2->u0;
+	Result2* actorHandle = Actor_GetActorHandle(formByNumericID, &kLocal8);
+	apThis->u2c = actorHandle->u0;
 	}
 	}
 }

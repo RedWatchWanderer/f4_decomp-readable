@@ -886,21 +886,21 @@ void ConstructMovementAvoidanceRecords(MovementRecord **storage, unsigned first,
 namespace ns_Find_AvoidActorInfo {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t);
 
-uint32_t Find_AvoidActorInfo(int64_t argument1,uint32_t *argument2,uint32_t argument3,uintptr_t argument4)
+uint32_t Find_AvoidActorInfo(int64_t arArray,uint32_t *arValue,uint32_t aiStartIndex,uintptr_t arFunctor)
 
 {
   uint32_t value1;
   char value2;
   uint32_t value3;
 
-  value1 = *(uint32_t *)(argument1 + 0x18);
+  value1 = *(uint32_t *)(arArray + 0x18);
   value3 = 0xffffffff;
-  while ((argument3 < value1 && (value3 == 0xffffffff))) {
-    value2 = (char)(reinterpret_cast<StoredCallback1>(argument4)((uint64_t)((uint64_t)argument3 * 0x40 + *(int64_t *)(argument1 + 8)), (uint64_t)(*argument2)));
+  while ((aiStartIndex < value1 && (value3 == 0xffffffff))) {
+    value2 = (char)(reinterpret_cast<StoredCallback1>(arFunctor)((uint64_t)((uint64_t)aiStartIndex * 0x40 + *(int64_t *)(arArray + 8)), (uint64_t)(*arValue)));
     if (value2 != '\0') {
-      value3 = argument3;
+      value3 = aiStartIndex;
     }
-    argument3 = argument3 + 1;
+    aiStartIndex = aiStartIndex + 1;
   }
   return value3;
 }
@@ -919,18 +919,18 @@ public:
 uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(uint64_t, uint32_t);
 uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
 
-uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(uint64_t arg1, uint64_t arg2)
+uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(uint64_t self, uint64_t arRetVal)
 {
     uint32_t outputValue1;
-    reinterpret_cast<DispatchInterface_1d*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_1d*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value321 = outputValue1;
-    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arg2, value321);
+    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
     const uint32_t value461 = outputValue1;
     uint32_t loopValue1 = 0;
     if (!(value461 <= 0)) {
         for (;;) {
-            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arg2);
-            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), arg1);
+            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arRetVal);
+            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), self);
             loopValue1 = (loopValue1 + 1);
             const uint32_t value711 = outputValue1;
             if (!(loopValue1 < value711)) {
@@ -1540,13 +1540,13 @@ uint32_t Array::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_Add(const Item& it
 namespace ns_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider {
 uint64_t BSTArray_ConstructItems_AvoidActorInfo(uint64_t, uint32_t, uint32_t, uint64_t);
 
-uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider(uint64_t arg1, uint64_t arg2)
+uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(arg1));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((arg1 + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
+    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
     if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_AvoidActorInfo(arg1, callResult571, 1, arg2);
+        BSTArray_ConstructItems_AvoidActorInfo(self, callResult571, 1, aValue);
     }
     return callResult571;
 }
@@ -1890,18 +1890,18 @@ public:
 uint64_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(uint64_t, uint32_t);
 uint64_t AvoidActorInfo_Read(uint64_t, uint64_t);
 
-uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read(uint64_t arg1, uint64_t arg2)
+uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read(uint64_t arStream, uint64_t arRetVal)
 {
     uint32_t outputValue1;
-    reinterpret_cast<DispatchInterface_1d*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_1d*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value321 = outputValue1;
-    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arg2, value321);
+    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
     const uint32_t value461 = outputValue1;
     uint32_t loopValue1 = 0;
     if (!(value461 <= 0)) {
         for (;;) {
-            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arg2);
-            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), arg1);
+            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arRetVal);
+            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), arStream);
             loopValue1 = (loopValue1 + 1);
             const uint32_t value711 = outputValue1;
             if (!(loopValue1 < value711)) {

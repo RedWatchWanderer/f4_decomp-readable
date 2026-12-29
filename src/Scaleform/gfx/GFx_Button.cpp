@@ -2263,18 +2263,18 @@ typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_InteractiveObject_OnEventLoad(void);
 
-void Scaleform_GFx_Button_OnEventLoad(int64_t argument1)
+void Scaleform_GFx_Button_OnEventLoad(int64_t self)
 {
   uint8_t value1;
   int64_t *value2;
 
   Scaleform_GFx_InteractiveObject_OnEventLoad();
-  value1 = *(uint8_t *)(argument1 + 0x6d);
+  value1 = *(uint8_t *)(self + 0x6d);
   if (value1 == 0) {
     return;
   }
   value2 = (int64_t *)
-           ((Callback1R)(*(uint64_t *)(*(int64_t *)(argument1 + (uint64_t)value1 * 4) + 0x18)))((uint64_t)(argument1 + (uint64_t)value1 * 4));
+           ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x18)))((uint64_t)(self + (uint64_t)value1 * 4));
                      ((Callback1V)(*(uint64_t *)(*value2 + 0xb0)))((uint64_t)(value2));
   return;
 }
@@ -2285,14 +2285,14 @@ namespace ns_Scaleform_GFx_Button_OnEventUnload {
 extern void Scaleform_GFx_InteractiveObject_OnEventUnload(uint64_t);
 extern void Scaleform_GFx_Button_UnloadCharactersForState(uint64_t, uint64_t);
 
-void Scaleform_GFx_Button_OnEventUnload(int64_t argument1)
+void Scaleform_GFx_Button_OnEventUnload(int64_t self)
 {
-  *(uint16_t *)(argument1 + 0x6a) = *(uint16_t *)(argument1 + 0x6a) | 0x1000;
-  Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(argument1), (uint64_t)(0));
-  Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(argument1), (uint64_t)(1));
-  Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(argument1), (uint64_t)(2));
-  Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(argument1), (uint64_t)(3));
-  Scaleform_GFx_InteractiveObject_OnEventUnload((uint64_t)(argument1));
+  *(uint16_t *)(self + 0x6a) = *(uint16_t *)(self + 0x6a) | 0x1000;
+  Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(0));
+  Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(1));
+  Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(2));
+  Scaleform_GFx_Button_UnloadCharactersForState((uint64_t)(self), (uint64_t)(3));
+  Scaleform_GFx_InteractiveObject_OnEventUnload((uint64_t)(self));
   return;
 }
 }   // namespace ns_Scaleform_GFx_Button_OnEventUnload

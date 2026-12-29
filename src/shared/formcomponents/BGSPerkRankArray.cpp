@@ -328,9 +328,9 @@ struct Elem1_8
 
 unsigned int BSTArray_unsigned_int_BSScrapArrayAllocator_Add_int(Object* apThis, unsigned int auiArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 4);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

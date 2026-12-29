@@ -31,8 +31,8 @@ void NiPoint3InterpController_CopyMembers();
 void NiLightColorController_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPoint3InterpController_CopyMembers();
-	unsigned short v0 = apThis->u50;
-	apArg1->u50 = (unsigned short)v0;
+	unsigned short u502 = apThis->u50;
+	apArg1->u50 = (unsigned short)u502;
 }
 }   // namespace ns_NiLightColorController_CopyMembers
 
@@ -337,9 +337,9 @@ namespace ns_NiLightColorController_GetCtlrID {
 extern unsigned char str_Ambient[];
 extern unsigned char str_Diffuse[];
 
-uint64_t NiLightColorController_GetCtlrID(uint64_t arg1)
+uint64_t NiLightColorController_GetCtlrID(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x50);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x50);
     if ((value1 & 1) != 0) {
         return reinterpret_cast<uintptr_t>(str_Ambient);
     }

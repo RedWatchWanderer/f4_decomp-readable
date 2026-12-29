@@ -41,6 +41,7 @@
 #include "shared/BSPathingStreamRead.h"
 #include "AITimeStamp.h"
 #include "shared/Form.h"
+#include "fields/BGSProcedureUseWeaponExecState.h"
 
 // @f4 0x14070ecc0
 namespace ns_BGSProcedureUseWeapon_lambda_3763db3e_ctor {
@@ -162,16 +163,16 @@ struct Cls_2 {
     void (*fn48)();
 };
 
-extern "C" void BGSProcedureUseWeapon_InitActorLocation(void* self, void* a2, void* a3)
+extern "C" void BGSProcedureUseWeapon_InitActorLocation(void* self, void* arContext, void* arVisitor)
 {
-    Cls_1* p = *reinterpret_cast<Cls_1**>(reinterpret_cast<uint8_t*>(a2) + 8);
+    Cls_1* p = *reinterpret_cast<Cls_1**>(reinterpret_cast<uint8_t*>(arContext) + 8);
     if (p->ptr28 == nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x30) == 0) {
         Cls_2* v = *reinterpret_cast<Cls_2**>(self);
         v->fn48();
     }
     void* rdx = p->ptr10;
     if (rdx != nullptr) {
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(a3, rdx);
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, rdx);
     }
 }
 }   // namespace ns_BGSProcedureUseWeapon_InitActorLocation
@@ -916,14 +917,14 @@ extern unsigned char BGSProcedureUseWeaponExecState_vftable_BSTEventSink[];
 extern unsigned char BSTEventSink_WeaponFiredEvent_vftable[];
 extern unsigned char IProcedureTreeExecState_vftable[];
 
-uint64_t BGSProcedureUseWeaponExecState_dtor(uint64_t arg1)
+uint64_t BGSProcedureUseWeaponExecState_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSProcedureUseWeaponExecState_vftable_BGSTypedItem);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSProcedureUseWeaponExecState_vftable_BSTEventSink);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureUseWeaponExecState_vftable_BGSTypedItem);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BGSProcedureUseWeaponExecState_vftable_BSTEventSink);
     BGSProcedureUseWeaponExecState_RecycleChildren();
-    TESObjectWEAP_UnregisterWeaponFiredEvent(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_WeaponFiredEvent_vftable);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+    TESObjectWEAP_UnregisterWeaponFiredEvent(self + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_WeaponFiredEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_dtor
@@ -1013,7 +1014,7 @@ uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
-void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t argument1)
+void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
 
 {
 
@@ -1025,7 +1026,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t argument1)
 
   int64_t *value4;
 
-  value1 = *(int64_t **)(argument1 + 0x10);
+  value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pLocation;
 
   if (value1 != (int64_t *)0x0) {
 
@@ -1043,9 +1044,9 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t argument1)
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x18);
+  value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTargetLocation;
 
-  *(uint64_t *)(argument1 + 0x10) = 0;
+  *(uint64_t *)&((fields::BGSProcedureUseWeaponExecState *)self)->pLocation = 0;
 
   if (value1 != (int64_t *)0x0) {
 
@@ -1063,9 +1064,9 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t argument1)
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x20);
+  value1 = *(int64_t * *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTravelExecState;
 
-  *(uint64_t *)(argument1 + 0x18) = 0;
+  *(uint64_t *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTargetLocation = 0;
 
   if (value1 != (int64_t *)0x0) {
 
@@ -1083,7 +1084,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t argument1)
 
   }
 
-  *(uint64_t *)(argument1 + 0x20) = 0;
+  *(uint64_t *)&((fields::BGSProcedureUseWeaponExecState *)self)->pTravelExecState = 0;
 
   return;
 
@@ -1649,15 +1650,15 @@ public:
 
 void BGSProcedureUseWeaponExecState_InitLoadGame(Object* apThis, unsigned __int64 auiArg1)
 {
-	Type1_10* v0 = apThis->p10;
-	if (v0)
+	Type1_10* p102 = apThis->p10;
+	if (p102)
 	{
-	v0->V26();
+	p102->V26();
 	}
-	Type2_18* v1 = apThis->p18;
-	if (v1)
+	Type2_18* p182 = apThis->p18;
+	if (p182)
 	{
-	v1->V26(auiArg1);
+	p182->V26(auiArg1);
 	}
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_InitLoadGame
@@ -2905,9 +2906,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void EquippedWeapon_dtor(uint64_t arg1)
+void EquippedWeapon_dtor(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (!(value131 == 0)) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue221 != 0)) {
@@ -2915,7 +2916,7 @@ void EquippedWeapon_dtor(uint64_t arg1)
             reinterpret_cast<DispatchInterface_1f*>(value131)->Invoke();
         }
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value341 == 0)) {
         const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
         if (!(atomicValue431 != 0)) {
@@ -3742,9 +3743,9 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTy
 
 // @f4 0x140713dd0
 namespace ns_ActorState_QGunLowered {
-bool ActorState_QGunLowered(uint64_t arg1)
+bool ActorState_QGunLowered(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xc);
     return (((value1 >> 14) & 15) - 1) <= 2;
 }
 }   // namespace ns_ActorState_QGunLowered

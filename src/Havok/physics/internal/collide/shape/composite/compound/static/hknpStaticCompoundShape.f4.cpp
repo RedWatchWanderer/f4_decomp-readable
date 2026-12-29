@@ -3588,22 +3588,22 @@ void hknpCompoundShapeInternals_queryAabbImpl_1_hkArray(
     const Param1* b,
     void* c,
     CompoundShape* shape,
-    Param4* p4,
-    void* p5,
-    void* p6,
+    Param4* targetShapeInfo,
+    void* targetShapeFilterData,
+    void* collector,
     hkAabb* nearMiss)
 {
     QueryType query;
     query.m_shape = shape;
-    query.m_p4_28 = p4->m_28;
+    query.m_p4_28 = targetShapeInfo->m_28;
     query.m_aabb = b->m_aabb;
     query.m_a = a;
     query.m_b = (void*)b;
     query.m_c = c;
-    query.m_p5 = p5;
-    query.m_p4 = p4;
+    query.m_p5 = targetShapeFilterData;
+    query.m_p4 = targetShapeInfo;
     query.m_a_8 = a->m_8;
-    query.m_p6 = p6;
+    query.m_p6 = collector;
 
     if (nearMiss) {
         QueriesType::aabbOverlapsNearMiss(shape->m_treeHolder->m_tree, query.m_aabb, query, *nearMiss);
@@ -3734,22 +3734,22 @@ void hknpCompoundShapeInternals_queryAabbImpl_1_hknpCollisionQueryCollector(
     const Param1* b,
     void* c,
     CompoundShape* shape,
-    Param4* p4,
-    void* p5,
-    void* p6,
+    Param4* targetShapeInfo,
+    void* targetShapeFilterData,
+    void* collector,
     hkAabb* nearMiss)
 {
     QueryType query;
     query.m_shape = shape;
-    query.m_p4_28 = p4->m_28;
+    query.m_p4_28 = targetShapeInfo->m_28;
     query.m_aabb = b->m_aabb;
     query.m_a = a;
     query.m_b = (void*)b;
     query.m_c = c;
-    query.m_p5 = p5;
-    query.m_p4 = p4;
+    query.m_p5 = targetShapeFilterData;
+    query.m_p4 = targetShapeInfo;
     query.m_a_8 = a->m_8;
-    query.m_p6 = p6;
+    query.m_p6 = collector;
 
     if (nearMiss) {
         QueriesType::aabbOverlapsNearMiss(shape->m_treeHolder->m_tree, query.m_aabb, query, *nearMiss);
@@ -3880,22 +3880,22 @@ void hknpCompoundShapeInternals_queryAabbImpl_0_hkArray(
     const Param1* b,
     void* c,
     CompoundShape* shape,
-    Param4* p4,
-    void* p5,
-    void* p6,
+    Param4* targetShapeInfo,
+    void* targetShapeFilterData,
+    void* collector,
     hkAabb* nearMiss)
 {
     QueryType query;
     query.m_shape = shape;
-    query.m_p4_28 = p4->m_28;
+    query.m_p4_28 = targetShapeInfo->m_28;
     query.m_aabb = b->m_aabb;
     query.m_a = a;
     query.m_b = (void*)b;
     query.m_c = c;
-    query.m_p5 = p5;
-    query.m_p4 = p4;
+    query.m_p5 = targetShapeFilterData;
+    query.m_p4 = targetShapeInfo;
     query.m_a_8 = a->m_8;
-    query.m_p6 = p6;
+    query.m_p6 = collector;
 
     if (nearMiss) {
         QueriesType::aabbOverlapsNearMiss(shape->m_treeHolder->m_tree, query.m_aabb, query, *nearMiss);
@@ -4026,22 +4026,22 @@ void hknpCompoundShapeInternals_queryAabbImpl_0_hknpCollisionQueryCollector(
     const Param1* b,
     void* c,
     CompoundShape* shape,
-    Param4* p4,
-    void* p5,
-    void* p6,
+    Param4* targetShapeInfo,
+    void* targetShapeFilterData,
+    void* collector,
     hkAabb* nearMiss)
 {
     QueryType query;
     query.m_shape = shape;
-    query.m_p4_28 = p4->m_28;
+    query.m_p4_28 = targetShapeInfo->m_28;
     query.m_aabb = b->m_aabb;
     query.m_a = a;
     query.m_b = (void*)b;
     query.m_c = c;
-    query.m_p5 = p5;
-    query.m_p4 = p4;
+    query.m_p5 = targetShapeFilterData;
+    query.m_p4 = targetShapeInfo;
     query.m_a_8 = a->m_8;
-    query.m_p6 = p6;
+    query.m_p6 = collector;
 
     if (nearMiss) {
         QueriesType::aabbOverlapsNearMiss(shape->m_treeHolder->m_tree, query.m_aabb, query, *nearMiss);

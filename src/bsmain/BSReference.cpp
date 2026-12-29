@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "NiAVObject.h"
 #include "shared/NiTMallocInterface.h"
+#include "fields/BSReference.h"
 
 // @f4 0x141cfb6d0
 namespace ns_BSReference_LoadBinary {
@@ -74,10 +75,10 @@ extern "C" {
     void NiStream_SaveCString(void* param1, void* param2);
 }
 
-void BSReference_SaveBinary(void* param_rcx, void* param_rdx) {
-    NiObject_SaveBinary(param_rcx);
-    void* arg_rdx = *(void**)((uint8_t*)param_rcx + 0x10);
-    NiStream_SaveCString(param_rdx, arg_rdx);
+void BSReference_SaveBinary(void* self, void* arStream) {
+    NiObject_SaveBinary(self);
+    void* arg_rdx = *(void* *)&((fields::BSReference *)self)->pName;
+    NiStream_SaveCString(arStream, arg_rdx);
 }
 }   // namespace ns_BSReference_SaveBinary
 
@@ -85,13 +86,13 @@ void BSReference_SaveBinary(void* param_rcx, void* param_rdx) {
 namespace ns_BSReference_IsEqual {
 uint64_t NiObject_IsEqual();
 
-bool BSReference_IsEqual(uint64_t arg1, uint64_t arg2)
+bool BSReference_IsEqual(uint64_t self, uint64_t apObject)
 {
     const uint64_t callResult1 = NiObject_IsEqual();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(value2 == 0)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apObject + 0x10);
             if (!(value3 == 0)) {
                 const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value2), reinterpret_cast<const char*>(value3)));
                 return callResult2 == 0;

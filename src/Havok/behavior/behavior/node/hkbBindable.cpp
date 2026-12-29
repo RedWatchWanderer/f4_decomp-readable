@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkbBindable.h"
+#include "fields/hkbVariableBindingSet.h"
 
 // @f4 0x1418bab60
 namespace ns_hkbBindable_collectBindables {
@@ -260,16 +262,16 @@ namespace ns_hkbBindable_CacheBindablesCollector_collectBindable {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hkbBindable_CacheBindablesCollector_collectBindable(int64_t argument1,int64_t argument2)
+void hkbBindable_CacheBindablesCollector_collectBindable(int64_t self,int64_t bindable)
 {
   int64_t value1;
 
-  value1 = *(int64_t *)(argument1 + 8);
-  if ((argument2 != value1) && (*(int64_t *)(argument2 + 0x10) != 0)) {
+  value1 = *(int64_t *)(self + 8);
+  if ((bindable != value1) && (*(int64_t *)&((fields::hkbBindable *)bindable)->m_variableBindingSet_m_pntr != 0)) {
     if (*(uint32_t *)(value1 + 0x20) == (*(uint32_t *)(value1 + 0x24) & 0x3fffffff)) {
       hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1 + 0x18), (uint64_t)(8));
     }
-    *(int64_t *)(*(int64_t *)(value1 + 0x18) + (int64_t)*(int *)(value1 + 0x20) * 8) = argument2;
+    *(int64_t *)(*(int64_t *)(value1 + 0x18) + (int64_t)*(int *)(value1 + 0x20) * 8) = bindable;
     *(int *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1;
   }
   return;
@@ -509,25 +511,25 @@ namespace ns_hkbBindable_copyVariableToEnableInternal {
 extern void hkbVariableBindingSet_copyVariableToEnable(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbVariableBindingSet_initMemberOffsetsInternal(uint64_t, uint64_t, uint64_t);
 
-void hkbBindable_copyVariableToEnableInternal(uint64_t argument1,uint64_t argument2,int64_t argument3,uint64_t argument4)
+void hkbBindable_copyVariableToEnableInternal(uint64_t bindable,uint64_t syncVariableSetup,int64_t variableBindingSet,uint64_t rootBehavior)
 {
   uint64_t value1;
-  int64_t value2;
+  int64_t index;
 
-  if (*(int *)(argument3 + 0x20) != -1) {
-    if (*(char *)(argument3 + 0x25) == '\0') {
-      if (0 < (int)*(uint32_t *)(argument3 + 0x18)) {
-        value2 = 0;
-        value1 = (uint64_t)*(uint32_t *)(argument3 + 0x18);
+  if (*(int *)(variableBindingSet + 0x20) != -1) {
+    if (*(char *)(variableBindingSet + 0x25) == '\0') {
+      if (0 < (int)*(uint32_t *)(variableBindingSet + 0x18)) {
+        index = 0;
+        value1 = (uint64_t)*(uint32_t *)(variableBindingSet + 0x18);
         do {
-          hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(argument3), (uint64_t)(*(int64_t *)(argument3 + 0x10) + value2), (uint64_t)(argument1));
-          value2 = value2 + 0x28;
+          hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(variableBindingSet), (uint64_t)(*(int64_t *)(variableBindingSet + 0x10) + index), (uint64_t)(bindable));
+          index = index + 0x28;
           value1 = value1 - 1;
         } while (value1 != 0);
       }
-      *(uint8_t *)(argument3 + 0x25) = 1;
+      *(uint8_t *)(variableBindingSet + 0x25) = 1;
     }
-    hkbVariableBindingSet_copyVariableToEnable((uint64_t)(argument3), (uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(argument4));
+    hkbVariableBindingSet_copyVariableToEnable((uint64_t)(variableBindingSet), (uint64_t)(syncVariableSetup), (uint64_t)(bindable), (uint64_t)(rootBehavior));
   }
   return;
 }
@@ -585,22 +587,22 @@ unsigned int hkbBindable::copyVariablesToMembersInternal(hkbBindable* bindable, 
 namespace ns_hkbVariableBindingSet_initMemberOffsets {
 extern void hkbVariableBindingSet_initMemberOffsetsInternal(uint64_t, uint64_t, uint64_t);
 
-void hkbVariableBindingSet_initMemberOffsets(int64_t argument1,uint64_t argument2)
+void hkbVariableBindingSet_initMemberOffsets(int64_t self,uint64_t bindable)
 {
   uint64_t value1;
-  int64_t value2;
+  int64_t index;
 
-  if (*(char *)(argument1 + 0x25) == '\0') {
-    if (0 < (int)*(uint32_t *)(argument1 + 0x18)) {
-      value2 = 0;
-      value1 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+  if (((fields::hkbVariableBindingSet *)self)->m_initializedOffsets_m_bool == '\0') {
+    if (0 < (int)*(uint32_t *)&((fields::hkbVariableBindingSet *)self)->m_bindings_m_size) {
+      index = 0;
+      value1 = (uint64_t)*(uint32_t *)&((fields::hkbVariableBindingSet *)self)->m_bindings_m_size;
       do {
-        hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(argument1), (uint64_t)(*(int64_t *)(argument1 + 0x10) + value2), (uint64_t)(argument2));
-        value2 = value2 + 0x28;
+        hkbVariableBindingSet_initMemberOffsetsInternal((uint64_t)(self), (uint64_t)(*(int64_t *)&((fields::hkbVariableBindingSet *)self)->m_bindings_m_data + index), (uint64_t)(bindable));
+        index = index + 0x28;
         value1 = value1 - 1;
       } while (value1 != 0);
     }
-    *(uint8_t *)(argument1 + 0x25) = 1;
+    *(uint8_t *)&((fields::hkbVariableBindingSet *)self)->m_initializedOffsets_m_bool = 1;
   }
   return;
 }

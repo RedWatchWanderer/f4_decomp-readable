@@ -16,10 +16,10 @@ namespace ns_GameScript_mem_Cell_EnableFastTravel {
 void TESObjectCELL_SetCantTravelFrom(char*, bool);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_mem_Cell_EnableFastTravel(char* arg0, char* arg1, char* arg2, uint8_t arg3)
+void GameScript_mem_Cell_EnableFastTravel(char* apVM, char* auiStackID, char* apSelf, uint8_t arg3)
 {
     bool value1 = arg3 == 0;
-    TESObjectCELL_SetCantTravelFrom(arg2, value1);
+    TESObjectCELL_SetCantTravelFrom(apSelf, value1);
 }
 }   // namespace ns_GameScript_mem_Cell_EnableFastTravel
 
@@ -89,15 +89,15 @@ void TESObjectCELL_SetDetachTime_uint(char*, uint32_t, uint32_t);
 extern char* tes_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_mem_Cell_Reset(char* arg0, uint32_t arg1, char* arg2)
+void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
 {
     char* value1 = tes_2;
-    uint8_t result2 = TES_IsCellLoaded(value1, arg2, 0);
+    uint8_t result2 = TES_IsCellLoaded(value1, apSelf, 0);
     if (result2 != 0) {
-        GameScript_LogFormError_TESForm(arg2, "is loaded or buffered to be loaded - resetting will be postponed and odd things may happen", arg0, arg1, 0x1);
+        GameScript_LogFormError_TESForm(apSelf, "is loaded or buffered to be loaded - resetting will be postponed and odd things may happen", apVM, auiStackID, 0x1);
     }
-    uint32_t value5 = arg1 | 0xffffffff;
-    TESObjectCELL_SetDetachTime_uint(arg2, value5, 0);
+    uint32_t value5 = auiStackID | 0xffffffff;
+    TESObjectCELL_SetDetachTime_uint(apSelf, value5, 0);
 }
 }   // namespace ns_GameScript_mem_Cell_Reset
 

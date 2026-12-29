@@ -33,20 +33,20 @@ uint64_t GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle(uint64_t, uint6
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_GameVM;
 
-uint64_t GameScript_FormOrInventoryObj_ctor_uint64(uint64_t arg1, uint64_t arg2)
+uint64_t GameScript_FormOrInventoryObj_ctor_uint64(uint64_t self, uint64_t ahObj)
 {
     uint64_t outputValue1;
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x8) = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(0);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_GameVM;
     outputValue1 = static_cast<uint64_t>(0);
-    GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle((value3 + 0x1e0), arg2, reinterpret_cast<uintptr_t>(&outputValue1), arg1 + 0x8, arg1);
+    GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle((value3 + 0x1e0), ahObj, reinterpret_cast<uintptr_t>(&outputValue1), self + 0x8, self);
     const uint64_t value6 = outputValue1;
     if (value6 == 0) {
-        return arg1;
+        return self;
     }
-    *reinterpret_cast<uint64_t*>(arg1) = value6;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = value6;
+    return self;
 }
 }   // namespace ns_GameScript_FormOrInventoryObj_ctor_uint64
 
@@ -63,11 +63,11 @@ void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->m_type == 
 // @f4 0x1412c6540
 namespace ns_GameScript_FormOrInventoryObj_GetContainer {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void* GameScript_FormOrInventoryObj_GetContainer(char* arg0)
+void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 {
-    uint16_t value1 = *reinterpret_cast<uint16_t*>((arg0 + 0x8));
+    uint16_t value1 = *reinterpret_cast<uint16_t*>((self + 0x8));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
+        char* value2 = *reinterpret_cast<char**>(self);
         char* value3 = *reinterpret_cast<char**>(value2);
         return (*reinterpret_cast<void* (***)(char*)>(value2))[51](value2);
     }

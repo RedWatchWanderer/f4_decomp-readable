@@ -261,19 +261,19 @@ void hknpMxContactSolver_destroyInjectors(void* context, LocalObject* buffer, in
 
 // @f4 0x1417aade0
 namespace ns_hknpMxContactSolver_bindInjectors {
-void hknpMxContactSolver_bindInjectors(uint64_t argument1,int64_t argument2,uint64_t *argument3,int argument4)
+void hknpMxContactSolver_bindInjectors(uint64_t self,int64_t injectors,uint64_t *writers,int numInjectors)
 {
   int64_t value1;
   uint64_t value2;
   int64_t value3;
 
-  value3 = (int64_t)argument4;
-  if (0 < argument4) {
-    argument2 = argument2 - (int64_t)argument3;
+  value3 = (int64_t)numInjectors;
+  if (0 < numInjectors) {
+    injectors = injectors - (int64_t)writers;
     do {
-      value1 = *(int64_t *)(argument2 + (int64_t)argument3);
-      value2 = *argument3;
-      argument3 = argument3 + 1;
+      value1 = *(int64_t *)(injectors + (int64_t)writers);
+      value2 = *writers;
+      writers = writers + 1;
       *(uint64_t *)(value1 + 0x810) = value2;
       *(uint64_t *)(value1 + 0x800) = 0;
       value3 = value3 + -1;

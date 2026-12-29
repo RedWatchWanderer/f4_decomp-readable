@@ -23,6 +23,7 @@
 #include "shared/ManagedObject.h"
 #include "BaseFormComponent.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "fields/Projectile.h"
 
 // @f4 0x140fa2db0
 namespace ns_BarrierProjectile_ctor {
@@ -1228,7 +1229,7 @@ void BSTArray_RemoveFast_BarrierProjectile(void* storage, uint32_t first, uint32
 namespace ns_Projectile_RemoveImpacts {
 void Projectile_ImpactData_dtor(uint64_t);
 
-void Projectile_RemoveImpacts(int64_t argument1)
+void Projectile_RemoveImpacts(int64_t self)
 
 {
 
@@ -1236,13 +1237,13 @@ void Projectile_RemoveImpacts(int64_t argument1)
 
   uint64_t value2;
 
-  value1 = *(int64_t *)(argument1 + 0x110);
+  value1 = *(int64_t *)&((fields::Projectile *)self)->ImpactsA_pBuffer;
 
   if (value1 != 0) {
 
-    if (*(uint32_t *)(argument1 + 0x120) != 0) {
+    if (((fields::Projectile *)self)->ImpactsA_iSize != 0) {
 
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x120);
+      value2 = (uint64_t)((fields::Projectile *)self)->ImpactsA_iSize;
 
       do {
 
@@ -1256,11 +1257,11 @@ void Projectile_RemoveImpacts(int64_t argument1)
 
     }
 
-    *(uint32_t *)(argument1 + 0x120) = 0;
+    ((fields::Projectile *)self)->ImpactsA_iSize = 0;
 
   }
 
-  *(uint64_t *)(argument1 + 0x260) = *(uint64_t *)(argument1 + 0x260) & 0xffffff7fffbfffff;
+  *(uint64_t *)&((fields::Projectile *)self)->uiFlags = *(uint64_t *)&((fields::Projectile *)self)->uiFlags & 0xffffff7fffbfffff;
 
   return;
 

@@ -14,32 +14,33 @@
 #include "shared/hkStringMapOperations.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hkCachedHashMap.h"
+#include "fields/hknpSolverData.h"
 
 // @f4 0x1418f42f0
 namespace ns_hknpSolverData_clear {
 extern void hkBlockStreamBase_Stream_clear(uint64_t, uint64_t);
 
-void hknpSolverData_clear(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpSolverData_clear(int64_t self,uint64_t jacobianAllocator,uint64_t tempAllocator)
 {
   int64_t value1;
-  int64_t value2;
+  int64_t index;
   uint64_t value3;
 
-  if (0 < (int)*(uint32_t *)(argument1 + 0x148)) {
-    value3 = (uint64_t)*(uint32_t *)(argument1 + 0x148);
-    value2 = 0;
+  if (0 < (int)*(uint32_t *)&((fields::hknpSolverData *)self)->m_threadData_m_size) {
+    value3 = (uint64_t)*(uint32_t *)&((fields::hknpSolverData *)self)->m_threadData_m_size;
+    index = 0;
     do {
-      value1 = *(int64_t *)(argument1 + 0x140) + value2;
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x100), (uint64_t)(argument2));
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x200), (uint64_t)(argument2));
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1), (uint64_t)(argument3));
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x300), (uint64_t)(argument3));
-      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x400), (uint64_t)(argument3));
-      value2 = value2 + 0x500;
+      value1 = *(int64_t *)&((fields::hknpSolverData *)self)->m_threadData_m_data + index;
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x100), (uint64_t)(jacobianAllocator));
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x200), (uint64_t)(jacobianAllocator));
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1), (uint64_t)(tempAllocator));
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x300), (uint64_t)(tempAllocator));
+      hkBlockStreamBase_Stream_clear((uint64_t)(value1 + 0x400), (uint64_t)(tempAllocator));
+      index = index + 0x500;
       value3 = value3 - 1;
     } while (value3 != 0);
   }
-  hkBlockStreamBase_Stream_clear((uint64_t)(argument1 + 0x40), (uint64_t)(argument3));
+  hkBlockStreamBase_Stream_clear((uint64_t)(self + 0x40), (uint64_t)(tempAllocator));
   return;
 }
 }   // namespace ns_hknpSolverData_clear
@@ -1219,9 +1220,9 @@ extern const char hknpSingleThreadedSolverData_vftable;
 
 void hknpSolverData_ctor(SolverData* self, void* arg2, void* arg3, void* arg4, int arg5, int arg6, int arg7);
 
-SolverData* hknpSingleThreadedSolverData_ctor(SolverData* self, void* arg2, void* arg3, void* arg4)
+SolverData* hknpSingleThreadedSolverData_ctor(SolverData* self, void* tl, void* jacobianAllocator, void* tempAllocator)
 {
-    hknpSolverData_ctor(self, arg2, arg3, arg4, 1, 1, 1);
+    hknpSolverData_ctor(self, tl, jacobianAllocator, tempAllocator, 1, 1, 1);
     self->vtable = &hknpSingleThreadedSolverData_vftable;
     return self;
 }

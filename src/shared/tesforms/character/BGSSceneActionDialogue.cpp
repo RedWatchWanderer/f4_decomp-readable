@@ -523,20 +523,20 @@ uint64_t BSInputEnableManager_GetLayerFromIDAlways(uint64_t, uint32_t, uint64_t)
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
-uint64_t BGSSceneActionDialogue_LoadGame(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BGSSceneActionDialogue_LoadGame(uint64_t self, uint64_t apParentScene, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
-    BGSLoadGameBuffer_LoadDataEndian(arg3, arg1 + 0x48, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
     outputValue1 = 0xffffffffu;
-    BGSLoadGameBuffer_LoadDataEndian(arg3, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4);
     const uint32_t value4 = outputValue1;
     if (value4 == 0xffffffffu) {
-        const uint64_t callResult3 = BGSSceneAction_LoadGame(arg1, arg2, arg3);
+        const uint64_t callResult3 = BGSSceneAction_LoadGame(self, apParentScene, apLoadGameBuffer);
         return callResult3;
     }
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-    const uint64_t callResult3 = BSInputEnableManager_GetLayerFromIDAlways(value5, value4, arg1 + 0x68);
-    const uint64_t callResult4 = BGSSceneAction_LoadGame(arg1, arg2, arg3);
+    const uint64_t callResult3 = BSInputEnableManager_GetLayerFromIDAlways(value5, value4, self + 0x68);
+    const uint64_t callResult4 = BGSSceneAction_LoadGame(self, apParentScene, apLoadGameBuffer);
     return callResult4;
 }
 }   // namespace ns_BGSSceneActionDialogue_LoadGame

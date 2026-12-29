@@ -15,6 +15,7 @@
 #include "shared/hkArr.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "fields/hkbBehaviorGraph.h"
 
 // @f4 0x14173a860
 namespace ns_hkbBehaviorGraph_dtor {
@@ -96,27 +97,27 @@ extern void hkbSyncVariableSetup_setRootBehavior(uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setCurrentBehavior(uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setCharacterSetup(uint64_t, uint64_t);
 
-void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t argument1,int64_t *argument2,uint64_t argument3,char argument4)
+void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t self,int64_t *context,uint64_t nodeClone,char ifThisIsTrue)
 {
   int64_t value1;
   int64_t value2;
   uint8_t buffer58 [80];
 
-  if (argument4 != '\0') {
-    value1 = argument2[7];
+  if (ifThisIsTrue != '\0') {
+    value1 = context[7];
     if (value1 == 0) {
-      hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), (uint64_t)(*(uint64_t *)(*argument2 + 0x78)));
-      value2 = argument2[1];
+      hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), (uint64_t)(*(uint64_t *)(*context + 0x78)));
+      value2 = context[1];
       if (value2 == 0) {
-        value2 = *(int64_t *)(*argument2 + 0x80);
+        value2 = *(int64_t *)(*context + 0x80);
       }
       hkbSyncVariableSetup_setRootBehavior((uint64_t)(buffer58), (uint64_t)(value2));
-      hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(argument2[2]));
-      argument2[7] = (int64_t)buffer58;
+      hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(context[2]));
+      context[7] = (int64_t)buffer58;
     }
-    hkbBehaviorGraph_requestUpdateActiveNodesInternal((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(0));
-    *(uint8_t *)(argument1 + 0x1ac) = 1;
-    argument2[7] = value1;
+    hkbBehaviorGraph_requestUpdateActiveNodesInternal((uint64_t)(self), (uint64_t)(context), (uint64_t)(nodeClone), (uint64_t)(0));
+    *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodes_m_bool = 1;
+    context[7] = value1;
   }
   return;
 }

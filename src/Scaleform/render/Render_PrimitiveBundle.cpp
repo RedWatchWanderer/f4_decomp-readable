@@ -529,10 +529,10 @@ uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
-uint64_t Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry_ctor(uint64_t self, uint64_t arg2)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value101;
+    *reinterpret_cast<uint64_t*>(self) = value101;
     if (!(value101 == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle))) {
         const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value101);
         *reinterpret_cast<uint32_t*>(value341 + 0x8) = (*reinterpret_cast<const uint32_t*>(value341 + 0x8) + 1);
@@ -542,8 +542,8 @@ uint64_t Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry_ctor(uint64_t arg
         Scaleform_RefCountImpl_AddRef(value401);
     }
     const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value541;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value541;
+    return self;
 }
 }   // namespace ns_Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry_ctor
 
@@ -792,13 +792,13 @@ public:
 
 extern unsigned char SortKeyMaskInterfaces[];
 
-uint64_t Scaleform_Render_SortKey_ctor_SortKeyMaskType(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_SortKey_ctor_SortKeyMaskType(uint64_t self, uint64_t maskType)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(SortKeyMaskInterfaces) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 8));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2))));
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    reinterpret_cast<DispatchInterface_21*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2))));
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(SortKeyMaskInterfaces) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType)))) * 8));
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
+    *reinterpret_cast<uint64_t*>(self) = value1;
+    reinterpret_cast<DispatchInterface_21*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
+    return self;
 }
 }   // namespace ns_Scaleform_Render_SortKey_ctor_SortKeyMaskType
 
@@ -1288,11 +1288,11 @@ extern uint8_t Scaleform_Render_Bundle_vftable[];
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_RefCountNTSImplCore_dtor(uint64_t);
 
-void Scaleform_Render_Bundle_dtor(uint64_t *argument1)
+void Scaleform_Render_Bundle_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_Bundle_vftable);
-  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1[2]));
-  Scaleform_RefCountNTSImplCore_dtor((uint64_t)(argument1));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_Bundle_vftable);
+  ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self[2]));
+  Scaleform_RefCountNTSImplCore_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_Scaleform_Render_Bundle_dtor
@@ -1464,10 +1464,10 @@ void Scaleform_Render_CacheablePrimitive_dtor(Object*);
 
 void Scaleform_Render_FilterPrimitive_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u50;
-	if (v0)
+	unsigned __int64 u502 = apThis->u50;
+	if (u502)
 	{
-	Scaleform_RefCountImpl_Release(v0);
+	Scaleform_RefCountImpl_Release(u502);
 	}
 	Scaleform_Render_CacheablePrimitive_dtor(apThis);
 }
@@ -1705,10 +1705,10 @@ void Scaleform_Render_UserDataPrimitive_dtor(Object* apThis)
 {
 	apThis->p0 = Scaleform_Render_UserDataPrimitive_vftable_RefCountBase;
 	apThis->p10 = Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem;
-	unsigned __int64 v0 = apThis->u18;
-	if (v0)
+	unsigned __int64 u182 = apThis->u18;
+	if (u182)
 	{
-	Scaleform_RefCountImpl_Release(v0);
+	Scaleform_RefCountImpl_Release(u182);
 	}
 	apThis->p10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
@@ -2747,10 +2747,10 @@ Object* Scaleform_Render_UserDataPrimitive_scalar_deleting_dtor(Object* apThis, 
 {
 	apThis->p0 = Scaleform_Render_UserDataPrimitive_vftable_RefCountBase;
 	apThis->p10 = Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem;
-	unsigned __int64 v0 = apThis->u18;
-	if (v0)
+	unsigned __int64 u182 = apThis->u18;
+	if (u182)
 	{
-	Scaleform_RefCountImpl_Release(v0);
+	Scaleform_RefCountImpl_Release(u182);
 	}
 	apThis->p10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
@@ -3024,11 +3024,11 @@ uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
-uint64_t Scaleform_ConstructorMov_Destruct_ComplexPrimitiveBundle(uint64_t arg1)
+uint64_t Scaleform_ConstructorMov_Destruct_ComplexPrimitiveBundle(uint64_t p)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p + 0x8);
     if (value1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(p);
         if (value2 == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
             return reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle);
         }
@@ -3036,7 +3036,7 @@ uint64_t Scaleform_ConstructorMov_Destruct_ComplexPrimitiveBundle(uint64_t arg1)
         return Scaleform_Render_MatrixPoolImpl_DataHeader_Release(value3);
     }
     Scaleform_RefCountImpl_Release(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(p);
     if (value3 == reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle)) {
         return reinterpret_cast<uintptr_t>(Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle);
     }
@@ -3947,15 +3947,15 @@ public:
 
 extern unsigned char Scaleform_Render_SKI_MaskEnd_RQII_Instance[];
 
-uint64_t Scaleform_Render_SKI_MaskEnd_DrawBundleEntry(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t Scaleform_Render_SKI_MaskEnd_DrawBundleEntry(uint64_t self, uint64_t data, uint64_t arg3, uint64_t r2d)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg4 + 0x50);
-    localState1.value2 = arg2;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(r2d + 0x50);
+    localState1.value2 = data;
     localState1.value1 = reinterpret_cast<uintptr_t>(Scaleform_Render_SKI_MaskEnd_RQII_Instance);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
@@ -5030,12 +5030,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t self, uint64_t item, uint64_t qp)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg3 + 0x30);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(qp + 0x30);
     if (!(value1 != 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg3);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(item + 0x8);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(qp);
         if (!(value2 != 1)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
             reinterpret_cast<DispatchInterface_15*>(value3)->Invoke();
@@ -5171,13 +5171,13 @@ Item* Scaleform_Render_Primitive_GetMatrix(char* self, uint32_t index)
 namespace ns_Scaleform_Render_TreeCacheMeshBase_GetMatrixSafe {
 extern uint8_t Scaleform_Render_Matrix2x4_float_Identity[];
 
-int64_t Scaleform_Render_TreeCacheMeshBase_GetMatrixSafe(int64_t argument1)
+int64_t Scaleform_Render_TreeCacheMeshBase_GetMatrixSafe(int64_t self)
 
 {
 
   uint64_t value1;
 
-  value1 = *(uint64_t *)(argument1 + 0x20);
+  value1 = *(uint64_t *)(self + 0x20);
 
   if (value1 == 0) {
 
@@ -5691,22 +5691,22 @@ void Owner::Record(uint64_t id, Context* context)
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_Prepare {
 uint64_t Scaleform_Render_MeshCache_PrepareComplexMesh(uint64_t, uint64_t, uint32_t, uint64_t);
 
-uint32_t Scaleform_Render_ComplexPrimitiveBundle_Prepare(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint32_t Scaleform_Render_ComplexPrimitiveBundle_Prepare(uint64_t self, uint64_t item, uint64_t qp, uint64_t waitForCache)
 {
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg3 + 0x2c);
+    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(qp + 0x2c);
     if (value101 != 0) {
         return 0;
     } else {
-        const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value261 = *reinterpret_cast<const uint64_t*>(item + 0x8);
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value301 + ((value261 + value261) * 8) + 0x8);
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
-        const uint64_t callResult501 = Scaleform_Render_MeshCache_PrepareComplexMesh(value461, value411, static_cast<uint32_t>(static_cast<uint8_t>(arg4)), arg4);
-        if ((static_cast<uint8_t>(callResult501) != 0) || (arg2 == (*reinterpret_cast<const uint64_t*>(arg3 + 0x48)))) {
-            *reinterpret_cast<uint64_t*>(arg3 + 0x48) = 0;
+        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(qp + 0x8);
+        const uint64_t callResult501 = Scaleform_Render_MeshCache_PrepareComplexMesh(value461, value411, static_cast<uint32_t>(static_cast<uint8_t>(waitForCache)), waitForCache);
+        if ((static_cast<uint8_t>(callResult501) != 0) || (item == (*reinterpret_cast<const uint64_t*>(qp + 0x48)))) {
+            *reinterpret_cast<uint64_t*>(qp + 0x48) = 0;
             return 0;
         } else {
-            *reinterpret_cast<uint64_t*>(arg3 + 0x48) = arg2;
+            *reinterpret_cast<uint64_t*>(qp + 0x48) = item;
             return 1;
         }
     }
@@ -5844,15 +5844,15 @@ extern void Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle(uint64
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle(uint64_t, uint64_t, uint64_t);
 extern "C" void * memmove(void *, const void *, size_t);
 
-void Scaleform_ArrayBase_RemoveMultipleAt_ComplexPrimitiveBundle(int64_t *argument1,int64_t argument2,int64_t argument3)
+void Scaleform_ArrayBase_RemoveMultipleAt_ComplexPrimitiveBundle(int64_t *self,int64_t index,int64_t num)
 {
-  if (argument1[1] == argument3) {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(0));
+  if (self[1] == num) {
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle((uint64_t)(self), (uint64_t)(self), (uint64_t)(0));
     return;
   }
-  Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle((uint64_t)(*argument1 + argument2 * 0x10), (uint64_t)(argument3));
-  memmove((void *)(*argument1 + argument2 * 0x10), (const void *)((argument2 + argument3) * 0x10 + *argument1), (size_t)(((argument1[1] - argument2) - argument3) * 0x10));
-  argument1[1] = argument1[1] - argument3;
+  Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle((uint64_t)(*self + index * 0x10), (uint64_t)(num));
+  memmove((void *)(*self + index * 0x10), (const void *)((index + num) * 0x10 + *self), (size_t)(((self[1] - index) - num) * 0x10));
+  self[1] = self[1] - num;
   return;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_ComplexPrimitiveBundle
@@ -6741,17 +6741,17 @@ public:
 };
 uint64_t Scaleform_Render_Primitive_SetMesh(uint64_t, uint32_t, uint64_t);
 
-uint64_t Scaleform_Render_PrimitiveBundle_UpdateMesh(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_PrimitiveBundle_UpdateMesh(uint64_t self, uint64_t entry)
 {
     uint32_t outputValue1;
-    const uint64_t callResult1 = Scaleform_Render_Bundle_findEntryIndex(arg1, reinterpret_cast<uintptr_t>(&outputValue1), arg2);
+    const uint64_t callResult1 = Scaleform_Render_Bundle_findEntryIndex(self, reinterpret_cast<uintptr_t>(&outputValue1), entry);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(entry + 0x38);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_28*>(value2)->Invoke();
     const uint32_t value5 = outputValue1;
-    const uint64_t callResult3 = Scaleform_Render_Primitive_SetMesh(arg1 + 0x48, value5, callResult2);
+    const uint64_t callResult3 = Scaleform_Render_Primitive_SetMesh(self + 0x48, value5, callResult2);
     return callResult3;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBundle_UpdateMesh

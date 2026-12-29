@@ -619,23 +619,23 @@ bool BSNavmesh::ComputeTriangleZForLocation(unsigned short ausTriangleIndex, con
 {
     const BSNavmeshTriangle& tri = static_cast<const BSNavmeshTriangle*>(Triangles.data)[ausTriangleIndex];
     const BSNavmeshVertex* vertices = static_cast<const BSNavmeshVertex*>(Vertices.data);
-    const NiPoint3& v0 = vertices[tri.Vertices[0]].Location;
+    const NiPoint3& location = vertices[tri.Vertices[0]].Location;
     // Q14: the first vertex's y is read before the other two are bound: the order of these reads decides
     // which values the compiler keeps in callee-saved registers (the result pointer in rbx, the vertex 1 index in r9).
-    const float y0 = v0.y;
-    const NiPoint3& v1 = vertices[tri.Vertices[1]].Location;
-    const NiPoint3& v2 = vertices[tri.Vertices[2]].Location;
+    const float y0 = location.y;
+    const NiPoint3& location2 = vertices[tri.Vertices[1]].Location;
+    const NiPoint3& location3 = vertices[tri.Vertices[2]].Location;
 
     // Twice the signed xy area of the triangle.
-    float det = (v1.x - v0.x) * (v2.y - y0) - (v2.x - v0.x) * (v1.y - y0);
+    float det = (location2.x - location.x) * (location3.y - y0) - (location3.x - location.x) * (location2.y - y0);
     if (fabsf(det) > 0.01f) {
         float invDet = 1.0f / det;
         // Differences from the location, grouped by coordinate.
-        float dx1 = v1.x - arLocation.x;
-        float dx2 = v2.x - arLocation.x;
-        float dy1 = v1.y - arLocation.y;
-        float dy2 = v2.y - arLocation.y;
-        float dx0 = v0.x - arLocation.x;
+        float dx1 = location2.x - arLocation.x;
+        float dx2 = location3.x - arLocation.x;
+        float dy1 = location2.y - arLocation.y;
+        float dy2 = location3.y - arLocation.y;
+        float dx0 = location.x - arLocation.x;
         float dy0 = y0 - arLocation.y;
 
         // Barycentric coordinates in the xy plane: the area opposite each vertex over the triangle's area.
@@ -643,7 +643,7 @@ bool BSNavmesh::ComputeTriangleZForLocation(unsigned short ausTriangleIndex, con
         float w1 = (dx2 * dy0 - dx0 * dy2) * invDet;
         float w2 = (dx0 * dy1 - dx1 * dy0) * invDet;
 
-        arfRetZCoord = w0 * v0.z + w1 * v1.z + w2 * v2.z;
+        arfRetZCoord = w0 * location.z + w1 * location2.z + w2 * location3.z;
         return true;
     }
     return false;

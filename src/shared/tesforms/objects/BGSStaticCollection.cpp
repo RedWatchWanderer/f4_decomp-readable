@@ -98,15 +98,15 @@ uint64_t BGSModelMaterialSwap_ctor(uint64_t);
 extern unsigned char BGSStaticCollection_vftable_TESBoundObject[];
 extern unsigned char BGSStaticCollection_vftable_BGSModelMaterialSwap[];
 
-uint64_t BGSStaticCollection_ctor(uint64_t arg1)
+uint64_t BGSStaticCollection_ctor(uint64_t self)
 {
     TESBoundObject_ctor();
-    BGSModelMaterialSwap_ctor(arg1 + 0x68);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSStaticCollection_vftable_TESBoundObject);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x25;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(BGSStaticCollection_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xa8) = 0;
-    return arg1;
+    BGSModelMaterialSwap_ctor(self + 0x68);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSStaticCollection_vftable_TESBoundObject);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x25;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSStaticCollection_vftable_BGSModelMaterialSwap);
+    *reinterpret_cast<uint64_t*>(self + 0xa8) = 0;
+    return self;
 }
 }   // namespace ns_BGSStaticCollection_ctor
 
@@ -1650,24 +1650,24 @@ extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 void bhkNPCollisionObject_GetCollisionFilterInfo(uint64_t, uint8_t*);
 
-uint32_t BGSStaticCollection_lambda_cbeb122f_operator_call(uint64_t a0, uint64_t a1)
+uint32_t BGSStaticCollection_lambda_cbeb122f_operator_call(uint64_t self, uint64_t apCol)
 {
     uint64_t l18[2];
     uint32_t h10;
     uint64_t t0;
     uint32_t t1;
-    uint32_t r2;
-    if ((a1 != (uint64_t)0)) {
-        bhkNPCollisionObject_GetCollisionFilterInfo(a1, (uint8_t*)&h10);
-        if (((h10 & 0x7f) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0)))) {
-            t0 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x8);
+    uint32_t addUninitialized;
+    if ((apCol != (uint64_t)0)) {
+        bhkNPCollisionObject_GetCollisionFilterInfo(apCol, (uint8_t*)&h10);
+        if (((h10 & 0x7f) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self)))) {
+            t0 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8);
             t1 = *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
             *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = t0;
-            r2 = BSTArrayBase_AddUninitialized((uint8_t*)(t0 + (uint64_t)0x10), ((uint8_t*)l18), t1, 8);
-            if ((r2 != 0xffffffffu)) {
-                if (((*(uint64_t*)((uint8_t*)(uint8_t*)t0) + ((uint64_t)r2 * (uint64_t)8)) != (uint64_t)0)) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t0) + ((uint64_t)r2 * (uint64_t)8))) = a1;
+            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t0 + (uint64_t)0x10), ((uint8_t*)l18), t1, 8);
+            if ((addUninitialized != 0xffffffffu)) {
+                if (((*(uint64_t*)((uint8_t*)(uint8_t*)t0) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                    *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t0) + ((uint64_t)addUninitialized * (uint64_t)8))) = apCol;
                     return 1;
                 } else {
                     return 1;
@@ -3684,14 +3684,14 @@ uint64_t QueuedFile_QueueMe(uint64_t);
 
 extern unsigned char BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vftable[];
 
-void BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor(uint64_t arg1)
+void BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vftable);
+    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value191 == 0)) {
         QueuedFile_QueueMe(value191);
     }
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value331 == 0)) {
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
@@ -4198,28 +4198,28 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSMeshCombiner_dtor(int64_t *argument1)
+void BSMeshCombiner_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 3));
-  value1 = *argument1;
+  BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_dtor((uint64_t)(self + 3));
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSMeshCombiner_DescEntry_dtor((uint64_t)(value1));
         value1 = value1 + 0x60;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSMeshCombiner_dtor
@@ -5344,7 +5344,7 @@ extern void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_A
 extern uint64_t BSFixedString_ctor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_BGSStaticCollection(uint64_t argument1,int64_t *argument2)
+void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_BGSStaticCollection(uint64_t self,int64_t *amHandle)
 {
   uint64_t value1;
   bool value2;
@@ -5352,12 +5352,12 @@ void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_BGSS
   uint32_t kind;
 
   value2 = false;
-  if (*argument2 != 0) {
-    kind = *(uint32_t *)(*argument2 + 0xc) & 0x70000000;
+  if (*amHandle != 0) {
+    kind = *(uint32_t *)(*amHandle + 0xc) & 0x70000000;
     value2 = (kind == 0x10000000 || kind == 0x20000000);
   }
   value1 = BSFixedString_ctor((uint64_t)(buffer10));
-  BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value2), (uint64_t)(value1));
+  BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool((uint64_t)(self), (uint64_t)(amHandle), (uint64_t)(value2), (uint64_t)(value1));
   BSFixedString_dtor((uint64_t)(buffer10));
   return;
 }
@@ -5387,9 +5387,9 @@ struct Elem2_0
 
 unsigned int BSTArray_Add_NiNode(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
 	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{

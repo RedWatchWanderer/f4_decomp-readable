@@ -11,6 +11,7 @@
 #include "shared/HashSlot.h"
 #include "shared/ValueBuffer.h"
 #include "havok_base.h"
+#include "fields/hkMatrixfNm.h"
 
 // @f4 0x1418c8ef0
 namespace ns_hkMatrixfNm_setIdentity {
@@ -141,9 +142,9 @@ hkBool hkMatrixfNm::isIdentity(hkReal threshold) const
 namespace ns_hkMatrixfNm_setSize {
 extern void hkMatrixfNm_setSize_2(void);
 
-void hkMatrixfNm_setSize(int64_t argument1,int argument2,int argument3)
+void hkMatrixfNm_setSize(int64_t self,int numRows,int numCols)
 {
-  if ((argument3 == *(int *)(argument1 + 0x14)) && (argument2 == *(int *)(argument1 + 0x10))) {
+  if ((numCols == ((fields::hkMatrixfNm *)self)->m_numCols) && (numRows == ((fields::hkMatrixfNm *)self)->m_numRows)) {
     return;
   }
   hkMatrixfNm_setSize_2();

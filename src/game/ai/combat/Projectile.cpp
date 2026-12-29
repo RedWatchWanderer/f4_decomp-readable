@@ -61,6 +61,7 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
+#include "fields/Projectile.h"
 
 // @f4 0x140fc80e0
 namespace ns_Projectile_lambda_3917b636_operator_call {
@@ -895,10 +896,10 @@ unsigned char Projectile_Manager_IsProjectileCellAttached(Object* apThis)
 	Type1_0* v0 = apThis->p0;
 	if (v0)
 	{
-	Type2_b8* v1 = v0->pb8;
-	if (v1)
+	Type2_b8* pb82 = v0->pb8;
+	if (pb82)
 	{
-	if (v1->u44 == 8)
+	if (pb82->u44 == 8)
 	{
 	return 1;
 	}
@@ -1467,10 +1468,10 @@ void Projectile_DetachHavok(Object* apThis, unsigned __int64 auiArg1)
 	Projectile_DropRef();
 	}
 	}
-	Type1_170* v0 = apThis->p170;
-	if (v0)
+	Type1_170* p1702 = apThis->p170;
+	if (p1702)
 	{
-	v0->V47();
+	p1702->V47();
 	}
 	TESObjectREFR_DetachHavok(apThis, auiArg1);
 }
@@ -1711,10 +1712,10 @@ void TESObjectREFR_GetTESModel(Object*);
 
 void Projectile_GetTESModel(Object* apThis)
 {
-	Type1_178* v0 = apThis->p178;
-	if (v0)
+	Type1_178* p1782 = apThis->p178;
+	if (p1782)
 	{
-	v0->V144();
+	p1782->V144();
 	return;
 	}
 	TESObjectREFR_GetTESModel(apThis);
@@ -1732,29 +1733,28 @@ unsigned char Projectile_HavokDetached(__int64 obj)
 {
     __int64 value;
     __int64 value2;
-    __int64 value3;
+    __int64 spCollisionObject_m_pObject2;
     __int64 value4;
     __int64 value5;
     __int64 value6;
-    value = *(__int64*)((char*)obj + 0x170);
+    value = *(__int64 *)&((fields::Projectile *)obj)->spCollisionObject_m_pObject;
     if (value != 0) {
-        if (*(__int64*)((char*)obj + 0xb8) != 0) {
+        if (*(__int64 *)&((fields::Projectile *)obj)->pParentCell != 0) {
             bhkNPCollisionObject_GetBodyId(value, (__int64)&value2);
             if ((int)value2 != 2147483647) {
-                value3 = bhkNPCollisionObject_GetBody(*(__int64*)((char*)obj + 0x170));
+                spCollisionObject_m_pObject2 = bhkNPCollisionObject_GetBody(*(__int64 *)&((fields::Projectile *)obj)->spCollisionObject_m_pObject);
             } else {
-                value3 = 0;
+                spCollisionObject_m_pObject2 = 0;
             }
-            value4 = TESObjectCELL_GetbhkWorld(*(__int64*)((char*)obj + 0xb8));
+            value4 = TESObjectCELL_GetbhkWorld(*(__int64 *)&((fields::Projectile *)obj)->pParentCell);
             value5 = value4;
-            if (value3 != 0) {
+            if (spCollisionObject_m_pObject2 != 0) {
                 if (value4 != 0) {
-                    value4 = bhkWorld_IsBodyAdded(value5, (unsigned int)*(int*)bhkNPCollisionObject_GetBodyId(*(__int64*)((char*)obj + 0x170), (__int64)&value6));
-                    if ((unsigned char)value4 == 0) goto done;
+                    value4 = bhkWorld_IsBodyAdded(value5, (unsigned int)*(int*)bhkNPCollisionObject_GetBodyId(*(__int64 *)&((fields::Projectile *)obj)->spCollisionObject_m_pObject, (__int64)&value6));
+                    if ((unsigned char)value4 == 0) return 1;
                 }
                 return 0;
             }
-            done:
             return 1;
         }
     }
@@ -2284,21 +2284,21 @@ unsigned __int64 MagicItem_GetAVEffect(unsigned __int64);
 
 void Projectile_InitLoadGame(Object* apThis)
 {
-	Type1_f0* v0 = apThis->pf0;
-	if (v0)
+	Type1_f0* pf02 = apThis->pf0;
+	if (pf02)
 	{
-	v0->u20 = v0->u20 & 0xfffe;
+	pf02->u20 = pf02->u20 & 0xfffe;
 	}
-	unsigned __int64 r0 = TESObjectREFR_InitLoadGame(apThis);
-	unsigned __int64 v1 = apThis->u1c8;
-	if (v1)
+	unsigned __int64 initLoadGame = TESObjectREFR_InitLoadGame(apThis);
+	unsigned __int64 u1c82 = apThis->u1c8;
+	if (u1c82)
 	{
-	unsigned __int64 r1 = MagicItem_GetAVEffect(v1);
-	unsigned __int64 v2 = r1;
+	unsigned __int64 aVEffect = MagicItem_GetAVEffect(u1c82);
+	unsigned __int64 v2 = aVEffect;
 	apThis->u1d8 = v2;
 	return;
 	}
-	unsigned __int64 v3 = r0;
+	unsigned __int64 v3 = initLoadGame;
 	apThis->u1d8 = 0;
 }
 }   // namespace ns_Projectile_InitLoadGame
@@ -2744,7 +2744,7 @@ struct RefCountedObject
 extern "C" void Projectile_SetCollisionController(RefCountedObject* self, RefCountedObject* target)
 {
     RefCountedObject* rax = self;
-    RefCountedObject* current = *(RefCountedObject**)((uint8_t*)self + 0x170);
+    RefCountedObject* current = *(RefCountedObject* *)&((fields::Projectile *)self)->spCollisionObject_m_pObject;
 
     if (current != target)
     {
@@ -3163,19 +3163,19 @@ public:
 
 extern uint64_t BSShaderManager_St;
 
-void Projectile_DetachLight(uint64_t arg1)
+void Projectile_DetachLight(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     if (value1 == 0) {
         return;
     }
     const uint64_t value2 = BSShaderManager_St;
     ShadowSceneNode_RemoveLight_NiLight(value2, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     if (value4 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x198) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x198) = 0;
     const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue6 != 0) {
         return;
@@ -3655,7 +3655,7 @@ bool TESDataHandler_IsFormIDCreated(void* registry, int index);
 
 bool Projectile_IsEditorCreated(void* object)
 {
-    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int*)((uint8_t*)object + 0x14));
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Projectile *)object)->iFormID);
 }
 }   // namespace ns_Projectile_IsEditorCreated
 
@@ -3998,8 +3998,8 @@ extern "C" void Projectile_GetPosition(Cls* self, __m128* out)
     if (p != nullptr) {
         void* r = bhkNPCollisionObject_GetBody(p);
         if (r != nullptr) {
-            void* r2 = bhkNPCollisionObject_GetBody(self->ptr170);
-            __m128 v = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uint8_t*>(r2) + 0x30));
+            void* ptr1702 = bhkNPCollisionObject_GetBody(self->ptr170);
+            __m128 v = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uint8_t*>(ptr1702) + 0x30));
             v = _mm_mul_ps(v, vHk2BSScaleSC_Projectile);
             _mm_store_ps(reinterpret_cast<float*>(out), v);
         }
@@ -4067,12 +4067,12 @@ public:
 uint64_t bhkWorld_EnableCollision(uint64_t, uint32_t, uint8_t, uint32_t);
 uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 
-uint64_t Projectile_HandleNew3D(uint64_t arg1, uint64_t arg2)
+uint64_t Projectile_HandleNew3D(uint64_t self, uint64_t ap3D)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x170);
     reinterpret_cast<DispatchInterface_13*>(value1)->Invoke();
-    bhkWorld_EnableCollision(arg2, 0, 1, 0);
-    const uint64_t callResult3 = bhkWorld_SetMotion(arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
+    bhkWorld_EnableCollision(ap3D, 0, 1, 0);
+    const uint64_t callResult3 = bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
     return callResult3;
 }
 }   // namespace ns_Projectile_HandleNew3D
@@ -4121,11 +4121,11 @@ struct Object
 
 unsigned char Projectile_GetAllowMovement(Object* apThis)
 {
-	unsigned int v0 = apThis->u120;
-	if (v0)
+	unsigned int u1202 = apThis->u120;
+	if (u1202)
 	{
 	unsigned __int64 v1 = apThis->u260 >> 0x26;
-	if (!((unsigned char)(v1) & 1) || v0 >= 3)
+	if (!((unsigned char)(v1) & 1) || u1202 >= 3)
 	{
 	return 0;
 	}
@@ -6194,35 +6194,35 @@ bool Projectile_GetMuzzleFlashReady(uint8_t* self)
 {
     uint8_t* v0;
     uint64_t t0;
-    uint32_t r1;
+    uint32_t length;
     uint64_t t2;
     uint64_t t3;
-    uint8_t* r4;
+    uint8_t* clone;
     uint64_t t5;
-    int32_t r6;
-    t0 = *(uint64_t*)(self + 0xe0);
+    int32_t interlockedExchangeAdd;
+    t0 = *(uint64_t *)&((fields::Projectile *)self)->data_pObjectReference;
     if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc0) >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0)) {
-        r1 = BSFixedString_QLength((uint8_t*)(t0 + (uint64_t)0x158));
-        if ((r1 != 0)) {
-            if ((*(uint64_t*)(self + 0x1e8) != (uint64_t)0)) {
-                if ((*(uint64_t*)(self + 0x1f0) == (uint64_t)0)) {
-                    uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x1e8)))->f & 0x70000000;
+        length = BSFixedString_QLength((uint8_t*)(t0 + (uint64_t)0x158));
+        if ((length != 0)) {
+            if ((*(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry != (uint64_t)0)) {
+                if ((*(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject == (uint64_t)0)) {
+                    uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry))->f & 0x70000000;
                     if (((tt - 0x30000000) & 0xefffffff) == 0) {
-                        t2 = *(uint64_t*)(self + 0x1e8);
+                        t2 = *(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry;
                         t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x20);
-                        r4 = NiObject_Clone((uint8_t*)t3);
-                        t5 = *(uint64_t*)(self + 0x1f0);
-                        if ((t5 != (uint64_t)r4)) {
-                            if (((uint64_t)r4 != (uint64_t)0)) {
-                                _InterlockedIncrement((long*)(r4 + 0x8));
-                                v0 = r4;
+                        clone = NiObject_Clone((uint8_t*)t3);
+                        t5 = *(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject;
+                        if ((t5 != (uint64_t)clone)) {
+                            if (((uint64_t)clone != (uint64_t)0)) {
+                                _InterlockedIncrement((long*)(clone + 0x8));
+                                v0 = clone;
                             } else {
                                 v0 = 0;
                             }
-                            *(uint64_t*)(self + 0x1f0) = (uint64_t)v0;
+                            *(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject = (uint64_t)v0;
                             if ((t5 != (uint64_t)0)) {
-                                r6 = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t5 + 0x8), -1);
-                                if ((((uint32_t)r6 - 1) == 0)) {
+                                interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t5 + 0x8), -1);
+                                if ((((uint32_t)interlockedExchangeAdd - 1) == 0)) {
                                     ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5) + 0x8))(t5);
                                 }
                             }
@@ -6807,7 +6807,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_Projectile(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -6832,7 +6832,7 @@ void hknpClosestPointFuncs_externMeshVsShape_Projectile(Walker* walker, const Qu
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_Projectile
@@ -8748,12 +8748,12 @@ struct Pair {
 };
 
 // Returns 1 when the object satisfies both virtual checks.
-int Projectile_lambda_00d81bc3_operator_call(Pair* a1, Object* a2)
+int Projectile_lambda_00d81bc3_operator_call(Pair* self, Object* apEnch)
 {
-    if (a2 != 0) {
-        if (a2->vtable->fn348(a2) == 1) {
-            if (a2->vtable->fn358(a2) == 1) {
-                TESObjectREFR_QuickRelease_MagicItem(*a1->first, a2, *a1->second, 0);
+    if (apEnch != 0) {
+        if (apEnch->vtable->fn348(apEnch) == 1) {
+            if (apEnch->vtable->fn358(apEnch) == 1) {
+                TESObjectREFR_QuickRelease_MagicItem(*self->first, apEnch, *self->second, 0);
             }
         }
     }
@@ -9246,14 +9246,14 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle(void* pThis, uint32_t* a2) {
+uint32_t __fastcall BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Projectile_HandleManager_BSPointerHandle(void* pThis, uint32_t* aP0) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
     uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<uint8_t*>(pThis) + 0x10, &functor, *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pThis) + 8), 8);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != static_cast<uint32_t>(-1)) {
-        uint32_t tmp = *a2;
+        uint32_t tmp = *aP0;
         uint64_t* elem = *reinterpret_cast<uint64_t**>(pThis) + idx;
         if (elem) {
             *elem = 0;
@@ -9929,35 +9929,35 @@ extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
 extern void TESObjectREFR_QuickRelease_MagicItem(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3(uint64_t, uint64_t);
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t argument1,int64_t argument2,int64_t *argument3,uint64_t *argument4)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,int64_t apExtra,int64_t *apData,uint64_t *arFunc)
 {
   int value1;
-  int64_t value2;
+  int64_t rTDynamicCast;
   int64_t value3;
   int64_t *value4;
 
-  value2 = (int64_t)__RTDynamicCast((void *)(argument1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
-  if (value2 == 0) {
+  rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  if (rTDynamicCast == 0) {
     return;
   }
-  if (((argument3 != (int64_t *)0x0) ||
-      ((argument2 != 0 && (argument3 = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(argument2)), argument3 != (int64_t *)0x0)))
-      ) && (value3 = ((Callback1R)(*(uint64_t *)(*argument3 + 0x38)))((uint64_t)(argument3)), value3 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3((uint64_t)(value3), (uint64_t)(argument4));
+  if (((apData != (int64_t *)0x0) ||
+      ((apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != (int64_t *)0x0)))
+      ) && (value3 = ((Callback1R)(*(uint64_t *)(*apData + 0x38)))((uint64_t)(apData)), value3 != 0)) {
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3((uint64_t)(value3), (uint64_t)(arFunc));
   }
-  value4 = *(int64_t **)(value2 + 8);
+  value4 = *(int64_t **)(rTDynamicCast + 8);
   if (value4 == (int64_t *)0x0) {
-    if (argument2 == 0) {
+    if (apExtra == 0) {
       return;
     }
-    value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(argument2));
+    value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(apExtra));
     if (value4 == (int64_t *)0x0) {
       return;
     }
   }
   value1 = (int32_t)(((Callback1R)(*(uint64_t *)(*value4 + 0x348)))((uint64_t)(value4)));
   if ((value1 == 1) && (value1 = (int32_t)(((Callback1R)(*(uint64_t *)(*value4 + 0x358))))((uint64_t)(value4)), value1 == 1)) {
-    TESObjectREFR_QuickRelease_MagicItem((uint64_t)(*(uint64_t *)*argument4), (uint64_t)(value4), (uint64_t)(*(uint64_t *)argument4[1]), (uint64_t)(0));
+    TESObjectREFR_QuickRelease_MagicItem((uint64_t)(*(uint64_t *)*arFunc), (uint64_t)(value4), (uint64_t)(*(uint64_t *)arFunc[1]), (uint64_t)(0));
   }
   return;
 }

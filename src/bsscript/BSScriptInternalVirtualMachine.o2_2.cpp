@@ -1622,7 +1622,7 @@ struct Object {
     virtual bool LocalRegister(void**, uint32_t, void*) = 0;
 };
 
-bool BSScript_Internal_VirtualMachine_GetVariableValue_uint64(Object* self, void* arg2, void* arg3, uint32_t arg4, void* arg5)
+bool BSScript_Internal_VirtualMachine_GetVariableValue_uint64(Object* self, void* ahCObjHandle, void* asScriptName, uint32_t auiVarIndex, void* arkVar)
 {
     uint32_t flags = BSScript_Variable_QNoneValue_local_static_guard;
     if ((flags & 1) == 0) {
@@ -1634,14 +1634,14 @@ bool BSScript_Internal_VirtualMachine_GetVariableValue_uint64(Object* self, void
         atexit_atonexit(&atexit_BSScript_Variable_QNoneValue_noneVar);
     }
 
-    BSScript_Variable_Assign(arg5, &BSScript_Variable_QNoneValue_noneVar);
+    BSScript_Variable_Assign(arkVar, &BSScript_Variable_QNoneValue_noneVar);
 
     void* slotRaw = 0;
-    void* intermediate = BSFixedString_QString(arg3);
+    void* intermediate = BSFixedString_QString(asScriptName);
 
-    bool found = self->findOrCreate(arg2, intermediate, true, &slotRaw, false);
+    bool found = self->findOrCreate(ahCObjHandle, intermediate, true, &slotRaw, false);
     void* slot = slotRaw;
-    bool result = (found && slot != 0) ? self->LocalRegister(&slotRaw, arg4, arg5) : false;
+    bool result = (found && slot != 0) ? self->LocalRegister(&slotRaw, auiVarIndex, arkVar) : false;
     slot = slotRaw;
 
     if (slot != 0 && BSScript_Object_DecRef(slot) == 0) {
@@ -2351,18 +2351,18 @@ public:
 };
 uint64_t BSStorage_PrepareStreamBuffer(uint64_t, uint32_t);
 
-void BSScript_Internal_VirtualMachine_MarkSaveInvalid(uint64_t arg1, uint64_t arg2)
+void BSScript_Internal_VirtualMachine_MarkSaveInvalid(uint64_t self, uint64_t arBuffer)
 {
     uint16_t outputValue1;
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg2 + 0x18);
+    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arBuffer + 0x18);
     outputValue1 = static_cast<uint16_t>(0xffff);
-    if ((value61 == 0) || ((*reinterpret_cast<const uint64_t*>(arg2 + 0x10)) == 0)) {
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(arg2);
-        reinterpret_cast<DispatchInterface_5c*>(arg2)->Invoke(2, reinterpret_cast<uintptr_t>(&outputValue1));
+    if ((value61 == 0) || ((*reinterpret_cast<const uint64_t*>(arBuffer + 0x10)) == 0)) {
+        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(arBuffer);
+        reinterpret_cast<DispatchInterface_5c*>(arBuffer)->Invoke(2, reinterpret_cast<uintptr_t>(&outputValue1));
     } else {
-        const uint64_t callResult401 = BSStorage_PrepareStreamBuffer(arg2, 2);
+        const uint64_t callResult401 = BSStorage_PrepareStreamBuffer(arBuffer, 2);
         if (!(static_cast<uint32_t>(callResult401) != 0)) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arBuffer + 0x10);
             const uint16_t value531 = outputValue1;
             const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491 + 0x10);
             *reinterpret_cast<uint16_t*>(value581) = static_cast<uint16_t>(static_cast<uint32_t>(value531));
@@ -3148,14 +3148,14 @@ extern "C" void BSFixedString_dtor(Object* str);
 extern "C" void BSScript_ICachedErrorMessage_dtor(Message* message);
 void BSTScatterTableBase_ForEachImpl_lambda_ec1c822c(Target* target, CallArgs* args);
 
-void BSScript_Internal_VirtualMachine_DumpEventRelayInformationToLog(Self* self, void* arg2, void* arg3, void* arg4)
+void BSScript_Internal_VirtualMachine_DumpEventRelayInformationToLog(Self* self, void* apLinePrefix, void* aObject, void* aScriptName)
 {
     ErrorData buffer;
     buffer.unk40 = 0;
     buffer.unk48 = 0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_s_7, arg2);
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&buffer, str_s_7, apLinePrefix);
 
-    void* captured = arg2;
+    void* captured = apLinePrefix;
     Handler* handler = self->handler;
 
     ErrorMessage msg;
@@ -3173,8 +3173,8 @@ void BSScript_Internal_VirtualMachine_DumpEventRelayInformationToLog(Self* self,
 
     CallArgs args;
     args.outer = static_cast<Outer*>(self);
-    args.arg3 = arg3;
-    args.arg4 = arg4;
+    args.arg3 = aObject;
+    args.arg4 = aScriptName;
     args.data = &buffer;
     BSTScatterTableBase_ForEachImpl_lambda_ec1c822c(&self->target, &args);
 
@@ -3638,14 +3638,14 @@ bool BSScript::Internal::VirtualMachine::CanCastObject(
             if (bCanCast)
                 break;
 
-            BSScript::ObjectTypeInfo* v9 = v6->pParentTypeInfo.pPtr;
+            BSScript::ObjectTypeInfo* pPtr2 = v6->pParentTypeInfo.pPtr;
             bCanCast = v6 == akObjType.pPtr;
-            if (v9 != v6)
+            if (pPtr2 != v6)
             {
                 BSScript::ObjectTypeInfo* v10 = v6;
                 v6 = v6->pParentTypeInfo.pPtr;
-                if (v9 != nullptr)
-                    _InterlockedIncrement(&v9->refCount);
+                if (pPtr2 != nullptr)
+                    _InterlockedIncrement(&pPtr2->refCount);
                 if (v10 != nullptr && _InterlockedDecrement(&v10->refCount) == 0)
                     delete v10;
             }
@@ -3910,7 +3910,7 @@ void BSScript_ICachedErrorMessage_ctor(__int64);
 void BSScript_ICachedErrorMessage_dtor(__int64);
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(__int64, __int64, int);
 
-void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 a0, __int64 a1, unsigned int a2, unsigned int a3)
+void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 self, __int64 aErrorFunctor, unsigned int aStackID, unsigned int aSeverity)
 {
     struct { __int64 q[7]; } lframe;
     __int64 v1004;
@@ -3926,14 +3926,14 @@ void BSScript_Internal_VirtualMachine_PostCachedErrorToLogger_uint(__int64 a0, _
     __int64 v1040;
     __int64 v1054;
     __int64 v1068;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 128));
-    v1005 = (__int64)((__int64)&a2);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)((__int64)(a0));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 128));
+    v1005 = (__int64)((__int64)&aStackID);
+    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)((__int64)(self));
     *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)((__int64)(v1005));
-    v1006 = (__int64)((__int64)&a3);
+    v1006 = (__int64)((__int64)&aSeverity);
     v1007 = (__int64)((__int64)&lframe);
-    v1008 = (unsigned int)((unsigned int)(a3));
-    *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)((__int64)(a1));
+    v1008 = (unsigned int)((unsigned int)(aSeverity));
+    *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)((__int64)(aErrorFunctor));
     *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)((__int64)(v1006));
     BSScript_ICachedErrorMessage_ctor((__int64)(v1007));
     v1022 = (__int64)((__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_82258dc9_vftable);
@@ -4467,12 +4467,12 @@ struct WriteContext {
     bool success;
 };
 
-bool BSScript_Internal_VirtualMachine_SaveArrays(SaveData* self, void* arg2) {
+bool BSScript_Internal_VirtualMachine_SaveArrays(SaveData* self, void* akStorage) {
     WriteContext ctx;
     uintptr_t p = self ? reinterpret_cast<uintptr_t>(&self->context) : 0;
     ctx.second = reinterpret_cast<void*>(p);
     uint32_t count = self->pending.count;
-    ctx.first = arg2;
+    ctx.first = akStorage;
     ctx.vm = self;
     ctx.success = true;
 
@@ -5883,7 +5883,7 @@ uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 void BSScript_FormatError_Stack(uint8_t *, char *, uint32_t, char *, uint32_t);
 
-void BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call(uint64_t *a1,uint8_t *a2)
+void BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call(uint64_t *self,uint8_t *arsErrorMsgOut)
 {
     char *v1;
     char *v2;
@@ -5891,12 +5891,12 @@ void BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call(uint64_t *a1,u
     char s808 [1024];
     char s408 [1024];
 
-    v1 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)a1[2] + 0x10)))->QString()));
-    v2 = ((char *)(((BSFixedString *)((uint8_t *)a1[1]))->QString()));
+    v1 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)self[2] + 0x10)))->QString()));
+    v2 = ((char *)(((BSFixedString *)((uint8_t *)self[1]))->QString()));
     v3 = "setter";
-    BSsprintf(s808, 0x400, (char const *)("Property %s for property %s not found on %s. Aborting call and returning None"), (*(int *)*a1 == 2 ? "getter" : v3), v2, v1);
-    BSScript_FormatError_Stack(*(uint8_t **)a1[3],s808,2,s408,0x400);
-    BSFixedString_operator_shl(a2,s408);
+    BSsprintf(s808, 0x400, (char const *)("Property %s for property %s not found on %s. Aborting call and returning None"), (*(int *)*self == 2 ? "getter" : v3), v2, v1);
+    BSScript_FormatError_Stack(*(uint8_t **)self[3],s808,2,s408,0x400);
+    BSFixedString_operator_shl(arsErrorMsgOut,s408);
     return;
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call
@@ -6740,9 +6740,9 @@ void BSScript_Object_IncRef(unsigned __int64);
 
 unsigned int BSTArray_Add_BSScriptInternalVirtualMachine(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -9172,7 +9172,7 @@ struct Ring_BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor {
     volatile uint32_t write;
 };
 
-void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t a1,uint64_t *a2)
+void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t self,uint64_t *akFunctor)
 {
     bool v1;
     uint8_t *v2;
@@ -9183,7 +9183,7 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t a1,uint64_t *a2)
     int v4;
     int v5;
 
-    ring = *(Ring_BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor **)(a1 + 0x1c80);
+    ring = *(Ring_BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor **)(self + 0x1c80);
     w = ring->write;
     r = ring->read;
     v3 = (uint8_t)r;
@@ -9196,13 +9196,13 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t a1,uint64_t *a2)
     }
     if (v5 != 0) {
         do {
-            v2 = ((uint8_t *)(PopPointer((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(a1 + 0x1c80) + 0x800))))) ;
+            v2 = ((uint8_t *)(PopPointer((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
             if (v2 != (uint8_t *)0x0) {
                 if (*(uint8_t **)(v2 + 8) != (uint8_t *)0x0) {
-                    ((BSScript::Internal::IFuncCallQuery *)(*(uint8_t **)(v2 + 8)))->PreSave(*(BSScript::IVMSaveLoadInterface *)((uint8_t *)*a2));
+                    ((BSScript::Internal::IFuncCallQuery *)(*(uint8_t **)(v2 + 8)))->PreSave(*(BSScript::IVMSaveLoadInterface *)((uint8_t *)*akFunctor));
                 }
                 v1 = true;
-                BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(a1 + 0x1c80) + 0x800),v2);
+                BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),v2);
             }
             else {
                 v1 = false;
@@ -9211,9 +9211,9 @@ void BSTCommonStaticMessageQueue_ForEach_PreSaveFunctor(int64_t a1,uint64_t *a2)
         } while ((v5 != 0) && (v1));
         v1 = true;
         while ((v5 != 0 && (v5 = v5 + -1, v1))) {
-            v2 = ((uint8_t *)(PopPointer((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(a1 + 0x1c80) + 0x800))))) ;
+            v2 = ((uint8_t *)(PopPointer((LockFreePointerRing *)((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800))))) ;
             if (v2 != (uint8_t *)0x0) {
-                BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(a1 + 0x1c80) + 0x800),v2);
+                BSTLocklessQueue_PtrMultiProdCons_Add_BSScript((uint8_t *)(*(int64_t *)(self + 0x1c80) + 0x800),v2);
             }
             else {
                 v1 = false;
@@ -9624,12 +9624,12 @@ struct Cls {
 
 extern "C" void BSTSmallSharedArray_ForEach_WriteSingleObjectFunctor(Cls* self, void* arg)
 {
-    void** r14;
+    void** data2;
     uint32_t ecx = self->count;
     if (ecx > 1) {
-        r14 = static_cast<void**>(self->data);
+        data2 = static_cast<void**>(self->data);
     } else {
-        r14 = &self->data;
+        data2 = &self->data;
     }
     uint32_t eax = 1;
     uint32_t ebx = 0;
@@ -9638,7 +9638,7 @@ extern "C" void BSTSmallSharedArray_ForEach_WriteSingleObjectFunctor(Cls* self, 
             if (eax != 1) {
                 break;
             }
-            void* rdx = r14[ebx];
+            void* rdx = data2[ebx];
             rdx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(rdx) & 0xFFFFFFFFFFFFFFFEULL);
             BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk(arg, rdx);
             eax = (static_cast<uint8_t*>(arg)[0x28] != 0) ? 1U : 0U;
@@ -13145,10 +13145,10 @@ void __fastcall BSTScatterTableBase_KillTable_uint64_Object(ScriptObjectTable *t
         }
         if (abFreeMemory)
         {
-            ScriptObjectEntry *v9 = table->pTable;
+            ScriptObjectEntry *pTable2 = table->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, v9, false);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pTable2, false);
             table->uiSize = 0;
             table->pTable = nullptr;
         }
@@ -16746,14 +16746,14 @@ struct TheSink {
     virtual void Report(LocalMsg* msg, int a3);
 };
 
-void BSScript_IVirtualMachine_PostErrorToLogger_lambda_94a0b9b0(TheSink* a1, void* a2, int a3) {
+void BSScript_IVirtualMachine_PostErrorToLogger_lambda_94a0b9b0(TheSink* self, void* aFunctorOrString, int aSeverity) {
     LocalMsg msg;
     BSScript_ICachedErrorMessage_ctor(&msg);
-    msg.field08 = a2;
+    msg.field08 = aFunctorOrString;
     msg.vfptr = &BSScript_Internal_CachedErrorMessageImpl_lambda_94a0b9b0_vftable;
     SmartHandle handle;
     BSFixedString_ctor(&handle);
-    a1->Report(&msg, a3);
+    self->Report(&msg, aSeverity);
     BSFixedString_dtor(&handle);
     BSScript_ICachedErrorMessage_dtor(&msg);
 }
@@ -19668,17 +19668,17 @@ namespace ns_BSTScatterTableEntry_ctor_ScriptNode {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_ScriptNode(char* arg0, char* arg1, char* arg2, char* arg3)
+char* BSTScatterTableEntry_ctor_ScriptNode(char* self, char* apNext, char* aKey, char* aValue)
 {
-    BSFixedString_ctor_2(arg0, arg2);
-    char* value2 = *reinterpret_cast<char**>(arg3);
-    *reinterpret_cast<char**>((arg0 + 0x8)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arg3);
+    BSFixedString_ctor_2(self, aKey);
+    char* value2 = *reinterpret_cast<char**>(aValue);
+    *reinterpret_cast<char**>((self + 0x8)) = value2;
+    char* value3 = *reinterpret_cast<char**>(aValue);
     if (value3 != 0) {
-        long value4 = _InterlockedIncrement(reinterpret_cast<long*>(value3));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
     }
-    *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x10)) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_ScriptNode
 
@@ -19798,26 +19798,26 @@ NodePool* InitNodePool(NodePool* pool)
 namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_ctor {
 uint64_t BSScript_Object_IncRef(uint64_t);
 
-uint64_t BSTSmallSharedArray_BSScript_Internal_AttachedScript_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t BSTSmallSharedArray_BSScript_Internal_AttachedScript_ctor(uint64_t self, uint64_t arOther)
 {
     uint64_t result;
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value101;
+    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arOther);
+    *reinterpret_cast<uint32_t*>(self) = value101;
     if (!(value101 != 1)) {
-        if (!(arg1 + 0x8 == 0)) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x8) = (value391 & 0xfffffffffffffffeULL);
+        if (!(self + 0x8 == 0)) {
+            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
+            *reinterpret_cast<uint64_t*>(self + 0x8) = (value391 & 0xfffffffffffffffeULL);
             if (!((value391 & 0xfffffffffffffffeULL) == 0)) {
                 BSScript_Object_IncRef((value391 & 0xfffffffffffffffeULL));
             }
-            const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value571;
+            const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
+            *reinterpret_cast<uint64_t*>(self + 0x8) = value571;
         }
     } else {
-        const uint64_t value831 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value831;
+        const uint64_t value831 = *reinterpret_cast<const uint64_t*>(arOther + 0x8);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = value831;
     }
-    result = arg1;
+    result = self;
     return result;
 }
 }   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_ctor

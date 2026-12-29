@@ -30,11 +30,11 @@ void hkMultiThreadCheck_disableChecks(FlagsObject* object)
 namespace ns_hkMultiThreadCheck_enableChecks {
 extern uint64_t hkMultiThreadCheck_m_criticalSection;
 
-void hkMultiThreadCheck_enableChecks(uint32_t *argument1)
+void hkMultiThreadCheck_enableChecks(uint32_t *self)
 {
-  if (((*(uint16_t *)(argument1 + 2) & 0x8000) != 0) || (hkMultiThreadCheck_m_criticalSection == 0)) {
-    *argument1 = 0xfffffff1;
-    *(uint16_t *)(argument1 + 2) = 0;
+  if (((*(uint16_t *)(self + 2) & 0x8000) != 0) || (hkMultiThreadCheck_m_criticalSection == 0)) {
+    *self = 0xfffffff1;
+    *(uint16_t *)(self + 2) = 0;
   }
   return;
 }
@@ -502,11 +502,11 @@ void hkMultiThreadCheck::unmarkForWriteImpl()
 namespace ns_hkCriticalSectionLock_ctor {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 
-uint64_t * hkCriticalSectionLock_ctor(uint64_t *argument1,uint64_t argument2)
+uint64_t * hkCriticalSectionLock_ctor(uint64_t *self,uint64_t section)
 {
-  *argument1 = argument2;
-  EnterCriticalSection((void *)(argument2));
-  return argument1;
+  *self = section;
+  EnterCriticalSection((void *)(section));
+  return self;
 }
 }   // namespace ns_hkCriticalSectionLock_ctor
 

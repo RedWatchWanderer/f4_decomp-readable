@@ -137,17 +137,17 @@ extern char PipboyPerksData_vftable_PipboyDataGroup[];
 extern char PipboyPerksData_vftable_BSTEventSink[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyPerksData_ctor(char* arg0, void* arg1, char* arg2)
+char* PipboyPerksData_ctor(char* self, void* arThrottleManager, char* arPerkChains)
 {
-    PipboyDataGroup_ctor(arg0);
-    *reinterpret_cast<char**>((arg0 + 0xA0)) = arg2;
-    *reinterpret_cast<char**>(arg0) = PipboyPerksData_vftable_PipboyDataGroup;
-    *reinterpret_cast<char**>((arg0 + 0x98)) = PipboyPerksData_vftable_BSTEventSink;
-    BSTArrayHeapAllocator_ctor((arg0 + 0xA8));
-    BSTArrayBase_ctor((arg0 + 0xB8));
-    BSTArrayHeapAllocator_ctor((arg0 + 0xC0));
-    BSTArrayBase_ctor((arg0 + 0xD0));
-    return arg0;
+    PipboyDataGroup_ctor(self);
+    *reinterpret_cast<char**>((self + 0xA0)) = arPerkChains;
+    *reinterpret_cast<char**>(self) = PipboyPerksData_vftable_PipboyDataGroup;
+    *reinterpret_cast<char**>((self + 0x98)) = PipboyPerksData_vftable_BSTEventSink;
+    BSTArrayHeapAllocator_ctor((self + 0xA8));
+    BSTArrayBase_ctor((self + 0xB8));
+    BSTArrayHeapAllocator_ctor((self + 0xC0));
+    BSTArrayBase_ctor((self + 0xD0));
+    return self;
 }
 }   // namespace ns_PipboyPerksData_ctor
 
@@ -257,7 +257,7 @@ void PipboyDataGroup_UnlockDataGroup(__int64);
 void PipboyPerksData_UpdatePerkChainRank(__int64, __int64, int);
 unsigned char Actor_GetPerkRank(__int64, __int64);
 
-int PipboyPerksData_ProcessEvent(__int64 a0, __int64 a1)
+int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
 {
     unsigned int v1009;
     __int64 v1010;
@@ -270,18 +270,18 @@ int PipboyPerksData_ProcessEvent(__int64 a0, __int64 a1)
     unsigned int v1030;
     __int64 v1031;
     __int64 v1032;
-    unsigned char v1037;
+    unsigned char perkRank;
     unsigned int v1046;
     __int64 v1047;
-    unsigned int v1052;
+    unsigned int size;
     __int64 v1063;
     __int64 v1064;
     __int64 v1065;
-    unsigned int v1070;
+    unsigned int size2;
     __int64 v1079;
     __int64 v1080;
     __int64 v1081;
-    unsigned char v1086;
+    unsigned char perkRank2;
 
     __int64 v1097;
     __int64 v1098;
@@ -291,11 +291,11 @@ int PipboyPerksData_ProcessEvent(__int64 a0, __int64 a1)
     __int64 v1115;
     unsigned int v1132;
     v1009 = (unsigned int)((int)(*(int*)hPlayer_2));
-    v1010 = (__int64)((__int64)(a1));
-    v1011 = (__int64)((__int64)(a0));
+    v1010 = (__int64)((__int64)(evt));
+    v1011 = (__int64)((__int64)(self));
     __int64 v1096;
-    if ((int)*(int*)((char*)((__int64)(a1)) + 4) == (int)(v1009)) {
-        v1012 = (__int64)((__int64)(a0) + (__int64)(-152));
+    if ((int)*(int*)((char*)((__int64)(evt)) + 4) == (int)(v1009)) {
+        v1012 = (__int64)((__int64)(self) + (__int64)(-152));
         PipboyDataGroup_LockDataGroup((__int64)(v1012));
         v1026 = (__int64)(*(__int64*)((char*)(v1010) + 8));
         v1027 = (unsigned int)((unsigned int)0);
@@ -311,20 +311,20 @@ int PipboyPerksData_ProcessEvent(__int64 a0, __int64 a1)
         }
         v1031 = (__int64)((__int64)(*(__int64*)pPlayer_2));
         v1032 = (__int64)(v1026);
-        v1037 = (unsigned char)Actor_GetPerkRank((__int64)(v1031), (__int64)(v1032));
-        v1046 = (unsigned int)(v1037);
+        perkRank = (unsigned char)Actor_GetPerkRank((__int64)(v1031), (__int64)(v1032));
+        v1046 = (unsigned int)(perkRank);
         LocalL:;
         v1047 = (__int64)(*(__int64*)((char*)(v1011) + 8));
-        v1052 = (int)PipboyArray_GetSize((__int64)(v1047));
-        if (v1052 == (unsigned int)0) goto L140c337e9;
+        size = (int)PipboyArray_GetSize((__int64)(v1047));
+        if (size == (unsigned int)0) goto L140c337e9;
         do {
             v1063 = (__int64)(*(__int64*)((char*)(v1011) + 16));
             v1064 = (unsigned int)((unsigned int)(v1027));
             if ((__int64)*(__int64*)((char*)(v1063) + (v1064)*8) == v1026) goto LType;
             v1065 = (__int64)(*(__int64*)((char*)(v1011) + 8));
             v1027 = (unsigned int)((unsigned int)(v1027) + (unsigned int)1);
-            v1070 = (int)PipboyArray_GetSize((__int64)(v1065));
-        } while ((unsigned int)(v1027) < v1070);
+            size2 = (int)PipboyArray_GetSize((__int64)(v1065));
+        } while ((unsigned int)(v1027) < size2);
         goto L140c337e9;
         LCopy:;
         v1026 = (__int64)(v1029);
@@ -334,9 +334,9 @@ int PipboyPerksData_ProcessEvent(__int64 a0, __int64 a1)
             v1080 = (__int64)((__int64)(*(__int64*)pPlayer_2));
             v1081 = (__int64)(v1029);
             v1028 = (unsigned int)(v1028 + (unsigned int)1);
-            v1086 = (unsigned char)Actor_GetPerkRank((__int64)(v1080), (__int64)(v1081));
+            perkRank2 = (unsigned char)Actor_GetPerkRank((__int64)(v1080), (__int64)(v1081));
             v1029 = (__int64)(*(__int64*)((char*)(v1029) + 128));
-            v1046 = (unsigned int)((v1086 != (unsigned char)0) ? v1028 : v1046);
+            v1046 = (unsigned int)((perkRank2 != (unsigned char)0) ? v1028 : v1046);
         } while (v1029 != v1079);
         goto LocalL;
         LType:;
@@ -915,16 +915,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_BGSPerk_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *pp;
     LocalA a;
     a.f8 = 0;
     int status = 0;
     LocalS s;
-    s.f0 = p5;
+    s.f0 = arPreviousValue;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_BGSPerk_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {

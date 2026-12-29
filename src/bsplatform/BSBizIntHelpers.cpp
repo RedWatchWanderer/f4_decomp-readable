@@ -42,13 +42,13 @@ unsigned __int64 bnet_impl_StringUtil_FindString_2(unsigned __int64, void*);
 
 unsigned char bnet_impl_StringUtil_FindString_caller(unsigned __int64 auiArg0)
 {
-	unsigned __int64 r0 = bnet_impl_StringUtil_FindString_2(auiArg0, str_bnet_run);
-	if (!r0)
+	unsigned __int64 string = bnet_impl_StringUtil_FindString_2(auiArg0, str_bnet_run);
+	if (!string)
 	{
-	unsigned __int64 r1 = bnet_impl_StringUtil_FindString_2(auiArg0, str_api_bethesda_net);
-	if (!r1)
+	unsigned __int64 string2 = bnet_impl_StringUtil_FindString_2(auiArg0, str_api_bethesda_net);
+	if (!string2)
 	{
-	return (unsigned char)r1;
+	return (unsigned char)string2;
 	}
 	}
 	return 1;
@@ -520,19 +520,19 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 extern unsigned char str_BI_Event_BSG_DAU_BNET_Initialize[];
 extern unsigned char str_empty[];
 
-uint64_t BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t arg1)
+uint64_t BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1 + 0x84);
+    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x84);
     if (!(value61 == 0)) {
-        *reinterpret_cast<uint8_t*>(arg1 + 0x84) = 0;
-        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(arg1, reinterpret_cast<uintptr_t>(str_empty), 0);
-        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(arg1 + 0x38, reinterpret_cast<uintptr_t>(str_empty), 0);
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x70, reinterpret_cast<uintptr_t>(str_empty), 0);
+        *reinterpret_cast<uint8_t*>(self + 0x84) = 0;
+        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(str_empty), 0);
+        BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self + 0x38, reinterpret_cast<uintptr_t>(str_empty), 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x70, reinterpret_cast<uintptr_t>(str_empty), 0);
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x84) = 1;
-    GenerateUuid(arg1, 0);
-    GetPersistentUuid(arg1 + 0x38);
-    return LogClientEventToBNet_InternalEventType_BSPlatform(0, arg1, reinterpret_cast<uintptr_t>(str_BI_Event_BSG_DAU_BNET_Initialize));
+    *reinterpret_cast<uint8_t*>(self + 0x84) = 1;
+    GenerateUuid(self, 0);
+    GetPersistentUuid(self + 0x38);
+    return LogClientEventToBNet_InternalEventType_BSPlatform(0, self, reinterpret_cast<uintptr_t>(str_BI_Event_BSG_DAU_BNET_Initialize));
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn
 
@@ -697,40 +697,40 @@ __int64 GenerateUuid(__int64 value, unsigned char flag)
     } locals;
     __int64 ptr;
     ((Callback)imp_CoCreateGuid)((__int64)&locals);
-    unsigned int value2 = locals.third;
-    unsigned int value3 = locals.second;
-    unsigned int value4 = locals.fourth;
-    unsigned int value5 = locals.eighth;
-    unsigned int value6 = locals.first;
-    unsigned int value7 = value4 << 8;
-    unsigned int value8 = value5 << 8;
-    unsigned int value9 = (value3 << 16) | value2;
-    unsigned int value10 = locals.fifth;
-    unsigned int value11 = value6;
-    unsigned int value12 = value7 | value10;
-    unsigned int value13 = locals.sixth;
+    unsigned int third2 = locals.third;
+    unsigned int second2 = locals.second;
+    unsigned int fourth2 = locals.fourth;
+    unsigned int eighth2 = locals.eighth;
+    unsigned int first2 = locals.first;
+    unsigned int value7 = fourth2 << 8;
+    unsigned int value8 = eighth2 << 8;
+    unsigned int value9 = (second2 << 16) | third2;
+    unsigned int fifth2 = locals.fifth;
+    unsigned int value11 = first2;
+    unsigned int value12 = value7 | fifth2;
+    unsigned int sixth2 = locals.sixth;
     unsigned int value14 = value9;
     unsigned int value15 = value12 << 8;
     unsigned int value16 = value14 >> 16;
     locals.item13 = value9;
-    unsigned int value17 = ((value15 | value13) << 8) | (unsigned int)locals.seventh;
-    unsigned int value18 = value8 | (unsigned int)locals.ninth;
-    unsigned int value19 = locals.tenth;
-    unsigned int value20 = value17;
-    unsigned int value21 = value18 << 8;
+    unsigned int seventh2 = ((value15 | sixth2) << 8) | (unsigned int)locals.seventh;
+    unsigned int ninth2 = value8 | (unsigned int)locals.ninth;
+    unsigned int tenth2 = locals.tenth;
+    unsigned int value20 = seventh2;
+    unsigned int value21 = ninth2 << 8;
     unsigned int value22 = value20 >> 16;
-    unsigned int value23 = (unsigned short)value17;
-    unsigned int value24 = value21 | value19;
-    unsigned int value25 = locals.eleventh;
-    locals.item14 = value17;
-    unsigned int value26 = (value24 << 8) | value25;
+    unsigned int value23 = (unsigned short)seventh2;
+    unsigned int value24 = value21 | tenth2;
+    unsigned int eleventh2 = locals.eleventh;
+    locals.item14 = seventh2;
+    unsigned int value26 = (value24 << 8) | eleventh2;
     __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(value, (__int64)str_08x_04hx_04hx_04hx_04hx_08x, value11, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
     if ((unsigned char)(unsigned int)flag != 0) {
-        uPersistentUuidData0_uValue_str = value6;
+        uPersistentUuidData0_uValue_str = first2;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData0);
         uPersistentUuidData1_uValue_str = value9;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData1);
-        uPersistentUuidData2_uValue_str = value17;
+        uPersistentUuidData2_uValue_str = seventh2;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData2);
         uPersistentUuidData3_uValue_str = value26;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData3);

@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "fields/hkpBallAndSocketConstraintData.h"
 
 // @f4 0x14192d3b0
 namespace ns_hkpBallAndSocketConstraintData_setInBodySpace {
@@ -230,7 +231,7 @@ unsigned char hkpBallAndSocketConstraintData::getNotifiedBodyIndex() const {
 namespace ns_hkpBallAndSocketConstraintData_setSolvingMethod {
 // src: PC_PDB_2019 0x14192d560
 void hkpBallAndSocketConstraintData_setSolvingMethod(void* self, unsigned int n) {
-    switch (n) { case 0: *(unsigned char*)((char*)self + 0x52) = 1; *(unsigned char*)((char*)self + 0x62) = 0; break; case 1: *(unsigned char*)((char*)self + 0x52) = 0; *(unsigned char*)((char*)self + 0x62) = 1; break; }
+    switch (n) { case 0: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 1; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 0; break; case 1: *(unsigned char *)&((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_setupStabilization_m_enabled_m_bool = 0; ((fields::hkpBallAndSocketConstraintData *)self)->m_atoms_m_ballSocket_m_solvingMethod_m_storage = 1; break; }
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_setSolvingMethod
 

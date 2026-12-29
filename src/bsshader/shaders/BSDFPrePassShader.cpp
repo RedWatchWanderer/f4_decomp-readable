@@ -885,9 +885,9 @@ extern void BSResource_Streamer_RescheduleEntry_NiTexture(void *streamer, BSReso
 
 bool __fastcall BSDFPrePassShader_lambda_b1b998a0_operator_call(  // src: PDB 1.10.155
     const BSResource_RHandleType *handle,
-    BSResource_Entry **a2)
+    BSResource_Entry **aHandle)
 {
-    BSResource_Entry *v2 = *a2;
+    BSResource_Entry *v2 = *aHandle;
     if (v2 != nullptr)
     {
         BSResource_Streamer_RescheduleEntry_NiTexture((void *)((uintptr_t)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200), v2, handle->pEntry);
@@ -1228,14 +1228,14 @@ Result1* BSGraphics_Renderer_GetShaderConstantGroup_DomainShader(void*, unsigned
 {
 	Localm18 kLocalm18;
 	BSGraphics_CheckCurrentThread();
-	Result1* r1 = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
-	if (r1->u0)
+	Result1* domainShader = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	if (domainShader->u0)
 	{
-	BSGraphics_pContext->V66((unsigned int)auiArg2, 1, r1);
-	BSGraphics_pContext->V14(r1->u0, 0, 4, 0, &kLocalm18);
-	r1->u8 = kLocalm18.u0;
+	BSGraphics_pContext->V66((unsigned int)auiArg2, 1, domainShader);
+	BSGraphics_pContext->V14(domainShader->u0, 0, 4, 0, &kLocalm18);
+	domainShader->u8 = kLocalm18.u0;
 	}
-	return r1;
+	return domainShader;
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_DomainShader
 
@@ -1335,14 +1335,14 @@ Result1* BSGraphics_Renderer_GetShaderConstantGroup_HullShader(void*, unsigned _
 {
 	Localm18 kLocalm18;
 	BSGraphics_CheckCurrentThread();
-	Result1* r1 = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
-	if (r1->u0)
+	Result1* hullShader = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	if (hullShader->u0)
 	{
-	BSGraphics_pContext->V62((unsigned int)auiArg2, 1, r1);
-	BSGraphics_pContext->V14(r1->u0, 0, 4, 0, &kLocalm18);
-	r1->u8 = kLocalm18.u0;
+	BSGraphics_pContext->V62((unsigned int)auiArg2, 1, hullShader);
+	BSGraphics_pContext->V14(hullShader->u0, 0, 4, 0, &kLocalm18);
+	hullShader->u8 = kLocalm18.u0;
 	}
-	return r1;
+	return hullShader;
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_HullShader
 

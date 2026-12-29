@@ -771,15 +771,15 @@ void BSResource_SDirectory2_HandlePolicy_ReleaseReader(unsigned __int64);
 unsigned char BSTextureDB_ExistsIn(unsigned __int64 auiArg0)
 {
 	Local10 kLocal10;
-	unsigned char r0 = BSTextureStreamer_ExistsIn();
-	if (!(unsigned char)r0)
+	unsigned char existsIn = BSTextureStreamer_ExistsIn();
+	if (!(unsigned char)existsIn)
 	{
-	unsigned int r1 = BSResource_REntryCache_PollState(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->k180, auiArg0);
-	if ((unsigned int)r1 == 0x60000000)
+	unsigned int pollState = BSResource_REntryCache_PollState(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->k180, auiArg0);
+	if ((unsigned int)pollState == 0x60000000)
 	{
-	Result2* r2 = BSResource_SDirectory2_GetReader(&kLocal10);
-	unsigned char r3 = BSResource_SDirectory2_Exists(r2->u0, auiArg0);
-	unsigned int v0 = (unsigned char)r3;
+	Result2* reader = BSResource_SDirectory2_GetReader(&kLocal10);
+	unsigned char exists = BSResource_SDirectory2_Exists(reader->u0, auiArg0);
+	unsigned int v0 = (unsigned char)exists;
 	BSResource_SDirectory2_HandlePolicy_ReleaseReader(kLocal10.u0);
 	if (!(unsigned char)v0)
 	{
@@ -1202,28 +1202,28 @@ struct Vol_c_uint32_t
     uint32_t volatile f;
 };
 
-void BSTextureDB_GetTextureFromHandle(uint8_t* a0, uint8_t* a1)
+void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
 {
     uint64_t v0;
     uint64_t t0;
-    int32_t r1;
+    int32_t interlockedDecrement;
     uint64_t t2;
     uint64_t t3;
     uint64_t t4;
-    int32_t r5;
-    t0 = *(uint64_t*)(a0);
+    int32_t interlockedDecrement2;
+    t0 = *(uint64_t*)(arspTexture);
     if ((t0 != (uint64_t)0)) {
-        *(uint64_t*)(a0) = (uint64_t)0;
-        r1 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-        if ((r1 == 0)) {
+        *(uint64_t*)(arspTexture) = (uint64_t)0;
+        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+        if ((interlockedDecrement == 0)) {
             ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))(t0);
         }
     }
-    if ((*(uint64_t*)(a1) != (uint64_t)0)) {
-        uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a1)))->f & 0x70000000;
+    if ((*(uint64_t*)(arHandle) != (uint64_t)0)) {
+        uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(arHandle)))->f & 0x70000000;
         if (((tt - 0x30000000) & 0xefffffff) == 0) {
-            t2 = *(uint64_t*)(a1);
-            t3 = *(uint64_t*)(a0);
+            t2 = *(uint64_t*)(arHandle);
+            t3 = *(uint64_t*)(arspTexture);
             t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x20);
             if ((t3 != t4)) {
                 if ((t4 != (uint64_t)0)) {
@@ -1232,10 +1232,10 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* a0, uint8_t* a1)
                 } else {
                     v0 = (uint64_t)0;
                 }
-                *(uint64_t*)(a0) = v0;
+                *(uint64_t*)(arspTexture) = v0;
                 if ((t3 != (uint64_t)0)) {
-                    r5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-                    if ((r5 == 0)) {
+                    interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+                    if ((interlockedDecrement2 == 0)) {
                         ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))(t3);
                     }
                 }
@@ -1272,9 +1272,9 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSTextureDB_QueuedHand
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSTextureDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-BSTextureDB_QueuedHandles* ConstructBSTextureDB_QueuedHandles(BSTextureDB_QueuedHandles* handles, void* arg1, void* arg2)
+BSTextureDB_QueuedHandles* ConstructBSTextureDB_QueuedHandles(BSTextureDB_QueuedHandles* handles, void* aePriority, void* apParent)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, arg1, arg2, false);
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BSTextureDB_QueuedFile;
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSTextureDB_IEntryDB;
     handles->queueState = 0x80000000;
@@ -1814,10 +1814,10 @@ struct Locals {
     FixedStringBuffer fixedString;
 };
 
-int BSTextureDB_StreamerRequest_char(void* handle, const char* path, unsigned char flag, uint32_t arg4, uint32_t arg5, unsigned char lastFlag)
+int BSTextureDB_StreamerRequest_char(void* handle, const char* path, unsigned char flag, uint32_t auiMinLOD, uint32_t auiPriority, unsigned char lastFlag)
 {
     Locals locals;
-    BSTextureStreamer_TextureDescHeader_ctor_ushort(&locals.desc, 0, flag, arg4);
+    BSTextureStreamer_TextureDescHeader_ctor_ushort(&locals.desc, 0, flag, auiMinLOD);
     locals.desc.chunkListHead = 0;
     int count = 3;
     int index = count;
@@ -1829,7 +1829,7 @@ int BSTextureDB_StreamerRequest_char(void* handle, const char* path, unsigned ch
     int result = (int)format - 0x17;
     void* id = BSResource_ID_ctor_char_BSResourceID(&locals.id, path);
     if (BSTextureStreamer_GetDesc(id, &locals.desc) != 0)
-        result = BSTextureDB_StreamerRequestHelper(handle, &locals.desc, (void *)(path), flag, arg4, arg5, lastFlag);
+        result = BSTextureDB_StreamerRequestHelper(handle, &locals.desc, (void *)(path), flag, auiMinLOD, auiPriority, lastFlag);
     BSFixedString_dtor(&locals.fixedString);
     uint8_t* tail = (uint8_t*)&locals.fixedString;
     do { tail -= 0x18; BSTextureStreamer_ChunkDesc_dtor(tail); --count; } while (count >= 0);
@@ -1847,23 +1847,23 @@ uint64_t BSTextureStreamer_WaitForStreamedHandle(uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-uint8_t BSTextureDB_lambda_0084b712_operator_call(uint64_t arg1, uint64_t arg2)
+uint8_t BSTextureDB_lambda_0084b712_operator_call(uint64_t self, uint64_t aHandle)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aHandle);
     const uint64_t callResult1 = BSTextureStreamer_ExistsIn(value1);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self);
         if (!(value3 != 0)) {
-            const uint64_t callResult2 = BSTextureStreamer_WaitForStreamedHandle(arg2);
+            const uint64_t callResult2 = BSTextureStreamer_WaitForStreamedHandle(aHandle);
             return 1;
         }
-        const uint64_t callResult2 = BSTextureStreamer_EscalateHandle(arg2);
+        const uint64_t callResult2 = BSTextureStreamer_EscalateHandle(aHandle);
         return 0;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aHandle);
     if (!(value3 == 0)) {
         const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1);
+        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self);
         const uint64_t callResult2 = BSResource_Streamer_RescheduleEntry_NiTexture((value4 + 0x200), value3, value5);
         return 0;
     }
@@ -3082,22 +3082,22 @@ extern "C" Dst* BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ArgsType(Dst* se
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB(uint64_t arg1, uint64_t arg2)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB(uint64_t self, uint64_t arRhs)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0xc);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0xc) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0xb);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0xb) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0xa);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value7));
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0x9);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value9));
-    const uint8_t value11 = *reinterpret_cast<const uint8_t*>((arg2 + 16) - 0x8);
-    *reinterpret_cast<uint8_t*>((arg1 + 16) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
-    BSFixedString_ctor_2((arg1 + 16), (arg2 + 16));
-    return arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arRhs);
+    *reinterpret_cast<uint32_t*>(self) = value1;
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>((arRhs + 16) - 0xc);
+    *reinterpret_cast<uint8_t*>((self + 16) - 0xc) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
+    const uint8_t value5 = *reinterpret_cast<const uint8_t*>((arRhs + 16) - 0xb);
+    *reinterpret_cast<uint8_t*>((self + 16) - 0xb) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
+    const uint8_t value7 = *reinterpret_cast<const uint8_t*>((arRhs + 16) - 0xa);
+    *reinterpret_cast<uint8_t*>((self + 16) - 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value7));
+    const uint8_t value9 = *reinterpret_cast<const uint8_t*>((arRhs + 16) - 0x9);
+    *reinterpret_cast<uint8_t*>((self + 16) - 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value9));
+    const uint8_t value11 = *reinterpret_cast<const uint8_t*>((arRhs + 16) - 0x8);
+    *reinterpret_cast<uint8_t*>((self + 16) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
+    BSFixedString_ctor_2((self + 16), (arRhs + 16));
+    return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB
 
@@ -3526,11 +3526,7 @@ struct Lock;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-#ifdef __clang__
     void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_NiTexture(Lock* self, void* arg);
-#else
-    void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_NiTexture(Lock* self, void* arg);
-#endif
 }
 
 struct Lock {

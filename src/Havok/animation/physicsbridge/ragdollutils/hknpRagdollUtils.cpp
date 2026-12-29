@@ -13,6 +13,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ValueBuffer.h"
 #include "hknpCollisionTypes.h"
+#include "fields/hkaSkeleton.h"
 
 // @f4 0x1419c3420
 namespace ns_hknpRagdollUtils_matchBoneToBody {
@@ -152,7 +153,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
     index = 0;
     ptr = obj2;
     value = result;
-    if (*(int*)((char*)obj + 0x30) > (int)result) {
+    if (((fields::hkaSkeleton *)obj)->m_bones_m_size > (int)result) {
         cursor = 0;
         do {
             index2 = 0;
@@ -161,7 +162,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                 index3 = 0;
                 do {
                     ptr2 = *(__int64*)((char*)ptr + 0x40);
-                    value2 = *(__int64*)((char*)obj + 0x28);
+                    value2 = *(__int64 *)&((fields::hkaSkeleton *)obj)->m_bones_m_data;
                     value3 = *(__int64*)((char*)ptr2 + index3 + 32);
                     value4 = *(__int64*)((char*)cursor + value2);
                     value5 = value3 & -2;
@@ -193,7 +194,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
             ++result;
             cursor += 16;
             value = result;
-        } while ((int)result < *(int*)((char*)obj + 0x30));
+        } while ((int)result < ((fields::hkaSkeleton *)obj)->m_bones_m_size);
         result = index;
     }
     return result;

@@ -498,12 +498,12 @@ void BGSSaveLoadReferencesMap_LoadChangedReference(void* unused, uint32_t id, vo
 
     if ((uint32_t)(kind - 5) > 1) {
         ((Reporter)SaveGameWarning_char)(str_Ref_08X_is_in_the_references_map_but_is, id);
-        goto cleanup;
+        return;
     }
 
     if (query.unk08 == (void*)zero) {
         ((Reporter)SaveGameWarning_char)(str_Ref_08X_is_in_the_references_map_but_the, id);
-        goto cleanup;
+        return;
     }
 
     Result result;
@@ -513,7 +513,7 @@ void BGSSaveLoadReferencesMap_LoadChangedReference(void* unused, uint32_t id, vo
         void* created = BGSSaveLoadInitialData_CreateReference(id, &result, 0);
         if (created != 0)
             BGSSaveLoadGame_LoadForm(pSaveLoadGame, created);
-        goto cleanup;
+        return;
     }
 
     void* found = (void*)zero;
@@ -522,14 +522,13 @@ void BGSSaveLoadReferencesMap_LoadChangedReference(void* unused, uint32_t id, vo
     if (ReferenceInitialData_GetOriginalLocationCellAndWorld(&result, &found, &fallback)) {
         if (found != (void*)zero) {
             BGSConstructFormsInAllFilesMap_AddReference_TESObjectCELL(target, found, id, (uint32_t)zero);
-            goto cleanup;
+            return;
         }
         BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace(target, fallback, result.unk0C, result.unk10, id, (uint32_t)zero);
     } else {
         SaveGameWarning_char(str_CELLS_Could_not_find_cell_or_worldspace, result.errorCode, id);
     }
 
-cleanup:
     return;
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_LoadChangedReference
@@ -1313,16 +1312,16 @@ void BGSCellNumericIDArrayMap_Clear(char*);
 void BSTScatterTableBase_dtor_uint_BSTArray(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap(char* arg0, char* arg1, char* arg2)
+uint32_t BSContainer_HashMapDeleter_operator_call_BGSCellNumericIDArrayMap(char* self, char* arg1, char* apItem)
 {
-    if (arg2 != 0) {
-        BGSCellNumericIDArrayMap_Clear(arg2);
-        BSTScatterTableBase_dtor_uint_BSTArray((arg2 + 0x8));
+    if (apItem != 0) {
+        BGSCellNumericIDArrayMap_Clear(apItem);
+        BSTScatterTableBase_dtor_uint_BSTArray((apItem + 0x8));
         int value3 = MemoryManager_Instance_uiinitFence;
         if (value3 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(arg2, false);
+        MemoryManager_Instance_cbuffer.Deallocate(apItem, false);
     }
     return 1;
 }

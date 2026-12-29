@@ -656,12 +656,12 @@ namespace ns_CalcSignalLevel {
 extern float real_3f800000;
 extern float fRadioMinSignalLevel_uValue_str;
 
-float CalcSignalLevel(float x, float x2, float x3)
+float CalcSignalLevel(float x, float aInnerRad, float aOuterRad)
 {
     float f;
     float result;
     float f2;
-    f = (x - x3) / (x2 - x3);
+    f = (x - aOuterRad) / (aInnerRad - aOuterRad);
     if (!(f <= (float)0)) {
         result = real_3f800000;
         if (f < result) goto done;
@@ -671,7 +671,7 @@ float CalcSignalLevel(float x, float x2, float x3)
     done:
     result = f;
     done2:
-    if (!(x > x3)) {
+    if (!(x > aOuterRad)) {
         f2 = fRadioMinSignalLevel_uValue_str;
         if (!(result >= f2)) {
             result = f2;

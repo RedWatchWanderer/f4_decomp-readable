@@ -12,15 +12,15 @@ extern float MultiBoundMarkerData_DefHalfExtents;
 extern float MultiBoundMarkerData_DefHalfExtents_y;
 extern float MultiBoundMarkerData_DefHalfExtents_z;
 
-uint64_t MultiBoundMarkerData_ctor(uint64_t arg1)
+uint64_t MultiBoundMarkerData_ctor(uint64_t self)
 {
     const float value1 = MultiBoundMarkerData_DefHalfExtents;
-    *reinterpret_cast<float*>(arg1) = value1;
+    *reinterpret_cast<float*>(self) = value1;
     const float value3 = MultiBoundMarkerData_DefHalfExtents_y;
-    *reinterpret_cast<float*>(arg1 + 0x4) = value3;
+    *reinterpret_cast<float*>(self + 0x4) = value3;
     const float value5 = MultiBoundMarkerData_DefHalfExtents_z;
-    *reinterpret_cast<float*>(arg1 + 0x8) = value5;
-    return arg1;
+    *reinterpret_cast<float*>(self + 0x8) = value5;
+    return self;
 }
 }   // namespace ns_MultiBoundMarkerData_ctor
 

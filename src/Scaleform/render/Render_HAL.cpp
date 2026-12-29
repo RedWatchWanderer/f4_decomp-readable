@@ -457,13 +457,13 @@ Object* Scaleform_Render_HAL_MaskStackEntry_ctor(Object* apThis, Arg1* apArg1)
 	}
 	apThis->u0 = apArg1->u0;
 	apThis->u8 = (unsigned char)apArg1->u8;
-	unsigned int v1 = apArg1->u18;
-	unsigned int v2 = apArg1->u14;
-	unsigned int v3 = apArg1->u10;
+	unsigned int u182 = apArg1->u18;
+	unsigned int u142 = apArg1->u14;
+	unsigned int u102 = apArg1->u10;
 	apThis->uc = apArg1->uc;
-	apThis->u10 = v3;
-	apThis->u14 = v2;
-	apThis->u18 = v1;
+	apThis->u10 = u102;
+	apThis->u14 = u142;
+	apThis->u18 = u182;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_HAL_MaskStackEntry_ctor
@@ -1037,42 +1037,42 @@ struct ObservedLayout2 {
     uint64_t field20;
 };
 
-uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t arg1, const ObservedLayout2* typed2)
+uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t self, const ObservedLayout2* typed2)
 {
     const uint32_t value101 = typed2->field0;
-    *reinterpret_cast<uint32_t*>(arg1) = value101;
+    *reinterpret_cast<uint32_t*>(self) = value101;
     const uint32_t value201 = typed2->field4;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value201;
-    *reinterpret_cast<uint16_t*>(arg1 + 0x8) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x4) = value201;
+    *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     const uint64_t value401 = typed2->field20;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value401;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = value401;
     const uint8_t value481 = typed2->field8;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value481));
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value481));
     const uint8_t value551 = typed2->field9;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value551));
+    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value551));
     const uint64_t value621 = typed2->field10;
     if (!(value621 == 0)) {
         Scaleform_RefCountImpl_AddRef(value621);
     }
-    const uint64_t value761 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value761 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value761 == 0)) {
         Scaleform_RefCountImpl_Release(value761);
     }
     const uint64_t value901 = typed2->field10;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value901;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value901;
     const uint64_t value981 = typed2->field18;
     if (!(value981 == 0)) {
         Scaleform_RefCountImpl_AddRef(value981);
     }
-    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(value1121 == 0)) {
         Scaleform_RefCountImpl_Release(value1121);
     }
     const uint64_t value1261 = typed2->field18;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value1261;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value1261;
+    return self;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_HAL
 
@@ -2641,14 +2641,14 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t, uint64_t);
 
 extern unsigned char Scaleform_Render_PrimitiveFill_vftable[];
 
-uint64_t Scaleform_Render_HAL_CreatePrimitiveFill(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_HAL_CreatePrimitiveFill(uint64_t self, uint64_t data)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x70);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(value1)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40), 0);
     if (!(callResult1 == 0)) {
         *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = 1;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_Render_PrimitiveFill_vftable);
-        Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(callResult1 + 0x10, arg2);
+        Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(callResult1 + 0x10, data);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x38) = 0;
         return callResult1;
     }
@@ -2734,17 +2734,17 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t Scaleform_Render_HAL_Draw(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    localState1.value1 = arg2;
-    localState1.value2 = arg3;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    localState1.value1 = i;
+    localState1.value2 = data;
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 }   // namespace ns_Scaleform_Render_HAL_Draw_Interface
@@ -3675,12 +3675,12 @@ void* Scaleform_Render_MatrixState_GetUVP_Render_HAL(Object* apThis)
 namespace ns_Scaleform_ArrayBase_Pop_UserDataState {
 uint64_t Scaleform_ArrayData_Resize_UserDataState(uint64_t, uint64_t);
 
-uint64_t Scaleform_ArrayBase_Pop_UserDataState(uint64_t arg1)
+uint64_t Scaleform_ArrayBase_Pop_UserDataState(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (value1 * 8) - 0x8);
-    Scaleform_ArrayData_Resize_UserDataState(arg1, (value1 - 1));
+    Scaleform_ArrayData_Resize_UserDataState(self, (value1 - 1));
     return value3;
 }
 }   // namespace ns_Scaleform_ArrayBase_Pop_UserDataState
@@ -4557,44 +4557,44 @@ void MatrixArray::Scaleform_ArrayData_PushBack_Matrix4x4(const Matrix& val)
 namespace ns_Scaleform_Render_HAL_PushProj3D {
 uint64_t Scaleform_ArrayData_PushBack_Matrix4x4(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_HAL_PushProj3D(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_HAL_PushProj3D(uint64_t self, uint64_t m)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(m);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     *reinterpret_cast<uint32_t*>(value2 + 0x60) = value1;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(m + 0x4);
     *reinterpret_cast<uint32_t*>(value2 + 0x64) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(m + 0x8);
     *reinterpret_cast<uint32_t*>(value2 + 0x68) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
+    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(m + 0xc);
     *reinterpret_cast<uint32_t*>(value2 + 0x6c) = value8;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(m + 0x10);
     *reinterpret_cast<uint32_t*>(value2 + 0x70) = value10;
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(m + 0x14);
     *reinterpret_cast<uint32_t*>(value2 + 0x74) = value12;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
+    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(m + 0x18);
     *reinterpret_cast<uint32_t*>(value2 + 0x78) = value14;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
+    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(m + 0x1c);
     *reinterpret_cast<uint32_t*>(value2 + 0x7c) = value16;
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
+    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(m + 0x20);
     *reinterpret_cast<uint32_t*>(value2 + 0x80) = value18;
-    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
+    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(m + 0x24);
     *reinterpret_cast<uint32_t*>(value2 + 0x84) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
+    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(m + 0x28);
     *reinterpret_cast<uint32_t*>(value2 + 0x88) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2c);
+    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(m + 0x2c);
     *reinterpret_cast<uint32_t*>(value2 + 0x8c) = value24;
-    const uint32_t value26 = *reinterpret_cast<const uint32_t*>(arg2 + 0x30);
+    const uint32_t value26 = *reinterpret_cast<const uint32_t*>(m + 0x30);
     *reinterpret_cast<uint32_t*>(value2 + 0x90) = value26;
-    const uint32_t value28 = *reinterpret_cast<const uint32_t*>(arg2 + 0x34);
+    const uint32_t value28 = *reinterpret_cast<const uint32_t*>(m + 0x34);
     *reinterpret_cast<uint32_t*>(value2 + 0x94) = value28;
-    const uint32_t value30 = *reinterpret_cast<const uint32_t*>(arg2 + 0x38);
+    const uint32_t value30 = *reinterpret_cast<const uint32_t*>(m + 0x38);
     *reinterpret_cast<uint32_t*>(value2 + 0x98) = value30;
-    const uint32_t value32 = *reinterpret_cast<const uint32_t*>(arg2 + 0x3c);
+    const uint32_t value32 = *reinterpret_cast<const uint32_t*>(m + 0x3c);
     *reinterpret_cast<uint32_t*>(value2 + 0x9c) = value32;
-    const uint64_t value34 = *reinterpret_cast<const uint64_t*>((arg1 + 0x208) - 0x1e0);
+    const uint64_t value34 = *reinterpret_cast<const uint64_t*>((self + 0x208) - 0x1e0);
     *reinterpret_cast<uint8_t*>(value34 + 0x280) = 1;
-    return Scaleform_ArrayData_PushBack_Matrix4x4((arg1 + 0x208), arg2, value2);
+    return Scaleform_ArrayData_PushBack_Matrix4x4((self + 0x208), m, value2);
 }
 }   // namespace ns_Scaleform_Render_HAL_PushProj3D
 
@@ -7279,7 +7279,7 @@ struct Vol_0_uint64_t
     uint64_t volatile f;
 };
 
-bool Scaleform_Render_HAL_initHAL(uint8_t* self, uint8_t* a1)
+bool Scaleform_Render_HAL_initHAL(uint8_t* self, uint8_t* params)
 {
     uint8_t* v0;
     uint64_t v1;
@@ -7290,7 +7290,7 @@ bool Scaleform_Render_HAL_initHAL(uint8_t* self, uint8_t* a1)
     uint8_t* t3;
     uint64_t t4;
     uint64_t t5;
-    uint8_t* r6;
+    uint8_t* currentThreadId;
     uint32_t t7;
     ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x10))();
     t0 = Scaleform_Memory_pGlobalHeap;
@@ -7317,17 +7317,17 @@ bool Scaleform_Render_HAL_initHAL(uint8_t* self, uint8_t* a1)
         Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x288));
     }
     *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x288) = v1;
-    *(uint32_t*)(self + 0x60) = *(uint32_t*)(a1 + 0x8);
-    t5 = *(uint64_t*)(a1 + 0x10);
+    *(uint32_t*)(self + 0x60) = *(uint32_t*)(params + 0x8);
+    t5 = *(uint64_t*)(params + 0x10);
     *(uint64_t*)(self + 0x68) = t5;
     if ((t5 == (uint64_t)0)) {
-        r6 = Scaleform_GetCurrentThreadId();
-        *(uint64_t*)(self + 0x68) = (uint64_t)r6;
-        v2 = r6;
+        currentThreadId = Scaleform_GetCurrentThreadId();
+        *(uint64_t*)(self + 0x68) = (uint64_t)currentThreadId;
+        v2 = currentThreadId;
     } else {
         v2 = (uint8_t*)t5;
     }
-    t7 = *(uint32_t*)(a1 + 0x28);
+    t7 = *(uint32_t*)(params + 0x28);
     return Scaleform_Render_RenderQueue_Initialize((self + 0x80), (uint64_t)t7);
 }
 }   // namespace ns_Scaleform_Render_HAL_initHAL
@@ -7384,17 +7384,17 @@ void Scaleform_Render_HAL_initMatrices(Object* apThis)
 	unsigned __int64 v1;
 	if (r0)
 	{
-	unsigned __int64 r1 = Scaleform_Render_MatrixState_ctor_HAL(r0, apThis);
-	v1 = r1;
+	unsigned __int64 hAL = Scaleform_Render_MatrixState_ctor_HAL(r0, apThis);
+	v1 = hAL;
 	}
 	else
 	{
 	v1 = 0;
 	}
-	unsigned __int64 v2 = apThis->u28;
-	if (v2)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	Scaleform_RefCountImpl_Release(v2);
+	Scaleform_RefCountImpl_Release(u282);
 	}
 	apThis->u28 = v1;
 }

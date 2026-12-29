@@ -363,14 +363,14 @@ Object* CompactingStore_Store_ctor(Object* apArg1, void* apArg2, void* apArg3)
     (&value1->m258)[0] = (void*)(uintptr_t)zero;
     (&value1->m260)[0] = (void*)(uintptr_t)zero;
     (&value1->m268)[0] = (void*)(uintptr_t)zero;
-    uint32_t value4 = imp_GetCurrentThreadId();
+    uint32_t currentThreadId = imp_GetCurrentThreadId();
     (&value1->m278)[0] = (void*)(uintptr_t)zero;
     (&value1->m280)[0] = zero;
     (&value1->m288)[0] = (void*)(uintptr_t)zero;
     *(void**)((uint8_t*)value1 + 0x290) = (void*)(uintptr_t)zero;
-    (&value1->m270)[0] = (int)value4;
-    uint32_t value5 = imp_TlsAlloc();
-    (&value1->m298)[0] = value5;
+    (&value1->m270)[0] = (int)currentThreadId;
+    uint32_t tlsAlloc = imp_TlsAlloc();
+    (&value1->m298)[0] = tlsAlloc;
 
     uint32_t value6;
     uint32_t value7;
@@ -394,12 +394,12 @@ Object* CompactingStore_Store_ctor(Object* apArg1, void* apArg2, void* apArg3)
     }
 
     uint32_t value8save = value6;
-    void* value8 = imp_VirtualAlloc(0, value6, 0x2000, 4);
-    void* value9 = (uint8_t*)value8 + value7;
-    (&value1->m10)[0] = (Object2*)value8;
+    void* virtualAlloc = imp_VirtualAlloc(0, value6, 0x2000, 4);
+    void* value9 = (uint8_t*)virtualAlloc + value7;
+    (&value1->m10)[0] = (Object2*)virtualAlloc;
     (&value1->m20)[0] = value9;
     (&value1->m18)[0] = value9;
-    imp_VirtualAlloc(value8, value7, 0x1000, 4);
+    imp_VirtualAlloc(virtualAlloc, value7, 0x1000, 4);
 
     Object2* value11 = value1->m10;
     void* value12 = (uint8_t*)value11 + value8save;
@@ -2345,7 +2345,7 @@ HeapBlock *CompactingStore_Store_MergeBlockList(CompactHeap *heap, HeapBlock *&h
 
 // @f4 0x141b192e0
 namespace ns_CompactingStore_Store_QBlockIsValid {
-unsigned char CompactingStore_Store_QBlockIsValid(__int64 a0, __int64 a1)
+unsigned char CompactingStore_Store_QBlockIsValid(__int64 self, __int64 apBlock)
 {
     __int64 v1002;
     __int64 v1003;
@@ -2372,51 +2372,51 @@ unsigned char CompactingStore_Store_QBlockIsValid(__int64 a0, __int64 a1)
     unsigned char t13;
     unsigned char t23;
     unsigned char t25;
-    v1002 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
+    v1002 = (__int64)(*(__int64*)((char*)((__int64)(apBlock))));
     t1 = (unsigned char)((unsigned char)(v1002) & (unsigned char)1);
     if (t1 != (unsigned char)0) {
-        if ((unsigned __int64)((__int64)(a1)) < (unsigned __int64)*(__int64*)((char*)((__int64)(a0)) + 16)) goto LocalL;
-        v1003 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 32));
-        if ((unsigned __int64)((__int64)(a1)) > (unsigned __int64)(v1003)) goto LocalL;
-        v1004 = (__int64)(*(__int64*)((char*)((__int64)(a1)) + 8));
-        v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 600));
+        if ((unsigned __int64)((__int64)(apBlock)) < (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 16)) goto LocalL;
+        v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
+        if ((unsigned __int64)((__int64)(apBlock)) > (unsigned __int64)(v1003)) goto LocalL;
+        v1004 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 8));
+        v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 600));
         v1006 = (unsigned int)((unsigned char)(v1004));
         v1007 = (unsigned char)((unsigned char)(v1006) - (unsigned char)(v1005));
         t5 = (unsigned char)(v1007 & (unsigned char)15);
         if (t5 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(v1004) < (unsigned __int64)(v1005)) goto LocalL;
-        if ((unsigned __int64)(v1004) >= (unsigned __int64)*(__int64*)((char*)((__int64)(a0)) + 40)) goto LocalL;
+        if ((unsigned __int64)(v1004) >= (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 40)) goto LocalL;
         v1008 = (__int64)(*(__int64*)((char*)(v1004)));
         v1009 = (__int64)(v1008 - (__int64)16);
-        if (v1009 != (__int64)(a1)) goto LocalL;
+        if (v1009 != (__int64)(apBlock)) goto LocalL;
         v1010 = (unsigned int)((int)(-4));
         v1011 = (__int64)(v1002 & v1010);
-        v1012 = (__int64)(v1011 + (__int64)(a1));
+        v1012 = (__int64)(v1011 + (__int64)(apBlock));
         if ((unsigned __int64)(v1012) > (unsigned __int64)(v1003)) goto LocalL;
     } else {
-        v1013 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 16));
-        if ((unsigned __int64)((__int64)(a1)) < (unsigned __int64)(v1013)) goto LocalL;
-        v1014 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 32));
-        if ((unsigned __int64)((__int64)(a1)) > (unsigned __int64)(v1014)) goto LocalL;
+        v1013 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
+        if ((unsigned __int64)((__int64)(apBlock)) < (unsigned __int64)(v1013)) goto LocalL;
+        v1014 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
+        if ((unsigned __int64)((__int64)(apBlock)) > (unsigned __int64)(v1014)) goto LocalL;
         t13 = (unsigned char)((unsigned char)(v1002) & (unsigned char)3);
         if (t13 != (unsigned char)0) goto LocalL;
         if ((unsigned __int64)(v1002) < (unsigned __int64)24) goto LocalL;
-        if ((unsigned __int64)(v1002) > (unsigned __int64)*(__int64*)((char*)((__int64)(a0)) + 648)) goto LocalL;
-        v1015 = (__int64)(*(__int64*)((char*)((__int64)(a1)) + 16));
+        if ((unsigned __int64)(v1002) > (unsigned __int64)*(__int64*)((char*)((__int64)(self)) + 648)) goto LocalL;
+        v1015 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 16));
         if ((unsigned __int64)(v1015) < (unsigned __int64)(v1013)) goto LocalL;
         if ((unsigned __int64)(v1015) > (unsigned __int64)(v1014)) goto LocalL;
-        v1016 = (__int64)(*(__int64*)((char*)((__int64)(a1)) + 8));
+        v1016 = (__int64)(*(__int64*)((char*)((__int64)(apBlock)) + 8));
         if ((unsigned __int64)(v1016) < (unsigned __int64)(v1013)) goto LocalL;
         if ((unsigned __int64)(v1016) > (unsigned __int64)(v1014)) goto LocalL;
-        if ((__int64)*(__int64*)((char*)(v1015) + 8) != (__int64)(a1)) goto LocalL;
-        if ((__int64)*(__int64*)((char*)(v1016) + 16) != (__int64)(a1)) goto LocalL;
+        if ((__int64)*(__int64*)((char*)(v1015) + 8) != (__int64)(apBlock)) goto LocalL;
+        if ((__int64)*(__int64*)((char*)(v1016) + 16) != (__int64)(apBlock)) goto LocalL;
         t23 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1016)) & (unsigned char)1);
         if (t23 != (unsigned char)0) goto LocalL;
         t25 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1015)) & (unsigned char)1);
         if (t25 != (unsigned char)0) goto LocalL;
         v1017 = (unsigned int)((int)(-4));
         v1018 = (__int64)(v1002 & v1017);
-        v1019 = (__int64)(v1018 + (__int64)(a1));
+        v1019 = (__int64)(v1018 + (__int64)(apBlock));
         if ((unsigned __int64)(v1019) > (unsigned __int64)(v1014)) goto LocalL;
     }
     v1020 = (unsigned char)((unsigned char)1);

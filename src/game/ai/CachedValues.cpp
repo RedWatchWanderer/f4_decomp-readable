@@ -11,6 +11,7 @@
 #include "shared/Member40_Object.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "fields/CachedValues.h"
 
 // @f4 0x140e91cb0
 namespace ns_CachedValueData_SaveGame {
@@ -480,8 +481,8 @@ namespace ns_CachedValues_SetCachedActorValue {
 void CachedValues_SetCachedActorValue(char* self, const char* info, float val) {
     int32_t idx = *(const int32_t*)(info + 0x17C);
     if (idx >= 0) {
-        *(float*)(*(char**)(self + 0x30) + (uint32_t)idx * 8ULL) = val;
-        (*(char**)(self + 0x30))[(uint32_t)idx * 8ULL + 4] = 0;
+        *(float*)(*(char* *)&((fields::CachedValues *)self)->pActorValueCache_pBuffer + (uint32_t)idx * 8ULL) = val;
+        (*(char* *)&((fields::CachedValues *)self)->pActorValueCache_pBuffer)[(uint32_t)idx * 8ULL + 4] = 0;
     }
 }
 }   // namespace ns_CachedValues_SetCachedActorValue
@@ -559,17 +560,17 @@ struct CachedValue
   uint8_t flag;
 };
 
-void CachedValues_SetCachedPermanentActorValue(int64_t argument1,int64_t argument2,float argument3)
+void CachedValues_SetCachedPermanentActorValue(int64_t self,int64_t arInfo,float afValue)
 {
   uint32_t value1;
   CachedValue* slot;
   uint8_t* flag;
 
-  value1 = *(uint32_t *)(argument2 + 0x180);
+  value1 = *(uint32_t *)(arInfo + 0x180);
   if ((int)value1 < 0) return;
-  slot = *(CachedValue **)(argument1 + 0x48) + value1;
+  slot = *(CachedValue * *)&((fields::CachedValues *)self)->pPermanentActorValueCache_pBuffer + value1;
   flag = &slot->flag;
-  slot->value = argument3;
+  slot->value = afValue;
   *flag = 0;
   return;
 }

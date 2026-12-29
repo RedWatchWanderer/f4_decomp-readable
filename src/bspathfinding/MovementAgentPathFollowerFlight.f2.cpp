@@ -831,33 +831,33 @@ extern float DEG_360_MovementAgentPathFollowerFlight;
 extern float AtGoalAngleDeltaC;
 float fmodf_2(float, float);
 
-bool IsAtGoalAngle(float a1,float a2)
+bool IsAtGoalAngle(float aAngle,float aGoal)
 {
     float _Y;
 
     _Y = DEG_360_MovementAgentPathFollowerFlight;
     if (DEG_360_MovementAgentPathFollowerFlight >= 0.0f) {
-        if (!(a1 <= DEG_360_MovementAgentPathFollowerFlight)) {
-            a1 = fmodf_2(a1,DEG_360_MovementAgentPathFollowerFlight);
+        if (!(aAngle <= DEG_360_MovementAgentPathFollowerFlight)) {
+            aAngle = fmodf_2(aAngle,DEG_360_MovementAgentPathFollowerFlight);
         }
         else {
-            if (a1 < 0.0f) {
-                a1 = fmodf_2(a1,DEG_360_MovementAgentPathFollowerFlight);
-                a1 = a1 + _Y;
+            if (aAngle < 0.0f) {
+                aAngle = fmodf_2(aAngle,DEG_360_MovementAgentPathFollowerFlight);
+                aAngle = aAngle + _Y;
             }
         }
         if (0.0f <= _Y) {
-            if (!(a2 <= _Y)) {
-                a2 = fmodf_2(a2,_Y);
+            if (!(aGoal <= _Y)) {
+                aGoal = fmodf_2(aGoal,_Y);
             }
             else {
-                if (a2 < 0.0f) {
-                    a2 = fmodf_2(a2,_Y);
-                    a2 = a2 + _Y;
+                if (aGoal < 0.0f) {
+                    aGoal = fmodf_2(aGoal,_Y);
+                    aGoal = aGoal + _Y;
                 }
             }
         }
     }
-    return fabs(a2 - a1) < AtGoalAngleDeltaC;
+    return fabs(aGoal - aAngle) < AtGoalAngleDeltaC;
 }
 }   // namespace ns_IsAtGoalAngle

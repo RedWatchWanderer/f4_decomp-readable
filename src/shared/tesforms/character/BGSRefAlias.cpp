@@ -3807,11 +3807,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSRefAlias_BST
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_BGSRefAlias_BGSKeyword(void* table);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSRefAlias_BSTArray_BGSRefAlias(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSRefAlias_BGSKeyword(table);
     }
 }
@@ -3822,11 +3822,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSKeywordForm_BSTScatter
 extern bool BSTScatterTableKernel_SetAt_BGSRefAlias_BGSKeywordForm_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_BGSRefAlias_BGSKeywordForm(void* table);
 
-void BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSKeywordForm_BSTScatterTableKernel(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSKeywordForm_BSTScatterTableKernel(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_BGSKeywordForm_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_BGSKeywordForm_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSRefAlias_BGSKeywordForm(table);
     }
 }
@@ -3837,11 +3837,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSMessage_BSTScatterTabl
 extern bool BSTScatterTableKernel_SetAt_BGSRefAlias_BGSMessage_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_BGSMessage(void* table);
 
-void BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSMessage_BSTScatterTableKernel(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSMessage_BSTScatterTableKernel(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_BGSMessage_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_BGSMessage_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSMessage(table);
     }
 }
@@ -3852,11 +3852,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSOverridePackCollection
 extern bool BSTScatterTableKernel_SetAt_BGSRefAlias_BGSOverridePackCollection_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_BGSOverridePackCollection(void* table);
 
-void BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSOverridePackCollection_BSTScatterTableKernel(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSOverridePackCollection_BSTScatterTableKernel(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_BGSOverridePackCollection_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_BGSOverridePackCollection_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSOverridePackCollection(table);
     }
 }
@@ -3867,11 +3867,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSVoiceType_BSTScatterTa
 extern bool BSTScatterTableKernel_SetAt_BGSRefAlias_BGSVoiceType_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_BGSVoiceType(void* table);
 
-void BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSVoiceType_BSTScatterTableKernel(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_BGSRefAlias_BGSVoiceType_BSTScatterTableKernel(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_BGSVoiceType_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_BGSVoiceType_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSVoiceType(table);
     }
 }
@@ -3882,11 +3882,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BGSRefAlias_TESContainer_BSTScatterTa
 extern bool BSTScatterTableKernel_SetAt_BGSRefAlias_TESContainer_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_BGSRefAlias_TESContainer(void* table);
 
-void BSTScatterTableBase_SetAtImpl_BGSRefAlias_TESContainer_BSTScatterTableKernel(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_BGSRefAlias_TESContainer_BSTScatterTableKernel(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_TESContainer_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_TESContainer_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSRefAlias_TESContainer(table);
     }
 }
@@ -3897,11 +3897,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BGSRefAlias_TESLevItem_BSTScatterTabl
 extern bool BSTScatterTableKernel_SetAt_BGSRefAlias_TESLevItem_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_BGSRefAlias_TESLevItem(void* table);
 
-void BSTScatterTableBase_SetAtImpl_BGSRefAlias_TESLevItem_BSTScatterTableKernel(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_BGSRefAlias_TESLevItem_BSTScatterTableKernel(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_TESLevItem_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+    while (!BSTScatterTableKernel_SetAt_BGSRefAlias_TESLevItem_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSRefAlias_TESLevItem(table);
     }
 }

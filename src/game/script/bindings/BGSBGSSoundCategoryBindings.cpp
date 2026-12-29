@@ -111,10 +111,10 @@ struct Holder
 
 // Builds a temporary reference to the owner's sub-object.
 // src: reasoned name
-void GameScript_mem_SoundCategory_UnMute(void* a1, void* a2, void* a3)
+void GameScript_mem_SoundCategory_UnMute(void* apVM, void* auiStackID, void* apSelf)
 {
     Holder holder;
-    BSSoundCategoryHandle_ctor(&holder, a3 != NULL ? (char*)a3 + 0x30 : NULL);
+    BSSoundCategoryHandle_ctor(&holder, apSelf != NULL ? (char*)apSelf + 0x30 : NULL);
     BSSoundCategoryHandle_Unmute(&holder, 0, 0);
 }
 }   // namespace ns_GameScript_mem_SoundCategory_UnMute
@@ -432,12 +432,12 @@ typedef void (*VisitFunc)(void* context, int mode, void* hit, float value);
 
 // Looks the hit up, reports it through the visitor and hands the caller a copy
 // of the cached script value.
-extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(void* a1, VisitFunc visit, float value, void* a4, int mode,
+extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(void* arSelf, VisitFunc visit, float value, void* apVM, int mode,
                               BSScriptValue* out) {
     bool ok = true;
-    void* hit = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(a1, a4, value);
+    void* hit = BSScript_TypeTraits_BGSSoundCategory_ExtractFromVariable(arSelf, apVM, value);
     if (hit)
-        visit(a4, mode, hit, value);
+        visit(apVM, mode, hit, value);
     else
         ok = false;
 

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <algorithm>
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "fields/hkClassMember.h"
 
 // @f4 0x1417c4720
 namespace ns_hkClassMember_getArrayType {
@@ -230,9 +231,9 @@ void hkClassMember_getEnumValue(FlagPair* self, void* arg)
 namespace ns_hkClassMember_setEnumValue {
 extern void hkVariantDataUtil_setInt_2(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkClassMember_setEnumValue(int64_t argument1,uint64_t argument2,int argument3)
+void hkClassMember_setEnumValue(int64_t self,uint64_t memberAddress,int value)
 {
-  hkVariantDataUtil_setInt_2((uint64_t)(*(uint8_t *)(argument1 + 0x18)), (uint64_t)(*(uint8_t *)(argument1 + 0x19)), (uint64_t)(argument2), (uint64_t)((int64_t)argument3));
+  hkVariantDataUtil_setInt_2((uint64_t)(((fields::hkClassMember *)self)->m_type_m_storage), (uint64_t)(((fields::hkClassMember *)self)->m_subtype_m_storage), (uint64_t)(memberAddress), (uint64_t)((int64_t)value));
   return;
 }
 }   // namespace ns_hkClassMember_setEnumValue

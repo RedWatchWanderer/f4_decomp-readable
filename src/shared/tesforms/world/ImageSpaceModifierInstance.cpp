@@ -22,18 +22,18 @@ namespace ns_ImageSpaceModifierInstance_UpdateAge {
 extern float appTimer_fDelta;
 extern float appTimer_fRealTimeDelta;
 
-uint32_t ImageSpaceModifierInstance_UpdateAge(uint64_t arg1)
+uint32_t ImageSpaceModifierInstance_UpdateAge(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x24);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x24);
     if (!((static_cast<uint8_t>((value1 >> 3)) & 1) == 0)) {
         const float value2 = appTimer_fRealTimeDelta;
-        const float value3 = *reinterpret_cast<const float*>(arg1 + 0x20);
-        *reinterpret_cast<float*>(arg1 + 0x20) = (value2 + value3);
+        const float value3 = *reinterpret_cast<const float*>(self + 0x20);
+        *reinterpret_cast<float*>(self + 0x20) = (value2 + value3);
         return (value1 >> 3);
     }
     const float value2 = appTimer_fDelta;
-    const float value3 = *reinterpret_cast<const float*>(arg1 + 0x20);
-    *reinterpret_cast<float*>(arg1 + 0x20) = (value2 + value3);
+    const float value3 = *reinterpret_cast<const float*>(self + 0x20);
+    *reinterpret_cast<float*>(self + 0x20) = (value2 + value3);
     return (value1 >> 3);
 }
 }   // namespace ns_ImageSpaceModifierInstance_UpdateAge
@@ -42,7 +42,7 @@ uint32_t ImageSpaceModifierInstance_UpdateAge(uint64_t arg1)
 namespace ns_ImageSpaceModifierInstance_Stop {
 extern uint64_t tes_2;
 
-void ImageSpaceModifierInstance_Stop(uint64_t arg1)
+void ImageSpaceModifierInstance_Stop(uint64_t apInstance)
 {
     const uint64_t value1 = tes_2;
     if ((value1 + 0xa0) == 0) {
@@ -51,7 +51,7 @@ void ImageSpaceModifierInstance_Stop(uint64_t arg1)
         uint64_t loopValue1 = (value1 + 0xa0);
         for (;;) {
             const uint64_t value161 = *reinterpret_cast<const uint64_t*>(loopValue1);
-            if (!(value161 != arg1)) {
+            if (!(value161 != apInstance)) {
                 *reinterpret_cast<uint32_t*>(value161 + 0x24) = (*reinterpret_cast<const uint32_t*>(value161 + 0x24) | 16);
             }
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x8);
@@ -722,27 +722,27 @@ extern uint8_t CrossFadeLock_uiLockCount[];
 void BSSpinLock_Lock(uint8_t*, uint8_t*);
 void BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove(uint64_t, uint8_t*, uint32_t, uint32_t);
 
-void ImageSpaceModifierInstanceForm_StopCrossFade(float a0)
+void ImageSpaceModifierInstanceForm_StopCrossFade(float afDuration)
 {
     uint64_t h10;
     uint64_t v0;
     uint64_t v1;
     uint64_t t0;
-    int32_t r1;
+    int32_t interlockedDecrement;
     uint64_t t2;
     uint64_t t3;
     uint32_t t4;
     BSSpinLock_Lock(CrossFadeLock, 0);
     t0 = ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
-    ImageSpaceModifierInstanceForm_fCrossFadeDuration = a0;
+    ImageSpaceModifierInstanceForm_fCrossFadeDuration = afDuration;
     ImageSpaceModifierInstanceForm_fCrossFadeAge = 0.0f;
     if ((t0 != (uint64_t)0)) {
         h10 = t0;
         _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
         BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove((tes_2 + (uint64_t)0xa0), (uint8_t*)&h10, 0, 0);
         if ((h10 != (uint64_t)0)) {
-            r1 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((r1 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)h10) + 0x8))(h10);
             }
         }
@@ -1450,19 +1450,19 @@ extern unsigned char ImageSpaceModifierInstance_vftable[];
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 
-uint64_t ImageSpaceModifierInstance_dtor(uint64_t arg1)
+uint64_t ImageSpaceModifierInstance_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ImageSpaceModifierInstance_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ImageSpaceModifierInstance_vftable);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(value231 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<DispatchInterface_31*>(value231)->Invoke();
         }
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(value521 == 0)) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue611 != 0)) {
@@ -1470,7 +1470,7 @@ uint64_t ImageSpaceModifierInstance_dtor(uint64_t arg1)
             reinterpret_cast<DispatchInterface_46*>(value521)->Invoke();
         }
     }
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
 }

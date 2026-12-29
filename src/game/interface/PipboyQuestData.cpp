@@ -351,26 +351,26 @@ extern uint64_t TESForm_GetFormByNumericID(uint32_t);
 extern void PipboyQuestData_AddObjectiveToQuest(uint64_t, uint64_t, uint64_t);
 extern uint64_t QuestMenuUtils_IsValidForJournal(uint64_t);
 
-void PipboyQuestData_PopulateObjectivesData(uint64_t argument1,int argument2,int argument3,uint64_t argument4)
+void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,int aiInstanceId,uint64_t apObjectiveArray)
 {
   bool value1;
-  char value2;
-  int64_t value3;
+  char validForJournal;
+  int64_t formByNumericID;
   int64_t *value4;
   int64_t *value5;
   int64_t frame28[2];
 
-  value3 = 0;
-  if ((argument2 == 0) && (argument3 == 0)) {
+  formByNumericID = 0;
+  if ((aiQuestId == 0) && (aiInstanceId == 0)) {
     value1 = true;
   }
   else {
     value1 = false;
-    value3 = TESForm_GetFormByNumericID((uint32_t)(argument2));
-    if (value3 == 0) {
+    formByNumericID = TESForm_GetFormByNumericID((uint32_t)(aiQuestId));
+    if (formByNumericID == 0) {
       return;
     }
-    if (*(char *)(value3 + 0x1a) != 'P') {
+    if (*(char *)(formByNumericID + 0x1a) != 'P') {
       return;
     }
   }
@@ -392,11 +392,11 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t argument1,int argument2,int
     if (value5 == value4) break;
     frame28[0] = *value5;
     frame28[1] = value5[1];
-    value2 = (char)QuestMenuUtils_IsValidForJournal((uint64_t)(frame28));
-    if ((value2 != '\0') &&
-       (((*(int64_t *)(frame28[0] + 8) == value3 && ((int)frame28[1] == argument3)) ||
+    validForJournal = (char)QuestMenuUtils_IsValidForJournal((uint64_t)(frame28));
+    if ((validForJournal != '\0') &&
+       (((*(int64_t *)(frame28[0] + 8) == formByNumericID && ((int)frame28[1] == aiInstanceId)) ||
         ((value1 && (*(char *)(*(int64_t *)(frame28[0] + 8) + 0xf7) == '\x06')))))) {
-      PipboyQuestData_AddObjectiveToQuest((uint64_t)(argument1), (uint64_t)(frame28), (uint64_t)(argument4));
+      PipboyQuestData_AddObjectiveToQuest((uint64_t)(self), (uint64_t)(frame28), (uint64_t)(apObjectiveArray));
     }
     value5 = value5 + 2;
   }
@@ -1165,21 +1165,21 @@ void BSTArrayBase_dtor(char*);
 void BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyQuestData_lambda_4a972eba_helper_func_cdecl(char* arg0, char* arg1)
+uint32_t PipboyQuestData_lambda_4a972eba_helper_func_cdecl(char* parameter0, char* apObjectiveArray)
 {
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg1);
+    if (apObjectiveArray != 0) {
+        char* value1 = *reinterpret_cast<char**>(apObjectiveArray);
         if (value1 != 0) {
-            BSTArrayHeapAllocator_Deallocate(arg1);
-            *reinterpret_cast<uint32_t*>((arg1 + 0x10)) = 0;
+            BSTArrayHeapAllocator_Deallocate(apObjectiveArray);
+            *reinterpret_cast<uint32_t*>((apObjectiveArray + 0x10)) = 0;
         }
-        BSTArrayBase_dtor((arg1 + 0x10));
-        BSTArrayHeapAllocator_dtor(arg1);
+        BSTArrayBase_dtor((apObjectiveArray + 0x10));
+        BSTArrayHeapAllocator_dtor(apObjectiveArray);
         int value5 = MemoryManager_Instance_uiinitFence;
         if (value5 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(arg1, false);
+        MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(apObjectiveArray, false);
     }
     return 1;
 }
@@ -1851,13 +1851,13 @@ void BSFixedString_dtor(void*);
 extern char PipboyPrimitiveValue_BSFixedString_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_BSFixedString_ctor(char* arg0, void* arg1, void* arg2)
+char* PipboyPrimitiveValue_BSFixedString_ctor(char* self, void* aValue, void* apParent)
 {
-    PipboyValue_ctor(arg0, arg2);
-    *reinterpret_cast<char**>(arg0) = PipboyPrimitiveValue_BSFixedString_vftable;
-    BSFixedString_ctor_2((arg0 + 0x18), arg1);
-    BSFixedString_dtor(arg1);
-    return arg0;
+    PipboyValue_ctor(self, apParent);
+    *reinterpret_cast<char**>(self) = PipboyPrimitiveValue_BSFixedString_vftable;
+    BSFixedString_ctor_2((self + 0x18), aValue);
+    BSFixedString_dtor(aValue);
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_BSFixedString_ctor
 
@@ -1993,11 +1993,11 @@ void BSFixedString_dtor(void*);
 extern char PipboyPrimitiveValue_BSFixedString_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyPrimitiveValue_BSFixedString_dtor(char* arg0)
+void PipboyPrimitiveValue_BSFixedString_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x18)) = PipboyPrimitiveValue_BSFixedString_vftable;
-    BSFixedString_dtor((arg0 + 0x18));
-    PipboyValue_dtor(arg0);
+    *reinterpret_cast<char**>(((self + 0x18) - 0x18)) = PipboyPrimitiveValue_BSFixedString_vftable;
+    BSFixedString_dtor((self + 0x18));
+    PipboyValue_dtor(self);
 }
 }   // namespace ns_PipboyPrimitiveValue_BSFixedString_dtor
 
@@ -2662,10 +2662,10 @@ unsigned int nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId(UnkObject
 namespace ns_BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash {
 uint64_t BSCRC32_GenerateCRC(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint32_t BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash(uint64_t arg1, uint64_t arg2)
+uint32_t BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash(uint64_t self, uint64_t aKey)
 {
     uint32_t outputValue1;
-    BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
+    BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), aKey, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
     const uint32_t value2 = outputValue1;
     return value2;
 }
@@ -2788,9 +2788,9 @@ bool NiAVObject::BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty(
 // @f4 0x140c3a590
 namespace ns_BGSInstancedQuestObjective_QFailed {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool BGSInstancedQuestObjective_QFailed(char* arg0)
+bool BGSInstancedQuestObjective_QFailed(char* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0xC));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0xC));
     uint32_t value2 = value1 - 4;
     bool value3 = value2 <= 1;
     return value3;
@@ -2999,15 +2999,15 @@ namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective {
 uint64_t BSCRC32_GenerateCRC(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
     uint64_t outputValue2;
-    BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
+    BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), aKey, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
     const uint32_t value2 = outputValue1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    outputValue2 = arg3;
-    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(arg1, value3, value2, arg2, reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    outputValue2 = aValue;
+    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(self, value3, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective
@@ -3116,12 +3116,12 @@ struct Value
 
 // Builds a value from the owner's sub-object and moves it to the destination.
 // src: reasoned name
-void PipboyPrimitiveValue_BSFixedString_SerialiseString_Json(void* self, void* a2)
+void PipboyPrimitiveValue_BSFixedString_SerialiseString_Json(void* self, void* arJson)
 {
     void* value = BSFixedString_QString((char*)self + 0x18);
     Value local;
     Value* record = (Value*)Json_Value_ctor_StaticString(&local, &value);
-    Json_Value_operator_assign(a2, record);
+    Json_Value_operator_assign(arJson, record);
 }
 }   // namespace ns_PipboyPrimitiveValue_BSFixedString_SerialiseString_Json
 
@@ -3163,12 +3163,12 @@ struct Value
 
 // Builds a value from the owner's sub-object and moves it to the destination.
 // src: reasoned name
-void PipboyPrimitiveValue_BSFixedString_Serialize_Json(void* self, void* a2)
+void PipboyPrimitiveValue_BSFixedString_Serialize_Json(void* self, void* arJson)
 {
     void* value = BSFixedString_QString((char*)self + 0x18);
     Value local;
     Value* record = (Value*)Json_Value_ctor_StaticString(&local, &value);
-    Json_Value_operator_assign(a2, record);
+    Json_Value_operator_assign(arJson, record);
 }
 }   // namespace ns_PipboyPrimitiveValue_BSFixedString_Serialize_Json
 

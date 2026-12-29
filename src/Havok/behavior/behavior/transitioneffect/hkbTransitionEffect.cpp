@@ -10,6 +10,7 @@
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "fields/hkbTransitionEffect.h"
 
 // @f4 0x1419bdc10
 namespace ns_hkbTransitionEffect_copyVariablesToMembers {
@@ -484,12 +485,12 @@ void hkbTransitionEffect::applySelfTransitionMode(const hkbContext& context, hkb
 
 // @f4 0x1419be0a0
 namespace ns_hkbTransitionEffect_getEventMode {
-int hkbTransitionEffect_getEventMode(int64_t argument1)
+int hkbTransitionEffect_getEventMode(int64_t self)
 {
-  if (*(char *)(argument1 + 0x89) == '\0') {
-    return (int)*(char *)(argument1 + 0x8a);
+  if (*(char *)&((fields::hkbTransitionEffect *)self)->m_eventMode_m_storage == '\0') {
+    return (int)*(char *)&((fields::hkbTransitionEffect *)self)->m_defaultEventMode_m_storage;
   }
-  return (int)*(char *)(argument1 + 0x89);
+  return (int)*(char *)&((fields::hkbTransitionEffect *)self)->m_eventMode_m_storage;
 }
 }   // namespace ns_hkbTransitionEffect_getEventMode
 

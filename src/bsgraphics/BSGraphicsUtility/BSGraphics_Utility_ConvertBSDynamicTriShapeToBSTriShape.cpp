@@ -304,7 +304,7 @@ public:
     uint64_t unk0f8;
     NiPointer<NiCollisionObject> m_spCollisionObject;            // 100
     NiTFlags<unsigned __int64, NiAVObject> m_uFlags;             // 108
-    uint64_t uiUserData;
+    uint64_t unk110;
 
     uint64_t unk118;
 };
@@ -389,15 +389,15 @@ public:
 
     uint64_t unk178;
 
-    uint64_t pDynamicData;
+    uint64_t unk180;
 
     uint64_t unk188;
 
-    uint64_t DynamicData_pVB;
+    uint64_t unk190;
 
     uint64_t unk198;
 
-    uint64_t DynamicDrawData_pBuffer;
+    uint64_t unk1a0;
 
     uint64_t unk1a8;
 };
@@ -406,11 +406,11 @@ public:
 class BSGeometrySegmentData : public NiObject
 {
 public:
-    uint64_t spSharedData_pPtr;
+    uint64_t unk010;
 
     uint64_t unk018;
 
-    uint64_t pSegmentDrawData;
+    uint64_t unk020;
 
     uint64_t unk028;
 
@@ -472,7 +472,7 @@ namespace BSGraphics
         unsigned __int64 uiVertexDesc;   // 00
         uint64_t unk008;
 
-        uint64_t spSharedData_pPtr;
+        uint64_t unk010;
 
         uint64_t unk018;
     };
@@ -481,7 +481,7 @@ namespace BSGraphics
     class DynamicTriShape : public TriShape
     {
     public:
-        uint64_t pSegmentDrawData;
+        uint64_t unk020;
     };
 
     // src: PDB 1.10.155 (the members, the size, 0x38)
@@ -492,7 +492,7 @@ namespace BSGraphics
 
         uint64_t unk008;
 
-        uint64_t spSharedData_pPtr;
+        uint64_t unk010;
 
         uint64_t unk018;
         unsigned int uiVBSize;                 // 20
@@ -509,11 +509,11 @@ namespace BSGraphics
 
         uint64_t unk008;
 
-        uint64_t spSharedData_pPtr;
+        uint64_t unk010;
 
         uint64_t unk018;
 
-        uint64_t pSegmentDrawData;
+        uint64_t unk020;
 
         uint64_t unk028;
 

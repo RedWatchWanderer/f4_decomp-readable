@@ -849,14 +849,14 @@ void onManifoldEvent(const hknpEventHandlerInput& arInput, const hknpEvent& arEv
 namespace ns_BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call {
 uint64_t bhkPhysicsSystem_ContainsBodyId(uint64_t, uint32_t);
 
-bool BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call(uint64_t arg1, uint64_t arg2)
+bool BSRagdollContactListenerModifierInterfac_lambda_0290a2ce_operator_call(uint64_t self, uint64_t arspPhysicsSystem)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arspPhysicsSystem);
     const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value2, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint8_t*>(value4) = static_cast<uint8_t>(callResult1);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
     return value7 == static_cast<uint8_t>(0);
 }
@@ -1388,9 +1388,9 @@ void UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(unsigned int, unsigned __
 unsigned int BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_operator_call(void*, unsigned __int64 auiArg1)
 {
 	Local18 kLocal18;
-	Result0* r0 = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal18);
-	unsigned __int64 r1 = bhkNPCollisionObject_AccessWorld(auiArg1);
-	UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(r0->u0, r1, 1);
+	Result0* bodyId = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal18);
+	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(auiArg1);
+	UnsubscribeFromBodyContact_hknpBodyId_hknpBSWorld(bodyId->u0, accessWorld, 1);
 	return 0;
 }
 }   // namespace ns_BSRagdollContactListenerModifierInterfac_lambda_b2dc7135_operator_call
@@ -1557,11 +1557,11 @@ unsigned int BSRagdollContactListenerModifierInterfac_lambda_ef047d21_operator_c
 namespace ns_BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call {
 uint64_t BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(uint64_t, uint64_t, uint64_t);
 
-uint32_t BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSRagdollContactListenerModifierInterfac_lambda_79390127_operator_call(uint64_t self, uint64_t apColObj)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apColObj + 0x20);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = value1;
     BSTBTreePolicy_SetAtIfNotPresentImpl_bhkPhysicsSystem_BSTScrapSet(value2, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue1));
     return 0;
@@ -2378,16 +2378,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *pp;
     LocalA a;
     a.f8 = 0;
     int status = 0;
     LocalS s;
-    s.f0 = p5;
+    s.f0 = arPreviousValue;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_bhkPhysicsSystem_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -3546,11 +3546,11 @@ void hkRefPtr_hknpRagdoll_operator_assign(SharedObject** slot, SharedObject* obj
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call {
 uint64_t bhkPhysicsSystem_ContainsBodyId(uint64_t, uint32_t);
 
-bool BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call(uint64_t arg1, uint64_t arg2)
+bool BSTSetBase_SetForEachConstShimFunctor_lambda_0290a2ce_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(akKey);
     const uint64_t callResult1 = bhkPhysicsSystem_ContainsBodyId(value3, value2);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value1);
     *reinterpret_cast<uint8_t*>(value5) = static_cast<uint8_t>(callResult1);

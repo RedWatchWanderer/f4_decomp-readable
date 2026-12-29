@@ -121,9 +121,9 @@ public:
     uint64_t unkB0;   // 0xb0
     uint64_t unkB8;   // 0xb8
     NiTransform m_kPreviousWorld;   // 0xc0
-    uint64_t m_spCollisionObject_m_pObject;   // 0x100
-    uint64_t m_uFlags_Flags;   // 0x108
-    uint64_t uiUserData;   // 0x110
+    uint64_t unk100;   // 0x100
+    uint64_t unk108;   // 0x108
+    uint64_t unk110;   // 0x110
     uint64_t unk118;   // 0x118
     NiTObjectArrayStandIn<NiAVObject*> m_kChildren;   // 0x120
 };

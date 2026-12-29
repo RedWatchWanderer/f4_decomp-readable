@@ -356,16 +356,16 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t arg1, uint64_t arg2)
+uint64_t BGSProcedureHover_InitActorAnimPose(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t callResult1 = Actor_DoesFly(value2);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value2 + 0x130);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
     if ((value4 & 0x1c000) != 0xc000) {
         const uint64_t callResult2 = Actor_StartFlight(value2, 2);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);

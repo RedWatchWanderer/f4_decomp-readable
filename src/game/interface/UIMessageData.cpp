@@ -929,18 +929,18 @@ void UIMessage_dtor(char*);
 extern char IUIMessageData_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FaderData_dtor(char* arg0)
+void FaderData_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((self + 0x18));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
-    *reinterpret_cast<char**>(arg0) = IUIMessageData_vftable;
-    UIMessage_dtor(arg0);
+    *reinterpret_cast<char**>(self) = IUIMessageData_vftable;
+    UIMessage_dtor(self);
 }
 }   // namespace ns_FaderData_dtor
 

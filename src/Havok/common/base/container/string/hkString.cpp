@@ -152,15 +152,15 @@ int hkString::strNcasecmp(const char* a, const char* b, int n)
 
 // @f4 0x141654990
 namespace ns_hkString_strCpy {
-void hkString_strCpy(int64_t argument1,char *argument2)
+void hkString_strCpy(int64_t dst,char *src)
 {
   char value1;
 
-  argument1 = argument1 - (int64_t)argument2;
+  dst = dst - (int64_t)src;
   do {
-    value1 = *argument2;
-    argument2 = argument2 + 1;
-    argument2[argument1 + -1] = value1;
+    value1 = *src;
+    src = src + 1;
+    src[dst + -1] = value1;
   } while (value1 != '\0');
   return;
 }
@@ -576,15 +576,15 @@ int32_t hkString_strLen(uint8_t*);
 uint8_t* hkMemoryRouter_easyAlloc(uint8_t*, int32_t);
 void hkString_strNcpy(uint8_t*, uint8_t*, int32_t);
 
-uint8_t* hkString_strNdup_hkMemoryAllocator(uint8_t* a0, int32_t a1, uint8_t* a2)
+uint8_t* hkString_strNdup_hkMemoryAllocator(uint8_t* src, int32_t maxlen, uint8_t* alloc)
 {
-    int32_t r0;
-    uint8_t* r1;
-    r0 = hkString_strLen(a0);
-    r1 = hkMemoryRouter_easyAlloc(a2, (int32_t)((((int32_t)r0 > (int32_t)a1) ? (uint32_t)a1 : (uint32_t)r0) + 1));
-    hkString_strNcpy(r1, a0, (int32_t)(((int32_t)r0 > (int32_t)a1) ? (uint32_t)a1 : (uint32_t)r0));
-    *(uint8_t*)(((uint8_t*)(uint8_t*)(int64_t)(int32_t)(((int32_t)r0 > (int32_t)a1) ? (uint32_t)a1 : (uint32_t)r0) + (int64_t)r1)) = (uint8_t)0x0;
-    return r1;
+    int32_t strLen;
+    uint8_t* easyAlloc;
+    strLen = hkString_strLen(src);
+    easyAlloc = hkMemoryRouter_easyAlloc(alloc, (int32_t)((((int32_t)strLen > (int32_t)maxlen) ? (uint32_t)maxlen : (uint32_t)strLen) + 1));
+    hkString_strNcpy(easyAlloc, src, (int32_t)(((int32_t)strLen > (int32_t)maxlen) ? (uint32_t)maxlen : (uint32_t)strLen));
+    *(uint8_t*)(((uint8_t*)(uint8_t*)(int64_t)(int32_t)(((int32_t)strLen > (int32_t)maxlen) ? (uint32_t)maxlen : (uint32_t)strLen) + (int64_t)easyAlloc)) = (uint8_t)0x0;
+    return easyAlloc;
 }
 }   // namespace ns_hkString_strNdup_hkMemoryAllocator
 
@@ -604,12 +604,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkString_strFree_hkMemoryAllocator(uint64_t, uint64_t);
 
-void hkString_strFree(uint64_t argument1)
+void hkString_strFree(uint64_t s)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkString_strFree_hkMemoryAllocator((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
+  hkString_strFree_hkMemoryAllocator((uint64_t)(s), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
   return;
 }
 }   // namespace ns_hkString_strFree
@@ -620,12 +620,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkString_strDup_hkMemoryAllocator(uint64_t, uint64_t);
 
-void hkString_strDup(uint64_t argument1)
+void hkString_strDup(uint64_t src)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkString_strDup_hkMemoryAllocator((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
+  hkString_strDup_hkMemoryAllocator((uint64_t)(src), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
   return;
 }
 }   // namespace ns_hkString_strDup

@@ -34,17 +34,17 @@ void BSScript_Internal_VDescTable_dtor(void)
 namespace ns_BSScript_Internal_VDescTable_Adopt {
 uint64_t BSScript_Internal_VDescTable_RemoveTable();
 
-uint32_t BSScript_Internal_VDescTable_Adopt(uint64_t arg1, uint64_t arg2)
+uint32_t BSScript_Internal_VDescTable_Adopt(uint64_t self, uint64_t arDescTable)
 {
     BSScript_Internal_VDescTable_RemoveTable();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value2;
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x8) = static_cast<uint16_t>(static_cast<uint32_t>(value4));
-    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(arg2 + 0xa);
-    *reinterpret_cast<uint16_t*>(arg1 + 0xa) = static_cast<uint16_t>(static_cast<uint32_t>(value6));
-    *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = 0;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arDescTable);
+    *reinterpret_cast<uint64_t*>(self) = value2;
+    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arDescTable + 0x8);
+    *reinterpret_cast<uint16_t*>(self + 0x8) = static_cast<uint16_t>(static_cast<uint32_t>(value4));
+    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(arDescTable + 0xa);
+    *reinterpret_cast<uint16_t*>(self + 0xa) = static_cast<uint16_t>(static_cast<uint32_t>(value6));
+    *reinterpret_cast<uint64_t*>(arDescTable) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(arDescTable + 0x8) = 0;
     return 0;
 }
 }   // namespace ns_BSScript_Internal_VDescTable_Adopt

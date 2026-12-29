@@ -892,14 +892,14 @@ void* TESFormBGSLocalizedStringEntryAllocator::BSTScatterTableHeapAllocator_Allo
 namespace ns_BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* src);
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(void* self, void* a2, void** a3, void* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString(void* self, void* apNext, void** aKey, void* aValue)
 {
     if (self == nullptr)
         return;
     uint64_t* p = reinterpret_cast<uint64_t*>(self);
-    p[0] = *reinterpret_cast<uint64_t*>(a3);
-    BSFixedStringCS_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, a4);
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = a2;
+    p[0] = *reinterpret_cast<uint64_t*>(aKey);
+    BSFixedStringCS_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, aValue);
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESForm_BGSLocalizedString
 

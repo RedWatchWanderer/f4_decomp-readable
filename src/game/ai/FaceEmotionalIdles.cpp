@@ -886,7 +886,7 @@ struct Dst
     uint32_t m_u1c;
 };
 
-void EnterCatmullRomSplineContinue(uint32_t a1, Src* src, Dst* dst)
+void EnterCatmullRomSplineContinue(uint32_t auiState, Src* src, Dst* dst)
 {
     dst->m_u4 = 6;
     dst->m_uc = 0;
@@ -894,7 +894,7 @@ void EnterCatmullRomSplineContinue(uint32_t a1, Src* src, Dst* dst)
     dst->m_u14 = src->m_u4;
     dst->m_u18 = dst->m_u0;
     dst->m_u1c = src->m_u8;
-    dst->m_u0 = a1;
+    dst->m_u0 = auiState;
 }
 }   // namespace ns_EnterCatmullRomSplineContinue
 

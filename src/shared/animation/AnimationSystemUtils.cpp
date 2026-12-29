@@ -738,7 +738,7 @@ uint64_t BSTArray_Add_AnimationSystemUtils(uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
-uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arIdentifier, uint64_t arClipGeneratorName, uint64_t arAnimationName, uint64_t arClipData)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -748,11 +748,11 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arg1
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
     localState1.value1 = static_cast<uint64_t>(0);
     localState1.value2 = static_cast<uint64_t>(0);
-    const uint64_t callResult1 = AnimationClipDataSingleton_GetClipInformation_2(value1, arg1, arg2, arg3, reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult1 = AnimationClipDataSingleton_GetClipInformation_2(value1, arIdentifier, arClipGeneratorName, arAnimationName, reinterpret_cast<uintptr_t>(&localState1));
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value5 = localState1.value2;
-        const uint64_t value6 = localState1.value1;
-        BSTArray_Add_AnimationSystemUtils(arg4, value6, value5);
+        const uint64_t value22 = localState1.value2;
+        const uint64_t value12 = localState1.value1;
+        BSTArray_Add_AnimationSystemUtils(arClipData, value12, value22);
         return 1;
     }
     return 0;
@@ -2480,9 +2480,9 @@ struct Elem1_8
 
 unsigned int BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ClipGeneratorData_BoundAnimationData_float(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, float afArg3, float afArg4, float afArg5)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm28, v0, 0x20);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm28, capacity2, 0x20);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -2657,10 +2657,10 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_SubgraphIdentifier(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_SubgraphIdentifier_ForEach_lambda_d21a29df(void* param_rcx, void* param_rdx)
+void BSTScrapSet_SubgraphIdentifier_ForEach_lambda_d21a29df(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)param_rcx + 0x10);
-    void* param_rdx_ptr = param_rdx;
+    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
     {

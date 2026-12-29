@@ -224,17 +224,17 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESTopic_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t TESDialoguePackageData_InitItem(uint64_t arg1, uint64_t arg2)
+uint64_t TESDialoguePackageData_InitItem(uint64_t self, uint64_t apOwner)
 {
     uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     outputValue1 = value61;
-    const uint64_t callResult251 = TESForm_GetFile(arg2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+    const uint64_t callResult251 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult251);
     const uint32_t value431 = outputValue1;
     const uint64_t callResult471 = TESForm_GetFormByNumericID(value431);
     const uint64_t callResult791 = RTDynamicCast(callResult471, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTopic_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = callResult791;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = callResult791;
     return callResult791;
 }
 }   // namespace ns_TESDialoguePackageData_InitItem

@@ -484,9 +484,9 @@ extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(Sub*, Sub*, ui
 void Cls::bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_SetStatus(Src* p2)
 {
     f20 = p2->f00;
-    uint32_t v24 = p2->f04;
+    uint32_t f042 = p2->f04;
     Sub* d = &f28;
-    *((int*)d - 1) = v24;
+    *((int*)d - 1) = f042;
     d->f08 = 0;
     d->f10 = 0;
     bnet_impl_detail_FixedString_Append_char_512_0_uint64(d, &p2->f18, p2->f10);

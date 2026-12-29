@@ -704,14 +704,14 @@ bool CombatBehaviorThread::Update() throw()
 
 // @f4 0x1410c7be0
 namespace ns_CombatBehaviorThread_Ascend {
-void CombatBehaviorThread_Ascend(uint64_t arg1)
+void CombatBehaviorThread_Ascend(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x138);
     if (!(value1 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x140) = value1;
+        *reinterpret_cast<uint64_t*>(self + 0x140) = value1;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x14c) = 0;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x138) = value3;
+        *reinterpret_cast<uint32_t*>(self + 0x14c) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x138) = value3;
     }
 }
 }   // namespace ns_CombatBehaviorThread_Ascend
@@ -731,10 +731,10 @@ struct Object
 
 void CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u138;
+	unsigned __int64 u1382 = apThis->u138;
 	apThis->u14c = 0;
 	apThis->u138 = auiArg1;
-	apThis->u140 = v0;
+	apThis->u140 = u1382;
 }
 }   // namespace ns_CombatBehaviorThread_Ascend_CombatBehaviorTreeNode
 
@@ -777,10 +777,10 @@ struct Object
 
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u138;
+	unsigned __int64 u1382 = apThis->u138;
 	apThis->u14c = 2;
 	apThis->u138 = auiArg1;
-	apThis->u140 = v0;
+	apThis->u140 = u1382;
 }
 }   // namespace ns_CombatBehaviorThread_Descend_CombatBehaviorTreeNode
 
@@ -857,13 +857,13 @@ struct Type1_140
 
 unsigned char CombatBehaviorThread_GetAscendingUpdate(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u138;
-	if (v0)
+	unsigned __int64 u1382 = apThis->u138;
+	if (u1382)
 	{
-	Type1_140* v1 = apThis->p140;
-	if (v1)
+	Type1_140* p1402 = apThis->p140;
+	if (p1402)
 	{
-	if (v0 == v1->u10)
+	if (u1382 == p1402->u10)
 	{
 	return 1;
 	}
@@ -1063,29 +1063,29 @@ uint64_t CombatBehaviorThread_SetAborted();
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-void CombatBehaviorThread_Abort(uint64_t arg1)
+void CombatBehaviorThread_Abort(uint64_t self)
 {
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x148);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x148);
     if (!(value61 == 2)) {
         CombatBehaviorThread_SetAborted();
     }
-    const uint8_t value231 = *reinterpret_cast<const uint8_t*>(arg1 + 0x150);
+    const uint8_t value231 = *reinterpret_cast<const uint8_t*>(self + 0x150);
     if (!((value231 & 1) != 0)) {
         const uint64_t value561 = CombatBehaviorController_pCurrentThread;
-        if (!(value561 == arg1)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x150) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x150) & 0xfffffffeu);
-            const uint32_t value691 = *reinterpret_cast<const uint32_t*>(arg1 + 0x150);
+        if (!(value561 == self)) {
+            *reinterpret_cast<uint32_t*>(self + 0x150) = (*reinterpret_cast<const uint32_t*>(self + 0x150) & 0xfffffffeu);
+            const uint32_t value691 = *reinterpret_cast<const uint32_t*>(self + 0x150);
             if (!((static_cast<uint8_t>((value691 >> 1)) & 1) != 0)) {
-                const uint64_t value811 = *reinterpret_cast<const uint64_t*>(arg1 + 0x158);
-                CombatBehaviorController_QueueThread(value811, arg1);
+                const uint64_t value811 = *reinterpret_cast<const uint64_t*>(self + 0x158);
+                CombatBehaviorController_QueueThread(value811, self);
             }
         }
     } else {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x150) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x150) & 0xfffffffeu);
-        const uint32_t value691 = *reinterpret_cast<const uint32_t*>(arg1 + 0x150);
+        *reinterpret_cast<uint32_t*>(self + 0x150) = (*reinterpret_cast<const uint32_t*>(self + 0x150) & 0xfffffffeu);
+        const uint32_t value691 = *reinterpret_cast<const uint32_t*>(self + 0x150);
         if (!((static_cast<uint8_t>((value691 >> 1)) & 1) != 0)) {
-            const uint64_t value811 = *reinterpret_cast<const uint64_t*>(arg1 + 0x158);
-            CombatBehaviorController_QueueThread(value811, arg1);
+            const uint64_t value811 = *reinterpret_cast<const uint64_t*>(self + 0x158);
+            CombatBehaviorController_QueueThread(value811, self);
         }
     }
 }
@@ -2399,8 +2399,8 @@ struct SmallArray {
 
 extern uint32_t BSTArrayBase_AddUninitialized(void* a1, Functor* a2, uint32_t a3, uint32_t a4);
 
-void CombatBehaviorThread_AddChildThread(char* a1, void* a2) {
-    SmallArray* arr = reinterpret_cast<SmallArray*>(a1 + 0x168);
+void CombatBehaviorThread_AddChildThread(char* self, void* apChildThread) {
+    SmallArray* arr = reinterpret_cast<SmallArray*>(self + 0x168);
     Functor functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     functor.m_o08 = arr;
@@ -2409,7 +2409,7 @@ void CombatBehaviorThread_AddChildThread(char* a1, void* a2) {
         void** data = (arr->m_o00 & 0x80000000) ? arr->m_o08_buf : arr->m_o08_ptr;
         void** elem = &data[idx];
         if (elem) {
-            *elem = a2;
+            *elem = apChildThread;
         }
     }
 }

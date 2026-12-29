@@ -380,11 +380,11 @@ public:
     Table table;          // 0x20
 };
 
-void Handler::GameScript_DistanceEventHandler_UnregisterForDistanceEvents(void* event, void* arg1, void* arg2)
+void Handler::GameScript_DistanceEventHandler_UnregisterForDistanceEvents(void* event, void* apObject, void* ahObj1)
 {
     ScopedMemoryContext memoryContext(0x12);
     BSAutoLock guard(&lock);
-    Context context = { event, &arg1, &arg2 };
+    Context context = { event, &apObject, &ahObj1 };
     table.BSTArray_ConditionalRemove_lambda_5e08f067(&context, true);
 }
 }   // namespace ns_GameScript_DistanceEventHandler_UnregisterForDistanceEvents
@@ -788,13 +788,13 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int
     __int64 value5;
     __int64 value6;
     __int64 value7;
-    __int64 value8;
-    __int64 value9;
+    __int64 fourth2;
+    __int64 third2;
     value4 = *(__int64*)((char*)obj + 8);
     if (value4 != 0) {
         if (BSScript_Object_GetHandle(value4) == value2) {
             if ((unsigned int)BSFixedString_QLength(value3) != 0) {
-                if (BSScript_IsTypeOrParentType(value3, *(__int64*)((char*)obj + 8)) == 0) goto done;
+                if (BSScript_IsTypeOrParentType(value3, *(__int64*)((char*)obj + 8)) == 0) return;
             }
             locals.fourth = value;
             locals.fifth = value3;
@@ -805,16 +805,15 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int
             value7 = value5;
             BSScript_ICachedErrorMessage_ctor(value6);
             locals.first = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_vftable;
-            value8 = (__int64)&locals.fourth;
-            value9 = (__int64)&locals.third;
-            locals.second = value8;
-            BSFixedString_ctor(value9);
+            fourth2 = (__int64)&locals.fourth;
+            third2 = (__int64)&locals.third;
+            locals.second = fourth2;
+            BSFixedString_ctor(third2);
             BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value7, (__int64)&locals, 0);
             BSFixedString_dtor((__int64)&locals.third);
             BSScript_ICachedErrorMessage_dtor((__int64)&locals);
         }
     }
-    done:
     return;
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_DumpToLogIfMatches

@@ -263,7 +263,7 @@ public:
     NiTransform local;   // 0x30
     uint64_t unk70[22];
     NiPoint3 boundCenter;   // 0x120
-    uint32_t kModelBound_m_iRadiusAsInt;
+    uint32_t unk12C;
     uint64_t unk130;
     NiPointer<BSShaderProperty> property;   // 0x138
     SkinInstance *skin;   // 0x140

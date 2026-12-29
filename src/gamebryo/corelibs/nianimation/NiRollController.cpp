@@ -392,17 +392,17 @@ namespace ns_NiFloatController_ctor {
 extern uint8_t NiFloatController_vftable[];
 void NiTimeController_ctor();
 
-uint64_t * NiFloatController_ctor(uint64_t *argument1,int64_t argument2)
+uint64_t * NiFloatController_ctor(uint64_t *self,int64_t pData)
 
 {
   NiTimeController_ctor();
-  *argument1 = (uint64_t)NiFloatController_vftable;
-  argument1[10] = argument2;
-  if (argument2 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument2 + 8)));
+  *self = (uint64_t)NiFloatController_vftable;
+  self[10] = pData;
+  if (pData != 0) {
+        _InterlockedIncrement((long *)((int *)(pData + 8)));
   }
-  *(uint32_t *)(argument1 + 9) = 0;
-  return argument1;
+  *(uint32_t *)(self + 9) = 0;
+  return self;
 }
 }   // namespace ns_NiFloatController_ctor
 

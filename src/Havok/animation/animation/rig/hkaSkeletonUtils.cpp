@@ -80,9 +80,9 @@ namespace ns_hkaSkeletonUtils_transformLocalPoseToModelPose {
 extern uint8_t hkQsTransformf_identityStorage_2[];
 extern void hkaSkeletonUtils_transformLocalPoseToWorldPose(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkaSkeletonUtils_transformLocalPoseToModelPose(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+void hkaSkeletonUtils_transformLocalPoseToModelPose(uint64_t numTransforms,uint64_t parentIndices,uint64_t poseLocal,uint64_t poseModelOut)
 {
-  hkaSkeletonUtils_transformLocalPoseToWorldPose((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(hkQsTransformf_identityStorage_2), (uint64_t)(argument3), (uint64_t)(argument4));
+  hkaSkeletonUtils_transformLocalPoseToWorldPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage_2), (uint64_t)(poseLocal), (uint64_t)(poseModelOut));
   return;
 }
 }   // namespace ns_hkaSkeletonUtils_transformLocalPoseToModelPose
@@ -128,9 +128,9 @@ namespace ns_hkaSkeletonUtils_transformModelPoseToLocalPose {
 extern uint8_t hkQsTransformf_identityStorage_2[];
 extern void hkaSkeletonUtils_transformWorldPoseToLocalPose(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkaSkeletonUtils_transformModelPoseToLocalPose(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+void hkaSkeletonUtils_transformModelPoseToLocalPose(uint64_t numTransforms,uint64_t parentIndices,uint64_t poseModel,uint64_t poseLocalOut)
 {
-  hkaSkeletonUtils_transformWorldPoseToLocalPose((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(hkQsTransformf_identityStorage_2), (uint64_t)(argument3), (uint64_t)(argument4));
+  hkaSkeletonUtils_transformWorldPoseToLocalPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage_2), (uint64_t)(poseModel), (uint64_t)(poseLocalOut));
   return;
 }
 }   // namespace ns_hkaSkeletonUtils_transformModelPoseToLocalPose

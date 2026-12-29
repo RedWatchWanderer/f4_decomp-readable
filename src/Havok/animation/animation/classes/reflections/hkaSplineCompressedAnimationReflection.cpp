@@ -123,14 +123,14 @@ uint64_t hkaSplineCompressedAnimation_handleEndian();
 
 extern unsigned char hkaSplineCompressedAnimation_vftable[];
 
-uint64_t hkaSplineCompressedAnimation_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t hkaSplineCompressedAnimation_ctor(uint64_t self, uint64_t flag)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(hkaSplineCompressedAnimation_vftable);
-    if (static_cast<uint32_t>(arg2) == 0) {
-        return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkaSplineCompressedAnimation_vftable);
+    if (static_cast<uint32_t>(flag) == 0) {
+        return self;
     }
     hkaSplineCompressedAnimation_handleEndian();
-    return arg1;
+    return self;
 }
 }   // namespace ns_hkaSplineCompressedAnimation_ctor_hkFinishLoadedObjectFlag
 

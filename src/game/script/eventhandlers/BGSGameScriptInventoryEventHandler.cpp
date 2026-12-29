@@ -185,36 +185,36 @@ extern unsigned char BSTEventSink_HolotapePlayEvent_vftable[];
 extern unsigned char BSTEventSink_HolotapeChatterEvent_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
 
-uint64_t GameScript_InventoryEventHandler_dtor(uint64_t arg1)
+uint64_t GameScript_InventoryEventHandler_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x50) - 0x50) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_HolotapeChatterEvent);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x50) - 0x48) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_HolotapePlayEvent);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x50) - 0x40) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESContainerChangedEvent);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x50) - 0x38) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESEquipEvent);
-    BSTScatterTableBase_dtor_InventoryFilter((arg1 + 0x50));
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    *reinterpret_cast<uint64_t*>((self + 0x50) - 0x50) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_HolotapeChatterEvent);
+    *reinterpret_cast<uint64_t*>((self + 0x50) - 0x48) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_HolotapePlayEvent);
+    *reinterpret_cast<uint64_t*>((self + 0x50) - 0x40) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESContainerChangedEvent);
+    *reinterpret_cast<uint64_t*>((self + 0x50) - 0x38) = reinterpret_cast<uintptr_t>(GameScript_InventoryEventHandler_vftable_TESEquipEvent);
+    BSTScatterTableBase_dtor_InventoryFilter((self + 0x50));
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value6 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapePlayEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapePlayEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
     }
     const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue7 != 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapePlayEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapePlayEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
     }
     reinterpret_cast<DispatchInterface_55*>(value6)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapePlayEvent_vftable);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(BSTEventSink_TESEquipEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_TESContainerChangedEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapePlayEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
     BSTSingletonSDMBase_pinstanceS_InventoryEventHandler = 0;
     return reinterpret_cast<uintptr_t>(BSTEventSink_HolotapeChatterEvent_vftable);
 }
@@ -1306,11 +1306,11 @@ struct Capture
 
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(void* ctx, Capture** ppCapture);
 
-void GameScript_Internal_InventoryFilter_DumpEventInformationToLog(Context* self, void* a2, void* a3)
+void GameScript_Internal_InventoryFilter_DumpEventInformationToLog(Context* self, void* apLinePrefix, void* arLogger)
 {
     Capture cap;
-    cap.m_pA3 = a3;
-    cap.m_ppA2 = &a2;
+    cap.m_pA3 = arLogger;
+    cap.m_ppA2 = &apLinePrefix;
 
     Capture* pCap = &cap;
     BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27((char*)self + 0x10, &pCap);
@@ -1386,14 +1386,14 @@ namespace ns_BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call {
 int BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(uint8_t *, char *, uint64_t, char *, uint32_t, ...);
 uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
-void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(uint64_t *a1,uint8_t *a2)
+void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(uint64_t *self,uint8_t *arMessage)
 {
     int64_t *v1;
     char *v2;
     uint32_t v3;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } m_s418;
 
-    v1 = (int64_t *)a1[1];
+    v1 = (int64_t *)self[1];
     m_s418.f1 = (char *)0x0;
     v3 = 0;
     m_s418.f2 = 0;
@@ -1404,12 +1404,12 @@ void BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call(uint64_t *
     else {
         v2 = "<null form>";
     }
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(m_s418.f0,"%s%s (%08X)",*a1,v2,v3);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(m_s418.f0,"%s%s (%08X)",*self,v2,v3);
     v2 = "";
     if (m_s418.f1 != (char *)0x0) {
         v2 = m_s418.f1;
     }
-    BSFixedString_operator_shl(a2,v2);
+    BSFixedString_operator_shl(arMessage,v2);
     return;
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_5eb4f15b_operator_call
@@ -1847,14 +1847,14 @@ void BGSGameScriptInventoryEventHandler_lambda_4e0beadb_operator_call(const char
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_cfa19c96_ctor {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BGSGameScriptInventoryEventHandler_lambda_cfa19c96_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t BGSGameScriptInventoryEventHandler_lambda_cfa19c96_ctor(uint64_t self, uint64_t _AObject, uint64_t _AScriptName, uint64_t _ArLogger, uint64_t _IndentedPrefix)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = value1;
-    BSFixedString_ctor_2((arg1 + 8), arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg4;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg5;
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(_AObject);
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = value1;
+    BSFixedString_ctor_2((self + 8), _AScriptName);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = _ArLogger;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = _IndentedPrefix;
+    return self;
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_cfa19c96_ctor
 
@@ -2592,11 +2592,11 @@ namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind {
 void std_Func_class_Do_alloc_TESObjectREFR(char*, char*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind(char* arg0, char* arg1, char* arg2, char* arg3)
+char* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind(char* self, char* arg1, char* _Ax, char* _Func)
 {
     uint64_t out1;
-    std_Func_class_Do_alloc_TESObjectREFR(arg0, arg3, &out1);
-    return arg0;
+    std_Func_class_Do_alloc_TESObjectREFR(self, _Func, &out1);
+    return self;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind
 
@@ -4082,22 +4082,22 @@ namespace ns_BSTScatterTableEntry_ctor_InventoryFilter {
 void BSScript_Object_IncRef(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_InventoryFilter(char* arg0, char* arg1, char* arg2, char* arg3)
+char* BSTScatterTableEntry_ctor_InventoryFilter(char* self, char* apNext, char* aKey, char* aValue)
 {
-    char* value1 = *reinterpret_cast<char**>(arg2);
-    *reinterpret_cast<char**>(arg0) = value1;
-    char* value2 = *reinterpret_cast<char**>(arg2);
+    char* value1 = *reinterpret_cast<char**>(aKey);
+    *reinterpret_cast<char**>(self) = value1;
+    char* value2 = *reinterpret_cast<char**>(aKey);
     if (value2 != 0) {
         BSScript_Object_IncRef(value2);
     }
-    char* value5 = *reinterpret_cast<char**>(arg3);
-    *reinterpret_cast<char**>((arg0 + 0x8)) = value5;
-    char* value6 = *reinterpret_cast<char**>(arg3);
+    char* value5 = *reinterpret_cast<char**>(aValue);
+    *reinterpret_cast<char**>((self + 0x8)) = value5;
+    char* value6 = *reinterpret_cast<char**>(aValue);
     if (value6 != 0) {
-        long value7 = _InterlockedIncrement(reinterpret_cast<long*>(value6));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value6));
     }
-    *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x10)) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_InventoryFilter
 
@@ -4326,12 +4326,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_InventoryFilter(char* arg0)
+void BSTSmartPointer_dtor_InventoryFilter(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((value1 + 0x10));
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -5654,17 +5654,17 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter(char* arg0)
+void BSTSmartPointerIntrusiveRefCount_Release_InventoryFilter(char* apPtr)
 {
-    if (arg0 != 0) {
-        long value1 = _InterlockedDecrement(reinterpret_cast<long*>(arg0));
-        if (value1 == 0) {
-            BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((arg0 + 0x10));
+    if (apPtr != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
+        if (interlockedDecrement == 0) {
+            BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((apPtr + 0x10));
             int value3 = MemoryManager_Instance_uiinitFence;
             if (value3 != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+            MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);
         }
     }
 }
@@ -6431,10 +6431,10 @@ namespace ns_std_Func_impl_Do_call_lambda_ffd3f523 {
 void BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(char*, void*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void std_Func_impl_Do_call_lambda_ffd3f523(char* p0, void* p1)
+void std_Func_impl_Do_call_lambda_ffd3f523(char* self, void* _V0)
 {
-    char* v1 = *reinterpret_cast<char**>((p0 + 0x28));
-    BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call((p0 + 0x8), p1, v1);
+    char* v1 = *reinterpret_cast<char**>((self + 0x28));
+    BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call((self + 0x8), _V0, v1);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_ffd3f523
 

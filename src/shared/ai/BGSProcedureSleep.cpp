@@ -857,39 +857,39 @@ uint8_t* BGSProcedureBase_ParameterArray_GetParam_2(uint8_t*, uint32_t, uint8_t*
 void BGSProcedureSitSleepExecState_ProcessHigh(uint8_t*, uint8_t*);
 void BGSProcedureSitSleepExecState_ProcessLow(uint8_t*, uint8_t*);
 
-void BGSProcedureSleep_Process(uint8_t* self, uint8_t* a1)
+void BGSProcedureSleep_Process(uint8_t* self, uint8_t* arContext)
 {
     uint8_t* v0;
     uint64_t t0;
     uint64_t t1;
     uint64_t t2;
-    uint8_t* r3;
-    uint64_t r4;
-    t0 = *(uint64_t*)(a1 + 0x8);
+    uint8_t* param;
+    uint64_t processLevel;
+    t0 = *(uint64_t*)(arContext + 0x8);
     if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) == (uint64_t)0)) {
-        t1 = *(uint64_t*)(a1);
+        t1 = *(uint64_t*)(arContext);
         t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x10);
-        r3 = BGSProcedureBase_ParameterArray_GetParam_2((uint8_t*)((uint64_t)self + (uint64_t)8), 0, (uint8_t*)t2);
-        if (((uint64_t)r3 != (uint64_t)0)) {
-            v0 = (uint8_t*)((uint64_t)r3 + 0xfffffffffffffff8ull);
+        param = BGSProcedureBase_ParameterArray_GetParam_2((uint8_t*)((uint64_t)self + (uint64_t)8), 0, (uint8_t*)t2);
+        if (((uint64_t)param != (uint64_t)0)) {
+            v0 = (uint8_t*)((uint64_t)param + 0xfffffffffffffff8ull);
         } else {
             v0 = 0;
         }
         *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = (uint64_t)v0;
         *(uint8_t*)((uint8_t*)(uint8_t*)t0 + 0x20) = (uint8_t)0x1;
     }
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a1)) + 0x300) != (uint64_t)0)) {
-        r4 = Actor_GetProcessLevel();
-        if (((int32_t)r4 >= 0)) {
-            if (((int32_t)r4 > 1)) {
-                if (((int32_t)r4 <= 3)) {
-                    BGSProcedureSitSleepExecState_ProcessLow((uint8_t*)t0, a1);
+    if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(arContext)) + 0x300) != (uint64_t)0)) {
+        processLevel = Actor_GetProcessLevel();
+        if (((int32_t)processLevel >= 0)) {
+            if (((int32_t)processLevel > 1)) {
+                if (((int32_t)processLevel <= 3)) {
+                    BGSProcedureSitSleepExecState_ProcessLow((uint8_t*)t0, arContext);
                     return;
                 } else {
                     return;
                 }
             } else {
-                BGSProcedureSitSleepExecState_ProcessHigh((uint8_t*)t0, a1);
+                BGSProcedureSitSleepExecState_ProcessHigh((uint8_t*)t0, arContext);
                 return;
             }
         } else {

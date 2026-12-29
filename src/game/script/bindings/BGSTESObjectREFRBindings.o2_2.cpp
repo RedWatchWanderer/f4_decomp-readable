@@ -4480,10 +4480,10 @@ extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 }
 
-void BSTSingletonSDMOpStaticBuffer_GameScript_AnimCallbackMgr_Destroy(void* param_rcx)
+void BSTSingletonSDMOpStaticBuffer_GameScript_AnimCallbackMgr_Destroy(void* apPtr)
 {
     void* param_rdx = (void*)BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks;
-    void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x18);
+    void* param_rcx_adj = (void*)((uint8_t*)apPtr + 0x18);
     uint8_t param_r8b = 1;
 
     BSTScatterTableBase_KillTable_AnimationCallbacks(param_rcx_adj, param_rdx, param_r8b);
@@ -5284,14 +5284,14 @@ BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *ar
              uint64_t argument5)
 
 {
-  uint64_t value1;
+  uint64_t stackFrameVariable;
   uint64_t *value2;
   uint8_t value3 [24];
   uint8_t value4 [24];
 
   if (argument3 < *(uint32_t *)(argument2 + 7)) {
-    value1 = BSScript_Stack_GetStackFrameVariable((uint64_t)(*argument2));
-    value2 = (uint64_t *)BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable((uint64_t)(value3),(uint64_t)(value1),(uint64_t)(argument5));
+    stackFrameVariable = BSScript_Stack_GetStackFrameVariable((uint64_t)(*argument2));
+    value2 = (uint64_t *)BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable((uint64_t)(value3),(uint64_t)(stackFrameVariable),(uint64_t)(argument5));
   }
   else {
     value2 = (uint64_t *)GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj((uint64_t)(value4));
@@ -13589,7 +13589,7 @@ void atexit_atonexit(void* obj);
 uint32_t BSScript_TypeInfo_GetRawType(Item* item);
 void BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_bool(void* a, void* b, Object* name, bool flag, void* c, uint32_t d, void* e);
 
-void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bool(Source* source, void* arg2, void* arg3, uint32_t arg4, void* arg5, Container* container)
+void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bool(Source* source, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, Container* container)
 {
     uint32_t index = BSScript_Stack_GetPageForFrame(container->unk00, container);
 
@@ -13621,7 +13621,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bo
     else
         flag = false;
 
-    BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_bool(arg2, source->unk50, name, flag, arg3, arg4, arg5);
+    BSScript_NativeFunction2_StubHandler_CallStub_BSFixedString_bool(arSelf, source->unk50, name, flag, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BSFixedString_bool
 
@@ -17874,18 +17874,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_TESForm_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_TESForm_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,

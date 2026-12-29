@@ -8,6 +8,7 @@
 #include "shared/hkBitFieldBase.h"
 #include "shared/hkCachedHashMap.h"
 #include "shared/hkFixedArray.h"
+#include "fields/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x141872490
 namespace ns_hkbGeneratorPartitionInfo_ctor {
@@ -38,13 +39,13 @@ hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo()
 namespace ns_hkbGeneratorPartitionInfo_ctor_2 {
 extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
 
-int64_t hkbGeneratorPartitionInfo_ctor_2(int64_t argument1,int64_t argument2)
+int64_t hkbGeneratorPartitionInfo_ctor_2(int64_t self,int64_t partitionInfo)
 {
-  *(uint16_t *)(argument1 + 0x24) = *(uint16_t *)(argument2 + 0x24);
-  *(uint16_t *)(argument1 + 0x26) = *(uint16_t *)(argument2 + 0x26);
-  hkString_memCpy((uint64_t)(argument1 + 0x20), (uint64_t)(argument2 + 0x20), (uint64_t)(4));
-  hkString_memCpy((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(0x20));
-  return argument1;
+  *(uint16_t *)&((fields::hkbGeneratorPartitionInfo *)self)->m_numBones = *(uint16_t *)(partitionInfo + 0x24);
+  *(uint16_t *)&((fields::hkbGeneratorPartitionInfo *)self)->m_numMaxPartitions = *(uint16_t *)(partitionInfo + 0x26);
+  hkString_memCpy((uint64_t)(self + 0x20), (uint64_t)(partitionInfo + 0x20), (uint64_t)(4));
+  hkString_memCpy((uint64_t)(self), (uint64_t)(partitionInfo), (uint64_t)(0x20));
+  return self;
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_ctor_2
 
@@ -322,17 +323,17 @@ extern uint64_t hkBitFieldBase_countOnes(uint64_t, uint32_t);
 extern void hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones(uint64_t, uint32_t);
 extern void hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones(uint64_t, uint64_t, uint32_t);
 
-void hkbGeneratorPartitionInfo_setNumLodBones(int64_t argument1,uint64_t argument2,short argument3)
+void hkbGeneratorPartitionInfo_setNumLodBones(int64_t self,uint64_t skeleton,short numLodBones)
 {
-  short value1;
+  short countOnes;
   int value2;
 
-  value2 = (int)argument3;
-  value1 = (short)hkBitFieldBase_countOnes((uint64_t)(argument1), (uint32_t)(value2));
-  if (value1 != *(short *)(argument1 + 0x24)) {
-    *(short *)(argument1 + 0x24) = value1;
-    hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones((uint64_t)(argument1), (uint32_t)(value2));
-    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(argument1), (uint64_t)(argument2), (uint32_t)(value2));
+  value2 = (int)numLodBones;
+  countOnes = (short)hkBitFieldBase_countOnes((uint64_t)(self), (uint32_t)(value2));
+  if (countOnes != ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones) {
+    ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones = countOnes;
+    hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones((uint64_t)(self), (uint32_t)(value2));
+    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(self), (uint64_t)(skeleton), (uint32_t)(value2));
   }
   return;
 }

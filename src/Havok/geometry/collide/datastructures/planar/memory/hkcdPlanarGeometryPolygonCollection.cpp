@@ -7,21 +7,22 @@
 #include "shared/ThreadData.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkcdPlanarGeometryPolygonCollection.h"
 
 // @f4 0x141f2a7e0
 namespace ns_hkcdPlanarGeometryPolygonCollection_ctor {
 extern uint8_t hkcdPlanarGeometryPolygonCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
-uint64_t * hkcdPlanarGeometryPolygonCollection_ctor(uint64_t *argument1)
+uint64_t * hkcdPlanarGeometryPolygonCollection_ctor(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(hkcdPlanarGeometryPolygonCollection_vftable);
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *(uint32_t *)&((fields::hkcdPlanarGeometryPolygonCollection *)self)->m_storage_m_capacityAndFlags = 0x80000000;
+  self[2] = 0;
+  *(uint32_t *)(self + 3) = 0;
+  *self = reinterpret_cast<uint64_t>(hkcdPlanarGeometryPolygonCollection_vftable);
   hkcdPlanarGeometryPrimitives_Collection_28_clear();
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkcdPlanarGeometryPolygonCollection_ctor
 
@@ -30,15 +31,15 @@ namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_2 {
 extern uint8_t hkcdPlanarGeometryPolygonCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_copy(void);
 
-uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_2(uint64_t *argument1)
+uint64_t * hkcdPlanarGeometryPolygonCollection_ctor_2(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(hkcdPlanarGeometryPolygonCollection_vftable);
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *(uint32_t *)&((fields::hkcdPlanarGeometryPolygonCollection *)self)->m_storage_m_capacityAndFlags = 0x80000000;
+  self[2] = 0;
+  *(uint32_t *)(self + 3) = 0;
+  *self = reinterpret_cast<uint64_t>(hkcdPlanarGeometryPolygonCollection_vftable);
   hkcdPlanarGeometryPrimitives_Collection_28_copy();
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkcdPlanarGeometryPolygonCollection_ctor_2
 

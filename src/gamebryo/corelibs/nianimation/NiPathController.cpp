@@ -658,28 +658,28 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t NiPathController_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiPathController_SaveBinary(uint64_t self, uint64_t kStream)
 {
     NiTimeController_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c407e0_31*>(value2)->Invoke(arg1 + 0x48, 2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c407e0_31*>(value2)->Invoke(self + 0x48, 2);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c407e0_52*>(value6)->Invoke(arg1 + 0x84, 4);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c407e0_52*>(value6)->Invoke(self + 0x84, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141c407e0_70*>(value10)->Invoke(arg1 + 0x74, 4);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141c407e0_70*>(value10)->Invoke(self + 0x74, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface141c407e0_8e*>(value14)->Invoke(arg1 + 0x78, 4);
+    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface141c407e0_8e*>(value14)->Invoke(self + 0x78, 4);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
-    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141c407e0_ac*>(value18)->Invoke(arg1 + 0x7c, 2);
+    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141c407e0_ac*>(value18)->Invoke(self + 0x7c, 2);
     *reinterpret_cast<uint64_t*>(value18 + 0x8) = (*reinterpret_cast<const uint64_t*>(value18 + 0x8) + callResult6);
-    const uint64_t value23 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    reinterpret_cast<DispatchInterface141c407e0_bd*>(arg2)->Invoke(value23);
-    const uint64_t value26 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
-    return reinterpret_cast<DispatchInterface141c407e0_d9*>(arg2)->Invoke(value26);
+    const uint64_t value23 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    reinterpret_cast<DispatchInterface141c407e0_bd*>(kStream)->Invoke(value23);
+    const uint64_t value26 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    return reinterpret_cast<DispatchInterface141c407e0_d9*>(kStream)->Invoke(value26);
 }
 }   // namespace ns_NiPathController_SaveBinary
 
@@ -1197,7 +1197,7 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 void NiObject_ctor(__int64);
 void NiFloatData_ReplaceAnim(__int64, __int64, int, int);
 
-void NiPathController_ReplacePctData(__int64 a0, __int64 a1, int a2, int a3)
+void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, int uiNumKeys, int eType)
 {
     __int64 v1007;
     unsigned int v1008;
@@ -1210,7 +1210,7 @@ void NiPathController_ReplacePctData(__int64 a0, __int64 a1, int a2, int a3)
     __int64 v1028;
     unsigned int v1029;
     unsigned int v1030;
-    __int64 v1035;
+    __int64 allocate;
     __int64 v1044;
     __int64 v1045;
     __int64 v1059;
@@ -1231,11 +1231,11 @@ void NiPathController_ReplacePctData(__int64 a0, __int64 a1, int a2, int a3)
     __int64 t17;
     int t19;
     v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (unsigned int)((unsigned int)(a3));
-    v1009 = (unsigned int)((unsigned int)(a2));
-    v1010 = (__int64)((__int64)(a0));
-    v1011 = (__int64)((__int64)(a1));
-    if ((__int64)*(__int64*)((char*)((__int64)(a0)) + 96) == v1007) {
+    v1008 = (unsigned int)((unsigned int)(eType));
+    v1009 = (unsigned int)((unsigned int)(uiNumKeys));
+    v1010 = (__int64)((__int64)(self));
+    v1011 = (__int64)((__int64)(pkKeys));
+    if ((__int64)*(__int64*)((char*)((__int64)(self)) + 96) == v1007) {
         if ((int)(*(int*)MemoryManager_Instance_uiinitFence_global) != (int)2) {
             v1012 = (__int64)((__int64)MemoryManager_Instance_uiinitFence_global);
             v1013 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
@@ -1245,10 +1245,10 @@ void NiPathController_ReplacePctData(__int64 a0, __int64 a1, int a2, int a3)
         v1028 = (__int64)((__int64)MemoryManager_Instance_cbuffer_global);
         v1029 = (unsigned int)((unsigned int)0);
         v1030 = (unsigned int)(v1027 + (unsigned int)40);
-        v1035 = (__int64)MemoryManager_Allocate((__int64)(v1028), (int)((int)(v1030)), (int)((int)(v1029)), (int)((int)(v1027)));
-        v1044 = (__int64)(v1035);
-        if (v1035 != (__int64)0) {
-            v1045 = (__int64)(v1035);
+        allocate = (__int64)MemoryManager_Allocate((__int64)(v1028), (int)((int)(v1030)), (int)((int)(v1029)), (int)((int)(v1027)));
+        v1044 = (__int64)(allocate);
+        if (allocate != (__int64)0) {
+            v1045 = (__int64)(allocate);
             NiObject_ctor((__int64)(v1045));
             v1059 = (__int64)((__int64)NiFloatData_vftable);
             *(int*)((char*)(v1044) + 16) = (int)((unsigned int)(v1007));

@@ -20,6 +20,7 @@
 #include "BSFixedString.h"
 #include "shared/FactoryManager.h"
 #include "shared/FixedString.h"
+#include "fields/BGSProcedureTreeOneChildExecState.h"
 
 // @f4 0x1406be6b0
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
@@ -2742,41 +2743,41 @@ typedef void (*StoredCallback2)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
-void BGSProcedureTreeOneChildExecState_RecycleChildren(int64_t argument1)
+void BGSProcedureTreeOneChildExecState_RecycleChildren(int64_t self)
 
 {
 
-  int64_t *value1;
+  int64_t *pChildState2;
 
   uint64_t value2;
 
-  uint64_t value3;
+  uint64_t iProcedureTreeExecState;
 
-  int64_t *value4;
+  int64_t *iProcedureTreeExecState2;
 
-  value1 = *(int64_t **)(argument1 + 8);
+  pChildState2 = *(int64_t * *)&((fields::BGSProcedureTreeOneChildExecState *)self)->pChildState;
 
-  if (value1 != (int64_t *)0x0) {
+  if (pChildState2 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1));
+    value2 = (*reinterpret_cast<const StoredCallback1*>((*pChildState2 + 0x28)))((uint64_t)(pChildState2));
 
-    value3 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
+    iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(value3),(uint64_t)(value2));
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value2));
 
-    if (value4 != (int64_t *)0x0) {
+    if (iProcedureTreeExecState2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      (*reinterpret_cast<const StoredCallback2*>((*iProcedureTreeExecState2 + 0x10)))((uint64_t)(iProcedureTreeExecState2), (uint64_t)(pChildState2));
 
     }
 
-    *(uint64_t *)(argument1 + 8) = 0;
+    *(uint64_t *)&((fields::BGSProcedureTreeOneChildExecState *)self)->pChildState = 0;
 
     return;
 
   }
 
-  *(uint64_t *)(argument1 + 8) = 0;
+  *(uint64_t *)&((fields::BGSProcedureTreeOneChildExecState *)self)->pChildState = 0;
 
   return;
 
@@ -3253,13 +3254,13 @@ struct Object {
     void* list;
 };
 
-void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(Object* self, void** arg2, void* arg3)
+void BSTScatterTableBase_SetAtImpl_IProcedureTreeItem(Object* self, void** aKey, void* aValue)
 {
     uint32_t scratch;
-    BSCRC32_GenerateCRC_uint64(&scratch, *arg2, false);
+    BSCRC32_GenerateCRC_uint64(&scratch, *aKey, false);
     uint32_t value = scratch;
     uint8_t out;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->list, value, arg2, arg3, &out))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_3(self, self->list, value, aKey, aValue, &out))
         BSTScatterTableBase_Rehash_IProcedureTreeItem(self);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageProcedureSDM_6

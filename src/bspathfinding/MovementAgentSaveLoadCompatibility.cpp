@@ -181,8 +181,8 @@ AutoRegisterCreator *__fastcall AutoRegisterCreator_ctor_MovementHandlerAgentAng
 {
     thisPtr->__vftable = AutoRegisterFactory_vftable_MovementHandlerAgentAngleControllerLoadScrapper;
     AutoRegisterCreator *thisa = thisPtr;
-    BSTFactoryManager *v4 = BSTSingletonImplicit_QInstance_MovementAgent();
-    BSTScatterTableBase_SetAtImpl_MovementAgent((void *)((uintptr_t)v4 + 8), arIdentifier, (const void **)&thisa);
+    BSTFactoryManager *movementAgent = BSTSingletonImplicit_QInstance_MovementAgent();
+    BSTScatterTableBase_SetAtImpl_MovementAgent((void *)((uintptr_t)movementAgent + 8), arIdentifier, (const void **)&thisa);
     thisPtr->__vftable = AutoRegisterCreator_vftable_MovementHandlerAgentAngleControllerLoadScrapper;
     return thisPtr;
 }

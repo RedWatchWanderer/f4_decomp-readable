@@ -1338,8 +1338,8 @@ struct TargetObject {
     void* field_0x30;
 };
 
-void CombatPathingGoalPolicyFlank_SaveGame(TargetObject* self, void* param_rdx) {
-    void* param_rdi = param_rdx;
+void CombatPathingGoalPolicyFlank_SaveGame(TargetObject* self, void* apSaveGameBuffer) {
+    void* param_rdi = apSaveGameBuffer;
     TargetObject* param_rbx = self;
 
     CombatPathingGoalPolicyFindTargetLocation_SaveGame(self);
@@ -1714,10 +1714,10 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* a1)
     uint64_t v1;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
+    int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
-    int32_t r5;
+    int32_t interlockedDecrement2;
     *(uint64_t*)(self) = *(uint64_t*)(a1);
     *(uint64_t*)(self + 0x8) = *(uint64_t*)(a1 + 0x8);
     *(uint64_t*)(self + 0x10) = *(uint64_t*)(a1 + 0x10);
@@ -1732,8 +1732,8 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x20) = v0;
         if ((t0 != (uint64_t)0)) {
-            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((r2 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
             }
         }
@@ -1749,8 +1749,8 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x18) = v1;
         if ((t3 != (uint64_t)0)) {
-            r5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-            if ((r5 == 0)) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+            if ((interlockedDecrement2 == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
             }
         }
@@ -7695,11 +7695,11 @@ extern const void* const CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget
 void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
-CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float(CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float* object, const float& arg1)
+CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float(CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);
     object->vtable = CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_vftable;
-    object->arg1 = arg1;
+    object->arg1 = arData1;
     return object;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_ctor
@@ -8792,35 +8792,35 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 
-uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(uint64_t arg1, uint64_t arg2)
+uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(uint64_t self, uint64_t arg2)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value61;
+    *reinterpret_cast<uint64_t*>(self) = value61;
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg2);
     if (!(value151 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
     }
     const uint64_t value271 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value271;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value271;
     const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value351;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value351;
     const uint16_t value431 = *reinterpret_cast<const uint16_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value431));
+    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value431));
     const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value511;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value511;
     const uint32_t value571 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value571;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value571;
     const uint32_t value631 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value631;
+    *reinterpret_cast<uint32_t*>(self + 0x28) = value631;
     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value691;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = value691;
     const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
     if (!(value771 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value771;
-    CombatPathingSearchPolicyFlank_ctor((arg1 + 0x38), (arg2 + 0x38));
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = value771;
+    CombatPathingSearchPolicyFlank_ctor((self + 0x38), (arg2 + 0x38));
+    return self;
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement
 
@@ -8828,26 +8828,26 @@ uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement(uint64_t a
 namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2 {
 void CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 
-uint64_t * CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2(uint64_t *argument1,uint64_t *argument2,uint64_t argument3)
+uint64_t * CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2(uint64_t *self,uint64_t *arGoalPolicy,uint64_t arSearchPolicy)
 
 {
   int64_t value1;
 
-  *argument1 = 0;
-  argument1[1] = *argument2;
-  argument1[2] = argument2[1];
-  *(uint16_t *)(argument1 + 3) = *(uint16_t *)(argument2 + 2);
-  *(uint32_t *)(argument1 + 4) = *(uint32_t *)(argument2 + 3);
-  *(uint32_t *)((int64_t)argument1 + 0x24) = *(uint32_t *)((int64_t)argument2 + 0x1c);
-  *(uint32_t *)(argument1 + 5) = *(uint32_t *)(argument2 + 4);
-  argument1[6] = argument2[5];
-  value1 = argument2[5];
+  *self = 0;
+  self[1] = *arGoalPolicy;
+  self[2] = arGoalPolicy[1];
+  *(uint16_t *)(self + 3) = *(uint16_t *)(arGoalPolicy + 2);
+  *(uint32_t *)(self + 4) = *(uint32_t *)(arGoalPolicy + 3);
+  *(uint32_t *)((int64_t)self + 0x24) = *(uint32_t *)((int64_t)arGoalPolicy + 0x1c);
+  *(uint32_t *)(self + 5) = *(uint32_t *)(arGoalPolicy + 4);
+  self[6] = arGoalPolicy[5];
+  value1 = arGoalPolicy[5];
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }
-  argument1[6] = value1;
-  CombatPathingSearchPolicyFlank_ctor((uint64_t)(argument1 + 7),(uint64_t)(argument3));
-  return argument1;
+  self[6] = value1;
+  CombatPathingSearchPolicyFlank_ctor((uint64_t)(self + 7),(uint64_t)(arSearchPolicy));
+  return self;
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2
 
@@ -8859,42 +8859,42 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 
-uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(uint64_t arg1, uint64_t arg2)
+uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(uint64_t self, uint64_t arg2)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value61;
+    *reinterpret_cast<uint64_t*>(self) = value61;
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg2);
     if (!(value151 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
     }
     const uint64_t value271 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value271;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value271;
     const uint64_t value351 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value351;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value351;
     const uint16_t value431 = *reinterpret_cast<const uint16_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value431));
+    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value431));
     const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value511;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value511;
     const uint32_t value571 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value571;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value571;
     const uint32_t value631 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value631;
+    *reinterpret_cast<uint32_t*>(self + 0x28) = value631;
     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value691;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = value691;
     const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
     if (!(value771 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value771)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value771;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = value771;
     const uint64_t value941 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = value941;
+    *reinterpret_cast<uint64_t*>(self + 0x38) = value941;
     const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
     if (!(value1021 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1021)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = value1021;
-    CombatPathingSearchPolicyFlank_ctor((arg1 + 0x40), (arg2 + 0x40));
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x38) = value1021;
+    CombatPathingSearchPolicyFlank_ctor((self + 0x40), (arg2 + 0x40));
+    return self;
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_3
 
@@ -8906,37 +8906,37 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 
-uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4(uint64_t self, uint64_t arGoalPolicy, uint64_t arSearchPolicy)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = 0;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value131;
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value231;
-    const uint16_t value311 = *reinterpret_cast<const uint16_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value311));
-    const uint32_t value391 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value391;
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value451;
-    const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value511;
-    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value571;
-    const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arg2 + 0x28);
+    *reinterpret_cast<uint64_t*>(self) = 0;
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arGoalPolicy);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value131;
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value231;
+    const uint16_t value311 = *reinterpret_cast<const uint16_t*>(arGoalPolicy + 0x10);
+    *reinterpret_cast<uint16_t*>(self + 0x18) = static_cast<uint16_t>(static_cast<uint32_t>(value311));
+    const uint32_t value391 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value391;
+    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value451;
+    const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = value511;
+    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x28);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = value571;
+    const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x28);
     if (!(value651 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value651)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value651;
-    const uint64_t value821 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = value821;
-    const uint64_t value901 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = value651;
+    const uint64_t value821 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x30);
+    *reinterpret_cast<uint64_t*>(self + 0x38) = value821;
+    const uint64_t value901 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x30);
     if (!(value901 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = value901;
-    CombatPathingSearchPolicyFlank_ctor((arg1 + 0x40), arg3);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x38) = value901;
+    CombatPathingSearchPolicyFlank_ctor((self + 0x40), arSearchPolicy);
+    return self;
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_4
 
@@ -11773,27 +11773,27 @@ extern uint8_t CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyDistra
 void CombatPathingRequest_ctor();
 void CombatPathingSearchPolicyFlank_ctor(uint64_t, uint64_t);
 
-uint64_t * CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement(uint64_t *argument1,uint64_t *argument2,uint64_t argument3)
+uint64_t * CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement(uint64_t *self,uint64_t *arGoalPolicy,uint64_t arSearchPolicy)
 
 {
   int64_t value1;
 
   CombatPathingRequest_ctor();
-  *argument1 = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyDistract;
-  argument1[0x2d] = *argument2;
-  argument1[0x2e] = argument2[1];
-  *(uint16_t *)(argument1 + 0x2f) = *(uint16_t *)(argument2 + 2);
-  *(uint32_t *)(argument1 + 0x30) = *(uint32_t *)(argument2 + 3);
-  *(uint32_t *)((int64_t)argument1 + 0x184) = *(uint32_t *)((int64_t)argument2 + 0x1c);
-  *(uint32_t *)(argument1 + 0x31) = *(uint32_t *)(argument2 + 4);
-  argument1[0x32] = argument2[5];
-  value1 = argument2[5];
+  *self = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyDistract;
+  self[0x2d] = *arGoalPolicy;
+  self[0x2e] = arGoalPolicy[1];
+  *(uint16_t *)(self + 0x2f) = *(uint16_t *)(arGoalPolicy + 2);
+  *(uint32_t *)(self + 0x30) = *(uint32_t *)(arGoalPolicy + 3);
+  *(uint32_t *)((int64_t)self + 0x184) = *(uint32_t *)((int64_t)arGoalPolicy + 0x1c);
+  *(uint32_t *)(self + 0x31) = *(uint32_t *)(arGoalPolicy + 4);
+  self[0x32] = arGoalPolicy[5];
+  value1 = arGoalPolicy[5];
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }
-  argument1[0x32] = value1;
-  CombatPathingSearchPolicyFlank_ctor((uint64_t)(argument1 + 0x33),(uint64_t)(argument3));
-  return argument1;
+  self[0x32] = value1;
+  CombatPathingSearchPolicyFlank_ctor((uint64_t)(self + 0x33),(uint64_t)(arSearchPolicy));
+  return self;
 }
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement
 
@@ -11906,38 +11906,38 @@ struct InterlockedWord4At8 {
 
 extern unsigned char CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlank[];
 
-uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3(uint64_t self, uint64_t arGoalPolicy, uint64_t arSearchPolicy)
 {
     CombatPathingRequest_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlank);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x168) = value391;
-    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x170) = value491;
-    const uint16_t value601 = *reinterpret_cast<const uint16_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x178) = static_cast<uint16_t>(static_cast<uint32_t>(value601));
-    const uint32_t value711 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x180) = value711;
-    const uint32_t value801 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x184) = value801;
-    const uint32_t value891 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x188) = value891;
-    const uint64_t value981 = *reinterpret_cast<const uint64_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x190) = value981;
-    const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(arg2 + 0x28);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlank);
+    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arGoalPolicy);
+    *reinterpret_cast<uint64_t*>(self + 0x168) = value391;
+    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x170) = value491;
+    const uint16_t value601 = *reinterpret_cast<const uint16_t*>(arGoalPolicy + 0x10);
+    *reinterpret_cast<uint16_t*>(self + 0x178) = static_cast<uint16_t>(static_cast<uint32_t>(value601));
+    const uint32_t value711 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0x180) = value711;
+    const uint32_t value801 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0x184) = value801;
+    const uint32_t value891 = *reinterpret_cast<const uint32_t*>(arGoalPolicy + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x188) = value891;
+    const uint64_t value981 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x28);
+    *reinterpret_cast<uint64_t*>(self + 0x190) = value981;
+    const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x28);
     if (!(value1091 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1091)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x190) = value1091;
-    const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x198) = value1291;
-    const uint64_t value1401 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
+    *reinterpret_cast<uint64_t*>(self + 0x190) = value1091;
+    const uint64_t value1291 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x30);
+    *reinterpret_cast<uint64_t*>(self + 0x198) = value1291;
+    const uint64_t value1401 = *reinterpret_cast<const uint64_t*>(arGoalPolicy + 0x30);
     if (!(value1401 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1401)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x198) = value1401;
-    CombatPathingSearchPolicyFlank_ctor(arg1 + 0x1a0, arg3);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x198) = value1401;
+    CombatPathingSearchPolicyFlank_ctor(self + 0x1a0, arSearchPolicy);
+    return self;
 }
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement_3
 
@@ -13080,14 +13080,14 @@ uint64_t CombatPath_Fail();
 
 extern unsigned char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant[];
 
-uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(uint64_t arg1)
+uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant);
-    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg1 + 0x14);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant);
+    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x14);
     if (!((value191 - 1) > 3)) {
         CombatPath_Fail();
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0xd0);
+    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
     if (!(value341 == 0)) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
@@ -13095,7 +13095,7 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
             reinterpret_cast<DispatchInterface_3c*>(value341)->Invoke(1);
         }
     }
-    return CombatSharedPathT_CombatCoveredPath_dtor(arg1);
+    return CombatSharedPathT_CombatCoveredPath_dtor(self);
 }
 }   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 
@@ -13177,14 +13177,14 @@ uint64_t CombatPath_Fail();
 
 extern unsigned char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant[];
 
-uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(uint64_t arg1)
+uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant);
-    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg1 + 0x14);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant);
+    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x14);
     if (!((value191 - 1) > 3)) {
         CombatPath_Fail();
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     if (!(value341 == 0)) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
@@ -13192,7 +13192,7 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
             reinterpret_cast<DispatchInterface_3c*>(value341)->Invoke(1);
         }
     }
-    return CombatSharedPathT_CombatPath_dtor_CombatPath(arg1);
+    return CombatSharedPathT_CombatPath_dtor_CombatPath(self);
 }
 }   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlankDistant
 

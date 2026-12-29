@@ -537,12 +537,12 @@ ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
 uint64_t BSScript_Object_GetHandle(ScriptObject* object);
 
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
-bool BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings(void* a1)
+bool BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings(void* akVar)
 {
     bool result = (BSScript_TypeInfo_GetRawType() == 1);
     if (result)
     {
-        ScriptObject* object = *BSScript_Variable_AsObjectReference(a1);
+        ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
         result = object && BSScript_Object_pHandlePolicy->Call(0, BSScript_Object_GetHandle(object));
     }
     if (!result)
@@ -568,12 +568,12 @@ ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
 uint64_t BSScript_Object_GetHandle(ScriptObject* object);
 
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
-bool BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches(void* a1)
+bool BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches(void* aVar)
 {
     bool result = (BSScript_TypeInfo_GetRawType() == 1);
     if (result)
     {
-        ScriptObject* object = *BSScript_Variable_AsObjectReference(a1);
+        ScriptObject* object = *BSScript_Variable_AsObjectReference(aVar);
         result = object && BSScript_Object_pHandlePolicy->Call(0, BSScript_Object_GetHandle(object));
     }
     if (!result)

@@ -152,9 +152,9 @@ struct Result
 };
 
 // src: reasoned name — copies the found value into the optional out parameter.
-bool Scaleform_StringHashLH_GetAlt_uint(void* self, void* arg2, uint32_t* out)
+bool Scaleform_StringHashLH_GetAlt_uint(void* self, void* key, uint32_t* out)
 {
-    Result* result = (Result*)Scaleform_HashSetBase_GetAlt_StringLH_HashNode_uint(self, arg2);
+    Result* result = (Result*)Scaleform_HashSetBase_GetAlt_StringLH_HashNode_uint(self, key);
     if (result)
     {
         if (out)
@@ -449,17 +449,17 @@ namespace ns_Scaleform_HashSetBase_findIndexAlt_StringLH_HashNode_uint {
 extern uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_HashSetBase_findIndexAlt_StringLH_HashNode_uint(int64_t *argument1,uint64_t *argument2)
+uint64_t Scaleform_HashSetBase_findIndexAlt_StringLH_HashNode_uint(int64_t *self,uint64_t *key)
 {
-  uint64_t value1;
-  uint64_t value2;
+  uint64_t bernsteinHashFunctionCIS;
+  uint64_t uint;
 
-  if (*argument1 == 0) {
+  if (*self == 0) {
     return 0xffffffffffffffff;
   }
-  value1 = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  value2 = Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)(*argument1 + 8) & value1));
-  return value2;
+  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
+  uint = Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint((uint64_t)(self), (uint64_t)(key), (uint64_t)(*(uint64_t *)(*self + 8) & bernsteinHashFunctionCIS));
+  return uint;
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexAlt_StringLH_HashNode_uint
 
@@ -3040,12 +3040,12 @@ void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(Holder* self, Target* obj)
 namespace ns_Scaleform_GFx_RemoveObject2Tag_Execute {
 uint64_t Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t, uint32_t, uint64_t);
 
-uint64_t Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
 {
     uint32_t outputValue1;
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg1 + 0x8);
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x8);
     outputValue1 = 0x40000;
-    const uint64_t callResult1 = Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(arg2, static_cast<uint32_t>(value1), reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(value1), reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_Scaleform_GFx_RemoveObject2Tag_Execute
@@ -4336,20 +4336,20 @@ void Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(ArrayData* object, uint64_t i
 namespace ns_Scaleform_GFx_TimelineSnapshot_RemoveAtIndex {
 uint64_t Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t self, uint64_t idx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (arg2 * 8));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (idx * 8));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     *reinterpret_cast<uint64_t*>(value3 + 0x8) = value4;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value2);
     *reinterpret_cast<uint64_t*>(value6) = value7;
-    Scaleform_ArrayBase_RemoveAt_TimelineSnapshot((arg1 + 0x28), arg2, value6);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    Scaleform_ArrayBase_RemoveAt_TimelineSnapshot((self + 0x28), idx, value6);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(value2) = value10;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value2;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value2;
     return value10;
 }
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_RemoveAtIndex
@@ -4618,27 +4618,27 @@ void Array::Scaleform_ArrayData_Resize_TimelineDef_264(size_t newSize) {
 namespace ns_Scaleform_ArrayDataDH_Resize_TimelineSnapshot {
 uint64_t Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t arg1, uint64_t arg2)
+void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(arg2 >= value2)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        if (!(arg2 >= (value3 >> 1))) {
-            const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(arg1, value1, arg2);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(newSize >= value2)) {
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        if (!(newSize >= (value3 >> 1))) {
+            const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, value1, newSize);
+            *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
             return;
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (!(arg2 <= value3)) {
-        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(arg1, value1, ((arg2 >> 2) + arg2));
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (!(newSize <= value3)) {
+        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, value1, ((newSize >> 2) + newSize));
+        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
     return;
 }
 }   // namespace ns_Scaleform_ArrayDataDH_Resize_TimelineSnapshot
@@ -4699,11 +4699,11 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef(Container* self, void
 
 // @f4 0x142317500
 namespace ns_Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers {
-uint32_t Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(uint64_t arg1)
+uint32_t Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(uint64_t pdata)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1) = 0;
-    *reinterpret_cast<uint8_t*>(arg1) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(pdata + 0x8);
+    *reinterpret_cast<uint64_t*>(pdata + 0x1) = 0;
+    *reinterpret_cast<uint8_t*>(pdata) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
     return static_cast<uint32_t>(value1);
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers
@@ -4758,13 +4758,13 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(uint64_t self, uint64_t color)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
     outputValue1 = value1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2f80) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x2f80) | 0x20000);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint32_t*>(self + 0x2f80) = (*reinterpret_cast<const uint32_t*>(self + 0x2f80) | 0x20000);
     return callResult1;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_SetBackgroundColorByTag

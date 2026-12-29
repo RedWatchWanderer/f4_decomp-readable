@@ -156,16 +156,16 @@ bool BGSChargenUtils::ConvertWeightToTriangleCoord(NiPoint2& arkOutCoords, const
 namespace ns_BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord {
 typedef uint64_t code_t(...);
 
-float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(float *a1)
+float BGSChargenUtils_GetBodyMorphOffsetFromTriangleCoord(float *aTriCoord)
 {
   float f1;
   float f2;
 
-  f2 = *a1;
+  f2 = *aTriCoord;
   if (!(0.5 < f2)) {
-    f2 = (float)(f2 - a1[1] * 0.25);
+    f2 = (float)(f2 - aTriCoord[1] * 0.25);
   } else {
-    f2 = (float)((f2 * 1.5 - a1[1] * 0.25) - 0.25);
+    f2 = (float)((f2 * 1.5 - aTriCoord[1] * 0.25) - 0.25);
   }
   f1 = 1.0;
   if ((f2 <= 1.0) && (f1 = 0.0, 0.0 <= f2)) {
@@ -680,7 +680,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor(Sl
                     entry->value = aValue;
                     result = true;
                     // A hit skips insertion.
-                    goto done;
+                    return result;
                 }
                 entry = entry->next;
             } while (entry != self->sentinel);
@@ -702,7 +702,6 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_float_NoOpPreviousValueFunctor(Sl
                 result = false;
         }
     }
-done:
     return result;
 }
 

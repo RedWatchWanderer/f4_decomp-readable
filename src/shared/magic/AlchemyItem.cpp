@@ -2334,10 +2334,10 @@ struct vc0 {
 };
 
 
-void TESForm_LoadEdit(__int64 a0)
+void TESForm_LoadEdit(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s9();
     return;
 }
 }   // namespace ns_TESForm_LoadEdit

@@ -309,9 +309,9 @@ struct Elem1_0
 
 unsigned int BSTArray_Add_HUDExplosiveIndicatorData(Object* apThis, unsigned int auiArg1, float afArg2, float afArg3)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, v0, 0xc);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0xc);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

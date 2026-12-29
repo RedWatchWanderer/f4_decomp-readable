@@ -8,6 +8,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
+#include "fields/BSTempEffectDebris.h"
 
 // @f4 0x14072f150
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
@@ -124,23 +125,23 @@ void BSTempEffectDebris_dtor(uint8_t *self)
     int64_t v2;
     int64_t *v3;
 
-    v2 = *(int64_t *)(self + 0x30);
+    v2 = *(int64_t *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
     *(uint8_t ***)self = (uint8_t **)(&BSTempEffectDebris_vftable);
     if ((v2 != 0) && (v3 = *(int64_t **)(v2 + 0x28), v3 != (int64_t *)0x0)) {
         (*(void (**)(int64_t *, int64_t))(*v3 + 0x1e8))(v3,v2);
     }
-    TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance,*(uint8_t **)(self + 0x30));
+    TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance,*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject);
     if (self[0x40] != (uint8_t)0x0) {
         BSTempEffectDebris::RemoveFromDebrisCounter((BSTempEffectDebris *)(self));
     }
-    ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->UnregisterDynamicObject((NiAVObject *)(*(uint8_t **)(self + 0x30)));
-    v3 = *(int64_t **)(self + 0x30);
+    ((BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->UnregisterDynamicObject((NiAVObject *)(*(uint8_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject));
+    v3 = *(int64_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
     if (v3 != (int64_t *)0x0) {
-        *(uint64_t *)(self + 0x30) = 0;
+        *(uint64_t *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject = 0;
         v1 = v3 + 1;
         decref_18(v1, v3);
     }
-    v3 = *(int64_t **)(self + 0x30);
+    v3 = *(int64_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
     if (v3 != (int64_t *)0x0) {
         v1 = v3 + 1;
         if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
@@ -862,24 +863,24 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(uint64_t arg1, uint64_t arg2)
+uint64_t BSPointerListBase_BSTempEffectDebris_AddHead(uint64_t self, uint64_t element)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(arg1)->Invoke();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(element);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = value3;
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(callResult1) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value8 == 0)) {
         *reinterpret_cast<uint64_t*>(value8 + 0x8) = callResult1;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x18) + 1);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
+        *reinterpret_cast<uint32_t*>(self + 0x18) = (*reinterpret_cast<const uint32_t*>(self + 0x18) + 1);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         return callResult1;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x18) + 1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = callResult1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = (*reinterpret_cast<const uint32_t*>(self + 0x18) + 1);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = callResult1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
     return callResult1;
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_AddHead

@@ -30,15 +30,15 @@ uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 
 extern unsigned char BGSKeyword_vftable[];
 
-uint64_t BGSKeyword_ctor(uint64_t arg1)
+uint64_t BGSKeyword_ctor(uint64_t self)
 {
     TESForm_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSKeyword_vftable);
-    BSFixedString_ctor(arg1 + 0x20);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 4;
-    TESForm_InitializeData(arg1);
-    TESForm_SetInitialized(arg1, 1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSKeyword_vftable);
+    BSFixedString_ctor(self + 0x20);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 4;
+    TESForm_InitializeData(self);
+    TESForm_SetInitialized(self, 1);
+    return self;
 }
 }   // namespace ns_BGSKeyword_ctor
 
@@ -50,12 +50,12 @@ uint64_t TESForm_dtor(uint64_t);
 
 extern unsigned char BGSKeyword_vftable[];
 
-uint64_t BGSKeyword_dtor(uint64_t arg1)
+uint64_t BGSKeyword_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSKeyword_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSKeyword_vftable);
     BGSKeyword_ClearData();
-    BSFixedString_dtor(arg1 + 0x20);
-    return TESForm_dtor(arg1);
+    BSFixedString_dtor(self + 0x20);
+    return TESForm_dtor(self);
 }
 }   // namespace ns_BGSKeyword_dtor
 

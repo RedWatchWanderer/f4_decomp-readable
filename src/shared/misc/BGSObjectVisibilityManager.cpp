@@ -1479,52 +1479,52 @@ extern "C" void BSTScatterTableBase_dtor_CombatMathUtilities(Cls* self)
 
 // @f4 0x1401ba8f0
 namespace ns_BSTTuple_CombatMathUtilities_Box_float_operator_assign {
-uint64_t BSTTuple_CombatMathUtilities_Box_float_operator_assign(uint64_t arg1, uint64_t arg2)
+uint64_t BSTTuple_CombatMathUtilities_Box_float_operator_assign(uint64_t self, uint64_t arOtherPair)
 {
-    if (arg2 == arg1) {
-        return arg1;
+    if (arOtherPair == self) {
+        return self;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-    const float value4 = *reinterpret_cast<const float*>(arg2 + 0x1c);
-    const float value5 = *reinterpret_cast<const float*>(arg2 + 0x18);
-    const float value6 = *reinterpret_cast<const float*>(arg2 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value3;
-    *reinterpret_cast<float*>(arg1 + 0x14) = value6;
-    *reinterpret_cast<float*>(arg1 + 0x18) = value5;
-    *reinterpret_cast<float*>(arg1 + 0x1c) = value4;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    const float value12 = *reinterpret_cast<const float*>(arg2 + 0x24);
-    const float value13 = *reinterpret_cast<const float*>(arg2 + 0x28);
-    const float value14 = *reinterpret_cast<const float*>(arg2 + 0x2c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value11;
-    *reinterpret_cast<float*>(arg1 + 0x24) = value12;
-    *reinterpret_cast<float*>(arg1 + 0x28) = value13;
-    *reinterpret_cast<float*>(arg1 + 0x2c) = value14;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arg2 + 0x30);
-    const float value20 = *reinterpret_cast<const float*>(arg2 + 0x34);
-    const float value21 = *reinterpret_cast<const float*>(arg2 + 0x38);
-    const float value22 = *reinterpret_cast<const float*>(arg2 + 0x3c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = value19;
-    *reinterpret_cast<float*>(arg1 + 0x34) = value20;
-    *reinterpret_cast<float*>(arg1 + 0x38) = value21;
-    *reinterpret_cast<float*>(arg1 + 0x3c) = value22;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x40) = value27;
-    const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arg2 + 0x44);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x44) = value29;
-    const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arg2 + 0x48);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x48) = value31;
-    const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4c) = value33;
-    const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arg2 + 0x50);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = value35;
-    const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arg2 + 0x54);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x54) = value37;
-    const uint32_t value39 = *reinterpret_cast<const uint32_t*>(arg2 + 0x60);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x60) = value39;
-    return arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arOtherPair);
+    *reinterpret_cast<uint32_t*>(self) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x10);
+    const float value4 = *reinterpret_cast<const float*>(arOtherPair + 0x1c);
+    const float value5 = *reinterpret_cast<const float*>(arOtherPair + 0x18);
+    const float value6 = *reinterpret_cast<const float*>(arOtherPair + 0x14);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = value3;
+    *reinterpret_cast<float*>(self + 0x14) = value6;
+    *reinterpret_cast<float*>(self + 0x18) = value5;
+    *reinterpret_cast<float*>(self + 0x1c) = value4;
+    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x20);
+    const float value12 = *reinterpret_cast<const float*>(arOtherPair + 0x24);
+    const float value13 = *reinterpret_cast<const float*>(arOtherPair + 0x28);
+    const float value14 = *reinterpret_cast<const float*>(arOtherPair + 0x2c);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value11;
+    *reinterpret_cast<float*>(self + 0x24) = value12;
+    *reinterpret_cast<float*>(self + 0x28) = value13;
+    *reinterpret_cast<float*>(self + 0x2c) = value14;
+    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x30);
+    const float value20 = *reinterpret_cast<const float*>(arOtherPair + 0x34);
+    const float value21 = *reinterpret_cast<const float*>(arOtherPair + 0x38);
+    const float value22 = *reinterpret_cast<const float*>(arOtherPair + 0x3c);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = value19;
+    *reinterpret_cast<float*>(self + 0x34) = value20;
+    *reinterpret_cast<float*>(self + 0x38) = value21;
+    *reinterpret_cast<float*>(self + 0x3c) = value22;
+    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x40);
+    *reinterpret_cast<uint32_t*>(self + 0x40) = value27;
+    const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x44);
+    *reinterpret_cast<uint32_t*>(self + 0x44) = value29;
+    const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x48);
+    *reinterpret_cast<uint32_t*>(self + 0x48) = value31;
+    const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x4c);
+    *reinterpret_cast<uint32_t*>(self + 0x4c) = value33;
+    const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x50);
+    *reinterpret_cast<uint32_t*>(self + 0x50) = value35;
+    const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x54);
+    *reinterpret_cast<uint32_t*>(self + 0x54) = value37;
+    const uint32_t value39 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x60);
+    *reinterpret_cast<uint32_t*>(self + 0x60) = value39;
+    return self;
 }
 }   // namespace ns_BSTTuple_CombatMathUtilities_Box_float_operator_assign
 
@@ -1878,27 +1878,27 @@ void* Allocate144ByteEntries(void*, uint32_t count)
 
 // @f4 0x1401bad90
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager {
-void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(uint32_t *argument1,uint64_t argument2,uint32_t *argument3,uint32_t *argument4)
+void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
 
 {
 
-  if (argument1 != (uint32_t *)0x0) {
+  if (apEntry != (uint32_t *)0x0) {
 
-    *argument1 = *argument3;
+    *apEntry = *aKey;
 
-    argument1[1] = *argument4;
+    apEntry[1] = *aValue;
 
-    argument1[2] = argument4[1];
+    apEntry[2] = aValue[1];
 
-    argument1[3] = argument4[2];
+    apEntry[3] = aValue[2];
 
-    argument1[4] = argument4[3];
+    apEntry[4] = aValue[3];
 
-    argument1[5] = argument4[4];
+    apEntry[5] = aValue[4];
 
-    argument1[6] = argument4[5];
+    apEntry[6] = aValue[5];
 
-    *(uint64_t *)(argument1 + 8) = argument2;
+    *(uint64_t *)(apEntry + 8) = apNext;
 
   }
 
@@ -1909,36 +1909,36 @@ void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(uint32_t *a
 
 // @f4 0x1401badd0
 namespace ns_BSTScatterTableKernel_ConstructEntry_CombatMathUtilities {
-void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (arg1 == 0) {
+    if (apEntry == 0) {
         return;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg3);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value3;
-    const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(arg4 + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), value5);
-    const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(arg4 + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x30), value7);
-    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(arg4 + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x40), value9);
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg4 + 0x40);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = arg2;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = value11;
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arg4 + 0x44);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x54) = value14;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arg4 + 0x48);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x58) = value16;
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(arg4 + 0x4c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x5c) = value18;
-    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(arg4 + 0x50);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x60) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(arg4 + 0x54);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x64) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(arg4 + 0x60);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x70) = value24;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aKey);
+    *reinterpret_cast<uint32_t*>(apEntry) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(aValue);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x10) = value3;
+    const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x10));
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x20), value5);
+    const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x20));
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x30), value7);
+    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(aValue + 0x30));
+    _mm_store_ps(reinterpret_cast<float*>(apEntry + 0x40), value9);
+    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(aValue + 0x40);
+    *reinterpret_cast<uint64_t*>(apEntry + 0x80) = apNext;
+    *reinterpret_cast<uint32_t*>(apEntry + 0x50) = value11;
+    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(aValue + 0x44);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x54) = value14;
+    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(aValue + 0x48);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x58) = value16;
+    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(aValue + 0x4c);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x5c) = value18;
+    const uint32_t value20 = *reinterpret_cast<const uint32_t*>(aValue + 0x50);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x60) = value20;
+    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(aValue + 0x54);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x64) = value22;
+    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(aValue + 0x60);
+    *reinterpret_cast<uint32_t*>(apEntry + 0x70) = value24;
     return;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_CombatMathUtilities
@@ -2237,23 +2237,23 @@ Entry* BSTScatterTableKernel_GetOccupied_CombatMathUtilities(Entry* a_begin, Ent
 
 // @f4 0x1401bb150
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager(void* a1, uint64_t a2, uint32_t a3)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager(void* self, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(a1) + 4);
-    uint64_t masked = static_cast<uint64_t>(val - 1) & a3;
+    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 4);
+    uint64_t masked = static_cast<uint64_t>(val - 1) & auiHashValue;
     uint64_t offset = masked + (masked * 4);
-    return a2 + (offset * 8);
+    return apTable + (offset * 8);
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager
 
 // @f4 0x1401bb170
 namespace ns_BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager_2(void* a1, uint64_t a2, uint32_t a3)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager_2(void* self, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(a1) + 4);
-    uint64_t masked = static_cast<uint64_t>(val - 1) & a3;
+    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 4);
+    uint64_t masked = static_cast<uint64_t>(val - 1) & auiHashValue;
     uint64_t offset = masked + (masked * 4);
-    return a2 + (offset * 8);
+    return apTable + (offset * 8);
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSObjectVisibilityManager_2
 

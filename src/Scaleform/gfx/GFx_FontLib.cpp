@@ -9,12 +9,12 @@ namespace ns_Scaleform_HashSetBase_Add_HashNode_AllocatorGH {
 extern uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_HashSetBase_Add_HashNode_AllocatorGH(uint64_t argument1,uint64_t argument2,uint64_t *argument3)
+void Scaleform_HashSetBase_Add_HashNode_AllocatorGH(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t value1;
+  uint64_t bernsteinHashFunctionCIS;
 
-  value1 = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*argument3 & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*argument3 & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(value1));
+  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
   return;
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_HashNode_AllocatorGH
@@ -1398,17 +1398,17 @@ extern void Scaleform_GFx_Resource_AddRef(uint64_t);
 extern void Scaleform_GFx_Resource_Release(uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_FontLib_AddFontsFrom(int64_t argument1,int64_t argument2,char argument3)
+void Scaleform_GFx_FontLib_AddFontsFrom(int64_t self,int64_t md,char pin)
 {
   int64_t value1;
   int64_t *value2;
 
-  if ((*(int64_t *)(argument1 + 0x18) != 0) && (argument2 != 0)) {
-    value1 = *(int64_t *)(*(int64_t *)(argument2 + 0x38) + 0x18);
+  if ((*(int64_t *)(self + 0x18) != 0) && (md != 0)) {
+    value1 = *(int64_t *)(*(int64_t *)(md + 0x38) + 0x18);
     if (value1 != 0) {
       Scaleform_GFx_Resource_AddRef((uint64_t)(value1));
     }
-    value2 = *(int64_t **)(argument1 + 0x18);
+    value2 = *(int64_t **)(self + 0x18);
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef((uint64_t)(value2), (uint64_t)(value2), (uint64_t)(value2[1] + 1));
     value2 = (int64_t *)(*value2 + (value2[1] + -1) * 8);
     if (value2 != (int64_t *)0x0) {
@@ -1420,8 +1420,8 @@ void Scaleform_GFx_FontLib_AddFontsFrom(int64_t argument1,int64_t argument2,char
     if (value1 != 0) {
       Scaleform_GFx_Resource_Release((uint64_t)(value1));
     }
-    if ((argument3 != '\0') && (value2 = *(int64_t **)(argument2 + 0x10), value2 != (int64_t *)0x0)) {
-      ((Callback2V)(*(uint64_t *)(*value2 + 0x10)))((uint64_t)(value2), (uint64_t)(argument2));
+    if ((pin != '\0') && (value2 = *(int64_t **)(md + 0x10), value2 != (int64_t *)0x0)) {
+      ((Callback2V)(*(uint64_t *)(*value2 + 0x10)))((uint64_t)(value2), (uint64_t)(md));
     }
   }
   return;
@@ -1933,7 +1933,7 @@ struct Vol_0_uint64_t
     uint64_t volatile f;
 };
 
-void Scaleform_GFx_StateBag_SetDefaultFontLibName(uint8_t* self, uint8_t* a1)
+void Scaleform_GFx_StateBag_SetDefaultFontLibName(uint8_t* self, uint8_t* defaultFontLib)
 {
     uint64_t v0;
     uint64_t t0;
@@ -1950,7 +1950,7 @@ void Scaleform_GFx_StateBag_SetDefaultFontLibName(uint8_t* self, uint8_t* a1)
         *(uint64_t*)((uint8_t*)(uint8_t*)r2) = (uint64_t)Scaleform_GFx_DefaultFontLibNameState_vftable;
         *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x10) = 0x15;
         Scaleform_StringLH_ctor_SF_String((uint8_t*)(r2 + (uint64_t)0x18));
-        Scaleform_String_operator_assign_char((uint8_t*)(r2 + (uint64_t)0x18), a1);
+        Scaleform_String_operator_assign_char((uint8_t*)(r2 + (uint64_t)0x18), defaultFontLib);
         v0 = r2;
     } else {
         v0 = 0;

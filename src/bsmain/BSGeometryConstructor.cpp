@@ -27,16 +27,16 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 
-uint64_t BSGeometryConstructor_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t BSGeometryConstructor_ctor(uint64_t self, uint64_t apParent)
 {
     BSNiTriShapeConstructor_ctor();
-    BSNiLinesConstructor_ctor(arg1 + 0x28, arg2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = arg2;
-    if (arg2 == 0) {
-        return arg1;
+    BSNiLinesConstructor_ctor(self + 0x28, apParent);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = apParent;
+    if (apParent == 0) {
+        return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2)->value);
-    return arg1;
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apParent)->value);
+    return self;
 }
 }   // namespace ns_BSGeometryConstructor_ctor
 
@@ -82,7 +82,7 @@ uint64_t BSShapeConstructor_dtor(uint64_t);
 
 extern unsigned char BSSphereConstructor_vftable[];
 
-uint64_t BSGeometryConstructor_AddSphere(uint64_t arg1, float arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+uint64_t BSGeometryConstructor_AddSphere(uint64_t self, float afRadius, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation, uint64_t auiIterations)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -90,10 +90,10 @@ uint64_t BSGeometryConstructor_AddSphere(uint64_t arg1, float arg2, uint64_t arg
         uint32_t value3;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg2;
+    localState1.value2 = afRadius;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSSphereConstructor_vftable);
-    localState1.value3 = static_cast<uint32_t>(arg6);
-    BSGeometryConstructor_AddShape(arg1, reinterpret_cast<uintptr_t>(&localState1), arg3, arg4, arg5);
+    localState1.value3 = static_cast<uint32_t>(auiIterations);
+    BSGeometryConstructor_AddShape(self, reinterpret_cast<uintptr_t>(&localState1), arCenter, arColor, arOrientation);
     const uint64_t callResult2 = BSShapeConstructor_dtor(reinterpret_cast<uintptr_t>(&localState1));
     return callResult2;
 }
@@ -106,7 +106,7 @@ uint64_t BSShapeConstructor_dtor(uint64_t);
 
 extern unsigned char BSSphereConstructor_vftable[];
 
-uint64_t BSGeometryConstructor_AddWireSphere(uint64_t arg1, float arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+uint64_t BSGeometryConstructor_AddWireSphere(uint64_t self, float afRadius, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation, uint64_t auiIterations)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -114,10 +114,10 @@ uint64_t BSGeometryConstructor_AddWireSphere(uint64_t arg1, float arg2, uint64_t
         uint32_t value3;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg2;
+    localState1.value2 = afRadius;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSSphereConstructor_vftable);
-    localState1.value3 = static_cast<uint32_t>(arg6);
-    BSGeometryConstructor_AddWireShape(arg1, reinterpret_cast<uintptr_t>(&localState1), arg3, arg4, arg5);
+    localState1.value3 = static_cast<uint32_t>(auiIterations);
+    BSGeometryConstructor_AddWireShape(self, reinterpret_cast<uintptr_t>(&localState1), arCenter, arColor, arOrientation);
     const uint64_t callResult2 = BSShapeConstructor_dtor(reinterpret_cast<uintptr_t>(&localState1));
     return callResult2;
 }
@@ -159,7 +159,7 @@ uint64_t BSShapeConstructor_dtor(uint64_t);
 
 extern unsigned char BSCylinderConstructor_vftable[];
 
-uint64_t BSGeometryConstructor_AddTube(uint64_t arg1, float arg2, float arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+uint64_t BSGeometryConstructor_AddTube(uint64_t self, float afRadius, float afHeight, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -170,13 +170,13 @@ uint64_t BSGeometryConstructor_AddTube(uint64_t arg1, float arg2, float arg3, ui
         uint8_t value6;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg2;
-    localState1.value3 = arg2;
-    localState1.value4 = arg3;
+    localState1.value2 = afRadius;
+    localState1.value3 = afRadius;
+    localState1.value4 = afHeight;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSCylinderConstructor_vftable);
     localState1.value5 = 0x24;
     localState1.value6 = 1;
-    BSGeometryConstructor_AddShape(arg1, reinterpret_cast<uintptr_t>(&localState1), arg4, arg5, arg6);
+    BSGeometryConstructor_AddShape(self, reinterpret_cast<uintptr_t>(&localState1), arCenter, arColor, arOrientation);
     const uint64_t callResult2 = BSShapeConstructor_dtor(reinterpret_cast<uintptr_t>(&localState1));
     return callResult2;
 }
@@ -189,7 +189,7 @@ uint64_t BSShapeConstructor_dtor(uint64_t);
 
 extern unsigned char BSCylinderConstructor_vftable[];
 
-uint64_t BSGeometryConstructor_AddCone(uint64_t arg1, float arg2, float arg3, float arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7)
+uint64_t BSGeometryConstructor_AddCone(uint64_t self, float afTopRadius, float afBottomRadius, float afHeight, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -200,13 +200,13 @@ uint64_t BSGeometryConstructor_AddCone(uint64_t arg1, float arg2, float arg3, fl
         uint8_t value6;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg2;
-    localState1.value3 = arg3;
-    localState1.value4 = arg4;
+    localState1.value2 = afTopRadius;
+    localState1.value3 = afBottomRadius;
+    localState1.value4 = afHeight;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSCylinderConstructor_vftable);
     localState1.value5 = 0x24;
     localState1.value6 = 0;
-    BSGeometryConstructor_AddShape(arg1, reinterpret_cast<uintptr_t>(&localState1), arg5, arg6, arg7);
+    BSGeometryConstructor_AddShape(self, reinterpret_cast<uintptr_t>(&localState1), arCenter, arColor, arOrientation);
     const uint64_t callResult2 = BSShapeConstructor_dtor(reinterpret_cast<uintptr_t>(&localState1));
     return callResult2;
 }
@@ -293,7 +293,7 @@ struct BSCapsuleConstructor {
     uint32_t unk10;
 };
 
-extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self, float a, float b, void* p1, void* p2, void* p3, void* p4)
+extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self, float a, float b, void* arCenter, void* arColor, void* arOrientation, void* p4)
 {
     struct {
         void* vtable;
@@ -305,7 +305,7 @@ extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self,
     desc.f08 = a;
     desc.f0c = b;
     desc.unk10 = 0x14;
-    BSGeometryConstructor_AddWireShape(self, &desc, p1, p2, p3);
+    BSGeometryConstructor_AddWireShape(self, &desc, arCenter, arColor, arOrientation);
     BSShapeConstructor_dtor(&desc);
 }
 }   // namespace ns_BSGeometryConstructor_AddWireCapsule_NiMatrix3
@@ -365,10 +365,10 @@ public:
 extern void BSGeometryConstructor_AddWireShape(void* self, BSBoxConstructor* box, void* a3, void* a4, void* a5);
 extern void BSShapeConstructor_dtor(BSBoxConstructor* box);
 
-void BSGeometryConstructor_AddWireBox(void* self, const float* size, void* a3, void* a4, void* a5)
+void BSGeometryConstructor_AddWireBox(void* self, const float* size, void* arCenter, void* arColor, void* arOrientation)
 {
     BSBoxConstructor box(size[0], size[1], size[2]);
-    BSGeometryConstructor_AddWireShape(self, &box, a3, a4, a5);
+    BSGeometryConstructor_AddWireShape(self, &box, arCenter, arColor, arOrientation);
     BSShapeConstructor_dtor(&box);
 }
 }   // namespace ns_BSGeometryConstructor_AddWireBox
@@ -456,10 +456,10 @@ struct Builder {
 
 void BSGeometryConstructor_AddShape(Builder* self, BSShapeConstructor* shape, const Point3* from, void* arg5, void* arg6) throw();
 
-void BSGeometryConstructor_AddArrow(Builder* self, const Point3* from, const Point3* to, float width, void* arg5, void* arg6)
+void BSGeometryConstructor_AddArrow(Builder* self, const Point3* from, const Point3* to, float width, void* arColor, void* arOrientation)
 {
     BSArrowConstructor arrow(width, Point3(*from, *to));
-    BSGeometryConstructor_AddShape(self, &arrow, from, arg5, arg6);
+    BSGeometryConstructor_AddShape(self, &arrow, from, arColor, arOrientation);
 }
 }   // namespace ns_BSGeometryConstructor_AddArrow
 
@@ -514,7 +514,7 @@ uint64_t BSShapeConstructor_dtor(uint64_t);
 
 extern unsigned char BSCircleConstructor_vftable[];
 
-uint64_t BSGeometryConstructor_AddCircle(uint64_t arg1, float arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t BSGeometryConstructor_AddCircle(uint64_t self, float afRadius, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -522,10 +522,10 @@ uint64_t BSGeometryConstructor_AddCircle(uint64_t arg1, float arg2, uint64_t arg
         uint32_t value3;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg2;
+    localState1.value2 = afRadius;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSCircleConstructor_vftable);
     localState1.value3 = 0x24;
-    BSGeometryConstructor_AddWireShape(arg1, reinterpret_cast<uintptr_t>(&localState1), arg3, arg4, arg5);
+    BSGeometryConstructor_AddWireShape(self, reinterpret_cast<uintptr_t>(&localState1), arCenter, arColor, arOrientation);
     const uint64_t callResult2 = BSShapeConstructor_dtor(reinterpret_cast<uintptr_t>(&localState1));
     return callResult2;
 }
@@ -538,7 +538,7 @@ uint64_t BSShapeConstructor_dtor(uint64_t);
 
 extern unsigned char BSRingConstructor_vftable[];
 
-uint64_t BSGeometryConstructor_AddRing(uint64_t arg1, float arg2, float arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+uint64_t BSGeometryConstructor_AddRing(uint64_t self, float afInnerRadius, float afOuterRadius, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -547,11 +547,11 @@ uint64_t BSGeometryConstructor_AddRing(uint64_t arg1, float arg2, float arg3, ui
         uint32_t value4;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg3;
-    localState1.value3 = arg2;
+    localState1.value2 = afOuterRadius;
+    localState1.value3 = afInnerRadius;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSRingConstructor_vftable);
     localState1.value4 = 0x24;
-    BSGeometryConstructor_AddShape(arg1, reinterpret_cast<uintptr_t>(&localState1), arg4, arg5, arg6);
+    BSGeometryConstructor_AddShape(self, reinterpret_cast<uintptr_t>(&localState1), arCenter, arColor, arOrientation);
     const uint64_t callResult2 = BSShapeConstructor_dtor(reinterpret_cast<uintptr_t>(&localState1));
     return callResult2;
 }
@@ -564,7 +564,7 @@ uint64_t BSShapeConstructor_dtor(uint64_t);
 
 extern unsigned char BSFlatQuadConstructor_vftable[];
 
-uint64_t BSGeometryConstructor_AddQuad_float(uint64_t arg1, float arg2, float arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+uint64_t BSGeometryConstructor_AddQuad_float(uint64_t self, float afLength, float afWidth, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -572,10 +572,10 @@ uint64_t BSGeometryConstructor_AddQuad_float(uint64_t arg1, float arg2, float ar
         float value3;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg2;
-    localState1.value3 = arg3;
+    localState1.value2 = afLength;
+    localState1.value3 = afWidth;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSFlatQuadConstructor_vftable);
-    BSGeometryConstructor_AddShape(arg1, reinterpret_cast<uintptr_t>(&localState1), arg4, arg5, arg6);
+    BSGeometryConstructor_AddShape(self, reinterpret_cast<uintptr_t>(&localState1), arCenter, arColor, arOrientation);
     const uint64_t callResult2 = BSShapeConstructor_dtor(reinterpret_cast<uintptr_t>(&localState1));
     return callResult2;
 }
@@ -597,14 +597,14 @@ extern "C" void BSGeometryConstructor_AddShape(void* ctx, BSDiskConstructor* obj
 extern "C" void BSShapeConstructor_dtor(BSDiskConstructor* obj);
 
 // src: reasoned name — builds a disk-construction request and hands it to the pipeline.
-void BSGeometryConstructor_AddDisk(void* ctx, float x, float y, float z, uint64_t arg5, uint64_t arg6, uint64_t arg7)
+void BSGeometryConstructor_AddDisk(void* ctx, float x, float y, float z, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation)
 {
     BSDiskConstructor obj;
     obj.x = x;
     obj.y = y;
     obj.z = z;
     obj.count = 0x24;
-    BSGeometryConstructor_AddShape(ctx, &obj, arg5, arg6, arg7);
+    BSGeometryConstructor_AddShape(ctx, &obj, arCenter, arColor, arOrientation);
     BSShapeConstructor_dtor(&obj);
 }
 }   // namespace ns_BSGeometryConstructor_AddDisk_2
@@ -988,24 +988,24 @@ extern "C" void BSGeometryConstructor_SetParentNode(Cls* self, RefCounted* value
 namespace ns_BSGeometryConstructor_FillColorArray {
 void BSTArray_NiColorA_BSScrapArrayAllocator_SetSize(uint64_t, uint32_t);
 
-void BSGeometryConstructor_FillColorArray(uint64_t argument1,int64_t argument2,uint32_t argument3,uint32_t *argument4)
+void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uint32_t auiColorCount,uint32_t *arColor)
 
 {
   uint32_t *destination1;
   uint64_t value2;
-  int64_t value3;
+  int64_t index;
 
-  BSTArray_NiColorA_BSScrapArrayAllocator_SetSize((uint64_t)(argument2),(uint32_t)(argument3));
-  if (argument3 != 0) {
-    value3 = 0;
-    value2 = (uint64_t)argument3;
+  BSTArray_NiColorA_BSScrapArrayAllocator_SetSize((uint64_t)(arColorArray),(uint32_t)(auiColorCount));
+  if (auiColorCount != 0) {
+    index = 0;
+    value2 = (uint64_t)auiColorCount;
     do {
-      destination1 = (uint32_t *)(*(int64_t *)(argument2 + 8) + value3);
-      value3 = value3 + 0x10;
-      *destination1 = *argument4;
-      destination1[1] = argument4[1];
-      destination1[2] = argument4[2];
-      destination1[3] = argument4[3];
+      destination1 = (uint32_t *)(*(int64_t *)(arColorArray + 8) + index);
+      index = index + 0x10;
+      *destination1 = *arColor;
+      destination1[1] = arColor[1];
+      destination1[2] = arColor[2];
+      destination1[3] = arColor[3];
       value2 = value2 - 1;
     } while (value2 != 0);
   }

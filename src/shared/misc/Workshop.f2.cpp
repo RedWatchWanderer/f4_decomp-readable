@@ -570,24 +570,24 @@ bool CanProduce(TESObjectREFR& reference)
 
     if (!(canProduce && (!requiresPower || IsPowered(reference)))) {
         if (!requiresPower) {
-            goto cannotProduce;
+            return false;
         }
         const ActorValueInfo& powerRequired = *ActorValue::QInstance().powerRequired;
         if (reference.actorValues.GetBaseActorValue(powerRequired) != 0.0f) {
-            goto cannotProduce;
+            return false;
         }
         TESObjectREFR* workshop = reference.extraList->GetLinkedRef(Workshop_WorkshopItemKeyword_pForm, true);
         if (!workshop) {
-            goto cannotProduce;
+            return false;
         }
         const uint8_t kWorkshopExtraData = 0xbf;
         ExtraData* data = reinterpret_cast<ExtraData*>(workshop->GetExtraData(kWorkshopExtraData));
         if (!data || !data->GetPowerGrid(reference) || ItemNeedsRepair(&reference)) {
-            goto cannotProduce;
+            return false;
         }
     }
     if (PowerUtils::ItemInterruptsPower(reference)) {
-        goto cannotProduce;
+        return false;
     }
     if (reference.IsFurniture()) {
         TESFurniture* furniture = reinterpret_cast<TESFurniture*>(reference.GetBaseObject());
@@ -605,7 +605,6 @@ bool CanProduce(TESObjectREFR& reference)
     }
     return canSupplyResources;
 
-cannotProduce:
     return false;
 }
 }

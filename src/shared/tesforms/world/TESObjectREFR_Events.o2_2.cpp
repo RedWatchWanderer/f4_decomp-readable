@@ -13,6 +13,7 @@
 #include "shared/PoolState.h"
 #include "shared/RefObject.h"
 #include "shared/HandleRefObject.h"
+#include "fields/TESHitEvent.h"
 
 // @f4 0x140446e00
 namespace ns_BSTEventSource_TESExitFurnitureEvent_ctor {
@@ -1916,27 +1917,27 @@ struct InterlockedWord4At28 {
     volatile long value;
 };
 
-uint64_t HolotapeChatterEvent_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, float arg5, uint64_t arg6, uint64_t arg7)
+uint64_t HolotapeChatterEvent_ctor(uint64_t self, uint64_t aspRef, uint64_t aspTapeRef, uint64_t apChatter, float afNumericData, uint64_t auiTapeBaseID, uint64_t ausTapeUniqueID)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value101;
-    const uint64_t value221 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(aspRef);
+    *reinterpret_cast<uint64_t*>(self) = value101;
+    const uint64_t value221 = *reinterpret_cast<const uint64_t*>(aspRef);
     if (!(value221 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value221)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1) = value221;
-    BSFixedString_ctor_char((arg1 + 8), arg4);
-    *reinterpret_cast<float*>(arg1 + 0x10) = arg5;
-    const uint64_t value601 = *reinterpret_cast<const uint64_t*>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value601;
-    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg3);
+    *reinterpret_cast<uint64_t*>(self) = value221;
+    BSFixedString_ctor_char((self + 8), apChatter);
+    *reinterpret_cast<float*>(self + 0x10) = afNumericData;
+    const uint64_t value601 = *reinterpret_cast<const uint64_t*>(aspTapeRef);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value601;
+    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(aspTapeRef);
     if (!(value671 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value671)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value671;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = static_cast<uint32_t>(arg6);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x24) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg7)));
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value671;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = static_cast<uint32_t>(auiTapeBaseID);
+    *reinterpret_cast<uint16_t*>(self + 0x24) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausTapeUniqueID)));
+    return self;
 }
 }   // namespace ns_HolotapeChatterEvent_ctor
 
@@ -1945,30 +1946,30 @@ namespace ns_TESHitEvent_ctor_NiPointer {
 void HitData_ctor();
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-int64_t TESHitEvent_ctor(int64_t argument1,int64_t *argument2,int64_t *argument3,uint32_t argument4,
-                      uint32_t argument5,uint64_t argument6)
+int64_t TESHitEvent_ctor(int64_t self,int64_t *aspTarget,int64_t *aspCause,uint32_t auiSourceFormID,
+                      uint32_t auiProjectileFormID,uint64_t arMaterial)
 
 {
   int64_t value1;
 
   HitData_ctor();
-  *(int64_t *)(argument1 + 0xe0) = *argument2;
-  value1 = *argument2;
+  *(int64_t *)&((fields::TESHitEvent *)self)->spTarget_m_pObject = *aspTarget;
+  value1 = *aspTarget;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 0x28)));
   }
-  *(int64_t *)(argument1 + 0xe0) = value1;
-  *(int64_t *)(argument1 + 0xe8) = *argument3;
-  value1 = *argument3;
+  *(int64_t *)&((fields::TESHitEvent *)self)->spTarget_m_pObject = value1;
+  *(int64_t *)&((fields::TESHitEvent *)self)->spCause_m_pObject = *aspCause;
+  value1 = *aspCause;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 0x28)));
   }
-  *(int64_t *)(argument1 + 0xe8) = value1;
-  BSFixedString_ctor_2((uint64_t)(argument1 + 0xf0),(uint64_t)(argument6));
-  *(uint32_t *)(argument1 + 0xfc) = argument5;
-  *(uint32_t *)(argument1 + 0xf8) = argument4;
-  *(uint8_t *)(argument1 + 0x100) = 0;
-  return argument1;
+  *(int64_t *)&((fields::TESHitEvent *)self)->spCause_m_pObject = value1;
+  BSFixedString_ctor_2((uint64_t)(self + 0xf0),(uint64_t)(arMaterial));
+  ((fields::TESHitEvent *)self)->uiProjectileFormID = auiProjectileFormID;
+  ((fields::TESHitEvent *)self)->uiSourceFormID = auiSourceFormID;
+  *(uint8_t *)&((fields::TESHitEvent *)self)->bUsesHitData = 0;
+  return self;
 }
 }   // namespace ns_TESHitEvent_ctor_NiPointer
 

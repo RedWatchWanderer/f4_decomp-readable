@@ -20,6 +20,7 @@
 #include "NiObjectNET.h"
 #include "shared/NiTNewInterface.h"
 #include "shared/NiBoundingVolume.h"
+#include "fields/NiAVObject.h"
 
 // @f4 0x141bdc230
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
@@ -2094,13 +2095,13 @@ unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, Arg4*, unsigned
 
 unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, Arg1* apArg1, Arg2* apArg2, unsigned char auiArg3, Arg4* apArg4, Arg5* apArg5)
 {
-	Type5_100* v0 = apArg1->p100;
-	Type4_100* v1 = apArg2->p100;
-	unsigned char r0 = NiCollisionUtils_BoundingVolumeFindIntersect(&apArg4->k30, apArg1, apArg2, &apArg4->k20, &apArg4->k24, (unsigned char)((unsigned char)auiArg3), &apArg4->k30, &apArg4->k3c);
-	if ((unsigned char)r0)
+	Type5_100* p1002 = apArg1->p100;
+	Type4_100* p1003 = apArg2->p100;
+	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&apArg4->k30, apArg1, apArg2, &apArg4->k20, &apArg4->k24, (unsigned char)((unsigned char)auiArg3), &apArg4->k30, &apArg4->k3c);
+	if ((unsigned char)k3c2)
 	{
 	apArg5->u0 = 1;
-	return NiCollisionData_FindCollisionProcessing(v0, apArg4, v0->u30, v1->u30);
+	return NiCollisionData_FindCollisionProcessing(p1002, apArg4, p1002->u30, p1003->u30);
 
 	}
 	return 0;
@@ -2526,13 +2527,13 @@ unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, Arg4*, unsigned
 
 unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, Arg1* apArg1, Arg2* apArg2, unsigned char auiArg3, Arg4* apArg4, Arg5* apArg5)
 {
-	Type5_100* v0 = apArg1->p100;
-	Type4_100* v1 = apArg2->p100;
-	unsigned char r0 = NiCollisionUtils_BoundingVolumeFindIntersect(&apArg4->k30, apArg1, apArg2, &apArg4->k20, &apArg4->k24, (unsigned char)((unsigned char)auiArg3), &apArg4->k30, &apArg4->k3c);
-	if ((unsigned char)r0)
+	Type5_100* p1002 = apArg1->p100;
+	Type4_100* p1003 = apArg2->p100;
+	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&apArg4->k30, apArg1, apArg2, &apArg4->k20, &apArg4->k24, (unsigned char)((unsigned char)auiArg3), &apArg4->k30, &apArg4->k3c);
+	if ((unsigned char)k3c2)
 	{
 	apArg5->u0 = 1;
-	return NiCollisionData_FindCollisionProcessing(v0, apArg4, v0->u30, v1->u30);
+	return NiCollisionData_FindCollisionProcessing(p1002, apArg4, p1002->u30, p1003->u30);
 
 	}
 	return 0;
@@ -2636,7 +2637,7 @@ void NiCollisionData_CreateWorldVertices(uint64_t);
 void NiCollisionData_UpdateWorldVertices(uint64_t);
 void NiCollisionData_CreateOBB(uint8_t*, int32_t);
 
-bool NiCollisionTraversals_Test_OBBvsTRI(float a0, uint8_t* a1, uint8_t* a2, uint8_t* a3, uint8_t* a4)
+bool NiCollisionTraversals_Test_OBBvsTRI(float fDeltaTime, uint8_t* pkObj1, uint8_t* pkObj2, uint8_t* kRecord0, uint8_t* kRecord1)
 {
     uint64_t t0;
     uint64_t t1;
@@ -2644,9 +2645,9 @@ bool NiCollisionTraversals_Test_OBBvsTRI(float a0, uint8_t* a1, uint8_t* a2, uin
     uint32_t t3;
     uint64_t t4;
     uint64_t t5;
-    bool r6;
-    t0 = *(uint64_t*)(a1 + 0x100);
-    t1 = *(uint64_t*)(a2 + 0x100);
+    bool testOBBCollisions;
+    t0 = *(uint64_t *)&((fields::NiAVObject *)pkObj1)->m_spCollisionObject_m_pObject;
+    t1 = *(uint64_t *)&((fields::NiAVObject *)pkObj2)->m_spCollisionObject_m_pObject;
     if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x60) == (uint64_t)0)) {
         NiCollisionData_CreateWorldVertices(t0);
     }
@@ -2655,14 +2656,14 @@ bool NiCollisionTraversals_Test_OBBvsTRI(float a0, uint8_t* a1, uint8_t* a2, uin
     }
     NiCollisionData_UpdateWorldVertices(t0);
     NiCollisionData_UpdateWorldVertices(t1);
-    NiCollisionData_CreateOBB((uint8_t*)t0, (int32_t)*(uint32_t*)(a3 + 0x1c));
-    NiCollisionData_CreateOBB((uint8_t*)t1, (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)a4 + 0x1c));
-    t2 = *(uint32_t*)((uint8_t*)(uint8_t*)a4 + 0x18);
-    t3 = *(uint32_t*)(a3 + 0x18);
-    t4 = *(uint64_t*)((uint8_t*)(uint8_t*)a4 + 0x10);
-    t5 = *(uint64_t*)(a3 + 0x10);
-    r6 = NiCollisionData_TestOBBCollisions((uint8_t*)t0, a0, (uint8_t*)t1, (uint8_t*)t5, (uint8_t*)t4, (int32_t)t3, (int32_t)t2);
-    return r6;
+    NiCollisionData_CreateOBB((uint8_t*)t0, (int32_t)*(uint32_t*)(kRecord0 + 0x1c));
+    NiCollisionData_CreateOBB((uint8_t*)t1, (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x1c));
+    t2 = *(uint32_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x18);
+    t3 = *(uint32_t*)(kRecord0 + 0x18);
+    t4 = *(uint64_t*)((uint8_t*)(uint8_t*)kRecord1 + 0x10);
+    t5 = *(uint64_t*)(kRecord0 + 0x10);
+    testOBBCollisions = NiCollisionData_TestOBBCollisions((uint8_t*)t0, fDeltaTime, (uint8_t*)t1, (uint8_t*)t5, (uint8_t*)t4, (int32_t)t3, (int32_t)t2);
+    return testOBBCollisions;
 }
 }   // namespace ns_NiCollisionTraversals_Test_OBBvsTRI
 
@@ -2753,18 +2754,18 @@ void NiCollisionUtils_TriTriTestIntersect(float, Arg1*, Arg2*, unsigned __int64)
 
 void NiCollisionTraversals_Test_TRIvsTRI(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned __int64 auiArg3)
 {
-	Type1_100* v0 = (Type1_100*)apArg1->p100;
-	Type3_100* v1 = (Type3_100*)apArg2->p100;
+	Type1_100* p1002 = (Type1_100*)apArg1->p100;
+	Type3_100* p1003 = (Type3_100*)apArg2->p100;
 	if (!apArg1->p100->u60)
 	{
-	NiCollisionData_CreateWorldVertices(v0);
+	NiCollisionData_CreateWorldVertices(p1002);
 	}
-	if (!v1->u60)
+	if (!p1003->u60)
 	{
-	NiCollisionData_CreateWorldVertices(v1);
+	NiCollisionData_CreateWorldVertices(p1003);
 	}
-	NiCollisionData_UpdateWorldVertices(v0);
-	NiCollisionData_UpdateWorldVertices(v1);
+	NiCollisionData_UpdateWorldVertices(p1002);
+	NiCollisionData_UpdateWorldVertices(p1003);
 	NiCollisionUtils_TriTriTestIntersect(afArg0, apArg1, apArg2, auiArg3);
 }
 }   // namespace ns_NiCollisionTraversals_Test_TRIvsTRI

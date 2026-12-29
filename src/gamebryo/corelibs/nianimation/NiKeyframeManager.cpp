@@ -23,21 +23,21 @@ struct InterlockedWord4At8 {
 };
 uint64_t NiTStringTemplateMap_SetAt_NiPointer(uint64_t, uint64_t, uint64_t);
 
-uint64_t NiKeyframeManager_LinkObject(uint64_t arg1, uint64_t arg2)
+uint64_t NiKeyframeManager_LinkObject(uint64_t self, uint64_t kStream)
 {
     uint64_t outputValue1;
     NiTimeController_LinkObject();
-    const uint64_t callResult241 = NiStream_GetNumberOfLinkIDs(arg2);
+    const uint64_t callResult241 = NiStream_GetNumberOfLinkIDs(kStream);
     if (static_cast<uint32_t>(callResult241) == 0) {
         return callResult241;
     } else {
         uint64_t loopValue1 = static_cast<uint64_t>(static_cast<uint32_t>(callResult241));
         for (;;) {
-            const uint64_t callResult431 = NiStream_GetObjectFromLinkID(arg2);
+            const uint64_t callResult431 = NiStream_GetObjectFromLinkID(kStream);
             outputValue1 = callResult431;
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult431 + 0x10);
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult431)->value);
-            const uint64_t callResult701 = NiTStringTemplateMap_SetAt_NiPointer(arg1 + 0x48, value531, reinterpret_cast<uintptr_t>(&outputValue1));
+            const uint64_t callResult701 = NiTStringTemplateMap_SetAt_NiPointer(self + 0x48, value531, reinterpret_cast<uintptr_t>(&outputValue1));
             loopValue1 = (loopValue1 - 1);
             if (loopValue1 != 0) {
                 continue;
@@ -92,20 +92,20 @@ extern unsigned char NiKeyframeManager_vftable[];
 extern unsigned char NiTMapBase_vftable_NiPointer[];
 extern unsigned char NiTStringPointerMap_NiPointer_NiSequence_vftable[];
 
-uint64_t NiKeyframeManager_ctor(uint64_t arg1)
+uint64_t NiKeyframeManager_ctor(uint64_t self)
 {
     NiTimeController_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiKeyframeManager_vftable);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = 0x25;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x60) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiPointer);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiKeyframeManager_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x50) = 0x25;
+    *reinterpret_cast<uint32_t*>(self + 0x60) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x48) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiPointer);
     const uint64_t callResult2 = NiMalloc_uint64(0x128);
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x50);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = callResult2;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x50);
+    *reinterpret_cast<uint64_t*>(self + 0x58) = callResult2;
     memset_2(callResult2, 0, (static_cast<uint64_t>(value7) << 3));
-    *reinterpret_cast<uint8_t*>(arg1 + 0x68) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = reinterpret_cast<uintptr_t>(NiTStringPointerMap_NiPointer_NiSequence_vftable);
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0x68) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x48) = reinterpret_cast<uintptr_t>(NiTStringPointerMap_NiPointer_NiSequence_vftable);
+    return self;
 }
 }   // namespace ns_NiKeyframeManager_ctor
 
@@ -398,11 +398,11 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiTMapBase_vftable_NiPointer[];
 
-uint64_t NiTMapBase_dtor_NiPointer(uint64_t arg1)
+uint64_t NiTMapBase_dtor_NiPointer(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiPointer);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiPointer);
     NiTMapBase_RemoveAll_NiPointer();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     return NiFree_NiMemoryDefines(value3);
 }
 }   // namespace ns_NiTMapBase_dtor_NiPointer

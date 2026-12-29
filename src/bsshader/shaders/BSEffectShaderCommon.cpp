@@ -28,10 +28,10 @@ extern uint8_t str_EyeCenterRight[];
 extern uint8_t str_OcclusionWorldViewProj[];
 extern uint8_t str_Add_your_constant_to_BSXShaderVertexCons[];
 
-uint8_t * BSEffectShaderVertexConstants_GetString(uint32_t argument1)
+uint8_t * BSEffectShaderVertexConstants_GetString(uint32_t auiIndex)
 
 {
-  switch(argument1) {
+  switch(auiIndex) {
   case 0:
     return str_WorldViewProj;
   case 1:

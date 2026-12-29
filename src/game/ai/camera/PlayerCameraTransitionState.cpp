@@ -107,15 +107,15 @@ extern uint32_t NiQuaternion_IDENTITY_m_fX;
 extern uint32_t NiQuaternion_IDENTITY_m_fY;
 extern uint32_t NiQuaternion_IDENTITY_m_fZ;
 
-uint64_t PlayerCameraTransitionState_GetRotation(uint64_t arg1, uint64_t arg2)
+uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotation)
 {
     uint64_t outputValue1;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     outputValue1 = 0;
     const uint64_t callResult271 = TESCamera_GetCameraRoot(value61, reinterpret_cast<uintptr_t>(&outputValue1));
     if (!(static_cast<uint8_t>(callResult271) == 0)) {
         const uint64_t value361 = outputValue1;
-        const uint64_t callResult481 = NiQuaternion_FromRotation(arg2, (value361 + 0x70));
+        const uint64_t callResult481 = NiQuaternion_FromRotation(arRotation, (value361 + 0x70));
         const uint64_t value901 = outputValue1;
         if (!(value901 == 0)) {
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));
@@ -131,13 +131,13 @@ uint64_t PlayerCameraTransitionState_GetRotation(uint64_t arg1, uint64_t arg2)
         }
     } else {
         const uint32_t value551 = NiQuaternion_IDENTITY;
-        *reinterpret_cast<uint32_t*>(arg2) = value551;
+        *reinterpret_cast<uint32_t*>(arRotation) = value551;
         const uint32_t value631 = NiQuaternion_IDENTITY_m_fX;
-        *reinterpret_cast<uint32_t*>(arg2 + 0x4) = value631;
+        *reinterpret_cast<uint32_t*>(arRotation + 0x4) = value631;
         const uint32_t value721 = NiQuaternion_IDENTITY_m_fY;
-        *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value721;
+        *reinterpret_cast<uint32_t*>(arRotation + 0x8) = value721;
         const uint32_t value811 = NiQuaternion_IDENTITY_m_fZ;
-        *reinterpret_cast<uint32_t*>(arg2 + 0xc) = value811;
+        *reinterpret_cast<uint32_t*>(arRotation + 0xc) = value811;
         const uint64_t value901 = outputValue1;
         if (!(value901 == 0)) {
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));

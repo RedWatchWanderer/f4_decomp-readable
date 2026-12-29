@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "fields/HorseCameraState.h"
 
 // @f4 0x141247800
 namespace ns_HorseCameraState_HandleEvent {
@@ -64,8 +65,8 @@ void HorseCameraState::HandleEvent(const ButtonEvent* apEvent)
         uint64_t* eventName = ((IDEvent*)apEvent)->GetName();
         if (*eventName == *(uint64_t*)UserEvents_QTogglePOV_TogglePOVStr)
         {
-            if (*(float*)((uint8_t*)apEvent + 0x38) == 0.0f &&
-                *(float*)((uint8_t*)apEvent + 0x3c) >= 0.0f)
+            if (((fields::HorseCameraState *)apEvent)->AnimationRotation_m_fW == 0.0f &&
+                ((fields::HorseCameraState *)apEvent)->AnimationRotation_m_fX >= 0.0f)
             {
                 *(uint64_t*)((uint8_t*)this + 0xc0) = NiPoint2_ZERO;
                 *(uint32_t*)((uint8_t*)apEvent + 0x24) = 2;

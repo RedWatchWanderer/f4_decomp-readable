@@ -132,20 +132,20 @@ extern "C" void EffectItemData_SaveGame(Src* src, Dst* dst)
     *reinterpret_cast<float*>(dst->data + dst->size) = f;
     dst->size = idx;
 
-    uint32_t v1 = src->u08;
+    uint32_t u082 = src->u08;
     idx += 4;
     if (idx > dst->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v1;
+    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u082;
     dst->size = idx;
 
-    uint32_t v2 = src->u04;
+    uint32_t u042 = src->u04;
     idx += 4;
     if (idx > dst->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v2;
+    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u042;
     dst->size = idx;
 }
 }   // namespace ns_EffectItemData_SaveGame
@@ -378,15 +378,15 @@ struct B {
     unsigned int flags;
 };
 
-void EffectItem_InitItem(char* a1, B* a2)
+void EffectItem_InitItem(char* self, B* apForm)
 {
-    unsigned int f = a2->flags;
+    unsigned int f = apForm->flags;
     unsigned char bit = (unsigned char)(f >> 3);
     if (bit & 1)
         return;
-    char* p = a1 + 0x20;
+    char* p = self + 0x20;
     if (p)
-        TESCondition_InitItem(p, a2);
+        TESCondition_InitItem(p, apForm);
 }
 }   // namespace ns_EffectItem_InitItem
 

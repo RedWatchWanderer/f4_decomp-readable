@@ -223,11 +223,11 @@ struct Self
 
 // Builds the point and applies it.
 // src: reasoned name
-void Scaleform_Render_StrokerAA_AddVertex(Self* self, float a2, float a3)
+void Scaleform_Render_StrokerAA_AddVertex(Self* self, float x, float y)
 {
     float point[3];
-    point[0] = a2;
-    point[1] = a3;
+    point[0] = x;
+    point[1] = y;
     point[2] = 0.0f;
     Scaleform_Render_StrokePath_AddVertex((char*)self + 0x40, point);
 }
@@ -1617,8 +1617,8 @@ void Scaleform_Render_StrokerAA_GetMesh(Object* apThis, void*, Arg2* apArg2)
 	apArg2->u0 = 0;
 	apArg2->uc = 0;
 	apArg2->u14 = 0;
-	unsigned int v0 = apThis->u70;
-	apArg2->u18 = v0;
+	unsigned int u702 = apThis->u70;
+	apArg2->u18 = u702;
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_GetMesh
 
@@ -2354,7 +2354,7 @@ struct Object
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(Table* table, uint64_t index);
 
 // Appends one 12-byte record to the chunked store.  src: reasoned name
-void Scaleform_Render_StrokerAA_addTriangle(Object* self, uint32_t a2, uint32_t a3, uint32_t a4)
+void Scaleform_Render_StrokerAA_addTriangle(Object* self, uint32_t v1, uint32_t v2, uint32_t v3)
 {
     Table* table = &self->table;
 
@@ -2363,7 +2363,7 @@ void Scaleform_Render_StrokerAA_addTriangle(Object* self, uint32_t a2, uint32_t 
         Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(table, index);
 
     Entry* entry = &table->chunks[index][table->count & 0xf];
-    *entry = Entry(a2, a3, a4);
+    *entry = Entry(v1, v2, v3);
     ++table->count;
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_addTriangle
@@ -2794,7 +2794,7 @@ static inline void SwapElements(T& a, T& b)
 
 // Scaleform::Render::StrokerAA::calcButtCap  // src: PC_PDB_2019 0x14238bcc0
 void Scaleform::Render::StrokerAA::calcButtCap(
-    const Scaleform::Render::StrokeVertex& v0,
+    const Scaleform::Render::StrokeVertex& self,
     const Scaleform::Render::StrokeVertex& v1,
     float len,
     const Scaleform::Render::WidthsType& w,
@@ -2805,8 +2805,8 @@ void Scaleform::Render::StrokerAA::calcButtCap(
     float totalWidthL = endFlag ? w.totalWidthR : w.totalWidthL;
     float totalWidthR = endFlag ? w.totalWidthL : w.totalWidthR;
 
-    float dx = (v1.y - v0.y) / len;
-    float dy = (v0.x - v1.x) / len;
+    float dx = (v1.y - self.y) / len;
+    float dy = (self.x - v1.x) / len;
 
     float dxSolidL = dx * solidWidthL;
     float dySolidL = dy * solidWidthL;
@@ -2831,33 +2831,33 @@ void Scaleform::Render::StrokerAA::calcButtCap(
 
     if (w.aaFlagL || w.aaFlagR)
     {
-        buttSolidL = addVertex(v0.x - dxSolidL + dx, v0.y - dySolidL + dy, StyleLeft, 0);
+        buttSolidL = addVertex(self.x - dxSolidL + dx, self.y - dySolidL + dy, StyleLeft, 0);
         buttSolidR = w.solidFlag ?
-                     addVertex(v0.x + dxSolidR + dx, v0.y + dySolidR + dy, StyleRight, 0) :
+                     addVertex(self.x + dxSolidR + dx, self.y + dySolidR + dy, StyleRight, 0) :
                      buttSolidL;
 
         buttTotalL = aaFlagL ?
-                     addVertex(v0.x - dxTotalL + dx, v0.y - dyTotalL + dy, StyleLeft, 0) :
+                     addVertex(self.x - dxTotalL + dx, self.y - dyTotalL + dy, StyleLeft, 0) :
                      buttSolidL;
 
         buttTotalR = aaFlagR ?
-                     addVertex(v0.x + dxTotalR + dx, v0.y + dyTotalR + dy, StyleRight, 0) :
+                     addVertex(self.x + dxTotalR + dx, self.y + dyTotalR + dy, StyleRight, 0) :
                      buttSolidR;
     }
 
     if (!endFlag)
     {
-        SolidL = addVertex(v0.x - dxSolidL, v0.y - dySolidL, StyleLeft, 1);
+        SolidL = addVertex(self.x - dxSolidL, self.y - dySolidL, StyleLeft, 1);
         TotalL = w.aaFlagL ?
-                   addVertex(v0.x - dxTotalL, v0.y - dyTotalL, StyleLeft, 0) :
+                   addVertex(self.x - dxTotalL, self.y - dyTotalL, StyleLeft, 0) :
                    SolidL;
 
         SolidR = w.solidFlag ?
-                   addVertex(v0.x + dxSolidR, v0.y + dySolidR, StyleRight, 1) :
+                   addVertex(self.x + dxSolidR, self.y + dySolidR, StyleRight, 1) :
                    SolidL;
 
         TotalR = w.aaFlagR ?
-                   addVertex(v0.x + dxTotalR, v0.y + dyTotalR, StyleRight, 0) :
+                   addVertex(self.x + dxTotalR, self.y + dyTotalR, StyleRight, 0) :
                    SolidR;
     }
     else
@@ -2929,13 +2929,13 @@ private:
     unsigned     SolidL, SolidR, TotalL, TotalR;
 };
 
-void StrokerAA::calcButtJoin(const StrokeVertex& v0,
+void StrokerAA::calcButtJoin(const StrokeVertex& self,
                              const StrokeVertex& v1,
                              CoordType len,
                              const WidthsType& w)
 {
-    CoordType dx = (v1.y - v0.y) / len;
-    CoordType dy = (v0.x - v1.x) / len;
+    CoordType dx = (v1.y - self.y) / len;
+    CoordType dy = (self.x - v1.x) / len;
 
     JoinParamType p;
     p.dx1SolidL = dx * w.solidWidthL;
@@ -3021,13 +3021,13 @@ void Scaleform_Render_StrokerAA_calcJoin(Object* apThis, unsigned __int64 auiArg
 	}
 	return;
 	}
-	unsigned __int64 r2 = Scaleform_Render_StrokerAA_calcRoundJoin(apThis, auiArg1, auiArg4, auiArg5);
-	v1 = r2;
+	unsigned __int64 calcRoundJoin = Scaleform_Render_StrokerAA_calcRoundJoin(apThis, auiArg1, auiArg4, auiArg5);
+	v1 = calcRoundJoin;
 	}
 	else
 	{
-	unsigned __int64 r3 = Scaleform_Render_StrokerAA_calcMiterJoin(apThis, auiArg1, auiArg4, auiArg5, v0);
-	v1 = r3;
+	unsigned __int64 calcMiterJoin = Scaleform_Render_StrokerAA_calcMiterJoin(apThis, auiArg1, auiArg4, auiArg5, v0);
+	v1 = calcMiterJoin;
 	}
 	}
 }
@@ -3181,7 +3181,7 @@ private:
     CoordType IntersectionEpsilon;
 };
 
-void StrokerAA::calcJoinParam(const StrokeVertex& v1,
+void StrokerAA::calcJoinParam(const StrokeVertex& self,
                               const StrokeVertex& v2,
                               const StrokeVertex& v3,
                               const WidthsType& w,
@@ -3263,7 +3263,7 @@ void StrokerAA::calcJoinParam(const StrokeVertex& v1,
         p.dbTotalL = p.dbTotalR * w.widthCoeff;
         p.dbSolidL = p.dbTotalL * w.solidCoeffL;
 
-        if(Math2D::Intersection(v1.x + p.dx2TotalR, v1.y + p.dy2TotalR,
+        if(Math2D::Intersection(self.x + p.dx2TotalR, self.y + p.dy2TotalR,
                                 v2.x + p.dx2TotalR, v2.y + p.dy2TotalR,
                                 v2.x + p.dx3TotalR, v2.y + p.dy3TotalR,
                                 v3.x + p.dx3TotalR, v3.y + p.dy3TotalR,
@@ -3290,7 +3290,7 @@ void StrokerAA::calcJoinParam(const StrokeVertex& v1,
         p.dbTotalR = p.dbTotalL * w.widthCoeff;
         p.dbSolidR = p.dbTotalR * w.solidCoeffR;
 
-        if(Math2D::Intersection(v1.x - p.dx2TotalL, v1.y - p.dy2TotalL,
+        if(Math2D::Intersection(self.x - p.dx2TotalL, self.y - p.dy2TotalL,
                                 v2.x - p.dx2TotalL, v2.y - p.dy2TotalL,
                                 v2.x - p.dx3TotalL, v2.y - p.dy3TotalL,
                                 v3.x - p.dx3TotalL, v3.y - p.dy3TotalL,
@@ -3306,7 +3306,7 @@ void StrokerAA::calcJoinParam(const StrokeVertex& v1,
 
     p.rightTurnPrev = p.rightTurnThis;
     p.rightTurnThis = p.rightTurnNext;
-    p.rightTurnNext = Math2D::CrossProduct(v1, v2, v3) > 0;
+    p.rightTurnNext = Math2D::CrossProduct(self, v2, v3) > 0;
 
     if(intersectionFailed)
     {
@@ -3314,7 +3314,7 @@ void StrokerAA::calcJoinParam(const StrokeVertex& v1,
         //---------------
         dx = w.rightSideCalc ? v2.x + p.dx2TotalR : v2.x - p.dx2TotalL;
         dy = w.rightSideCalc ? v2.y + p.dy2TotalR : v2.y - p.dy2TotalL;
-        if((Math2D::CrossProduct(v1.x, v1.y, v2.x, v2.y, dx, dy) < 0) ==
+        if((Math2D::CrossProduct(self.x, self.y, v2.x, v2.y, dx, dy) < 0) ==
            (Math2D::CrossProduct(v2.x, v2.y, v3.x, v3.y, dx, dy) < 0))
         {
             p.xMiterNextL = v2.x - p.dx2TotalL;
@@ -3327,8 +3327,8 @@ void StrokerAA::calcJoinParam(const StrokeVertex& v1,
         }
         else
         {
-            dx = v2.x - (v1.x + v3.x) / 2;
-            dy = v2.y - (v1.y + v3.y) / 2;
+            dx = v2.x - (self.x + v3.x) / 2;
+            dy = v2.y - (self.y + v3.y) / 2;
             if(p.rightTurnNext)
             {
                 p.xMiterNextR = v2.x + p.dx2TotalR;
@@ -3366,10 +3366,10 @@ void StrokerAA::calcJoinParam(const StrokeVertex& v1,
                                         epsilon);
     }
 
-    p.xSolidMiterL = v1.x + (p.xMiterThisL - v1.x) * w.solidCoeffL;
-    p.ySolidMiterL = v1.y + (p.yMiterThisL - v1.y) * w.solidCoeffL;
-    p.xSolidMiterR = v1.x + (p.xMiterThisR - v1.x) * w.solidCoeffR;
-    p.ySolidMiterR = v1.y + (p.yMiterThisR - v1.y) * w.solidCoeffR;
+    p.xSolidMiterL = self.x + (p.xMiterThisL - self.x) * w.solidCoeffL;
+    p.ySolidMiterL = self.y + (p.yMiterThisL - self.y) * w.solidCoeffL;
+    p.xSolidMiterR = self.x + (p.xMiterThisR - self.x) * w.solidCoeffR;
+    p.ySolidMiterR = self.y + (p.yMiterThisR - self.y) * w.solidCoeffR;
     p.dSolidMiterL = p.dMiterThisL * w.solidCoeffL;
     p.dSolidMiterR = p.dMiterThisR * w.solidCoeffR;
 }
@@ -3642,7 +3642,7 @@ private:
     unsigned     SolidL, SolidR, TotalL, TotalR;
 };
 
-void StrokerAA::calcRoundCap(const StrokeVertex& v0, const StrokeVertex& v1, CoordType len,
+void StrokerAA::calcRoundCap(const StrokeVertex& self, const StrokeVertex& v1, CoordType len,
                              const WidthsType& w, bool endFlag)
 {
     CoordType solidWidthL = endFlag ? w.solidWidthR : w.solidWidthL;
@@ -3650,8 +3650,8 @@ void StrokerAA::calcRoundCap(const StrokeVertex& v0, const StrokeVertex& v1, Coo
     CoordType totalWidthL = endFlag ? w.totalWidthR : w.totalWidthL;
     CoordType totalWidthR = endFlag ? w.totalWidthL : w.totalWidthR;
 
-    CoordType dx = (v1.y - v0.y) / len;
-    CoordType dy = (v0.x - v1.x) / len;
+    CoordType dx = (v1.y - self.y) / len;
+    CoordType dy = (self.x - v1.x) / len;
 
     CoordType dxSolidL = dx * solidWidthL;
     CoordType dySolidL = dy * solidWidthL;
@@ -3680,16 +3680,16 @@ void StrokerAA::calcRoundCap(const StrokeVertex& v0, const StrokeVertex& v1, Coo
     }
     else
     {
-        SolidL = SolidR = addVertex(v0.x - dxSolidL, v0.y - dySolidL, StyleLeft, 1);
+        SolidL = SolidR = addVertex(self.x - dxSolidL, self.y - dySolidL, StyleLeft, 1);
         TotalL = TotalR = (w.aaFlagL || w.aaFlagR) ?
-                              addVertex(v0.x - dxTotalL, v0.y - dyTotalL, StyleLeft, 0) :
+                              addVertex(self.x - dxTotalL, self.y - dyTotalL, StyleLeft, 0) :
                               SolidL;
     }
 
-    CoordType cxTotal = v0.x + (dxTotalR - dxTotalL) / 2;
-    CoordType cyTotal = v0.y + (dyTotalR - dyTotalL) / 2;
-    CoordType cxSolid = v0.x + (dxSolidR - dxSolidL) / 2;
-    CoordType cySolid = v0.y + (dySolidR - dySolidL) / 2;
+    CoordType cxTotal = self.x + (dxTotalR - dxTotalL) / 2;
+    CoordType cyTotal = self.y + (dyTotalR - dyTotalL) / 2;
+    CoordType cxSolid = self.x + (dxSolidR - dxSolidL) / 2;
+    CoordType cySolid = self.y + (dySolidR - dySolidL) / 2;
 
     for(i = 0; i < n; i++)
     {
@@ -3928,7 +3928,7 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-void StrokerAA::calcRoundJoin(const StrokeVertex& v1,
+void StrokerAA::calcRoundJoin(const StrokeVertex& self,
                               const WidthsType& w,
                               const JoinParamType& p)
 {
@@ -3942,16 +3942,16 @@ void StrokerAA::calcRoundJoin(const StrokeVertex& v1,
     {
         if((2*w.solidWidthR - p.dbTotalR) < Tolerance * (0.25f/2))
         {
-            calcMiterJoin(v1, w, p, MiterJoin);
+            calcMiterJoin(self, w, p, MiterJoin);
             return;
         }
-        xTotal = overlap ? v1.x + p.dx1TotalR : p.xMiterThisR;
-        yTotal = overlap ? v1.y + p.dy1TotalR : p.yMiterThisR;
-        xSolid = v1.x + (xTotal - v1.x) * w.solidCoeffR;
-        ySolid = v1.y + (yTotal - v1.y) * w.solidCoeffR;
-        newSolidL = addVertex(v1.x - p.dx1SolidL, v1.y - p.dy1SolidL, StyleLeft);
+        xTotal = overlap ? self.x + p.dx1TotalR : p.xMiterThisR;
+        yTotal = overlap ? self.y + p.dy1TotalR : p.yMiterThisR;
+        xSolid = self.x + (xTotal - self.x) * w.solidCoeffR;
+        ySolid = self.y + (yTotal - self.y) * w.solidCoeffR;
+        newSolidL = addVertex(self.x - p.dx1SolidL, self.y - p.dy1SolidL, StyleLeft);
         newTotalL = w.aaFlagL?
-                    addVertex(v1.x - p.dx1TotalL, v1.y - p.dy1TotalL, StyleLeft, 0):
+                    addVertex(self.x - p.dx1TotalL, self.y - p.dy1TotalL, StyleLeft, 0):
                     newSolidL;
         newSolidR = w.solidFlag?
                     addVertex(xSolid, ySolid, StyleRight):
@@ -3980,8 +3980,8 @@ void StrokerAA::calcRoundJoin(const StrokeVertex& v1,
         TotalR = newTotalR;
         if(overlap)
         {
-            SolidR =             addVertex(v1.x + p.dx2SolidR, v1.y + p.dy2SolidR, StyleRight);
-            TotalR = w.aaFlagR ? addVertex(v1.x + p.dx2TotalR, v1.y + p.dy2TotalR, StyleRight, 0) : newSolidR;
+            SolidR =             addVertex(self.x + p.dx2SolidR, self.y + p.dy2SolidR, StyleRight);
+            TotalR = w.aaFlagR ? addVertex(self.x + p.dx2TotalR, self.y + p.dy2TotalR, StyleRight, 0) : newSolidR;
         }
         a1 = atan2f(-p.dy1TotalL, -p.dx1TotalL);
         a2 = atan2f(-p.dy2TotalL, -p.dx2TotalL);
@@ -3996,13 +3996,13 @@ void StrokerAA::calcRoundJoin(const StrokeVertex& v1,
             dy = sinf(a1);
             if(w.solidFlag)
             {
-                newSolidL = addVertex(v1.x + dx * w.solidWidthL,
-                                      v1.y + dy * w.solidWidthL,
+                newSolidL = addVertex(self.x + dx * w.solidWidthL,
+                                      self.y + dy * w.solidWidthL,
                                       StyleLeft);
             }
             newTotalL = w.aaFlagL ?
-                        addVertex(v1.x + dx * w.totalWidthL,
-                                  v1.y + dy * w.totalWidthL,
+                        addVertex(self.x + dx * w.totalWidthL,
+                                  self.y + dy * w.totalWidthL,
                                   StyleLeft, 0):
                         newSolidL;
             if(w.solidFlagL)
@@ -4023,16 +4023,16 @@ void StrokerAA::calcRoundJoin(const StrokeVertex& v1,
     {
         if((2*w.solidWidthL - p.dbTotalL) < Tolerance * (0.25f/2))
         {
-            calcMiterJoin(v1, w, p, MiterJoin);
+            calcMiterJoin(self, w, p, MiterJoin);
             return;
         }
-        xTotal = overlap ? v1.x - p.dx1TotalL : p.xMiterThisL;
-        yTotal = overlap ? v1.y - p.dy1TotalL : p.yMiterThisL;
-        xSolid = v1.x + (xTotal - v1.x) * w.solidCoeffL;
-        ySolid = v1.y + (yTotal - v1.y) * w.solidCoeffL;
-        newSolidR = addVertex(v1.x + p.dx1SolidR, v1.y + p.dy1SolidR, StyleRight);
+        xTotal = overlap ? self.x - p.dx1TotalL : p.xMiterThisL;
+        yTotal = overlap ? self.y - p.dy1TotalL : p.yMiterThisL;
+        xSolid = self.x + (xTotal - self.x) * w.solidCoeffL;
+        ySolid = self.y + (yTotal - self.y) * w.solidCoeffL;
+        newSolidR = addVertex(self.x + p.dx1SolidR, self.y + p.dy1SolidR, StyleRight);
         newTotalR = w.aaFlagR ?
-                    addVertex(v1.x + p.dx1TotalR, v1.y + p.dy1TotalR, StyleRight, 0):
+                    addVertex(self.x + p.dx1TotalR, self.y + p.dy1TotalR, StyleRight, 0):
                     newSolidR;
         newSolidL = w.solidFlag ?
                     addVertex(xSolid, ySolid, StyleLeft):
@@ -4061,9 +4061,9 @@ void StrokerAA::calcRoundJoin(const StrokeVertex& v1,
         TotalR = newTotalR;
         if(overlap)
         {
-            SolidL = addVertex(v1.x - p.dx2SolidL, v1.y - p.dy2SolidL, StyleLeft);
+            SolidL = addVertex(self.x - p.dx2SolidL, self.y - p.dy2SolidL, StyleLeft);
             TotalL = w.aaFlagL ?
-                       addVertex(v1.x - p.dx2TotalL, v1.y - p.dy2TotalL, StyleLeft, 0):
+                       addVertex(self.x - p.dx2TotalL, self.y - p.dy2TotalL, StyleLeft, 0):
                        newSolidL;
         }
         a1 = atan2f(p.dy1TotalR, p.dx1TotalR);
@@ -4079,13 +4079,13 @@ void StrokerAA::calcRoundJoin(const StrokeVertex& v1,
             dy = sinf(a1);
             if(w.solidFlag)
             {
-                newSolidR = addVertex(v1.x + dx * w.solidWidthR,
-                                      v1.y + dy * w.solidWidthR,
+                newSolidR = addVertex(self.x + dx * w.solidWidthR,
+                                      self.y + dy * w.solidWidthR,
                                       StyleRight);
             }
             newTotalR = w.aaFlagR ?
-                        addVertex(v1.x + dx * w.totalWidthR,
-                                  v1.y + dy * w.totalWidthR,
+                        addVertex(self.x + dx * w.totalWidthR,
+                                  self.y + dy * w.totalWidthR,
                                   StyleRight, 0):
                         newSolidR;
             if(w.solidFlagR)

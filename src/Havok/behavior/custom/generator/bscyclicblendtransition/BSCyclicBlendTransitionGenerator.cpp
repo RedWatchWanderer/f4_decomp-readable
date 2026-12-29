@@ -563,12 +563,12 @@ extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(Host* self);
 
-void BSCyclicBlendTransitionGenerator_updateSync(Host* self, Arg2* arg2) {
+void BSCyclicBlendTransitionGenerator_updateSync(Host* self, Arg2* arContext) {
     void* p90 = self->unk90;
     if (p90) {
-        void* key = arg2->cached;
+        void* key = arContext->cached;
         if (!key) {
-            key = arg2->vtbl->fn80;
+            key = arContext->vtbl->fn80;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
         if (!self->obj78) {
@@ -594,26 +594,26 @@ struct Obj {
     uint8_t unk43;
 };
 
-extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(void* self, void* a2, Obj* a3)
+extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(void* self, void* arContext, Obj* apGenerator)
 {
-    void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a2) + 8);
+    void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arContext) + 8);
     if (rcx == nullptr) {
-        void* rax = *reinterpret_cast<void**>(a2);
+        void* rax = *reinterpret_cast<void**>(arContext);
         rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x80);
         if (rcx == nullptr) {
             goto fail;
         }
     }
-    if (a3 == nullptr) {
+    if (apGenerator == nullptr) {
         goto fail;
     }
-    if (a3->unk43 != 3) {
+    if (apGenerator->unk43 != 3) {
         goto fail;
     }
     {
-        void* rax = hkbBehaviorGraph_getNodeClone(rcx, a3);
+        void* rax = hkbBehaviorGraph_getNodeClone(rcx, apGenerator);
         if (rax == nullptr) {
-            rax = a3;
+            rax = apGenerator;
         }
         return rax;
     }

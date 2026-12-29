@@ -5976,7 +5976,7 @@ struct Range
 void hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromAabbs(Range* range, void* arg, uint32_t count, uint32_t extra);
 void hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromAabbs(void** slot, void* arg, uint32_t count, uint32_t extra);
 
-void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs(Owner* owner, void* arg, uint32_t bitCount, void* arg2, uint32_t extra, uint32_t extra2)
+void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs(Owner* owner, void* arg, uint32_t bitCount, void* nodes, uint32_t extra, uint32_t extra2)
 {
     if (bitCount != 0)
     {
@@ -5985,11 +5985,11 @@ void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs(Owner* owne
         range.unk08 = arg;
         range.unk10 = bitCount;
         range.unk14 = (1u << bitCount) - 1;
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromAabbs(&range, arg2, extra, extra2);
+        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromAabbs(&range, nodes, extra, extra2);
     }
     else
     {
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromAabbs(&owner->unk08, arg2, extra, extra2);
+        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromAabbs(&owner->unk08, nodes, extra, extra2);
     }
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromAabbs
@@ -6013,7 +6013,7 @@ struct Range
 void hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromICustomRefit(Range* range, void* arg, uint32_t count, uint32_t extra);
 void hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromICustomRefit(void** slot, void* arg, uint32_t count, uint32_t extra);
 
-void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromICustomRefit(Owner* owner, void* arg, uint32_t bitCount, void* arg2, uint32_t extra, uint32_t extra2)
+void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromICustomRefit(Owner* owner, void* arg, uint32_t bitCount, void* nodes, uint32_t extra, uint32_t extra2)
 {
     if (bitCount != 0)
     {
@@ -6022,11 +6022,11 @@ void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromICustomRefit(Owne
         range.unk08 = arg;
         range.unk10 = bitCount;
         range.unk14 = (1u << bitCount) - 1;
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromICustomRefit(&range, arg2, extra, extra2);
+        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromICustomRefit(&range, nodes, extra, extra2);
     }
     else
     {
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromICustomRefit(&owner->unk08, arg2, extra, extra2);
+        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromICustomRefit(&owner->unk08, nodes, extra, extra2);
     }
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromICustomRefit
@@ -6050,7 +6050,7 @@ struct Range
 void hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromSpheres(Range* range, void* arg, uint32_t count, uint32_t extra);
 void hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromSpheres(void** slot, void* arg, uint32_t count, uint32_t extra);
 
-void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres(Owner* owner, void* arg, uint32_t bitCount, void* arg2, uint32_t extra, uint32_t extra2)
+void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres(Owner* owner, void* arg, uint32_t bitCount, void* nodes, uint32_t extra, uint32_t extra2)
 {
     if (bitCount != 0)
     {
@@ -6059,11 +6059,11 @@ void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres(Owner* ow
         range.unk08 = arg;
         range.unk10 = bitCount;
         range.unk14 = (1u << bitCount) - 1;
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromSpheres(&range, arg2, extra, extra2);
+        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetClusterAabb_GetLeafAabbFromSpheres(&range, nodes, extra, extra2);
     }
     else
     {
-        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromSpheres(&owner->unk08, arg2, extra, extra2);
+        hkcdSimdTreeUtils_Build_IRefit_refitBranch_GetLeafAabbFromSpheres(&owner->unk08, nodes, extra, extra2);
     }
 }
 }   // namespace ns_hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres

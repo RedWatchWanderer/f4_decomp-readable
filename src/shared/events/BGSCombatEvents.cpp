@@ -283,7 +283,7 @@ extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* arr, void* functor, uint32_t cap, uint32_t elemSize);
 extern void BGSStoryEventMember_ctor(void* slot, uint32_t a2, void* a3, void* a4);
 
-uint32_t BSTArray_Add_BGSStoryEventMember(Obj* self, uint32_t a2, void* a3, void* a4) {
+uint32_t BSTArray_Add_BGSStoryEventMember(Obj* self, uint32_t aP0, void* aP1, void* aP2) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.alloc = self;
@@ -292,7 +292,7 @@ uint32_t BSTArray_Add_BGSStoryEventMember(Obj* self, uint32_t a2, void* a3, void
     if (idx != 0xFFFFFFFF) {
         char* slot = self->m_o0 + (uint64_t)idx * 0x18;
         if (slot) {
-            BGSStoryEventMember_ctor(slot, a2, a3, a4);
+            BGSStoryEventMember_ctor(slot, aP0, aP1, aP2);
         }
     }
     return idx;
@@ -520,17 +520,17 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  if (*argument1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      destination2 = (int64_t *)(*argument1 + 8);
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 2);
+  if (*self != 0) {
+    if (*(uint32_t *)(self + 2) != 0) {
+      destination2 = (int64_t *)(*self + 8);
+      value3 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -544,10 +544,10 @@ void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear(int64_t *argument1
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }

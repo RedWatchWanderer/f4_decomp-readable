@@ -265,10 +265,10 @@ void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void*, char*
 void ActiveEffect_LoadGame(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void CommandEffect_LoadGame(char* arg0, void* arg1)
+void CommandEffect_LoadGame(char* self, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(arg1, (arg0 + 0x98));
-    ActiveEffect_LoadGame(arg0, arg1);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, (self + 0x98));
+    ActiveEffect_LoadGame(self, apLoadGameBuffer);
 }
 }   // namespace ns_CommandEffect_LoadGame
 

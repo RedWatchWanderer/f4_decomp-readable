@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <stdint.h>
+#include "fields/hclShadowBuffer.h"
 
 // @f4 0x141fadfa0
 namespace ns_hclShadowBuffer_ctor {
@@ -188,51 +189,51 @@ int32_t hclShadowBuffer_getRuntimeBufferSize(Owner* self)
 
 // @f4 0x141fae170
 namespace ns_hclShadowBuffer_prepareRuntimeBuffers {
-int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t argument1,int64_t argument2)
+int64_t hclShadowBuffer_prepareRuntimeBuffers(int64_t self,int64_t buffer)
 
 {
 
-  int64_t value1;
+  int64_t definition;
 
   uint32_t value2;
 
-  value1 = *(int64_t *)(argument1 + 0x110);
+  definition = *(int64_t *)&((fields::hclShadowBuffer *)self)->m_definition;
 
-  value2 = *(int *)(value1 + 0x20) * 0x10 + 0x7fU & 0xffffff80;
+  value2 = *(int *)(definition + 0x20) * 0x10 + 0x7fU & 0xffffff80;
 
-  if (*(char *)(value1 + 0x58) != '\0') {
+  if (*(char *)(definition + 0x58) != '\0') {
 
-    *(int64_t *)(argument1 + 0x10) = argument2;
+    *(int64_t *)&((fields::hclShadowBuffer *)self)->m_positions_m_bufferStart = buffer;
 
-    argument2 = argument2 + (int)value2;
-
-  }
-
-  if (*(char *)(value1 + 0x59) != '\0') {
-
-    *(int64_t *)(argument1 + 0x38) = argument2;
-
-    argument2 = argument2 + (int)value2;
+    buffer = buffer + (int)value2;
 
   }
 
-  if (*(char *)(value1 + 0x5a) != '\0') {
+  if (*(char *)(definition + 0x59) != '\0') {
 
-    *(int64_t *)(argument1 + 0x50) = argument2;
+    *(int64_t *)&((fields::hclShadowBuffer *)self)->m_normals_m_bufferStart = buffer;
 
-    argument2 = argument2 + (int)value2;
-
-  }
-
-  if (*(char *)(value1 + 0x5b) != '\0') {
-
-    *(int64_t *)(argument1 + 0x68) = argument2;
-
-    return (int)value2 + argument2;
+    buffer = buffer + (int)value2;
 
   }
 
-  return argument2;
+  if (*(char *)(definition + 0x5a) != '\0') {
+
+    *(int64_t *)&((fields::hclShadowBuffer *)self)->m_tangents_m_bufferStart = buffer;
+
+    buffer = buffer + (int)value2;
+
+  }
+
+  if (*(char *)(definition + 0x5b) != '\0') {
+
+    *(int64_t *)&((fields::hclShadowBuffer *)self)->m_biTangents_m_bufferStart = buffer;
+
+    return (int)value2 + buffer;
+
+  }
+
+  return buffer;
 
 }
 }   // namespace ns_hclShadowBuffer_prepareRuntimeBuffers

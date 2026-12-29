@@ -583,15 +583,15 @@ struct LocationNode {
     void* global;      // 0x18
 };
 
-void BSResource_RegisterArchive(char* a1, void* a2)
+void BSResource_RegisterArchive(char* apNameText, void* apOptionalStart)
 {
-    if (a1 && *a1) {
+    if (apNameText && *apNameText) {
         LocationNode node;
-        node.arg2 = a2;
+        node.arg2 = apOptionalStart;
         node.vtable = BSResource_LocationTree_vftable;
         node.flag = false;
         node.global = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
-        BSResource_Archive2_Register(a1, &node);
+        BSResource_Archive2_Register(apNameText, &node);
         node.vtable = BSResource_Location_vftable;
         if (node.flag)
             lambda_b53adc36_operator_call_data(&node);
@@ -608,7 +608,7 @@ extern unsigned char BSResource_LocationTree_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_GlobalPaths;
 extern unsigned char BSResource_Location_vftable[];
 
-uint64_t BSResource_RegisterArchive2(uint64_t arg1, uint64_t arg2)
+uint64_t BSResource_RegisterArchive2(uint64_t apNameText, uint64_t apOptionalStart)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -617,15 +617,15 @@ uint64_t BSResource_RegisterArchive2(uint64_t arg1, uint64_t arg2)
         uint64_t value4;
     };
     LocalHelperState1 localState1;
-    localState1.value3 = arg2;
+    localState1.value3 = apOptionalStart;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSResource_LocationTree_vftable);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     localState1.value2 = 0;
     localState1.value4 = value3;
-    BSResource_Archive2_Register(arg1, reinterpret_cast<uintptr_t>(&localState1));
-    const uint8_t value7 = localState1.value2;
+    BSResource_Archive2_Register(apNameText, reinterpret_cast<uintptr_t>(&localState1));
+    const uint8_t value22 = localState1.value2;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
-    if (value7 == 0) {
+    if (value22 == 0) {
         return reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     }
     const uint64_t callResult2 = lambda_b53adc36_operator_call_data(reinterpret_cast<uintptr_t>(&localState1));
@@ -733,16 +733,16 @@ struct VisitorView {
     virtual void visit(void* value, void* out);
 };
 
-void BSResource_RegisterPrefix(void* value, void* arg2, void* arg3)
+void BSResource_RegisterPrefix(void* value, void* apPrefixSkip, void* apOptionalStart)
 {
     Context context;
     context.flag = false;
     context.vptr = &BSResource_LocationTree_vftable;
-    context.unk10 = arg3;
+    context.unk10 = apOptionalStart;
     context.unk18 = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     context.unk20 = &BSResource_RegisterPrefix_Traverser_vftable;
     BSResource_SDirectory2_GetWriter(&context.child);
-    context.unk30 = arg2;
+    context.unk30 = apPrefixSkip;
     context.unk38 = BSTSingletonImplicit_BSResource_RemapTable_QInstance();
     ((VisitorView*)&context)->visit(value, &context.unk20);
     context.unk20 = &BSResource_RegisterPrefix_Traverser_vftable;
@@ -1029,17 +1029,17 @@ extern uint8_t BSResource_LocationTree_vftable[];
 extern uint8_t* lambda_b53adc36_operator_call_data;
 void BSResource_Archive2_Register(uint8_t*, uint8_t*, uint8_t*);
 
-void BSResource_lambda_b53adc36_operator_call(uint8_t* a0, uint64_t a1)
+void BSResource_lambda_b53adc36_operator_call(uint8_t* self, uint64_t apPath)
 {
     uint64_t l28[4];
     uint64_t t0;
     uint8_t t1;
-    t0 = *(uint64_t*)(a0 + 0x8);
+    t0 = *(uint64_t*)(self + 0x8);
     *(uint64_t*)((uint8_t*)l28) = (uint64_t)BSResource_LocationTree_vftable;
-    *(uint64_t*)((uint8_t*)l28 + 0x10) = *(uint64_t*)(a0);
+    *(uint64_t*)((uint8_t*)l28 + 0x10) = *(uint64_t*)(self);
     *(uint64_t*)((uint8_t*)l28 + 0x18) = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
     *(uint8_t*)((uint8_t*)l28 + 0x8) = (uint8_t)0x0;
-    BSResource_Archive2_Register((uint8_t*)a1, ((uint8_t*)l28), (uint8_t*)t0);
+    BSResource_Archive2_Register((uint8_t*)apPath, ((uint8_t*)l28), (uint8_t*)t0);
     t1 = *(uint8_t*)((uint8_t*)l28 + 0x8);
     *(uint64_t*)((uint8_t*)l28) = (uint64_t)BSResource_Location_vftable;
     if ((t1 != (uint8_t)0x0)) {
@@ -1089,12 +1089,12 @@ uint64_t BSResource_SDirectory2_HandlePolicy_ReleaseWriter(uint64_t);
 extern unsigned char BSResource_RegisterPrefix_Traverser_vftable[];
 extern unsigned char BSResource_LocationTraverser_vftable[];
 
-uint64_t BSResource_RegisterPrefix_Traverser_dtor(uint64_t arg1)
+uint64_t BSResource_RegisterPrefix_Traverser_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSResource_RegisterPrefix_Traverser_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSResource_RegisterPrefix_Traverser_vftable);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     BSResource_SDirectory2_HandlePolicy_ReleaseWriter(value2);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSResource_LocationTraverser_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSResource_LocationTraverser_vftable);
     return reinterpret_cast<uintptr_t>(BSResource_LocationTraverser_vftable);
 }
 }   // namespace ns_BSResource_RegisterPrefix_Traverser_dtor
@@ -1748,12 +1748,12 @@ namespace ns_SortedInsert_BSFixedString {
 extern "C" int32_t FindFirstGreaterEqualSorted_BSFixedString_bool(void* self, void* param_rdx, void* param_r8, void** out);
 extern "C" void BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(void* self, uint32_t index, void* value);
 
-extern "C" int32_t SortedInsert_BSFixedString(void* self, void* param_rdx, void* param_r8)
+extern "C" int32_t SortedInsert_BSFixedString(void* self, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_BSFixedString_bool(self, param_rdx, param_r8, &local);
+    int32_t index = FindFirstGreaterEqualSorted_BSFixedString_bool(self, arValue, arFunctor, &local);
     if (index != -1) {
-        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(self, (uint32_t)index, param_rdx);
+        BSTArray_BSFixedString_BSTArrayHeapAllocator_Insert(self, (uint32_t)index, arValue);
     }
     return index;
 }
@@ -1827,7 +1827,7 @@ void BSResource_SDirectory2_HandlePolicy_ReleaseReader(__int64);
 __int64 BSResource_SDirectory2_GetReader(__int64);
 unsigned char BSResource_SDirectory2_Retrieve_AsyncStream(__int64, __int64, __int64);
 
-int BSResource_TGetOrCreateStream_AsyncStream(__int64 a0, __int64 a1, unsigned char a2, __int64 a3)
+int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResult, unsigned char abWriteable, __int64 apOptionalStart)
 {
     struct { __int64 q[9]; } lframe;
     __int64 v1006;
@@ -1838,11 +1838,11 @@ int BSResource_TGetOrCreateStream_AsyncStream(__int64 a0, __int64 a1, unsigned c
     unsigned char v1011;
     unsigned int v1025;
     __int64 v1026;
-    __int64 v1031;
+    __int64 reader;
     __int64 v1040;
     __int64 v1041;
     __int64 v1042;
-    unsigned char v1047;
+    unsigned char asyncStream;
     __int64 v1056;
     __int64 v1070;
     unsigned char v1071;
@@ -1862,23 +1862,23 @@ int BSResource_TGetOrCreateStream_AsyncStream(__int64 a0, __int64 a1, unsigned c
     unsigned int v1110;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1006 = (__int64)((__int64)(a1));
-    v1007 = (__int64)((__int64)(a0));
-    v1008 = (__int64)((__int64)(a0));
+    v1006 = (__int64)((__int64)(arResult));
+    v1007 = (__int64)((__int64)(apNameText));
+    v1008 = (__int64)((__int64)(apNameText));
     v1009 = (__int64)((__int64)&lframe + (__int64)8);
-    v1010 = (__int64)((__int64)(a3));
-    v1011 = (unsigned int)((unsigned char)(a2));
+    v1010 = (__int64)((__int64)(apOptionalStart));
+    v1011 = (unsigned int)((unsigned char)(abWriteable));
     BSResource_ID_ctor_char_BSResourceID((__int64)(v1009), (__int64)(v1008));
     v1025 = (unsigned int)((int)1);
     if ((unsigned char)(v1011) == (unsigned char)0) {
         v1026 = (__int64)((__int64)&lframe);
-        v1031 = (__int64)BSResource_SDirectory2_GetReader((__int64)(v1026));
+        reader = (__int64)BSResource_SDirectory2_GetReader((__int64)(v1026));
         v1040 = (__int64)((__int64)&lframe + (__int64)8);
         v1041 = (__int64)(v1006);
-        v1042 = (__int64)(*(__int64*)((char*)(v1031)));
-        v1047 = (unsigned char)BSResource_SDirectory2_Retrieve_AsyncStream((__int64)(v1042), (__int64)(v1040), (__int64)(v1041));
+        v1042 = (__int64)(*(__int64*)((char*)(reader)));
+        asyncStream = (unsigned char)BSResource_SDirectory2_Retrieve_AsyncStream((__int64)(v1042), (__int64)(v1040), (__int64)(v1041));
         v1056 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        v1025 = (unsigned char)(v1047 == (unsigned char)0);
+        v1025 = (unsigned char)(asyncStream == (unsigned char)0);
         BSResource_SDirectory2_HandlePolicy_ReleaseReader((__int64)(v1056));
         if (v1025 == (unsigned int)0) goto LocalL;
     }
@@ -1944,7 +1944,7 @@ void BSResource_SDirectory2_HandlePolicy_ReleaseReader(__int64);
 __int64 BSResource_SDirectory2_GetReader(__int64);
 unsigned char BSResource_SDirectory2_Retrieve_ID_Stream(__int64, __int64, __int64);
 
-int BSResource_TGetOrCreateStream_Stream(__int64 a0, __int64 a1, unsigned char a2, __int64 a3)
+int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, unsigned char abWriteable, __int64 apOptionalStart)
 {
     struct { __int64 q[9]; } lframe;
     __int64 v1006;
@@ -1955,11 +1955,11 @@ int BSResource_TGetOrCreateStream_Stream(__int64 a0, __int64 a1, unsigned char a
     unsigned char v1011;
     unsigned int v1025;
     __int64 v1026;
-    __int64 v1031;
+    __int64 reader;
     __int64 v1040;
     __int64 v1041;
     __int64 v1042;
-    unsigned char v1047;
+    unsigned char stream;
     __int64 v1056;
     __int64 v1070;
     unsigned char v1071;
@@ -1979,23 +1979,23 @@ int BSResource_TGetOrCreateStream_Stream(__int64 a0, __int64 a1, unsigned char a
     unsigned int v1110;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1006 = (__int64)((__int64)(a1));
-    v1007 = (__int64)((__int64)(a0));
-    v1008 = (__int64)((__int64)(a0));
+    v1006 = (__int64)((__int64)(arResult));
+    v1007 = (__int64)((__int64)(apNameText));
+    v1008 = (__int64)((__int64)(apNameText));
     v1009 = (__int64)((__int64)&lframe + (__int64)8);
-    v1010 = (__int64)((__int64)(a3));
-    v1011 = (unsigned int)((unsigned char)(a2));
+    v1010 = (__int64)((__int64)(apOptionalStart));
+    v1011 = (unsigned int)((unsigned char)(abWriteable));
     BSResource_ID_ctor_char_BSResourceID((__int64)(v1009), (__int64)(v1008));
     v1025 = (unsigned int)((int)1);
     if ((unsigned char)(v1011) == (unsigned char)0) {
         v1026 = (__int64)((__int64)&lframe);
-        v1031 = (__int64)BSResource_SDirectory2_GetReader((__int64)(v1026));
+        reader = (__int64)BSResource_SDirectory2_GetReader((__int64)(v1026));
         v1040 = (__int64)((__int64)&lframe + (__int64)8);
         v1041 = (__int64)(v1006);
-        v1042 = (__int64)(*(__int64*)((char*)(v1031)));
-        v1047 = (unsigned char)BSResource_SDirectory2_Retrieve_ID_Stream((__int64)(v1042), (__int64)(v1040), (__int64)(v1041));
+        v1042 = (__int64)(*(__int64*)((char*)(reader)));
+        stream = (unsigned char)BSResource_SDirectory2_Retrieve_ID_Stream((__int64)(v1042), (__int64)(v1040), (__int64)(v1041));
         v1056 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        v1025 = (unsigned char)(v1047 == (unsigned char)0);
+        v1025 = (unsigned char)(stream == (unsigned char)0);
         BSResource_SDirectory2_HandlePolicy_ReleaseReader((__int64)(v1056));
         if (v1025 == (unsigned int)0) goto LocalL;
     }
@@ -2653,14 +2653,13 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, 
     result = 0;
     if (ptr != 0) {
         result = ((VObject*)ptr)->Unk_07(value, *(__int64*)obj2, *(__int64*)((char*)obj2 + 8));
-        if ((unsigned int)result == 0) goto done;
+        if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)((char*)obj + 0x18);
     if (ptr2 != 0) {
         value2 = *(__int64*)((char*)obj2 + 8);
         result = ((VObject2*)ptr2)->Unk_07(value, *(__int64*)obj2, value2);
     }
-    done:
     return result;
 }
 }   // namespace ns_BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor
@@ -2851,14 +2850,13 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
     result = 0;
     if (ptr != 0) {
         result = ((VObject*)ptr)->Unk_06(value, *(__int64*)obj2, *(__int64*)((char*)obj2 + 8));
-        if ((unsigned int)result == 0) goto done;
+        if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)((char*)obj + 0x18);
     if (ptr2 != 0) {
         value2 = *(__int64*)((char*)obj2 + 8);
         result = ((VObject2*)ptr2)->Unk_06(value, *(__int64*)obj2, value2);
     }
-    done:
     return result;
 }
 }   // namespace ns_BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor
@@ -2911,7 +2909,7 @@ namespace ns_BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 
-uint64_t BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor(int64_t argument1,uint64_t argument2,uint64_t *argument3)
+uint64_t BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor(int64_t self,uint64_t apPath,uint64_t *arFunctor)
 
 {
 
@@ -2919,23 +2917,23 @@ uint64_t BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor(int64
 
   uint64_t value2;
 
-  value1 = *(int64_t **)(argument1 + 0x10);
+  value1 = *(int64_t **)(self + 0x10);
 
   value2 = 0;
 
   if ((value1 != (int64_t *)0x0) &&
 
-     (value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(*argument3)), (int)value2 == 0)) {
+     (value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(*arFunctor)), (int)value2 == 0)) {
 
     return value2;
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x18);
+  value1 = *(int64_t **)(self + 0x18);
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(*argument3));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(*arFunctor));
 
   }
 
@@ -3446,8 +3444,8 @@ unsigned __int64 BSTEventSource_BSResource_NameFoundEvent_dtor(void*);
 void BSResource_EventSources_dtor(Object* apThis)
 {
 	apThis->pVtable = BSResource_EventSources_vftable;
-	unsigned __int64 r0 = BSTEventSource_BSResource_NameFoundEvent_dtor(&apThis->k10);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k102 = BSTEventSource_BSResource_NameFoundEvent_dtor(&apThis->k10);
+	unsigned __int64 v0 = k102;
 	BSTSingletonSDMBase_pinstanceS_EventSources = 0;
 }
 }   // namespace ns_BSResource_EventSources_dtor
@@ -3460,9 +3458,9 @@ extern "C" {
 
 extern "C" uint64_t BSTSingletonSDMBase_pinstanceS_ExtensionToDB;
 
-void BSResource_ExtensionToDB_dtor(void* param_rcx)
+void BSResource_ExtensionToDB_dtor(void* self)
 {
-    void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x18);
+    void* param_rcx_adj = (void*)((uint8_t*)self + 0x18);
     BSTScatterTableBase_dtor_IEntryDB(param_rcx_adj);
     BSTSingletonSDMBase_pinstanceS_ExtensionToDB = 0;
 }
@@ -4107,17 +4105,17 @@ uint64_t IsInSortedArray_BSFixedString_BSTArrayHeapAllocator(uint64_t, uint64_t)
 void SortedInsert_BSFixedString_BSTArrayHeapAllocator(uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-void BSResource_GlobalPaths_AddPath(int64_t argument1,uint64_t argument2)
+void BSResource_GlobalPaths_AddPath(int64_t self,uint64_t apPath)
 
 {
-  char value1;
+  char bSTArrayHeapAllocator;
   uint8_t auStackX_8 [8];
 
   BSFixedString_ctor((uint64_t)(auStackX_8));
-  BSResource_GlobalPaths_MakeName((uint64_t)(argument1),(uint64_t)(auStackX_8),(uint64_t)(argument2));
-  value1 = (char)(IsInSortedArray_BSFixedString_BSTArrayHeapAllocator((uint64_t)(argument1 + 0x18),(uint64_t)(auStackX_8)));
-  if (value1 == '\0') {
-    SortedInsert_BSFixedString_BSTArrayHeapAllocator((uint64_t)(argument1 + 0x18),(uint64_t)(auStackX_8));
+  BSResource_GlobalPaths_MakeName((uint64_t)(self),(uint64_t)(auStackX_8),(uint64_t)(apPath));
+  bSTArrayHeapAllocator = (char)(IsInSortedArray_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8)));
+  if (bSTArrayHeapAllocator == '\0') {
+    SortedInsert_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8));
   }
   BSFixedString_dtor((uint64_t)(auStackX_8));
   return;
@@ -4233,9 +4231,9 @@ extern "C" {
 
 extern "C" uint64_t BSTSingletonSDMBase_pinstanceS_ExtensionToDB;
 
-void BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_Destroy(void* param_rcx)
+void BSTSingletonSDMOpStaticBuffer_BSResource_ExtensionToDB_Destroy(void* apPtr)
 {
-    void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x18);
+    void* param_rcx_adj = (void*)((uint8_t*)apPtr + 0x18);
     BSTScatterTableBase_dtor_IEntryDB(param_rcx_adj);
     BSTSingletonSDMBase_pinstanceS_ExtensionToDB = 0;
 }
@@ -4567,7 +4565,7 @@ namespace ns_BSResource_LocationTree_DoGetInfo_Location {
 typedef uint64_t (*StoredCallback1)();
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSResource_LocationTree_DoGetInfo_Location(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+uint64_t BSResource_LocationTree_DoGetInfo_Location(int64_t self,uint64_t apPath,uint64_t arResult,uint64_t arpLocation)
 
 {
 
@@ -4577,19 +4575,19 @@ uint64_t BSResource_LocationTree_DoGetInfo_Location(int64_t argument1,uint64_t a
 
   value2 = 0;
 
-  if ((*(int64_t **)(argument1 + 0x10) != (int64_t *)0x0) &&
+  if ((*(int64_t **)(self + 0x10) != (int64_t *)0x0) &&
 
-     (value2 = (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(argument1 + 0x10) + 0x30)))(), (int)value2 == 0)) {
+     (value2 = (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(self + 0x10) + 0x30)))(), (int)value2 == 0)) {
 
     return value2;
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x18);
+  value1 = *(int64_t **)(self + 0x18);
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arResult), (uint64_t)(arpLocation));
 
   }
 
@@ -4728,7 +4726,7 @@ namespace ns_BSResource_LocationTree_DoTraversePrefix {
 typedef uint64_t (*StoredCallback1)();
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 
-uint64_t BSResource_LocationTree_DoTraversePrefix(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t BSResource_LocationTree_DoTraversePrefix(int64_t self,uint64_t apPrefix,uint64_t arTraverser)
 
 {
 
@@ -4738,19 +4736,19 @@ uint64_t BSResource_LocationTree_DoTraversePrefix(int64_t argument1,uint64_t arg
 
   value2 = 0;
 
-  if ((*(int64_t **)(argument1 + 0x10) != (int64_t *)0x0) &&
+  if ((*(int64_t **)(self + 0x10) != (int64_t *)0x0) &&
 
-     (value2 = (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(argument1 + 0x10) + 0x28)))(), (int)value2 == 0)) {
+     (value2 = (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(self + 0x10) + 0x28)))(), (int)value2 == 0)) {
 
     return value2;
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x18);
+  value1 = *(int64_t **)(self + 0x18);
 
   if (value1 != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(argument3));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(apPrefix), (uint64_t)(arTraverser));
 
   }
 
@@ -6210,13 +6208,13 @@ void BSTScatterTableKernel_RemoveAt_IEntryDB(Arg* a, Arg* b, Arg* c, Arg* d, voi
 namespace ns_BSTScatterTableBase_RemoveAtImpl_IEntryDB {
 uint64_t BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint64_t BSTScatterTableBase_RemoveAtImpl_IEntryDB(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableBase_RemoveAtImpl_IEntryDB(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     uint64_t outputValue1;
-    outputValue1 = arg3;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc18);
-    const uint64_t callResult1 = BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(arg1, value3, value2, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = aValue;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aKey);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0xc18);
+    const uint64_t callResult1 = BSTScatterTableKernel_ConditionalRemoveAt_IEntryDB(self, value3, value2, aKey, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_IEntryDB

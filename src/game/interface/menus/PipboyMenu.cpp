@@ -1188,7 +1188,7 @@ extern uint32_t UserEvents_QCancel_local_static_guard;
 extern uint32_t UserEvents_QPipboy_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool PipboyMenu_OnButtonEventRelease(char* arg0, char* arg1)
+bool PipboyMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
     uint32_t value1 = UserEvents_QCancel_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -1198,7 +1198,7 @@ bool PipboyMenu_OnButtonEventRelease(char* arg0, char* arg1)
         atexit_atonexit(atexit_UserEvents_QCancel_CancelStr);
     }
     char* value6 = UserEvents_QCancel_CancelStr;
-    char* value7 = *reinterpret_cast<char**>(arg1);
+    char* value7 = *reinterpret_cast<char**>(arEventName);
     if (value7 != value6) {
         uint32_t value8 = UserEvents_QPipboy_local_static_guard;
         if ((value8 & 1) == 0) {
@@ -1208,7 +1208,7 @@ bool PipboyMenu_OnButtonEventRelease(char* arg0, char* arg1)
             atexit_atonexit(atexit_UserEvents_QPipboy_PipboyStr);
         }
         char* value13 = UserEvents_QPipboy_PipboyStr;
-        char* value14 = *reinterpret_cast<char**>(arg1);
+        char* value14 = *reinterpret_cast<char**>(arEventName);
         if (value14 != value13) {
             return false;
         }
@@ -1359,7 +1359,7 @@ extern uint32_t UserEvents_QQuickInventory_local_static_guard;
 extern uint32_t UserEvents_QQuickStats_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyMenu_UpdateStoredPipboyPage(char* arg0)
+void PipboyMenu_UpdateStoredPipboyPage(char* arEventName)
 {
     uint32_t value1 = UserEvents_QQuickStats_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -1369,7 +1369,7 @@ void PipboyMenu_UpdateStoredPipboyPage(char* arg0)
         atexit_atonexit(atexit_UserEvents_QQuickStats_QuickStatsStr);
     }
     char* value6 = UserEvents_QQuickStats_QuickStatsStr;
-    char* value7 = *reinterpret_cast<char**>(arg0);
+    char* value7 = *reinterpret_cast<char**>(arEventName);
     if (value7 == value6) {
         CurrPage = 0;
         return;
@@ -1382,21 +1382,21 @@ void PipboyMenu_UpdateStoredPipboyPage(char* arg0)
         atexit_atonexit(atexit_UserEvents_QQuickInventory_QuickInventoryStr);
     }
     char* value13 = UserEvents_QQuickInventory_QuickInventoryStr;
-    char* value14 = *reinterpret_cast<char**>(arg0);
+    char* value14 = *reinterpret_cast<char**>(arEventName);
     if (value14 == value13) {
         CurrPage = 1;
         return;
     }
     char* result15 = UserEvents_QQuickData();
     char* value16 = *reinterpret_cast<char**>(result15);
-    char* value17 = *reinterpret_cast<char**>(arg0);
+    char* value17 = *reinterpret_cast<char**>(arEventName);
     if (value17 == value16) {
         CurrPage = 2;
         return;
     }
     char* result18 = UserEvents_QQuickMap(value16);
     char* value19 = *reinterpret_cast<char**>(result18);
-    char* value20 = *reinterpret_cast<char**>(arg0);
+    char* value20 = *reinterpret_cast<char**>(arEventName);
     if (value20 == value19) {
         CurrPage = 3;
         return;
@@ -1404,7 +1404,7 @@ void PipboyMenu_UpdateStoredPipboyPage(char* arg0)
     char* result21 = UserEvents_QQuickRadio(value19);
     uint32_t value22 = CurrPage;
     char* value23 = *reinterpret_cast<char**>(result21);
-    char* value24 = *reinterpret_cast<char**>(arg0);
+    char* value24 = *reinterpret_cast<char**>(arEventName);
     uint32_t value25 = value24 == value23 ? 4 : value22;
     CurrPage = value25;
 }
@@ -1538,32 +1538,32 @@ void PipboyMenu_RefreshCursor(char*);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyMenu_UpdatePipboyData(char* arg0)
+void PipboyMenu_UpdatePipboyData(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x110));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x110)))[2]((arg0 + 0x110));
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x130));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x130)))[2]((arg0 + 0x130));
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x148));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x148)))[2]((arg0 + 0x148));
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x160));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x160)))[2]((arg0 + 0x160));
-    char* value9 = *reinterpret_cast<char**>((arg0 + 0x178));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x178)))[2]((arg0 + 0x178));
-    char* value11 = *reinterpret_cast<char**>((arg0 + 0x190));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x190)))[2]((arg0 + 0x190));
-    char* value13 = *reinterpret_cast<char**>((arg0 + 0x1A8));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x1A8)))[2]((arg0 + 0x1A8));
-    char* value15 = *reinterpret_cast<char**>((arg0 + 0x1C0));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x1C0)))[2]((arg0 + 0x1C0));
-    char* value17 = *reinterpret_cast<char**>((arg0 + 0x220));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x220)))[2]((arg0 + 0x220));
-    char* value19 = *reinterpret_cast<char**>((arg0 + 0x240));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x240)))[2]((arg0 + 0x240));
-    PipboyMenu_RefreshCursor(arg0);
-    uint32_t value22 = *reinterpret_cast<uint32_t*>((arg0 + 0x28));
-    char* value23 = *reinterpret_cast<char**>((arg0 + 0x30));
-    char* value24 = *reinterpret_cast<char**>((arg0 + 0x20));
+    char* value1 = *reinterpret_cast<char**>((self + 0x110));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x110)))[2]((self + 0x110));
+    char* value3 = *reinterpret_cast<char**>((self + 0x130));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x130)))[2]((self + 0x130));
+    char* value5 = *reinterpret_cast<char**>((self + 0x148));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x148)))[2]((self + 0x148));
+    char* value7 = *reinterpret_cast<char**>((self + 0x160));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x160)))[2]((self + 0x160));
+    char* value9 = *reinterpret_cast<char**>((self + 0x178));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x178)))[2]((self + 0x178));
+    char* value11 = *reinterpret_cast<char**>((self + 0x190));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x190)))[2]((self + 0x190));
+    char* value13 = *reinterpret_cast<char**>((self + 0x1A8));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x1A8)))[2]((self + 0x1A8));
+    char* value15 = *reinterpret_cast<char**>((self + 0x1C0));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x1C0)))[2]((self + 0x1C0));
+    char* value17 = *reinterpret_cast<char**>((self + 0x220));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x220)))[2]((self + 0x220));
+    char* value19 = *reinterpret_cast<char**>((self + 0x240));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x240)))[2]((self + 0x240));
+    PipboyMenu_RefreshCursor(self);
+    uint32_t value22 = *reinterpret_cast<uint32_t*>((self + 0x28));
+    char* value23 = *reinterpret_cast<char**>((self + 0x30));
+    char* value24 = *reinterpret_cast<char**>((self + 0x20));
     uint32_t value25 = value22 & 0x8f;
     bool value26 = value25 == 0xA;
     Scaleform_GFx_Value_ObjectInterface_Invoke(value24, value23, 0, "InvalidateData", 0, 0, value26);
@@ -2191,10 +2191,10 @@ void PipboyManager_TriggerScreenEffect(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyMenu_SetShowingModalMessage(char* arg0, uint8_t arg1)
+void PipboyMenu_SetShowingModalMessage(char* self, uint8_t abShow)
 {
-    *reinterpret_cast<uint8_t*>((arg0 + 0x25A)) = arg1;
-    PipboyMenu_RefreshCursor(arg0);
+    *reinterpret_cast<uint8_t*>((self + 0x25A)) = abShow;
+    PipboyMenu_RefreshCursor(self);
     char* value2 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
     PipboyManager_TriggerScreenEffect(value2, 3);
 }

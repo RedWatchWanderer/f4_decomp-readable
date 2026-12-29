@@ -184,12 +184,8 @@ public:
 TESWaterForm::TESWaterForm()
 {
     formType = 0x57;
-#ifdef __clang__
     // The reduced class declaration omits virtual slots before InitializeData.
     TESWaterForm::InitializeData();
-#else
-    InitializeData();
-#endif
     iCurrentTextureSelect01 = 0;
     iCurrentTextureSelect02 = 0;
     fFrequencyX = 9;

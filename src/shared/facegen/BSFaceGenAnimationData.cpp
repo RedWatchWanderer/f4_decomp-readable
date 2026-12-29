@@ -559,8 +559,8 @@ unsigned __int64 BSFaceGenAnimationData_ResetCurrentMorphs();
 
 void BSFaceGenAnimationData_ResetCurrentMorphsForDeath(Object* apThis, float afArg1)
 {
-	unsigned __int64 r0 = BSFaceGenAnimationData_ResetCurrentMorphs();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 resetCurrentMorphs = BSFaceGenAnimationData_ResetCurrentMorphs();
+	unsigned __int64 v0 = resetCurrentMorphs;
 	apThis->u2a8 = 5;
 	apThis->f2ac = afArg1;
 }

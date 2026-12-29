@@ -128,17 +128,17 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t MovementMessageFreezeDirection_Read(uint64_t arg1, uint64_t arg2)
+uint64_t MovementMessageFreezeDirection_Read(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<DispatchInterface_23*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_23*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value381 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value381;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = value381;
     if (!(value381 != 3)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }
-    const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(arg2)->Invoke(arg1 + 0x14);
+    const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(arStream)->Invoke(self + 0x14);
     return callResult671;
 }
 }   // namespace ns_MovementMessageFreezeDirection_Read

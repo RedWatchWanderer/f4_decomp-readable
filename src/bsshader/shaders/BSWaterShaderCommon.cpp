@@ -96,10 +96,10 @@ extern uint8_t str_WaterParams4[];
 extern uint8_t str_NormalsAmplitude[];
 extern uint8_t str_Add_your_constant_to_BSWaterShaderPixelC[];
 
-uint8_t * BSWaterShaderPixelConstants_GetString(uint32_t argument1)
+uint8_t * BSWaterShaderPixelConstants_GetString(uint32_t auiIndex)
 
 {
-  switch(argument1) {
+  switch(auiIndex) {
   case 0:
     return str_TextureProj;
   case 1:

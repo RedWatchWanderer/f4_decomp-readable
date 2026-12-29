@@ -355,10 +355,10 @@ public:
 };
 uint64_t BGSObjectInstance_SaveGame_BGSSaveGameBuffer(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t BGSObjectInstance_SaveGame_BGSSaveFormBuffer(uint64_t arg1, uint64_t arg2)
+uint64_t BGSObjectInstance_SaveGame_BGSSaveFormBuffer(uint64_t self, uint64_t apSaveGameBuffer)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
-    return BGSObjectInstance_SaveGame_BGSSaveGameBuffer(arg1, arg2, callResult1, 0);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apSaveGameBuffer)->Invoke();
+    return BGSObjectInstance_SaveGame_BGSSaveGameBuffer(self, apSaveGameBuffer, callResult1, 0);
 }
 }   // namespace ns_BGSObjectInstance_SaveGame_BGSSaveFormBuffer
 
@@ -382,8 +382,8 @@ void BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(unsigned __int64
 
 void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(unsigned __int64 auiArg0, Arg1* apArg1)
 {
-	unsigned __int64 r0 = BGSLoadFormData_GetReference(&apArg1->k28);
-	BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(auiArg0, apArg1, r0);
+	unsigned __int64 k282 = BGSLoadFormData_GetReference(&apArg1->k28);
+	BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(auiArg0, apArg1, k282);
 }
 }   // namespace ns_BGSObjectInstance_LoadGame_BGSLoadFormBuffer
 

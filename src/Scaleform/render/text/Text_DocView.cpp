@@ -157,9 +157,9 @@ LoadedNode* HashSetBase<LoadedNode, LoadedNode::NodeHashF, LoadedNode::NodeAltHa
 namespace ns_Scaleform_Alg_LowerBound_DocView {
 extern void Scaleform_Alg_LowerBoundSliced_DocView(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Alg_LowerBound_DocView(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Alg_LowerBound_DocView(int64_t arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_DocView((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_Alg_LowerBoundSliced_DocView((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_DocView
@@ -858,49 +858,49 @@ inline void ClearRange4(uint64_t *p)
     *(uint16_t *)(p + 4) = 0;
 }
 
-uint64_t * Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(uint64_t *a1)
+uint64_t * Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(uint64_t *self)
 {
-    *a1 = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-    a1[3] = 0;
-    a1[4] = 0;
-    a1[5] = 0;
-    a1[7] = 0;
-    a1[8] = 0;
-    a1[9] = 0;
-    a1[10] = 0;
-    a1[0xb] = 0;
-    a1[0xc] = 0;
-    a1[0xd] = 0;
-    a1[6] = 0xffffffffffffffff;
-    ClearRange2(a1 + 0xe);
-    a1[0x11] = 0;
-    a1[0x12] = 0;
-    a1[0x13] = 0xffffffffffffffff;
-    ClearRange4(a1 + 0x14);
-    a1[0x19] = 0;
-    *(uint32_t *)(a1 + 0x1a) = 0;
-    a1[0x1b] = 0;
-    a1[0x1c] = 0;
-    a1[0x1d] = 0;
-    *(uint32_t *)(a1 + 0x1e) = 0;
-    a1[0x1f] = 0;
-    *(uint32_t *)(a1 + 0x20) = 0x3f800000;
-    a1[0x21] = 0;
-    a1[0x22] = 0;
-    a1[0x23] = 0;
-    a1[0x24] = 0;
-    *(uint32_t *)(a1 + 0x25) = 0;
-    *(uint32_t *)(a1 + 0x26) = 0;
-    *(uint32_t *)((int64_t)a1 + 300) = 0xffffffff;
-    a1[0x27] = 0;
-    a1[0x28] = 0;
-    *(uint16_t *)(a1 + 0x29) = 0;
-    *(uint16_t *)((int64_t)a1 + 0x151) = 0;
-    a1[0x2b] = 0;
-    *(uint8_t *)(a1 + 0x2a) = 0;
-    return a1;
+    *self = 0;
+    self[1] = 0;
+    self[2] = 0;
+    self[3] = 0;
+    self[4] = 0;
+    self[5] = 0;
+    self[7] = 0;
+    self[8] = 0;
+    self[9] = 0;
+    self[10] = 0;
+    self[0xb] = 0;
+    self[0xc] = 0;
+    self[0xd] = 0;
+    self[6] = 0xffffffffffffffff;
+    ClearRange2(self + 0xe);
+    self[0x11] = 0;
+    self[0x12] = 0;
+    self[0x13] = 0xffffffffffffffff;
+    ClearRange4(self + 0x14);
+    self[0x19] = 0;
+    *(uint32_t *)(self + 0x1a) = 0;
+    self[0x1b] = 0;
+    self[0x1c] = 0;
+    self[0x1d] = 0;
+    *(uint32_t *)(self + 0x1e) = 0;
+    self[0x1f] = 0;
+    *(uint32_t *)(self + 0x20) = 0x3f800000;
+    self[0x21] = 0;
+    self[0x22] = 0;
+    self[0x23] = 0;
+    self[0x24] = 0;
+    *(uint32_t *)(self + 0x25) = 0;
+    *(uint32_t *)(self + 0x26) = 0;
+    *(uint32_t *)((int64_t)self + 300) = 0xffffffff;
+    self[0x27] = 0;
+    self[0x28] = 0;
+    *(uint16_t *)(self + 0x29) = 0;
+    *(uint16_t *)((int64_t)self + 0x151) = 0;
+    self[0x2b] = 0;
+    *(uint8_t *)(self + 0x2a) = 0;
+    return self;
 }
 }   // namespace ns_Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView
 
@@ -1215,22 +1215,22 @@ namespace ns_Scaleform_Render_Text_TextFilter_ctor {
 extern uint8_t Scaleform_Render_Text_TextFilter_vftable[];
 void Scaleform_Render_Text_TextFilter_SetDefaultShadow(uint8_t*);
 
-uint64_t Scaleform_Render_Text_TextFilter_ctor(uint8_t* a0)
+uint64_t Scaleform_Render_Text_TextFilter_ctor(uint8_t* self)
 {
-    *(uint32_t*)(a0 + 0x8) = 1;
-    ((uint64_t*)(a0))[0] = (uint64_t)Scaleform_Render_Text_TextFilter_vftable;
-    *(uint32_t*)(a0 + 0x20) = 1;
-    *(uint32_t*)(a0 + 0x24) = 0x42c80000;
-    ((uint64_t*)(a0 + 0x28))[0] = (uint64_t)0x42c80000;
-    *(uint32_t*)(a0 + 0x1c) = 0;
-    *(uint32_t*)(a0 + 0x30) = 0;
-    ((uint32_t*)(a0 + 0x34))[0] = 0x3f800000;
-    *(uint32_t*)(a0 + 0x39) = 0xff0000;
-    *(uint8_t*)(a0 + 0x38) = (uint8_t)0x0;
-    *(uint16_t*)(a0 + 0x3d) = (uint16_t)0x0;
-    *(uint8_t*)(a0 + 0x3f) = (uint8_t)0x0;
-    Scaleform_Render_Text_TextFilter_SetDefaultShadow(a0);
-    return (uint64_t)a0;
+    *(uint32_t*)(self + 0x8) = 1;
+    ((uint64_t*)(self))[0] = (uint64_t)Scaleform_Render_Text_TextFilter_vftable;
+    *(uint32_t*)(self + 0x20) = 1;
+    *(uint32_t*)(self + 0x24) = 0x42c80000;
+    ((uint64_t*)(self + 0x28))[0] = (uint64_t)0x42c80000;
+    *(uint32_t*)(self + 0x1c) = 0;
+    *(uint32_t*)(self + 0x30) = 0;
+    ((uint32_t*)(self + 0x34))[0] = 0x3f800000;
+    *(uint32_t*)(self + 0x39) = 0xff0000;
+    *(uint8_t*)(self + 0x38) = (uint8_t)0x0;
+    *(uint16_t*)(self + 0x3d) = (uint16_t)0x0;
+    *(uint8_t*)(self + 0x3f) = (uint8_t)0x0;
+    Scaleform_Render_Text_TextFilter_SetDefaultShadow(self);
+    return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFilter_ctor
 
@@ -1727,12 +1727,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_Render_Text_RightToLeftIterator_dtor(int64_t argument1)
+void Scaleform_Render_Text_RightToLeftIterator_dtor(int64_t self)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1 + 0x30);
+  value2 = *(int64_t *)(self + 0x30);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -3266,13 +3266,13 @@ struct DispatchObject
 int64_t Scaleform_SFwcslen(void* source);
 void Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(void* target, void* source, int64_t index, void* arg5, uint8_t bit, uint8_t flag, uint64_t zero1, uint64_t zero2, uint64_t zero3);
 
-void Scaleform_Render_Text_DocView_AppendHtml_wchar_t(DispatchObject* object, void* source, int64_t index, uint8_t flag, void* arg5)
+void Scaleform_Render_Text_DocView_AppendHtml_wchar_t(DispatchObject* object, void* source, int64_t index, uint8_t flag, void* pimgInfoArr)
 {
     if (index == -1)
         index = Scaleform_SFwcslen(source);
 
     uint8_t bit = (uint8_t)(object->flags >> 2) & 1;
-    Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(object->target, source, index, arg5, bit, flag, 0, 0, 0);
+    Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(object->target, source, index, pimgInfoArr, bit, flag, 0, 0, 0);
     object->unk08(6);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_AppendHtml_wchar_t
@@ -5989,13 +5989,13 @@ namespace ns_Scaleform_Render_Text_DocView_GetMaxHScroll {
 extern void Scaleform_Render_Text_DocView_Format(void);
 extern void Scaleform_Render_Text_DocView_GetMaxHScrollValue(uint64_t);
 
-void Scaleform_Render_Text_DocView_GetMaxHScroll(int64_t argument1)
+void Scaleform_Render_Text_DocView_GetMaxHScroll(int64_t self)
 {
-  if ((*(uint8_t *)(argument1 + 0x14b) & 3) != 0) {
+  if ((*(uint8_t *)(self + 0x14b) & 3) != 0) {
     Scaleform_Render_Text_DocView_Format();
-    *(uint8_t *)(argument1 + 0x14b) = *(uint8_t *)(argument1 + 0x14b) & 0xfc;
+    *(uint8_t *)(self + 0x14b) = *(uint8_t *)(self + 0x14b) & 0xfc;
   }
-  Scaleform_Render_Text_DocView_GetMaxHScrollValue((uint64_t)(argument1));
+  Scaleform_Render_Text_DocView_GetMaxHScrollValue((uint64_t)(self));
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetMaxHScroll
@@ -7609,17 +7609,17 @@ Color HighlightInfo::GetTextColor() const
 namespace ns_Scaleform_Render_Text_DocView_GetTextHeight {
 extern void Scaleform_Render_Text_DocView_Format(void);
 
-float Scaleform_Render_Text_DocView_GetTextHeight(int64_t argument1)
+float Scaleform_Render_Text_DocView_GetTextHeight(int64_t self)
 {
   float value1;
 
-  if ((*(uint8_t *)(argument1 + 0x14b) & 3) != 0) {
+  if ((*(uint8_t *)(self + 0x14b) & 3) != 0) {
     Scaleform_Render_Text_DocView_Format();
-    *(uint8_t *)(argument1 + 0x14b) = *(uint8_t *)(argument1 + 0x14b) & 0xfc;
+    *(uint8_t *)(self + 0x14b) = *(uint8_t *)(self + 0x14b) & 0xfc;
   }
   value1 = 0.0;
-  if (*(uint32_t *)(argument1 + 0xc4) != 0) {
-    value1 = (float)*(uint32_t *)(argument1 + 0xc4);
+  if (*(uint32_t *)(self + 0xc4) != 0) {
+    value1 = (float)*(uint32_t *)(self + 0xc4);
   }
   return value1;
 }
@@ -7629,17 +7629,17 @@ float Scaleform_Render_Text_DocView_GetTextHeight(int64_t argument1)
 namespace ns_Scaleform_Render_Text_DocView_GetTextWidth {
 extern void Scaleform_Render_Text_DocView_Format(void);
 
-float Scaleform_Render_Text_DocView_GetTextWidth(int64_t argument1)
+float Scaleform_Render_Text_DocView_GetTextWidth(int64_t self)
 {
   float value1;
 
-  if ((*(uint8_t *)(argument1 + 0x14b) & 3) != 0) {
+  if ((*(uint8_t *)(self + 0x14b) & 3) != 0) {
     Scaleform_Render_Text_DocView_Format();
-    *(uint8_t *)(argument1 + 0x14b) = *(uint8_t *)(argument1 + 0x14b) & 0xfc;
+    *(uint8_t *)(self + 0x14b) = *(uint8_t *)(self + 0x14b) & 0xfc;
   }
   value1 = 0.0;
-  if (*(uint32_t *)(argument1 + 0xc0) != 0) {
-    value1 = (float)*(uint32_t *)(argument1 + 0xc0);
+  if (*(uint32_t *)(self + 0xc0) != 0) {
+    value1 = (float)*(uint32_t *)(self + 0xc0);
   }
   return value1;
 }
@@ -10304,11 +10304,11 @@ struct BufferOwner {
 void Scaleform_Render_Text_StyledText_Remove(char* buffer, const char* begin, size_t length);
 void* Scaleform_Render_Text_StyledText_InsertString(char* buffer, const char* arg2, const char* begin, void* arg5, uint32_t flag);
 
-void* Scaleform_Render_Text_DocView_ReplaceTextA(BufferOwner* owner, const char* arg2, const char* begin, const char* end, void* arg5)
+void* Scaleform_Render_Text_DocView_ReplaceTextA(BufferOwner* owner, const char* pstr, const char* begin, const char* end, void* strLen)
 {
     size_t length = end >= begin ? (size_t)(end - begin) : 0;
     Scaleform_Render_Text_StyledText_Remove(owner->buffer, begin, length);
-    return Scaleform_Render_Text_StyledText_InsertString(owner->buffer, arg2, begin, arg5, 1);
+    return Scaleform_Render_Text_StyledText_InsertString(owner->buffer, pstr, begin, strLen, 1);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_ReplaceTextA
 
@@ -12452,11 +12452,11 @@ namespace ns_Scaleform_Render_Text_DocView_SetTextFormat {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_Render_Text_StyledText_SetTextFormat(uint64_t);
 
-void Scaleform_Render_Text_DocView_SetTextFormat(int64_t *argument1)
+void Scaleform_Render_Text_DocView_SetTextFormat(int64_t *self)
 {
-  *(uint8_t *)((int64_t)argument1 + 0x14b) = *(uint8_t *)((int64_t)argument1 + 0x14b) & 0xef;
-  Scaleform_Render_Text_StyledText_SetTextFormat((uint64_t)(argument1[2]));
-                     ((Callback2V)(*(uint64_t *)(*argument1 + 8)))((uint64_t)(argument1), (uint64_t)(1));
+  *(uint8_t *)((int64_t)self + 0x14b) = *(uint8_t *)((int64_t)self + 0x14b) & 0xef;
+  Scaleform_Render_Text_StyledText_SetTextFormat((uint64_t)(self[2]));
+                     ((Callback2V)(*(uint64_t *)(*self + 8)))((uint64_t)(self), (uint64_t)(1));
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetTextFormat

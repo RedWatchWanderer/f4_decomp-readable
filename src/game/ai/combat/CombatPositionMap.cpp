@@ -218,9 +218,9 @@ extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 }
 
-void CombatPositionMap_dtor(void* param_rcx)
+void CombatPositionMap_dtor(void* self)
 {
-    void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x10);
+    void* param_rcx_adj = (void*)((uint8_t*)self + 0x10);
     BSTScatterTableBase_dtor_CombatPositionMap(param_rcx_adj);
     BSTSingletonSDMBase_pinstanceS_CombatPositionMap = 0;
 }
@@ -1184,14 +1184,14 @@ static __forceinline void DecRefCount(uint8_t *obj)
     }
 }
 
-uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *a2,uint8_t *a3)
+uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *positionKey,uint8_t *position)
 {
     uint8_t *self;
     struct { uint8_t *v; } w_v3;
     uint32_t home_8;
     uint8_t *home_10;
 
-    home_8 = *a2;
+    home_8 = *positionKey;
     self = *(uint8_t **)*a1;
     home_10 = (uint8_t *)0x0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint8_t *)&home_8, (uint8_t *)&home_10);
@@ -1200,8 +1200,8 @@ uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *
     if (w_v3.v != (uint8_t *)0x0) {
         DecRefCount(w_v3.v + 0x20);
     }
-    ((BGSSaveGameBuffer *)(*(uint8_t **)*a1))->SaveDataEndian((void const *)((uint8_t *)(a2 + 1)), 4, 4, 0);
-    ((CombatPosition *)(a3))->SaveGame((BGSSaveGameBuffer *)(*(uint8_t **)*a1));
+    ((BGSSaveGameBuffer *)(*(uint8_t **)*a1))->SaveDataEndian((void const *)((uint8_t *)(positionKey + 1)), 4, 4, 0);
+    ((CombatPosition *)(position))->SaveGame((BGSSaveGameBuffer *)(*(uint8_t **)*a1));
     return 1;
 }
 }   // namespace ns_CombatPositionMap_lambda_522c9eb8_operator_call

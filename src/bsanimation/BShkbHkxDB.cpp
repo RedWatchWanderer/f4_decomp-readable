@@ -478,14 +478,14 @@ bool ProjectDBData::BeginPopulateHandles(HandleArrayT*& arpHandleA)
 
 // @f4 0x1414a6730
 namespace ns_BShkbHkxDB_ProjectDBData_EndPopulateHandles {
-uint32_t BShkbHkxDB_ProjectDBData_EndPopulateHandles(uint64_t arg1)
+uint32_t BShkbHkxDB_ProjectDBData_EndPopulateHandles(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x158);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x158);
     if (value1 != 1) {
         return value1;
     }
     _mm_mfence();
-    *reinterpret_cast<uint32_t*>(arg1 + 0x158) = 2;
+    *reinterpret_cast<uint32_t*>(self + 0x158) = 2;
     return value1;
 }
 }   // namespace ns_BShkbHkxDB_ProjectDBData_EndPopulateHandles
@@ -569,14 +569,14 @@ bool ProjectDBData::BeginInit(InitData& arInitData)
 
 // @f4 0x1414a68c0
 namespace ns_BShkbHkxDB_ProjectDBData_EndInit {
-uint32_t BShkbHkxDB_ProjectDBData_EndInit(uint64_t arg1)
+uint32_t BShkbHkxDB_ProjectDBData_EndInit(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x158);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x158);
     if (value1 != 3) {
         return value1;
     }
     _mm_mfence();
-    *reinterpret_cast<uint32_t*>(arg1 + 0x158) = 4;
+    *reinterpret_cast<uint32_t*>(self + 0x158) = 4;
     return value1;
 }
 }   // namespace ns_BShkbHkxDB_ProjectDBData_EndInit
@@ -688,8 +688,8 @@ unsigned __int64 BSResource_PrepareName(Object*, unsigned int, unsigned __int64,
 
 Object* BShkbHkxDB_NameContext_ctor(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = BSResource_PrepareName(apThis, 0x104, auiArg1, sHkxDBNameContextPrefixS_uValue_str);
-	apThis->u108 = r0;
+	unsigned __int64 prepareName = BSResource_PrepareName(apThis, 0x104, auiArg1, sHkxDBNameContextPrefixS_uValue_str);
+	apThis->u108 = prepareName;
 	return apThis;
 }
 }   // namespace ns_BShkbHkxDB_NameContext_ctor
@@ -3161,13 +3161,13 @@ RefCountedHolder* BShkbHkxDB_DBTraits_ArgsType_ctor(RefCountedHolder* self, cons
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB_ArgsType {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB_ArgsType(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB_ArgsType(uint64_t self, uint64_t aNameText, uint64_t arUserArgs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    BSFixedString_ctor_2((arg1 + 8), arg3 + 0x8);
-    BSFixedString_ctor_2(arg1 + 0x10, arg2);
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arUserArgs);
+    *reinterpret_cast<uint64_t*>(self) = value1;
+    BSFixedString_ctor_2((self + 8), arUserArgs + 0x8);
+    BSFixedString_ctor_2(self + 0x10, aNameText);
+    return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BShkbHkxDB_ArgsType
 
@@ -3691,18 +3691,18 @@ void BSResource_REntryCache_Clear_BSAnimationDBData(uint64_t);
 void BSFixedString_dtor(uint64_t);
 void BSResource_DAP_Deallocate(uint64_t);
 
-void BSResource_EntryDBBase_dtor_BShkbHkxDB(int64_t arg1)
+void BSResource_EntryDBBase_dtor_BShkbHkxDB(int64_t self)
 {
     int count = 0x3ff;
-    uint64_t* entry = (uint64_t*)(arg1 + 0x22508);
+    uint64_t* entry = (uint64_t*)(self + 0x22508);
     do {
         entry -= 3;
         BSFixedString_dtor((uint64_t)&entry[1]);
         BSFixedString_dtor((uint64_t)&entry[0]);
         --count;
     } while (count >= 0);
-    BSResource_REntryCache_Clear_BSAnimationDBData((uint64_t)(arg1 + 0x80));
-    BSResource_DAP_Deallocate((uint64_t)(*(uint64_t *)(arg1 + 0x88)));
+    BSResource_REntryCache_Clear_BSAnimationDBData((uint64_t)(self + 0x80));
+    BSResource_DAP_Deallocate((uint64_t)(*(uint64_t *)(self + 0x88)));
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BShkbHkxDB
 
@@ -4853,10 +4853,10 @@ struct TempBuffer {
 void* BSResource_ID_ctor_char_BSResourceID(TempBuffer* buffer);
 void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(void* target, void* a, void* b, void* c, bool flag, void* extra);
 
-void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_BSAnimationDBData(void* target, void* arg2, void* arg3, bool arg4, void* arg5)
+void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_BSAnimationDBData(void* target, void* apNameNext, void* arResult, bool abCreateIfNotExist, void* arUserArgs)
 {
     TempBuffer buffer;
-    BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(target, arg2, BSResource_ID_ctor_char_BSResourceID(&buffer), arg3, arg4, arg5);
+    BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(target, apNameNext, BSResource_ID_ctor_char_BSResourceID(&buffer), arResult, abCreateIfNotExist, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BShkbHkxDB_char_BSAnimationDBData
 

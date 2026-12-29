@@ -447,7 +447,7 @@ extern "C" {
 extern void BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2(void* a, Node* b);
 
 // src: reasoned name (spin-locked head pop with deferred release)
-bool PathManagerServer_GetNextTask(S* self, void* arg2)
+bool PathManagerServer_GetNextTask(S* self, void* arspTask)
 {
     unsigned spins = 0;
     if (_InterlockedCompareExchange(&self->lock70, 1, 0) != 0) {
@@ -463,7 +463,7 @@ bool PathManagerServer_GetNextTask(S* self, void* arg2)
     _mm_mfence();
     Node* head = self->head50;
     bool had = head != 0;
-    BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2(arg2, head);
+    BSTSmartPointer_operator_assign_PathingTaskData_BSTSmartPointerIntrusiveRefCount_BSPathManager_2(arspTask, head);
     if (had) {
         _InterlockedDecrement(&head->refs);
         Node* next = head->next20;
@@ -1258,8 +1258,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 
 void BSPathManager_SetUpdateTime(Object* apThis, float afArg1)
 {
-	unsigned __int64 r0 = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
+	unsigned __int64 v0 = timer;
 	apThis->u8 = v0;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afArg1);
 	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
@@ -1338,20 +1338,20 @@ Object4* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(void*
 
 bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1, Object3* apArg2)
 {
-    Object4* value2;
+    Object4* next;
     if (apArg1->m2c80 != 0)
     {
-        value2 = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next((uint8_t*)apArg1->m2c80 + 0x800, apArg2);
+        next = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next((uint8_t*)apArg1->m2c80 + 0x800, apArg2);
     }
     else
     {
-        value2 = 0;
+        next = 0;
     }
-    bool value3 = value2 != 0;
+    bool value3 = next != 0;
     if (value3)
     {
         Object6* oldValue = apArg2->m0;
-        Object5* newValue = value2->m0;
+        Object5* newValue = next->m0;
         int refCount = -1;
         if (oldValue != (Object6*)newValue)
         {
@@ -1369,16 +1369,16 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1,
                 }
             }
         }
-        if (value2->m0 != 0)
+        if (next->m0 != 0)
         {
-            Object5* value9 = value2->m0;
-            long count0 = _InterlockedDecrement((long*)&value2->m0->m8);
+            Object5* value9 = next->m0;
+            long count0 = _InterlockedDecrement((long*)&next->m0->m8);
             if (count0 == 0)
             {
                 value9->vf1();
             }
         }
-        BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add((uint8_t*)apArg1->m2c80 + 0x1a00, value2);
+        BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add((uint8_t*)apArg1->m2c80 + 0x1a00, next);
     }
     return value3;
 }

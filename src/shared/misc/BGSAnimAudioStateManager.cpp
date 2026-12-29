@@ -352,13 +352,13 @@ int BGSAnimAudioStateManager_lambda_788da6c5_helper_func_cdecl(Context* context,
 namespace ns_BGSAnimAudioStateManager_lambda_0761635c_helper_func_cdecl {
 extern "C" void BGSAnimAudioStateManager_lambda_0761635c_operator_call(uint32_t param_rcx, uint32_t* param_rdx, void* param_r8, void* param_r9);
 
-void BGSAnimAudioStateManager_lambda_0761635c_helper_func_cdecl(void* param_rcx, void* param_rdx, void* param_r8)
+void BGSAnimAudioStateManager_lambda_0761635c_helper_func_cdecl(void* ahRef, void* arspSounds, void* arRemoveRef)
 {
-    uint32_t param_rcx_val = *(uint32_t*)param_rcx;
-    void* param_r9_val = param_r8;
+    uint32_t param_rcx_val = *(uint32_t*)ahRef;
+    void* param_r9_val = arRemoveRef;
     uint32_t out_val = param_rcx_val;
 
-    BGSAnimAudioStateManager_lambda_0761635c_operator_call(0, &out_val, param_rdx, param_r9_val);
+    BGSAnimAudioStateManager_lambda_0761635c_operator_call(0, &out_val, arspSounds, param_r9_val);
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_0761635c_helper_func_cdecl
 
@@ -398,9 +398,9 @@ extern "C" {
     void RefAnimSounds_StopAllSounds(void* param);
 }
 
-int32_t BGSAnimAudioStateManager_lambda_ec90030d_operator_call(void* param_rdi, void* param_rsi, void** param_r8)
+int32_t BGSAnimAudioStateManager_lambda_ec90030d_operator_call(void* self, void* parameter0, void** arspSounds)
 {
-    RefAnimSounds_StopAllSounds(*param_r8);
+    RefAnimSounds_StopAllSounds(*arspSounds);
     return 1;
 }
 }   // namespace ns_BGSAnimAudioStateManager_lambda_ec90030d_operator_call
@@ -724,15 +724,15 @@ int BGSAnimAudioStateManager_lambda_41f87138_operator_call(TypeMatcher* matcher,
 namespace ns_BGSAnimAudioStateManager_lambda_e7548c45_operator_call {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
-int BGSAnimAudioStateManager_lambda_e7548c45_operator_call(uint64_t *argument1,int64_t *argument2)
+int BGSAnimAudioStateManager_lambda_e7548c45_operator_call(uint64_t *self,int64_t *arEquippedItem)
 {
   uint64_t *value1;
   uint64_t value2;
 
-  argument2 = (int64_t *)*argument2;
-  if (*(char *)((int64_t)argument2 + 0x1a) == *(char *)*argument1) {
-    value1 = *(uint64_t **)argument1[1];
-    value2 = ((Callback2R)(*(uint64_t *)(*argument2 + 0x2e8)))((uint64_t)(argument2), (uint64_t)(value1[1]));
+  arEquippedItem = (int64_t *)*arEquippedItem;
+  if (*(char *)((int64_t)arEquippedItem + 0x1a) == *(char *)*self) {
+    value1 = *(uint64_t **)self[1];
+    value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(value1[1]));
     *(uint64_t *)*value1 = value2;
     return *(int64_t *)*value1 == 0;
   }
@@ -1214,9 +1214,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e7548c45(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_d652fd56(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_d652fd56(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -2004,14 +2004,14 @@ void BSTScatterTableBase_SetAtImpl_BGSAnimAudioStateManager_2(ScatterTable* tabl
 namespace ns_BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_ctor_BGSAnimAudioStateManager {
 uint64_t BSSpinLock_Lock(uint64_t, uint32_t);
 
-uint64_t BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_ctor_BGSAnimAudioStateManager(uint64_t arg1, uint64_t arg2)
+uint64_t BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_ctor_BGSAnimAudioStateManager(uint64_t self, uint64_t apLock)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    if (arg2 == 0) {
-        return arg1;
+    *reinterpret_cast<uint64_t*>(self) = apLock;
+    if (apLock == 0) {
+        return self;
     }
-    BSSpinLock_Lock(arg2, 0);
-    return arg1;
+    BSSpinLock_Lock(apLock, 0);
+    return self;
 }
 }   // namespace ns_BSAutoLock_BSSpinLock_BSAutoLockDefaultPolicy_ctor_BGSAnimAudioStateManager
 
@@ -2052,15 +2052,15 @@ struct Result {
     void* unk10;
 };
 
-extern "C" Result* BSTScatterTableEntry_ctor_AnimSoundEntry(Result* self, void* param_rdx, const void* param_r8, RefCounted** param_r9)
+extern "C" Result* BSTScatterTableEntry_ctor_AnimSoundEntry(Result* self, void* apNext, const void* aKey, RefCounted** aValue)
 {
-    BSFixedString_ctor_2(&self->str, param_r8);
-    self->ref = *param_r9;
-    RefCounted* ref = *param_r9;
+    BSFixedString_ctor_2(&self->str, aKey);
+    self->ref = *aValue;
+    RefCounted* ref = *aValue;
     if (ref != nullptr) {
         _InterlockedIncrement(&ref->refCount);
     }
-    self->unk10 = param_rdx;
+    self->unk10 = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_AnimSoundEntry
@@ -3616,9 +3616,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(void* param1, void* param2);
 }
 
-void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager(void* param, void* param2) {
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager(void* param, void* aRhs) {
     BSFixedString_operator_assign(param);
-    BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager((uint8_t*)param + 8, (uint8_t*)param2 + 8);
+    BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager((uint8_t*)param + 8, (uint8_t*)aRhs + 8);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager
 
@@ -3629,9 +3629,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager(void* param1, void* param2);
 }
 
-void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager_2(void* param_rcx, void* param_rdx, void* param_r8) {
-    void* rbx = param_rcx;
-    void* rdi = param_r8;
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_AnimSoundEntry_BGSAnimAudioStateManager_2(void* self, void* aKey, void* aValue) {
+    void* rbx = self;
+    void* rdi = aValue;
 
     BSFixedString_operator_assign(rbx);
 

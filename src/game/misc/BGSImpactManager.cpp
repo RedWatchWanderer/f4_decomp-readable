@@ -947,9 +947,9 @@ struct BGSImpactManager_lambda_63bfefe3_operator_call_Struct {
     uint64_t unk208;
 };
 
-extern "C" bool BGSImpactManager_lambda_63bfefe3_operator_call(void** self, void* param_rdx, BGSImpactManager_lambda_63bfefe3_operator_call_Struct* param_r8)
+extern "C" bool BGSImpactManager_lambda_63bfefe3_operator_call(void** self, void* param_rdx, BGSImpactManager_lambda_63bfefe3_operator_call_Struct* arBipedObj)
 {
-    BGSImpactManager_lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(param_r8->unk18);
+    BGSImpactManager_lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(arBipedObj->unk18);
     if (ptr != nullptr) {
         BGSImpactManager_lambda_63bfefe3_operator_call_Struct* inner = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(ptr->unk208);
         if (inner != nullptr) {

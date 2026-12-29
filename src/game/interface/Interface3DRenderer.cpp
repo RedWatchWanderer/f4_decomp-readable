@@ -269,10 +269,10 @@ struct SoundObject {
 };
 
 // Marks the object and starts the selected sound.  src: reasoned name
-void Interface3D_Renderer_Enable(SoundObject* self, bool a2)
+void Interface3D_Renderer_Enable(SoundObject* self, bool aUnhideGeometries)
 {
     self->m_ucField4c = 1;
-    if (!a2)
+    if (!aUnhideGeometries)
         return;
 
     void* p = (self->m_iField6c == 1) ? self->m_pField78 : self->m_pField80;
@@ -3812,18 +3812,18 @@ void Interface3D_Renderer_RenderPrepassesAndMenus(Arg2* arg2);
 void Interface3D_Renderer_RenderMain(Arg2* arg2, uint32_t val);
 }
 
-void Interface3DRenderer_lambda_a877013e_operator_call(Arg1* self, Arg2* arg2) {
-    if (arg2->flag53 == self->flag04) {
-        if (arg2->flag4c) {
-            Interface3D_Renderer_RenderPrepassesAndMenus(arg2);
-            Interface3D_Renderer_RenderMain(arg2, self->val00);
+void Interface3DRenderer_lambda_a877013e_operator_call(Arg1* self, Arg2* apR) {
+    if (apR->flag53 == self->flag04) {
+        if (apR->flag4c) {
+            Interface3D_Renderer_RenderPrepassesAndMenus(apR);
+            Interface3D_Renderer_RenderMain(apR, self->val00);
         }
-        AutoWriteLock guard(&arg2->lock30);
-        if (arg2->arr00.data) {
-            arg2->arr00.size = 0;
+        AutoWriteLock guard(&apR->lock30);
+        if (apR->arr00.data) {
+            apR->arr00.size = 0;
         }
-        if (arg2->arr18.data) {
-            arg2->arr18.size = 0;
+        if (apR->arr18.data) {
+            apR->arr18.size = 0;
         }
     }
 }
@@ -5146,9 +5146,9 @@ struct Type4_20
 
 unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x28);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -5161,19 +5161,19 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	v2->uc = apArg1->uc;
 	v2->u10 = apArg1->u10;
 	v2->p18 = apArg1->p18;
-	Type3_18* v3 = (Type3_18*)apArg1->p18;
-	if (v3)
+	Type3_18* p182 = (Type3_18*)apArg1->p18;
+	if (p182)
 	{
-	_InterlockedIncrement(&v3->u8);
+	_InterlockedIncrement(&p182->u8);
 	}
-	v2->p18 = v3;
+	v2->p18 = p182;
 	v2->p20 = apArg1->p20;
-	Type4_20* v4 = (Type4_20*)apArg1->p20;
-	if (v4)
+	Type4_20* p202 = (Type4_20*)apArg1->p20;
+	if (p202)
 	{
-	_InterlockedIncrement(&v4->u8);
+	_InterlockedIncrement(&p202->u8);
 	}
-	v2->p20 = v4;
+	v2->p20 = p202;
 	}
 	}
 	return v1;

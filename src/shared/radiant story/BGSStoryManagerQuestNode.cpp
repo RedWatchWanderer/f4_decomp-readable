@@ -23,6 +23,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/Member40_Object.h"
 #include "TESForm.h"
+#include "fields/BGSStoryManagerQuestNode.h"
 
 // @f4 0x1407f4ec0
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -1288,75 +1289,75 @@ void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_Acc
 namespace ns_BGSStoryManagerQuestNode_GetQuestsStarted {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
-int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t argument1)
+int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t self)
 
 {
   int64_t value1;
   uint32_t value2;
-  uint32_t value3;
+  uint32_t index2;
   uint64_t value4;
-  int value5;
+  int index;
   int64_t *value6;
-  int64_t value7;
+  int64_t index3;
 
-  value5 = 0;
-  if (*(uint32_t *)(argument1 + 0x58) != 0) {
-    value6 = *(int64_t **)(argument1 + 0x48);
-    value4 = (uint64_t)*(uint32_t *)(argument1 + 0x58);
+  index = 0;
+  if (((fields::BGSStoryManagerQuestNode *)self)->Children_iSize != 0) {
+    value6 = *(int64_t * *)&((fields::BGSStoryManagerQuestNode *)self)->Children_pBuffer;
+    value4 = (uint64_t)((fields::BGSStoryManagerQuestNode *)self)->Children_iSize;
     do {
       value1 = *value6;
       value2 = 0xffffffff;
-      value3 = 0;
+      index2 = 0;
       if (*(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x68) == 0) {
 finish:
         value2 = 0xffffffff;
-        value3 = 0;
+        index2 = 0;
         if (*(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x50) != 0) {
-          value7 = 0;
+          index3 = 0;
           do {
             if (value2 != 0xffffffff) goto done;
-            if (*(int64_t *)(value7 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x40)) == value1) {
-              value2 = value3;
+            if (*(int64_t *)(index3 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x40)) == value1) {
+              value2 = index2;
             }
-            value3 = value3 + 1;
-            value7 = value7 + 8;
-          } while (value3 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x50));
+            index2 = index2 + 1;
+            index3 = index3 + 8;
+          } while (index2 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x50));
           if (value2 != 0xffffffff) goto done;
         }
         value2 = 0xffffffff;
-        value3 = 0;
+        index2 = 0;
         if (*(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x80) != 0) {
-          value7 = 0;
+          index3 = 0;
           do {
             if (value2 != 0xffffffff) goto done;
-            if (*(int64_t *)(value7 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x70)) == value1) {
-              value2 = value3;
+            if (*(int64_t *)(index3 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x70)) == value1) {
+              value2 = index2;
             }
-            value3 = value3 + 1;
-            value7 = value7 + 8;
-          } while (value3 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x80));
+            index2 = index2 + 1;
+            index3 = index3 + 8;
+          } while (index2 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x80));
           if (value2 != 0xffffffff) goto done;
         }
       }
       else {
-        value7 = 0;
+        index3 = 0;
         do {
           if (value2 != 0xffffffff) goto done;
-          if (*(int64_t *)(value7 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x58)) == value1) {
-            value2 = value3;
+          if (*(int64_t *)(index3 + *(int64_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x58)) == value1) {
+            value2 = index2;
           }
-          value3 = value3 + 1;
-          value7 = value7 + 8;
-        } while (value3 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x68));
+          index2 = index2 + 1;
+          index3 = index3 + 8;
+        } while (index2 < *(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x68));
         if (value2 == 0xffffffff) goto finish;
 done:
-        value5 = value5 + 1;
+        index = index + 1;
       }
       value6 = value6 + 1;
       value4 = value4 - 1;
     } while (value4 != 0);
   }
-  return value5;
+  return index;
 }
 }   // namespace ns_BGSStoryManagerQuestNode_GetQuestsStarted
 
@@ -2048,10 +2049,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_TESQuest_uint_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_TESQuest_uint_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_TESQuest_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_TESQuest_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TESQuest_uint(table);
     }
 }
@@ -2073,12 +2074,12 @@ struct Map {
     void* table;
 };
 
-void BSTScatterTableBase_SetAtImpl_TESQuest_float_BSTScatterTableKernel(Map* map, uint64_t* key, uint64_t a3, uint64_t a4)
+void BSTScatterTableBase_SetAtImpl_TESQuest_float_BSTScatterTableKernel(Map* map, uint64_t* key, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     uint32_t h = hash;
-    while (!BSTScatterTableKernel_SetAt_TESQuest_float_NoOpPreviousValueFunctor(map, map->table, h, key, a3, a4)) {
+    while (!BSTScatterTableKernel_SetAt_TESQuest_float_NoOpPreviousValueFunctor(map, map->table, h, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TESQuest_float(map);
     }
 }

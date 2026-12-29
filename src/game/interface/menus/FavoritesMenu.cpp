@@ -1141,7 +1141,7 @@ void BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_Notify(__int64, __
 void BSTScatterTableBase_Rehash_FavoritesMenu(__int64);
 void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 
-void FavoritesManager_ToggleComponentFavorite(__int64 a0, __int64 a1)
+void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1006;
@@ -1170,7 +1170,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 a0, __int64 a1)
     __int64 v1052;
     unsigned int v1053;
     __int64 v1054;
-    unsigned char v1059;
+    unsigned char favoritesMenu;
     __int64 v1068;
     __int64 v1082;
     __int64 v1083;
@@ -1178,7 +1178,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 a0, __int64 a1)
     __int64 v1085;
     unsigned int v1086;
     __int64 v1087;
-    unsigned char v1092;
+    unsigned char favoritesMenu2;
     __int64 v1101;
     __int64 v1102;
     __int64 v1121;
@@ -1201,13 +1201,13 @@ void FavoritesManager_ToggleComponentFavorite(__int64 a0, __int64 a1)
     __int64 t6;
     __int64 t36;
     __int64 t37;
-    v1006 = (__int64)((__int64)(a0));
-    v1007 = (__int64)((__int64)(a0) + (__int64)392);
+    v1006 = (__int64)((__int64)(self));
+    v1007 = (__int64)((__int64)(self) + (__int64)392);
     v1008 = (__int64)((__int64)&v_lh0);
     v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (__int64)((__int64)(a1));
+    v1010 = (__int64)((__int64)(apComponent));
     v1011 = (unsigned char)((unsigned char)0);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1008), (__int64)((__int64)(a1)), (int)((int)(v1009)));
+    BSCRC32_GenerateCRC_uint64((__int64)(v1008), (__int64)((__int64)(apComponent)), (int)((int)(v1009)));
     v1025 = (__int64)(*(__int64*)((char*)(v1007) + 32));
     if (v1025 != (__int64)0) {
         v1026 = (unsigned int)(*(int*)((char*)(v1007) + 4));
@@ -1237,23 +1237,23 @@ void FavoritesManager_ToggleComponentFavorite(__int64 a0, __int64 a1)
     v1048 = (unsigned int)(v_lh3);
     v1049 = (__int64)(*(__int64*)((char*)(v1007) + 32));
     v1050 = (__int64)((__int64)&v_lh0);
-    v1051 = (__int64)((__int64)&a1);
+    v1051 = (__int64)((__int64)&apComponent);
     v1052 = (__int64)((__int64)&v_lh2);
     v1053 = (unsigned int)(v1048);
     v1054 = (__int64)(v1007);
-    v1059 = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1054), (__int64)(v1049), (int)((int)(v1053)), (__int64)(v1051), (__int64)(v1052), (__int64)(v1050));
-    if (v1059 == (unsigned char)0) {
+    favoritesMenu = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1054), (__int64)(v1049), (int)((int)(v1053)), (__int64)(v1051), (__int64)(v1052), (__int64)(v1050));
+    if (favoritesMenu == (unsigned char)0) {
         do {
             v1068 = (__int64)(v1007);
             BSTScatterTableBase_Rehash_FavoritesMenu((__int64)(v1068));
             v1082 = (__int64)(*(__int64*)((char*)(v1007) + 32));
             v1083 = (__int64)((__int64)&v_lh0);
             v1084 = (__int64)((__int64)&v_lh2);
-            v1085 = (__int64)((__int64)&a1);
+            v1085 = (__int64)((__int64)&apComponent);
             v1086 = (unsigned int)(v1048);
             v1087 = (__int64)(v1007);
-            v1092 = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1087), (__int64)(v1082), (int)((int)(v1086)), (__int64)(v1085), (__int64)(v1084), (__int64)(v1083));
-        } while (v1092 == (unsigned char)0);
+            favoritesMenu2 = (unsigned char)BSTScatterTableKernel_SetAt_FavoritesMenu((__int64)(v1087), (__int64)(v1082), (int)((int)(v1086)), (__int64)(v1085), (__int64)(v1084), (__int64)(v1083));
+        } while (favoritesMenu2 == (unsigned char)0);
     }
     v1011 = (unsigned char)((unsigned char)1);
     LCopy:;
@@ -1264,14 +1264,14 @@ void FavoritesManager_ToggleComponentFavorite(__int64 a0, __int64 a1)
     BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent_Notify((__int64)(v1101), (__int64)(v1102));
     return;
     LType:;
-    v1121 = (__int64)((__int64)&a1);
+    v1121 = (__int64)((__int64)&apComponent);
     v1122 = (unsigned int)((unsigned int)0);
     v1123 = (__int64)(v1010);
     BSCRC32_GenerateCRC_uint64((__int64)(v1121), (__int64)(v1123), (int)((int)(v1122)));
     v1137 = (__int64)(*(__int64*)((char*)(v1007) + 32));
     if (v1137 == (__int64)0) goto LCopy;
     v1138 = (unsigned int)(*(int*)((char*)(v1007) + 4));
-    v1139 = (unsigned int)((int)(a1));
+    v1139 = (unsigned int)((int)(apComponent));
     v1140 = (unsigned int)(v1138 - (unsigned int)1);
     v1141 = (__int64)(v1140 & v1139);
     t36 = (__int64)(v1141 << (int)1);
@@ -2180,7 +2180,7 @@ extern char* UserEvents_QPrimaryAttack_PrimaryAttackStr;
 extern uint32_t UserEvents_QPrimaryAttack_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FavoritesMenu_CanHandleWhenDisabled(char* arg0, char* arg1)
+bool FavoritesMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 {
     uint32_t value1 = UserEvents_QPrimaryAttack_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -2190,7 +2190,7 @@ bool FavoritesMenu_CanHandleWhenDisabled(char* arg0, char* arg1)
         atexit_atonexit(atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
     }
     char* value6 = UserEvents_QPrimaryAttack_PrimaryAttackStr;
-    char* value7 = *reinterpret_cast<char**>((arg1 + 0x28));
+    char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
     bool value8 = value7 == value6;
     return value8;
 }
@@ -2553,11 +2553,11 @@ namespace ns_FavoritesMenu_lambda_1cbf6be0_operator_call {
 void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* p0, void* p1)
+uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* self, void* pForm)
 {
-    char* v1 = *reinterpret_cast<char**>(p0);
+    char* v1 = *reinterpret_cast<char**>(self);
     char* v2 = *reinterpret_cast<char**>(v1);
-    BGSSaveGameBuffer_SaveFormID_TESForm(v2, p1, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(v2, pForm, 0);
     return 1;
 }
 }   // namespace ns_FavoritesMenu_lambda_1cbf6be0_operator_call
@@ -4313,26 +4313,26 @@ uint8_t BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor(char* arg0, uint32_t arg1, uint32_t arg2)
+char* BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor(char* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0x38));
-    uint32_t value2 = arg1 > arg2 ? arg1 : arg2;
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0x38));
+    uint32_t value2 = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x38)) = 0;
-    out1.f8 = arg0;
-    uint8_t result3 = BSTArrayBase_InitialReserve((arg0 + 0x38), &out1, value2, 4);
+    *reinterpret_cast<uint32_t*>((self + 0x38)) = 0;
+    out1.f8 = self;
+    uint8_t result3 = BSTArrayBase_InitialReserve((self + 0x38), &out1, value2, 4);
     if (result3 != 0) {
-        if (arg2 != 0) {
-            *reinterpret_cast<uint32_t*>((arg0 + 0x38)) = arg2;
+        if (aiInitialSize != 0) {
+            *reinterpret_cast<uint32_t*>((self + 0x38)) = aiInitialSize;
         }
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor
 
@@ -4708,10 +4708,10 @@ namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call
 void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call(char* p0, char* p1)
+uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call(char* self, char* akKey)
 {
-    char* v1 = *reinterpret_cast<char**>(p0);
-    char* v2 = *reinterpret_cast<char**>(p1);
+    char* v1 = *reinterpret_cast<char**>(self);
+    char* v2 = *reinterpret_cast<char**>(akKey);
     char* v3 = *reinterpret_cast<char**>(v1);
     char* v4 = *reinterpret_cast<char**>(v3);
     BGSSaveGameBuffer_SaveFormID_TESForm(v4, v2, 0);

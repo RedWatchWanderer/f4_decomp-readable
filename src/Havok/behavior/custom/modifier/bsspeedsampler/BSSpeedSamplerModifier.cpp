@@ -75,12 +75,12 @@ struct Self
 
 // Initialises the modifier.
 // src: reasoned name
-Self* BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef a2)
+Self* BSSpeedSamplerModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef flag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, a2.m_value);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_value);
     self->m_u30 |= 2;
     self->m_pVtbl = BSSpeedSamplerModifier_vftable;
-    if (a2.m_value != 0)
+    if (flag.m_value != 0)
         self->m_b43 = 0x7a;
     return self;
 }
@@ -241,9 +241,9 @@ Object* BSSpeedSamplerModifier_ctor(Object* apThis, Arg1* apArg1)
 	apThis->u58 = apArg1->u58;
 	apThis->u5c = apArg1->u5c;
 	apThis->u60 = apArg1->u60;
-	unsigned int v0 = apArg1->u64;
+	unsigned int u642 = apArg1->u64;
 	apThis->u30 = apThis->u30 | 2;
-	apThis->u64 = v0;
+	apThis->u64 = u642;
 	return apThis;
 }
 }   // namespace ns_BSSpeedSamplerModifier_ctor_2

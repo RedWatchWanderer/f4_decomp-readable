@@ -141,16 +141,16 @@ void* TESRegionGrassObject_Copy(RegionSource* source, void* existing)
 namespace ns_TESRegionGrassObject_ValidObject {
 uint64_t BSFixedString_QLength(uint64_t);
 
-uint32_t TESRegionGrassObject_ValidObject(uint64_t arg1)
+uint32_t TESRegionGrassObject_ValidObject(uint64_t apObject)
 {
-    if (!(arg1 != 0)) {
+    if (!(apObject != 0)) {
         return 1;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apObject + 0x10);
     if (!((static_cast<uint8_t>((value1 >> 5)) & 1) == 0)) {
         return 2;
     }
-    const uint64_t callResult1 = BSFixedString_QLength((arg1 + 0x70));
+    const uint64_t callResult1 = BSFixedString_QLength((apObject + 0x70));
     return (static_cast<uint32_t>(callResult1) == 0) ? 4 : 0;
 }
 }   // namespace ns_TESRegionGrassObject_ValidObject

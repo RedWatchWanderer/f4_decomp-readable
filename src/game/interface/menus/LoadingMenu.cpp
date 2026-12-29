@@ -26,6 +26,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/QueuedFile.h"
 #include "NiPointer.h"
+#include "fields/LoadingMenu.h"
 
 // @f4 0x1412965f0
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
@@ -945,29 +946,29 @@ uint64_t BSSoundHandle_IsValid(uint64_t);
 void BSSoundHandle_Play(uint64_t);
 void BSSoundHandle_Stop(uint64_t);
 
-void LoadingMenu_UpdateSounds(int64_t argument1,int64_t argument2,char argument3)
+void LoadingMenu_UpdateSounds(int64_t self,int64_t aTime,char aAutoRotating)
 
 {
-  char value1;
+  char valid;
 
-  value1 = (char)(BSSoundHandle_IsValid((uint64_t)(argument1 + 0x238)));
-  if (value1 != '\0') {
-    if (((argument3 == '\0') || (bLoadingModel_PlaySoundLoopDuringAutoSpin_uValue_str != '\0')) &&
-       ((uint64_t)(argument2 - *(int64_t *)(argument1 + 0x228)) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str)) {
-      BSSoundHandle_Play((uint64_t)(argument1 + 0x238));
+  valid = (char)(BSSoundHandle_IsValid((uint64_t)(self + 0x238)));
+  if (valid != '\0') {
+    if (((aAutoRotating == '\0') || (bLoadingModel_PlaySoundLoopDuringAutoSpin_uValue_str != '\0')) &&
+       ((uint64_t)(aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastRotationTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str)) {
+      BSSoundHandle_Play((uint64_t)(self + 0x238));
     }
     else {
-      BSSoundHandle_Stop((uint64_t)(argument1 + 0x238));
+      BSSoundHandle_Stop((uint64_t)(self + 0x238));
     }
   }
-  value1 = (char)(BSSoundHandle_IsValid((uint64_t)(argument1 + 0x240)));
-  if (value1 != '\0') {
-    if (((uint64_t)(argument2 - *(int64_t *)(argument1 + 0x230)) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str) ||
-       ((uint64_t)(argument2 - *(int64_t *)(argument1 + 0x220)) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str)) {
-      BSSoundHandle_Play((uint64_t)(argument1 + 0x240));
+  valid = (char)(BSSoundHandle_IsValid((uint64_t)(self + 0x240)));
+  if (valid != '\0') {
+    if (((uint64_t)(aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastZoomTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str) ||
+       ((uint64_t)(aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastPanTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str)) {
+      BSSoundHandle_Play((uint64_t)(self + 0x240));
     }
     else {
-      BSSoundHandle_Stop((uint64_t)(argument1 + 0x240));
+      BSSoundHandle_Stop((uint64_t)(self + 0x240));
     }
   }
   return;
@@ -1001,14 +1002,14 @@ void BSSoundHandle_Release(void*, unsigned char);
 
 void LoadingMenu_ReleaseSounds(Object* apThis)
 {
-	unsigned char r0 = BSSoundHandle_IsValid(&apThis->k238);
-	if ((unsigned char)r0)
+	unsigned char k2382 = BSSoundHandle_IsValid(&apThis->k238);
+	if ((unsigned char)k2382)
 	{
 	BSSoundHandle_Stop(&apThis->k238);
 	BSSoundHandle_Release(&apThis->k238, 1);
 	}
-	unsigned char r3 = BSSoundHandle_IsValid(&apThis->k240);
-	if ((unsigned char)r3)
+	unsigned char k2402 = BSSoundHandle_IsValid(&apThis->k240);
+	if ((unsigned char)k2402)
 	{
 	BSSoundHandle_Stop(&apThis->k240);
 	BSSoundHandle_Release(&apThis->k240, 1);
@@ -1174,9 +1175,9 @@ struct LoadingProbe
     int LoadingMenu_lambda_bb8dd456_operator_call(float a2);
 };
 
-int LoadingProbe::LoadingMenu_lambda_bb8dd456_operator_call(float a2)
+int LoadingProbe::LoadingMenu_lambda_bb8dd456_operator_call(float self)
 {
-    float offset = a2 + source->offset;
+    float offset = self + source->offset;
     float extentY = position->y;
     float extentX = offset + position->x;
     float extentZ = position->z;
@@ -1228,11 +1229,11 @@ namespace ns_LoadingMenu_lambda_dcf53a69_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_Streamer_RescheduleEntry_NiTexture(void*, void*, int);
 
-bool LoadingMenu_lambda_dcf53a69_operator_call(int* p1, void** p2)
+bool LoadingMenu_lambda_dcf53a69_operator_call(int* self, void** aHandle)
 {
-    void* v = *p2;
+    void* v = *aHandle;
     if (v) {
-        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, v, *p1);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, v, *self);
     }
     return false;
 }
@@ -1968,7 +1969,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
     unsigned char v1009;
     __int64 v1010;
     __int64 v1023;
-    unsigned char v1028;
+    unsigned char defaultLoadScreen;
     __int64 v1037;
     __int64 v1038;
     __int64 v1039;
@@ -1977,7 +1978,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
     unsigned int v1042;
     __int64 v1043;
     unsigned int v1044;
-    unsigned int v1049;
+    unsigned int addUninitialized;
     __int64 v1058;
     __int64 v1059;
     __int64 v1060;
@@ -1988,7 +1989,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
     unsigned int v1065;
     __int64 v1066;
     unsigned int v1067;
-    unsigned int v1072;
+    unsigned int addUninitialized2;
     __int64 v1081;
     __int64 v1082;
     __int64 v1083;
@@ -1998,7 +1999,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
     unsigned int v1087;
     __int64 v1088;
     unsigned int v1089;
-    unsigned int v1094;
+    unsigned int addUninitialized3;
     __int64 v1104;
     __int64 v1105;
     __int64 v1106;
@@ -2020,8 +2021,8 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
     __int64 v1064;
     if (v1009 != (unsigned char)0) {
         v1023 = (__int64)(v1005);
-        v1028 = (unsigned char)TESLoadScreen_IsDefaultLoadScreen((__int64)(v1023));
-        if (v1028 == (unsigned char)0) {
+        defaultLoadScreen = (unsigned char)TESLoadScreen_IsDefaultLoadScreen((__int64)(v1023));
+        if (defaultLoadScreen == (unsigned char)0) {
             v1037 = (__int64)(*(__int64*)((char*)(v1006) + 8));
             *(int*)((char*)(v1037)) += (int)1;
             v1038 = (__int64)(*(__int64*)((char*)(v1005) + 40));
@@ -2035,9 +2036,9 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
             v1044 = (unsigned int)((int)8);
             *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1040);
             *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1039);
-            v1049 = (int)BSTArrayBase_AddUninitialized((__int64)(v1043), (__int64)(v1041), (int)((int)(v1042)), (int)((int)(v1044)));
-            if (v1049 != (unsigned int)(-1)) {
-                v1058 = (unsigned int)(v1049);
+            addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1043), (__int64)(v1041), (int)((int)(v1042)), (int)((int)(v1044)));
+            if (addUninitialized != (unsigned int)(-1)) {
+                v1058 = (unsigned int)(addUninitialized);
                 v1059 = (__int64)(*(__int64*)((char*)(v1039) + 8));
                 t13 = (__int64)(v1058 << (int)3);
                 v1060 = (__int64)(v1059 + t13);
@@ -2059,9 +2060,9 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
                 v1067 = (unsigned int)((int)8);
                 *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1063);
                 *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1062);
-                v1072 = (int)BSTArrayBase_AddUninitialized((__int64)(v1066), (__int64)(v1064), (int)((int)(v1065)), (int)((int)(v1067)));
-                if (v1072 != (unsigned int)(-1)) {
-                    v1081 = (unsigned int)(v1072);
+                addUninitialized2 = (int)BSTArrayBase_AddUninitialized((__int64)(v1066), (__int64)(v1064), (int)((int)(v1065)), (int)((int)(v1067)));
+                if (addUninitialized2 != (unsigned int)(-1)) {
+                    v1081 = (unsigned int)(addUninitialized2);
                     v1082 = (__int64)(*(__int64*)((char*)(v1062) + 8));
                     t22 = (__int64)(v1081 << (int)3);
                     v1083 = (__int64)(v1082 + t22);
@@ -2080,9 +2081,9 @@ int CollectGoodLoadingScreensFunctor_operator_call(__int64 a0, __int64 a1)
         v1089 = (unsigned int)((int)8);
         *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1085);
         *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1084);
-        v1094 = (int)BSTArrayBase_AddUninitialized((__int64)(v1088), (__int64)(v1086), (int)((int)(v1087)), (int)((int)(v1089)));
-        if (v1094 != (unsigned int)(-1)) {
-            v1104 = (unsigned int)(v1094);
+        addUninitialized3 = (int)BSTArrayBase_AddUninitialized((__int64)(v1088), (__int64)(v1086), (int)((int)(v1087)), (int)((int)(v1089)));
+        if (addUninitialized3 != (unsigned int)(-1)) {
+            v1104 = (unsigned int)(addUninitialized3);
             v1105 = (__int64)(*(__int64*)((char*)(v1084)));
             t29 = (__int64)(v1104 << (int)3);
             v1106 = (__int64)(v1105 + t29);

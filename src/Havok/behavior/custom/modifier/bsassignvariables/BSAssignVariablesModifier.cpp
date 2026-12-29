@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/BSAssignVariablesModifier.h"
 
 // @f4 0x141f5ce30
 namespace ns_BSAssignVariablesModifier_ctor {
@@ -195,59 +196,59 @@ void* BSAssignVariablesModifier_cloneNode(const LocalBSAssignVariablesModifier* 
 
 // @f4 0x141f5cf90
 namespace ns_BSAssignVariablesModifier_activate {
-void BSAssignVariablesModifier_activate(int64_t argument1)
+void BSAssignVariablesModifier_activate(int64_t self)
 
 {
 
-  if (*(char *)(argument1 + 0x50) != '\0') {
+  if (((fields::BSAssignVariablesModifier *)self)->m_enable_m_bool != '\0') {
 
-    *(uint32_t *)(argument1 + 0x58) = *(uint32_t *)(argument1 + 0x5c);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable1 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue1;
 
-    *(uint32_t *)(argument1 + 0x60) = *(uint32_t *)(argument1 + 100);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable2 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue2;
 
-    *(uint32_t *)(argument1 + 0x68) = *(uint32_t *)(argument1 + 0x6c);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable3 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue3;
 
-    *(uint32_t *)(argument1 + 0x70) = *(uint32_t *)(argument1 + 0x74);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable4 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue4;
 
-    *(uint32_t *)(argument1 + 0x78) = *(uint32_t *)(argument1 + 0x7c);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable5 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue5;
 
-    *(uint32_t *)(argument1 + 0x80) = *(uint32_t *)(argument1 + 0x84);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable6 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue6;
 
-    *(uint32_t *)(argument1 + 0x88) = *(uint32_t *)(argument1 + 0x8c);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable7 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue7;
 
-    *(uint32_t *)(argument1 + 0x90) = *(uint32_t *)(argument1 + 0x94);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable8 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue8;
 
-    *(uint32_t *)(argument1 + 0x98) = *(uint32_t *)(argument1 + 0x9c);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable9 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue9;
 
-    *(uint32_t *)(argument1 + 0xa0) = *(uint32_t *)(argument1 + 0xa4);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable10 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue10;
 
-    *(uint32_t *)(argument1 + 0xa8) = *(uint32_t *)(argument1 + 0xac);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable11 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue11;
 
-    *(uint32_t *)(argument1 + 0xb0) = *(uint32_t *)(argument1 + 0xb4);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable12 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue12;
 
-    *(uint32_t *)(argument1 + 0xb8) = *(uint32_t *)(argument1 + 0xbc);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable13 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue13;
 
-    *(uint32_t *)(argument1 + 0xc0) = *(uint32_t *)(argument1 + 0xc4);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable14 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue14;
 
-    *(uint32_t *)(argument1 + 200) = *(uint32_t *)(argument1 + 0xcc);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable15 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue15;
 
-    *(uint32_t *)(argument1 + 0xd0) = *(uint32_t *)(argument1 + 0xd4);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable16 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue16;
 
-    *(uint32_t *)(argument1 + 0xd8) = *(uint32_t *)(argument1 + 0xdc);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable17 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue17;
 
-    *(uint32_t *)(argument1 + 0xe0) = *(uint32_t *)(argument1 + 0xe4);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable18 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue18;
 
-    *(uint32_t *)(argument1 + 0xe8) = *(uint32_t *)(argument1 + 0xec);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable19 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue19;
 
-    *(uint32_t *)(argument1 + 0xf0) = *(uint32_t *)(argument1 + 0xf4);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable20 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue20;
 
-    *(uint32_t *)(argument1 + 0xf8) = *(uint32_t *)(argument1 + 0xfc);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intVariable1 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue1;
 
-    *(uint32_t *)(argument1 + 0x100) = *(uint32_t *)(argument1 + 0x104);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intVariable2 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue2;
 
-    *(uint32_t *)(argument1 + 0x108) = *(uint32_t *)(argument1 + 0x10c);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intVariable3 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue3;
 
-    *(uint32_t *)(argument1 + 0x110) = *(uint32_t *)(argument1 + 0x114);
+    *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intVariable4 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue4;
 
   }
 
@@ -262,62 +263,62 @@ extern uint8_t hkbModifier_vftable[];
 extern uint8_t BSAssignVariablesModifier_vftable[];
 void hkbNode_ctor();
 
-uint64_t * BSAssignVariablesModifier_ctor_2(uint64_t *argument1,int64_t argument2)
+uint64_t * BSAssignVariablesModifier_ctor_2(uint64_t *self,int64_t arCopy)
 
 {
   hkbNode_ctor();
-  *argument1 = (uint64_t)hkbModifier_vftable;
-  *(uint8_t *)(argument1 + 10) = *(uint8_t *)(argument2 + 0x50);
-  *argument1 = (uint64_t)BSAssignVariablesModifier_vftable;
-  *(uint32_t *)(argument1 + 0xb) = *(uint32_t *)(argument2 + 0x58);
-  *(uint32_t *)((int64_t)argument1 + 0x5c) = *(uint32_t *)(argument2 + 0x5c);
-  *(uint32_t *)(argument1 + 0xc) = *(uint32_t *)(argument2 + 0x60);
-  *(uint32_t *)((int64_t)argument1 + 100) = *(uint32_t *)(argument2 + 100);
-  *(uint32_t *)(argument1 + 0xd) = *(uint32_t *)(argument2 + 0x68);
-  *(uint32_t *)((int64_t)argument1 + 0x6c) = *(uint32_t *)(argument2 + 0x6c);
-  *(uint32_t *)(argument1 + 0xe) = *(uint32_t *)(argument2 + 0x70);
-  *(uint32_t *)((int64_t)argument1 + 0x74) = *(uint32_t *)(argument2 + 0x74);
-  *(uint32_t *)(argument1 + 0xf) = *(uint32_t *)(argument2 + 0x78);
-  *(uint32_t *)((int64_t)argument1 + 0x7c) = *(uint32_t *)(argument2 + 0x7c);
-  *(uint32_t *)(argument1 + 0x10) = *(uint32_t *)(argument2 + 0x80);
-  *(uint32_t *)((int64_t)argument1 + 0x84) = *(uint32_t *)(argument2 + 0x84);
-  *(uint32_t *)(argument1 + 0x11) = *(uint32_t *)(argument2 + 0x88);
-  *(uint32_t *)((int64_t)argument1 + 0x8c) = *(uint32_t *)(argument2 + 0x8c);
-  *(uint32_t *)(argument1 + 0x12) = *(uint32_t *)(argument2 + 0x90);
-  *(uint32_t *)((int64_t)argument1 + 0x94) = *(uint32_t *)(argument2 + 0x94);
-  *(uint32_t *)(argument1 + 0x13) = *(uint32_t *)(argument2 + 0x98);
-  *(uint32_t *)((int64_t)argument1 + 0x9c) = *(uint32_t *)(argument2 + 0x9c);
-  *(uint32_t *)(argument1 + 0x14) = *(uint32_t *)(argument2 + 0xa0);
-  *(uint32_t *)((int64_t)argument1 + 0xa4) = *(uint32_t *)(argument2 + 0xa4);
-  *(uint32_t *)(argument1 + 0x15) = *(uint32_t *)(argument2 + 0xa8);
-  *(uint32_t *)((int64_t)argument1 + 0xac) = *(uint32_t *)(argument2 + 0xac);
-  *(uint32_t *)(argument1 + 0x16) = *(uint32_t *)(argument2 + 0xb0);
-  *(uint32_t *)((int64_t)argument1 + 0xb4) = *(uint32_t *)(argument2 + 0xb4);
-  *(uint32_t *)(argument1 + 0x17) = *(uint32_t *)(argument2 + 0xb8);
-  *(uint32_t *)((int64_t)argument1 + 0xbc) = *(uint32_t *)(argument2 + 0xbc);
-  *(uint32_t *)(argument1 + 0x18) = *(uint32_t *)(argument2 + 0xc0);
-  *(uint32_t *)((int64_t)argument1 + 0xc4) = *(uint32_t *)(argument2 + 0xc4);
-  *(uint32_t *)(argument1 + 0x19) = *(uint32_t *)(argument2 + 200);
-  *(uint32_t *)((int64_t)argument1 + 0xcc) = *(uint32_t *)(argument2 + 0xcc);
-  *(uint32_t *)(argument1 + 0x1a) = *(uint32_t *)(argument2 + 0xd0);
-  *(uint32_t *)((int64_t)argument1 + 0xd4) = *(uint32_t *)(argument2 + 0xd4);
-  *(uint32_t *)(argument1 + 0x1b) = *(uint32_t *)(argument2 + 0xd8);
-  *(uint32_t *)((int64_t)argument1 + 0xdc) = *(uint32_t *)(argument2 + 0xdc);
-  *(uint32_t *)(argument1 + 0x1c) = *(uint32_t *)(argument2 + 0xe0);
-  *(uint32_t *)((int64_t)argument1 + 0xe4) = *(uint32_t *)(argument2 + 0xe4);
-  *(uint32_t *)(argument1 + 0x1d) = *(uint32_t *)(argument2 + 0xe8);
-  *(uint32_t *)((int64_t)argument1 + 0xec) = *(uint32_t *)(argument2 + 0xec);
-  *(uint32_t *)(argument1 + 0x1e) = *(uint32_t *)(argument2 + 0xf0);
-  *(uint32_t *)((int64_t)argument1 + 0xf4) = *(uint32_t *)(argument2 + 0xf4);
-  *(uint32_t *)(argument1 + 0x1f) = *(uint32_t *)(argument2 + 0xf8);
-  *(uint32_t *)((int64_t)argument1 + 0xfc) = *(uint32_t *)(argument2 + 0xfc);
-  *(uint32_t *)(argument1 + 0x20) = *(uint32_t *)(argument2 + 0x100);
-  *(uint32_t *)((int64_t)argument1 + 0x104) = *(uint32_t *)(argument2 + 0x104);
-  *(uint32_t *)(argument1 + 0x21) = *(uint32_t *)(argument2 + 0x108);
-  *(uint32_t *)((int64_t)argument1 + 0x10c) = *(uint32_t *)(argument2 + 0x10c);
-  *(uint32_t *)(argument1 + 0x22) = *(uint32_t *)(argument2 + 0x110);
-  *(uint32_t *)((int64_t)argument1 + 0x114) = *(uint32_t *)(argument2 + 0x114);
-  return argument1;
+  *self = (uint64_t)hkbModifier_vftable;
+  *(uint8_t *)(self + 10) = *(uint8_t *)(arCopy + 0x50);
+  *self = (uint64_t)BSAssignVariablesModifier_vftable;
+  *(uint32_t *)(self + 0xb) = *(uint32_t *)(arCopy + 0x58);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue1 = *(uint32_t *)(arCopy + 0x5c);
+  *(uint32_t *)(self + 0xc) = *(uint32_t *)(arCopy + 0x60);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue2 = *(uint32_t *)(arCopy + 100);
+  *(uint32_t *)(self + 0xd) = *(uint32_t *)(arCopy + 0x68);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue3 = *(uint32_t *)(arCopy + 0x6c);
+  *(uint32_t *)(self + 0xe) = *(uint32_t *)(arCopy + 0x70);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue4 = *(uint32_t *)(arCopy + 0x74);
+  *(uint32_t *)(self + 0xf) = *(uint32_t *)(arCopy + 0x78);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue5 = *(uint32_t *)(arCopy + 0x7c);
+  *(uint32_t *)(self + 0x10) = *(uint32_t *)(arCopy + 0x80);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue6 = *(uint32_t *)(arCopy + 0x84);
+  *(uint32_t *)(self + 0x11) = *(uint32_t *)(arCopy + 0x88);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue7 = *(uint32_t *)(arCopy + 0x8c);
+  *(uint32_t *)(self + 0x12) = *(uint32_t *)(arCopy + 0x90);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue8 = *(uint32_t *)(arCopy + 0x94);
+  *(uint32_t *)(self + 0x13) = *(uint32_t *)(arCopy + 0x98);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue9 = *(uint32_t *)(arCopy + 0x9c);
+  *(uint32_t *)(self + 0x14) = *(uint32_t *)(arCopy + 0xa0);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue10 = *(uint32_t *)(arCopy + 0xa4);
+  *(uint32_t *)(self + 0x15) = *(uint32_t *)(arCopy + 0xa8);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue11 = *(uint32_t *)(arCopy + 0xac);
+  *(uint32_t *)(self + 0x16) = *(uint32_t *)(arCopy + 0xb0);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue12 = *(uint32_t *)(arCopy + 0xb4);
+  *(uint32_t *)(self + 0x17) = *(uint32_t *)(arCopy + 0xb8);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue13 = *(uint32_t *)(arCopy + 0xbc);
+  *(uint32_t *)(self + 0x18) = *(uint32_t *)(arCopy + 0xc0);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue14 = *(uint32_t *)(arCopy + 0xc4);
+  *(uint32_t *)(self + 0x19) = *(uint32_t *)(arCopy + 200);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue15 = *(uint32_t *)(arCopy + 0xcc);
+  *(uint32_t *)(self + 0x1a) = *(uint32_t *)(arCopy + 0xd0);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue16 = *(uint32_t *)(arCopy + 0xd4);
+  *(uint32_t *)(self + 0x1b) = *(uint32_t *)(arCopy + 0xd8);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue17 = *(uint32_t *)(arCopy + 0xdc);
+  *(uint32_t *)(self + 0x1c) = *(uint32_t *)(arCopy + 0xe0);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue18 = *(uint32_t *)(arCopy + 0xe4);
+  *(uint32_t *)(self + 0x1d) = *(uint32_t *)(arCopy + 0xe8);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue19 = *(uint32_t *)(arCopy + 0xec);
+  *(uint32_t *)(self + 0x1e) = *(uint32_t *)(arCopy + 0xf0);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue20 = *(uint32_t *)(arCopy + 0xf4);
+  *(uint32_t *)(self + 0x1f) = *(uint32_t *)(arCopy + 0xf8);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue1 = *(uint32_t *)(arCopy + 0xfc);
+  *(uint32_t *)(self + 0x20) = *(uint32_t *)(arCopy + 0x100);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue2 = *(uint32_t *)(arCopy + 0x104);
+  *(uint32_t *)(self + 0x21) = *(uint32_t *)(arCopy + 0x108);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue3 = *(uint32_t *)(arCopy + 0x10c);
+  *(uint32_t *)(self + 0x22) = *(uint32_t *)(arCopy + 0x110);
+  *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue4 = *(uint32_t *)(arCopy + 0x114);
+  return self;
 }
 }   // namespace ns_BSAssignVariablesModifier_ctor_2
 

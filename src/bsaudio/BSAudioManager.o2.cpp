@@ -2741,10 +2741,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetUseSoSDelay(__int64 a0)
+void BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s6();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s6();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetUseSoSDelay
@@ -3067,14 +3067,14 @@ unsigned char BSGameSound_IsFinishedOneShot(Object* apThis)
 {
 	if (((unsigned char)(apThis->u94 >> 4) & 1))
 	{
-	unsigned int v0 = apThis->u98;
-	if (((unsigned char)(v0 >> 8) & 1))
+	unsigned int u982 = apThis->u98;
+	if (((unsigned char)(u982 >> 8) & 1))
 	{
-	if (!((unsigned char)(v0 >> 7) & 1))
+	if (!((unsigned char)(u982 >> 7) & 1))
 	{
-	if (!((unsigned char)(v0 >> 9) & 1))
+	if (!((unsigned char)(u982 >> 9) & 1))
 	{
-	if (!((unsigned char)(v0 >> 0xd) & 1))
+	if (!((unsigned char)(u982 >> 0xd) & 1))
 	{
 	return 1;
 	}
@@ -5452,9 +5452,9 @@ struct Handle
 void* BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(void* a1, void* a2, void* a3, void* a4, const Handle& handle);
 
 // Forwards to the form that takes the last argument by reference.
-void* BSTScatterTableKernel_RemoveAt_BSMultisound(void* a1, void* a2, void* a3, void* a4, uint64_t handle)
+void* BSTScatterTableKernel_RemoveAt_BSMultisound(void* self, void* apTable, void* auiHashValue, void* aKey, uint64_t handle)
 {
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(a1, a2, a3, a4, handle);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSMultisound(self, apTable, auiHashValue, aKey, handle);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BSMultisound
 
@@ -7711,10 +7711,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSSoundMessage_SetSPData(uint64_t arg1, uint64_t arg2)
+uint64_t BSSoundMessage_SetSPData(uint64_t self, uint64_t arspIn)
 {
     uint64_t outputValue1;
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (!(value151 == 0)) {
         outputValue1 = value151;
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value151)->value);
@@ -7728,15 +7728,15 @@ uint64_t BSSoundMessage_SetSPData(uint64_t arg1, uint64_t arg2)
             }
         }
     }
-    const uint64_t value711 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value711 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arspIn);
     if (value711 == value751) {
         return value751;
     } else {
         if (!(value751 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value751)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value751;
+        *reinterpret_cast<uint64_t*>(self + 0x20) = value751;
         if (value711 == 0) {
             return value751;
         } else {

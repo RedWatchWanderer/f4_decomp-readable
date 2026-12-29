@@ -588,13 +588,13 @@ void BSTObjectArena_dtor_BSPreCulledObjects(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void BSPreCulledObjects_ClearPreCulledData(char argument1)
+void BSPreCulledObjects_ClearPreCulledData(char abFreeMemory)
 
 {
   int64_t value1;
 
   if (BSPreCulledObjects_PreCulledIDA != 0) {
-    if (argument1 != '\0') {
+    if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledIDA)));
     }
     BSPreCulledObjects_PreCulledIDA_iSize = 0;
@@ -609,7 +609,7 @@ void BSPreCulledObjects_ClearPreCulledData(char argument1)
   }
   BSPreCulledObjects_pPreCulledDynamicObjectsA = 0;
   if (BSPreCulledObjects_PreCulledShadowIDA != 0) {
-    if (argument1 != '\0') {
+    if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledShadowIDA)));
     }
     BSPreCulledObjects_PreCulledShadowIDA_iSize = 0;
@@ -624,7 +624,7 @@ void BSPreCulledObjects_ClearPreCulledData(char argument1)
   }
   BSPreCulledObjects_pPreCulledDynamicShadowObjectsA = 0;
   if (BSPreCulledObjects_PreCulledRainIDA != 0) {
-    if (argument1 != '\0') {
+    if (abFreeMemory != '\0') {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledRainIDA)));
     }
     BSPreCulledObjects_PreCulledRainIDA_iSize = 0;
@@ -736,7 +736,7 @@ void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 unsigned char BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(__int64, __int64, int, __int64, __int64, __int64);
 void BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(__int64);
 
-void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 a0)
+void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
 {
     __int64 v1002;
     __int64 v1003;
@@ -764,7 +764,7 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 a0)
     __int64 v1062;
     __int64 v1063;
     unsigned int v1064;
-    unsigned char v1069;
+    unsigned char noOpPreviousValueFunctor;
     __int64 v1078;
     __int64 v1092;
     __int64 v1093;
@@ -772,7 +772,7 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 a0)
     __int64 v1095;
     __int64 v1096;
     unsigned int v1097;
-    unsigned char v1102;
+    unsigned char noOpPreviousValueFunctor2;
     unsigned int v1111;
     unsigned int v1112;
     char v_lh1;
@@ -780,7 +780,7 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 a0)
     int v_w_rax;
     __int64 t35;
     int t37;
-    v1002 = (__int64)((__int64)(a0));
+    v1002 = (__int64)((__int64)(apObj));
     v1003 = (__int64)((__int64)BSPreCulledObjects_CallbackMapsLock);
     v1004 = (unsigned int)((unsigned int)0);
     BSSpinLock_Lock((__int64)(v1003), (int)((int)(v1004)));
@@ -813,23 +813,23 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 a0)
                 v1058 = (unsigned int)(v_lh3);
                 v1059 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedObjSet_pTable));
                 v1060 = (__int64)((__int64)&v_lh1);
-                v1061 = (__int64)((__int64)&a0);
+                v1061 = (__int64)((__int64)&apObj);
                 v1062 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8);
-                v1063 = (__int64)((__int64)&a0);
+                v1063 = (__int64)((__int64)&apObj);
                 v1064 = (unsigned int)(v1058);
-                v1069 = (unsigned char)BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1059), (int)((int)(v1064)), (__int64)(v1061), (__int64)(v1063), (__int64)(v1060));
-                if (v1069 == (unsigned char)0) {
+                noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1059), (int)((int)(v1064)), (__int64)(v1061), (__int64)(v1063), (__int64)(v1060));
+                if (noOpPreviousValueFunctor == (unsigned char)0) {
                     do {
                         v1078 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8);
                         BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy((__int64)(v1078));
                         v1092 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedObjSet_pTable));
                         v1093 = (__int64)((__int64)&v_lh1);
-                        v1094 = (__int64)((__int64)&a0);
-                        v1095 = (__int64)((__int64)&a0);
+                        v1094 = (__int64)((__int64)&apObj);
+                        v1095 = (__int64)((__int64)&apObj);
                         v1096 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8);
                         v1097 = (unsigned int)(v1058);
-                        v1102 = (unsigned char)BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1096), (__int64)(v1092), (int)((int)(v1097)), (__int64)(v1095), (__int64)(v1094), (__int64)(v1093));
-                    } while (v1102 == (unsigned char)0);
+                        noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1096), (__int64)(v1092), (int)((int)(v1097)), (__int64)(v1095), (__int64)(v1094), (__int64)(v1093));
+                    } while (noOpPreviousValueFunctor2 == (unsigned char)0);
                 }
             }
         }
@@ -1343,7 +1343,7 @@ __int64 BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFuncto
 void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(__int64);
 void BSCRC32_GenerateCRC_2(__int64, int, int);
 
-void BSPreCulledObjects_TrackVisibility_uint(int a0)
+void BSPreCulledObjects_TrackVisibility_uint(int auiID)
 {
     unsigned int v1002;
     __int64 v1003;
@@ -1371,7 +1371,7 @@ void BSPreCulledObjects_TrackVisibility_uint(int a0)
     __int64 v1062;
     __int64 v1063;
     unsigned int v1064;
-    __int64 v1069;
+    __int64 noOpPreviousValueFunctor;
     __int64 v1078;
     __int64 v1092;
     __int64 v1093;
@@ -1379,7 +1379,7 @@ void BSPreCulledObjects_TrackVisibility_uint(int a0)
     __int64 v1095;
     __int64 v1096;
     unsigned int v1097;
-    unsigned char v1102;
+    unsigned char noOpPreviousValueFunctor2;
     unsigned int v1111;
     unsigned int v1112;
     char v_lh1;
@@ -1387,7 +1387,7 @@ void BSPreCulledObjects_TrackVisibility_uint(int a0)
     int v_w_rax;
     __int64 t35;
     int t37;
-    v1002 = (unsigned int)((unsigned int)(a0));
+    v1002 = (unsigned int)((unsigned int)(auiID));
     v1003 = (__int64)((__int64)BSPreCulledObjects_CallbackMapsLock);
     v1004 = (unsigned int)((unsigned int)0);
     BSSpinLock_Lock((__int64)(v1003), (int)((int)(v1004)));
@@ -1420,23 +1420,23 @@ void BSPreCulledObjects_TrackVisibility_uint(int a0)
                 v1058 = (unsigned int)(v_lh3);
                 v1059 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedIDSet_pTable));
                 v1060 = (__int64)((__int64)&v_lh1);
-                v1061 = (__int64)((__int64)&a0);
+                v1061 = (__int64)((__int64)&auiID);
                 v1062 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8);
-                v1063 = (__int64)((__int64)&a0);
+                v1063 = (__int64)((__int64)&auiID);
                 v1064 = (unsigned int)(v1058);
-                v1069 = (__int64)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1059), (int)((int)(v1064)), (__int64)(v1061), (__int64)(v1063), (__int64)(v1060));
-                if ((unsigned char)(v1069) == (unsigned char)0) {
+                noOpPreviousValueFunctor = (__int64)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1059), (int)((int)(v1064)), (__int64)(v1061), (__int64)(v1063), (__int64)(v1060));
+                if ((unsigned char)(noOpPreviousValueFunctor) == (unsigned char)0) {
                     do {
                         v1078 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8);
                         BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy((__int64)(v1078));
                         v1092 = (__int64)((__int64)(*(__int64*)BSPreCulledObjects_VisibleTrackedIDSet_pTable));
                         v1093 = (__int64)((__int64)&v_lh1);
-                        v1094 = (__int64)((__int64)&a0);
-                        v1095 = (__int64)((__int64)&a0);
+                        v1094 = (__int64)((__int64)&auiID);
+                        v1095 = (__int64)((__int64)&auiID);
                         v1096 = (__int64)((__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8);
                         v1097 = (unsigned int)(v1058);
-                        v1102 = (unsigned char)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1096), (__int64)(v1092), (int)((int)(v1097)), (__int64)(v1095), (__int64)(v1094), (__int64)(v1093));
-                    } while (v1102 == (unsigned char)0);
+                        noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor((__int64)(v1096), (__int64)(v1092), (int)((int)(v1097)), (__int64)(v1095), (__int64)(v1094), (__int64)(v1093));
+                    } while (noOpPreviousValueFunctor2 == (unsigned char)0);
                 }
             }
         }
@@ -1684,12 +1684,12 @@ extern "C" {
     typedef void (__fastcall *FUN_VTABLE_ENTRY)(void* self, uint8_t param);
 }
 
-int32_t BSPreCulledObjects_lambda_21e58582_operator_call(void* param_rdi, void* param_rsi, void** param_r8)
+int32_t BSPreCulledObjects_lambda_21e58582_operator_call(void* self, void* parameter0, void** aCallback)
 {
-    void** vtable_ptr = (void**)param_r8;
+    void** vtable_ptr = (void**)aCallback;
     FUN_VTABLE_ENTRY func = (FUN_VTABLE_ENTRY)(*vtable_ptr);
 
-    void* param_r8_8 = *(void**)((uint8_t*)param_r8 + 8);
+    void* param_r8_8 = *(void**)((uint8_t*)aCallback + 8);
     func(param_r8_8, 1);
 
     return 1;
@@ -1703,9 +1703,9 @@ namespace ns_BSPreCulledObjects_lambda_21e58582_helper_func_cdecl {
 typedef void (*Callback2V)(uint64_t, uint8_t);
 
 // <lambda_21e585828bb4d80b34152a75e924ab47>::<helper_func_cdecl> in the 2019 PC symbols; placeholder name kept (unspellable name (lambda/anonymous/operator): <lambda_21e585828bb4d80b34152a75e924ab47>::<helper_func_cdecl>)
-uint64_t BSPreCulledObjects_lambda_21e58582_helper_func_cdecl(uint64_t argument1,uint64_t *argument2)
+uint64_t BSPreCulledObjects_lambda_21e58582_helper_func_cdecl(uint64_t parameter0,uint64_t *aCallback)
 {
-  uint64_t pair[2] = { argument2[0], argument2[1] };
+  uint64_t pair[2] = { aCallback[0], aCallback[1] };
   ((Callback2V)pair[0])(pair[1], (uint8_t)1);
   return 1;
 }
@@ -1717,12 +1717,12 @@ extern "C" {
     typedef void (__fastcall *FUN_VTABLE_ENTRY)(void* self, uint8_t param);
 }
 
-int32_t BSPreCulledObjects_lambda_f17fd087_operator_call(void* param_rdi, void* param_rsi, void** param_r8)
+int32_t BSPreCulledObjects_lambda_f17fd087_operator_call(void* self, void* parameter0, void** aCallback)
 {
-    void** vtable_ptr = (void**)param_r8;
+    void** vtable_ptr = (void**)aCallback;
     FUN_VTABLE_ENTRY func = (FUN_VTABLE_ENTRY)(*vtable_ptr);
 
-    void* param_r8_8 = *(void**)((uint8_t*)param_r8 + 8);
+    void* param_r8_8 = *(void**)((uint8_t*)aCallback + 8);
     func(param_r8_8, 1);
 
     return 1;
@@ -1733,9 +1733,9 @@ int32_t BSPreCulledObjects_lambda_f17fd087_operator_call(void* param_rdi, void* 
 namespace ns_BSPreCulledObjects_lambda_f17fd087_helper_func_cdecl {
 typedef void (*Callback2V)(uint64_t, uint8_t);
 
-uint64_t BSPreCulledObjects_lambda_f17fd087_helper_func_cdecl(uint64_t argument1,uint64_t *argument2)
+uint64_t BSPreCulledObjects_lambda_f17fd087_helper_func_cdecl(uint64_t parameter0,uint64_t *aCallback)
 {
-  uint64_t pair[2] = { argument2[0], argument2[1] };
+  uint64_t pair[2] = { aCallback[0], aCallback[1] };
   ((Callback2V)pair[0])(pair[1], (uint8_t)1);
   return 1;
 }

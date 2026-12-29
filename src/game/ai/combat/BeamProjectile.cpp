@@ -1446,20 +1446,20 @@ extern char SettingT_INISettingCollection_vftable[];
 extern char* SettingT_INISettingCollection_pCollection;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* SettingT_INISettingCollection_ctor_BeamProjectile(char* arg0, char* arg1, uint8_t arg2)
+char* SettingT_INISettingCollection_ctor_BeamProjectile(char* self, char* apID, uint8_t acValue)
 {
-    *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = 0;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x8)) = arg2;
-    *reinterpret_cast<char**>(arg0) = SettingT_INISettingCollection_vftable;
+    *reinterpret_cast<char**>((self + 0x10)) = apID;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = 0;
+    *reinterpret_cast<uint8_t*>((self + 0x8)) = acValue;
+    *reinterpret_cast<char**>(self) = SettingT_INISettingCollection_vftable;
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     char* value3 = SettingT_INISettingCollection_pCollection;
     char* value4 = *reinterpret_cast<char**>(value3);
-    (*reinterpret_cast<void (***)(char*, char*)>(value3))[1](value3, arg0);
+    (*reinterpret_cast<void (***)(char*, char*)>(value3))[1](value3, self);
     etMemContextS = value1;
-    return arg0;
+    return self;
 }
 }   // namespace ns_SettingT_INISettingCollection_ctor_BeamProjectile
 
@@ -1467,80 +1467,80 @@ char* SettingT_INISettingCollection_ctor_BeamProjectile(char* arg0, char* arg1, 
 namespace ns_ProjectileLaunchData_ctor_BeamProjectile {
 uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 
-uint64_t ProjectileLaunchData_ctor_BeamProjectile(uint64_t arg1, uint64_t arg2)
+uint64_t ProjectileLaunchData_ctor_BeamProjectile(uint64_t self, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
+    *reinterpret_cast<uint32_t*>(self) = value1;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x2c) = value3;
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x2c) = value3;
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x28) = value5;
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x28) = value5;
     const uint32_t value7 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x24);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x24) = value7;
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x24) = value7;
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x20);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x20) = value9;
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x20) = value9;
     const uint32_t value11 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x1c);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30) - 0x1c) = value11;
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x1c) = value11;
     const uint64_t value13 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x18);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x30) - 0x18) = value13;
+    *reinterpret_cast<uint64_t*>((self + 0x30) - 0x18) = value13;
     const uint64_t value15 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x10);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x30) - 0x10) = value15;
+    *reinterpret_cast<uint64_t*>((self + 0x30) - 0x10) = value15;
     const uint64_t value17 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x8);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x30) - 0x8) = value17;
-    BGSObjectInstance_ctor((arg1 + 0x30), (arg2 + 0x30));
+    *reinterpret_cast<uint64_t*>((self + 0x30) - 0x8) = value17;
+    BGSObjectInstance_ctor((self + 0x30), (arg2 + 0x30));
     const uint64_t value20 = *reinterpret_cast<const uint64_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = value20;
+    *reinterpret_cast<uint64_t*>(self + 0x40) = value20;
     const uint32_t value22 = *reinterpret_cast<const uint32_t*>(arg2 + 0x48);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x48) = value22;
+    *reinterpret_cast<uint32_t*>(self + 0x48) = value22;
     const uint32_t value24 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4c) = value24;
+    *reinterpret_cast<uint32_t*>(self + 0x4c) = value24;
     const uint32_t value26 = *reinterpret_cast<const uint32_t*>(arg2 + 0x50);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = value26;
+    *reinterpret_cast<uint32_t*>(self + 0x50) = value26;
     const uint32_t value28 = *reinterpret_cast<const uint32_t*>(arg2 + 0x54);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x54) = value28;
+    *reinterpret_cast<uint32_t*>(self + 0x54) = value28;
     const uint64_t value30 = *reinterpret_cast<const uint64_t*>(arg2 + 0x58);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = value30;
+    *reinterpret_cast<uint64_t*>(self + 0x58) = value30;
     const uint64_t value32 = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = value32;
+    *reinterpret_cast<uint64_t*>(self + 0x60) = value32;
     const uint64_t value34 = *reinterpret_cast<const uint64_t*>(arg2 + 0x68);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = value34;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = value34;
     const uint32_t value36 = *reinterpret_cast<const uint32_t*>(arg2 + 0x70);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x70) = value36;
+    *reinterpret_cast<uint32_t*>(self + 0x70) = value36;
     const uint64_t value38 = *reinterpret_cast<const uint64_t*>(arg2 + 0x78);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = value38;
+    *reinterpret_cast<uint64_t*>(self + 0x78) = value38;
     const uint32_t value40 = *reinterpret_cast<const uint32_t*>(arg2 + 0x80);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x80) = value40;
+    *reinterpret_cast<uint32_t*>(self + 0x80) = value40;
     const uint32_t value42 = *reinterpret_cast<const uint32_t*>(arg2 + 0x84);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x84) = value42;
+    *reinterpret_cast<uint32_t*>(self + 0x84) = value42;
     const uint32_t value44 = *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x88) = value44;
+    *reinterpret_cast<uint32_t*>(self + 0x88) = value44;
     const uint32_t value46 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8c) = value46;
+    *reinterpret_cast<uint32_t*>(self + 0x8c) = value46;
     const uint32_t value48 = *reinterpret_cast<const uint32_t*>(arg2 + 0x90);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x90) = value48;
+    *reinterpret_cast<uint32_t*>(self + 0x90) = value48;
     const uint8_t value50 = *reinterpret_cast<const uint8_t*>(arg2 + 0x94);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x94) = static_cast<uint8_t>(static_cast<uint32_t>(value50));
+    *reinterpret_cast<uint8_t*>(self + 0x94) = static_cast<uint8_t>(static_cast<uint32_t>(value50));
     const uint8_t value52 = *reinterpret_cast<const uint8_t*>(arg2 + 0x95);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x95) = static_cast<uint8_t>(static_cast<uint32_t>(value52));
+    *reinterpret_cast<uint8_t*>(self + 0x95) = static_cast<uint8_t>(static_cast<uint32_t>(value52));
     const uint8_t value54 = *reinterpret_cast<const uint8_t*>(arg2 + 0x96);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x96) = static_cast<uint8_t>(static_cast<uint32_t>(value54));
+    *reinterpret_cast<uint8_t*>(self + 0x96) = static_cast<uint8_t>(static_cast<uint32_t>(value54));
     const uint8_t value56 = *reinterpret_cast<const uint8_t*>(arg2 + 0x97);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x97) = static_cast<uint8_t>(static_cast<uint32_t>(value56));
+    *reinterpret_cast<uint8_t*>(self + 0x97) = static_cast<uint8_t>(static_cast<uint32_t>(value56));
     const uint8_t value58 = *reinterpret_cast<const uint8_t*>(arg2 + 0x98);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x98) = static_cast<uint8_t>(static_cast<uint32_t>(value58));
+    *reinterpret_cast<uint8_t*>(self + 0x98) = static_cast<uint8_t>(static_cast<uint32_t>(value58));
     const uint8_t value60 = *reinterpret_cast<const uint8_t*>(arg2 + 0x99);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x99) = static_cast<uint8_t>(static_cast<uint32_t>(value60));
+    *reinterpret_cast<uint8_t*>(self + 0x99) = static_cast<uint8_t>(static_cast<uint32_t>(value60));
     const uint8_t value62 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9a);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9a) = static_cast<uint8_t>(static_cast<uint32_t>(value62));
+    *reinterpret_cast<uint8_t*>(self + 0x9a) = static_cast<uint8_t>(static_cast<uint32_t>(value62));
     const uint8_t value64 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9b);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9b) = static_cast<uint8_t>(static_cast<uint32_t>(value64));
+    *reinterpret_cast<uint8_t*>(self + 0x9b) = static_cast<uint8_t>(static_cast<uint32_t>(value64));
     const uint8_t value66 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9c);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9c) = static_cast<uint8_t>(static_cast<uint32_t>(value66));
+    *reinterpret_cast<uint8_t*>(self + 0x9c) = static_cast<uint8_t>(static_cast<uint32_t>(value66));
     const uint8_t value68 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9d);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9d) = static_cast<uint8_t>(static_cast<uint32_t>(value68));
+    *reinterpret_cast<uint8_t*>(self + 0x9d) = static_cast<uint8_t>(static_cast<uint32_t>(value68));
     const uint8_t value70 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9e);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9e) = static_cast<uint8_t>(static_cast<uint32_t>(value70));
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0x9e) = static_cast<uint8_t>(static_cast<uint32_t>(value70));
+    return self;
 }
 }   // namespace ns_ProjectileLaunchData_ctor_BeamProjectile
 

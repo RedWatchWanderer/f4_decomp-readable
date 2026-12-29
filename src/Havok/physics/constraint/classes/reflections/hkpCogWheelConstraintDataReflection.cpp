@@ -26,11 +26,11 @@ namespace ns_finishLoadedObjecthkpCogWheelConstraintData {
 extern uint8_t hkpCogWheelConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
-void finishLoadedObjecthkpCogWheelConstraintData(uint64_t *argument1)
+void finishLoadedObjecthkpCogWheelConstraintData(uint64_t *p)
 {
-  if (argument1 != (uint64_t *)0x0) {
+  if (p != (uint64_t *)0x0) {
     hkpConstraintData_ctor();
-    *argument1 = reinterpret_cast<uint64_t>(hkpCogWheelConstraintData_vftable);
+    *p = reinterpret_cast<uint64_t>(hkpCogWheelConstraintData_vftable);
   }
   return;
 }

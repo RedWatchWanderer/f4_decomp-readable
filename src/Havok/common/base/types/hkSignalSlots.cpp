@@ -170,7 +170,7 @@ uint64_t hkOstream_operator_shl(uint64_t, uint64_t);
 void hkError_messageReport(uint64_t, uint64_t, uint64_t, uint64_t);
 void hkErrStream_dtor(uint64_t);
 
-void hkSignal_printReport(uint64_t *argument1)
+void hkSignal_printReport(uint64_t *self)
 
 {
   uint64_t value1;
@@ -182,11 +182,11 @@ void hkSignal_printReport(uint64_t *argument1)
   value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)(str_empty_9));
   value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(str_Unnamed));
   value2 = hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(str_empty_50));
-  value2 = hkOstream_operator_shl((uint64_t)(value2),(uint64_t)(argument1));
+  value2 = hkOstream_operator_shl((uint64_t)(value2),(uint64_t)(self));
   hkOstream_operator_shl_char_2((uint64_t)(value2),(uint64_t)(str_empty_7));
   hkError_messageReport((uint64_t)(0),(uint64_t)(value4),(uint64_t)(0),(uint64_t)(0));
   hkErrStream_dtor((uint64_t)(value3));
-  for (value1 = *argument1; value1 = value1 & 0xfffffffffffffffc, value1 != 0;
+  for (value1 = *self; value1 = value1 & 0xfffffffffffffffc, value1 != 0;
       value1 = *(uint64_t *)(value1 + 8)) {
     if ((*(uint8_t *)(value1 + 8) & 3) == 0) {
       hkErrStream_ctor((uint64_t)(value3),(uint64_t)(value4),(uint64_t)(0x200));

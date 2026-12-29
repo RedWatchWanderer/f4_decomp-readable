@@ -218,11 +218,11 @@ void BSGamepadDevice::ProcessThumbstickValueNormalized(float afXNormalized, floa
 namespace ns_BSGamepadDevice_NormalizeTriggerValue {
 extern "C" float real_437f0000;
 
-float BSGamepadDevice_NormalizeTriggerValue(uint64_t argument1,int argument2,float argument3)
+float BSGamepadDevice_NormalizeTriggerValue(uint64_t self,int aiValue,float afDeadZoneThreshold)
 {
-  argument3 = argument3 * real_437f0000;
-  if (((float)argument2 >= argument3) && (argument3 != real_437f0000)) {
-    return ((float)argument2 - argument3) / (real_437f0000 - argument3);
+  afDeadZoneThreshold = afDeadZoneThreshold * real_437f0000;
+  if (((float)aiValue >= afDeadZoneThreshold) && (afDeadZoneThreshold != real_437f0000)) {
+    return ((float)aiValue - afDeadZoneThreshold) / (real_437f0000 - afDeadZoneThreshold);
   }
   return 0.0;
 }

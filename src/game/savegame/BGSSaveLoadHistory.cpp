@@ -24,7 +24,7 @@ extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern uint8_t bUseSaveGameHistory_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BGSSaveLoadHistory_ctor(char* arg0)
+char* BGSSaveLoadHistory_ctor(char* self)
 {
     struct Local30 {
         char* f0;
@@ -32,15 +32,15 @@ char* BGSSaveLoadHistory_ctor(char* arg0)
     };
     Local30 out1;
     BSTArrayHeapAllocator_ctor();
-    BSTArrayBase_ctor((arg0 + 0x10));
+    BSTArrayBase_ctor((self + 0x10));
     uint8_t value3 = bUseSaveGameHistory_uValue_str;
     if (value3 != 0) {
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
+        uint32_t value4 = *reinterpret_cast<uint32_t*>((self + 0x8));
         out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        out1.f8 = arg0;
-        BSTArrayBase_SetAllocSize((arg0 + 0x10), &out1, value4, 0x40, 0x8);
+        out1.f8 = self;
+        BSTArrayBase_SetAllocSize((self + 0x10), &out1, value4, 0x40, 0x8);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_BGSSaveLoadHistory_ctor
 
@@ -185,7 +185,7 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apFile;
     uint64_t *v1;
-    uint32_t v2;
+    uint32_t addUninitialized;
     char *v3;
     uint32_t v4;
     uint32_t home_8;
@@ -205,9 +205,9 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
         v3 = ((BGSLoadGameBuffer *)(s48))->LoadStringA((char *)0x0);
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
-        v2 = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0, acc_8_1((uint8_t *)(self)),8);
+        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0, acc_8_1((uint8_t *)(self)),8);
         m_s58.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-        if ((v2 != 0xffffffff) && (v1 = (uint64_t *)(*(int64_t *)self + (uint64_t)v2 * 8), v1 != (uint64_t *)0x0)) {
+        if ((addUninitialized != 0xffffffff) && (v1 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v1 != (uint64_t *)0x0)) {
             *v1 = (uint64_t)(v3);
         }
     }
@@ -283,25 +283,25 @@ void BGSSaveLoadHistory::Rewind(unsigned int aiCount)
 namespace ns_BGSSaveLoadHistory_AddHistory {
 void BGSSaveLoadHistory_AddNote(uint64_t, uint64_t);
 
-void BGSSaveLoadHistory_AddHistory(uint64_t argument1,int64_t *argument2)
+void BGSSaveLoadHistory_AddHistory(uint64_t self,int64_t *apHistory)
 
 {
 
-  int64_t value1;
+  int64_t index;
 
   uint64_t value2;
 
-  if (*(uint32_t *)(argument2 + 2) != 0) {
+  if (*(uint32_t *)(apHistory + 2) != 0) {
 
-    value2 = (uint64_t)*(uint32_t *)(argument2 + 2);
+    value2 = (uint64_t)*(uint32_t *)(apHistory + 2);
 
-    value1 = 0;
+    index = 0;
 
     do {
 
-      BGSSaveLoadHistory_AddNote((uint64_t)(argument1),(uint64_t)(*(uint64_t *)(*argument2 + value1)));
+      BGSSaveLoadHistory_AddNote((uint64_t)(self),(uint64_t)(*(uint64_t *)(*apHistory + index)));
 
-      value1 = value1 + 8;
+      index = index + 8;
 
       value2 = value2 - 1;
 

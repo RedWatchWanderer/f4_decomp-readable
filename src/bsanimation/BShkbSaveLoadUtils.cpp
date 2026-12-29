@@ -26,6 +26,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "hkbContext.h"
 #include "shared/PoolBlock.h"
+#include "fields/hkbStateMachine.h"
 
 // @f4 0x14172d000
 namespace ns_BShkbUtils_SavedStateMachineData_ctor_char {
@@ -248,7 +249,7 @@ struct Cls {
     int unk_d8;
 };
 
-extern "C" bool GetStateNameByID(Cls* self, void* a2, void* out)
+extern "C" bool GetStateNameByID(Cls* self, void* aiStateID, void* out)
 {
     int idx = hkbStateMachine_getStateIndex(self);
     if (idx >= 0 && idx < self->unk_d8) {
@@ -319,31 +320,31 @@ uint8_t SubgraphIdentifier_ctor_BSSubGraphDataTypes(int64_t *);
 
 bool operator_eq_BSFixedString_char(uint8_t *, char *);
 
-int GetIDFromIdentifier(uint8_t *a1,int64_t a2,int64_t *a3, uint8_t *a4)
+int GetIDFromIdentifier(uint8_t *arRootBehavior,int64_t arStateMachine,int64_t *arIdentifierC, uint8_t *arStateName)
 {
     int64_t v1;
     bool v2;
     uint8_t *v3;
     int64_t v4;
-    int v5;
+    int index;
     int v6;
     int v7;
-    int64_t v8;
+    int64_t index2;
     int64_t home_10;
     int64_t *home_18;
     uint8_t *home_20;
 
     v7 = -1;
-    v5 = 1;
+    index = 1;
     v6 = -1;
-    if (1 < *(int *)(a2 + 0xd8)) {
-        v8 = 8;
-        home_18 = a3;
-        home_20 = a4;
+    if (1 < *(int *)(arStateMachine + 0xd8)) {
+        index2 = 8;
+        home_18 = arIdentifierC;
+        home_20 = arStateName;
         do {
             if (v7 != -1) break;
-            v3 = ((uint8_t *)(BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(*(hkbBehaviorGraph const *)(a1))));
-            v1 = *(int64_t *)(v8 + *(int64_t *)(a2 + 0xd0));
+            v3 = ((uint8_t *)(BShkbAnimationGraphHelpers::GetGraphFromRootBehavior(*(hkbBehaviorGraph const *)(arRootBehavior))));
+            v1 = *(int64_t *)(index2 + *(int64_t *)(arStateMachine + 0xd0));
             v4 = *(int64_t *)(v1 + 0x58);
             if ((v4 == 0) || (*(char *)(v4 + 0x43) != '\x01')) {
                 v4 = 0;
@@ -357,9 +358,9 @@ int GetIDFromIdentifier(uint8_t *a1,int64_t a2,int64_t *a3, uint8_t *a4)
                     v6 = *(int *)(v1 + 0x68);
                 }
             }
-            v5 = v5 + 1;
-            v8 = v8 + 8;
-        } while (v5 < *(int *)(a2 + 0xd8));
+            index = index + 1;
+            index2 = index2 + 8;
+        } while (index < *(int *)(arStateMachine + 0xd8));
     }
     return (v7 != -1 ? v7 : v6);
 }
@@ -1590,19 +1591,19 @@ static inline void CopyWords(uint16_t *dst, const uint16_t *src)
   *d = *s;
 }
 
-int BSTObjectArena_Add_SavedManualSelectorGeneratorData(int64_t argument1,uint64_t argument2,int64_t argument3)
+int BSTObjectArena_Add_SavedManualSelectorGeneratorData(int64_t self,uint64_t aP0,int64_t aP1)
 {
   int value1;
-  uint64_t value2;
+  uint64_t savedManualSelectorGeneratorData;
 
-  value2 = BSTObjectArena_Reserve_SavedManualSelectorGeneratorData();
-  if (value2 != 0) {
-    BSFixedString_ctor_2((uint64_t)(value2), (uint64_t)(argument2));
-    BSFixedString_ctor_2((uint64_t)(value2 + 8), (uint64_t)(argument3));
-    CopyWords((uint16_t *)(value2 + 0x10), (const uint16_t *)(argument3 + 8));
+  savedManualSelectorGeneratorData = BSTObjectArena_Reserve_SavedManualSelectorGeneratorData();
+  if (savedManualSelectorGeneratorData != 0) {
+    BSFixedString_ctor_2((uint64_t)(savedManualSelectorGeneratorData), (uint64_t)(aP0));
+    BSFixedString_ctor_2((uint64_t)(savedManualSelectorGeneratorData + 8), (uint64_t)(aP1));
+    CopyWords((uint16_t *)(savedManualSelectorGeneratorData + 0x10), (const uint16_t *)(aP1 + 8));
   }
-  value1 = *(int *)(argument1 + 0x38);
-  BSFixedString_dtor((uint64_t)(argument3));
+  value1 = *(int *)(self + 0x38);
+  BSFixedString_dtor((uint64_t)(aP1));
   return value1 + -1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedManualSelectorGeneratorData
@@ -2113,22 +2114,22 @@ namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShk
 uint64_t BSFixedString_ctor_2();
 uint64_t BSTArray_ctor_BShkbAnimationGraph(uint64_t, uint64_t);
 
-uint64_t BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils(uint64_t arg1, uint64_t arg2)
+uint64_t BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils(uint64_t self, uint64_t arOtherPair)
 {
     BSFixedString_ctor_2();
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(arg2 + 0xa);
-    *reinterpret_cast<uint8_t*>(arg1 + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = value8;
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
-    BSTArray_ctor_BShkbAnimationGraph(arg1 + 0x18, arg2 + 0x18);
-    BSTArray_ctor_BShkbAnimationGraph(arg1 + 0x38, arg2 + 0x38);
-    return arg1;
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x9);
+    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
+    const uint8_t value6 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0xa);
+    *reinterpret_cast<uint8_t*>(self + 0xa) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0xc) = value8;
+    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x10);
+    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
+    BSTArray_ctor_BShkbAnimationGraph(self + 0x18, arOtherPair + 0x18);
+    BSTArray_ctor_BShkbAnimationGraph(self + 0x38, arOtherPair + 0x38);
+    return self;
 }
 }   // namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils
 
@@ -2162,7 +2163,7 @@ struct Src {
     uint8_t unk30[0x20];
 };
 
-extern "C" Cls* BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils_2(Cls* self, void* a2, Src* src)
+extern "C" Cls* BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor_BShkbSaveLoadUtils_2(Cls* self, void* arFirst, Src* src)
 {
     BSFixedString_ctor_2(self);
     self->b08 = src->b00;
@@ -2507,11 +2508,11 @@ Object* Object::BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_
 namespace ns_BShkbUtils_ClipGeneratorSaveData_ctor_BSFixedString {
 uint64_t BSFixedString_ctor_2();
 
-uint64_t BShkbUtils_ClipGeneratorSaveData_ctor_BSFixedString(uint64_t arg1, uint64_t arg2, float arg3)
+uint64_t BShkbUtils_ClipGeneratorSaveData_ctor_BSFixedString(uint64_t self, uint64_t arAnimationFilename, float afClipLocalTime)
 {
     BSFixedString_ctor_2();
-    *reinterpret_cast<float*>(arg1 + 0x8) = arg3;
-    return arg1;
+    *reinterpret_cast<float*>(self + 0x8) = afClipLocalTime;
+    return self;
 }
 }   // namespace ns_BShkbUtils_ClipGeneratorSaveData_ctor_BSFixedString
 
@@ -2519,33 +2520,33 @@ uint64_t BShkbUtils_ClipGeneratorSaveData_ctor_BSFixedString(uint64_t arg1, uint
 namespace ns_BShkbUtils_SavedActiveTransitionInfo_ctor_BShkbSaveLoadUtils {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t self, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    BSFixedString_ctor_2((arg1 + 8), (arg2 + 8));
+    *reinterpret_cast<uint64_t*>(self) = value1;
+    BSFixedString_ctor_2((self + 8), (arg2 + 8));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value4;
-    BSFixedString_ctor_2(arg1 + 0x18, arg2 + 0x18);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value4;
+    BSFixedString_ctor_2(self + 0x18, arg2 + 0x18);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value7;
-    BSFixedString_ctor_2(arg1 + 0x28, arg2 + 0x28);
-    BSFixedString_ctor_2(arg1 + 0x30, arg2 + 0x30);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = value7;
+    BSFixedString_ctor_2(self + 0x28, arg2 + 0x28);
+    BSFixedString_ctor_2(self + 0x30, arg2 + 0x30);
     const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x38);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = value11;
+    *reinterpret_cast<uint32_t*>(self + 0x38) = value11;
     const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arg2 + 0x3c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = value13;
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = value13;
     const uint16_t value15 = *reinterpret_cast<const uint16_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x40) = static_cast<uint16_t>(static_cast<uint32_t>(value15));
+    *reinterpret_cast<uint16_t*>(self + 0x40) = static_cast<uint16_t>(static_cast<uint32_t>(value15));
     const uint16_t value17 = *reinterpret_cast<const uint16_t*>(arg2 + 0x42);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x42) = static_cast<uint16_t>(static_cast<uint32_t>(value17));
+    *reinterpret_cast<uint16_t*>(self + 0x42) = static_cast<uint16_t>(static_cast<uint32_t>(value17));
     const uint16_t value19 = *reinterpret_cast<const uint16_t*>(arg2 + 0x44);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x44) = static_cast<uint16_t>(static_cast<uint32_t>(value19));
+    *reinterpret_cast<uint16_t*>(self + 0x44) = static_cast<uint16_t>(static_cast<uint32_t>(value19));
     const uint8_t value21 = *reinterpret_cast<const uint8_t*>(arg2 + 0x46);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x46) = static_cast<uint8_t>(static_cast<uint32_t>(value21));
+    *reinterpret_cast<uint8_t*>(self + 0x46) = static_cast<uint8_t>(static_cast<uint32_t>(value21));
     const uint8_t value23 = *reinterpret_cast<const uint8_t*>(arg2 + 0x47);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x47) = static_cast<uint8_t>(static_cast<uint32_t>(value23));
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0x47) = static_cast<uint8_t>(static_cast<uint32_t>(value23));
+    return self;
 }
 }   // namespace ns_BShkbUtils_SavedActiveTransitionInfo_ctor_BShkbSaveLoadUtils
 
@@ -2645,17 +2646,17 @@ Block16* Block16::BShkbUtils_SavedHavokVectorData_ctor(const Block16* a_source)
 namespace ns_BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils(uint64_t arg1, uint64_t arg2)
+uint64_t BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils(uint64_t self, uint64_t arg2)
 {
-    BSFixedString_ctor_2(arg1, arg2);
-    BSFixedString_ctor_2(arg1 + 0x8, arg2 + 0x8);
+    BSFixedString_ctor_2(self, arg2);
+    BSFixedString_ctor_2(self + 0x8, arg2 + 0x8);
     const uint8_t value341 = *reinterpret_cast<const uint8_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value341));
+    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(static_cast<uint32_t>(value341));
     const uint8_t value411 = *reinterpret_cast<const uint8_t*>(arg2 + 0x11);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x11) = static_cast<uint8_t>(static_cast<uint32_t>(value411));
+    *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(static_cast<uint32_t>(value411));
     const uint8_t value481 = *reinterpret_cast<const uint8_t*>(arg2 + 0x12);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x12) = static_cast<uint8_t>(static_cast<uint32_t>(value481));
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0x12) = static_cast<uint8_t>(static_cast<uint32_t>(value481));
+    return self;
 }
 }   // namespace ns_BShkbUtils_SavedIntervalTransitionInfo_ctor_BShkbSaveLoadUtils
 
@@ -2764,15 +2765,15 @@ struct Obj
 
 void BSTArray_ctor_BShkbAnimationGraph(Sub* self, void* arg) throw();
 
-Obj* BShkbUtils_SavedLookAtModifierData_ctor_bool(Obj* self, uint8_t a, uint8_t b, uint8_t c, float f, uint8_t d, void* p1, void* p2)
+Obj* BShkbUtils_SavedLookAtModifierData_ctor_bool(Obj* self, uint8_t a, uint8_t b, uint8_t c, float f, uint8_t d, void* arBonesArray, void* arEyeBonesArray)
 {
     self->a = a;
     self->b = b;
     self->f = f;
     self->d = d;
     self->c = c;
-    BSTArray_ctor_BShkbAnimationGraph(&self->s1, p1);
-    BSTArray_ctor_BShkbAnimationGraph(&self->s2, p2);
+    BSTArray_ctor_BShkbAnimationGraph(&self->s1, arBonesArray);
+    BSTArray_ctor_BShkbAnimationGraph(&self->s2, arEyeBonesArray);
     return self;
 }
 }   // namespace ns_BShkbUtils_SavedLookAtModifierData_ctor_bool
@@ -2982,15 +2983,15 @@ namespace ns_BSTObjectArena_Add_SavedDirectAtModifierData {
 extern void BSTTuple_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor(uint64_t, uint64_t);
 extern uint64_t BSTObjectArena_Reserve_SavedDirectAtModifierData(void);
 
-int BSTObjectArena_Add_SavedDirectAtModifierData(int64_t argument1,uint64_t argument2)
+int BSTObjectArena_Add_SavedDirectAtModifierData(int64_t self,uint64_t arElem)
 {
-  int64_t value1;
+  int64_t savedDirectAtModifierData;
 
-  value1 = BSTObjectArena_Reserve_SavedDirectAtModifierData();
-  if (value1 != 0) {
-    BSTTuple_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor((uint64_t)(value1), (uint64_t)(argument2));
+  savedDirectAtModifierData = BSTObjectArena_Reserve_SavedDirectAtModifierData();
+  if (savedDirectAtModifierData != 0) {
+    BSTTuple_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor((uint64_t)(savedDirectAtModifierData), (uint64_t)(arElem));
   }
-  return *(int *)(argument1 + 0x38) + -1;
+  return *(int *)(self + 0x38) + -1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedDirectAtModifierData
 
@@ -2999,15 +3000,15 @@ namespace ns_BSTObjectArena_Add_SavedStateMachineData {
 extern void BSTTuple_BSFixedString_BShkbUtils_SavedStateMachineData_ctor(uint64_t, uint64_t);
 extern uint64_t BSTObjectArena_Reserve_SavedStateMachineData(void);
 
-int BSTObjectArena_Add_SavedStateMachineData(int64_t argument1,uint64_t argument2)
+int BSTObjectArena_Add_SavedStateMachineData(int64_t self,uint64_t arElem)
 {
-  int64_t value1;
+  int64_t savedStateMachineData;
 
-  value1 = BSTObjectArena_Reserve_SavedStateMachineData();
-  if (value1 != 0) {
-    BSTTuple_BSFixedString_BShkbUtils_SavedStateMachineData_ctor((uint64_t)(value1), (uint64_t)(argument2));
+  savedStateMachineData = BSTObjectArena_Reserve_SavedStateMachineData();
+  if (savedStateMachineData != 0) {
+    BSTTuple_BSFixedString_BShkbUtils_SavedStateMachineData_ctor((uint64_t)(savedStateMachineData), (uint64_t)(arElem));
   }
-  return *(int *)(argument1 + 0x38) + -1;
+  return *(int *)(self + 0x38) + -1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedStateMachineData
 
@@ -3016,15 +3017,15 @@ namespace ns_BSTObjectArena_Add_SavedTweenerModifierData {
 extern void BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils(uint64_t, uint64_t);
 extern uint64_t BSTObjectArena_Reserve_SavedTweenerModifierData(void);
 
-int BSTObjectArena_Add_SavedTweenerModifierData(int64_t argument1,uint64_t argument2)
+int BSTObjectArena_Add_SavedTweenerModifierData(int64_t self,uint64_t arElem)
 {
-  int64_t value1;
+  int64_t savedTweenerModifierData;
 
-  value1 = BSTObjectArena_Reserve_SavedTweenerModifierData();
-  if (value1 != 0) {
-    BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils((uint64_t)(value1), (uint64_t)(argument2));
+  savedTweenerModifierData = BSTObjectArena_Reserve_SavedTweenerModifierData();
+  if (savedTweenerModifierData != 0) {
+    BSTTuple_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor_BShkbSaveLoadUtils((uint64_t)(savedTweenerModifierData), (uint64_t)(arElem));
   }
-  return *(int *)(argument1 + 0x38) + -1;
+  return *(int *)(self + 0x38) + -1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedTweenerModifierData
 
@@ -3033,15 +3034,15 @@ namespace ns_BSTObjectArena_Add_SavedActiveTransitionInfo {
 extern void BShkbUtils_SavedActiveTransitionInfo_ctor(uint64_t, uint64_t);
 extern uint64_t BSTObjectArena_Reserve_SavedActiveTransitionInfo(void);
 
-int BSTObjectArena_Add_SavedActiveTransitionInfo(int64_t argument1,uint64_t argument2)
+int BSTObjectArena_Add_SavedActiveTransitionInfo(int64_t self,uint64_t arElem)
 {
-  int64_t value1;
+  int64_t savedActiveTransitionInfo;
 
-  value1 = BSTObjectArena_Reserve_SavedActiveTransitionInfo();
-  if (value1 != 0) {
-    BShkbUtils_SavedActiveTransitionInfo_ctor((uint64_t)(value1), (uint64_t)(argument2));
+  savedActiveTransitionInfo = BSTObjectArena_Reserve_SavedActiveTransitionInfo();
+  if (savedActiveTransitionInfo != 0) {
+    BShkbUtils_SavedActiveTransitionInfo_ctor((uint64_t)(savedActiveTransitionInfo), (uint64_t)(arElem));
   }
-  return *(int *)(argument1 + 0x38) + -1;
+  return *(int *)(self + 0x38) + -1;
 }
 }   // namespace ns_BSTObjectArena_Add_SavedActiveTransitionInfo
 
@@ -3104,11 +3105,11 @@ struct Manager
 
 extern Manager* IAnimationClipLoaderSingleton_pInstance;
 
-QueryResult IAnimationClipLoaderSingleton_CheckLoadingClip(void* arg2, void* arg3)
+QueryResult IAnimationClipLoaderSingleton_CheckLoadingClip(void* arContext, void* arClipGen)
 {
     QueryResult result;
     Manager* manager = IAnimationClipLoaderSingleton_pInstance;
-    if (manager != 0 && manager->unk20(arg2, arg3).flag == 0)
+    if (manager != 0 && manager->unk20(arContext, arClipGen).flag == 0)
         result.flag = 0;
     else
         result.flag = 1;
@@ -3244,12 +3245,12 @@ namespace ns_BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData {
 extern void BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 
-void BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData(int64_t argument1,uint64_t *argument2,uint64_t argument3)
+void BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData(int64_t self,uint64_t *aKey,uint64_t aValue)
 {
   uint32_t buffer8 [2];
 
-  BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(*argument2), (uint64_t)(0));
-  BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(argument2), (uint64_t)(argument3));
+  BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(*aKey), (uint64_t)(0));
+  BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(aValue));
   return;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData
@@ -4332,12 +4333,12 @@ template hkbStateMachine::ActiveTransitionInfo& hkArray<hkbStateMachine::ActiveT
 namespace ns_hkbStateMachine_getStateInfoById_BShkbSaveLoadUtils {
 extern uint64_t hkbStateMachine_getStateIndex(void);
 
-uint64_t hkbStateMachine_getStateInfoById_BShkbSaveLoadUtils(int64_t argument1)
+uint64_t hkbStateMachine_getStateInfoById_BShkbSaveLoadUtils(int64_t self)
 {
-  int value1;
+  int stateIndex;
 
-  value1 = (int)hkbStateMachine_getStateIndex();
-  return *(uint64_t *)(*(int64_t *)(argument1 + 0xd0) + (int64_t)value1 * 8);
+  stateIndex = (int)hkbStateMachine_getStateIndex();
+  return *(uint64_t *)(*(int64_t *)&((fields::hkbStateMachine *)self)->m_states_m_data + (int64_t)stateIndex * 8);
 }
 }   // namespace ns_hkbStateMachine_getStateInfoById_BShkbSaveLoadUtils
 

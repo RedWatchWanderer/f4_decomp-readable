@@ -17,6 +17,7 @@
 #include "shared/HashTable.h"
 #include "MemoryManager.h"
 #include "shared/NiTMapItem.h"
+#include "fields/TESObjectCELL.h"
 
 // @f4 0x140ee02f0
 namespace ns_BSTArray_AddUninitialized_FatmanDeaths {
@@ -2257,14 +2258,14 @@ void BSTArray_ConstructDefaultItems_BGSInstancedQuestObjective(EntryArray* objec
 
 // @f4 0x140ee2030
 namespace ns_BSTScatterTableKernel_ConstructEntry_SayOnceTimeStampStruct {
-void BSTScatterTableKernel_ConstructEntry_SayOnceTimeStampStruct(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_SayOnceTimeStampStruct(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(arg1 == 0)) {
-        const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg3);
-        *reinterpret_cast<uint32_t*>(arg1) = value1;
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x4) = value3;
+    if (!(apEntry == 0)) {
+        const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aKey);
+        *reinterpret_cast<uint32_t*>(apEntry) = value1;
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aValue);
+        *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
+        *reinterpret_cast<uint64_t*>(apEntry + 0x4) = value3;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_SayOnceTimeStampStruct
@@ -2287,23 +2288,23 @@ void BSTScatterTableKernel_ConstructEntry_TESQuest(void* apArg1, void* apArg2, v
 
 // @f4 0x140ee2070
 namespace ns_BSTScatterTableKernel_ConstructEntry_CrimeGoldStruct {
-void BSTScatterTableKernel_ConstructEntry_CrimeGoldStruct(uint64_t *argument1,uint64_t argument2,uint64_t *argument3,uint32_t *argument4)
+void BSTScatterTableKernel_ConstructEntry_CrimeGoldStruct(uint64_t *apEntry,uint64_t apNext,uint64_t *aKey,uint32_t *aValue)
 
 {
 
-  if (argument1 != (uint64_t *)0x0) {
+  if (apEntry != (uint64_t *)0x0) {
 
-    *argument1 = *argument3;
+    *apEntry = *aKey;
 
-    *(uint32_t *)(argument1 + 1) = *argument4;
+    *(uint32_t *)(apEntry + 1) = *aValue;
 
-    *(uint32_t *)((int64_t)argument1 + 0xc) = argument4[1];
+    *(uint32_t *)((int64_t)apEntry + 0xc) = aValue[1];
 
-    *(uint32_t *)(argument1 + 2) = argument4[2];
+    *(uint32_t *)(apEntry + 2) = aValue[2];
 
-    *(uint32_t *)((int64_t)argument1 + 0x14) = argument4[3];
+    *(uint32_t *)((int64_t)apEntry + 0x14) = aValue[3];
 
-    argument1[3] = argument2;
+    apEntry[3] = apNext;
 
   }
 
@@ -4397,18 +4398,18 @@ uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_InsertUninitialized(char* arg0, uint32_t arg1)
+uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_InsertUninitialized(char* self, uint32_t aiIndex)
 {
     struct Local30 {
         char* f0;
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x8);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x8);
     return result3;
 }
 }   // namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_InsertUninitialized
@@ -5284,12 +5285,12 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* dest, uint32_t count, uint32_t typeSize, uint32_t moveCount, uint32_t unused);
 }
 
-void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rdx_dest = *(void**)((uint8_t*)param_rcx + 0x8);
-    BSTArrayBase* param_rcx_adj = (BSTArrayBase*)((uint8_t*)param_rcx + 0x18);
+    void* param_rdx_dest = *(void**)((uint8_t*)self + 0x8);
+    BSTArrayBase* param_rcx_adj = (BSTArrayBase*)((uint8_t*)self + 0x18);
 
-    BSTArrayBase_MoveItems(param_rcx_adj, param_rdx_dest, param_rdx, param_r8, param_r9, 0x20);
+    BSTArrayBase_MoveItems(param_rcx_adj, param_rdx_dest, aiDestIndex, aiSrcIndex, aiCount, 0x20);
 }
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_MoveItems
 
@@ -13398,7 +13399,7 @@ namespace ns_TESObjectCELL_QVisCalcDate {
 // TESObjectCELL_QVisCalcDate: word field getter at far offset 0xec.
 // src: reasoned â€” movzx word of an unknown owner's field; Q4 byte arithmetic.
 unsigned short TESObjectCELL_QVisCalcDate(void* self) {
-    return *(unsigned short*)((char*)self + 0xec);
+    return *(unsigned short *)&((fields::TESObjectCELL *)self)->usVisCalcDate;
 }
 }   // namespace ns_TESObjectCELL_QVisCalcDate
 

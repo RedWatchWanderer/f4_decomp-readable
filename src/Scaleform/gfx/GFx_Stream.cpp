@@ -52,47 +52,47 @@ void Scaleform_RefCountImpl_Release(uint8_t*);
 void Scaleform_StringDH_ctor_MemoryHeap_SF_String(uint8_t*, uint8_t*);
 void Scaleform_String_Clear(uint8_t*);
 
-uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* a0, uint64_t a1, uint32_t a2, uint64_t a3, uint64_t a4, uint64_t a5)
+uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* self, uint64_t pbuffer, uint32_t bufSize, uint64_t pheap, uint64_t plog, uint64_t pparseControl)
 {
     uint64_t v0;
     uint32_t v1;
     uint64_t v2;
     uint32_t t0;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_GFx_Stream_vftable;
-    *(uint64_t*)((a0 + 0x30) - 0x10) = (uint64_t)0;
-    Scaleform_StringDH_ctor_MemoryHeap_SF_String((a0 + 0x30), (uint8_t*)a3);
-    *(uint64_t*)(a0 + 0x60) = a1;
-    if ((a1 != (uint64_t)0)) {
-        *(uint32_t*)(a0 + 0x68) = a2;
-        v0 = a1;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_Stream_vftable;
+    *(uint64_t*)((self + 0x30) - 0x10) = (uint64_t)0;
+    Scaleform_StringDH_ctor_MemoryHeap_SF_String((self + 0x30), (uint8_t*)pheap);
+    *(uint64_t*)(self + 0x60) = pbuffer;
+    if ((pbuffer != (uint64_t)0)) {
+        *(uint32_t*)(self + 0x68) = bufSize;
+        v0 = pbuffer;
     } else {
-        *(uint32_t*)(a0 + 0x68) = 0;
+        *(uint32_t*)(self + 0x68) = 0;
         v0 = (uint64_t)0;
     }
-    if ((*(uint64_t*)(a0 + 0x20) != (uint64_t)0)) {
-        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(a0 + 0x20));
+    if ((*(uint64_t*)(self + 0x20) != (uint64_t)0)) {
+        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x20));
     }
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x8) = a4;
-    *(uint64_t*)(a0 + 0x10) = a5;
-    if ((a5 != (uint64_t)0)) {
-        v1 = *(uint32_t*)((uint8_t*)(uint8_t*)a5 + 0x18);
-        v2 = a5;
+    *(uint64_t*)(self + 0x20) = (uint64_t)0;
+    *(uint64_t*)(self + 0x8) = plog;
+    *(uint64_t*)(self + 0x10) = pparseControl;
+    if ((pparseControl != (uint64_t)0)) {
+        v1 = *(uint32_t*)((uint8_t*)(uint8_t*)pparseControl + 0x18);
+        v2 = pparseControl;
     } else {
         v1 = 0;
         v2 = (uint64_t)0;
     }
-    *(uint32_t*)(a0 + 0x18) = v1;
-    *(uint16_t*)(a0 + 0x28) = (uint16_t)0x0;
-    Scaleform_String_Clear((a0 + 0x30));
-    *(uint64_t*)(a0 + 0x44) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x40) = 0;
-    t0 = ((uint32_t*)(a0 + 0x68))[0];
-    *(uint32_t*)(a0 + 0x4c) = 0;
-    *(uint8_t*)(a0 + 0x58) = (uint8_t)0x0;
-    *(uint32_t*)(a0 + 0x50) = t0;
-    *(uint32_t*)(a0 + 0x54) = t0;
-    return a0;
+    *(uint32_t*)(self + 0x18) = v1;
+    *(uint16_t*)(self + 0x28) = (uint16_t)0x0;
+    Scaleform_String_Clear((self + 0x30));
+    *(uint64_t*)(self + 0x44) = (uint64_t)0;
+    *(uint32_t*)(self + 0x40) = 0;
+    t0 = ((uint32_t*)(self + 0x68))[0];
+    *(uint32_t*)(self + 0x4c) = 0;
+    *(uint8_t*)(self + 0x58) = (uint8_t)0x0;
+    *(uint32_t*)(self + 0x50) = t0;
+    *(uint32_t*)(self + 0x54) = t0;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ctor_uchar
 
@@ -2050,32 +2050,32 @@ void Scaleform::GFx::Stream::ReadRect(Render::Rect<float>* pr)
 namespace ns_Scaleform_GFx_Stream_ReadRgb {
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 
-void Scaleform_GFx_Stream_ReadRgb(int64_t argument1,uint8_t *argument2)
+void Scaleform_GFx_Stream_ReadRgb(int64_t self,uint8_t *pc)
 {
   uint8_t value1;
 
-  *(uint8_t *)(argument1 + 0x29) = 0;
-  if (*(int *)(argument1 + 0x50) - *(int *)(argument1 + 0x4c) < 1) {
-    Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(argument1), (uint64_t)(1));
+  *(uint8_t *)(self + 0x29) = 0;
+  if (*(int *)(self + 0x50) - *(int *)(self + 0x4c) < 1) {
+    Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(argument1 + 0x4c) + *(int64_t *)(argument1 + 0x60));
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(argument1 + 0x4c) + 1;
-  argument2[2] = value1;
-  *(uint8_t *)(argument1 + 0x29) = 0;
-  if (*(int *)(argument1 + 0x50) - *(int *)(argument1 + 0x4c) < 1) {
-    Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(argument1), (uint64_t)(1));
+  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
+  *(uint32_t *)(self + 0x4c) = *(uint32_t *)(self + 0x4c) + 1;
+  pc[2] = value1;
+  *(uint8_t *)(self + 0x29) = 0;
+  if (*(int *)(self + 0x50) - *(int *)(self + 0x4c) < 1) {
+    Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(argument1 + 0x4c) + *(int64_t *)(argument1 + 0x60));
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(argument1 + 0x4c) + 1;
-  argument2[1] = value1;
-  *(uint8_t *)(argument1 + 0x29) = 0;
-  if (*(int *)(argument1 + 0x50) - *(int *)(argument1 + 0x4c) < 1) {
-    Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(argument1), (uint64_t)(1));
+  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
+  *(uint32_t *)(self + 0x4c) = *(uint32_t *)(self + 0x4c) + 1;
+  pc[1] = value1;
+  *(uint8_t *)(self + 0x29) = 0;
+  if (*(int *)(self + 0x50) - *(int *)(self + 0x4c) < 1) {
+    Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(argument1 + 0x4c) + *(int64_t *)(argument1 + 0x60));
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(argument1 + 0x4c) + 1;
-  *argument2 = value1;
-  argument2[3] = 0xff;
+  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
+  *(uint32_t *)(self + 0x4c) = *(uint32_t *)(self + 0x4c) + 1;
+  *pc = value1;
+  pc[3] = 0xff;
   return;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadRgb
@@ -2085,18 +2085,18 @@ namespace ns_Scaleform_GFx_Stream_ReadRgba {
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 extern void Scaleform_GFx_Stream_ReadRgb(void);
 
-void Scaleform_GFx_Stream_ReadRgba(int64_t argument1,int64_t argument2)
+void Scaleform_GFx_Stream_ReadRgba(int64_t self,int64_t pc)
 {
   uint8_t value1;
 
   Scaleform_GFx_Stream_ReadRgb();
-  *(uint8_t *)(argument1 + 0x29) = 0;
-  if (*(int *)(argument1 + 0x50) - *(int *)(argument1 + 0x4c) < 1) {
-    Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(argument1), (uint64_t)(1));
+  *(uint8_t *)(self + 0x29) = 0;
+  if (*(int *)(self + 0x50) - *(int *)(self + 0x4c) < 1) {
+    Scaleform_GFx_Stream_PopulateBuffer((uint64_t)(self), (uint64_t)(1));
   }
-  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(argument1 + 0x4c) + *(int64_t *)(argument1 + 0x60));
-  *(uint32_t *)(argument1 + 0x4c) = *(uint32_t *)(argument1 + 0x4c) + 1;
-  *(uint8_t *)(argument2 + 3) = value1;
+  value1 = *(uint8_t *)((uint64_t)*(uint32_t *)(self + 0x4c) + *(int64_t *)(self + 0x60));
+  *(uint32_t *)(self + 0x4c) = *(uint32_t *)(self + 0x4c) + 1;
+  *(uint8_t *)(pc + 3) = value1;
   return;
 }
 }   // namespace ns_Scaleform_GFx_Stream_ReadRgba

@@ -425,14 +425,14 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t RefrInteraction_FinishLoadGame(uint64_t arg1)
+uint64_t RefrInteraction_FinishLoadGame(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     if (value3 == 0) {
         return callResult1;
     }
-    return reinterpret_cast<DispatchInterface_20*>(arg1)->Invoke();
+    return reinterpret_cast<DispatchInterface_20*>(self)->Invoke();
 }
 }   // namespace ns_RefrInteraction_FinishLoadGame
 
@@ -1921,10 +1921,10 @@ struct vc0 {
 };
 
 
-void RefrInteraction_BeginInteractionFinalizeImpl(__int64 a0)
+void RefrInteraction_BeginInteractionFinalizeImpl(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s9();
     return;
 }
 }   // namespace ns_RefrInteraction_BeginInteractionFinalizeImpl

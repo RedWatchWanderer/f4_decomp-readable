@@ -810,25 +810,25 @@ struct Vol_8_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_Render_RenderTarget_ctor(uint8_t* a0, uint64_t a1, uint32_t a2, uint8_t* a3)
+uint64_t Scaleform_Render_RenderTarget_ctor(uint8_t* self, uint64_t manager, uint32_t type, uint8_t* bufferSize)
 {
     uint32_t t0;
     uint32_t t1;
-    *(uint32_t*)(a0 + 0x10) = a2;
-    *(uint64_t*)(a0 + 0x18) = a1;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    ((Vol_8_uint32_t*)(a0))->f = 1;
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_Render_RenderBuffer_vftable;
-    t0 = *(uint32_t*)(a3 + 0x4);
-    *(uint32_t*)(a0 + 0x28) = *(uint32_t*)(a3);
-    ((uint32_t*)(a0 + 0x2c))[0] = t0;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_Render_RenderTarget_vftable;
-    t1 = *(uint32_t*)(a3 + 0x4);
-    ((uint32_t*)(a0 + 0x38))[0] = *(uint32_t*)(a3);
-    *(uint64_t*)(a0 + 0x30) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x3c) = t1;
-    return (uint64_t)a0;
+    *(uint32_t*)(self + 0x10) = type;
+    *(uint64_t*)(self + 0x18) = manager;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    ((Vol_8_uint32_t*)(self))->f = 1;
+    *(uint64_t*)(self + 0x20) = (uint64_t)0;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_Render_RenderBuffer_vftable;
+    t0 = *(uint32_t*)(bufferSize + 0x4);
+    *(uint32_t*)(self + 0x28) = *(uint32_t*)(bufferSize);
+    ((uint32_t*)(self + 0x2c))[0] = t0;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_Render_RenderTarget_vftable;
+    t1 = *(uint32_t*)(bufferSize + 0x4);
+    ((uint32_t*)(self + 0x38))[0] = *(uint32_t*)(bufferSize);
+    *(uint64_t*)(self + 0x30) = (uint64_t)0;
+    *(uint32_t*)(self + 0x3c) = t1;
+    return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_Render_RenderTarget_ctor
 
@@ -4659,16 +4659,16 @@ extern uint64_t Scaleform_Render_HAL_BeginScene(void);
 extern void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(uint64_t);
 extern void Scaleform_Render_D3D1x_ShaderManager_BeginScene(uint64_t);
 
-uint8_t Scaleform_Render_ShaderHAL_BeginScene(int64_t argument1)
+uint8_t Scaleform_Render_ShaderHAL_BeginScene(int64_t self)
 {
-  char value1;
+  char beginScene;
 
-  value1 = (char)Scaleform_Render_HAL_BeginScene();
-  if (value1 == '\0') {
+  beginScene = (char)Scaleform_Render_HAL_BeginScene();
+  if (beginScene == '\0') {
     return 0;
   }
-  Scaleform_Render_D3D1x_ShaderManager_BeginScene((uint64_t)(argument1 + 0x358));
-  Scaleform_Render_D3D1x_ShaderInterface_BeginScene((uint64_t)(argument1 + 0x374c8));
+  Scaleform_Render_D3D1x_ShaderManager_BeginScene((uint64_t)(self + 0x358));
+  Scaleform_Render_D3D1x_ShaderInterface_BeginScene((uint64_t)(self + 0x374c8));
   return 1;
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_BeginScene
@@ -5495,15 +5495,15 @@ namespace ns_Scaleform_Render_ShaderHAL_EndScene {
 extern uint64_t Scaleform_Render_HAL_EndScene(void);
 extern void Scaleform_Render_D3D1x_ShaderManager_EndScene(uint64_t);
 
-uint8_t Scaleform_Render_ShaderHAL_EndScene(int64_t argument1)
+uint8_t Scaleform_Render_ShaderHAL_EndScene(int64_t self)
 {
-  char value1;
+  char endScene;
 
-  value1 = (char)Scaleform_Render_HAL_EndScene();
-  if (value1 == '\0') {
+  endScene = (char)Scaleform_Render_HAL_EndScene();
+  if (endScene == '\0') {
     return 0;
   }
-  Scaleform_Render_D3D1x_ShaderManager_EndScene((uint64_t)(argument1 + 0x358));
+  Scaleform_Render_D3D1x_ShaderManager_EndScene((uint64_t)(self + 0x358));
   return 1;
 }
 }   // namespace ns_Scaleform_Render_ShaderHAL_EndScene
@@ -6148,11 +6148,11 @@ Cxform ProfileViews::GetCxform(const Cxform& cx) const
 namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetCxformPtr {
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetCxformPtr(int64_t argument1)
+int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetCxformPtr(int64_t self)
 {
   return (int64_t)
-         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable)[(uint64_t)(*(uint8_t *)(argument1 + 0xf) & 0xf) * 5] << 4) +
-         0x10 + argument1;
+         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable)[(uint64_t)(*(uint8_t *)(self + 0xf) & 0xf) * 5] << 4) +
+         0x10 + self;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetCxformPtr
 
@@ -6197,12 +6197,12 @@ namespace Scaleform
 namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetData {
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetData(int64_t argument1,int argument2)
+int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetData(int64_t self,int index)
 {
   return (int64_t)
          (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable)
-                           [(uint64_t)(*(uint8_t *)(argument1 + 0xf) & 0xf) * 5 + (int64_t)argument2] <<
-              4) + 0x10 + argument1;
+                           [(uint64_t)(*(uint8_t *)(self + 0xf) & 0xf) * 5 + (int64_t)index] <<
+              4) + 0x10 + self;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetData
 
@@ -7447,9 +7447,9 @@ void Color::GetRGBAFloat(float* r, float* g, float* b, float* a) const
 namespace ns_Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL_2 {
 extern void Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL_2(uint64_t argument1,int64_t argument2)
+void Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL_2(uint64_t self,int64_t prgba)
 {
-  Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument2 + 4), (uint64_t)(argument2 + 8), (uint64_t)(argument2 + 0xc));
+  Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL((uint64_t)(self), (uint64_t)(prgba), (uint64_t)(prgba + 4), (uint64_t)(prgba + 8), (uint64_t)(prgba + 0xc));
   return;
 }
 }   // namespace ns_Scaleform_Render_Color_GetRGBAFloat_D3D1x_HAL_2
@@ -8097,12 +8097,12 @@ unsigned char Scaleform_Render_PrimitiveFillData_GetTextureMatrixCount(const Sca
 namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetTextureMatrixPtr {
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetTextureMatrixPtr(int64_t argument1,int argument2)
+int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetTextureMatrixPtr(int64_t self,int e)
 {
   return (int64_t)
          (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable)
-                           [(uint64_t)(*(uint8_t *)(argument1 + 0xf) & 0xf) * 5 + (int64_t)argument2] <<
-              4) + 0x10 + argument1;
+                           [(uint64_t)(*(uint8_t *)(self + 0xf) & 0xf) * 5 + (int64_t)e] <<
+              4) + 0x10 + self;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetTextureMatrixPtr
 
@@ -8110,12 +8110,12 @@ int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetTextureMatrixPtr(int64_t a
 namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandle_GetTextureMatrixPtr {
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_EntryHandle_GetTextureMatrixPtr(int64_t *argument1,int argument2)
+int64_t Scaleform_Render_MatrixPoolImpl_EntryHandle_GetTextureMatrixPtr(int64_t *self,int e)
 {
   return (int64_t)
          (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable)
-                           [(uint64_t)(*(uint8_t *)(*argument1 + 0xf) & 0xf) * 5 + (int64_t)argument2] <<
-              4) + 0x10 + *argument1;
+                           [(uint64_t)(*(uint8_t *)(*self + 0xf) & 0xf) * 5 + (int64_t)e] <<
+              4) + 0x10 + *self;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandle_GetTextureMatrixPtr
 
@@ -8324,11 +8324,11 @@ void* Scaleform_Render_MatrixPoolImpl_HMatrix_GetUserData(Holder** holder)
 namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetUserDataPtr {
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetUserDataPtr(int64_t argument1)
+int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetUserDataPtr(int64_t self)
 {
   return (int64_t)
-         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3)[(uint64_t)(*(uint8_t *)(argument1 + 0xf) & 0xf) * 5] << 4) +
-         0x10 + argument1;
+         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3)[(uint64_t)(*(uint8_t *)(self + 0xf) & 0xf) * 5] << 4) +
+         0x10 + self;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_DataHeader_GetUserDataPtr
 
@@ -8336,11 +8336,11 @@ int64_t Scaleform_Render_MatrixPoolImpl_DataHeader_GetUserDataPtr(int64_t argume
 namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandle_GetUserDataPtr {
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3[];
 
-int64_t Scaleform_Render_MatrixPoolImpl_EntryHandle_GetUserDataPtr(int64_t *argument1)
+int64_t Scaleform_Render_MatrixPoolImpl_EntryHandle_GetUserDataPtr(int64_t *self)
 {
   return (int64_t)
-         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3)[(uint64_t)(*(uint8_t *)(*argument1 + 0xf) & 0xf) * 5] << 4)
-         + 0x10 + *argument1;
+         (int)((uint32_t)(uint8_t)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_3)[(uint64_t)(*(uint8_t *)(*self + 0xf) & 0xf) * 5] << 4)
+         + 0x10 + *self;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_EntryHandle_GetUserDataPtr
 
@@ -9381,14 +9381,14 @@ namespace ns_Scaleform_ArrayBase_PushBack_BlendStackEntry {
 extern void Scaleform_Render_HAL_BlendStackEntry_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_BlendStackEntry(int64_t *argument1,uint64_t argument2)
+void Scaleform_ArrayBase_PushBack_BlendStackEntry(int64_t *self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = *argument1 + -0x20 + argument1[1] * 0x20;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = *self + -0x20 + self[1] * 0x20;
   if (value1 != 0) {
-    Scaleform_Render_HAL_BlendStackEntry_ctor((uint64_t)(value1), (uint64_t)(argument2));
+    Scaleform_Render_HAL_BlendStackEntry_ctor((uint64_t)(value1), (uint64_t)(val));
   }
   return;
 }
@@ -9399,14 +9399,14 @@ namespace ns_Scaleform_ArrayBase_PushBack_RenderTargetEntry {
 extern void Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_RenderTargetEntry(int64_t *argument1,uint64_t argument2)
+void Scaleform_ArrayBase_PushBack_RenderTargetEntry(int64_t *self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = *argument1 + -0x310 + argument1[1] * 0x310;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = *self + -0x310 + self[1] * 0x310;
   if (value1 != 0) {
-    Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL((uint64_t)(value1), (uint64_t)(argument2));
+    Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL((uint64_t)(value1), (uint64_t)(val));
   }
   return;
 }
@@ -9417,14 +9417,14 @@ namespace ns_Scaleform_ArrayData_PushBack_BlendStackEntry {
 extern void Scaleform_Render_HAL_BlendStackEntry_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_BlendStackEntry(int64_t *argument1,uint64_t argument2)
+void Scaleform_ArrayData_PushBack_BlendStackEntry(int64_t *self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = *argument1 + -0x20 + argument1[1] * 0x20;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_BlendStackEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = *self + -0x20 + self[1] * 0x20;
   if (value1 != 0) {
-    Scaleform_Render_HAL_BlendStackEntry_ctor((uint64_t)(value1), (uint64_t)(argument2));
+    Scaleform_Render_HAL_BlendStackEntry_ctor((uint64_t)(value1), (uint64_t)(val));
   }
   return;
 }
@@ -9435,14 +9435,14 @@ namespace ns_Scaleform_ArrayData_PushBack_RenderTargetEntry {
 extern void Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_RenderTargetEntry(int64_t *argument1,uint64_t argument2)
+void Scaleform_ArrayData_PushBack_RenderTargetEntry(int64_t *self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = *argument1 + -0x310 + argument1[1] * 0x310;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = *self + -0x310 + self[1] * 0x310;
   if (value1 != 0) {
-    Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL((uint64_t)(value1), (uint64_t)(argument2));
+    Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL((uint64_t)(value1), (uint64_t)(val));
   }
   return;
 }
@@ -9524,24 +9524,24 @@ void Scaleform_Render_RenderSync_ReleaseFence() {
 
 // @f4 0x14214f150
 namespace ns_Scaleform_ListNode_Scaleform_Render_FenceWrapper_RemoveNode {
-void Scaleform_ListNode_Scaleform_Render_FenceWrapper_RemoveNode(int64_t *argument1)
+void Scaleform_ListNode_Scaleform_Render_FenceWrapper_RemoveNode(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 0x18) = argument1[1];
-  *(int64_t *)(argument1[1] + 0x10) = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 0x18) = self[1];
+  *(int64_t *)(self[1] + 0x10) = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_Scaleform_Render_FenceWrapper_RemoveNode
 
 // @f4 0x14214f180
 namespace ns_Scaleform_ListNode_Scaleform_Render_MeshCacheItem_RemoveNode {
-void Scaleform_ListNode_Scaleform_Render_MeshCacheItem_RemoveNode(int64_t *argument1)
+void Scaleform_ListNode_Scaleform_Render_MeshCacheItem_RemoveNode(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 8) = argument1[1];
-  *(int64_t *)argument1[1] = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 8) = self[1];
+  *(int64_t *)self[1] = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_Scaleform_Render_MeshCacheItem_RemoveNode
@@ -11647,24 +11647,24 @@ namespace ns_Scaleform_Render_StaticShaderManager_SetFill {
 extern uint64_t Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType(void);
 extern void Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader(uint64_t, uint64_t, uint64_t);
 
-int64_t Scaleform_Render_StaticShaderManager_SetFill(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4,uint64_t argument5,int64_t argument6)
+int64_t Scaleform_Render_StaticShaderManager_SetFill(uint64_t self,uint64_t fillType,uint64_t fillFlags,uint64_t batchType,uint64_t pvf,int64_t psi)
 {
-  uint32_t value1;
+  uint32_t primitiveFillType;
 
-  value1 = (uint32_t)Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType();
-  Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader((uint64_t)(argument6), (uint64_t)(value1), (uint64_t)(argument5));
-  if (*(char *)(argument6 + 0x1140) == '\0') {
-    *(uint8_t *)(argument6 + 0x1140) = 1;
-    *(uint64_t *)(argument6 + 0x1100) = 0;
-    *(uint64_t *)(argument6 + 0x1108) = 0;
-    *(uint64_t *)(argument6 + 0x1110) = 0;
-    *(uint8_t *)(argument6 + 0x1118) = 0;
-    *(uint64_t *)(argument6 + 0x1120) = 0;
-    *(uint64_t *)(argument6 + 0x1128) = 0;
-    *(uint64_t *)(argument6 + 0x1130) = 0;
-    *(uint64_t *)(argument6 + 0x1138) = 0;
+  primitiveFillType = (uint32_t)Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType();
+  Scaleform_Render_D3D1x_ShaderInterface_SetStaticShader((uint64_t)(psi), (uint64_t)(primitiveFillType), (uint64_t)(pvf));
+  if (*(char *)(psi + 0x1140) == '\0') {
+    *(uint8_t *)(psi + 0x1140) = 1;
+    *(uint64_t *)(psi + 0x1100) = 0;
+    *(uint64_t *)(psi + 0x1108) = 0;
+    *(uint64_t *)(psi + 0x1110) = 0;
+    *(uint8_t *)(psi + 0x1118) = 0;
+    *(uint64_t *)(psi + 0x1120) = 0;
+    *(uint64_t *)(psi + 0x1128) = 0;
+    *(uint64_t *)(psi + 0x1130) = 0;
+    *(uint64_t *)(psi + 0x1138) = 0;
   }
-  return argument6 + 0x1150;
+  return psi + 0x1150;
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_SetFill
 
@@ -11729,19 +11729,19 @@ template class Matrix2x4<float>;
 namespace ns_Scaleform_Render_ShaderInterfaceBase_SetMatrix_D3D1x_HAL {
 void Scaleform_Render_ShaderInterfaceBase_SetUniform(void* arg0, void* arg1, void* arg2, void* arg3, uint32_t a, uint32_t b, uint32_t c);
 
-void Scaleform_Render_ShaderInterfaceBase_SetMatrix(void* arg0, void* arg1, void* arg2, void* arg3, uint32_t count, uint32_t extra)
+void Scaleform_Render_ShaderInterfaceBase_SetMatrix(void* self, void* sd, void* var, void* m, uint32_t count, uint32_t extra)
 {
     uint32_t doubled = count + count;
-    Scaleform_Render_ShaderInterfaceBase_SetUniform(arg0, arg1, arg2, arg3, 8, doubled, extra);
+    Scaleform_Render_ShaderInterfaceBase_SetUniform(self, sd, var, m, 8, doubled, extra);
 }
 }   // namespace ns_Scaleform_Render_ShaderInterfaceBase_SetMatrix_D3D1x_HAL
 
 // @f4 0x142151eb0
 namespace ns_Scaleform_Render_HAL_SetStereoDisplay {
-void Scaleform_Render_HAL_SetStereoDisplay(int64_t argument1,uint32_t argument2)
+void Scaleform_Render_HAL_SetStereoDisplay(int64_t self,uint32_t sDisplay)
 {
-  *(uint32_t *)(*(int64_t *)(argument1 + 0x28) + 0x284) = argument2;
-  *(uint8_t *)(*(int64_t *)(argument1 + 0x28) + 0x280) = 1;
+  *(uint32_t *)(*(int64_t *)(self + 0x28) + 0x284) = sDisplay;
+  *(uint8_t *)(*(int64_t *)(self + 0x28) + 0x280) = 1;
   return;
 }
 }   // namespace ns_Scaleform_Render_HAL_SetStereoDisplay
@@ -12703,14 +12703,14 @@ typedef void (*Callback0V)(void);
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_Render_D3D1x_FenceWrapper_WaitFence(uint64_t);
 
-void Scaleform_Render_D3D1x_RenderSync_WaitFence(int64_t *argument1,uint64_t argument2,int64_t argument3)
+void Scaleform_Render_D3D1x_RenderSync_WaitFence(int64_t *self,uint64_t waitType,int64_t handle)
 {
-  if (argument3 != 0) {
-    if (argument3 == argument1[0x15]) {
-      ((Callback0V)(*(uint64_t *)(*argument1 + 0x10)))();
-      ((Callback1V)(*(uint64_t *)(*argument1 + 8)))((uint64_t)(argument1));
+  if (handle != 0) {
+    if (handle == self[0x15]) {
+      ((Callback0V)(*(uint64_t *)(*self + 0x10)))();
+      ((Callback1V)(*(uint64_t *)(*self + 8)))((uint64_t)(self));
     }
-    Scaleform_Render_D3D1x_FenceWrapper_WaitFence((uint64_t)(argument3));
+    Scaleform_Render_D3D1x_FenceWrapper_WaitFence((uint64_t)(handle));
   }
   return;
 }
@@ -12767,9 +12767,9 @@ void Scaleform_Render_HAL_applyBlendModeEnableImpl() {
 namespace ns_Scaleform_Render_D3D1x_HAL_applyRasterModeImpl {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
-void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t argument1,int argument2)
+void Scaleform_Render_D3D1x_HAL_applyRasterModeImpl(int64_t self,int mode)
 {
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x38690) + 0x158)))((uint64_t)(*(int64_t **)(argument1 + 0x38690)), (uint64_t)(*(uint64_t *)(argument1 + 0x38b50 + (int64_t)argument2 * 8)));
+                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(self + 0x38690) + 0x158)))((uint64_t)(*(int64_t **)(self + 0x38690)), (uint64_t)(*(uint64_t *)(self + 0x38b50 + (int64_t)mode * 8)));
   return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_applyRasterModeImpl
@@ -13134,9 +13134,9 @@ void ScaleformRenderD3D1xHAL::Scaleform_Render_D3D1x_HAL_drawIndexedInstanced(un
 namespace ns_Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5,uint32_t argument6)
+void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t self,uint64_t indexCount,uint64_t vertexCount,uint64_t meshCount, uint32_t indexPtr,uint32_t vertexOffset)
 {
-                     ((Callback4V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x38690) + 0x60)))((uint64_t)(*(int64_t **)(argument1 + 0x38690)), (uint64_t)(argument2), (uint64_t)(argument5), (uint64_t)(argument6));
+                     ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0x38690) + 0x60)))((uint64_t)(*(int64_t **)(self + 0x38690)), (uint64_t)(indexCount), (uint64_t)(indexPtr), (uint64_t)(vertexOffset));
   return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive
@@ -13145,9 +13145,9 @@ void Scaleform_Render_D3D1x_HAL_drawIndexedPrimitive(int64_t argument1,uint64_t 
 namespace ns_Scaleform_Render_D3D1x_HAL_drawPrimitive {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Render_D3D1x_HAL_drawPrimitive(int64_t argument1,uint64_t argument2)
+void Scaleform_Render_D3D1x_HAL_drawPrimitive(int64_t self,uint64_t indexCount)
 {
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x38690) + 0x68)))((uint64_t)(*(int64_t **)(argument1 + 0x38690)), (uint64_t)(argument2), (uint64_t)(0));
+                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(self + 0x38690) + 0x68)))((uint64_t)(*(int64_t **)(self + 0x38690)), (uint64_t)(indexCount), (uint64_t)(0));
   return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_drawPrimitive
@@ -13670,13 +13670,13 @@ void PagedItemBuffer<VertexElement, 32>::freePages(bool keepLast)
 
 // @f4 0x142155300
 namespace ns_Scaleform_Render_D3D1x_HAL_getNextConstantBuffer {
-uint64_t Scaleform_Render_D3D1x_HAL_getNextConstantBuffer(int64_t argument1)
+uint64_t Scaleform_Render_D3D1x_HAL_getNextConstantBuffer(int64_t self)
 {
   uint32_t value1;
 
-  value1 = *(int *)(argument1 + 0x38ba8) + 1U & 7;
-  *(uint32_t *)(argument1 + 0x38ba8) = value1;
-  return *(uint64_t *)(argument1 + 0x38b68 + (uint64_t)value1 * 8);
+  value1 = *(int *)(self + 0x38ba8) + 1U & 7;
+  *(uint32_t *)(self + 0x38ba8) = value1;
+  return *(uint64_t *)(self + 0x38b68 + (uint64_t)value1 * 8);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_getNextConstantBuffer
 

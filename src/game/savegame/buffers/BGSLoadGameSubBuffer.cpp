@@ -23,6 +23,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/Vector3.h"
 #include "TESForm.h"
+#include "fields/TESForm.h"
 
 // @f4 0x140d071c0
 namespace ns_BGSLoadGameSubBuffer_lambda_3917b636_operator_call {
@@ -375,8 +376,8 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, __int64 obj)
     if (value2 != 0) {
         BGSSaveFormBuffer_ctor((__int64)&locals);
         value3 = *(__int64*)pSaveLoadManager;
-        value4 = *(unsigned char*)((char*)obj + 0x1a);
-        value5 = *(int*)((char*)obj + 0x14);
+        value4 = ((fields::TESForm *)obj)->cFormType;
+        value5 = *(int *)&((fields::TESForm *)obj)->iFormID;
         BGSSaveFormBuffer_SetHeader((__int64)&locals, value5, 4, value4, BGSSaveLoadManager_GetMinorVersion(value3));
         value6 = (__int64)&locals;
         locals.sixth = obj;
@@ -385,7 +386,7 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, __int64 obj)
         BGSSaveGameBuffer_dtor((__int64)&locals);
     } else {
         ptr = *(__int64*)obj;
-        value7 = *(int*)((char*)obj + 0x14);
+        value7 = *(int *)&((fields::TESForm *)obj)->iFormID;
         SaveGameWarning_char((__int64)str_Form_s_08X_passed_to_BGSLoadGameSubBuffe_2, ((Callback)*(__int64*)((char*)ptr + 0x1d0))(obj), value7);
     }
 }
@@ -1861,10 +1862,10 @@ namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer {
 void BGSSaveGameBuffer_SaveDataToBuffer(char*, void*, void*, uint32_t, uint8_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(char* arg0, void* arg1, void* arg2, uint8_t arg3)
+void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(char* self, void* apData, void* aiSize, uint8_t abDirectSave)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x14));
-    BGSSaveGameBuffer_SaveDataToBuffer(arg0, arg1, arg2, value1, arg3);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x14));
+    BGSSaveGameBuffer_SaveDataToBuffer(self, apData, aiSize, value1, abDirectSave);
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer
 

@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include "shared/Vector4.h"
 #include "hknpCollisionTypes.h"
+#include "fields/hknpVehicleDriverInputAnalogStatus.h"
 
 // @f4 0x141f95a70
 namespace ns_hkMath_quadReciprocalSquareRoot_hknpVehicleDefaultAnalogDriverInput {
@@ -81,10 +82,10 @@ uint8_t* hknpVehicleDriverInputAnalogStatus_clone(uint8_t* self)
     } else {
         v0 = (uint64_t)0;
     }
-    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = *(uint32_t*)(self + 0x10);
-    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) = *(uint32_t*)(self + 0x14);
-    *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x18) = (uint8_t)*(uint8_t*)(self + 0x18);
-    *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x19) = (uint8_t)*(uint8_t*)(self + 0x19);
+    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = *(uint32_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_positionX;
+    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) = *(uint32_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_positionY;
+    *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x18) = (uint8_t)*(uint8_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_handbrakeButtonPressed_m_bool;
+    *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x19) = (uint8_t)*(uint8_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_reverseButtonPressed_m_bool;
     return (uint8_t*)v0;
 }
 }   // namespace ns_hknpVehicleDriverInputAnalogStatus_clone

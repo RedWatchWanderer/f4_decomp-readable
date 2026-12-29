@@ -517,7 +517,7 @@ public:
 };
 uint64_t BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager(uint64_t, uint64_t);
 
-void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t arg1, uint64_t arg2)
+void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t self, uint64_t arActor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -527,13 +527,13 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t arg1, uin
     LocalHelperState1 localState1;
     uint64_t localState2;
     uint64_t localState3;
-    *reinterpret_cast<uint32_t*>(arg2 + 0x43c) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x43c) | 0x800000);
-    localState1.value1 = arg1;
-    localState1.value2 = arg2;
+    *reinterpret_cast<uint32_t*>(arActor + 0x43c) = (*reinterpret_cast<const uint32_t*>(arActor + 0x43c) | 0x800000);
+    localState1.value1 = self;
+    localState1.value2 = arActor;
     localState3 = reinterpret_cast<uintptr_t>(&localState1);
     localState1.value3 = 1;
     localState2 = 0;
-    const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arg2 + 0x48)->Invoke(reinterpret_cast<uintptr_t>(&localState2));
+    const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arActor + 0x48)->Invoke(reinterpret_cast<uintptr_t>(&localState2));
     if (!(static_cast<uint8_t>(callResult651) == 0)) {
         const uint64_t value721 = localState2;
         BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager(value721, reinterpret_cast<uintptr_t>(&localState3));
@@ -546,7 +546,7 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t arg1, uin
             reinterpret_cast<DispatchInterface_6f*>(value871)->Invoke(1);
         }
     }
-    *reinterpret_cast<uint32_t*>(arg2 + 0x134) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x134) | 0x200000);
+    *reinterpret_cast<uint32_t*>(arActor + 0x134) = (*reinterpret_cast<const uint32_t*>(arActor + 0x134) | 0x200000);
 }
 }   // namespace ns_BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim
 
@@ -4957,9 +4957,9 @@ struct Cls {
     uint8_t m58[0x48];
 };
 
-extern "C" Cls* BSTTuple_ctor_BGSSynchronizedAnimationManager_2(Cls* self, void* a2, uint8_t* src)
+extern "C" Cls* BSTTuple_ctor_BGSSynchronizedAnimationManager_2(Cls* self, void* arFirst, uint8_t* src)
 {
-    BSFixedString_ctor_2(self, a2);
+    BSFixedString_ctor_2(self, arFirst);
     __m128 x0 = _mm_load_ps(reinterpret_cast<const float*>(src));
     _mm_store_ps(reinterpret_cast<float*>(self->m10), x0);
     __m128 x1 = _mm_load_ps(reinterpret_cast<const float*>(src + 0x10));
@@ -5726,15 +5726,15 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" int BSContainer_HashMapDeleter_unsigned_int_SyncData_operator_call(void* a1, void* a2, void* a3)
+extern "C" int BSContainer_HashMapDeleter_unsigned_int_SyncData_operator_call(void* self, void* a2, void* apItem)
 {
-    if (a3 != nullptr) {
-        BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(reinterpret_cast<uint8_t*>(a3) + 0x40);
-        BSTObjectArena_Clear_BSFixedString(a3, true);
+    if (apItem != nullptr) {
+        BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(reinterpret_cast<uint8_t*>(apItem) + 0x40);
+        BSTObjectArena_Clear_BSFixedString(apItem, true);
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, a3, false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
     return 1;
 }

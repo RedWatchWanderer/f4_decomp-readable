@@ -24,25 +24,25 @@ struct Vol_0_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_FILEFile_ctor(uint64_t a0, uint64_t a1, uint64_t a2, uint32_t a3)
+uint64_t Scaleform_FILEFile_ctor(uint64_t self, uint64_t pfile, uint64_t pfileName, uint32_t closeFd)
 {
     uint32_t v0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    ((Vol_0_uint32_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x10) - 0x8))->f = 1;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_FILEFile_vftable;
-    Scaleform_String_ctor_SF_String_2((uint8_t*)(a0 + (uint64_t)0x10));
-    Scaleform_String_operator_assign_char((uint8_t*)(a0 + (uint64_t)0x10), (uint8_t*)a2);
-    *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x18) = (uint8_t)0x1;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x28) = 3;
-    if ((a3 != 0)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x28) = 0x1003;
-        v0 = a3;
+    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    ((Vol_0_uint32_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x8))->f = 1;
+    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_FILEFile_vftable;
+    Scaleform_String_ctor_SF_String_2((uint8_t*)(self + (uint64_t)0x10));
+    Scaleform_String_operator_assign_char((uint8_t*)(self + (uint64_t)0x10), (uint8_t*)pfileName);
+    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x18) = (uint8_t)0x1;
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x28) = 3;
+    if ((closeFd != 0)) {
+        *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x28) = 0x1003;
+        v0 = closeFd;
     } else {
         v0 = 0;
     }
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20) = a1;
-    *(uint32_t*)((uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x2c) + 4) = (uint32_t)0x0; *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x2c) = (uint32_t)0x0;
-    return a0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20) = pfile;
+    *(uint32_t*)((uint8_t*)((uint8_t*)(uint8_t*)self + 0x2c) + 4) = (uint32_t)0x0; *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x2c) = (uint32_t)0x0;
+    return self;
 }
 }   // namespace ns_Scaleform_FILEFile_ctor_iobuf
 
@@ -311,7 +311,7 @@ struct Vol_0_uint64_t
     uint64_t volatile f;
 };
 
-uint8_t* Scaleform_FileFILEOpen(uint8_t* a0, int32_t a1, int32_t a2)
+uint8_t* Scaleform_FileFILEOpen(uint8_t* path, int32_t flags, int32_t mode)
 {
     uint64_t t0;
     uint64_t t1;
@@ -325,8 +325,8 @@ uint8_t* Scaleform_FileFILEOpen(uint8_t* a0, int32_t a1, int32_t a2)
         ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)r2))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
         *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x8) = 1;
         *(uint64_t*)((uint8_t*)(uint8_t*)r2) = (uint64_t)Scaleform_FILEFile_vftable;
-        Scaleform_String_ctor_SF_String((uint8_t*)(r2 + (uint64_t)0x10), a0);
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x28) = (uint32_t)a1;
+        Scaleform_String_ctor_SF_String((uint8_t*)(r2 + (uint64_t)0x10), path);
+        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x28) = (uint32_t)flags;
         Scaleform_FILEFile_init((uint8_t*)r2);
         return (uint8_t*)r2;
     } else {
@@ -378,9 +378,9 @@ namespace Scaleform {
 namespace ns_Scaleform_FILEFile_Flush {
 uint64_t fflush_2(uint64_t);
 
-bool Scaleform_FILEFile_Flush(uint64_t arg1)
+bool Scaleform_FILEFile_Flush(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     const uint64_t callResult1 = fflush_2(value1);
     return static_cast<uint32_t>(callResult1) == 0;
 }
@@ -517,9 +517,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-int64_t Scaleform_FILEFile_LGetLength(uint64_t arg1)
+int64_t Scaleform_FILEFile_LGetLength(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(self)->Invoke();
     return static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)));
 }
 }   // namespace ns_Scaleform_FILEFile_LGetLength
@@ -545,9 +545,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-int64_t Scaleform_FILEFile_LSeek(uint64_t arg1)
+int64_t Scaleform_FILEFile_LSeek(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(self)->Invoke();
     return static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)));
 }
 }   // namespace ns_Scaleform_FILEFile_LSeek
@@ -618,19 +618,19 @@ void fflush_2(uint64_t);
 uint64_t fread_2(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t errno_2();
 
-uint64_t Scaleform_FILEFile_Read(int64_t argument1,uint64_t argument2,int argument3)
+uint64_t Scaleform_FILEFile_Read(int64_t self,uint64_t pbuffer,int numBytes)
 
 {
-  uint64_t value1;
+  uint64_t fread;
   int *destination2;
   int value3;
 
-  if (1 < *(uint32_t *)(argument1 + 0x30)) {
-    fflush_2((uint64_t)(*(uint64_t *)(argument1 + 0x20)));
+  if (1 < *(uint32_t *)(self + 0x30)) {
+    fflush_2((uint64_t)(*(uint64_t *)(self + 0x20)));
   }
-  *(uint32_t *)(argument1 + 0x30) = 1;
-  value1 = fread_2((uint64_t)(argument2),(uint64_t)(1),(uint64_t)((int64_t)argument3),(uint64_t)(*(uint64_t *)(argument1 + 0x20)));
-  if ((int)value1 < argument3) {
+  *(uint32_t *)(self + 0x30) = 1;
+  fread = fread_2((uint64_t)(pbuffer),(uint64_t)(1),(uint64_t)((int64_t)numBytes),(uint64_t)(*(uint64_t *)(self + 0x20)));
+  if ((int)fread < numBytes) {
     destination2 = (int *)errno_2();
     if (*destination2 == 2) {
       value3 = 0x1001;
@@ -645,10 +645,10 @@ uint64_t Scaleform_FILEFile_Read(int64_t argument1,uint64_t argument2,int argume
         value3 = (*destination2 == 0x1c) + 0x1003;
       }
     }
-    *(int *)(argument1 + 0x2c) = value3;
-    return value1 & 0xffffffff;
+    *(int *)(self + 0x2c) = value3;
+    return fread & 0xffffffff;
   }
-  return value1;
+  return fread;
 }
 }   // namespace ns_Scaleform_FILEFile_Read
 
@@ -817,19 +817,19 @@ void fflush_2(uint64_t);
 uint64_t fwrite_2(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t errno_2();
 
-uint64_t Scaleform_FILEFile_Write(int64_t argument1,uint64_t argument2,int argument3)
+uint64_t Scaleform_FILEFile_Write(int64_t self,uint64_t pbuffer,int numBytes)
 
 {
-  uint64_t value1;
+  uint64_t fwrite;
   int *destination2;
   int value3;
 
-  if ((*(uint32_t *)(argument1 + 0x30) & 0xfffffffd) != 0) {
-    fflush_2((uint64_t)(*(uint64_t *)(argument1 + 0x20)));
+  if ((*(uint32_t *)(self + 0x30) & 0xfffffffd) != 0) {
+    fflush_2((uint64_t)(*(uint64_t *)(self + 0x20)));
   }
-  *(uint32_t *)(argument1 + 0x30) = 2;
-  value1 = fwrite_2((uint64_t)(argument2),(uint64_t)(1),(uint64_t)((int64_t)argument3),(uint64_t)(*(uint64_t *)(argument1 + 0x20)));
-  if ((int)value1 < argument3) {
+  *(uint32_t *)(self + 0x30) = 2;
+  fwrite = fwrite_2((uint64_t)(pbuffer),(uint64_t)(1),(uint64_t)((int64_t)numBytes),(uint64_t)(*(uint64_t *)(self + 0x20)));
+  if ((int)fwrite < numBytes) {
     destination2 = (int *)errno_2();
     if (*destination2 == 2) {
       value3 = 0x1001;
@@ -844,9 +844,9 @@ uint64_t Scaleform_FILEFile_Write(int64_t argument1,uint64_t argument2,int argum
         value3 = (*destination2 == 0x1c) + 0x1003;
       }
     }
-    *(int *)(argument1 + 0x2c) = value3;
-    return value1 & 0xffffffff;
+    *(int *)(self + 0x2c) = value3;
+    return fwrite & 0xffffffff;
   }
-  return value1;
+  return fwrite;
 }
 }   // namespace ns_Scaleform_FILEFile_Write

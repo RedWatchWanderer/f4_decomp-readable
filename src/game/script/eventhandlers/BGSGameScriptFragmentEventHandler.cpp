@@ -253,32 +253,32 @@ extern char GameScript_FragmentEventHandler_vftable_TESTopicInfoEvent[];
 extern char* BSTSingletonSDMBase_pinstanceS_FragmentEventHandler;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_FragmentEventHandler_dtor(char* arg0)
+void GameScript_FragmentEventHandler_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = GameScript_FragmentEventHandler_vftable_TerminalMenuItemRunEvent;
-    *reinterpret_cast<char**>((arg0 + 0x8)) = GameScript_FragmentEventHandler_vftable_TESPackageEvent;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = GameScript_FragmentEventHandler_vftable_TESPerkEntryRunEvent;
-    *reinterpret_cast<char**>((arg0 + 0x18)) = GameScript_FragmentEventHandler_vftable_TESQuestStageEvent;
-    *reinterpret_cast<char**>((arg0 + 0x20)) = GameScript_FragmentEventHandler_vftable_TESSceneActionEvent;
-    *reinterpret_cast<char**>((arg0 + 0x28)) = GameScript_FragmentEventHandler_vftable_TESSceneEvent;
-    *reinterpret_cast<char**>((arg0 + 0x30)) = GameScript_FragmentEventHandler_vftable_TESScenePhaseEvent;
-    *reinterpret_cast<char**>((arg0 + 0x38)) = GameScript_FragmentEventHandler_vftable_TESTopicInfoEvent;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x60));
+    *reinterpret_cast<char**>(self) = GameScript_FragmentEventHandler_vftable_TerminalMenuItemRunEvent;
+    *reinterpret_cast<char**>((self + 0x8)) = GameScript_FragmentEventHandler_vftable_TESPackageEvent;
+    *reinterpret_cast<char**>((self + 0x10)) = GameScript_FragmentEventHandler_vftable_TESPerkEntryRunEvent;
+    *reinterpret_cast<char**>((self + 0x18)) = GameScript_FragmentEventHandler_vftable_TESQuestStageEvent;
+    *reinterpret_cast<char**>((self + 0x20)) = GameScript_FragmentEventHandler_vftable_TESSceneActionEvent;
+    *reinterpret_cast<char**>((self + 0x28)) = GameScript_FragmentEventHandler_vftable_TESSceneEvent;
+    *reinterpret_cast<char**>((self + 0x30)) = GameScript_FragmentEventHandler_vftable_TESScenePhaseEvent;
+    *reinterpret_cast<char**>((self + 0x38)) = GameScript_FragmentEventHandler_vftable_TESTopicInfoEvent;
+    char* value1 = *reinterpret_cast<char**>((self + 0x60));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
-    *reinterpret_cast<char**>((arg0 + 0x38)) = BSTEventSink_TESTopicInfoEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x30)) = BSTEventSink_TESScenePhaseEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x28)) = BSTEventSink_TESSceneEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x20)) = BSTEventSink_TESSceneActionEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x18)) = BSTEventSink_TESQuestStageEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = BSTEventSink_TESPerkEntryRunEvent_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x8)) = BSTEventSink_TESPackageEvent_vftable;
-    *reinterpret_cast<char**>(arg0) = BSTEventSink_TerminalMenuItemRunEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x38)) = BSTEventSink_TESTopicInfoEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x30)) = BSTEventSink_TESScenePhaseEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x28)) = BSTEventSink_TESSceneEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x20)) = BSTEventSink_TESSceneActionEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x18)) = BSTEventSink_TESQuestStageEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x10)) = BSTEventSink_TESPerkEntryRunEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x8)) = BSTEventSink_TESPackageEvent_vftable;
+    *reinterpret_cast<char**>(self) = BSTEventSink_TerminalMenuItemRunEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_FragmentEventHandler = 0;
 }
 }   // namespace ns_GameScript_FragmentEventHandler_dtor
@@ -736,10 +736,10 @@ bool PackStruct(const Src& src, VarArray& outArr) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 1);
     {
-        uint32_t v0 = src.p0->f14;
+        uint32_t f142 = src.p0->f14;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
-            tmp.value = v0;
+            tmp.value = f142;
         }
         tmp.Swap(outArr.data[0]);
     }
@@ -804,18 +804,18 @@ bool PackStruct(const Src& src, VarArray& outArr) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&outArr, 2);
     {
-        uint32_t v0 = src.p0->f0c;
+        uint32_t f0c2 = src.p0->f0c;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
-            tmp.value = v0;
+            tmp.value = f0c2;
         }
         tmp.Swap(outArr.data[0]);
     }
     {
-        uint32_t v1 = src.p0->f0e;
+        uint32_t f0e2 = src.p0->f0e;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
-            tmp.value = v1;
+            tmp.value = f0e2;
         }
         tmp.Swap(outArr.data[1]);
     }

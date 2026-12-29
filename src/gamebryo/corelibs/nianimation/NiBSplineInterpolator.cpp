@@ -10,6 +10,7 @@
 #include "shared/OwnedRef.h"
 #include "shared/NiRefObj.h"
 #include "NiPointer.h"
+#include "fields/NiBSplineInterpolator.h"
 
 // @f4 0x141c558f0
 namespace ns_NiBSplineInterpolator_CopyMembers {
@@ -127,7 +128,7 @@ namespace ns_NiBSplineInterpolator_LoadBinary {
 bool NiInterpolator_LoadBinary(uint8_t*, uint8_t*);
 uint8_t* NiStream_ResolveLinkID(uint8_t*);
 
-void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* a1)
+void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
 {
     uint8_t* v0;
     uint8_t* v1;
@@ -137,51 +138,51 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* a1)
     uint64_t t3;
     uint64_t t4;
     uint64_t r5;
-    uint8_t* r6;
+    uint8_t* resolveLinkID;
     uint64_t t7;
-    int32_t r8;
-    uint8_t* r9;
+    int32_t interlockedDecrement;
+    uint8_t* resolveLinkID2;
     uint64_t t10;
-    int32_t r11;
-    NiInterpolator_LoadBinary(self, a1);
-    t0 = *(uint64_t*)(a1 + 0x398);
+    int32_t interlockedDecrement2;
+    NiInterpolator_LoadBinary(self, kStream);
+    t0 = *(uint64_t*)(kStream + 0x398);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
     r2 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(t0, (self + 0x18), 4);
     *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + r2);
-    t3 = *(uint64_t*)(a1 + 0x398);
+    t3 = *(uint64_t*)(kStream + 0x398);
     t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
     r5 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(t3, (self + 0x1c), 4);
     *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) + r5);
-    r6 = NiStream_ResolveLinkID(a1);
-    t7 = *(uint64_t*)(self + 0x20);
-    if ((t7 != (uint64_t)r6)) {
-        if (((uint64_t)r6 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)(r6 + 0x8));
-            v0 = r6;
+    resolveLinkID = NiStream_ResolveLinkID(kStream);
+    t7 = *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spData_m_pObject;
+    if ((t7 != (uint64_t)resolveLinkID)) {
+        if (((uint64_t)resolveLinkID != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(resolveLinkID + 0x8));
+            v0 = resolveLinkID;
         } else {
             v0 = 0;
         }
-        *(uint64_t*)(self + 0x20) = (uint64_t)v0;
+        *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spData_m_pObject = (uint64_t)v0;
         if ((t7 != (uint64_t)0)) {
-            r8 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
-            if ((r8 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t7) + 0x8))();
             }
         }
     }
-    r9 = NiStream_ResolveLinkID(a1);
-    t10 = *(uint64_t*)(self + 0x28);
-    if ((t10 != (uint64_t)r9)) {
-        if (((uint64_t)r9 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)(r9 + 0x8));
-            v1 = r9;
+    resolveLinkID2 = NiStream_ResolveLinkID(kStream);
+    t10 = *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spBasisData_m_pObject;
+    if ((t10 != (uint64_t)resolveLinkID2)) {
+        if (((uint64_t)resolveLinkID2 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(resolveLinkID2 + 0x8));
+            v1 = resolveLinkID2;
         } else {
             v1 = 0;
         }
-        *(uint64_t*)(self + 0x28) = (uint64_t)v1;
+        *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spBasisData_m_pObject = (uint64_t)v1;
         if ((t10 != (uint64_t)0)) {
-            r11 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t10 + 0x8));
-            if ((r11 == 0)) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t10 + 0x8));
+            if ((interlockedDecrement2 == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t10) + 0x8))();
             }
         }
@@ -289,20 +290,20 @@ unsigned char NiInterpolator_RegisterStreamables();
 
 unsigned char NiBSplineInterpolator_RegisterStreamables(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned char r0 = NiInterpolator_RegisterStreamables();
-	if (!(unsigned char)r0)
+	unsigned char registerStreamables = NiInterpolator_RegisterStreamables();
+	if (!(unsigned char)registerStreamables)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)registerStreamables;
 	}
-	Type1_20* v0 = apThis->p20;
-	if (v0)
+	Type1_20* p202 = apThis->p20;
+	if (p202)
 	{
-	v0->V29(auiArg1);
+	p202->V29(auiArg1);
 	}
-	Type2_28* v1 = apThis->p28;
-	if (v1)
+	Type2_28* p282 = apThis->p28;
+	if (p282)
 	{
-	v1->V29(auiArg1);
+	p282->V29(auiArg1);
 	}
 	return 1;
 }
@@ -427,19 +428,19 @@ typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t);
 uint64_t NiBSplineBasisData_GetDegree3Basis(uint64_t);
 
-uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *argument1,uint16_t argument2)
+uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usChannel)
 
 {
   uint16_t value1;
   int value2;
-  uint32_t *value3;
+  uint32_t *degree3Basis;
 
-  value1 = (uint16_t)((*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x1e0)))((uint64_t)(argument1)));
-  if ((argument2 < value1) && (argument1[4] != 0)) {
-    value2 = (int)((*reinterpret_cast<const StoredCallback2*>((*argument1 + 0x218)))((uint64_t)(argument1), (uint64_t)(argument2)));
+  value1 = (uint16_t)((*reinterpret_cast<const StoredCallback1*>((*self + 0x1e0)))((uint64_t)(self)));
+  if ((usChannel < value1) && (self[4] != 0)) {
+    value2 = (int)((*reinterpret_cast<const StoredCallback2*>((*self + 0x218)))((uint64_t)(self), (uint64_t)(usChannel)));
     if (value2 != 0xffff) {
-      value3 = (uint32_t *)NiBSplineBasisData_GetDegree3Basis((uint64_t)(argument1[5]));
-      return *value3;
+      degree3Basis = (uint32_t *)NiBSplineBasisData_GetDegree3Basis((uint64_t)(self[5]));
+      return *degree3Basis;
     }
   }
   return 0;
@@ -692,8 +693,8 @@ struct Arg2
 void NiBSplineInterpolator_GetActiveTimeRangeImpl(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 {
 	apArg1->u0 = apThis->u18;
-	unsigned int v0 = apThis->u1c;
-	apArg2->u0 = v0;
+	unsigned int u1c2 = apThis->u1c;
+	apArg2->u0 = u1c2;
 }
 }   // namespace ns_NiBSplineInterpolator_GetActiveTimeRangeImpl
 

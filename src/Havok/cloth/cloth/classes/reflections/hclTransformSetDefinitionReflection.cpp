@@ -16,11 +16,11 @@ uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
 extern unsigned char hclTransformSetDefinition_vftable[];
 
-void finishLoadedObjecthclTransformSetDefinition(uint64_t arg1)
+void finishLoadedObjecthclTransformSetDefinition(uint64_t p)
 {
-    if (!(arg1 == 0)) {
-        *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = reinterpret_cast<uintptr_t>(hclTransformSetDefinition_vftable);
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((arg1 + 16));
+    if (!(p == 0)) {
+        *reinterpret_cast<uint64_t*>((p + 16) - 0x10) = reinterpret_cast<uintptr_t>(hclTransformSetDefinition_vftable);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 16));
     }
 }
 }   // namespace ns_finishLoadedObjecthclTransformSetDefinition

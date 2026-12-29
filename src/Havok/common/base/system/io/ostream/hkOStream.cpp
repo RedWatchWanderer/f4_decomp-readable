@@ -18,6 +18,7 @@
 #include "shared/hkRefObj.h"
 #include "shared/HashSlot.h"
 #include "shared/HashTable.h"
+#include "fields/hkOstream.h"
 
 // @f4 0x14174cb40
 namespace ns_hkOstream_ctor_hkStreamWriter {
@@ -377,11 +378,11 @@ hkOstream& hkOstream::operator<<(hkBool b)
 namespace ns_hkOstream_operator_shl_char {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-int64_t hkOstream_operator_shl_char(int64_t argument1,uint8_t argument2)
+int64_t hkOstream_operator_shl_char(int64_t self,uint8_t c)
 {
 
-  ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x10) + 0x28)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), (uint64_t)(&argument2), (uint64_t)(1));
-  return argument1;
+  ((Callback3V)(*(uint64_t *)(**(int64_t * *)&((fields::hkOstream *)self)->m_writer_m_pntr + 0x28)))((uint64_t)(*(int64_t * *)&((fields::hkOstream *)self)->m_writer_m_pntr), (uint64_t)(&c), (uint64_t)(1));
+  return self;
 }
 }   // namespace ns_hkOstream_operator_shl_char
 
@@ -834,7 +835,7 @@ static inline void printNull(Printer* printer)
 
 Wrapper* hkOstream_operator_shl_hkStringBuf(Wrapper* wrapper, PrintArgs* args)
 {
-    Printer* printer = (Printer*)*(void**)((char*)wrapper + 0x10);
+    Printer* printer = (Printer*)*(void* *)&((fields::hkOstream *)wrapper)->m_writer_m_pntr;
     const char* text = args->text;
 
     if (text != 0)

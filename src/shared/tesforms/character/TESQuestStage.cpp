@@ -18,6 +18,7 @@
 #include "shared/OwnerStandIn.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "fields/TESQuestStageItem.h"
 
 // @f4 0x1405f8d70
 namespace ns_TESQuestStage_lambda_3917b636_operator_call {
@@ -262,11 +263,11 @@ void IndexedForm::TESQuestStage_Load(PluginFile* file)
 namespace ns_TESQuestStage_InitItem {
 extern "C" void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_aaceff5c(void* self, void* arg2);
 
-extern "C" void TESQuestStage_InitItem(void* self, void* arg2)
+extern "C" void TESQuestStage_InitItem(void* self, void* apOwner)
 {
     void* args[2];
     args[0] = self;
-    args[1] = arg2;
+    args[1] = apOwner;
     BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_aaceff5c(self, args);
 }
 }   // namespace ns_TESQuestStage_InitItem
@@ -538,29 +539,29 @@ unsigned char TESQuestStageItem_Load(Object* apThis, unsigned __int64 auiArg1)
 	{
 	return 0;
 	}
-	unsigned int r0 = TESFile_GetTESChunk(auiArg1);
-	if ((unsigned int)r0 == 0x54445351)
+	unsigned int tESChunk = TESFile_GetTESChunk(auiArg1);
+	if ((unsigned int)tESChunk == 0x54445351)
 	{
 	TESFile_GetChunkData_uint(auiArg1, &apThis->k14, 1);
 	}
-	unsigned char r2 = TESFile_NextChunk(auiArg1);
-	if (!(unsigned char)r2)
+	unsigned char nextChunk = TESFile_NextChunk(auiArg1);
+	if (!(unsigned char)nextChunk)
 	{
 	return 0;
 	}
-	unsigned int r3 = TESFile_GetTESChunk(auiArg1);
+	unsigned int tESChunk2 = TESFile_GetTESChunk(auiArg1);
 	unsigned __int64 v0;
-	v0 = r3;
-	if ((unsigned int)r3 == 0x304d414e)
+	v0 = tESChunk2;
+	if ((unsigned int)tESChunk2 == 0x304d414e)
 	{
 	TESFile_GetChunkData_uint(auiArg1, &kLocal10, 4);
 	apThis->u8 = (unsigned __int64)kLocal10.u0;
-	unsigned char r5 = TESFile_NextChunk(auiArg1);
-	if (!(unsigned char)r5)
+	unsigned char nextChunk2 = TESFile_NextChunk(auiArg1);
+	if (!(unsigned char)nextChunk2)
 	{
 	return 0;
 	}
-	v0 = r5;
+	v0 = nextChunk2;
 	}
 	return 1;
 }
@@ -593,23 +594,23 @@ extern uint64_t TESForm_GetFile(uint64_t, uint32_t);
 extern void TESForm_AddCompileIndex(uint64_t, uint64_t);
 extern void TESCondition_InitItem(void);
 
-void TESQuestStageItem_InitItem(int64_t argument1,int64_t argument2,uint64_t argument3)
+void TESQuestStageItem_InitItem(int64_t self,int64_t apOwner,uint64_t apItem)
 {
   uint64_t value1;
   int buffer8 [2];
 
-  if (argument1 != 0) {
+  if (self != 0) {
     TESCondition_InitItem();
   }
-  buffer8[0] = *(int *)(argument1 + 8);
-  *(int64_t *)(argument1 + 0x18) = argument2;
-  *(uint64_t *)(argument1 + 0x20) = argument3;
-  if ((buffer8[0] != 0) && (argument2 != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(argument2), (uint32_t)(0xffffffff));
+  buffer8[0] = *(int *)(self + 8);
+  *(int64_t *)&((fields::TESQuestStageItem *)self)->m_pOwner = apOwner;
+  *(uint64_t *)&((fields::TESQuestStageItem *)self)->pOwningStage = apItem;
+  if ((buffer8[0] != 0) && (apOwner != 0)) {
+    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
     TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
     value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESQuest_RTTI_Type_Descriptor), (int)(0));
-    *(uint64_t *)(argument1 + 8) = value1;
+    *(uint64_t *)&((fields::TESQuestStageItem *)self)->m_pNextQuest = value1;
   }
   return;
 }
@@ -640,11 +641,11 @@ struct Self
 
 // Assigns the value, defaulting it when absent.
 // src: reasoned name
-void TESQuestStageItem_SetConditions(Self* self, const Local* a2)
+void TESQuestStageItem_SetConditions(Self* self, const Local* apCond)
 {
-    if (a2 != NULL)
+    if (apCond != NULL)
     {
-        TESCondition_Copy(self, a2, 0);
+        TESCondition_Copy(self, apCond, 0);
     }
     else
     {
@@ -1338,14 +1339,14 @@ int BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76(Arr
 // @f4 0x1405fa120
 namespace ns_BSStorage_Read_unsigned_char {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSStorage_Read_unsigned_char(char* arg0, char* arg1)
+uint32_t BSStorage_Read_unsigned_char(char* self, char* arkValue)
 {
     uint8_t out1;
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(arg0))[4](arg0, 1, &out1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
     if (result2 == 0) {
         uint8_t value3 = out1;
-        *reinterpret_cast<uint8_t*>(arg1) = value3;
+        *reinterpret_cast<uint8_t*>(arkValue) = value3;
     }
     return result2;
 }
@@ -1474,13 +1475,13 @@ uint64_t REFREventCallbacks_IEventCallbackFactory_RegisterFactory(uint64_t);
 
 extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback[];
 
-uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback(uint64_t arg1, uint64_t arg2)
+uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback(uint64_t self, uint64_t apType)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback);
-    static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>((arg1 + 8)), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(arg2), static_cast<size_t>(0x4f)));
-    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback);
+    static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>((self + 8)), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(apType), static_cast<size_t>(0x4f)));
+    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
+    return self;
 }
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback
 

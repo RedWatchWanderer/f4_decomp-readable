@@ -2800,9 +2800,9 @@ inline void Variant::Release()
     }
 }
 
-Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_media(Result* self, Context* context, void* arg3, uint32_t count, Frame* frame, Source* source)
+Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_media(Result* self, Context* context, void* result, uint32_t count, Frame* frame, Source* source)
 {
-    Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_long_ctor(self, context, arg3, count, frame, source);
+    Scaleform_GFx_AS3_UnboxArgV2_Scaleform_GFx_AS3_Value_double_long_ctor(self, context, result, count, frame, source);
     self->unk20 = source->unk10;
     if (context->flag == 0 && count > 2) {
         Variant variant;
@@ -4644,11 +4644,11 @@ public:
     Cls* Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeInstance(void* p2);
 };
 
-Cls* Cls::Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeInstance(void* p2)
+Cls* Cls::Scaleform_GFx_AS3_InstanceTraits_fl_media_SoundChannel_MakeInstance(void* t)
 {
-    New151* o = (New151*)Scaleform_GFx_AS3_Traits_Alloc(p2);
+    New151* o = (New151*)Scaleform_GFx_AS3_Traits_Alloc(t);
     if (o) {
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(o, p2);
+        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(o, t);
         f00 = o;
         o->vtbl = &Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_vftable;
     } else {

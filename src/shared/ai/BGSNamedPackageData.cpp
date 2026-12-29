@@ -50,19 +50,19 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-void BGSPackageDataList_InitItems(uint64_t arg1, uint64_t arg2)
+void BGSPackageDataList_InitItems(uint64_t self, uint64_t apOwner)
 {
-    const uint16_t value231 = *reinterpret_cast<const uint16_t*>(arg1 + 0x10);
+    const uint16_t value231 = *reinterpret_cast<const uint16_t*>(self + 0x10);
     if (static_cast<uint16_t>(0) >= value231) {
         return;
     } else {
         uint32_t loopValue1 = 0;
         for (;;) {
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg1);
+            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value381);
-            reinterpret_cast<DispatchInterface_2d*>(value381)->Invoke(arg2);
-            const uint16_t value481 = *reinterpret_cast<const uint16_t*>(arg1 + 0x10);
+            reinterpret_cast<DispatchInterface_2d*>(value381)->Invoke(apOwner);
+            const uint16_t value481 = *reinterpret_cast<const uint16_t*>(self + 0x10);
             loopValue1 = (loopValue1 + 1);
             if (loopValue1 < static_cast<uint32_t>(value481)) {
                 continue;

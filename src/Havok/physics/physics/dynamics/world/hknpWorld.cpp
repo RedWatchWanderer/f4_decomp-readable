@@ -68,6 +68,8 @@
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpSimulation.h"
 #include "shared/hkSlot.h"
+#include "fields/hknpModifierManager.h"
+#include "fields/hknpMotion.h"
 
 // @f4 0x1414bc8c0
 namespace ns_hknpWorld_setGravity {
@@ -3034,20 +3036,20 @@ uint64_t hknpThreadSafetyCheck_releaseReadAccess(uint64_t);
 uint64_t hknpBodyManager_removeSingleBodyFromActiveList(uint64_t, uint32_t);
 uint64_t hknpBodyManager_removeActiveBodyGroup(uint64_t, uint32_t);
 
-void hknpWorld_unregisterBodyAtActiveList(uint64_t arg1, uint64_t arg2)
+void hknpWorld_unregisterBodyAtActiveList(uint64_t self, uint64_t body)
 {
-    hknpThreadSafetyCheck_acquireReadAccess((arg1 + 0x690));
-    hknpThreadSafetyCheck_releaseReadAccess(arg1 + 0x690);
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg2 + 0x40);
-    const int32_t value4 = *reinterpret_cast<const int32_t*>(arg2 + 0x60);
+    hknpThreadSafetyCheck_acquireReadAccess((self + 0x690));
+    hknpThreadSafetyCheck_releaseReadAccess(self + 0x690);
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(body + 0x40);
+    const int32_t value4 = *reinterpret_cast<const int32_t*>(body + 0x60);
     if (!((value3 & 8) == 0)) {
-        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x64);
+        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(body + 0x64);
         if (!(value5 != static_cast<uint32_t>(static_cast<int64_t>(value4)))) {
-            hknpBodyManager_removeActiveBodyGroup(arg1 + 0x10, static_cast<uint32_t>(static_cast<int64_t>(value4)));
+            hknpBodyManager_removeActiveBodyGroup(self + 0x10, static_cast<uint32_t>(static_cast<int64_t>(value4)));
             return;
         }
-        hknpBodyManager_removeSingleBodyFromActiveList(arg1 + 0x10, static_cast<uint32_t>(static_cast<int64_t>(value4)));
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+        hknpBodyManager_removeSingleBodyFromActiveList(self + 0x10, static_cast<uint32_t>(static_cast<int64_t>(value4)));
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
         *reinterpret_cast<uint32_t*>(value7 + ((static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value4)) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8)) * 8) + 0x78) = 0x7fffffff;
         return;
     }
@@ -3233,7 +3235,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_hknpWorld(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -3258,7 +3260,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpWorld(Walker* walker, const Que
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpWorld
@@ -5847,17 +5849,17 @@ uint64_t hknpThreadSafetyCheck_acquireReadAccess(uint64_t);
 uint64_t hknpThreadSafetyCheck_releaseReadAccess(uint64_t);
 uint64_t hkBitFieldBase_setSizeAndFill(uint64_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t hknpWorldEx_onMaterialAddedSignal(uint64_t arg1)
+uint64_t hknpWorldEx_onMaterialAddedSignal(uint64_t self)
 {
-    hknpThreadSafetyCheck_acquireReadAccess((arg1 + 0x690));
-    hknpThreadSafetyCheck_releaseReadAccess(arg1 + 0x690);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x5c8);
+    hknpThreadSafetyCheck_acquireReadAccess((self + 0x690));
+    hknpThreadSafetyCheck_releaseReadAccess(self + 0x690);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x5c8);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x30);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x5f0);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x5f0);
     if (value5 == value4) {
         return value3;
     }
-    const uint64_t callResult3 = hkBitFieldBase_setSizeAndFill(arg1 + 0x5e0, 0, value4, 0);
+    const uint64_t callResult3 = hkBitFieldBase_setSizeAndFill(self + 0x5e0, 0, value4, 0);
     return callResult3;
 }
 }   // namespace ns_hknpWorldEx_onMaterialAddedSignal
@@ -5927,46 +5929,46 @@ void hknpModifierManager_setSolver(int64_t a1, int a2, uint64_t a3);
 void hknpModifierManager_setCollisionDetector(int64_t a1, int a2, uint64_t a3);
 void hknpModifierManager_setCollisionFilter(int64_t a1, int64_t a2);
 
-void setupModifierManager(int64_t a1, int64_t *a2, uint64_t a3, uint64_t a4, int64_t a5)
+void setupModifierManager(int64_t cinfo, int64_t *defaultModifierSet, uint64_t contactSolver, uint64_t constraintAtomSolver, int64_t modifierManager)
 {
   uint32_t u1;
   uint32_t u2;
 
-  if (*(short *)((int64_t)a2 + 10) != 0) {
+  if (*(short *)((int64_t)defaultModifierSet + 10) != 0) {
     do {
-      u1 = *(uint32_t *)(a2 + 1);
+      u1 = *(uint32_t *)(defaultModifierSet + 1);
       u2 = (u1 - 1 ^ u1) & 0xffff ^ u1;
-    } while (_InterlockedCompareExchange((long *)(a2 + 1), (long)(u2), (long)(u1)) != (long)(u1));
+    } while (_InterlockedCompareExchange((long *)(defaultModifierSet + 1), (long)(u2), (long)(u1)) != (long)(u1));
     if ((short)u2 == 0) {
-      (**(code_t **)(*a2 + 0x18))(a2);
+      (**(code_t **)(*defaultModifierSet + 0x18))(defaultModifierSet);
     }
   }
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x60, a2 + 2, 1);
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x80, a2 + 3, 1);
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x200000, a2 + 0xc, 1);
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x100000, a2 + 10, 1);
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x400000, a2 + 4, 1);
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x800000, a2 + 0xe, 1);
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x1000000, a2 + 0xb, 1);
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x2000000, a2 + 0xd, 1);
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x40, a2 + 5, 1);
-  hknpModifierManager_addModifier((uint32_t *)(a5), 0x80, a2 + 6, 1);
-  *(int64_t **)(a5 + 0x550) = a2 + 7;
-  *(int64_t **)(a5 + 0x558) = a2 + 8;
-  *(int64_t **)(a5 + 0x560) = a2 + 9;
-  int64_t ref = *(int64_t *)(a1 + 0xa8);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x60, defaultModifierSet + 2, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x80, defaultModifierSet + 3, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x200000, defaultModifierSet + 0xc, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x100000, defaultModifierSet + 10, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x400000, defaultModifierSet + 4, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x800000, defaultModifierSet + 0xe, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x1000000, defaultModifierSet + 0xb, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x2000000, defaultModifierSet + 0xd, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x40, defaultModifierSet + 5, 1);
+  hknpModifierManager_addModifier((uint32_t *)(modifierManager), 0x80, defaultModifierSet + 6, 1);
+  *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_neighborWeldingModifier = defaultModifierSet + 7;
+  *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_motionWeldingModifier = defaultModifierSet + 8;
+  *(int64_t * *)&((fields::hknpModifierManager *)modifierManager)->m_triangleWeldingModifier = defaultModifierSet + 9;
+  int64_t ref = *(int64_t *)(cinfo + 0xa8);
   if (ref != 0) {
-    hknpModifierManager_setCollisionFilter(a5, ref);
+    hknpModifierManager_setCollisionFilter(modifierManager, ref);
   }
-  hknpModifierManager_setCollisionDetector(a5, 1, (uint64_t)(a2 + 0x13));
-  hknpModifierManager_setCollisionDetector(a5, 2, (uint64_t)(a2 + 0x11));
-  hknpModifierManager_setCollisionDetector(a5, 6, (uint64_t)(a2 + 0xf));
-  hknpModifierManager_setCollisionDetector(a5, 3, (uint64_t)(a2 + 0x15));
-  hknpModifierManager_setCollisionDetector(a5, 4, (uint64_t)(a2 + 0x17));
-  hknpModifierManager_setCollisionDetector(a5, 5, (uint64_t)(a2 + 0x19));
-  hknpModifierManager_setCollisionDetector(a5, 0, (uint64_t)(a2 + 0x1b));
-  hknpModifierManager_setSolver(a5, 0, a3);
-  hknpModifierManager_setSolver(a5, 1, a4);
+  hknpModifierManager_setCollisionDetector(modifierManager, 1, (uint64_t)(defaultModifierSet + 0x13));
+  hknpModifierManager_setCollisionDetector(modifierManager, 2, (uint64_t)(defaultModifierSet + 0x11));
+  hknpModifierManager_setCollisionDetector(modifierManager, 6, (uint64_t)(defaultModifierSet + 0xf));
+  hknpModifierManager_setCollisionDetector(modifierManager, 3, (uint64_t)(defaultModifierSet + 0x15));
+  hknpModifierManager_setCollisionDetector(modifierManager, 4, (uint64_t)(defaultModifierSet + 0x17));
+  hknpModifierManager_setCollisionDetector(modifierManager, 5, (uint64_t)(defaultModifierSet + 0x19));
+  hknpModifierManager_setCollisionDetector(modifierManager, 0, (uint64_t)(defaultModifierSet + 0x1b));
+  hknpModifierManager_setSolver(modifierManager, 0, contactSolver);
+  hknpModifierManager_setSolver(modifierManager, 1, constraintAtomSolver);
 }
 }   // namespace ns_setupModifierManager
 
@@ -7309,10 +7311,10 @@ void shapeCastFlipped(
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
-    hkVector4f r0 = queryToTarget.m_rotation.m_col0;
-    hkVector4f r1 = queryToTarget.m_rotation.m_col1;
-    hkVector4f r2 = queryToTarget.m_rotation.m_col2;
-    Transpose3(r0, r1, r2);
+    hkVector4f col0 = queryToTarget.m_rotation.m_col0;
+    hkVector4f col1 = queryToTarget.m_rotation.m_col1;
+    hkVector4f col2 = queryToTarget.m_rotation.m_col2;
+    Transpose3(col0, col1, col2);
 
     hknpShapeCastQuery flippedQuery(query);
     flippedQuery.m_filterData = targetShapeFilterData;
@@ -7323,9 +7325,9 @@ void shapeCastFlipped(
     hkVector4f yb; yb.setBroadcast<1>(qDir);
     hkVector4f zb; zb.setBroadcast<2>(qDir);
     hkVector4f rotatedDir;
-    rotatedDir.setMul(xb, r0);
-    rotatedDir.addMul(yb, r1);
-    zb.setMul(r2, zb);
+    rotatedDir.setMul(xb, col0);
+    rotatedDir.addMul(yb, col1);
+    zb.setMul(col2, zb);
     rotatedDir.add(zb);
     flippedQuery.m_ray.m_direction.setNeg<3>(rotatedDir);
     flippedQuery.m_body = targetShapeInfo.m_body;
@@ -7577,10 +7579,10 @@ void shapeCastFlipped(
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
-    hkVector4f r0 = queryToTarget.m_rotation.m_col0;
-    hkVector4f r1 = queryToTarget.m_rotation.m_col1;
-    hkVector4f r2 = queryToTarget.m_rotation.m_col2;
-    Transpose3(r0, r1, r2);
+    hkVector4f col0 = queryToTarget.m_rotation.m_col0;
+    hkVector4f col1 = queryToTarget.m_rotation.m_col1;
+    hkVector4f col2 = queryToTarget.m_rotation.m_col2;
+    Transpose3(col0, col1, col2);
 
     hknpShapeCastQuery flippedQuery(query);
     flippedQuery.m_filterData = targetShapeFilterData;
@@ -7591,9 +7593,9 @@ void shapeCastFlipped(
     hkVector4f yb; yb.setBroadcast<1>(qDir);
     hkVector4f zb; zb.setBroadcast<2>(qDir);
     hkVector4f rotatedDir;
-    rotatedDir.setMul(xb, r0);
-    rotatedDir.addMul(yb, r1);
-    zb.setMul(r2, zb);
+    rotatedDir.setMul(xb, col0);
+    rotatedDir.addMul(yb, col1);
+    zb.setMul(col2, zb);
     rotatedDir.add(zb);
     flippedQuery.m_ray.m_direction.setNeg<3>(rotatedDir);
     flippedQuery.m_body = targetShapeInfo.m_body;
@@ -7845,10 +7847,10 @@ void shapeCastFlipped(
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
-    hkVector4f r0 = queryToTarget.m_rotation.m_col0;
-    hkVector4f r1 = queryToTarget.m_rotation.m_col1;
-    hkVector4f r2 = queryToTarget.m_rotation.m_col2;
-    Transpose3(r0, r1, r2);
+    hkVector4f col0 = queryToTarget.m_rotation.m_col0;
+    hkVector4f col1 = queryToTarget.m_rotation.m_col1;
+    hkVector4f col2 = queryToTarget.m_rotation.m_col2;
+    Transpose3(col0, col1, col2);
 
     hknpShapeCastQuery flippedQuery(query);
     flippedQuery.m_filterData = targetShapeFilterData;
@@ -7859,9 +7861,9 @@ void shapeCastFlipped(
     hkVector4f yb; yb.setBroadcast<1>(qDir);
     hkVector4f zb; zb.setBroadcast<2>(qDir);
     hkVector4f rotatedDir;
-    rotatedDir.setMul(xb, r0);
-    rotatedDir.addMul(yb, r1);
-    zb.setMul(r2, zb);
+    rotatedDir.setMul(xb, col0);
+    rotatedDir.addMul(yb, col1);
+    zb.setMul(col2, zb);
     rotatedDir.add(zb);
     flippedQuery.m_ray.m_direction.setNeg<3>(rotatedDir);
     flippedQuery.m_body = targetShapeInfo.m_body;
@@ -8113,10 +8115,10 @@ void shapeCastFlipped(
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
-    hkVector4f r0 = queryToTarget.m_rotation.m_col0;
-    hkVector4f r1 = queryToTarget.m_rotation.m_col1;
-    hkVector4f r2 = queryToTarget.m_rotation.m_col2;
-    Transpose3(r0, r1, r2);
+    hkVector4f col0 = queryToTarget.m_rotation.m_col0;
+    hkVector4f col1 = queryToTarget.m_rotation.m_col1;
+    hkVector4f col2 = queryToTarget.m_rotation.m_col2;
+    Transpose3(col0, col1, col2);
 
     hknpShapeCastQuery flippedQuery(query);
     flippedQuery.m_filterData = targetShapeFilterData;
@@ -8127,9 +8129,9 @@ void shapeCastFlipped(
     hkVector4f yb; yb.setBroadcast<1>(qDir);
     hkVector4f zb; zb.setBroadcast<2>(qDir);
     hkVector4f rotatedDir;
-    rotatedDir.setMul(xb, r0);
-    rotatedDir.addMul(yb, r1);
-    zb.setMul(r2, zb);
+    rotatedDir.setMul(xb, col0);
+    rotatedDir.addMul(yb, col1);
+    zb.setMul(col2, zb);
     rotatedDir.add(zb);
     flippedQuery.m_ray.m_direction.setNeg<3>(rotatedDir);
     flippedQuery.m_body = targetShapeInfo.m_body;
@@ -8380,10 +8382,10 @@ void shapeCastFlipped(
     hknpCollisionQueryCollector* collector,
     hknpCollisionQueryCollector* startCollector)
 {
-    hkVector4f r0 = queryToTarget.m_rotation.m_col0;
-    hkVector4f r1 = queryToTarget.m_rotation.m_col1;
-    hkVector4f r2 = queryToTarget.m_rotation.m_col2;
-    Transpose3(r0, r1, r2);
+    hkVector4f col0 = queryToTarget.m_rotation.m_col0;
+    hkVector4f col1 = queryToTarget.m_rotation.m_col1;
+    hkVector4f col2 = queryToTarget.m_rotation.m_col2;
+    Transpose3(col0, col1, col2);
 
     hknpShapeCastQuery flippedQuery(query);
     flippedQuery.m_filterData = targetShapeFilterData;
@@ -8394,9 +8396,9 @@ void shapeCastFlipped(
     hkVector4f yb; yb.setBroadcast<1>(qDir);
     hkVector4f zb; zb.setBroadcast<2>(qDir);
     hkVector4f rotatedDir;
-    rotatedDir.setMul(xb, r0);
-    rotatedDir.addMul(yb, r1);
-    zb.setMul(r2, zb);
+    rotatedDir.setMul(xb, col0);
+    rotatedDir.addMul(yb, col1);
+    zb.setMul(col2, zb);
     rotatedDir.add(zb);
     flippedQuery.m_ray.m_direction.setNeg<3>(rotatedDir);
     flippedQuery.m_body = targetShapeInfo.m_body;
@@ -18856,7 +18858,7 @@ struct hkSignal2 : hkSignal
     };
 
     // Fires the signal (the SDK's fire, with its inline _fire).
-    void hkSignal2_hknpWorld_hknpMotionId_fire(P0 p0, P1 p1) { _fire(p0, p1); }
+    void hkSignal2_hknpWorld_hknpMotionId_fire(P0 self, P1 p1) { _fire(self, p1); }
 
     __forceinline void _fire(P0 p0, P1 p1)
     {
@@ -19103,7 +19105,7 @@ struct hkSignal3 : hkSignal
     };
 
     // Fires the signal (the SDK's fire, with its inline _fire).
-    void hkSignal3_fire(P0 p0, P1 p1, P2 p2) { _fire(p0, p1, p2); }
+    void hkSignal3_fire(P0 self, P1 p1, P2 p2) { _fire(self, p1, p2); }
 
     __forceinline void _fire(P0 p0, P1 p1, P2 p2)
     {
@@ -22600,7 +22602,7 @@ namespace ns_hknpMotion_isStatic {
 // src: reasoned - negated dword field test at 0x2c
 bool hknpMotion_isStatic(void* self)
 {
-    return !(*(int*)((char*)self + 0x2c));
+    return !(*(int *)&((fields::hknpMotion *)self)->m_solverId_m_value);
 }
 }   // namespace ns_hknpMotion_isStatic
 
@@ -22694,22 +22696,22 @@ int hkSignal1_MemberSlot_matchMethod_hknpMaterialId(void* a, void* b, int c)
 
 // @f4 0x1414d4580
 namespace ns_hknpConstraintManager_Iterator_next {
-uint32_t hknpConstraintManager_Iterator_next(int64_t *argument1)
+uint32_t hknpConstraintManager_Iterator_next(int64_t *self)
 {
   uint32_t value1;
 
-  value1 = *(int *)((int64_t)argument1 + 0xc) + 1;
-  *(uint32_t *)((int64_t)argument1 + 0xc) = value1;
-  if (value1 < ((uint32_t *)argument1)[2]) {
+  value1 = *(int *)((int64_t)self + 0xc) + 1;
+  *(uint32_t *)((int64_t)self + 0xc) = value1;
+  if (value1 < ((uint32_t *)self)[2]) {
     do {
-      if (*(int *)((uint64_t)value1 * 0x38 + *argument1) != 0x7fffffff) {
+      if (*(int *)((uint64_t)value1 * 0x38 + *self) != 0x7fffffff) {
         return value1;
       }
       value1 = value1 + 1;
-      *(uint32_t *)((int64_t)argument1 + 0xc) = value1;
-    } while (value1 < ((uint32_t *)argument1)[2]);
+      *(uint32_t *)((int64_t)self + 0xc) = value1;
+    } while (value1 < ((uint32_t *)self)[2]);
   }
-  *(uint32_t *)((int64_t)argument1 + 0xc) = 0x7fffffff;
+  *(uint32_t *)((int64_t)self + 0xc) = 0x7fffffff;
   return value1;
 }
 }   // namespace ns_hknpConstraintManager_Iterator_next

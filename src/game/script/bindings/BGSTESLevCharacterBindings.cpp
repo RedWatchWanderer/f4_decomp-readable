@@ -20,11 +20,11 @@ void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) 
 // @f4 0x1413f2210
 namespace ns_BGSTESLevCharacterBindings_lambda_e192f167_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* arg0, char* arg1)
+uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     uint32_t value2 = *reinterpret_cast<uint32_t*>(value1);
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x14));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((apForm + 0x14));
     bool value4 = value3 != value2;
     return value4;
 }

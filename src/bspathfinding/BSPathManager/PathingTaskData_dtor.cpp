@@ -162,7 +162,7 @@ public:
     void* unk18;
     void* unk20;
     void* unk28;
-    void* spActionAtNode_pPtr;
+    void* unk30;
     void* unk38;
     void* unk40;
 };

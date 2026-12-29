@@ -377,17 +377,17 @@ uint64_t AIProcess_SetSandboxLocation(uint64_t, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 
-uint64_t BGSProcedureSandboxExecState_CleanUp(uint64_t arg1, uint64_t arg2)
+uint64_t BGSProcedureSandboxExecState_CleanUp(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
     const uint64_t callResult1 = BGSSceneFillerSingleton_UnRegisterSceneFiller(value2, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x70);
     if (value4 == 0) {
         return callResult1;
     }
-    reinterpret_cast<DispatchInterface_2e*>(value4)->Invoke(arg2);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2);
+    reinterpret_cast<DispatchInterface_2e*>(value4)->Invoke(arContext);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arContext);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7 + 0x300);
     if (value8 == 0) {
         return value7;
@@ -1706,12 +1706,12 @@ bool IsTargetRefAllowed(TESObjectREFR* apRef, TESForm* apAllowedTargetDefinition
 namespace ns_BGSProcedureSandbox_lambda_b3b0934e_operator_call {
 uint64_t IsTargetRefAllowed(uint64_t, uint64_t, uint32_t);
 
-uint32_t BGSProcedureSandbox_lambda_b3b0934e_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSProcedureSandbox_lambda_b3b0934e_operator_call(uint64_t self, uint64_t pforEachForm)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t callResult1 = IsTargetRefAllowed(value1, arg2, 0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t callResult1 = IsTargetRefAllowed(value1, pforEachForm, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint8_t*>(value3) = 1;
         return 0;
     }
@@ -1965,9 +1965,9 @@ struct Elem1_8
 
 unsigned int BSTArray_int_BSScrapArrayAllocator_Add_unsigned_int(Object* apThis, unsigned int auiArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 4);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -3612,8 +3612,8 @@ void SandboxFurnitureInfo_GetPathToData(Object* apThis, Arg1* apArg1, Arg2* apAr
 	apArg1->u20 = apThis->u30;
 	apArg1->u24 = apThis->u34;
 	apArg1->u28 = apThis->u38;
-	unsigned int v0 = apThis->u40;
-	apArg2->u0 = v0;
+	unsigned int u402 = apThis->u40;
+	apArg2->u0 = u402;
 }
 }   // namespace ns_SandboxFurnitureInfo_GetPathToData
 

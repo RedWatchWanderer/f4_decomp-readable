@@ -984,19 +984,19 @@ unsigned int hkMath_max2_unsigned_int_unsigned_int_hknpMotionManager(unsigned in
 
 // @f4 0x14175fe20
 namespace ns_hkArrayUtil_construct_hknpMotionManager_CellData {
-void hkArrayUtil_construct_hknpMotionManager_CellData(uint64_t *argument1,int argument2)
+void hkArrayUtil_construct_hknpMotionManager_CellData(uint64_t *t,int n)
 {
   int64_t value1;
 
-  value1 = (int64_t)argument2;
-  if (0 < argument2) {
+  value1 = (int64_t)n;
+  if (0 < n) {
     do {
-      if (argument1 != (uint64_t *)0x0) {
-        *argument1 = 0;
-        *(uint32_t *)(argument1 + 1) = 0;
-        *(uint32_t *)((int64_t)argument1 + 0xc) = 0x80000000;
+      if (t != (uint64_t *)0x0) {
+        *t = 0;
+        *(uint32_t *)(t + 1) = 0;
+        *(uint32_t *)((int64_t)t + 0xc) = 0x80000000;
       }
-      argument1 = argument1 + 2;
+      t = t + 2;
       value1 = value1 + -1;
     } while (value1 != 0);
   }
@@ -1061,12 +1061,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkAlignedDeallocate_hknpMotion(uint64_t argument1)
+void hkAlignedDeallocate_hknpMotion(uint64_t ptr)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(argument1));
+  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
   return;
 }
 }   // namespace ns_hkAlignedDeallocate_hknpMotion
@@ -1995,20 +1995,20 @@ HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(HashTable* table
 
 // @f4 0x141760dc0
 namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap {
-void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap

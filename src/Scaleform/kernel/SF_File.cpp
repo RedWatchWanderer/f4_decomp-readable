@@ -22,25 +22,25 @@ struct Vol_8_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_BufferedFile_ctor_SF_File(uint8_t* a0)
+uint64_t Scaleform_BufferedFile_ctor_SF_File(uint8_t* self)
 {
     uint64_t t0;
     uint64_t t1;
     uint64_t r2;
     uint8_t* t3;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    ((Vol_8_uint32_t*)(a0))->f = 1;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)0;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_BufferedFile_vftable;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    ((Vol_8_uint32_t*)(self))->f = 1;
+    *(uint64_t*)(self + 0x10) = (uint64_t)0;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_BufferedFile_vftable;
     t0 = Scaleform_Memory_pGlobalHeap;
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
     r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x48))(t0, 0x1ff8, 1, 0);
     t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x48);
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x30) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x18) = r2;
-    *(uint32_t*)(a0 + 0x28) = 0;
-    return (uint64_t)a0;
+    *(uint64_t*)(self + 0x20) = (uint64_t)0;
+    *(uint64_t*)(self + 0x30) = (uint64_t)0;
+    *(uint64_t*)(self + 0x18) = r2;
+    *(uint32_t*)(self + 0x28) = 0;
+    return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_BufferedFile_ctor_SF_File
 

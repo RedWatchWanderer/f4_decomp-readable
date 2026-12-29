@@ -34,10 +34,10 @@ void* ShowHUDMessageEvent_ctor_char(Output* output, void* arg1, void* arg2, uint
 uint8_t* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(uint8_t* context, uint8_t* source);
 void BSTEventSource_ShowHUDMessageEvent_Notify(uint8_t* target, void* value);
 
-void SendHUDMessage_ShowHUDMessage(void* arg1, void* arg2, uint8_t arg3, uint8_t arg4)
+void SendHUDMessage_ShowHUDMessage(void* apcMessageA, void* apcSoundA, uint8_t abThrottle, uint8_t abWarning)
 {
     Output output;
-    void* value = ShowHUDMessageEvent_ctor_char(&output, arg1, arg2, arg3, arg4, 0);
+    void* value = ShowHUDMessageEvent_ctor_char(&output, apcMessageA, apcSoundA, abThrottle, abWarning, 0);
     uint8_t* instance = BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;
     if (!instance) {
         instance = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, (*reinterpret_cast<uint8_t**>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer)) + 0x10);

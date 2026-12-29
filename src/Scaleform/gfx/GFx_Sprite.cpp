@@ -51,16 +51,16 @@ struct Constructed
     void* unk38;
 };
 
-Constructed* Scaleform_GFx_FontHandle_ctor_Render(Constructed* self, void* a2, void* a3, void* a4, uint32_t a5, void* a6)
+Constructed* Scaleform_GFx_FontHandle_ctor_Render(Constructed* self, void* pmanager, void* pfont, void* pfontName, uint32_t overridenFontFlags, void* pdefImpl)
 {
-    Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(self, a2, a3, a4, a5);
+    Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(self, pmanager, pfont, pfontName, overridenFontFlags);
 
     self->vtable = &Scaleform_GFx_FontHandle_vftable;
 
-    if (a6 != 0)
-        Scaleform_GFx_Resource_AddRef(a6);
+    if (pdefImpl != 0)
+        Scaleform_GFx_Resource_AddRef(pdefImpl);
 
-    self->unk38 = a6;
+    self->unk38 = pdefImpl;
     return self;
 }
 }   // namespace ns_Scaleform_GFx_FontHandle_ctor_Render
@@ -81,41 +81,41 @@ struct Vol_0_uint64_t
     uint64_t volatile f;
 };
 
-uint64_t Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3, uint32_t a4)
+uint64_t Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(uint8_t* self, uint64_t pmanager, uint64_t pfont, uint64_t pfontName, uint32_t overridenFontFlags)
 {
     uint64_t v0;
     uint64_t v1;
     uint64_t t0;
     uint64_t r1;
     uint8_t* t2;
-    int32_t r3;
-    ((Vol_0_uint64_t*)(a0))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    *(uint64_t*)(a0 + 0x10) = a1;
-    *(uint32_t*)(a0 + 0x8) = 1;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_Render_Text_FontHandle_vftable;
-    *(uint32_t*)((a0 + 0x20) - 0x8) = a4;
-    Scaleform_StringLH_ctor_SF_String((a0 + 0x20));
-    *(uint32_t*)(a0 + 0x28) = 0x3f800000;
-    if ((a2 != (uint64_t)0)) {
-        Scaleform_RefCountImpl_AddRef((uint8_t*)a2);
-        v0 = a2;
+    int32_t string;
+    ((Vol_0_uint64_t*)(self))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    *(uint64_t*)(self + 0x10) = pmanager;
+    *(uint32_t*)(self + 0x8) = 1;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_Render_Text_FontHandle_vftable;
+    *(uint32_t*)((self + 0x20) - 0x8) = overridenFontFlags;
+    Scaleform_StringLH_ctor_SF_String((self + 0x20));
+    *(uint32_t*)(self + 0x28) = 0x3f800000;
+    if ((pfont != (uint64_t)0)) {
+        Scaleform_RefCountImpl_AddRef((uint8_t*)pfont);
+        v0 = pfont;
     } else {
         v0 = (uint64_t)0;
     }
-    *(uint64_t*)(a0 + 0x30) = v0;
-    if ((a3 != (uint64_t)0)) {
+    *(uint64_t*)(self + 0x30) = v0;
+    if ((pfontName != (uint64_t)0)) {
         t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v0);
         r1 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8))(v0);
         t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8);
-        r3 = Scaleform_String_CompareNoCase_SF_String((uint8_t*)r1, (uint8_t*)a3);
-        if (((uint32_t)r3 != 0)) {
-            Scaleform_String_operator_assign_char((a0 + 0x20), (uint8_t*)a3);
+        string = Scaleform_String_CompareNoCase_SF_String((uint8_t*)r1, (uint8_t*)pfontName);
+        if (((uint32_t)string != 0)) {
+            Scaleform_String_operator_assign_char((self + 0x20), (uint8_t*)pfontName);
         }
-        v1 = a3;
+        v1 = pfontName;
     } else {
         v1 = (uint64_t)0;
     }
-    return (uint64_t)a0;
+    return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_Render_Text_FontHandle_ctor_FontManagerBase
 
@@ -1194,10 +1194,10 @@ void Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject(Object2* apArg1, void* a
 namespace ns_Scaleform_GFx_Sprite_DefaultOnEventLoad {
 extern void Scaleform_GFx_Sprite_ExecuteFrameTags(uint64_t, uint64_t);
 
-void Scaleform_GFx_Sprite_DefaultOnEventLoad(int64_t argument1)
+void Scaleform_GFx_Sprite_DefaultOnEventLoad(int64_t self)
 {
-  Scaleform_GFx_Sprite_ExecuteFrameTags((uint64_t)(argument1), (uint64_t)(0));
-  *(uint16_t *)(argument1 + 0x6a) = *(uint16_t *)(argument1 + 0x6a) | 0x20;
+  Scaleform_GFx_Sprite_ExecuteFrameTags((uint64_t)(self), (uint64_t)(0));
+  *(uint16_t *)(self + 0x6a) = *(uint16_t *)(self + 0x6a) | 0x20;
   return;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_DefaultOnEventLoad
@@ -1366,9 +1366,9 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 obj)
     __int64 value7;
     __int64 ptr = *(__int64*)((char*)*(__int64*)((char*)obj + 0x38) + 0x18);
     __int64 index = 0;
-    __int64 value2 = Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(*(__int64*)((char*)ptr + 0x40));
-    __int64 value3 = (unsigned int)value2;
-    if ((unsigned int)value2 != 0) {
+    __int64 initActionListSize = Scaleform_GFx_MovieDataDef_LoadTaskData_GetInitActionListSize(*(__int64*)((char*)ptr + 0x40));
+    __int64 value3 = (unsigned int)initActionListSize;
+    if ((unsigned int)initActionListSize != 0) {
         do {
             ptr2 = *(__int64*)ptr;
             value4 = (__int64)&locals;
@@ -1405,19 +1405,19 @@ typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(uint64_t);
 extern void Scaleform_GFx_DisplayObjContainer_ForceShutdown(void);
 
-void Scaleform_GFx_Sprite_ForceShutdown(int64_t argument1)
+void Scaleform_GFx_Sprite_ForceShutdown(int64_t self)
 {
   uint8_t value1;
   int64_t *value2;
 
   Scaleform_GFx_DisplayObjContainer_ForceShutdown();
-  value1 = *(uint8_t *)(argument1 + 0x6d);
+  value1 = *(uint8_t *)(self + 0x6d);
   if (value1 != 0) {
     value2 = (int64_t *)
-             ((Callback1R)(*(uint64_t *)(*(int64_t *)(argument1 + (uint64_t)value1 * 4) + 0x10)))((uint64_t)(argument1 + (uint64_t)value1 * 4));
+             ((Callback1R)(*(uint64_t *)(*(int64_t *)(self + (uint64_t)value1 * 4) + 0x10)))((uint64_t)(self + (uint64_t)value1 * 4));
     ((Callback1V)(*(uint64_t *)(*value2 + 0xe0)))((uint64_t)(value2));
   }
-  Scaleform_GFx_InteractiveObject_RemoveFromPlayList((uint64_t)(argument1));
+  Scaleform_GFx_InteractiveObject_RemoveFromPlayList((uint64_t)(self));
   return;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_ForceShutdown
@@ -1970,13 +1970,13 @@ void* Scaleform_GFx_Sprite_GetRectBounds(Object* apArg1, void* apArg2)
 namespace ns_Scaleform_GFx_Sprite_GetRenderContainer {
 extern uint64_t Scaleform_GFx_InteractiveObject_GetRenderContainer(void);
 
-uint64_t Scaleform_GFx_Sprite_GetRenderContainer(int64_t argument1)
+uint64_t Scaleform_GFx_Sprite_GetRenderContainer(int64_t self)
 {
   uint64_t value1;
   uint64_t *value2;
 
   value1 = Scaleform_GFx_InteractiveObject_GetRenderContainer();
-  if (*(int64_t *)(argument1 + 0x120) != 0) {
+  if (*(int64_t *)(self + 0x120) != 0) {
     value2 = (uint64_t *)
              (*(int64_t *)
                (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
@@ -5007,17 +5007,17 @@ namespace ns_Scaleform_GFx_Sprite_OnUnloading {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_DisplayList_UnloadAll(uint64_t, uint64_t);
 
-void Scaleform_GFx_Sprite_OnUnloading(int64_t argument1)
+void Scaleform_GFx_Sprite_OnUnloading(int64_t self)
 {
   int64_t *value1;
-  uint8_t value2;
+  uint8_t unloadAll;
 
-  value2 = (uint8_t)Scaleform_GFx_DisplayList_UnloadAll((uint64_t)(argument1 + 0xd8), (uint64_t)(argument1));
-  if (*(uint8_t *)(argument1 + 0x6d) == 0) {
+  unloadAll = (uint8_t)Scaleform_GFx_DisplayList_UnloadAll((uint64_t)(self + 0xd8), (uint64_t)(self));
+  if (*(uint8_t *)(self + 0x6d) == 0) {
     return;
   }
-  value1 = (int64_t *)(argument1 + (uint64_t)*(uint8_t *)(argument1 + 0x6d) * 4);
-                     ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(value2));
+  value1 = (int64_t *)(self + (uint64_t)*(uint8_t *)(self + 0x6d) * 4);
+                     ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(unloadAll));
   return;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_OnUnloading
@@ -6022,14 +6022,14 @@ void Scaleform_GFx_Sprite_SetPlayState(Object* object, uint32_t value)
 
 // @f4 0x14226daf0
 namespace ns_Scaleform_GFx_Sprite_SetRootNodeLoadingStat {
-void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t argument1,uint32_t argument2,uint32_t argument3)
+void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t self,uint32_t bytesLoaded,uint32_t loadingFrame)
 {
-  if (*(int64_t *)(argument1 + 0x108) != 0) {
-    *(uint32_t *)(*(int64_t *)(argument1 + 0x108) + 0x2c) = argument2;
-    if (*(char *)(*(int64_t *)(argument1 + 0x108) + 0x30) != '\0') {
-      argument3 = 0;
+  if (*(int64_t *)(self + 0x108) != 0) {
+    *(uint32_t *)(*(int64_t *)(self + 0x108) + 0x2c) = bytesLoaded;
+    if (*(char *)(*(int64_t *)(self + 0x108) + 0x30) != '\0') {
+      loadingFrame = 0;
     }
-    *(uint32_t *)(*(int64_t *)(argument1 + 0x108) + 0x28) = argument3;
+    *(uint32_t *)(*(int64_t *)(self + 0x108) + 0x28) = loadingFrame;
   }
   return;
 }

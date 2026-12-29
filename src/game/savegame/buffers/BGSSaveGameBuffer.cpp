@@ -88,22 +88,22 @@ void BGSSaveLoadFile_Write(char*, char*, uint32_t);
 extern char* pSaveLoadManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveGameBuffer_Save(char* arg0, char* arg1)
+void BGSSaveGameBuffer_Save(char* self, char* apFile)
 {
-    SaveGameDataToFileFunction(arg1, (arg0 + 0x14), 4);
+    SaveGameDataToFileFunction(apFile, (self + 0x14), 4);
     char* value2 = pSaveLoadManager;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x14));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x14));
     uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x3C));
     if (value4 != 0) {
         if (value3 != 0) {
-            BGSSaveLoadFile_Write(arg1, 0, value3);
+            BGSSaveLoadFile_Write(apFile, 0, value3);
         }
         return;
     }
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value5 = *reinterpret_cast<char**>((self + 0x8));
     if (value5 != 0) {
         if (value3 != 0) {
-            BGSSaveLoadFile_Write(arg1, value5, value3);
+            BGSSaveLoadFile_Write(apFile, value5, value3);
         }
     }
 }

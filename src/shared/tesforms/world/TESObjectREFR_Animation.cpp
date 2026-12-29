@@ -39,6 +39,7 @@
 #include "OBJ_REFR.h"
 #include "NiObjectNET.h"
 #include "shared/FixedString.h"
+#include "fields/TESObjectREFR.h"
 
 // @f4 0x140430510
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -76,17 +77,17 @@ unsigned char TESObjectREFR_PopulateGraphProjectsToLoad(Object* apThis, unsigned
 	Localm128 kLocalm128;
 	kLocalm128.u108 = 0;
 	kLocalm128.u110 = 0;
-	Type2_e0* v0 = apThis->pe0;
-	if (v0)
+	Type2_e0* pe02 = apThis->pe0;
+	if (pe02)
 	{
-	if (v0->u1a != 0x2b)
+	if (pe02->u1a != 0x2b)
 	{
 	if (!((unsigned char)(apThis->u10 >> 0xe) & 1))
 	{
 	if (auiArg1)
 	{
-	unsigned char r0 = TESObjectREFR_GetAnimationGraphPath(apThis, auiArg1, &kLocalm128);
-	if ((unsigned char)r0)
+	unsigned char animationGraphPath = TESObjectREFR_GetAnimationGraphPath(apThis, auiArg1, &kLocalm128);
+	if ((unsigned char)animationGraphPath)
 	{
 	BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add(auiArg2, &kLocalm128);
 	return 1;
@@ -276,8 +277,8 @@ unsigned char TESObjectREFR_GetHasMandatoryAnimUpdate();
 
 Arg1* TESObjectREFR_SetupAnimationUpdateDataForReference(Object* apThis, Arg1* apArg1)
 {
-	unsigned char r0 = TESObjectREFR_GetHasMandatoryAnimUpdate();
-	apArg1->u1a = (unsigned char)r0;
+	unsigned char hasMandatoryAnimUpdate = TESObjectREFR_GetHasMandatoryAnimUpdate();
+	apArg1->u1a = (unsigned char)hasMandatoryAnimUpdate;
 	apThis->V155(apArg1);
 	return apArg1;
 }
@@ -817,12 +818,12 @@ Iter* UpdateAnimationBIPObjectVisitor_ctor(Iter* it, void* value);
 // Runs the worker over one element; returns whether iteration should continue.
 bool UpdateAnimationBIPObjectVisitor_operator_call(Iter* it, int* index, Element* element);
 
-bool TESObjectREFR_UpdateWeaponAnimations(void* unused, Container** pp, void* arg3)
+bool TESObjectREFR_UpdateWeaponAnimations(void* unused, Container** pp, void* arUpdateData)
 {
     if (*pp != 0)
     {
         Iter it;
-        UpdateAnimationBIPObjectVisitor_ctor(&it, arg3);
+        UpdateAnimationBIPObjectVisitor_ctor(&it, arUpdateData);
 
         Container* c = *pp;
         bool alive = true;
@@ -1016,31 +1017,31 @@ void BGSSynchronizedAnimationManager_RemoveScenesContainingReference(uint64_t, u
 void BSAnimationGraphManager_ForEachAnimationGraph_lambda_89ccc007(uint64_t, uint64_t);
 void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(uint64_t, uint64_t);
 
-void TESObjectREFR_PostChangeAnimationManager(int64_t argument1,int64_t *argument2,int64_t *argument3)
+void TESObjectREFR_PostChangeAnimationManager(int64_t self,int64_t *arspNewAnimGraphMgr,int64_t *arspOldAnimGraphMgr)
 
 {
 
   uint64_t value1;
 
-  uint64_t value2;
+  uint64_t handle;
 
   int64_t lStackX_10;
 
-  if (*argument2 == 0) {
+  if (*arspNewAnimGraphMgr == 0) {
 
-    BGSFootIkRaycastInterfaceDB_ReleaseFootIKData((uint64_t)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB),(uint64_t)(argument3));
+    BGSFootIkRaycastInterfaceDB_ReleaseFootIKData((uint64_t)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB),(uint64_t)(arspOldAnimGraphMgr));
 
     value1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 
-    value2 = TESObjectREFR_GetHandle((uint64_t)(argument1 + -0x48),(uint64_t)(&lStackX_10));
+    handle = TESObjectREFR_GetHandle((uint64_t)(self + -0x48),(uint64_t)(&lStackX_10));
 
-    BGSSynchronizedAnimationManager_RemoveScenesContainingReference((uint64_t)(value1),(uint64_t)(value2));
+    BGSSynchronizedAnimationManager_RemoveScenesContainingReference((uint64_t)(value1),(uint64_t)(handle));
 
-    if (*argument3 != 0) {
+    if (*arspOldAnimGraphMgr != 0) {
 
-      lStackX_10 = argument1 + -0x48;
+      lStackX_10 = self + -0x48;
 
-      BSAnimationGraphManager_ForEachAnimationGraph_lambda_89ccc007((uint64_t)(*argument3),(uint64_t)(&lStackX_10));
+      BSAnimationGraphManager_ForEachAnimationGraph_lambda_89ccc007((uint64_t)(*arspOldAnimGraphMgr),(uint64_t)(&lStackX_10));
 
       return;
 
@@ -1050,7 +1051,7 @@ void TESObjectREFR_PostChangeAnimationManager(int64_t argument1,int64_t *argumen
 
   else {
 
-    BGSFootIkRaycastInterfaceDB_RegisterFootIKData((uint64_t)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB),(uint64_t)(argument1 + -0x48));
+    BGSFootIkRaycastInterfaceDB_RegisterFootIKData((uint64_t)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB),(uint64_t)(self + -0x48));
 
   }
 
@@ -1325,7 +1326,7 @@ bool TESObjectREFR::ShouldSaveAnimationOnUnloading()
 namespace ns_TESObjectREFR_ShouldSaveAnimationOnSaving {
 void GetAnimationSaveDetails(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint8_t TESObjectREFR_ShouldSaveAnimationOnSaving(int64_t argument1)
+uint8_t TESObjectREFR_ShouldSaveAnimationOnSaving(int64_t self)
 
 {
 
@@ -1341,15 +1342,15 @@ uint8_t TESObjectREFR_ShouldSaveAnimationOnSaving(int64_t argument1)
 
   acStackX_20[0] = '\0';
 
-  GetAnimationSaveDetails((uint64_t)(argument1),(uint64_t)(acStackX_10),(uint64_t)(acStackX_18),(uint64_t)(acStackX_20));
+  GetAnimationSaveDetails((uint64_t)(self),(uint64_t)(acStackX_10),(uint64_t)(acStackX_18),(uint64_t)(acStackX_20));
 
   if (((acStackX_10[0] == '\0') ||
 
       ((acStackX_18[0] != '\0' &&
 
-       ((*(int64_t *)(argument1 + 0xb8) == 0 ||
+       ((*(int64_t *)&((fields::TESObjectREFR *)self)->pParentCell == 0 ||
 
-        (*(char *)(*(int64_t *)(argument1 + 0xb8) + 0x44) != '\b')))))) && (acStackX_20[0] == '\0'))
+        (*(char *)(*(int64_t *)&((fields::TESObjectREFR *)self)->pParentCell + 0x44) != '\b')))))) && (acStackX_20[0] == '\0'))
 
   {
 
@@ -1672,12 +1673,12 @@ struct Cls {
     uint8_t unk18;
 };
 
-extern "C" Cls* BGSBehaviorRootData_ctor_BSFixedString(Cls* self, void* a2, void* a3, uint64_t* a4, uint8_t a5)
+extern "C" Cls* BGSBehaviorRootData_ctor_BSFixedString(Cls* self, void* arIdleManagerRootToUse, void* arBehaviorRootFilename, uint64_t* arIdentifier, uint8_t abFirstC)
 {
-    BSFixedString_ctor_2(self, a2);
-    BSFixedString_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, a3);
-    self->unk10 = *a4;
-    self->unk18 = a5;
+    BSFixedString_ctor_2(self, arIdleManagerRootToUse);
+    BSFixedString_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, arBehaviorRootFilename);
+    self->unk10 = *arIdentifier;
+    self->unk18 = abFirstC;
     return self;
 }
 }   // namespace ns_BGSBehaviorRootData_ctor_BSFixedString
@@ -1687,21 +1688,21 @@ namespace ns_TESObjectREFR_Animation_lambda_12e39f4b_operator_call {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 
-uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(uint64_t *argument1,int64_t *argument2)
+uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(uint64_t *self,int64_t *apBone)
 
 {
 
-  if ((*argument2 != 0) && (*argument2 != *(int64_t *)*argument1)) {
+  if ((*apBone != 0) && (*apBone != *(int64_t *)*self)) {
 
-    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)argument1[1] + 0x1f8)))((uint64_t)((int64_t *)argument1[1]), (uint64_t)(*(uint32_t *)argument1[2]))
-
-    ;
-
-    (*reinterpret_cast<const StoredCallback2*>((*(int64_t *)argument1[1] + 0x1d0)))((uint64_t)((int64_t *)argument1[1]), (uint64_t)(*(uint64_t *)*argument1), (uint64_t)(0))
+    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[1] + 0x1f8)))((uint64_t)((int64_t *)self[1]), (uint64_t)(*(uint32_t *)self[2]))
 
     ;
 
-    *(uint8_t *)argument1[3] = 1;
+    (*reinterpret_cast<const StoredCallback2*>((*(int64_t *)self[1] + 0x1d0)))((uint64_t)((int64_t *)self[1]), (uint64_t)(*(uint64_t *)*self), (uint64_t)(0))
+
+    ;
+
+    *(uint8_t *)self[3] = 1;
 
     return 0;
 
@@ -2670,11 +2671,11 @@ NamedEntry* BGSAnimSoundEvent_ctor(NamedEntry* entry, const FixedString& name, c
 namespace ns_BGSAnimSoundEvent_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 
-uint64_t BGSAnimSoundEvent_dtor(uint64_t arg1)
+uint64_t BGSAnimSoundEvent_dtor(uint64_t self)
 {
-    BSFixedString_dtor((arg1 + 0x18));
-    BSFixedString_dtor(arg1 + 0x10);
-    return BSFixedString_dtor(arg1 + 0x8);
+    BSFixedString_dtor((self + 0x18));
+    BSFixedString_dtor(self + 0x10);
+    return BSFixedString_dtor(self + 0x8);
 }
 }   // namespace ns_BGSAnimSoundEvent_dtor
 

@@ -1893,13 +1893,13 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy(uint64_t a1,int64_t *a2)
+void CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy(uint64_t self,int64_t *aItem)
 {
     int *v1;
     uint64_t *v3;
 
     MemoryContextScope ctx0(0x73);
-    v3 = (uint64_t *)*a2;
+    v3 = (uint64_t *)*aItem;
     if (v3 != (uint64_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
         v1 = (int *)(v3 + 6);

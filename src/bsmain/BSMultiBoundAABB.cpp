@@ -654,15 +654,15 @@ void CreateNS_BSMultiBoundAABB_Create()
 
 // @f4 0x141cac980
 namespace ns_DirectX_XMVectorSwizzle {
-__m128 DirectX_XMVectorSwizzle(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+__m128 DirectX_XMVectorSwizzle(uint64_t V, uint64_t E0, uint64_t E1, uint64_t E2, uint64_t E3)
 {
     __m128 vectorValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 4));
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(V + (static_cast<uint64_t>(static_cast<uint32_t>(E0)) * 4));
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&vectorValue1)) = value61;
-    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg3)) * 4));
+    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(V + (static_cast<uint64_t>(static_cast<uint32_t>(E1)) * 4));
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 4) = value151;
-    const uint32_t value251 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg4)) * 4));
-    const uint32_t value321 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg5)) * 4));
+    const uint32_t value251 = *reinterpret_cast<const uint32_t*>(V + (static_cast<uint64_t>(static_cast<uint32_t>(E2)) * 4));
+    const uint32_t value321 = *reinterpret_cast<const uint32_t*>(V + (static_cast<uint64_t>(static_cast<uint32_t>(E3)) * 4));
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 8) = value251;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 12) = value321;
     const __m128 value431 = _mm_load_ps(reinterpret_cast<const float*>(reinterpret_cast<uintptr_t>(&vectorValue1)));

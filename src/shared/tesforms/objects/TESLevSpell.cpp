@@ -366,7 +366,7 @@ __int64 MemoryManager_Allocate(__int64, int, int, int);
 void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 
-__int64 TESLevSpell_GetLeveledSpells_Actor(__int64 a0)
+__int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self)
 {
     __int64 v1009;
     __int64 v1010;
@@ -392,7 +392,7 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 a0)
     __int64 v1080;
     unsigned int v1081;
     unsigned int v1082;
-    __int64 v1087;
+    __int64 allocate;
     __int64 v1096;
     __int64 v1097;
     __int64 v1098;
@@ -412,7 +412,7 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 a0)
     __int64 v1177;
     __int64 v1194;
     v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (__int64)((__int64)(a0));
+    v1010 = (__int64)((__int64)(self));
     v1011 = (unsigned int)((unsigned int)(v1009));
     v1012 = (unsigned int)((unsigned int)(v1009));
     do {
@@ -466,9 +466,9 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 a0)
                         v1080 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
                         v1081 = (unsigned int)((unsigned int)0);
                         v1082 = (unsigned int)(v1079 + (unsigned int)16);
-                        v1087 = (__int64)MemoryManager_Allocate((__int64)(v1080), (int)((int)(v1082)), (int)((int)(v1081)), (int)((int)(v1079)));
-                        v1096 = (__int64)(v1087);
-                        if (v1087 != (__int64)0) {
+                        allocate = (__int64)MemoryManager_Allocate((__int64)(v1080), (int)((int)(v1082)), (int)((int)(v1081)), (int)((int)(v1079)));
+                        v1096 = (__int64)(allocate);
+                        if (allocate != (__int64)0) {
                             v1097 = (__int64)(*(__int64*)((char*)(v1011)));
                             *(__int64*)((char*)(v1096) + 8) = (__int64)(v1009);
                             *(__int64*)((char*)(v1096)) = (__int64)(v1097);

@@ -178,16 +178,16 @@ void* hkbCharacterControllerSetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 namespace ns_hkbCharacterControllerSetup_ctor_hkbCharacterData {
 extern void hkStringPtr_ctor(uint64_t);
 
-uint32_t * hkbCharacterControllerSetup_ctor_hkbCharacterData(uint32_t *argument1)
+uint32_t * hkbCharacterControllerSetup_ctor_hkbCharacterData(uint32_t *self)
 {
-  *argument1 = 1;
-  *(uint8_t *)(argument1 + 1) = 0xff;
-  argument1[2] = 0x3fd9999a;
-  argument1[3] = 0x3ecccccd;
-  hkStringPtr_ctor((uint64_t)(argument1 + 4));
-  *(uint8_t *)(argument1 + 6) = 0;
-  *(uint64_t *)(argument1 + 8) = 0;
-  return argument1;
+  *self = 1;
+  *(uint8_t *)(self + 1) = 0xff;
+  self[2] = 0x3fd9999a;
+  self[3] = 0x3ecccccd;
+  hkStringPtr_ctor((uint64_t)(self + 4));
+  *(uint8_t *)(self + 6) = 0;
+  *(uint64_t *)(self + 8) = 0;
+  return self;
 }
 }   // namespace ns_hkbCharacterControllerSetup_ctor_hkbCharacterData
 
@@ -214,15 +214,15 @@ void* hkbRigidBodySetup_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
 namespace ns_hkbRigidBodySetup_ctor_hkbCharacterData {
 extern void hkStringPtr_ctor(uint64_t);
 
-uint32_t * hkbRigidBodySetup_ctor_hkbCharacterData(uint32_t *argument1)
+uint32_t * hkbRigidBodySetup_ctor_hkbCharacterData(uint32_t *self)
 {
-  *argument1 = 1;
-  *(uint8_t *)(argument1 + 1) = 0xff;
-  argument1[2] = 0x3fd9999a;
-  argument1[3] = 0x3ecccccd;
-  hkStringPtr_ctor((uint64_t)(argument1 + 4));
-  *(uint8_t *)(argument1 + 6) = 0;
-  return argument1;
+  *self = 1;
+  *(uint8_t *)(self + 1) = 0xff;
+  self[2] = 0x3fd9999a;
+  self[3] = 0x3ecccccd;
+  hkStringPtr_ctor((uint64_t)(self + 4));
+  *(uint8_t *)(self + 6) = 0;
+  return self;
 }
 }   // namespace ns_hkbRigidBodySetup_ctor_hkbCharacterData
 

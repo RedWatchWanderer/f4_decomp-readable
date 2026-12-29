@@ -70,12 +70,12 @@ void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TitleSequenceMenu_StartSequence(char* arg0)
+void TitleSequenceMenu_StartSequence(char* arSequenceName)
 {
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x42;
     char* result2 = InterfaceStrings_QTitleSequenceMenu();
-    BSUIMessageData_SendUIStringMessage(result2, 0, arg0);
+    BSUIMessageData_SendUIStringMessage(result2, 0, arSequenceName);
     etMemContextS = value1;
 }
 }   // namespace ns_TitleSequenceMenu_StartSequence
@@ -87,12 +87,12 @@ void BSUIMessageData_SendUIStringMessage(char*, uint32_t, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TitleSequenceMenuUtils_StartSequence(char* arg0)
+void TitleSequenceMenuUtils_StartSequence(char* arString)
 {
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x42;
     char* result2 = InterfaceStrings_QTitleSequenceMenu();
-    BSUIMessageData_SendUIStringMessage(result2, 0, arg0);
+    BSUIMessageData_SendUIStringMessage(result2, 0, arString);
     etMemContextS = value1;
 }
 }   // namespace ns_TitleSequenceMenuUtils_StartSequence

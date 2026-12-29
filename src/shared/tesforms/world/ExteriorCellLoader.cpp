@@ -568,29 +568,29 @@ void TESDataHandler_UnloadCell_TESObjectCELL(unsigned __int64, Type1_48*);
 
 void CellLoaderTask_Cancel(Object* apThis)
 {
-	Type1_48* v0 = apThis->p48;
+	Type1_48* p482 = apThis->p48;
 	if (apThis->u5d)
 	{
-	if (!v0)
+	if (!p482)
 	{
 	return;
 	}
-	ExteriorCellLoader_RemoveCell_uint(apThis->u60, v0->u14);
-	if (((unsigned char)(v0->u10 >> 4) & 1))
+	ExteriorCellLoader_RemoveCell_uint(apThis->u60, p482->u14);
+	if (((unsigned char)(p482->u10 >> 4) & 1))
 	{
-	ExtraDataList_RemoveExtra_uchar(v0->u48, 0x7f);
+	ExtraDataList_RemoveExtra_uchar(p482->u48, 0x7f);
 	}
 	}
 	else
 	{
 	ExteriorCellLoader_RemoveCell_short(apThis->u60, apThis->u50, apThis->u54);
 	}
-	if (v0)
+	if (p482)
 	{
-	unsigned char r3 = TES_IsCellLoaded(tes_2, v0, 0);
-	if ((unsigned char)r3)
+	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, p482, 0);
+	if ((unsigned char)cellLoaded)
 	{
-	TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, v0);
+	TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, p482);
 	return;
 	}
 	}
@@ -1628,15 +1628,15 @@ namespace ns_ExteriorCellLoader_lambda_8599f87e_operator_call {
 extern "C" void* pIOManager_2;
 extern "C" bool IOManager_TryCancelTask(void* self, void* ptr, int flag);
 
-extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* a1, void* a2, void** a3, bool* a4)
+extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* self, void* parameter0, void** arspTask, bool* arbRemove)
 {
-    void* v = *a3;
+    void* v = *arspTask;
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(v) + 0x68);
     if (p != nullptr) {
         IOManager_TryCancelTask(pIOManager_2, p, 0);
     }
-    bool r = IOManager_TryCancelTask(pIOManager_2, *a3, 0);
-    *a4 = r;
+    bool r = IOManager_TryCancelTask(pIOManager_2, *arspTask, 0);
+    *arbRemove = r;
     return 1;
 }
 }   // namespace ns_ExteriorCellLoader_lambda_8599f87e_operator_call
@@ -3573,9 +3573,9 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BSTObjectArena_ClearFront_CellLoaderTask(uint64_t arg1, uint8_t arg2)
+uint64_t BSTObjectArena_ClearFront_CellLoaderTask(uint64_t self, uint8_t abFreeMemory)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
     if (!(value201 == 0)) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value201)->value));
@@ -3584,15 +3584,15 @@ uint64_t BSTObjectArena_ClearFront_CellLoaderTask(uint64_t arg1, uint8_t arg2)
             reinterpret_cast<DispatchInterface_2a*>(value201)->Invoke(1);
         }
     }
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x30) + 8);
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 8);
+    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (value591 < (value441 + 0x200)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
         return (value441 + 0x200);
     } else {
-        const uint64_t callResult721 = BSTObjectArena_RemoveHeadPage_CellLoaderTask(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg2))));
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+        const uint64_t callResult721 = BSTObjectArena_RemoveHeadPage_CellLoaderTask(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
         return callResult721;
     }
 }

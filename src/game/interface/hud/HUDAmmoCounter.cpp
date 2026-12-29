@@ -706,7 +706,7 @@ Arg1* HUDAmmoCounter_lambda_1450c01c_operator_call(Object* apThis, Arg1* apArg1)
 namespace ns_HUDAmmoCounter_lambda_ffbf4f07_operator_call {
 uint64_t BSTCachedCalculation_lambda_31be82fb_operator_call(uint64_t);
 
-uint64_t HUDAmmoCounter_lambda_ffbf4f07_operator_call(uint64_t *argument1)
+uint64_t HUDAmmoCounter_lambda_ffbf4f07_operator_call(uint64_t *self)
 
 {
 
@@ -716,7 +716,7 @@ uint64_t HUDAmmoCounter_lambda_ffbf4f07_operator_call(uint64_t *argument1)
 
   uint64_t value3;
 
-  destination1 = (uint64_t *)*argument1;
+  destination1 = (uint64_t *)*self;
 
   if ((char)destination1[1] == '\0') {
 
@@ -970,9 +970,9 @@ struct Outer {
     Inner* inner;
 };
 
-uint32_t HUDAmmoCounter_lambda_8a64afcb_operator_call(Outer** a0)
+uint32_t HUDAmmoCounter_lambda_8a64afcb_operator_call(Outer** self)
 {
-    uint32_t count = (*a0)->GetCount();
+    uint32_t count = (*self)->GetCount();
     return count > 999 ? 999 : count;
 }
 }   // namespace ns_HUDAmmoCounter_lambda_8a64afcb_operator_call

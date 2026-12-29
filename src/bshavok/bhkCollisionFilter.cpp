@@ -1528,9 +1528,9 @@ uint64_t BSFixedString_dtor(uint64_t);
 extern unsigned char hkBaseObject_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 
-uint64_t bhkCollisionFilter_dtor(uint64_t arg1)
+uint64_t bhkCollisionFilter_dtor(uint64_t self)
 {
-    uint64_t loopValue9_1 = arg1 + 0x7b0;
+    uint64_t loopValue9_1 = self + 0x7b0;
     uint32_t loopValue9_2 = 0x1f;
     for (;;) {
         loopValue9_1 = (loopValue9_1 - 8);
@@ -1539,7 +1539,7 @@ uint64_t bhkCollisionFilter_dtor(uint64_t arg1)
         if (static_cast<int32_t>(loopValue9_2) >= 0) {
             continue;
         } else {
-            loopValue9_1 = arg1 + 0x5b0;
+            loopValue9_1 = self + 0x5b0;
             loopValue9_2 = 0x3f;
             uint64_t loopValue17_1 = loopValue9_1;
             uint32_t loopValue17_2 = loopValue9_2;
@@ -1551,7 +1551,7 @@ uint64_t bhkCollisionFilter_dtor(uint64_t arg1)
                     continue;
                 } else {
                     BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter = 0;
-                    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
+                    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
                     return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
                 }
             }

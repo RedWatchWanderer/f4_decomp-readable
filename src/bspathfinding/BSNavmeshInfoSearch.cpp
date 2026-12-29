@@ -908,9 +908,9 @@ __int64 BSPrecisionTimer_GetTimer();
 bool AStarSearch_BuildPathStep_BSNavmeshInfo(WaitContext* self);
 void AStarSearch_GetPathToNode_BSNavmeshInfo(WaitContext* self, void* item, void* a2, void* a3);
 
-bool AStarSearch_Search_BSNavmeshInfo(WaitContext* self, void* a2, void* a3, bool a4)
+bool AStarSearch_Search_BSNavmeshInfo(WaitContext* self, void* aReturnArray, void* aReturnLinkArray, bool abReturnBestPathIfFailed)
 {
-    bool flag = a4;
+    bool flag = abReturnBestPathIfFailed;
     void* item = nullptr;
     self->state = BSPathManagerUtils_QIsTaskletThread(self);
     AStarSearch_BuildPathStart_BSNavmeshInfo(self);
@@ -934,7 +934,7 @@ bool AStarSearch_Search_BSNavmeshInfo(WaitContext* self, void* a2, void* a3, boo
         flag = false;
 common:
         if (item != nullptr && self->active == 0)
-            AStarSearch_GetPathToNode_BSNavmeshInfo(self, item, a2, a3);
+            AStarSearch_GetPathToNode_BSNavmeshInfo(self, item, aReturnArray, aReturnLinkArray);
         return flag;
     }
     return false;

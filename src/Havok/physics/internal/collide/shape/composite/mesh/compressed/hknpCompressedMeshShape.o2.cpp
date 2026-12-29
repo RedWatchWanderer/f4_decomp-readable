@@ -1690,7 +1690,7 @@ uint32_t hknpCompressedMeshShapeInternals::BaseUnaryQuery::enterSubTree(
 
         if (!((m_mask->m_bits[wordBase + (bit / 32)] >> (bit % 32)) & 1)) {
             { ret_p2 = 0; {
-              goto tail_p2;
+              return ret_p2;
             } }
         }
     }
@@ -1721,7 +1721,6 @@ uint32_t hknpCompressedMeshShapeInternals::BaseUnaryQuery::enterSubTree(
     }
     ret_p2 = 1;
 
-    tail_p2:
     return ret_p2;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_BaseUnaryQuery_enterSubTree
@@ -3174,17 +3173,17 @@ int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::getHeight(Index n
 namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getIndex {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t argument1,uint64_t argument2,int argument3)
+int hkcdStaticMeshTree_BuildGeometryProvider_getIndex(int64_t self,uint64_t ti,int vi)
 {
   int64_t value1;
   int buffer18 [4];
 
-  ((Callback3V)(*(uint64_t *)(*(int64_t *)**(uint64_t **)(argument1 + 8) + 0x20)))((uint64_t)((int64_t *)**(uint64_t **)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(buffer18));
-  value1 = *(int64_t *)(argument1 + 0x10);
+  ((Callback3V)(*(uint64_t *)(*(int64_t *)**(uint64_t **)(self + 8) + 0x20)))((uint64_t)((int64_t *)**(uint64_t **)(self + 8)), (uint64_t)(ti), (uint64_t)(buffer18));
+  value1 = *(int64_t *)(self + 0x10);
   buffer18[0] = *(int *)(value1 + (int64_t)buffer18[0] * 4);
   buffer18[1] = *(uint32_t *)(value1 + (int64_t)buffer18[1] * 4);
   buffer18[2] = *(uint32_t *)(value1 + (int64_t)buffer18[2] * 4);
-  return buffer18[argument3];
+  return buffer18[vi];
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getIndex
 
@@ -3711,7 +3710,7 @@ public:
     virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
 };
 
-uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_t ti, uint64_t verticesOut, uint64_t arg4)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -3719,25 +3718,25 @@ uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t arg1, uin
         uint32_t value3;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-    reinterpret_cast<DispatchInterface_1f*>(value2)->Invoke(arg2, reinterpret_cast<uintptr_t>(&localState1), arg4);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint32_t value6 = localState1.value1;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value6))) * 4));
-    const uint32_t value8 = localState1.value2;
+    reinterpret_cast<DispatchInterface_1f*>(value2)->Invoke(ti, reinterpret_cast<uintptr_t>(&localState1), arg4);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint32_t value12 = localState1.value1;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value12))) * 4));
+    const uint32_t value22 = localState1.value2;
     localState1.value1 = value7;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value8))) * 4));
-    const uint32_t value11 = localState1.value3;
+    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value22))) * 4));
+    const uint32_t value32 = localState1.value3;
     localState1.value2 = value10;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value11))) * 4));
+    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(value5 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value32))) * 4));
     localState1.value3 = value13;
-    reinterpret_cast<DispatchInterface_56*>(arg1)->Invoke(value7, arg3, value5);
-    const uint32_t value18 = localState1.value2;
-    reinterpret_cast<DispatchInterface_67*>(arg1)->Invoke(value18, arg3 + 0x10);
-    const uint32_t value21 = localState1.value3;
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_78*>(arg1)->Invoke(value21, arg3 + 0x20);
+    reinterpret_cast<DispatchInterface_56*>(self)->Invoke(value7, verticesOut, value5);
+    const uint32_t value23 = localState1.value2;
+    reinterpret_cast<DispatchInterface_67*>(self)->Invoke(value23, verticesOut + 0x10);
+    const uint32_t value33 = localState1.value3;
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_78*>(self)->Invoke(value33, verticesOut + 0x20);
     return callResult4;
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getVertices
@@ -3953,7 +3952,7 @@ void hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>
 namespace ns_hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize {
 extern __declspec(align(16)) __m128 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 
-int hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 a0, __int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7)
+int hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, __int64 queryContext, __int64 query, __int64 targetShape, __int64 mesh, __int64 targetShapeInfo, __int64 targetShapeFilterData, __int64 collector)
 {
     __int64 v1002;
     __int64 v1003;
@@ -3965,41 +3964,41 @@ int hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 a0, __i
     __int64 v1015;
     __int64 v1016;
 
-    v1002 = (__int64)((__int64)(a4));
+    v1002 = (__int64)((__int64)(mesh));
     v1004 = (unsigned int)((unsigned int)0);
-    v1003 = (__int64)((__int64)(a5));
+    v1003 = (__int64)((__int64)(targetShapeInfo));
     __int64 v1005;
     v1005 = (__int64)(*(__int64*)((char*)(v1003) + 40));
-    *(__int64*)((char*)((__int64)(a0)) + 72) = (__int64)(v1004);
-    *(__int64*)((char*)((__int64)(a0)) + 80) = (__int64)(v1004);
-    *(__int64*)((char*)((__int64)(a0)) + 88) = (__int64)(v1004);
-    *(__int64*)((char*)((__int64)(a0)) + 96) = (__int64)(v1004);
-    *(__int64*)((char*)((__int64)(a0)) + 104) = (__int64)(v1004);
-    *(__int64*)((char*)((__int64)(a0)) + 112) = (__int64)(v1004);
-    *(__int64*)((char*)((__int64)(a0)) + 64) = (__int64)(v1002);
-    *(int*)((char*)((__int64)(a0)) + 120) = (int)((unsigned int)(v1004));
-    *(__int64*)((char*)((__int64)(a0)) + 124) = (__int64)((__int64)(-1));
+    *(__int64*)((char*)((__int64)(self)) + 72) = (__int64)(v1004);
+    *(__int64*)((char*)((__int64)(self)) + 80) = (__int64)(v1004);
+    *(__int64*)((char*)((__int64)(self)) + 88) = (__int64)(v1004);
+    *(__int64*)((char*)((__int64)(self)) + 96) = (__int64)(v1004);
+    *(__int64*)((char*)((__int64)(self)) + 104) = (__int64)(v1004);
+    *(__int64*)((char*)((__int64)(self)) + 112) = (__int64)(v1004);
+    *(__int64*)((char*)((__int64)(self)) + 64) = (__int64)(v1002);
+    *(int*)((char*)((__int64)(self)) + 120) = (int)((unsigned int)(v1004));
+    *(__int64*)((char*)((__int64)(self)) + 124) = (__int64)((__int64)(-1));
     v1006 = (unsigned int)((int)32);
     __m128 scale = (__m128)((__m128)(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64));
-    *(__m128*)((char*)((__int64)(a0)) + 16) = _mm_sub_ps(*(__m128*)((char*)(v1002) + 32), *(__m128*)((char*)(v1002) + 16));
-    *(__m128*)((char*)((__int64)(a0))) = *(__m128*)((char*)(v1002) + 16);
-    *(__m128*)((char*)((__int64)(a0)) + 16) = _mm_mul_ps(scale, *(__m128*)((char*)((__int64)(a0)) + 16));
+    *(__m128*)((char*)((__int64)(self)) + 16) = _mm_sub_ps(*(__m128*)((char*)(v1002) + 32), *(__m128*)((char*)(v1002) + 16));
+    *(__m128*)((char*)((__int64)(self))) = *(__m128*)((char*)(v1002) + 16);
+    *(__m128*)((char*)((__int64)(self)) + 16) = _mm_mul_ps(scale, *(__m128*)((char*)((__int64)(self)) + 16));
     v1012 = (unsigned int)(v1006 - (unsigned int)*(int*)((char*)(v1002) + 52));
-    *(__int64*)((char*)((__int64)(a0)) + 152) = (__int64)(v1005);
-    *(__int64*)((char*)((__int64)(a0)) + 0xa0) = (__int64)((__int64)(a1));
-    *(int*)((char*)((__int64)(a0)) + 144) = (int)(v1012);
-    *(__int64*)((char*)((__int64)(a0)) + 168) = (__int64)((__int64)(a2));
-    *(__int64*)((char*)((__int64)(a0)) + 176) = (__int64)((__int64)(a3));
-    v1013 = (__int64)(*(__int64*)((char*)((__int64)(a1)) + 8));
-    *(__int64*)((char*)((__int64)(a0)) + 192) = (__int64)(v1003);
-    *(__int64*)((char*)((__int64)(a0)) + 184) = (__int64)(v1013);
-    v1015 = (__int64)((__int64)(a6));
-    *(__int64*)((char*)((__int64)(a0)) + 200) = (__int64)(v1015);
-    v1016 = (__int64)((__int64)(a7));
-    *(__int64*)((char*)((__int64)(a0)) + 208) = (__int64)(v1016);
+    *(__int64*)((char*)((__int64)(self)) + 152) = (__int64)(v1005);
+    *(__int64*)((char*)((__int64)(self)) + 0xa0) = (__int64)((__int64)(queryContext));
+    *(int*)((char*)((__int64)(self)) + 144) = (int)(v1012);
+    *(__int64*)((char*)((__int64)(self)) + 168) = (__int64)((__int64)(query));
+    *(__int64*)((char*)((__int64)(self)) + 176) = (__int64)((__int64)(targetShape));
+    v1013 = (__int64)(*(__int64*)((char*)((__int64)(queryContext)) + 8));
+    *(__int64*)((char*)((__int64)(self)) + 192) = (__int64)(v1003);
+    *(__int64*)((char*)((__int64)(self)) + 184) = (__int64)(v1013);
+    v1015 = (__int64)((__int64)(targetShapeFilterData));
+    *(__int64*)((char*)((__int64)(self)) + 200) = (__int64)(v1015);
+    v1016 = (__int64)((__int64)(collector));
+    *(__int64*)((char*)((__int64)(self)) + 208) = (__int64)(v1016);
     unsigned int v1017;
-    v1017 = (unsigned int)(*(int*)((char*)((__int64)(a2)) + 80));
-    *(int*)((char*)((__int64)(a0)) + 216) = (int)(v1017);
+    v1017 = (unsigned int)(*(int*)((char*)((__int64)(query)) + 80));
+    *(int*)((char*)((__int64)(self)) + 216) = (int)(v1017);
     return (int)((int)(v1017));
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize

@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/OwnedRef.h"
+#include "fields/BSPSysScaleModifier.h"
 
 // @f4 0x141cfe280
 namespace ns_BSPSysScaleModifier_CopyMembers {
@@ -21,16 +22,16 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BSPSysScaleModifier_CopyMembers(uint64_t arg1, uint64_t arg2)
+void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiPSysModifier_CopyMembers();
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
+    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value211 == value251)) {
         if (!(value251 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value251)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg2 + 0x30) = value251;
+        *reinterpret_cast<uint64_t*>(pkDest + 0x30) = value251;
         if (!(value211 == 0)) {
             const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
             if (!(atomicValue521 != 0)) {
@@ -162,15 +163,15 @@ void InitializeScaleModifier(BSPSysScaleModifier* self, void* data)
 namespace ns_BSPSysScaleModifier_IsEqual {
 extern uint64_t NiPSysModifier_IsEqual(void);
 
-uint8_t BSPSysScaleModifier_IsEqual(int64_t argument1,int64_t argument2)
+uint8_t BSPSysScaleModifier_IsEqual(int64_t self,int64_t pkObject)
 {
-  uint64_t value1;
+  uint64_t equal;
 
-  value1 = NiPSysModifier_IsEqual();
-  if ((char)value1 == '\0') {
-    return (uint8_t)(value1);
+  equal = NiPSysModifier_IsEqual();
+  if ((char)equal == '\0') {
+    return (uint8_t)(equal);
   }
-  return (*(int64_t *)(argument2 + 0x30) == *(int64_t *)(argument1 + 0x30));
+  return (*(int64_t *)(pkObject + 0x30) == *(int64_t *)&((fields::BSPSysScaleModifier *)self)->spTableCurve_m_pObject);
 }
 }   // namespace ns_BSPSysScaleModifier_IsEqual
 
@@ -233,21 +234,21 @@ uint64_t BSFixedString_ctor_char(uint64_t);
 void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-uint64_t * BSPSysScaleModifier_ctor_char(uint64_t *argument1,uint64_t argument2,int64_t argument3)
+uint64_t * BSPSysScaleModifier_ctor_char(uint64_t *self,uint64_t pcName,int64_t apTableCurve)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
   value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(3000));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(3000));
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  *argument1 = (uint64_t)BSPSysScaleModifier_vftable;
-  argument1[6] = argument3;
-  if (argument3 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument3 + 8)));
+  *self = (uint64_t)BSPSysScaleModifier_vftable;
+  self[6] = apTableCurve;
+  if (apTableCurve != 0) {
+        _InterlockedIncrement((long *)((int *)(apTableCurve + 8)));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_BSPSysScaleModifier_ctor_char
 

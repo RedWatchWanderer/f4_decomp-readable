@@ -191,10 +191,10 @@ Scaleform::GFx::Loader::LoaderConfig::LoaderConfig(unsigned loadFlags, const Ptr
 namespace ns_Scaleform_GFx_System_ctor_MemoryHeap {
 extern void Scaleform_System_Init_MemoryHeap(uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_System_ctor(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t Scaleform_GFx_System_ctor(uint64_t self,uint64_t rootHeapDesc,uint64_t psysAlloc)
 {
-  Scaleform_System_Init_MemoryHeap((uint64_t)(argument2), (uint64_t)(argument3));
-  return argument1;
+  Scaleform_System_Init_MemoryHeap((uint64_t)(rootHeapDesc), (uint64_t)(psysAlloc));
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_System_ctor_MemoryHeap
 
@@ -1395,11 +1395,11 @@ public:
     void Scaleform_GFx_StateBag_SetState(uint32_t arg1, void* arg2);
 };
 
-void Owner::Scaleform_GFx_StateBag_SetState(uint32_t arg1, void* arg2)
+void Owner::Scaleform_GFx_StateBag_SetState(uint32_t self, void* state)
 {
     Target* target = GetTarget();
     if (target)
-        target->Slot2(arg1, arg2);
+        target->Slot2(self, state);
 }
 }   // namespace ns_Scaleform_GFx_StateBag_SetState
 

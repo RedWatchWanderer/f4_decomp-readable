@@ -255,12 +255,12 @@ public:
     virtual uint64_t Invoke(int64_t) = 0;
 };
 
-uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t arg1, uint64_t arg2)
+uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBeginning)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2))));
+        reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
         return 1;
     }
     return 0;
@@ -275,15 +275,15 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void BSResourceFaceGenBinaryFile_close(uint64_t arg1)
+void BSResourceFaceGenBinaryFile_close(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x50) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
         return;
     }
     reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
     return;
 }
 }   // namespace ns_BSResourceFaceGenBinaryFile_close
@@ -415,7 +415,7 @@ extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_co
 
 bool std_operator_eq_char(int64_t argument1,char *argument2)
 {
-  int value1;
+  int uint;
   int64_t value2;
 
   if (*argument2 == '\0') {
@@ -424,8 +424,8 @@ bool std_operator_eq_char(int64_t argument1,char *argument2)
   else {
     value2 = strlen(argument2);
   }
-  value1 = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(value2));
-  return value1 == 0;
+  uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(value2));
+  return uint == 0;
 }
 }   // namespace ns_std_operator_eq_char
 
@@ -708,13 +708,13 @@ void FutBinaryFileC_dtor(FutBinaryFileC_dtor_Object* object)
 namespace ns_std_basic_string_operator_assign_BSFaceGenBinaryFile {
 uint64_t std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(uint64_t, uint64_t, uint32_t, uint64_t);
 
-uint64_t std_basic_string_operator_assign_BSFaceGenBinaryFile(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t std_basic_string_operator_assign_BSFaceGenBinaryFile(uint64_t self, uint64_t _Right, uint64_t arg3, uint64_t arg4)
 {
-    if (arg1 == arg2) {
-        return arg1;
+    if (self == _Right) {
+        return self;
     }
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(arg1, arg2, 0, (arg4 | 0xffffffffffffffffULL));
-    return arg1;
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(self, _Right, 0, (arg4 | 0xffffffffffffffffULL));
+    return self;
 }
 }   // namespace ns_std_basic_string_operator_assign_BSFaceGenBinaryFile
 
@@ -878,10 +878,10 @@ bool std_vector_char_std_allocator_char_Buy(Object* vector, size_t count)
 namespace ns_std_Fill_n_char {
 uint64_t memset_2(uint64_t, int32_t, uint64_t);
 
-uint64_t std_Fill_n_char(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t std_Fill_n_char(uint64_t _Dest, uint64_t _Count, uint64_t _Val)
 {
-    memset_2(arg1, static_cast<int32_t>(static_cast<int8_t>(static_cast<uint8_t>(arg3))), arg2);
-    return arg1 + arg2;
+    memset_2(_Dest, static_cast<int32_t>(static_cast<int8_t>(static_cast<uint8_t>(_Val))), _Count);
+    return _Dest + _Count;
 }
 }   // namespace ns_std_Fill_n_char
 

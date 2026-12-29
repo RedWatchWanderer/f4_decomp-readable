@@ -194,15 +194,15 @@ static inline bool Cond_6(int64_t * a2)
     return Cond_5(a2);
 }
 
-uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * a1,int64_t *a2)
+uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * self,int64_t *arspEffect)
 {
 
   void * __restrict pv2;
 
-  if (!(Cond_6(a2))) {
-  pv2 = ActiveEffect_QEffectSetting((void *)*a2);
+  if (!(Cond_6(arspEffect))) {
+  pv2 = ActiveEffect_QEffectSetting((void *)*arspEffect);
   if (*(int *)((int64_t)pv2 + 0xd0) == 0x22) {
-    pv2 = (void *)*a2;
+    pv2 = (void *)*arspEffect;
   }
   else {
     pv2 = (void *)0x0;
@@ -211,7 +211,7 @@ uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * a1,int6
 
           uint8_t c1;
 
-          c1 = (int8_t)(PeakValueModifierEffect_IsPeakValueMatch(*a1,(uint64_t)(pv2)));
+          c1 = (int8_t)(PeakValueModifierEffect_IsPeakValueMatch(*self,(uint64_t)(pv2)));
 
           if (Cond_2(c1)) {
             unsigned int bits;
@@ -220,16 +220,16 @@ uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(int64_t * a1,int6
               {
                 float f4;
     f3 = ActiveEffect_GetMagnitude(pv2);
-    f4 = ActiveEffect_GetMagnitude((void *)*a1);
-    if ((fabsf(f3) > fabsf(f4)) && ((*(void **)a1[1] == (void *)0x0 || (f4 = ActiveEffect_GetMagnitude(*(void **)a1[1]), fabsf(f3) < fabsf(f4))))) {
-      *(void **)a1[1] = pv2;
+    f4 = ActiveEffect_GetMagnitude((void *)*self);
+    if ((fabsf(f3) > fabsf(f4)) && ((*(void **)self[1] == (void *)0x0 || (f4 = ActiveEffect_GetMagnitude(*(void **)self[1]), fabsf(f3) < fabsf(f4))))) {
+      *(void **)self[1] = pv2;
     }
     }
               bits = *(unsigned int *)((uint64_t)pv2 + 0x84);
     bits >>= 10;
     }
             if (Cond_4(bits)) {
-      *(void **)a1[2] = pv2;
+      *(void **)self[2] = pv2;
     }
     return 1;
   }

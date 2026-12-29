@@ -748,10 +748,10 @@ namespace ns_BGSCreatedObjectManager_PerformQueuedDeletes {
 void FreeFunc_RunOn_BSTSet_MagicItem_BSTScatterTableDefaultHashPolicy(uint64_t*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSCreatedObjectManager_PerformQueuedDeletes(char* arg0)
+void BGSCreatedObjectManager_PerformQueuedDeletes(char* self)
 {
     uint64_t out1;
-    FreeFunc_RunOn_BSTSet_MagicItem_BSTScatterTableDefaultHashPolicy(&out1, (arg0 + 0x98));
+    FreeFunc_RunOn_BSTSet_MagicItem_BSTScatterTableDefaultHashPolicy(&out1, (self + 0x98));
 }
 }   // namespace ns_BGSCreatedObjectManager_PerformQueuedDeletes
 
@@ -842,9 +842,9 @@ void MagicItemCreationHelpers_CreateNewPotion();
 void MagicItemCreationHelpers_AddCreatedItem(void* arg1, void* sub38, void* arg2, void (*cb)(), bool flag);
 }
 
-void BGSCreatedObjectManager_AddPotion(Obj* self, void* arg1, void* arg2) {
+void BGSCreatedObjectManager_AddPotion(Obj* self, void* aspCreatedItem, void* arEffectDataA) {
     LockGuard guard(&self->lock);
-    MagicItemCreationHelpers_AddCreatedItem(arg1, self->sub38, arg2, MagicItemCreationHelpers_CreateNewPotion, false);
+    MagicItemCreationHelpers_AddCreatedItem(aspCreatedItem, self->sub38, arEffectDataA, MagicItemCreationHelpers_CreateNewPotion, false);
 }
 }   // namespace ns_BGSCreatedObjectManager_AddPotion
 
@@ -873,9 +873,9 @@ void MagicItemCreationHelpers_CreateNewPotion();
 void MagicItemCreationHelpers_AddCreatedItem(void* arg1, void* sub68, void* arg2, void (*cb)(), bool flag);
 }
 
-void BGSCreatedObjectManager_AddPoison(Obj* self, void* arg1, void* arg2) {
+void BGSCreatedObjectManager_AddPoison(Obj* self, void* aspCreatedItem, void* arEffectDataA) {
     LockGuard guard(&self->lock);
-    MagicItemCreationHelpers_AddCreatedItem(arg1, self->sub68, arg2, MagicItemCreationHelpers_CreateNewPotion, true);
+    MagicItemCreationHelpers_AddCreatedItem(aspCreatedItem, self->sub68, arEffectDataA, MagicItemCreationHelpers_CreateNewPotion, true);
 }
 }   // namespace ns_BGSCreatedObjectManager_AddPoison
 
@@ -2922,21 +2922,21 @@ void BGSCreatedObjectManager_DecrementRef(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_operator_assign_AlchemyItem(char* arg0, char* arg1)
+char* BSTSmartPointer_operator_assign_AlchemyItem(char* self, char* apRhs)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    if (arg1 != value1) {
-        if (arg1 != 0) {
-            uint8_t result2 = TESForm_IsCreated(arg1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    if (apRhs != value1) {
+        if (apRhs != 0) {
+            uint8_t result2 = TESForm_IsCreated(apRhs);
             if (result2 != 0) {
-                uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0x1A));
+                uint8_t value3 = *reinterpret_cast<uint8_t*>((apRhs + 0x1A));
                 if (value3 == 0x30) {
                     char* value4 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                    BGSCreatedObjectManager_IncrementRef(value4, arg1);
+                    BGSCreatedObjectManager_IncrementRef(value4, apRhs);
                 }
             }
         }
-        *reinterpret_cast<char**>(arg0) = arg1;
+        *reinterpret_cast<char**>(self) = apRhs;
         if (value1 != 0) {
             uint8_t result8 = TESForm_IsCreated(value1);
             if (result8 != 0) {
@@ -2948,7 +2948,7 @@ char* BSTSmartPointer_operator_assign_AlchemyItem(char* arg0, char* arg1)
             }
         }
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_AlchemyItem
 

@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <stdlib.h>
+#include "fields/BSParentVelocityModifier.h"
 
 // @f4 0x141cfbeb0
 namespace ns_BSParentVelocityModifier_CreateClone {
@@ -79,8 +80,8 @@ void NiPSysModifier_CopyMembers();
 void BSParentVelocityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	unsigned int v0 = apThis->u38;
-	apArg1->u38 = v0;
+	unsigned int u382 = apThis->u38;
+	apArg1->u38 = u382;
 }
 }   // namespace ns_BSParentVelocityModifier_CopyMembers
 
@@ -480,9 +481,9 @@ const NiRTTI* BSParentVelocityModifier::GetRTTI() const
 namespace ns_BSParentVelocityModifier_SetPercentage {
 // movss dword ptr [rcx + 0x38], xmm1. // src: reasoned name
 
-void BSParentVelocityModifier_SetPercentage(void* self, float a1)
+void BSParentVelocityModifier_SetPercentage(void* self, float afDamping)
 {
-    *(float*)((char*)self + 0x38) = a1;
+    ((fields::BSParentVelocityModifier *)self)->fDamping = afDamping;
 }
 }   // namespace ns_BSParentVelocityModifier_SetPercentage
 

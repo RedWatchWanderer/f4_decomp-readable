@@ -170,7 +170,7 @@ struct This {
     Array m_o190;
 };
 
-void NVFlex_DebrisInstanceGroup_Add(This* self, ElemObj* a2) {
+void NVFlex_DebrisInstanceGroup_Add(This* self, ElemObj* instance) {
     Array* arr = &self->m_o190;
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -179,13 +179,13 @@ void NVFlex_DebrisInstanceGroup_Add(This* self, ElemObj* a2) {
     if (idx != 0xFFFFFFFFu) {
         ElemObj** elem = &arr->m_o0[idx];
         if (elem) {
-            *elem = a2;
-            if (a2) {
-                _InterlockedIncrement(&a2->m_o8);
+            *elem = instance;
+            if (instance) {
+                _InterlockedIncrement(&instance->m_o8);
             }
         }
     }
-    a2->m_o148->m_o108 |= 0x800000000ULL;
+    instance->m_o148->m_o108 |= 0x800000000ULL;
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_Add
 
@@ -543,7 +543,7 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render_function(uint64_t, uint64_t);
 
 extern unsigned char std_Func_impl_vftable_lambda_fc0b1edd[];
 
-uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t arg1)
+uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t self)
 {
     struct LocalRecord1 {
         uint64_t value0;
@@ -553,7 +553,7 @@ uint64_t NVFlex_DebrisInstanceGroupPass_Render(uint64_t arg1)
     LocalRecord1 localRecord1;
     localRecord1.value0 = reinterpret_cast<uintptr_t>(std_Func_impl_vftable_lambda_fc0b1edd);
     localRecord1.value18 = reinterpret_cast<uintptr_t>(&localRecord1);
-    const uint64_t callResult311 = NVFlex_DebrisInstanceGroupPass_Render_function(arg1, reinterpret_cast<uintptr_t>(&localRecord1));
+    const uint64_t callResult311 = NVFlex_DebrisInstanceGroupPass_Render_function(self, reinterpret_cast<uintptr_t>(&localRecord1));
     return callResult311;
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroupPass_Render
@@ -737,7 +737,7 @@ extern uint8_t std_Func_impl_vftable_lambda_2f6d6b02;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-int64_t std_function_ctor_NVFlex(int64_t a1,uint64_t *a2)
+int64_t std_function_ctor_NVFlex(int64_t self,uint64_t *_Func)
 {
     uint64_t *v1;
 
@@ -750,10 +750,10 @@ int64_t std_function_ctor_NVFlex(int64_t a1,uint64_t *a2)
         std::_Xbad_alloc();
     }
     *v1 = (uint64_t)(&std_Func_impl_vftable_lambda_2f6d6b02);
-    v1[1] = *a2;
-    v1[2] = a2[1];
-    *(uint64_t **)(a1 + 0x18) = v1;
-    return a1;
+    v1[1] = *_Func;
+    v1[2] = _Func[1];
+    *(uint64_t **)(self + 0x18) = v1;
+    return self;
 }
 }   // namespace ns_std_function_ctor_lambda_2f6d6b02
 
@@ -771,7 +771,7 @@ namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(void);
 }
 
-void* std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_8e243b3f(void* thisPtr, void* arg2) {
+void* std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_8e243b3f(void* thisPtr, void* _Func) {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -781,9 +781,9 @@ void* std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_8e243
 
     void** obj = (void**)raw;
     obj[0] = (void*)&std_Func_impl_vftable_lambda_8e243b3f;
-    obj[1] = ((void**)arg2)[0];
-    obj[2] = ((void**)arg2)[1];
-    obj[3] = ((void**)arg2)[2];
+    obj[1] = ((void**)_Func)[0];
+    obj[2] = ((void**)_Func)[1];
+    obj[3] = ((void**)_Func)[2];
     ((void**)thisPtr)[3] = raw;
     return thisPtr;
 }

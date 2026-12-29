@@ -53,6 +53,7 @@
 #include "shared/NiTNewInterface.h"
 #include "shared/BSStaticStringT.h"
 #include "shared/NiBinaryStream.h"
+#include "fields/NiBinaryExtraData.h"
 
 // @f4 0x141d23a20
 namespace ns_BSGraphics_Utility_CalculateBoneMatrices {
@@ -842,15 +843,15 @@ namespace Utility {
 namespace ns_BSGraphics_Utility_ConvertHALFToNiPoint3Stream {
 void DirectX_PackedVector_XMConvertHalfToFloatStream(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t argument1,int64_t argument2,uint32_t argument3,uint32_t argument4)
+void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t apSrc,int64_t apDest,uint32_t auiCount,uint32_t auiStride)
 
 {
 
-  DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(argument2),(uint64_t)(0xc),(uint64_t)(argument1),(uint64_t)(argument4),(uint64_t)(argument3));
+  DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(apDest),(uint64_t)(0xc),(uint64_t)(apSrc),(uint64_t)(auiStride),(uint64_t)(auiCount));
 
-  DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(argument2 + 4),(uint64_t)(0xc),(uint64_t)(argument1 + 2),(uint64_t)(argument4),(uint64_t)(argument3));
+  DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(apDest + 4),(uint64_t)(0xc),(uint64_t)(apSrc + 2),(uint64_t)(auiStride),(uint64_t)(auiCount));
 
-  DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(argument2 + 8),(uint64_t)(0xc),(uint64_t)(argument1 + 4),(uint64_t)(argument4),(uint64_t)(argument3));
+  DirectX_PackedVector_XMConvertHalfToFloatStream((uint64_t)(apDest + 8),(uint64_t)(0xc),(uint64_t)(apSrc + 4),(uint64_t)(auiStride),(uint64_t)(auiCount));
 
   return;
 
@@ -861,11 +862,11 @@ void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(int64_t argument1,int64_t ar
 namespace ns_BSGraphics_Utility_ConvertNiPoint3ToHALFStream {
 uint64_t DirectX_PackedVector_XMConvertFloatToHalfStream(uint64_t, uint32_t, uint64_t, uint32_t, uint64_t);
 
-uint64_t BSGraphics_Utility_ConvertNiPoint3ToHALFStream(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSGraphics_Utility_ConvertNiPoint3ToHALFStream(uint64_t apSrc, uint64_t apDest, uint64_t auiCount)
 {
-    DirectX_PackedVector_XMConvertFloatToHalfStream(arg2, static_cast<uint32_t>(static_cast<uint64_t>(12) - 0x4), arg1, 12, static_cast<uint64_t>(static_cast<uint32_t>(arg3)));
-    DirectX_PackedVector_XMConvertFloatToHalfStream(arg2 + 0x2, 8, arg1 + 0x4, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(arg3)));
-    const uint64_t callResult3 = DirectX_PackedVector_XMConvertFloatToHalfStream(arg2 + 0x4, 8, arg1 + 0x8, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(arg3)));
+    DirectX_PackedVector_XMConvertFloatToHalfStream(apDest, static_cast<uint32_t>(static_cast<uint64_t>(12) - 0x4), apSrc, 12, static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
+    DirectX_PackedVector_XMConvertFloatToHalfStream(apDest + 0x2, 8, apSrc + 0x4, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
+    const uint64_t callResult3 = DirectX_PackedVector_XMConvertFloatToHalfStream(apDest + 0x4, 8, apSrc + 0x8, static_cast<uint32_t>(static_cast<uint64_t>(8) + 0x4), static_cast<uint64_t>(static_cast<uint32_t>(auiCount)));
     return callResult3;
 }
 }   // namespace ns_BSGraphics_Utility_ConvertNiPoint3ToHALFStream
@@ -2075,9 +2076,9 @@ uint64_t NiObjectNET_GetExtraData(uint64_t, uint64_t);
 
 extern unsigned char CustomizationRemapExtraDataKey[];
 
-uint64_t BSGraphics_Utility_GetCustomizationRemapExtraData(uint64_t arg1)
+uint64_t BSGraphics_Utility_GetCustomizationRemapExtraData(uint64_t apSrcTriShape)
 {
-    const uint64_t callResult1 = NiObjectNET_GetExtraData(arg1, reinterpret_cast<uintptr_t>(CustomizationRemapExtraDataKey));
+    const uint64_t callResult1 = NiObjectNET_GetExtraData(apSrcTriShape, reinterpret_cast<uintptr_t>(CustomizationRemapExtraDataKey));
     if (!(callResult1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x18);
         return value2;
@@ -4908,13 +4909,13 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t BSGraphicsUtility_lambda_4716c5ec_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSGraphicsUtility_lambda_4716c5ec_operator_call(uint64_t self, uint64_t apGeometry)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(arg2)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->Invoke();
     if (callResult1 == 0) {
         return 0;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint32_t*>(value3) = (*reinterpret_cast<const uint32_t*>(value3) + 1);
     return 0;
 }
@@ -5825,12 +5826,12 @@ Object* BSStaticStringT_10_ctor(Object* apThis, unsigned __int64 auiArg1)
 namespace ns_BSStaticStringT_128_ctor {
 uint64_t BSStringT_char_128_FixedLengthMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
-uint64_t BSStaticStringT_128_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t BSStaticStringT_128_ctor(uint64_t self, uint64_t apString)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x88) = 0;
-    BSStringT_char_128_FixedLengthMemoryManagementPol_Set(arg1, arg2, 0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x80) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x88) = 0;
+    BSStringT_char_128_FixedLengthMemoryManagementPol_Set(self, apString, 0);
+    return self;
 }
 }   // namespace ns_BSStaticStringT_128_ctor
 
@@ -6361,18 +6362,18 @@ inline __m128 either(__m128 a, __m128 b)
 
 // src: reasoned from the ray, triangle, barycentric coordinates and hit point
 bool BSGraphics_Utility_IntersectTriangle(const __m128& origin, const __m128& direction,
-                          const __m128& v0, const __m128& v1, const __m128& v2,
+                          const __m128& vV1, const __m128& vV2, const __m128& vV3,
                           bool cullBackFaces, __m128& hit, float& distance,
                           float& baryU, float& baryV)
 {
-    __m128 edge1 = _mm_sub_ps(v1, v0);
-    __m128 edge2 = _mm_sub_ps(v2, v0);
+    __m128 edge1 = _mm_sub_ps(vV2, vV1);
+    __m128 edge2 = _mm_sub_ps(vV3, vV1);
     __m128 p = cross3(direction, edge2);
     __m128 det = dot3(edge1, p);
     __m128 zero = _mm_setzero_ps();
     __m128 u, v, t;
     if (_mm_cvtss_f32(det) >= 0.00001f) {
-        __m128 s = _mm_sub_ps(origin, v0);
+        __m128 s = _mm_sub_ps(origin, vV1);
         u = dot3(s, p);
         if (firstLaneSet(either(_mm_cmplt_ps(u, zero), _mm_cmplt_ps(det, u))))
             return false;
@@ -6384,7 +6385,7 @@ bool BSGraphics_Utility_IntersectTriangle(const __m128& origin, const __m128& di
         if (firstLaneSet(_mm_cmplt_ps(t, zero)))
             return false;
     } else if (!(_mm_cvtss_f32(det) > -0.00001f) && !cullBackFaces) {
-        __m128 s = _mm_sub_ps(origin, v0);
+        __m128 s = _mm_sub_ps(origin, vV1);
         u = dot3(s, p);
         if (firstLaneSet(either(_mm_cmpgt_ps(u, zero), _mm_cmpgt_ps(det, u))))
             return false;
@@ -6791,8 +6792,8 @@ namespace ns_NiBinaryExtraData_SetValue {
 // Stores a 32-bit value at offset 0x20 and a 64-bit value at offset 0x18 of the object.
 void NiBinaryExtraData_SetValue(char *obj, int a, void *b)
 {
-    *(int *)(obj + 0x20) = a;
-    *(void **)(obj + 0x18) = b;
+    *(int *)&((fields::NiBinaryExtraData *)obj)->m_uiSize = a;
+    *(void * *)&((fields::NiBinaryExtraData *)obj)->m_pcBinaryData = b;
 }
 }   // namespace ns_NiBinaryExtraData_SetValue
 

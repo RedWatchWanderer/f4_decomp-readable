@@ -13,6 +13,7 @@
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
 #include "shared/ScatterEntry.h"
+#include "fields/PipboyManager.h"
 
 // @f4 0x140b97010
 namespace ns_PipboyMenu_lambda_11da5daa_helper_func_cdecl {
@@ -775,7 +776,7 @@ namespace ns_PipboyManager_QPipboyExamineMode {
 
 unsigned char PipboyManager_QPipboyExamineMode(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x1c4);
+    return *(unsigned char *)&((fields::PipboyManager *)self)->bPipboyExamineMode;
 }
 }   // namespace ns_PipboyManager_QPipboyExamineMode
 

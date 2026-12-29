@@ -174,10 +174,10 @@ public:
     void* unk008;                   // 0x008
     void* unk010;                   // 0x010
     void* unk018;                   // 0x018
-    void* pPendingRegistersA_pBuffer;                   // 0x020
+    void* unk020;                   // 0x020
     void* unk028;                   // 0x028
     void* unk030;                   // 0x030
-    void* pPendingUnregistersA_pBuffer;                   // 0x038
+    void* unk038;                   // 0x038
     void* unk040;                   // 0x040
     void* unk048;                   // 0x048
     void* unk050;                   // 0x050
@@ -210,19 +210,19 @@ class GameMenuBase : public IMenu
 {
 public:
 
-    void* ShaderFXObjectsA_pBuffer;                   // 0x070
+    void* unk070;                   // 0x070
     void* unk078;                   // 0x078
     void* unk080;                   // 0x080
-    void* pFilterHolder__Myptr;                   // 0x088
-    void* pButtonHintBar_mc__Myptr;                   // 0x090
-    void* CachedColorFXInfosA_pBuffer;                   // 0x098
+    void* unk088;                   // 0x088
+    void* unk090;                   // 0x090
+    void* unk098;                   // 0x098
     void* unk0A0;                   // 0x0A0
     void* unk0A8;                   // 0x0A8
-    void* CachedBackgroundFXInfosA_pBuffer;                   // 0x0B0
+    void* unk0B0;                   // 0x0B0
     void* unk0B8;                   // 0x0B8
     void* unk0C0;                   // 0x0C0
     void* unk0C8;                   // 0x0C8
-    void* MenuHUDMode_AlignedBuffer;                   // 0x0D0
+    void* unk0D0;                   // 0x0D0
     void* unk0D8;                   // 0x0D8
 };
 
@@ -258,26 +258,26 @@ public:
     void* unk150;                   // 0x150
     void* unk158;                   // 0x158
     void* unk160;                   // 0x160
-    void* pPlayerBracketBackground_mc__Myptr;                   // 0x168
-    void* pContainerBracketBackground_mc__Myptr;                   // 0x170
-    void* pContainerList_mc__Myptr;                   // 0x178
-    void* pPlayerInventory_mc__Myptr;                   // 0x180
-    void* pContainerInventory_mc__Myptr;                   // 0x188
-    void* pItemCard_mc__Myptr;                   // 0x190
-    void* pQuantityMenu_mc__Myptr;                   // 0x198
+    void* unk168;                   // 0x168
+    void* unk170;                   // 0x170
+    void* unk178;                   // 0x178
+    void* unk180;                   // 0x180
+    void* unk188;                   // 0x188
+    void* unk190;                   // 0x190
+    void* unk198;                   // 0x198
     void* unk1A0;                   // 0x1A0
-    void* PlayerInv_pSinksA_pBuffer;                   // 0x1A8
+    void* unk1A8;                   // 0x1A8
     void* unk1B0;                   // 0x1B0
     void* unk1B8;                   // 0x1B8
-    void* PlayerInv_pPendingRegistersA_pBuffer;                   // 0x1C0
+    void* unk1C0;                   // 0x1C0
     void* unk1C8;                   // 0x1C8
     void* unk1D0;                   // 0x1D0
-    void* PlayerInv_pPendingUnregistersA_pBuffer;                   // 0x1D8
+    void* unk1D8;                   // 0x1D8
     void* unk1E0;                   // 0x1E0
     void* unk1E8;                   // 0x1E8
     void* unk1F0;                   // 0x1F0
     void* unk1F8;                   // 0x1F8
-    void* PlayerInv_StackedEntriesA_pBuffer;                   // 0x200
+    void* unk200;                   // 0x200
     void* unk208;                   // 0x208
     void* unk210;                   // 0x210
     void* unk218;                   // 0x218
@@ -289,7 +289,7 @@ public:
     void* unk2B8;                   // 0x2B8
     void* unk2C0;                   // 0x2C0
     void* unk2C8;                   // 0x2C8
-    void* _3DModelManager_LoadedModelsA_pBuffer;                   // 0x2D0
+    void* unk2D0;                   // 0x2D0
     void* unk2D8;                   // 0x2D8
     void* unk2E0;                   // 0x2E0
     void* unk2E8;                   // 0x2E8
@@ -304,29 +304,29 @@ public:
     void* unk330;                   // 0x330
     void* unk338;                   // 0x338
     void* unk340;                   // 0x340
-    void* _3DModelManager_spLoadTask_m_pObject;                   // 0x348
-    void* _3DModelManager_pTempRef;                   // 0x350
-    void* _3DModelManager_spOriginalExtra_pPtr;                   // 0x358
-    void* _3DModelManager_str3DRendererName_pData;                   // 0x360
-    void* _3DModelManager_QueuedDisplayItem_pObject;                   // 0x368
-    void* _3DModelManager_QueuedDisplayItem_spStackData_pPtr;                   // 0x370
+    void* unk348;                   // 0x348
+    void* unk350;                   // 0x350
+    void* unk358;                   // 0x358
+    void* unk360;                   // 0x360
+    void* unk368;                   // 0x368
+    void* unk370;                   // 0x370
     void* unk378;                   // 0x378
-    void* _3DModelManager_pItemBase;                   // 0x380
+    void* unk380;                   // 0x380
     void* unk388;                   // 0x388
     void* unk390;                   // 0x390
     void* unk398;                   // 0x398
     void* unk3A0;                   // 0x3A0
-    void* _3DModelManager_DisableRendererUsers_pTerminator;                   // 0x3A8
+    void* unk3A8;                   // 0x3A8
     void* unk3B0;                   // 0x3B0
-    void* _3DModelManager_DisableRendererUsers_pTable;                   // 0x3B8
+    void* unk3B8;                   // 0x3B8
     void* unk3C0;                   // 0x3C0
     void* unk3C8;                   // 0x3C8
     void* unk3D0;                   // 0x3D0
     void* unk3D8;                   // 0x3D8
-    void* PartialPlayerUpdateList_pBuffer;                   // 0x3E0
+    void* unk3E0;                   // 0x3E0
     void* unk3E8;                   // 0x3E8
     void* unk3F0;                   // 0x3F0
-    void* PartialContainerUpdateList_pBuffer;                   // 0x3F8
+    void* unk3F8;                   // 0x3F8
     void* unk400;                   // 0x400
     void* unk408;                   // 0x408
     ContainerMenuMode eMode;         // 0x410

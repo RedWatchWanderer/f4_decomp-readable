@@ -219,18 +219,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiGeometryData_LinkObject(uint64_t arg1, uint64_t arg2)
+uint64_t NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiObject_LinkObject();
-    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arg2);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     if (value291 == callResult241) {
         return callResult241;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x60) = callResult241;
+        *reinterpret_cast<uint64_t*>(self + 0x60) = callResult241;
         if (value291 == 0) {
             return callResult241;
         } else {
@@ -698,12 +698,12 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void NiGeometryData_ClearColors(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u40;
+	unsigned __int64 u402 = apThis->u40;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, true);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u402, true);
 	apThis->u40 = 0;
 }
 }   // namespace ns_NiGeometryData_ClearColors
@@ -1193,12 +1193,12 @@ struct LocalF2 { float x, y; };
 
 // src: PC_PDB_2019 0x141baf750
 int NiGeometryData_VertexCompare(void* self, uint16_t v0, uint16_t v1,
-                  const LocalF3* a0, const LocalF3* a1,
-                  const LocalF4* a2, const LocalF2* a3)
+                  const LocalF3* apVertices, const LocalF3* apNormals,
+                  const LocalF4* apColors, const LocalF2* apTextures)
 {
-    if (a0) {
-        const float* p1 = &a0[v1].x;
-        const float* p0 = &a0[v0].x;
+    if (apVertices) {
+        const float* p1 = &apVertices[v1].x;
+        const float* p0 = &apVertices[v0].x;
         for (uint32_t i = 0; i < 3; ++i, ++p0, ++p1) {
             float aa = *p0;
             float bb = *p1;
@@ -1206,9 +1206,9 @@ int NiGeometryData_VertexCompare(void* self, uint16_t v0, uint16_t v1,
             if (aa > bb) return 1;
         }
     }
-    if (a1) {
-        const float* p1 = &a1[v1].x;
-        const float* p0 = &a1[v0].x;
+    if (apNormals) {
+        const float* p1 = &apNormals[v1].x;
+        const float* p0 = &apNormals[v0].x;
         for (uint32_t i = 0; i < 3; ++i, ++p0, ++p1) {
             float aa = *p0;
             float bb = *p1;
@@ -1216,9 +1216,9 @@ int NiGeometryData_VertexCompare(void* self, uint16_t v0, uint16_t v1,
             if (aa > bb) return 1;
         }
     }
-    if (a2) {
-        const float* p1 = &a2[v1].r;
-        const float* p0 = &a2[v0].r;
+    if (apColors) {
+        const float* p1 = &apColors[v1].r;
+        const float* p0 = &apColors[v0].r;
         for (uint32_t i = 0; i < 4; ++i, ++p0, ++p1) {
             float aa = *p0;
             float bb = *p1;
@@ -1226,9 +1226,9 @@ int NiGeometryData_VertexCompare(void* self, uint16_t v0, uint16_t v1,
             if (aa > bb) return 1;
         }
     }
-    if (a3) {
-        const float* p1 = &a3[v1].x;
-        const float* p0 = &a3[v0].x;
+    if (apTextures) {
+        const float* p1 = &apTextures[v1].x;
+        const float* p0 = &apTextures[v0].x;
         for (uint32_t i = 0; i < 2; ++i, ++p0, ++p1) {
             float aa = *p0;
             float bb = *p1;
@@ -2106,10 +2106,10 @@ public:
     uint64_t bytesWritten;
 };
 
-void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t argument2, uint32_t argument3)
+void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t pkValues, uint32_t uiNumValues)
 {
     NiBinaryStream* stream = *(NiBinaryStream**)(argument1 + 0x3a0);
-    uint64_t written = stream->Write(argument2, (uint64_t)(argument3 * 8));
+    uint64_t written = stream->Write(pkValues, (uint64_t)(uiNumValues * 8));
     stream->bytesWritten = stream->bytesWritten + written;
 }
 }   // namespace ns_NiPoint2_SaveBinary_uint
@@ -2118,13 +2118,13 @@ void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t argument2, uint32_t ar
 namespace ns_NiPoint3_SaveBinary_uint {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
-void NiPoint3_SaveBinary_uint(int64_t argument1,uint64_t argument2,uint32_t argument3)
+void NiPoint3_SaveBinary_uint(int64_t stream,uint64_t pkValues,uint32_t uiNumValues)
 {
   int64_t *value1;
   uint64_t value2;
 
-  value1 = *(int64_t **)(argument1 + 0x3a0);
-  value2 = ((Callback3R)(*(uint64_t *)(*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(argument3 * 0xc));
+  value1 = *(int64_t **)(stream + 0x3a0);
+  value2 = ((Callback3R)(*(uint64_t *)(*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(pkValues), (uint64_t)(uiNumValues * 0xc));
   value1[1] = value1[1] + value2;
   return;
 }

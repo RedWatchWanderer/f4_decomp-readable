@@ -264,8 +264,8 @@ void BSLookIKNote_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	BSAnimNote_CopyMembers();
 	apArg1->u18 = apThis->u18;
-	unsigned int v0 = apThis->u1c;
-	apArg1->u1c = v0;
+	unsigned int u1c2 = apThis->u1c;
+	apArg1->u1c = u1c2;
 }
 }   // namespace ns_BSLookIKNote_CopyMembers
 

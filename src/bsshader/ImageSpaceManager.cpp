@@ -21,6 +21,8 @@
 #include "NiPoint2.h"
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
+#include "fields/BSImagespaceShaderRadialBlurHigh.h"
+#include "fields/BSImagespaceShaderRadialBlurMedium.h"
 
 // @f4 0x1427d9950
 namespace ns_ImageSpaceManager_ctor {
@@ -435,9 +437,9 @@ void ResetOwner::ImageSpaceManager_ReloadShaders() {
 namespace ns_ImageSpaceManager_RenderEndOfFrameEffects {
 uint64_t ImageSpaceManager_RenderEffectRange(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t ImageSpaceManager_RenderEndOfFrameEffects(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t ImageSpaceManager_RenderEndOfFrameEffects(uint64_t self, uint64_t aiSourceTarget, uint64_t aiDestTarget)
 {
-    const uint64_t callResult1 = ImageSpaceManager_RenderEffectRange(arg1, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x15), static_cast<uint32_t>(arg2), static_cast<uint32_t>(arg3));
+    const uint64_t callResult1 = ImageSpaceManager_RenderEffectRange(self, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x15), static_cast<uint32_t>(aiSourceTarget), static_cast<uint32_t>(aiDestTarget));
     return callResult1;
 }
 }   // namespace ns_ImageSpaceManager_RenderEndOfFrameEffects
@@ -710,25 +712,25 @@ uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 
 extern unsigned char ImageSpaceManager_kBaseDataLock[];
 
-uint64_t ImageSpaceManager_ResetToBaseData(uint64_t arg1)
+uint64_t ImageSpaceManager_ResetToBaseData(uint64_t self)
 {
     BSReadWriteLock_LockForRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
-    ImageSpaceData_ClearModData(arg1 + 0x80);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+    ImageSpaceData_ClearModData(self + 0x80);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x68);
     if (value3 != 0) {
-        const uint64_t callResult3 = ImageSpaceData_SetBaseData(arg1 + 0x80, value3);
-        const uint64_t callResult4 = ImageSpaceData_ClearModData(arg1 + 0x80);
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x1a8);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x124) = value6;
-        *reinterpret_cast<uint8_t*>(arg1 + 0x1b6) = 0;
+        const uint64_t callResult3 = ImageSpaceData_SetBaseData(self + 0x80, value3);
+        const uint64_t callResult4 = ImageSpaceData_ClearModData(self + 0x80);
+        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x1a8);
+        *reinterpret_cast<uint32_t*>(self + 0x124) = value6;
+        *reinterpret_cast<uint8_t*>(self + 0x1b6) = 0;
         return BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
-    const uint64_t callResult3 = ImageSpaceData_SetBaseData(arg1 + 0x80, value4);
-    const uint64_t callResult4 = ImageSpaceData_ClearModData(arg1 + 0x80);
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x1a8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x124) = value7;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1b6) = 0;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t callResult3 = ImageSpaceData_SetBaseData(self + 0x80, value4);
+    const uint64_t callResult4 = ImageSpaceData_ClearModData(self + 0x80);
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x1a8);
+    *reinterpret_cast<uint32_t*>(self + 0x124) = value7;
+    *reinterpret_cast<uint8_t*>(self + 0x1b6) = 0;
     return BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
 }
 }   // namespace ns_ImageSpaceManager_ResetToBaseData
@@ -2025,14 +2027,14 @@ public:
 extern uint32_t ImageSpaceManager_iLastEffect;
 extern uint32_t ImageSpaceManager_iActiveEffectsCount;
 
-void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t arg1)
+void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t self)
 {
     ImageSpaceManager_iLastEffect = 0xffffffffu;
     ImageSpaceManager_iActiveEffectsCount = 0;
     uint32_t loopValue1 = 0;
     uint64_t loopValue2 = static_cast<uint64_t>(0);
     for (;;) {
-        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+        const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         const uint64_t value521 = *reinterpret_cast<const uint64_t*>(loopValue2 + value481);
         if (!(value521 == 0)) {
             const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value521);
@@ -11579,16 +11581,16 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     *(__int64*)((char*)obj + 0x10) = (__int64)BSImagespaceShaderRadialBlurHigh_vftable_BSReloadShaderI;
     *(__int64*)((char*)obj + 0x118) = (__int64)BSImagespaceShaderRadialBlurHigh_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(value, 2);
-    unsigned int value2 = *(int*)((char*)obj + 0x208);
+    unsigned int pixelConstantNamesA_iSize = *(int *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->PixelConstantNamesA_iSize;
     __int64 ptr = obj + 504;
-    unsigned int value3 = value2 + 2;
-    *(__int64*)((char*)obj + 0x1c8) = (__int64)str_BSImagespaceShaderRadialBlurHigh;
-    *(__int64*)((char*)obj + 0x1d0) = (__int64)str_ISRadialBlur;
-    unsigned int value4 = *(int*)((char*)obj + 0x200);
+    unsigned int value3 = pixelConstantNamesA_iSize + 2;
+    *(__int64 *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->pTechniqueName = (__int64)str_BSImagespaceShaderRadialBlurHigh;
+    *(__int64 *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->pFXFilename = (__int64)str_ISRadialBlur;
+    unsigned int pixelConstantNamesA_iAllocSize = *(int *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->PixelConstantNamesA_iAllocSize;
     unsigned int value5 = *(int*)((char*)ptr + 8);
     __int64 value6 = (__int64)&locals;
     __int64 value7 = ptr + 16;
-    unsigned int value8 = value4 > value3 ? value4 : value3;
+    unsigned int value8 = pixelConstantNamesA_iAllocSize > value3 ? pixelConstantNamesA_iAllocSize : value3;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
     BSTArrayBase_SetAllocSize(value7, value6, value5, value8, 8);
@@ -11597,9 +11599,9 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     __int64 value11 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int value12 = BSTArrayBase_AddUninitialized(value11, value10, value9, 8);
-    if (value12 != -1) {
-        ptr2 = *(__int64*)ptr + ((__int64)value12 << 3);
+    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(value11, value10, value9, 8);
+    if (addUninitialized != -1) {
+        ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
             *(__int64*)ptr2 = (__int64)str_Params;
         }
@@ -11609,9 +11611,9 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     __int64 value15 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int value16 = BSTArrayBase_AddUninitialized(value15, value14, value13, 8);
-    if (value16 != -1) {
-        ptr3 = *(__int64*)ptr + ((__int64)value16 << 3);
+    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(value15, value14, value13, 8);
+    if (addUninitialized2 != -1) {
+        ptr3 = *(__int64*)ptr + ((__int64)addUninitialized2 << 3);
         if (ptr3 != 0) {
             *(__int64*)ptr3 = (__int64)str_Center;
         }
@@ -11622,9 +11624,9 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     __int64 value19 = ptr4 + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr4;
-    unsigned int value20 = BSTArrayBase_AddUninitialized(value19, value17, value18, 8);
-    if (value20 != -1) {
-        ptr5 = *(__int64*)ptr4 + ((__int64)value20 << 3);
+    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(value19, value17, value18, 8);
+    if (addUninitialized3 != -1) {
+        ptr5 = *(__int64*)ptr4 + ((__int64)addUninitialized3 << 3);
         if (ptr5 != 0) {
             *(__int64*)ptr5 = (__int64)str_Image;
         }
@@ -11667,16 +11669,16 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     *(__int64*)((char*)obj + 0x10) = (__int64)BSImagespaceShaderRadialBlurMedium_vftable_BSReloadShaderI;
     *(__int64*)((char*)obj + 0x118) = (__int64)BSImagespaceShaderRadialBlurMedium_vftable;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(value, 2);
-    unsigned int value2 = *(int*)((char*)obj + 0x208);
+    unsigned int pixelConstantNamesA_iSize = *(int *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->PixelConstantNamesA_iSize;
     __int64 ptr = obj + 504;
-    unsigned int value3 = value2 + 2;
-    *(__int64*)((char*)obj + 0x1c8) = (__int64)str_BSImagespaceShaderRadialBlurMedium;
-    *(__int64*)((char*)obj + 0x1d0) = (__int64)str_ISRadialBlur;
-    unsigned int value4 = *(int*)((char*)obj + 0x200);
+    unsigned int value3 = pixelConstantNamesA_iSize + 2;
+    *(__int64 *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->pTechniqueName = (__int64)str_BSImagespaceShaderRadialBlurMedium;
+    *(__int64 *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->pFXFilename = (__int64)str_ISRadialBlur;
+    unsigned int pixelConstantNamesA_iAllocSize = *(int *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->PixelConstantNamesA_iAllocSize;
     unsigned int value5 = *(int*)((char*)ptr + 8);
     __int64 value6 = (__int64)&locals;
     __int64 value7 = ptr + 16;
-    unsigned int value8 = value4 > value3 ? value4 : value3;
+    unsigned int value8 = pixelConstantNamesA_iAllocSize > value3 ? pixelConstantNamesA_iAllocSize : value3;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
     BSTArrayBase_SetAllocSize(value7, value6, value5, value8, 8);
@@ -11685,9 +11687,9 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     __int64 value11 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int value12 = BSTArrayBase_AddUninitialized(value11, value10, value9, 8);
-    if (value12 != -1) {
-        ptr2 = *(__int64*)ptr + ((__int64)value12 << 3);
+    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(value11, value10, value9, 8);
+    if (addUninitialized != -1) {
+        ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
             *(__int64*)ptr2 = (__int64)str_Params;
         }
@@ -11697,9 +11699,9 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     __int64 value15 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int value16 = BSTArrayBase_AddUninitialized(value15, value14, value13, 8);
-    if (value16 != -1) {
-        ptr3 = *(__int64*)ptr + ((__int64)value16 << 3);
+    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(value15, value14, value13, 8);
+    if (addUninitialized2 != -1) {
+        ptr3 = *(__int64*)ptr + ((__int64)addUninitialized2 << 3);
         if (ptr3 != 0) {
             *(__int64*)ptr3 = (__int64)str_Center;
         }
@@ -11710,9 +11712,9 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     __int64 value19 = ptr4 + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr4;
-    unsigned int value20 = BSTArrayBase_AddUninitialized(value19, value17, value18, 8);
-    if (value20 != -1) {
-        ptr5 = *(__int64*)ptr4 + ((__int64)value20 << 3);
+    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(value19, value17, value18, 8);
+    if (addUninitialized3 != -1) {
+        ptr5 = *(__int64*)ptr4 + ((__int64)addUninitialized3 << 3);
         if (ptr5 != 0) {
             *(__int64*)ptr5 = (__int64)str_Image;
         }
@@ -18450,15 +18452,15 @@ void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTarge
 void BSBatchRenderer_EndPass();
 void BSShader_EndTechnique(uint8_t*);
 
-void BSImagespaceShaderCopy_CopyRenderTarget(uint8_t* self, int32_t a1, int32_t a2)
+void BSImagespaceShaderCopy_CopyRenderTarget(uint8_t* self, int32_t aDest, int32_t aSrc)
 {
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, a1, 3);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, 0, aDest, 3);
     BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(BSGraphics_gRenderTargetManager);
     BSBatchRenderer_BeginPass(0, self);
-    BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(BSGraphics_gRenderTargetManager, 0, a2, false);
+    BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(BSGraphics_gRenderTargetManager, 0, aSrc, false);
     BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(BSGraphics_gRenderer, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)ImageSpaceManager_pInstance + 0x28) + 0x148), 0, *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)ImageSpaceManager_pInstance + 0x28) + 0x160));
     if ((*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0)) {
         v0 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
@@ -18536,16 +18538,16 @@ public:
 
 extern __declspec(thread) uint64_t BSGraphics_pContext;
 
-void BSGraphics_Renderer_FlushConstantGroup(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSGraphics_Renderer_FlushConstantGroup(uint64_t self, uint64_t apConstantGroup1, uint64_t apConstantGroup2)
 {
     BSGraphics_CheckCurrentThread();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(apConstantGroup1);
     if (!(value261 == 0)) {
         const uint64_t value611 = BSGraphics_pContext;
         const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value611);
         reinterpret_cast<DispatchInterface_44*>(value611)->Invoke(value261, 0);
     }
-    const uint64_t value711 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value711 = *reinterpret_cast<const uint64_t*>(apConstantGroup2);
     if (!(value711 == 0)) {
         const uint64_t value951 = BSGraphics_pContext;
         const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value951);

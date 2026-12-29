@@ -53,10 +53,10 @@ struct Arg1
 
 Arg1* Umbra_ImpTome_getCellStarts(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->u88;
+	unsigned int u882 = apThis->u88;
 	apArg1->p0 = apThis;
 	apArg1->uc = 4;
-	apArg1->u8 = v0;
+	apArg1->u8 = u882;
 	apArg1->u10 = apThis->u90 + 1;
 	return apArg1;
 }
@@ -225,10 +225,10 @@ struct Arg1
 
 Arg1* Umbra_ImpTome_getMatchingData(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->ua4;
+	unsigned int ua42 = apThis->ua4;
 	apArg1->p0 = apThis;
 	apArg1->uc = 0x10;
-	apArg1->u8 = v0;
+	apArg1->u8 = ua42;
 	apArg1->u10 = apThis->u8c;
 	return apArg1;
 }
@@ -256,10 +256,10 @@ struct Arg1
 
 Arg1* Umbra_ImpTome_getMatchingTrees(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->ua8;
+	unsigned int ua82 = apThis->ua8;
 	apArg1->p0 = apThis;
 	apArg1->uc = 0x14;
-	apArg1->u8 = v0;
+	apArg1->u8 = ua82;
 	apArg1->u10 = apThis->uac;
 	return apArg1;
 }
@@ -445,10 +445,10 @@ struct Arg1
 
 Arg1* Umbra_ImpTome_getObjectLists(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->u58;
+	unsigned int u582 = apThis->u58;
 	apArg1->p0 = apThis;
 	apArg1->uc = 4;
-	apArg1->u8 = v0;
+	apArg1->u8 = u582;
 	apArg1->u10 = (int)(((((apThis->u54 >> 5) & 0x1f) + (apThis->u54 & 0x1f)) * apThis->u5c) + 0x1f) >> 5;
 	return apArg1;
 }
@@ -958,10 +958,10 @@ struct Arg1
 
 Arg1* Umbra_ImpTome_getTilePaths(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->u98;
+	unsigned int u982 = apThis->u98;
 	apArg1->p0 = apThis;
 	apArg1->uc = 4;
-	apArg1->u8 = v0;
+	apArg1->u8 = u982;
 	apArg1->u10 = (int)((apThis->u94 * apThis->u90) + 0x1f) >> 5;
 	return apArg1;
 }

@@ -18,6 +18,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "Actor.h"
 #include "BSFixedString.h"
+#include "fields/ActiveEffect.h"
 
 // @f4 0x141384750
 namespace ns_BGSActiveEffectBindings_lambda_3917b636_operator_call {
@@ -86,7 +87,7 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 
 Payload* GameScript_mem_ActiveMagicEffect_GetCasterActor(void* unused, void* unused2, uint8_t* source)
 {
-    uint32_t key = *(uint32_t*)(source + 0x38);
+    uint32_t key = ((fields::ActiveEffect *)source)->hCaster_iBits;
     Payload* payload = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&key, &payload);
 

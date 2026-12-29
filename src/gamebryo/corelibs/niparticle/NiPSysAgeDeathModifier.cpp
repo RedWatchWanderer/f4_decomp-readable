@@ -86,8 +86,8 @@ void NiPSysModifier_CopyMembers();
 void NiPSysAgeDeathModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	unsigned char v0 = apThis->u30;
-	apArg1->u30 = (unsigned char)v0;
+	unsigned char u302 = apThis->u30;
+	apArg1->u30 = (unsigned char)u302;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_CopyMembers
 
@@ -337,19 +337,19 @@ void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
 uint64_t *
-NiPSysAgeDeathModifier_ctor_char(uint64_t *argument1,uint64_t argument2,uint8_t argument3,uint64_t argument4)
+NiPSysAgeDeathModifier_ctor_char(uint64_t *self,uint64_t pcName,uint8_t bSpawnOnDeath,uint64_t pkSpawnModifier)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
   value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(0));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(0));
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  *(uint8_t *)(argument1 + 6) = argument3;
-  *argument1 = (uint64_t)NiPSysAgeDeathModifier_vftable;
-  argument1[7] = argument4;
-  return argument1;
+  *(uint8_t *)(self + 6) = bSpawnOnDeath;
+  *self = (uint64_t)NiPSysAgeDeathModifier_vftable;
+  self[7] = pkSpawnModifier;
+  return self;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_ctor_char
 

@@ -117,24 +117,24 @@ bool NVGodrays_IsEnabled()
 namespace ns_NVGodrays_GetBufferProperties {
 extern uint64_t NVGodrays_quality_settings;
 
-void NVGodrays_GetBufferProperties(uint64_t arg1, uint64_t arg2)
+void NVGodrays_GetBufferProperties(uint64_t out_downsampleSteps, uint64_t out_msaaSamples)
 {
-    if (!(arg1 == 0)) {
+    if (!(out_downsampleSteps == 0)) {
         const uint64_t value1 = NVGodrays_quality_settings;
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1);
-        *reinterpret_cast<uint32_t*>(arg1) = value2;
-        if (!(arg2 == 0)) {
+        *reinterpret_cast<uint32_t*>(out_downsampleSteps) = value2;
+        if (!(out_msaaSamples == 0)) {
             const uint64_t value4 = NVGodrays_quality_settings;
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + 0x4);
-            *reinterpret_cast<uint32_t*>(arg2) = value5;
+            *reinterpret_cast<uint32_t*>(out_msaaSamples) = value5;
             return;
         }
         return;
     }
-    if (!(arg2 == 0)) {
+    if (!(out_msaaSamples == 0)) {
         const uint64_t value1 = NVGodrays_quality_settings;
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x4);
-        *reinterpret_cast<uint32_t*>(arg2) = value2;
+        *reinterpret_cast<uint32_t*>(out_msaaSamples) = value2;
         return;
     }
     return;

@@ -160,50 +160,50 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void MovementManager_dtor(Object* apThis)
 {
-	Type1_30* v0 = apThis->p30;
-	if (v0)
+	Type1_30* p302 = apThis->p30;
+	if (p302)
 	{
-	if (!_InterlockedDecrement(&v0->u0))
+	if (!_InterlockedDecrement(&p302->u0))
 	{
-	BSPathingSolution_dtor(v0);
+	BSPathingSolution_dtor(p302);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p302, false);
 	}
 	}
-	Type2_28* v1 = apThis->p28;
-	if (v1)
+	Type2_28* p282 = apThis->p28;
+	if (p282)
 	{
-	unsigned int r3 = v1->V3();
+	unsigned int r3 = p282->V3();
 	if (!(unsigned int)r3)
 	{
-	v1->V0(1);
+	p282->V0(1);
 	}
 	}
-	Type3_20* v2 = apThis->p20;
-	if (v2)
+	Type3_20* p202 = apThis->p20;
+	if (p202)
 	{
-	if (!_InterlockedDecrement(&v2->u8))
+	if (!_InterlockedDecrement(&p202->u8))
 	{
-	v2->V0(1);
+	p202->V0(1);
 	}
 	}
-	Type4_18* v3 = apThis->p18;
-	if (v3)
+	Type4_18* p182 = apThis->p18;
+	if (p182)
 	{
-	if (!_InterlockedDecrement(&v3->u8))
+	if (!_InterlockedDecrement(&p182->u8))
 	{
-	v3->V0(1);
+	p182->V0(1);
 	}
 	}
-	Type5_10* v4 = apThis->p10;
-	if (v4)
+	Type5_10* p102 = apThis->p10;
+	if (p102)
 	{
-	if (!_InterlockedDecrement(&v4->u8))
+	if (!_InterlockedDecrement(&p102->u8))
 	{
-	v4->V0(1);
+	p102->V0(1);
 	}
 	}
 	Type6_8* v5 = apThis->p8;

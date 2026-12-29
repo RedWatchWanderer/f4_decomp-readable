@@ -159,12 +159,8 @@ TESObjectREFR::TESObjectREFR()
 {
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(this);
   cFormType = 0x40;
-#ifdef __clang__
     // The reduced class declaration omits virtual slots before InitializeData.
     TESObjectREFR::InitializeData();
-#else
-  InitializeData();
-#endif
   data.pObjectReference = 0;
 }
 }   // namespace ns_TESObjectREFR_ctor
@@ -309,12 +305,8 @@ TESObjectREFR::TESObjectREFR(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntru
 {
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(this);
   cFormType = 0x40;
-#ifdef __clang__
     // The reduced class declaration omits virtual slots before InitializeData.
     TESObjectREFR::InitializeData();
-#else
-  InitializeData();
-#endif
   data.pObjectReference = 0;
 }
 }   // namespace ns_TESObjectREFR_ctor_BSTSmartPointer

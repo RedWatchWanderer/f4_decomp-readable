@@ -44,8 +44,8 @@ void NiPSysFieldModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u3c = apThis->u3c;
 	apArg1->u40 = (unsigned char)apThis->u40;
 	apArg1->u44 = apThis->u44;
-	unsigned int v0 = apThis->u48;
-	apArg1->u48 = v0;
+	unsigned int u482 = apThis->u48;
+	apArg1->u48 = u482;
 }
 }   // namespace ns_NiPSysFieldModifier_CopyMembers
 
@@ -124,10 +124,10 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 
 void NiPSysFieldModifier_LinkObject(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = NiPSysModifier_LinkObject();
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = NiStream_GetObjectFromLinkID(auiArg1);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
+	unsigned __int64 v0 = linkObject;
+	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(auiArg1);
+	unsigned __int64 v1 = objectFromLinkID;
 	apThis->u30 = v1;
 }
 }   // namespace ns_NiPSysFieldModifier_LinkObject

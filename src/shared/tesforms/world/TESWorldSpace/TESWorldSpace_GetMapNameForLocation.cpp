@@ -44,10 +44,10 @@ public:
 class TESRegionDataManager {
 public:
     virtual ~TESRegionDataManager();
-    virtual void GetLastLoadedRegion();
-    virtual void ConstructRegionData();
-    virtual void IsRegionDataObjects();
-    virtual void IsRegionDataWeather();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
     virtual TESRegionDataMap* GetAsMap(TESRegionData* apData);
 };
 

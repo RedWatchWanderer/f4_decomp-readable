@@ -150,15 +150,15 @@ uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer(uint64_t
 
 extern uint64_t BSDynamicObjectQueryManager_pUmbraOcclusionBuffer;
 
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(uint64_t aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aDynamicObjectsA + 0xc);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aDynamicObjectsA + 0x10);
     if (value1 == value2) {
         return static_cast<uint64_t>(value1);
     }
-    BSDynamicObjectQueryManager_pUmbraOcclusionBuffer = arg3;
-    const uint64_t callResult1 = BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer(arg1, arg2, arg3, arg4, arg5, arg6);
+    BSDynamicObjectQueryManager_pUmbraOcclusionBuffer = apUmbraObject;
+    const uint64_t callResult1 = BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer(aDynamicObjectsA, apCamera, apUmbraObject, aUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
     BSDynamicObjectQueryManager_pUmbraOcclusionBuffer = 0;
     return callResult1;
 }
@@ -170,15 +170,15 @@ uint64_t BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt(uint64_t
 
 extern uint64_t BSDynamicObjectQueryManager_pUmbraShadowCullerExt;
 
-uint64_t BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+uint64_t BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(uint64_t aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aDynamicObjectsA + 0xc);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aDynamicObjectsA + 0x10);
     if (value1 == value2) {
         return static_cast<uint64_t>(value1);
     }
-    BSDynamicObjectQueryManager_pUmbraShadowCullerExt = arg3;
-    const uint64_t callResult1 = BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt(arg1, arg2, arg3, arg4, arg5, arg6);
+    BSDynamicObjectQueryManager_pUmbraShadowCullerExt = apUmbraObject;
+    const uint64_t callResult1 = BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt(aDynamicObjectsA, apCamera, apUmbraObject, aUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
     BSDynamicObjectQueryManager_pUmbraShadowCullerExt = 0;
     return callResult1;
 }
@@ -190,13 +190,13 @@ uint64_t BSTObjectArena_Reserve_AddFadeNodeToLightTask(uint64_t);
 
 extern __declspec(thread) uint64_t BSDynamicObjectQueryManager_pJobDataTLS;
 
-uint64_t BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t arg1, uint64_t arg2)
+uint64_t BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t apLight, uint64_t apFadeNode)
 {
     const uint64_t value411 = BSDynamicObjectQueryManager_pJobDataTLS;
     const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(value411);
     if (!(callResult451 == 0)) {
-        *reinterpret_cast<uint64_t*>(callResult451) = arg1;
-        *reinterpret_cast<uint64_t*>(callResult451 + 0x8) = arg2;
+        *reinterpret_cast<uint64_t*>(callResult451) = apLight;
+        *reinterpret_cast<uint64_t*>(callResult451 + 0x8) = apFadeNode;
     }
     return callResult451;
 }

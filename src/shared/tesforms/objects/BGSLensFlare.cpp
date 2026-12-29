@@ -239,12 +239,12 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSLensFlare_155_vftable[];
 
-uint64_t ConcreteFormFactory_BGSLensFlare_155_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t ConcreteFormFactory_BGSLensFlare_155_ctor(uint64_t self, uint64_t apName)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSLensFlare_155_vftable);
-    IFormFactory_RegisterFormFactory(0x9b, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apName;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSLensFlare_155_vftable);
+    IFormFactory_RegisterFormFactory(0x9b, self);
+    return self;
 }
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_ctor
 

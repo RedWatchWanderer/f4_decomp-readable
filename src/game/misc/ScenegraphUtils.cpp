@@ -193,14 +193,14 @@ void NiTransform_MakeIdentity(char*);
 void ScenegraphUtils_AccumulateTransformToChildRec(char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScenegraphUtils_AccumulateTransformToChild(char* arg0, char* arg1, char* arg2)
+void ScenegraphUtils_AccumulateTransformToChild(char* apParentObject, char* apChildObject, char* arTransf)
 {
-    NiTransform_MakeIdentity(arg2);
-    if (arg0 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x6C));
-        *reinterpret_cast<uint32_t*>((arg2 + 0x3C)) = value2;
+    NiTransform_MakeIdentity(arTransf);
+    if (apParentObject != 0) {
+        uint32_t value2 = *reinterpret_cast<uint32_t*>((apParentObject + 0x6C));
+        *reinterpret_cast<uint32_t*>((arTransf + 0x3C)) = value2;
     }
-    ScenegraphUtils_AccumulateTransformToChildRec(arg0, arg1, arg2);
+    ScenegraphUtils_AccumulateTransformToChildRec(apParentObject, apChildObject, arTransf);
 }
 }   // namespace ns_ScenegraphUtils_AccumulateTransformToChild
 

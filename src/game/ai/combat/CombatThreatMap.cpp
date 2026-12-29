@@ -512,8 +512,8 @@ void CombatThreat_CalculateLocationData(Object* apThis, Arg1* apArg1)
 	apThis->u20 = apArg1->ud8;
 	apThis->u24 = apArg1->uc0;
 	apThis->u28 = apArg1->uc4;
-	unsigned int v0 = apArg1->uc8;
-	apThis->u2c = v0;
+	unsigned int uc82 = apArg1->uc8;
+	apThis->u2c = uc82;
 }
 }   // namespace ns_CombatThreat_CalculateLocationData
 
@@ -895,28 +895,28 @@ bool Cond_2(uint8_t c3)
     return !('\0' == c3);
 }
 
-void CombatThreatProjectile_CalculateCachedLinearVelocity(int64_t a1, int64_t *a2)
+void CombatThreatProjectile_CalculateCachedLinearVelocity(int64_t self, int64_t *apThreat)
 {
     {
       __declspec(align(16)) int64_t * a3;
 
-    int32_t l2;
+    int32_t interlockedExchangeAdd;
     {
       uint8_t c3;
       unsigned int h10 [2];
       int64_t *pl4;
 
-      Help_2(pl4, a2, c3);
+      Help_2(pl4, apThreat, c3);
       if (!(c3 == '\0')) {
         h10[0] = (unsigned int)pl4[0x35];
         (&a3)[0] = (int64_t *)0x0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h10,(&a3));
         pl4 = (int64_t*)((&a3)[0]);
         if ((&a3)[0] != (int64_t *)0x0) {
-          Help_1(a3, a1);
+          Help_1(a3, self);
           int64_t *sub90 = (int64_t *)(4 + pl4);
-          l2 = _InterlockedExchangeAdd((long *)(sub90 + 1), -1);
-          if (((int)l2 - 1U & 0x3ff) == 0) {
+          interlockedExchangeAdd = _InterlockedExchangeAdd((long *)(sub90 + 1), -1);
+          if (((int)interlockedExchangeAdd - 1U & 0x3ff) == 0) {
 
 
             (**(code_t **)(*sub90 + 8u))(sub90);
@@ -924,7 +924,7 @@ void CombatThreatProjectile_CalculateCachedLinearVelocity(int64_t a1, int64_t *a
           }
         }
       } else {
-        (**(code_t **)(*pl4 + 0x560))(pl4,a1 + 0x5c);
+        (**(code_t **)(*pl4 + 0x560))(pl4,self + 0x5c);
       }
     }
     }
@@ -1173,10 +1173,10 @@ unsigned __int64 BSTScatterTableBase_dtor_CombatThreat(void*);
 
 void CombatThreatMap_dtor(Object* apThis)
 {
-	unsigned __int64 r0 = CombatThreatMap_RemoveAllThreats();
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSTScatterTableBase_dtor_CombatThreat(&apThis->k10);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 removeAllThreats = CombatThreatMap_RemoveAllThreats();
+	unsigned __int64 v0 = removeAllThreats;
+	unsigned __int64 k102 = BSTScatterTableBase_dtor_CombatThreat(&apThis->k10);
+	unsigned __int64 v1 = k102;
 	BSTSingletonSDMBase_pinstanceS_CombatThreatMap = 0;
 }
 }   // namespace ns_CombatThreatMap_dtor
@@ -1447,7 +1447,7 @@ void CombatThreatMap_AddThreat_Actor(void* manager, void* actor, Controller* con
             target = 0;
     }
 
-    float value10 = CombatFormulas_CalcWeaponDamage(actor, target, real_3f800000, radius);
+    float calcWeaponDamage = CombatFormulas_CalcWeaponDamage(actor, target, real_3f800000, radius);
     float value20 = Actor_GetAttackReach(actor, controller) + Actor_GetForwardLength(actor);
     float half = fCombatThreatMeleeExpireTime_uValue_str;
     float value28 = context->unk00->unk30;
@@ -1465,11 +1465,11 @@ void CombatThreatMap_AddThreat_Actor(void* manager, void* actor, Controller* con
         typeId = CombatThreatMelee_GetClassType_uiclassType;
     }
 
-    float value24 = Actor_GetHeight(actor);
+    float height = Actor_GetHeight(actor);
 
     ThreatInfo info;
     float zero = 0.0f;
-    info.value10 = value10;
+    info.value10 = calcWeaponDamage;
     info.value18 = half;
     info.value1c = half;
     info.value20 = value20;
@@ -1478,7 +1478,7 @@ void CombatThreatMap_AddThreat_Actor(void* manager, void* actor, Controller* con
     info.actor = actor;
     reinterpret_cast<uint64_t&>(info.value2c) = 0x3f800000;
     info.value14 = zero;
-    info.value24 = value24;
+    info.value24 = height;
 
     CombatThreatMap_AddThreat_CombatThreatData(manager, &info);
 }
@@ -2262,11 +2262,11 @@ struct LocalRecord
 
 // Builds a temporary list, queries the scene, and releases the list.
 // src: reasoned name
-float CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(void* a1, void* a2, void* a3, float a4, float a5, void* a6)
+float CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(void* self, void* apActor, void* arLocation, float afStartTime, float afEndTime, void* apIgnoreThreat)
 {
     LocalRecord record;
     ArrayInit(&record.m_list);
-    float result = CombatThreatMap_FindThreats_NiPoint3(a1, a2, a3, a4, a5, &record.m_list, a6);
+    float result = CombatThreatMap_FindThreats_NiPoint3(self, apActor, arLocation, afStartTime, afEndTime, &record.m_list, apIgnoreThreat);
     ArrayFini(&record.m_list);
     return result;
 }
@@ -2315,7 +2315,7 @@ struct CombatThreat
 };
 
 // src: PC_PDB_2019 0x1410a8ea0
-float CombatThreatMap_CalculateThreatScore_CombatMathUtilities(CombatThreatMap* self, Actor* actor, const Shape& shape, float a3, float a4, const CombatThreat* threat)
+float CombatThreatMap_CalculateThreatScore_CombatMathUtilities(CombatThreatMap* self, Actor* actor, const Shape& shape, float afStartTime, float afEndTime, const CombatThreat* threat)
 {
     Wrapper w;
     ScrapArray* threats = &w.threats;
@@ -2324,7 +2324,7 @@ float CombatThreatMap_CalculateThreatScore_CombatMathUtilities(CombatThreatMap* 
     threats->p2 = 0;
     BSTArrayBase_ctor(&threats->base);
 
-    float score = self->FindThreats(actor, shape, a3, a4, *threats, threat);
+    float score = self->FindThreats(actor, shape, afStartTime, afEndTime, *threats, threat);
 
     CombatThreat** p = threats->data;
     if (p) {
@@ -2923,16 +2923,16 @@ extern float fCombatThreatExplosionMinimumDamage_uValue_str;
 extern float real_bf800000;
 extern float fCombatThreatExplosionMinimumRadius_uValue_str;
 
-float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t arg1, uint64_t arg2)
+float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t self, uint64_t apExplosion)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg2 + 0x120);
+    const float value1 = *reinterpret_cast<const float*>(apExplosion + 0x120);
     const float value2 = fCombatThreatExplosionMinimumDamage_uValue_str;
     if (!(value1 > value2)) {
         const float value3 = real_bf800000;
         return value3;
     }
-    const float value3 = *reinterpret_cast<const float*>(arg2 + 0x128);
-    const float value4 = *reinterpret_cast<const float*>(arg2 + 0x124);
+    const float value3 = *reinterpret_cast<const float*>(apExplosion + 0x128);
+    const float value4 = *reinterpret_cast<const float*>(apExplosion + 0x124);
     const float callResult1 = CombatFormulas_CalcExplosionDamageDistance(value4, value3, value1, value2);
     const float value6 = fCombatThreatExplosionMinimumRadius_uValue_str;
     if (callResult1 > value6) {
@@ -3850,10 +3850,10 @@ Rec* CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule_CombatThreatMap(Re
 
 // @f4 0x1410aa370
 namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap {
-uint64_t CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap(uint64_t arg1, uint64_t arg2)
+uint64_t CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap(uint64_t self, uint64_t arShape)
 {
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(arg1), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x48) + 0x58)), reinterpret_cast<const void*>(arg2), static_cast<size_t>(0x48)));
-    return arg1;
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(self), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x48) + 0x58)), reinterpret_cast<const void*>(arShape), static_cast<size_t>(0x48)));
+    return self;
 }
 }   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap
 
@@ -5323,12 +5323,12 @@ namespace ns_SortedInsert_CombatThreat {
 extern "C" int32_t FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(void* self, void* param_rdx, void* param_r8, void** out);
 extern "C" void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(void* self, uint32_t index, void* value);
 
-extern "C" int32_t SortedInsert_CombatThreat(void* self, void* param_rdx, void* param_r8)
+extern "C" int32_t SortedInsert_CombatThreat(void* self, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(self, param_rdx, param_r8, &local);
+    int32_t index = FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(self, arValue, arFunctor, &local);
     if (index != -1) {
-        BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(self, (uint32_t)index, param_rdx);
+        BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(self, (uint32_t)index, arValue);
     }
     return index;
 }
@@ -8173,18 +8173,18 @@ uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_CombatThreat(char* arg0, uint32_t arg1)
+uint32_t BSTArray_InsertUninitialized_CombatThreat(char* self, uint32_t aiIndex)
 {
     struct Local30 {
         char* f0;
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x8);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x8);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_CombatThreat

@@ -591,7 +591,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add(void* pThis, void* a2) {
+uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add(void* pThis, void* amValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
@@ -599,8 +599,8 @@ uint32_t __fastcall BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_Add
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     uint8_t* elem = *reinterpret_cast<uint8_t**>(pThis) + static_cast<uint64_t>(idx) * 0x10;
     if (elem) {
-        BSFixedString_ctor_2(elem, a2);
-        *reinterpret_cast<uint64_t*>(elem + 8) = *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(a2) + 8);
+        BSFixedString_ctor_2(elem, amValue);
+        *reinterpret_cast<uint64_t*>(elem + 8) = *reinterpret_cast<uint64_t*>(static_cast<uint8_t*>(amValue) + 8);
     }
     return idx;
 }

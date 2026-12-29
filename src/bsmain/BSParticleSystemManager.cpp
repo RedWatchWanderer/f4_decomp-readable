@@ -21,6 +21,8 @@
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/ReadWriteLock.h"
+#include "fields/BSParticleSystemManager.h"
+#include "fields/NiParticleSystem.h"
 
 // @f4 0x141cd5910
 namespace ns_BSParticleSystemManager_lambda_615dbdd5_ctor {
@@ -191,12 +193,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSParticleSystemManager_DetachChild(uint64_t arg1, uint64_t arg2)
+uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;
@@ -307,12 +309,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSParticleSystemManager_DetachChildAt(uint64_t arg1, uint64_t arg2)
+uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1f0))(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;
@@ -461,12 +463,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSParticleSystemManager_SetAt(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x200))(arg1, arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;
@@ -1222,12 +1224,12 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, int va
     __int64 ptr2;
     __int64 value5;
     __int64 ptr3;
-    int value6;
+    int interlockedDecrement;
     BSReadWriteLock_LockForRead((__int64)ParticleSystemManagerLock);
-    unsigned int value2 = *(unsigned short*)((char*)obj + 0x130);
+    unsigned int kChildren_m_usMaxSize = *(unsigned short *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_usMaxSize;
     __int64 value3 = 0;
-    if ((unsigned int)(__int64)(unsigned int)value < value2) {
-        value3 = *(__int64*)((char*)*(__int64*)((char*)obj + 0x128) + (__int64)(unsigned int)value * 8);
+    if ((unsigned int)(__int64)(unsigned int)value < kChildren_m_usMaxSize) {
+        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_pBase + (__int64)(unsigned int)value * 8);
     }
     BSReadWriteLock_UnlockRead((__int64)ParticleSystemManagerLock);
     if (value3 != 0) {
@@ -1238,8 +1240,8 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, int va
         ((Callback)*(__int64*)((char*)ptr + 0x1e0))(obj, value5, value4);
         ptr3 = ptr2;
         if (ptr3 != 0) {
-            value6 = _InterlockedDecrement((long*)((char*)ptr3 + 8));
-            if (value6 == 0) {
+            interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr3 + 8));
+            if (interlockedDecrement == 0) {
                 ((VObject*)ptr3)->Unk_01();
             }
         }
@@ -2445,7 +2447,7 @@ namespace ns_NiParticleSystem_GetWorldSpace {
 
 unsigned char NiParticleSystem_GetWorldSpace(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x19e);
+    return *(unsigned char *)&((fields::NiParticleSystem *)self)->m_bWorldSpace;
 }
 }   // namespace ns_NiParticleSystem_GetWorldSpace
 
@@ -2495,12 +2497,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSystem(uint64_t arg1, uint64_t arg2)
+uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSystem(uint64_t self, uint64_t apMasterParticleSystem)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, apMasterParticleSystem, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;

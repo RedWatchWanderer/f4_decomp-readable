@@ -346,9 +346,9 @@ void BSTArray_ConstructDefaultItems_BSBezierCurve(BSTArrayHeapAllocator* pArray,
 namespace ns_BSBezierCurve_Sample_SetApproximateDistance {
 // movss dword ptr [rcx + 0xc], xmm1. // src: reasoned name
 
-void BSBezierCurve_Sample_SetApproximateDistance(void* self, float a1)
+void BSBezierCurve_Sample_SetApproximateDistance(void* self, float afApprox)
 {
-    *(float*)((char*)self + 0xc) = a1;
+    *(float*)((char*)self + 0xc) = afApprox;
 }
 }   // namespace ns_BSBezierCurve_Sample_SetApproximateDistance
 

@@ -183,7 +183,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbDockingGenerator_ctor(uint64_t, uint64_t);
 
-void hkbDockingGenerator_cloneNode(uint64_t argument1)
+void hkbDockingGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -192,7 +192,7 @@ void hkbDockingGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbDockingGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbDockingGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbDockingGenerator_cloneNode

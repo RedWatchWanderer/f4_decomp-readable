@@ -103,9 +103,9 @@ struct Elem1_8
 
 unsigned int BSTArray_Add_StateRecursionData(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned short auiArg4)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

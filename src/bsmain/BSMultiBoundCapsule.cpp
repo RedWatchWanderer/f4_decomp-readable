@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/ConstructedObject.h"
+#include "fields/BSMultiBoundCapsule.h"
 
 // @f4 0x141cfd060
 namespace ns_BSMultiBoundCapsule_CreateClone {
@@ -168,13 +169,13 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSMultiBoundCapsule_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSMultiBoundCapsule_SaveBinary(uint64_t self, uint64_t arStream)
 {
     BSMultiBoundShape_SaveBinary();
-    NiPoint3_SaveBinary(arg1 + 0x18, arg2);
-    NiPoint3_SaveBinary(arg1 + 0x24, arg2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_44*>(value4)->Invoke(arg1 + 0x30, 4);
+    NiPoint3_SaveBinary(self + 0x18, arStream);
+    NiPoint3_SaveBinary(self + 0x24, arStream);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_44*>(value4)->Invoke(self + 0x30, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult4);
     return callResult4;
 }
@@ -411,7 +412,7 @@ namespace ns_BSMultiBoundCapsule_QMultiBoundRadius {
 
 float BSMultiBoundCapsule_QMultiBoundRadius(void* self, void* a2)
 {
-    return *(float*)((char*)self + 0x30);
+    return ((fields::BSMultiBoundCapsule *)self)->Radius;
 }
 }   // namespace ns_BSMultiBoundCapsule_QMultiBoundRadius
 
@@ -441,7 +442,7 @@ namespace ns_BSMultiBoundCapsule_QRadius {
 
 float BSMultiBoundCapsule_QRadius(void* self, void* a2)
 {
-    return *(float*)((char*)self + 0x30);
+    return ((fields::BSMultiBoundCapsule *)self)->Radius;
 }
 }   // namespace ns_BSMultiBoundCapsule_QRadius
 
@@ -492,9 +493,9 @@ void BSMultiBoundCapsule_SetPointB(void* self, const void* src)
 namespace ns_BSMultiBoundCapsule_SetRadius {
 // movss dword ptr [rcx + 0x30], xmm1. // src: reasoned name
 
-void BSMultiBoundCapsule_SetRadius(void* self, float a1)
+void BSMultiBoundCapsule_SetRadius(void* self, float afRadius)
 {
-    *(float*)((char*)self + 0x30) = a1;
+    ((fields::BSMultiBoundCapsule *)self)->Radius = afRadius;
 }
 }   // namespace ns_BSMultiBoundCapsule_SetRadius
 

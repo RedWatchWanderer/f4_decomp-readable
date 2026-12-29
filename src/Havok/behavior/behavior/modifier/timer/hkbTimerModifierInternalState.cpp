@@ -5,6 +5,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "fields/hkbTimerModifier.h"
 
 // @f4 0x141fd43d0
 namespace ns_hkbTimerModifier_createInternalState {
@@ -56,7 +57,7 @@ namespace ns_hkbTimerModifier_setInternalState {
 // src: PC_PDB_2019 0x141fd4430
 void hkbTimerModifier_setInternalState(void* this_ptr, const void* internalStateIn)
 {
-    *(int32_t*)((char*)this_ptr + 0x70) = *(const int32_t*)((const char*)internalStateIn + 0x10);
+    *(int32_t *)&((fields::hkbTimerModifier *)this_ptr)->m_secondsElapsed = *(const int32_t*)((const char*)internalStateIn + 0x10);
 }
 }   // namespace ns_hkbTimerModifier_setInternalState
 

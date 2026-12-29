@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <cstdint>
 #include "havok_base.h"
+#include "fields/hkVectorNf.h"
 
 // @f4 0x1419b8b90
 namespace ns_hkVectorNf_setSub {
@@ -583,19 +584,19 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkVectorNf_alias(uint64_t *argument1,uint64_t argument2,uint32_t argument3)
+void hkVectorNf_alias(uint64_t *self,uint64_t vecs,uint32_t size)
 {
   uint64_t value1;
   int64_t value2;
 
-  if ((*(uint32_t *)((int64_t)argument1 + 0xc) & 0x80000000) != 0) {
-    value1 = *argument1;
+  if ((*(uint32_t *)&((fields::hkVectorNf *)self)->m_flags & 0x80000000) != 0) {
+    value1 = *self;
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
   }
-  *argument1 = argument2;
-  *(uint32_t *)(argument1 + 1) = argument3;
-  *(uint32_t *)((int64_t)argument1 + 0xc) = 0;
+  *self = vecs;
+  *(uint32_t *)(self + 1) = size;
+  *(uint32_t *)&((fields::hkVectorNf *)self)->m_flags = 0;
   return;
 }
 }   // namespace ns_hkVectorNf_alias
@@ -652,22 +653,22 @@ void hkVectorNf_sub(uint8_t*, uint8_t*);
 void hkVectorNf_setMul(uint8_t*, uint8_t*, uint8_t*);
 void hkVectorNf_normalize(uint8_t*, uint8_t*);
 
-void hkVectorNf_calcUnitAxes(uint8_t* a0, uint8_t* a1, uint8_t* a2, uint8_t* a3, uint8_t* a4)
+void hkVectorNf_calcUnitAxes(uint8_t* a, uint8_t* b, uint8_t* c, uint8_t* e1, uint8_t* e2)
 {
     uint64_t l28[2];
     uint64_t l18[2];
-    uint64_t r0;
+    uint64_t dot;
     uint32_t t1;
     uint64_t r2;
-    hkVectorNf_setSub(a3, a1, a0);
-    hkVectorNf_normalize(a3, ((uint8_t*)l28));
-    hkVectorNf_setSub((uint8_t*)a4, a2, a0);
+    hkVectorNf_setSub(e1, b, a);
+    hkVectorNf_normalize(e1, ((uint8_t*)l28));
+    hkVectorNf_setSub((uint8_t*)e2, c, a);
     *(uint64_t*)((uint8_t*)l28) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
-    r0 = hkVectorNf_dot(a3, ((uint8_t*)l18), (uint64_t)a4);
-    hkVectorNf_setMul(((uint8_t*)l28), (uint8_t*)r0, a3);
-    hkVectorNf_sub((uint8_t*)a4, ((uint8_t*)l28));
-    hkVectorNf_normalize((uint8_t*)a4, ((uint8_t*)l18));
+    dot = hkVectorNf_dot(e1, ((uint8_t*)l18), (uint64_t)e2);
+    hkVectorNf_setMul(((uint8_t*)l28), (uint8_t*)dot, e1);
+    hkVectorNf_sub((uint8_t*)e2, ((uint8_t*)l28));
+    hkVectorNf_normalize((uint8_t*)e2, ((uint8_t*)l18));
     if (((*(uint32_t*)((uint8_t*)l28 + 0xc) & 0x80000000u) != 0)) {
         t1 = hkMemoryRouter_s_memoryRouter;
         r2 = TlsGetValue(t1);
@@ -773,38 +774,38 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkMemoryRouter_alignedAlloc(uint64_t, uint32_t, uint64_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkVectorNf_setSize(uint64_t *argument1,int argument2)
+void hkVectorNf_setSize(uint64_t *self,int size)
 {
   int value1;
   int64_t value2;
   uint64_t value3;
   int value4;
 
-  value4 = (argument2 + 3) >> 2;
-  value1 = (*(int *)(argument1 + 1) + 3) >> 2;
+  value4 = (size + 3) >> 2;
+  value1 = (*(int *)(self + 1) + 3) >> 2;
   if (value1 == value4) {
 finish:
-    *(int *)(argument1 + 1) = argument2;
+    *(int *)(self + 1) = size;
     return;
   }
-  if ((*(uint32_t *)((int64_t)argument1 + 0xc) & 0x80000000) == 0) {
+  if ((*(uint32_t *)&((fields::hkVectorNf *)self)->m_flags & 0x80000000) == 0) {
     if (value4 <= value1) goto finish;
   }
   else {
     if (value1 != 0) {
-      value3 = *argument1;
+      value3 = *self;
       value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
       hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value3));
-      *(uint32_t *)((int64_t)argument1 + 0xc) = 0;
+      *(uint32_t *)&((fields::hkVectorNf *)self)->m_flags = 0;
     }
     if (value4 == 0) goto done;
   }
   value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value3 = hkMemoryRouter_alignedAlloc((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint32_t)(value4 << 4), (uint64_t)(0x10));
-  *(uint32_t *)((int64_t)argument1 + 0xc) = 0x80000000;
-  *argument1 = value3;
+  *(uint32_t *)&((fields::hkVectorNf *)self)->m_flags = 0x80000000;
+  *self = value3;
 done:
-  *(int *)(argument1 + 1) = argument2;
+  *(int *)(self + 1) = size;
   return;
 }
 }   // namespace ns_hkVectorNf_setSize
@@ -849,15 +850,15 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkVectorNf_dtor(uint64_t *argument1)
+void hkVectorNf_dtor(uint64_t *self)
 {
   uint64_t value1;
   int64_t value2;
 
-  if ((*(uint32_t *)((int64_t)argument1 + 0xc) & 0x80000000) == 0) {
+  if ((*(uint32_t *)&((fields::hkVectorNf *)self)->m_flags & 0x80000000) == 0) {
     return;
   }
-  value1 = *argument1;
+  value1 = *self;
   value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
   return;

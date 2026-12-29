@@ -823,13 +823,13 @@ int HandleSearch::Workshop_lambda_5f65c589_operator_call(const HandleEntry& entr
 namespace ns_Workshop_lambda_df16a1f2_operator_call {
 uint64_t Workshop_AggregateItemAndCount_TESForm(uint64_t, uint64_t, uint32_t);
 
-uint32_t Workshop_lambda_df16a1f2_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t Workshop_lambda_df16a1f2_operator_call(uint64_t self, uint64_t apComponent, uint64_t aCount)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1);
-    Workshop_AggregateItemAndCount_TESForm(value2, arg2, (value3 > static_cast<uint32_t>(arg3)) ? value4 : static_cast<uint32_t>(arg3));
+    Workshop_AggregateItemAndCount_TESForm(value2, apComponent, (value3 > static_cast<uint32_t>(aCount)) ? value4 : static_cast<uint32_t>(aCount));
     return 1;
 }
 }   // namespace ns_Workshop_lambda_df16a1f2_operator_call
@@ -873,15 +873,15 @@ namespace ns_Workshop_lambda_1e44b046_operator_call {
 uint64_t BGSConstructibleObject_FindRecipe(uint64_t);
 uint64_t Workshop_lambda_b620b0be_operator_call(uint64_t, uint64_t);
 
-uint32_t Workshop_lambda_1e44b046_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t Workshop_lambda_1e44b046_operator_call(uint64_t self, uint64_t arMod, uint64_t arData)
 {
-    const uint8_t value41 = *reinterpret_cast<const uint8_t*>(arg3 + 0x6);
+    const uint8_t value41 = *reinterpret_cast<const uint8_t*>(arData + 0x6);
     if (!(value41 != 0)) {
-        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(self);
         const uint8_t value141 = *reinterpret_cast<const uint8_t*>(value111);
-        if ((value141 == 0) || !((static_cast<uint8_t>(((*reinterpret_cast<const uint32_t*>(arg2 + 0x10)) >> 7)) & 1) != 0)) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-            const uint64_t callResult411 = BGSConstructibleObject_FindRecipe(arg2);
+        if ((value141 == 0) || !((static_cast<uint8_t>(((*reinterpret_cast<const uint32_t*>(arMod + 0x10)) >> 7)) & 1) != 0)) {
+            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            const uint64_t callResult411 = BGSConstructibleObject_FindRecipe(arMod);
             if (!((callResult411 == 0) || ((static_cast<uint8_t>(((*reinterpret_cast<const uint32_t*>(callResult411 + 0x10)) >> 5)) & 1) != 0))) {
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value341);
                 Workshop_lambda_b620b0be_operator_call(value621, callResult411);
@@ -896,18 +896,18 @@ uint32_t Workshop_lambda_1e44b046_operator_call(uint64_t arg1, uint64_t arg2, ui
 namespace ns_Workshop_lambda_4f1c626a_operator_call {
 uint64_t Workshop_AggregateItemAndCount_TESForm(uint64_t, uint64_t, uint32_t);
 
-uint32_t Workshop_lambda_4f1c626a_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t Workshop_lambda_4f1c626a_operator_call(uint64_t self, uint64_t apForm, uint64_t aCount)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1a);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apForm + 0x1a);
     if (value1 != 8) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value3);
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value3);
-    Workshop_AggregateItemAndCount_TESForm(value4, arg2, (value5 > static_cast<uint32_t>(arg3)) ? value6 : static_cast<uint32_t>(arg3));
+    Workshop_AggregateItemAndCount_TESForm(value4, apForm, (value5 > static_cast<uint32_t>(aCount)) ? value6 : static_cast<uint32_t>(aCount));
     return 1;
 }
 }   // namespace ns_Workshop_lambda_4f1c626a_operator_call
@@ -1605,22 +1605,22 @@ namespace ns_AddUnique_PowerUtils {
 uint64_t Find_GridSaveLoadData(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSTObjectArena_Reserve_PowerUtils(uint64_t);
 
-uint64_t AddUnique_PowerUtils(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t AddUnique_PowerUtils(uint64_t arObjectArena, uint64_t arValue, uint64_t arFunctor, uint64_t arg4)
 {
-    const uint64_t callResult1 = Find_GridSaveLoadData(arg1, arg2, arg3, arg4);
+    const uint64_t callResult1 = Find_GridSaveLoadData(arObjectArena, arValue, arFunctor, arg4);
     if (!(static_cast<uint32_t>(callResult1) != 0xffffffffu)) {
-        const uint64_t callResult2 = BSTObjectArena_Reserve_PowerUtils(arg1);
+        const uint64_t callResult2 = BSTObjectArena_Reserve_PowerUtils(arObjectArena);
         if (!(callResult2 == 0)) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2);
+            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arValue);
             *reinterpret_cast<uint32_t*>(callResult2) = value3;
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arValue + 0x4);
             *reinterpret_cast<uint32_t*>(callResult2 + 0x4) = value5;
-            const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+            const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arValue + 0x8);
             *reinterpret_cast<uint32_t*>(callResult2 + 0x8) = value7;
-            const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+            const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arObjectArena + 0x38);
             return static_cast<uint64_t>((value9 - 1));
         }
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arObjectArena + 0x38);
         return static_cast<uint64_t>((value3 - 1));
     }
     return callResult1;
@@ -3968,10 +3968,10 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_06d9d0e3(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_06d9d0e3(void* param_rcx, void* param_rdx)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_06d9d0e3(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)param_rcx + 0x10);
-    void* param_rdx_ptr = param_rdx;
+    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
     {
@@ -4092,10 +4092,10 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_0dd64cbf(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_0dd64cbf(void* param_rcx, void* param_rdx)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_0dd64cbf(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)param_rcx + 0x10);
-    void* param_rdx_ptr = param_rdx;
+    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
     {
@@ -5042,10 +5042,10 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_7d192be0(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_7d192be0(void* param_rcx, void* param_rdx)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_7d192be0(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)param_rcx + 0x10);
-    void* param_rdx_ptr = param_rdx;
+    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
     {
@@ -5188,10 +5188,10 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_9fa51917(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_9fa51917(void* param_rcx, void* param_rdx)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_9fa51917(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)param_rcx + 0x10);
-    void* param_rdx_ptr = param_rdx;
+    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
     {
@@ -5777,10 +5777,10 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_da5f5823(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_da5f5823(void* param_rcx, void* param_rdx)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_da5f5823(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)param_rcx + 0x10);
-    void* param_rdx_ptr = param_rdx;
+    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
     {
@@ -5846,10 +5846,10 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_lambda_e509066e(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_TESObjectREFR_ForEach_lambda_e509066e(void* param_rcx, void* param_rdx)
+void BSTScrapSet_TESObjectREFR_ForEach_lambda_e509066e(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)param_rcx + 0x10);
-    void* param_rdx_ptr = param_rdx;
+    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
     {
@@ -8863,14 +8863,14 @@ struct TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct
     void* unkf8;
 };
 
-extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* param_rdx, uint8_t param_r8)
+extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
     void* p = self->unkf8;
     if (p != nullptr) {
-        BGSInventoryList_ForEach_lambda_77471199(p, param_rdx);
+        BGSInventoryList_ForEach_lambda_77471199(p, arFunctor);
         return;
     }
-    if (param_r8 != 0) {
+    if (abSkipIfOriginalContainer != 0) {
         return;
     }
     void* obj = TESObjectREFR_HasContainer(self);
@@ -8878,7 +8878,7 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR
         void* v = BGSInventoryItem_GetScratchItem();
         void* local[2];
         local[0] = v;
-        local[1] = param_rdx;
+        local[1] = arFunctor;
         TESContainer_ForEachContainerObject_lambda_36a0db9a(obj, local);
     }
 }
@@ -16433,9 +16433,9 @@ namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop {
 void* hknpExternMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a7, void* a8, void* a9);
 
 // Forwards to the full form, dropping the seventh argument.
-void* hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* unused, bool a7, void* a8, void* a9)
+void* hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused, bool queryAndTargetSwapped, void* collector, void* startCollector)
 {
-    return hknpExternMeshShape_castShapeImpl(a1, a2, a3, a4, a5, a6, a7, a8, a9);
+    return hknpExternMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop
 
@@ -16463,25 +16463,25 @@ void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_Workshop(void* obj
 namespace ns_hkArrayUtil_construct_hknpBodyCinfo {
 void hknpBodyCinfo_ctor(uint64_t);
 
-void hkArrayUtil_construct_hknpBodyCinfo(int64_t argument1,uint32_t argument2)
+void hkArrayUtil_construct_hknpBodyCinfo(int64_t t,uint32_t n)
 
 {
 
   uint64_t value1;
 
-  if (0 < (int)argument2) {
+  if (0 < (int)n) {
 
-    value1 = (uint64_t)argument2;
+    value1 = (uint64_t)n;
 
     do {
 
-      if (argument1 != 0) {
+      if (t != 0) {
 
-        hknpBodyCinfo_ctor((uint64_t)(argument1));
+        hknpBodyCinfo_ctor((uint64_t)(t));
 
       }
 
-      argument1 = argument1 + 0x60;
+      t = t + 0x60;
 
       value1 = value1 - 1;
 

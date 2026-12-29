@@ -307,9 +307,9 @@ namespace bnet
 	struct CallbackFactory
 	{
 		template <class T, class A1>
-		static UniquePtr<T> Create(A1&& a1)
+		static UniquePtr<T> Create(A1&& arg1)
 		{
-			return _impl::UniquePtrFactory::Create<T>(new (bnet_impl_Memory_s_allocator_global(sizeof(T))) T(a1));
+			return _impl::UniquePtrFactory::Create<T>(new (bnet_impl_Memory_s_allocator_global(sizeof(T))) T(arg1));
 		}
 	};
 
@@ -1199,10 +1199,10 @@ Result1* std_Tree_Insert_nohint_uint64(unsigned __int64, void*, unsigned int, vo
 Arg1* std_Tree_insert_uint64(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2)
 {
 	Localm18 kLocalm18;
-	Result0* r0 = std_Tree_buy_Buynode_uint64(auiArg0, auiArg2);
-	Result1* r1 = std_Tree_Insert_nohint_uint64(auiArg0, &kLocalm18, 0, &r0->k20, r0);
-	unsigned __int64 v0 = r1->u0;
-	apArg1->u8 = (unsigned char)r1->u8;
+	Result0* uint = std_Tree_buy_Buynode_uint64(auiArg0, auiArg2);
+	Result1* uint2 = std_Tree_Insert_nohint_uint64(auiArg0, &kLocalm18, 0, &uint->k20, uint);
+	unsigned __int64 v0 = uint2->u0;
+	apArg1->u8 = (unsigned char)uint2->u8;
 	apArg1->u0 = v0;
 	return apArg1;
 }

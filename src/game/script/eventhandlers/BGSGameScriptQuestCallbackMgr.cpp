@@ -86,20 +86,20 @@ extern unsigned char BSTEventSink_TESQuestStartStopEvent_vftable[];
 extern unsigned char BSTEventSink_TESQuestStageItemDoneEvent_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
 
-uint64_t GameScript_QuestCallbackMgr_dtor(uint64_t arg1)
+uint64_t GameScript_QuestCallbackMgr_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(GameScript_QuestCallbackMgr_vftable_TESQuestStageItemDoneEvent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(GameScript_QuestCallbackMgr_vftable_TESQuestStartStopEvent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(GameScript_QuestCallbackMgr_vftable_BGSEventProcessedEvent);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(GameScript_QuestCallbackMgr_vftable_TESQuestStageItemDoneEvent);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(GameScript_QuestCallbackMgr_vftable_TESQuestStartStopEvent);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(GameScript_QuestCallbackMgr_vftable_BGSEventProcessedEvent);
     TESObjectREFR_Events_UnregisterForQuestStageItemDone();
-    TESObjectREFR_Events_UnregisterForQuestStartStop(arg1 + 0x8);
-    TESObjectREFR_Events_UnregisterForEventProcessed(arg1 + 0x10);
-    BSTScatterTableBase_KillTable_WaitingOnProcessEventScripts(arg1 + 0xa0, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_WaitingOnProcessEventScripts), 1);
-    BSTScatterTableBase_KillTable_WaitingOnQuestStageScripts(arg1 + 0x68, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageScripts), 1);
-    BSTScatterTableBase_KillTable_WaitingOnQuestStartScripts(arg1 + 0x30, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts), 1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSEventProcessedEvent_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESQuestStartStopEvent_vftable);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_TESQuestStageItemDoneEvent_vftable);
+    TESObjectREFR_Events_UnregisterForQuestStartStop(self + 0x8);
+    TESObjectREFR_Events_UnregisterForEventProcessed(self + 0x10);
+    BSTScatterTableBase_KillTable_WaitingOnProcessEventScripts(self + 0xa0, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_WaitingOnProcessEventScripts), 1);
+    BSTScatterTableBase_KillTable_WaitingOnQuestStageScripts(self + 0x68, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageScripts), 1);
+    BSTScatterTableBase_KillTable_WaitingOnQuestStartScripts(self + 0x30, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts), 1);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSEventProcessedEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESQuestStartStopEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESQuestStageItemDoneEvent_vftable);
     BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr = 0;
     return reinterpret_cast<uintptr_t>(BSTEventSink_TESQuestStageItemDoneEvent_vftable);
 }
@@ -3088,12 +3088,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_WaitingOnProcessEventScripts(char* arg0)
+void BSTScatterTableDefaultKVStorage_dtor_WaitingOnProcessEventScripts(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -3117,12 +3117,12 @@ void BSTScatterTableBase_dtor_uint_bool(char*);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStageItemScripts(char* arg0)
+void BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStageItemScripts(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_uint_bool((value1 + 0x28));
             BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value5 = MemoryManager_Instance_uiinitFence;
@@ -3156,12 +3156,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStartScripts(char* arg0)
+void BSTScatterTableDefaultKVStorage_dtor_WaitingOnQuestStartScripts(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -3184,13 +3184,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableEntry_dtor_WaitingOnProcessEventScripts(char* arg0)
+void BSTScatterTableEntry_dtor_WaitingOnProcessEventScripts(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    *reinterpret_cast<char**>((self + 0x10)) = 0;
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -3214,13 +3214,13 @@ void BSTScatterTableBase_dtor_uint_bool(char*);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableEntry_dtor_WaitingOnQuestStageItemScripts(char* arg0)
+void BSTScatterTableEntry_dtor_WaitingOnQuestStageItemScripts(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    *reinterpret_cast<char**>((self + 0x10)) = 0;
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_uint_bool((value1 + 0x28));
             BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value5 = MemoryManager_Instance_uiinitFence;
@@ -3283,13 +3283,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableEntry_dtor_WaitingOnQuestStartScripts(char* arg0)
+void BSTScatterTableEntry_dtor_WaitingOnQuestStartScripts(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    *reinterpret_cast<char**>((self + 0x10)) = 0;
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -3312,12 +3312,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_WaitingOnProcessEventScripts(char* arg0)
+void BSTSmartPointer_dtor_WaitingOnProcessEventScripts(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -3341,12 +3341,12 @@ void BSTScatterTableBase_dtor_uint_bool(char*);
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_WaitingOnQuestStageItemScripts(char* arg0)
+void BSTSmartPointer_dtor_WaitingOnQuestStageItemScripts(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_uint_bool((value1 + 0x28));
             BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value5 = MemoryManager_Instance_uiinitFence;
@@ -4504,9 +4504,9 @@ struct Type3_10
 
 unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	unsigned int v1 = (unsigned int)r0;
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
 	if (v2)
@@ -4515,10 +4515,10 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 	v2->u4 = apArg1->u4;
 	v2->u8 = apArg1->u8;
 	v2->p10 = apArg1->p10;
-	Type3_10* v3 = (Type3_10*)apArg1->p10;
-	if (v3)
+	Type3_10* p102 = (Type3_10*)apArg1->p10;
+	if (p102)
 	{
-	_InterlockedIncrement(&v3->u8);
+	_InterlockedIncrement(&p102->u8);
 	}
 	}
 	return v1;
@@ -4566,9 +4566,9 @@ struct Type3_10
 
 unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr_2(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -4579,10 +4579,10 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 	v2->u4 = apArg1->u4;
 	v2->u8 = apArg1->u8;
 	v2->p10 = apArg1->p10;
-	Type3_10* v3 = (Type3_10*)apArg1->p10;
-	if (v3)
+	Type3_10* p102 = (Type3_10*)apArg1->p10;
+	if (p102)
 	{
-	_InterlockedIncrement(&v3->u8);
+	_InterlockedIncrement(&p102->u8);
 	}
 	}
 	}
@@ -4625,9 +4625,9 @@ struct Type3_8
 
 unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptQuestCallbackMgr(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
@@ -6562,17 +6562,17 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnProcessEventScripts(char* arg0)
+void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnProcessEventScripts(char* apPtr)
 {
-    if (arg0 != 0) {
-        long value1 = _InterlockedDecrement(reinterpret_cast<long*>(arg0));
-        if (value1 == 0) {
-            BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor((arg0 + 0x8));
+    if (apPtr != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
+        if (interlockedDecrement == 0) {
+            BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor((apPtr + 0x8));
             int value3 = MemoryManager_Instance_uiinitFence;
             if (value3 != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+            MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);
         }
     }
 }
@@ -6654,17 +6654,17 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStartScripts(char* arg0)
+void BSTSmartPointerIntrusiveRefCount_Release_WaitingOnQuestStartScripts(char* apPtr)
 {
-    if (arg0 != 0) {
-        long value1 = _InterlockedDecrement(reinterpret_cast<long*>(arg0));
-        if (value1 == 0) {
-            BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor((arg0 + 0x8));
+    if (apPtr != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
+        if (interlockedDecrement == 0) {
+            BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor((apPtr + 0x8));
             int value3 = MemoryManager_Instance_uiinitFence;
             if (value3 != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+            MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);
         }
     }
 }

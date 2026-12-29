@@ -150,7 +150,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbTimerModifier_ctor_2(uint64_t, uint64_t);
 
-void hkbTimerModifier_cloneNode(uint64_t argument1)
+void hkbTimerModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -159,7 +159,7 @@ void hkbTimerModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbTimerModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkbTimerModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbTimerModifier_cloneNode

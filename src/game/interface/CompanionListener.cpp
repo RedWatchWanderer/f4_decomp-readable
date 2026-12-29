@@ -17,6 +17,7 @@
 #include "shared/RegistryKey.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "fields/CompanionListener.h"
 
 // @f4 0x1409ff850
 namespace ns_CompanionListener_lambda_3917b636_operator_call {
@@ -114,7 +115,7 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     bool v5;
     char v6;
     uint32_t CVar7;
-    uint8_t *v8;
+    uint8_t *tESForm;
     uint8_t *v9;
     uint8_t *v10;
     uint8_t *v11;
@@ -129,12 +130,12 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     s28[0] = (uint8_t *)0x0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&CompanionListener_CurrCompanion, (uint8_t *)s28);
     v4 = s28[0];
-    v8 = (uint8_t *)GetAsActor_TESForm(s28[0]);
+    tESForm = (uint8_t *)GetAsActor_TESForm(s28[0]);
     v3 = CompanionDisableMenuAllDO_SC_pForm;
     v9 = ((uint8_t *)(((PlayerCharacter *)(pPlayer_2))->GetActorDoingPlayerCommand()));
-    if ((((v8 != (uint8_t *)0x0) && (bit_26(*(uint32_t *)(v8 + 0x2d0)))) && (v8 == v9)) && (((v5 = ((PlayerCharacter *)(pPlayer_2))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(v8 + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion)))) {
-        v11 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(v8 + 0x100)))->GetInstanceData()));
-        v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(v8 + 0x50) + 8))(v8 + 0x50,v3,v11);
+    if ((((tESForm != (uint8_t *)0x0) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && (((v5 = ((PlayerCharacter *)(pPlayer_2))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion)))) {
+        v11 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(tESForm + 0x100)))->GetInstanceData()));
+        v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(tESForm + 0x50) + 8))(tESForm + 0x50,v3,v11);
         home_18 = true;
         if (v6 == '\0') goto LAB;
     }
@@ -144,7 +145,7 @@ LAB:
     if (self[0x20] != (uint8_t)0x0) {
         CVar7 = ((uint32_t)(((PlayerCharacter *)(pPlayer_2))->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4))));
         v12 = ((char *)(UIUtils::GetHUDTextForCommandOnTarget((COMMAND_TYPE)(CVar7), (TESObjectREFR *)(v4))));
-        *(char **)(self + 0x10) = v12;
+        *(char * *)&((fields::CompanionListener *)self)->pCommandText = v12;
     }
     if (v4 != (uint8_t *)0x0) {
         DecRefCount(v4 + 0x20);

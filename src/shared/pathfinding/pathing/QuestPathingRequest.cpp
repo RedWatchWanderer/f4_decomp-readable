@@ -16,6 +16,7 @@
 #include "BSPathingLocation.h"
 #include "shared/BSPathingLockData.h"
 #include "shared/BSPathingRequest.h"
+#include "fields/QuestPathingRequest.h"
 
 // @f4 0x140288920
 namespace ns_QuestPathingRequest_ctor {
@@ -106,7 +107,7 @@ namespace ns_QuestPathingRequest_GetStraightLinePath {
 
 unsigned char QuestPathingRequest_GetStraightLinePath(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x139);
+    return *(unsigned char *)&((fields::QuestPathingRequest *)self)->bRequiresPathStartIdle;
 }
 }   // namespace ns_QuestPathingRequest_GetStraightLinePath
 
@@ -1284,7 +1285,7 @@ bool QuestPathingRequestBuilder_BuildPath(uint8_t *, uint8_t *, uint8_t *);
 
 void BSPathingSolution_dtor(uint8_t *);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *a1, uint8_t *a3)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
     int *v1;
     int64_t *v2;
@@ -1295,7 +1296,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     int v6;
     uint64_t *home_10;
 
-    v2 = (int64_t *)*a1;
+    v2 = (int64_t *)*aspRequest;
     if (v2 != (int64_t *)0x0) {
         if (crc == 0) {
             BSCRC32::GenerateCRC(*(unsigned int *)((uint32_t *)&crc), (char const *__restrict)("QuestPathingRequest"), (BSCRC32::ForceCaseMode)(0), 0);
@@ -1303,12 +1304,12 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
         v4 = crc;
         v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*v2 + 8)))(v2));
         if (v6 == v4) {
-            v3 = (uint64_t *)*a1;
+            v3 = (uint64_t *)*aspRequest;
             home_10 = v3;
             if (v3 != (uint64_t *)0x0) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 1));
             }
-            v5 = QuestPathingRequestBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&home_10,a3);
+            v5 = QuestPathingRequestBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&home_10,aspRetSolution);
             if (v3 != (uint64_t *)0x0) {
                 v1 = (int *)(v3 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
@@ -1320,7 +1321,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     }
     v5 = false;
 LAB:
-    this_00 = *(uint8_t **)a3;
+    this_00 = *(uint8_t **)aspRetSolution;
     if (this_00 != (uint8_t *)0x0) {
         if (_InterlockedDecrement((long *)&*(int *)this_00) == 0) {
             BSPathingSolution_dtor(this_00);

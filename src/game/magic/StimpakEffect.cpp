@@ -173,38 +173,38 @@ bool StimpakEffect_lambda_4b888849_helper_func_cdecl(ManagedObject* const& objec
 namespace ns_StimpakEffect_lambda_f958ac1b_operator_call {
 uint64_t ValueModifierEffect_ModifyActorValue(uint64_t, uint64_t, float, uint64_t);
 
-uint32_t StimpakEffect_lambda_f958ac1b_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t StimpakEffect_lambda_f958ac1b_operator_call(uint64_t self, uint64_t apForm)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    if (!(apForm == 0)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1);
         if (!(value2 == 10)) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x170);
+            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apForm + 0x170);
             if (!(value3 != value2)) {
-                const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x16c);
+                const uint32_t value4 = *reinterpret_cast<const uint32_t*>(apForm + 0x16c);
                 if (!((static_cast<uint8_t>((value4 >> 1)) & 1) != 0)) {
-                    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+                    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x8);
                     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
                     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
                     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value6);
                     const float value10 = *reinterpret_cast<const float*>(value7);
-                    const uint64_t callResult1 = ValueModifierEffect_ModifyActorValue(value8, value9, value10, arg2);
+                    const uint64_t callResult1 = ValueModifierEffect_ModifyActorValue(value8, value9, value10, apForm);
                     return 1;
                 }
                 return 1;
             }
             return 1;
         }
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x16c);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apForm + 0x16c);
         if (!((static_cast<uint8_t>((value3 >> 1)) & 1) != 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);
             const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
             const float value9 = *reinterpret_cast<const float*>(value6);
-            const uint64_t callResult1 = ValueModifierEffect_ModifyActorValue(value7, value8, value9, arg2);
+            const uint64_t callResult1 = ValueModifierEffect_ModifyActorValue(value7, value8, value9, apForm);
             return 1;
         }
         return 1;
@@ -397,8 +397,8 @@ Object* StimpakEffect_ctor(Object* apThis)
 	DualValueModifierEffect_ctor();
 	apThis->pVtable = StimpakEffect_vftable;
 	apThis->ub8 = 0;
-	Result1* r1 = BSTSingletonImplicit_ActorValue_QInstance();
-	apThis->u98 = r1->ud8;
+	Result1* instance = BSTSingletonImplicit_ActorValue_QInstance();
+	apThis->u98 = instance->ud8;
 	return apThis;
 }
 }   // namespace ns_StimpakEffect_ctor
@@ -529,13 +529,13 @@ void DualValueModifierEffect_LoadGame();
 void BGSLoadGameBuffer_LoadDataEndian(char*, char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StimpakEffect_LoadGame(char* arg0, char* arg1)
+void StimpakEffect_LoadGame(char* self, char* apLoadGameBuffer)
 {
     DualValueModifierEffect_LoadGame();
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(arg1))[1](arg1);
+    char* value2 = *reinterpret_cast<char**>(apLoadGameBuffer);
+    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(apLoadGameBuffer))[1](apLoadGameBuffer);
     if (result3 >= 0x1D) {
-        BGSLoadGameBuffer_LoadDataEndian(arg1, (arg0 + 0xB8), 1, 1);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0xB8), 1, 1);
     }
 }
 }   // namespace ns_StimpakEffect_LoadGame

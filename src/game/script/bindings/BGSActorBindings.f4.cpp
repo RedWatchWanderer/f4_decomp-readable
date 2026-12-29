@@ -11708,15 +11708,15 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-uint8_t * BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_ctor(uint8_t *self,char *a1, char *a2, vfunc_t *a3, uint8_t *a4)
+uint8_t * BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_ctor(uint8_t *self,char *asName, char *asObjName, vfunc_t *apStub, uint8_t *apVM)
 {
 
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2((uint8_t *)self,a1,a2,false,0);
-    *(vfunc_t **)(self + 0x50) = a3;
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2((uint8_t *)self,asName,asObjName,false,0);
+    *(vfunc_t **)(self + 0x50) = apStub;
     *(uint8_t ***)self = (uint8_t **)(&BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_vftable);
     MemoryContextScope ctx0(0x12);
-    BSScript_ArrayWrapper_Actor_QTypeInfo((uint8_t *)&a4,*(uint8_t **)a4);
-    *(uint8_t **)(self + 0x28) = a4;
+    BSScript_ArrayWrapper_Actor_QTypeInfo((uint8_t *)&apVM,*(uint8_t **)apVM);
+    *(uint8_t **)(self + 0x28) = apVM;
     return self;
 }
 }   // namespace ns_BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_ctor

@@ -14,6 +14,7 @@
 #include "shared/NiColor.h"
 #include "shared/NiColorA.h"
 #include "NiPointer.h"
+#include "fields/BSLightingShaderProperty.h"
 
 // @f4 0x1427bd630
 namespace ns_BSShaderData_ctor {
@@ -529,10 +530,10 @@ public:
     virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
 };
 
-uint32_t SetupTexturesLightingShader(uint64_t arg1, uint64_t arg2)
+uint32_t SetupTexturesLightingShader(uint64_t self, uint64_t apShaderProp)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1d0);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg2 + 0x58);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x1d0);
+    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
     const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value171 + 0x78);
     if (!(value241 == value101)) {
         if (!(value101 == 0)) {
@@ -543,12 +544,12 @@ uint32_t SetupTexturesLightingShader(uint64_t arg1, uint64_t arg2)
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (!(atomicValue541 != 0)) {
                 const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value241);
-                reinterpret_cast<DispatchInterface_3f*>(value241)->Invoke(arg2, value171);
+                reinterpret_cast<DispatchInterface_3f*>(value241)->Invoke(apShaderProp, value171);
             }
         }
     }
-    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(arg2 + 0x58);
-    const uint32_t value701 = *reinterpret_cast<const uint32_t*>(arg1 + 0x1d8);
+    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
+    const uint32_t value701 = *reinterpret_cast<const uint32_t*>(self + 0x1d8);
     *reinterpret_cast<uint32_t*>(value661 + 0x70) = value701;
     return value701;
 }
@@ -3596,15 +3597,15 @@ void* Json_Value_operator_index_char_jsoncpp(void* manager, void* key);
 void Json_Value_operator_assign(void* holder, StringToken* token);
 StringToken* Json_Value_ctor_bool(StringToken* token, bool flag);
 
-void BSShader_Util_SetJSONTextureName(void* arg1, void* arg2, void* arg3, Source* arg4, int index)
+void BSShader_Util_SetJSONTextureName(void* arRoot, void* apMemberName, void* apHasTextureFlagName, Source* arSet, int index)
 {
     StringToken token;
-    const char* name = arg4->getName(index);
+    const char* name = arSet->getName(index);
     StringToken* first = token.InitFromString(name ? name : &str_empty);
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arg1, arg2), first);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, apMemberName), first);
     int empty = (name == 0) || (*name == 0);
     StringToken* second = Json_Value_ctor_bool(&token, !(uint8_t)empty);
-    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arg1, arg3), second);
+    Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arRoot, apHasTextureFlagName), second);
 }
 }   // namespace ns_BSShader_Util_SetJSONTextureName
 
@@ -4894,16 +4895,16 @@ void Object::BSLightingShaderProperty_SetBackLightPower(float a_value)
 
 // @f4 0x1427ca010
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA {
-uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(uint64_t arg1, uint64_t arg2)
+uint32_t BSEffectShaderProperty_SetBaseColor_NiColorA(uint64_t self, uint64_t aBaseColor)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aBaseColor);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     *reinterpret_cast<uint32_t*>(value2 + 0x48) = value1;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
     *reinterpret_cast<uint32_t*>(value2 + 0x4c) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
     *reinterpret_cast<uint32_t*>(value2 + 0x50) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
+    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
     *reinterpret_cast<uint32_t*>(value2 + 0x54) = value8;
     return value8;
 }
@@ -5095,16 +5096,16 @@ void BSEffectShaderProperty_SetEnvmapTextureFilename(Obj* self) { BSFixedString_
 
 // @f4 0x1427ca0c0
 namespace ns_BSEffectShaderProperty_SetFalloffData {
-uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t arg1, uint64_t arg2)
+uint32_t BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffData)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aFalloffData);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     *reinterpret_cast<uint32_t*>(value2 + 0x38) = value1;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(aFalloffData + 0x4);
     *reinterpret_cast<uint32_t*>(value2 + 0x3c) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(aFalloffData + 0x8);
     *reinterpret_cast<uint32_t*>(value2 + 0x40) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
+    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aFalloffData + 0xc);
     *reinterpret_cast<uint32_t*>(value2 + 0x44) = value8;
     return value8;
 }
@@ -5192,7 +5193,7 @@ struct Type1_58
 
 void BSEffectShaderProperty_SetLightingInfluence(Object* apThis, float afArg1)
 {
-	Type1_58* v0 = apThis->p58;
+	Type1_58* p582 = apThis->p58;
 	apThis->p58->ub5 = (unsigned char)((__int64)(afArg1 * 255.0f));
 }
 }   // namespace ns_BSEffectShaderProperty_SetLightingInfluence
@@ -5417,7 +5418,7 @@ struct TargetStruct
 
 extern "C" void BSLightingShaderProperty_SetSpecularColor(DestStruct* dest, SourceStruct* src)
 {
-    TargetStruct* target = *(TargetStruct**)((uint8_t*)dest + 0x58);
+    TargetStruct* target = *(TargetStruct* *)&((fields::BSLightingShaderProperty *)dest)->pMaterial;
 
     target->unk38 = src->unk00;
     target->unk3c = src->unk04;

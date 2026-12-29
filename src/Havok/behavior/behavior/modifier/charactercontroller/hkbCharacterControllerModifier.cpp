@@ -10,6 +10,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 #include "hkPlanarPrelude.h"
+#include "fields/hkbCharacterControllerModifier.h"
 
 // @f4 0x141ecda60
 namespace ns_hkbCharacterControllerModifier_ctor {
@@ -133,17 +134,17 @@ typedef void (*Callback1V)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint64_t hkbContext_getPhysicsInterface(uint64_t);
 
-void hkbCharacterControllerModifier_activate(int64_t argument1,uint64_t argument2)
+void hkbCharacterControllerModifier_activate(int64_t self,uint64_t context)
 {
-  int64_t *value1;
+  int64_t *physicsInterface;
 
-  value1 = (int64_t *)hkbContext_getPhysicsInterface((uint64_t)(argument2));
-  if (value1 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(value1[2] + 0x20)))((uint64_t)(value1 + 2));
-    ((Callback2V)(*(uint64_t *)(*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(argument1 + 0x90));
-    ((Callback1V)(*(uint64_t *)(value1[2] + 0x28)))((uint64_t)(value1 + 2));
+  physicsInterface = (int64_t *)hkbContext_getPhysicsInterface((uint64_t)(context));
+  if (physicsInterface != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(physicsInterface[2] + 0x20)))((uint64_t)(physicsInterface + 2));
+    ((Callback2V)(*(uint64_t *)(*physicsInterface + 0x48)))((uint64_t)(physicsInterface), (uint64_t)(self + 0x90));
+    ((Callback1V)(*(uint64_t *)(physicsInterface[2] + 0x28)))((uint64_t)(physicsInterface + 2));
   }
-  *(uint8_t *)(argument1 + 0xa0) = 0;
+  *(uint8_t *)&((fields::hkbCharacterControllerModifier *)self)->m_isInitialVelocityAdded_m_bool = 0;
   return;
 }
 }   // namespace ns_hkbCharacterControllerModifier_activate
@@ -189,7 +190,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbCharacterControllerModifier_ctor(uint64_t, uint64_t);
 
-void hkbCharacterControllerModifier_cloneNode(uint64_t argument1)
+void hkbCharacterControllerModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -198,7 +199,7 @@ void hkbCharacterControllerModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbCharacterControllerModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbCharacterControllerModifier_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbCharacterControllerModifier_cloneNode

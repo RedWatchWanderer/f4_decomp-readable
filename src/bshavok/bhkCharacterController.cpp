@@ -324,7 +324,7 @@ float hkMath_cos_bhkCharacterController(const float r)
     v3 = _mm_andnot_si128(one, v3);
 
     __m128 v4 = _mm_cvtepi32_ps(v3);
-    __m128i v5 = _mm_sub_epi32(v3, two);
+    __m128i epi = _mm_sub_epi32(v3, two);
 
     // extended precision reduction: x -= y * (DP1 + DP2 + DP3)
     __m128 v6 = _mm_add_ps(_mm_mul_ps(hkMath_hkSse_DP1, v4), v1);
@@ -332,10 +332,10 @@ float hkMath_cos_bhkCharacterController(const float r)
     v6 = _mm_add_ps(v6, _mm_mul_ps(hkMath_hkSse_DP3, v4));
 
     // sign toggles for every other quadrant
-    __m128i sign = _mm_slli_epi32(_mm_andnot_si128(v5, _mm_add_epi32(two, two)), 29);
+    __m128i sign = _mm_slli_epi32(_mm_andnot_si128(epi, _mm_add_epi32(two, two)), 29);
 
     // polynomial selection mask
-    __m128 polyMask = _mm_castsi128_ps(_mm_cmpeq_epi32(_mm_and_si128(v5, two), _mm_setzero_si128()));
+    __m128 polyMask = _mm_castsi128_ps(_mm_cmpeq_epi32(_mm_and_si128(epi, two), _mm_setzero_si128()));
 
     __m128 v8 = _mm_mul_ps(v6, v6);
 
@@ -3345,20 +3345,20 @@ void bhkCharacterController_GetCharController(void* apArg1, void* apArg2)
 namespace ns_bhkCharacterController_HoldCollisionObjectResources {
 uint64_t BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(uint64_t, uint64_t);
 
-void bhkCharacterController_HoldCollisionObjectResources(uint64_t arg1, uint64_t arg2)
+void bhkCharacterController_HoldCollisionObjectResources(uint64_t self, uint64_t apDeferredReleaseColObjs)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(arg1 + 0x390);
+    if (!(apDeferredReleaseColObjs == 0)) {
+        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x390);
         if (!(value281 == 0)) {
-            BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(arg2, arg1 + 0x390);
+            BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x390);
         }
-        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
+        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
         if (!(value491 == 0)) {
-            BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(arg2, arg1 + 0x3a0);
+            BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x3a0);
         }
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a8);
+        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0x3a8);
         if (!(value701 == 0)) {
-            BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(arg2, arg1 + 0x3a8);
+            BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x3a8);
         }
     }
 }
@@ -4200,7 +4200,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -4225,7 +4225,7 @@ void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* walk
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController
@@ -5447,13 +5447,13 @@ void BSTScatterTableBase_Rehash_DamageImpactData(void* owner);
 
 // Repeatedly try the table lookup for a key, waiting between attempts until it succeeds.
 // src: reasoned name (BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel; no RTTI or string binds this address, Q9).
-void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel(LookupOwner* self, void** key, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel(LookupOwner* self, void** key, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     uint32_t bucketHash = hash;
-    while (!BSTScatterTableKernel_SetAt_DamageImpactData(self, self->table, bucketHash, key, arg3, arg4))
+    while (!BSTScatterTableKernel_SetAt_DamageImpactData(self, self->table, bucketHash, key, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_DamageImpactData(self);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel
@@ -7386,12 +7386,12 @@ unsigned int BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject(void*
 {
 	if (apArg2)
 	{
-	Type1_30* v0 = apArg2->p30;
-	if (v0)
+	Type1_30* p302 = apArg2->p30;
+	if (p302)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p302->u8))
 	{
-	v0->V1();
+	p302->V1();
 	}
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -8039,12 +8039,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void BSTScatterTableHeapAllocator_Allocate_DamageImpactData(uint64_t argument1,uint32_t argument2)
+void BSTScatterTableHeapAllocator_Allocate_DamageImpactData(uint64_t self,uint32_t auiCount)
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)argument2 * 0x18), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount * 0x18), (uint64_t)(0), (uint64_t)(0));
   return;
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DamageImpactData

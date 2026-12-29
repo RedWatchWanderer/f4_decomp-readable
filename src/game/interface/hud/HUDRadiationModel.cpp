@@ -1111,10 +1111,10 @@ struct Cls_arg2_inner {
     uint32_t flags;
 };
 
-extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Cls_arg2* arg2, uint8_t* out)
+extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Cls_arg2* arData, uint8_t* out)
 {
-    float xmm0 = PlayerRadiationDamageData_GetDamageAmount(arg2);
-    Cls_arg2_inner* inner = static_cast<Cls_arg2_inner*>(arg2->vtable);
+    float xmm0 = PlayerRadiationDamageData_GetDamageAmount(arData);
+    Cls_arg2_inner* inner = static_cast<Cls_arg2_inner*>(arData->vtable);
     uint32_t edx = inner->flags;
     edx >>= 0xf;
     uint8_t dl = static_cast<uint8_t>(~edx);
@@ -1958,13 +1958,13 @@ struct LocalA {
     unsigned int count;
 };
 
-bool IsInArray_CurrentRadiationSourceCount(LocalA* a1, void** a2)
+bool IsInArray_CurrentRadiationSourceCount(LocalA* arArray, void** arValue)
 {
-    unsigned int n = a1->count;
+    unsigned int n = arArray->count;
     int idx = -1;
     unsigned int i = 0;
     for (; i < n && idx == -1; ++i) {
-        if (a1->data[i] == *a2)
+        if (arArray->data[i] == *arValue)
             idx = (int)i;
     }
     return idx != -1;
@@ -3778,7 +3778,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add(void* pThis, void** a2) {
+uint32_t BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add(void* pThis, void** aValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
     functor.m_o8 = pThis;
@@ -3788,8 +3788,8 @@ uint32_t BSTArray_PlayerRadiationDamageData_BSTSmallArrayHeapAllocator_128_Add(v
         void** arr = (*(uint32_t*)pThis & 0x80000000U) ? (void**)((char*)pThis + 8) : *(void***)((char*)pThis + 8);
         void** slot = &arr[idx];
         if (slot) {
-            *slot = *a2;
-            void* obj = *a2;
+            *slot = *aValue;
+            void* obj = *aValue;
             if (obj) {
                 _InterlockedIncrement((long*)((char*)obj + 8));
             }
@@ -4407,9 +4407,9 @@ void BSTSmallArrayHeapAllocator_104_Deallocate(void)
 namespace ns_FixedLengthMemoryManagementPol_char_22_Deallocate {
 // mov qword ptr [rdx], 0. // src: reasoned name
 
-void FixedLengthMemoryManagementPol_char_22_Deallocate(void* self, void* a2, void* a3, void* a4)
+void FixedLengthMemoryManagementPol_char_22_Deallocate(void* self, void* arpArray, void* a3, void* a4)
 {
-    *(unsigned long long*)((char*)a2 + 0) = 0;
+    *(unsigned long long*)((char*)arpArray + 0) = 0;
 }
 }   // namespace ns_FixedLengthMemoryManagementPol_char_22_Deallocate
 

@@ -10,6 +10,7 @@
 #include <type_traits>
 #include "Setting.h"
 #include <stdlib.h>
+#include "fields/BSDistantObjectInstanceDataBlock.h"
 
 // @f4 0x141d025e0
 namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint {
@@ -42,19 +43,19 @@ struct Slot4 {
     }
 };
 
-uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t a0, uint32_t a1, uint32_t a2)
+uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t self, uint32_t auiObject, uint32_t auiInstanceCount)
 {
     uint8_t* r0;
     uint8_t* r1;
-    NiObject_ctor((uint8_t*)a0);
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x24) = a1;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0) = (uint64_t)BSDistantObjectInstanceDataBlock_vftable;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x20) = a2;
-    r0 = (uint8_t*)new Slot32[a2];
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x10) = (uint64_t)r0;
-    r1 = (uint8_t*)new Slot4[a2];
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18) = (uint64_t)r1;
-    return a0;
+    NiObject_ctor((uint8_t*)self);
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x24) = auiObject;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSDistantObjectInstanceDataBlock_vftable;
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x20) = auiInstanceCount;
+    r0 = (uint8_t*)new Slot32[auiInstanceCount];
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x10) = (uint64_t)r0;
+    r1 = (uint8_t*)new Slot4[auiInstanceCount];
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18) = (uint64_t)r1;
+    return self;
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint
 
@@ -287,7 +288,7 @@ struct Slot4 {
     }
 };
 
-void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* a1)
+void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream)
 {
     uint64_t t0;
     uint64_t t1;
@@ -308,27 +309,27 @@ void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* a1)
     uint64_t t16;
     uint64_t r17;
     NiObject_LoadBinary();
-    t0 = *(uint64_t*)(a1 + 0x398);
+    t0 = *(uint64_t*)(kStream + 0x398);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
     r2 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(t0, (self + 0x24), 4);
     *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + r2);
-    t3 = *(uint64_t*)(a1 + 0x398);
+    t3 = *(uint64_t*)(kStream + 0x398);
     t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
     r5 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(t3, (self + 0x20), 4);
     *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) + r5);
-    t6 = *(uint32_t*)(self + 0x20);
+    t6 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     r7 = (uint8_t*)new Slot32[t6];
-    t8 = *(uint32_t*)(self + 0x20);
-    *(uint64_t*)(self + 0x10) = (uint64_t)r7;
-    t9 = *(uint64_t*)(a1 + 0x398);
+    t8 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pData = (uint64_t)r7;
+    t9 = *(uint64_t*)(kStream + 0x398);
     t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9);
     r11 = ((uint64_t (*)(uint64_t, uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0x28))(t9, r7, ((uint64_t)t8 << (uint8_t)0x5));
     *(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x8) + r11);
-    t12 = *(uint32_t*)(self + 0x20);
+    t12 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     r13 = (uint8_t*)new Slot4[t12];
-    t14 = *(uint32_t*)(self + 0x20);
-    *(uint64_t*)(self + 0x18) = (uint64_t)r13;
-    t15 = *(uint64_t*)(a1 + 0x398);
+    t14 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
+    *(uint64_t *)&((fields::BSDistantObjectInstanceDataBlock *)self)->pIDs = (uint64_t)r13;
+    t15 = *(uint64_t*)(kStream + 0x398);
     t16 = *(uint64_t*)((uint8_t*)(uint8_t*)t15);
     r17 = ((uint64_t (*)(uint64_t, uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t16 + 0x28))(t15, r13, ((uint64_t)t14 << (uint8_t)0x2));
     *(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x8) + r17);
@@ -570,10 +571,10 @@ public:
     virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
 };
 
-uint64_t NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance(uint64_t is, uint64_t apValue, uint64_t auiNumEls)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(arg1)->Invoke(arg2, (static_cast<uint64_t>(static_cast<uint32_t>(arg3)) << 5));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x8) + callResult1);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(is)->Invoke(apValue, (static_cast<uint64_t>(static_cast<uint32_t>(auiNumEls)) << 5));
+    *reinterpret_cast<uint64_t*>(is + 0x8) = (*reinterpret_cast<const uint64_t*>(is + 0x8) + callResult1);
     return callResult1;
 }
 }   // namespace ns_NiBinaryStreamLoad_BSDistantObjectInstanceDataBlock_Instance
@@ -591,10 +592,10 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance(uint64_t os, uint64_t pValue, uint64_t uiNumEls)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(arg1)->Invoke(arg2, (static_cast<uint32_t>(arg3) << 5));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x8) + callResult1);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(os)->Invoke(pValue, (static_cast<uint32_t>(uiNumEls) << 5));
+    *reinterpret_cast<uint64_t*>(os + 0x8) = (*reinterpret_cast<const uint64_t*>(os + 0x8) + callResult1);
     return callResult1;
 }
 }   // namespace ns_NiBinaryStreamSave_BSDistantObjectInstanceDataBlock_Instance
@@ -611,10 +612,10 @@ public:
     virtual uint64_t Invoke(uint64_t, uint64_t) = 0;
 };
 
-uint64_t NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiStreamLoadBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t kStream, uint64_t pValue, uint64_t uiNumEls)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x398);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(arg2, (static_cast<uint64_t>(static_cast<uint32_t>(arg3)) << 5));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(pValue, (static_cast<uint64_t>(static_cast<uint32_t>(uiNumEls)) << 5));
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }
@@ -633,10 +634,10 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance(uint64_t arStream, uint64_t apValue, uint64_t auiNumEls)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(value1)->Invoke(arg2, (static_cast<uint32_t>(arg3) << 5));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(value1)->Invoke(apValue, (static_cast<uint32_t>(auiNumEls) << 5));
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }

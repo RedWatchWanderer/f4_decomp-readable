@@ -406,10 +406,10 @@ struct Frame
 extern unsigned char pPlayer_2[];
 void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(__int64, __int64, __int64, __int64);
 
-int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(__int64 a0, __int64 a1)
+int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(__int64 self, __int64 arEquippedItem)
 {
-    __int64 ammo = (__int64)(*(__int64*)((char*)((__int64)(a1))));
-    __int64 inner = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    __int64 ammo = (__int64)(*(__int64*)((char*)((__int64)(arEquippedItem))));
+    __int64 inner = (__int64)(*(__int64*)((char*)((__int64)(self))));
     uint32_t type = (uint32_t)(*(unsigned char*)((char*)((__int64)(ammo)) + 719));
     uint8_t delta = (uint8_t)((uint8_t)(type) - (uint8_t)10);
     if (delta <= (uint8_t)1)
@@ -418,7 +418,7 @@ int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(__int64 a0, __int64 a1)
         uint32_t flagValue = (uint32_t)0;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         flagValue = (uint32_t)(*(unsigned char*)((char*)((__int64)(ammo)) + 719) != (uint32_t)10);
-        *(__int64*)((char*)((__int64)&frame)) = (__int64)((__int64)(a1));
+        *(__int64*)((char*)((__int64)&frame)) = (__int64)((__int64)(arEquippedItem));
         __int64 addr = (__int64)((__int64)&frame);
         *(int*)(*(__int64*)((char*)((__int64)(inner)))) = (int)(flagValue + (uint32_t)1);
         __int64 target2 = (__int64)(*(__int64*)((char*)((__int64)(inner))));
@@ -976,9 +976,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_5630a0e0(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_5630a0e0(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {

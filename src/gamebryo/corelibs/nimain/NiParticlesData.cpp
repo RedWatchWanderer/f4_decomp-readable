@@ -611,12 +611,12 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void NiParticlesData_ReplaceRotationAxes(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u60;
+	unsigned __int64 u602 = apThis->u60;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u602, false);
 	apThis->u60 = auiArg1;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAxes

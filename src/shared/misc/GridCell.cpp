@@ -128,19 +128,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void GridCellArray_Set_GridCell(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void GridCellArray_Set_GridCell(uint64_t self, uint64_t aiX, uint64_t aiY, uint64_t apGridCell)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    if (!(static_cast<uint32_t>(arg2) >= value1)) {
-        if (!(static_cast<uint32_t>(arg3) >= value1)) {
-            if (!(arg4 == 0)) {
-                const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-                const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg4);
-                *reinterpret_cast<uint64_t*>(value2 + (static_cast<uint64_t>(((static_cast<uint32_t>(arg2) * value1) + static_cast<uint32_t>(arg3))) * 8)) = value3;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if (!(static_cast<uint32_t>(aiX) >= value1)) {
+        if (!(static_cast<uint32_t>(aiY) >= value1)) {
+            if (!(apGridCell == 0)) {
+                const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+                const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apGridCell);
+                *reinterpret_cast<uint64_t*>(value2 + (static_cast<uint64_t>(((static_cast<uint32_t>(aiX) * value1) + static_cast<uint32_t>(aiY))) * 8)) = value3;
                 return;
             }
-            const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-            reinterpret_cast<DispatchInterface1401d2d30_26*>(arg1)->Invoke();
+            const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+            reinterpret_cast<DispatchInterface1401d2d30_26*>(self)->Invoke();
             return;
         }
         return;
@@ -917,13 +917,13 @@ uint64_t TESObjectCELL_RegisterCombinedObjectVisibility(uint64_t);
 
 extern uint64_t tes_2;
 
-uint64_t GridCell_lambda_ecdd78d9_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t GridCell_lambda_ecdd78d9_operator_call(uint64_t self, uint64_t apCell)
 {
     const uint64_t value1 = tes_2;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
-    TESObjectCELL_AttachToWorld(arg2, value2);
-    TESObjectCELL_AttachModels(arg2, 1);
-    return TESObjectCELL_RegisterCombinedObjectVisibility(arg2);
+    TESObjectCELL_AttachToWorld(apCell, value2);
+    TESObjectCELL_AttachModels(apCell, 1);
+    return TESObjectCELL_RegisterCombinedObjectVisibility(apCell);
 }
 }   // namespace ns_GridCell_lambda_ecdd78d9_operator_call
 
@@ -935,13 +935,13 @@ uint64_t TESObjectCELL_RegisterCombinedObjectVisibility(uint64_t);
 
 extern uint64_t tes_2;
 
-uint64_t GridCell_lambda_ecdd78d9_helper_func_cdecl(uint64_t arg1)
+uint64_t GridCell_lambda_ecdd78d9_helper_func_cdecl(uint64_t apCell)
 {
     const uint64_t value1 = tes_2;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
-    TESObjectCELL_AttachToWorld(arg1, value2);
-    TESObjectCELL_AttachModels(arg1, 1);
-    return TESObjectCELL_RegisterCombinedObjectVisibility(arg1);
+    TESObjectCELL_AttachToWorld(apCell, value2);
+    TESObjectCELL_AttachModels(apCell, 1);
+    return TESObjectCELL_RegisterCombinedObjectVisibility(apCell);
 }
 }   // namespace ns_GridCell_lambda_ecdd78d9_helper_func_cdecl
 

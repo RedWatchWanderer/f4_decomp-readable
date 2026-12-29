@@ -126,8 +126,8 @@ void NiFogProperty_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u38 = apThis->u38;
 	apArg1->u3c = apThis->u3c;
 	apArg1->u40 = apThis->u40;
-	unsigned int v0 = apThis->u44;
-	apArg1->u44 = v0;
+	unsigned int u442 = apThis->u44;
+	apArg1->u44 = u442;
 }
 }   // namespace ns_NiFogProperty_CopyMembers
 
@@ -223,16 +223,16 @@ public:
 };
 uint64_t NiColor_SaveBinary(uint64_t, uint64_t);
 
-uint64_t NiFogProperty_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiFogProperty_SaveBinary(uint64_t self, uint64_t kStream)
 {
     NiProperty_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(arg1 + 0x28, 2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_31*>(value2)->Invoke(self + 0x28, 2);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(arg1 + 0x2c, 4);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->Invoke(self + 0x2c, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    return NiColor_SaveBinary(arg1 + 0x30, arg2);
+    return NiColor_SaveBinary(self + 0x30, kStream);
 }
 }   // namespace ns_NiFogProperty_SaveBinary
 

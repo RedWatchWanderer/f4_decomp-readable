@@ -141731,14 +141731,14 @@ void VM::exec_istypelate()
     uint32_t flags = cur->Flags;
     WeakProxy* bonus = cur->Bonus;
     Class* cls = cur->VClass;
-    void* value2 = cur->Value2;
+    void* value22 = cur->Value2;
 
     StackRead1 stack;
     stack.Arg1.Flags = flags;
     Value* top = cur - 1;
     stack.Arg1.Bonus = bonus;
     stack.Arg1.VClass = cls;
-    stack.Arg1.Value2 = value2;
+    stack.Arg1.Value2 = value22;
     OpStack.pCurrent = top;
     stack.Top = top;
 

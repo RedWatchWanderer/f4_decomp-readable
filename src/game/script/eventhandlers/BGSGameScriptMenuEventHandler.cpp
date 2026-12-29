@@ -1780,10 +1780,10 @@ void BGSGameScriptMenuEventHandler_lambda_87334e7a_operator_call(Registration *r
 namespace ns_BGSGameScriptMenuEventHandler_lambda_8714908a_operator_call {
 uint64_t BSFixedString_QString(uint64_t);
 
-int64_t BGSGameScriptMenuEventHandler_lambda_8714908a_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+int64_t BGSGameScriptMenuEventHandler_lambda_8714908a_operator_call(uint64_t self, uint64_t arString1, uint64_t arString2)
 {
-    const uint64_t callResult161 = BSFixedString_QString(arg3);
-    const uint64_t callResult271 = BSFixedString_QString(arg2);
+    const uint64_t callResult161 = BSFixedString_QString(arString2);
+    const uint64_t callResult271 = BSFixedString_QString(arString1);
     const uint32_t callResult381 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(callResult271), reinterpret_cast<const char*>(callResult161)));
     return static_cast<int64_t>(static_cast<int32_t>(callResult381));
 }
@@ -1807,10 +1807,10 @@ namespace ns_BGSGameScriptMenuEventHandler_lambda_68cc1dcd_operator_call {
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t BSStorage_WriteString(uint64_t, uint64_t, uint8_t);
 
-bool BGSGameScriptMenuEventHandler_lambda_68cc1dcd_operator_call(uint64_t arg1, uint64_t arg2)
+bool BGSGameScriptMenuEventHandler_lambda_68cc1dcd_operator_call(uint64_t self, uint64_t arString)
 {
-    const uint64_t callResult1 = BSFixedString_QString(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t callResult1 = BSFixedString_QString(arString);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = BSStorage_WriteString(value2, callResult1, 1);
     return static_cast<uint32_t>(callResult2) == 0;
 }
@@ -2046,10 +2046,10 @@ namespace GameScript
 namespace ns_BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call {
 uint64_t BSStorage_ReadString_BSFixedString(uint64_t, uint64_t, uint8_t);
 
-bool BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call(uint64_t arg1, uint64_t arg2)
+bool BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call(uint64_t self, uint64_t arString)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult1 = BSStorage_ReadString_BSFixedString(value1, arg2, 1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t callResult1 = BSStorage_ReadString_BSFixedString(value1, arString, 1);
     return static_cast<uint32_t>(callResult1) == 0;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_7acb2a14_operator_call
@@ -2259,10 +2259,10 @@ extern "C" void BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValueP
 
 // Removes the entry for the key.
 // src: reasoned name
-void BGSGameScriptMenuEventHandler_lambda_12aeae8b_operator_call(Self* self, Some* a2)
+void BGSGameScriptMenuEventHandler_lambda_12aeae8b_operator_call(Self* self, Some* apEffectList)
 {
     Obj* p = self->m_p0;
-    Map* m = a2->m_p0;
+    Map* m = apEffectList->m_p0;
 
     Hash h;
     BSCRC32_GenerateCRC_uint64(&h, p->m_p0, 0);
@@ -2407,17 +2407,17 @@ void GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(c
 extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSGameScriptMenuEventHandler_lambda_3a36554d_operator_call(char* arg0, char* arg1, char* arg2)
+uint32_t BGSGameScriptMenuEventHandler_lambda_3a36554d_operator_call(char* self, char* aTutorialEvent, char* aspList)
 {
-    char* value1 = *reinterpret_cast<char**>(arg2);
+    char* value1 = *reinterpret_cast<char**>(aspList);
     if (value1 != 0) {
-        char* result2 = BSFixedString_QString(arg1);
-        char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x18));
+        char* result2 = BSFixedString_QString(aTutorialEvent);
+        char* value3 = *reinterpret_cast<char**>((self + 0x10));
+        char* value4 = *reinterpret_cast<char**>((self + 0x18));
         char* value5 = *reinterpret_cast<char**>((value4 + 0x40));
-        char* value6 = *reinterpret_cast<char**>((arg0 + 0x8));
-        char* value7 = *reinterpret_cast<char**>(arg0);
-        char* value8 = *reinterpret_cast<char**>(arg2);
+        char* value6 = *reinterpret_cast<char**>((self + 0x8));
+        char* value7 = *reinterpret_cast<char**>(self);
+        char* value8 = *reinterpret_cast<char**>(aspList);
         char* value9 = value5 != 0 ? value5 : str_empty;
         GameScript_Internal_EventRegistrationObjectList_DumpEventInformationToLog(value8, value9, "tutorial event", result2, value7, value6, value3);
     }
@@ -5412,13 +5412,13 @@ void BSTSmartPointer_operator_assign_GameScript_Internal_EventRegistrationObject
 void BSFixedString_operator_assign(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_operator_assign_EventRegistrationObjectList(char* p0, char* p1)
+char* BSTScatterTableEntry_operator_assign_EventRegistrationObjectList(char* self, char* aRhs)
 {
-    BSFixedString_operator_assign(p0);
-    BSTSmartPointer_operator_assign_GameScript_Internal_EventRegistrationObjectList_BGSGameScriptMenuEventHandler((p0 + 0x8), (p1 + 0x8));
-    char* v3 = *reinterpret_cast<char**>((p1 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0x10)) = v3;
-    return p0;
+    BSFixedString_operator_assign(self);
+    BSTSmartPointer_operator_assign_GameScript_Internal_EventRegistrationObjectList_BGSGameScriptMenuEventHandler((self + 0x8), (aRhs + 0x8));
+    char* v3 = *reinterpret_cast<char**>((aRhs + 0x10));
+    *reinterpret_cast<char**>((self + 0x10)) = v3;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_EventRegistrationObjectList
 

@@ -1019,11 +1019,11 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short value, unsigned short clear, 
 
 // @f4 0x140648c50
 namespace ns_NiBillboardNode_SetField {
-uint64_t NiBillboardNode_SetField(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg1 + 0x140);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x140) = ((static_cast<uint16_t>(arg2) << static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg4)))) | ((~static_cast<uint16_t>(arg3)) & value1));
-    return arg1;
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x140);
+    *reinterpret_cast<uint16_t*>(self + 0x140) = ((static_cast<uint16_t>(uVal) << static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(uPos)))) | ((~static_cast<uint16_t>(uMask)) & value1));
+    return self;
 }
 }   // namespace ns_NiBillboardNode_SetField
 

@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <float.h>
 #include <stdint.h>
+#include "fields/MovementErrorTracker.h"
 
 // @f4 0x14256a6c0
 namespace ns_MovementErrorTracker_ctor {
@@ -243,29 +244,29 @@ typedef uint64_t code_t(...);
 void MovementErrorFrame_Read(uint64_t, uint64_t);
 char BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(int64_t *a1,uint32_t a2);
 
-void MovementErrorTracker_Read(int64_t *a1,int64_t *a2)
+void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
 {
   uint32_t u1;
   bool b2;
   uint32_t h8 [2];
 
-  (**(code_t **)(*a2 + 8))(a2,a1 + 3);
-  (**(code_t **)(*a2 + 0x20))(a2,h8);
-  BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(a1,h8[0]);
+  (**(code_t **)(*arStream + 8))(arStream,self + 3);
+  (**(code_t **)(*arStream + 0x20))(arStream,h8);
+  BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(self,h8[0]);
   u1 = 0;
   for (; u1 < h8[0]; u1++)
   {
-    MovementErrorFrame_Read((uint64_t)u1 * 0x34 + *a1,(uint64_t)(a2));
+    MovementErrorFrame_Read((uint64_t)u1 * 0x34 + *self,(uint64_t)(arStream));
   }
-  (**(code_t **)(*a2 + 8))(a2,(int64_t)a1 + 0x1c);
-  (**(code_t **)(*a2 + 8))(a2,a1 + 4);
-  (**(code_t **)(*a2 + 8))(a2,(int64_t)a1 + 0x24);
-  (**(code_t **)(*a2 + 8))(a2,a1 + 5);
-  (**(code_t **)(*a2 + 8))(a2,(int64_t)a1 + 0x2c);
-  *(short *)(a1 + 6) = (short)(int64_t)(*(float *)(a1 + 3) * 30.0f);
-  b2 = ((uint32_t)(int64_t)(*(float *)(a1 + 3) * 30.0f) & 0xffff) == *(uint32_t *)(a1 + 2);
-  *(bool *)((int64_t)a1 + 0x34) = b2;
-  *(uint16_t *)((int64_t)a1 + 0x32) = b2 ? 0 : (uint16_t)(*(uint32_t *)(a1 + 2) - 1);
+  (**(code_t **)(*arStream + 8))(arStream,(int64_t)self + 0x1c);
+  (**(code_t **)(*arStream + 8))(arStream,self + 4);
+  (**(code_t **)(*arStream + 8))(arStream,(int64_t)self + 0x24);
+  (**(code_t **)(*arStream + 8))(arStream,self + 5);
+  (**(code_t **)(*arStream + 8))(arStream,(int64_t)self + 0x2c);
+  *(short *)(self + 6) = (short)(int64_t)(*(float *)(self + 3) * 30.0f);
+  b2 = ((uint32_t)(int64_t)(*(float *)(self + 3) * 30.0f) & 0xffff) == *(uint32_t *)(self + 2);
+  ((fields::MovementErrorTracker *)self)->Buffering = b2;
+  ((fields::MovementErrorTracker *)self)->ErrorFrameCurrentIndex = b2 ? 0 : (uint16_t)(*(uint32_t *)(self + 2) - 1);
   return;
 }
 }   // namespace ns_MovementErrorTracker_Read

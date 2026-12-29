@@ -1159,10 +1159,10 @@ void BSTScatterTableKernel_NoOpFunctor_BSTArray_ushort()
 namespace ns_BSNavmeshCoverEdge_QContinuous_uint {
 extern unsigned char BSNavmeshCoverEdgeBase_CONTINUOUS_MASK[];
 
-uint32_t BSNavmeshCoverEdge_QContinuous_uint(uint64_t arg1, uint64_t arg2)
+uint32_t BSNavmeshCoverEdge_QContinuous_uint(uint64_t self, uint64_t auiDirection)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) + ((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) + static_cast<uint64_t>(static_cast<uint32_t>(arg2))) * 8));
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) + ((static_cast<uint64_t>(static_cast<uint32_t>(auiDirection)) + static_cast<uint64_t>(static_cast<uint32_t>(auiDirection))) * 8));
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x4);
     return (value1 & value2);
 }
 }   // namespace ns_BSNavmeshCoverEdge_QContinuous_uint

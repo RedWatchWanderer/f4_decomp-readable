@@ -315,8 +315,8 @@ void Scaleform_Render_Primitive_dtor(Object*);
 
 void Scaleform_Render_TextLayerPrimitive_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u68;
-	Scaleform_Memory_pGlobalHeap->V12(v0);
+	unsigned __int64 u682 = apThis->u68;
+	Scaleform_Memory_pGlobalHeap->V12(u682);
 	Scaleform_Render_Primitive_dtor(apThis);
 }
 }   // namespace ns_Scaleform_Render_TextLayerPrimitive_dtor
@@ -414,16 +414,16 @@ void Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_67_operator_new(uint6
 namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_TextPrimitiveBundle {
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
-uint64_t Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_TextPrimitiveBundle(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_TextPrimitiveBundle(uint64_t self, uint64_t src)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
         Scaleform_RefCountImpl_Release(value1);
-        *reinterpret_cast<uint64_t*>(arg1) = arg2;
-        return arg1;
+        *reinterpret_cast<uint64_t*>(self) = src;
+        return self;
     }
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = src;
+    return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_TextPrimitiveBundle
 
@@ -797,11 +797,11 @@ struct Obj_C {
     Obj_B *p50;
 };
 
-void Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry(void *a1, void *a2, Obj_A *a3, Obj_C *a4)
+void Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry(void *self, void *a2, Obj_A *p, Obj_C *r)
 {
-    Obj_V *v = a3->p28;
+    Obj_V *v = p->p28;
     if (v) {
-        Obj_B *obj = a4->p50;
+        Obj_B *obj = r->p50;
         Obj_StackArg arg;
         arg.p0 = &v->field_38;
         Obj_BVtbl *vtbl = obj->vtbl;
@@ -994,14 +994,14 @@ void* Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize(void* p)
 
 // @f4 0x142478230
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr {
-uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr(uint64_t arg1)
+uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 <= 2)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         return value2;
     }
-    return arg1 + 0x8;
+    return self + 0x8;
 }
 }   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr
 
@@ -1193,18 +1193,18 @@ namespace ns_Scaleform_Render_TextPrimitiveBundle_Prepare {
 extern uint64_t Scaleform_Render_TextPrepareBuffer_ProcessPrimitive(uint64_t, uint64_t);
 extern void Scaleform_Render_TextPrimitiveBundle_startPrimitive(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_TextPrimitiveBundle_Prepare(int64_t argument1,int64_t argument2,int64_t argument3,uint8_t argument4)
+uint64_t Scaleform_Render_TextPrimitiveBundle_Prepare(int64_t self,int64_t item,int64_t qp,uint8_t waitForCache)
 {
-  uint64_t value1;
+  uint64_t processPrimitive;
 
-  if (*(int *)(argument3 + 0x2c) != 0) {
+  if (*(int *)(qp + 0x2c) != 0) {
     return 0;
   }
-  if (argument2 != *(int64_t *)(argument3 + 0x48)) {
-    Scaleform_Render_TextPrimitiveBundle_startPrimitive((uint64_t)(argument1 + -0x38), (uint64_t)(argument2), (uint64_t)(argument3 + 0x48), (uint64_t)(argument3));
+  if (item != *(int64_t *)(qp + 0x48)) {
+    Scaleform_Render_TextPrimitiveBundle_startPrimitive((uint64_t)(self + -0x38), (uint64_t)(item), (uint64_t)(qp + 0x48), (uint64_t)(qp));
   }
-  value1 = Scaleform_Render_TextPrepareBuffer_ProcessPrimitive((uint64_t)(argument3 + 0x48), (uint64_t)(argument4));
-  return value1;
+  processPrimitive = Scaleform_Render_TextPrepareBuffer_ProcessPrimitive((uint64_t)(qp + 0x48), (uint64_t)(waitForCache));
+  return processPrimitive;
 }
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_Prepare
 
@@ -2015,17 +2015,17 @@ namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr {
 typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(uint64_t argument1,uint64_t argument2,int64_t argument3,uint64_t argument4, int64_t argument5)
+int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(uint64_t self,uint64_t index,int64_t source,uint64_t size, int64_t allocSize)
 {
   int64_t value1;
 
-  value1 = ((Callback4R)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x70)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1), (uint64_t)(argument5 * 8), (uint64_t)(0));
+  value1 = ((Callback4R)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x70)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self), (uint64_t)(allocSize * 8), (uint64_t)(0));
   if (value1 != 0) {
-    if (argument2 != 0) {
-      memcpy((void *)(value1), (const void *)(argument3), (size_t)(argument2 * 8));
+    if (index != 0) {
+      memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));
     }
-    if (argument2 < argument4) {
-      memcpy((void *)(value1 + (argument2 + 1) * 8), (const void *)(argument3 + argument2 * 8), (size_t)((argument4 - argument2) * 8));
+    if (index < size) {
+      memcpy((void *)(value1 + (index + 1) * 8), (const void *)(source + index * 8), (size_t)((size - index) * 8));
     }
   }
   return value1;

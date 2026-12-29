@@ -142,9 +142,9 @@ typedef int64_t code_t(...);
 
 
 uint64_t hkPackfileHeader_getSectionHeader(uint64_t a1,int64_t a2,int a3) throw();
-int32_t hkNativePackfileUtils_getRequiredBufferSize(int64_t a1)
+int32_t hkNativePackfileUtils_getRequiredBufferSize(int64_t packfileData)
 {
-  uint64_t l1;
+  uint64_t sectionHeader;
   uint32_t u2;
   int32_t i4;
   uint32_t u3;
@@ -152,15 +152,15 @@ int32_t hkNativePackfileUtils_getRequiredBufferSize(int64_t a1)
   u2 = 0;
   u3 = 0;
   i4 = 0;
-  if (0 < *(int *)(0x14 + a1)) {
+  if (0 < *(int *)(0x14 + packfileData)) {
     do {
-      l1 = hkPackfileHeader_getSectionHeader(a1,a1,i4);
-      u3 = u3 + (*(int *)(l1 + 36) - *(int *)(l1 + 0x20)) / 0xc;
-      u2 = u2 + ((*(int *)(l1 + 0x2c) + *(int *)(l1 + 24)) - *(int32_t *)(0x24 + l1));
+      sectionHeader = hkPackfileHeader_getSectionHeader(packfileData,packfileData,i4);
+      u3 = u3 + (*(int *)(sectionHeader + 36) - *(int *)(sectionHeader + 0x20)) / 0xc;
+      u2 = u2 + ((*(int *)(sectionHeader + 0x2c) + *(int *)(sectionHeader + 24)) - *(int32_t *)(0x24 + sectionHeader));
       i4 = i4 + 1;
-    } while (i4 < *(int *)(20 + a1));
+    } while (i4 < *(int *)(20 + packfileData));
   }
-  return ((uint64_t)u3 + (uint64_t)*(unsigned int *)(a1 + 20) * 4 + 3) * 0x10 + (uint64_t)u2
+  return ((uint64_t)u3 + (uint64_t)*(unsigned int *)(packfileData + 20) * 4 + 3) * 0x10 + (uint64_t)u2
   ;
 }
 }   // namespace ns_hkNativePackfileUtils_getRequiredBufferSize
@@ -225,24 +225,24 @@ namespace ns_hkNativePackfileUtils_getImportsExports {
 extern void hkPackfileSectionHeader_getExports(uint64_t, uint64_t, uint64_t);
 extern void hkPackfileSectionHeader_getImports(uint64_t, uint64_t, uint64_t);
 
-void hkNativePackfileUtils_getImportsExports(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hkNativePackfileUtils_getImportsExports(int64_t loadedBuffer,uint64_t expOut,uint64_t impOut)
 {
   int64_t value1;
-  int value2;
+  int index;
   int64_t value3;
-  int64_t value4;
+  int64_t index2;
 
-  value2 = 0;
-  if (0 < *(int *)(argument1 + 0x20)) {
-    value4 = 0;
+  index = 0;
+  if (0 < *(int *)(loadedBuffer + 0x20)) {
+    index2 = 0;
     do {
-      value3 = *(int64_t *)(argument1 + 0x18) + value4;
-      value1 = *(int *)(value3 + 0x14) + argument1;
-      hkPackfileSectionHeader_getExports((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(argument2));
-      hkPackfileSectionHeader_getImports((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(argument3));
-      value2 = value2 + 1;
-      value4 = value4 + 0x40;
-    } while (value2 < *(int *)(argument1 + 0x20));
+      value3 = *(int64_t *)(loadedBuffer + 0x18) + index2;
+      value1 = *(int *)(value3 + 0x14) + loadedBuffer;
+      hkPackfileSectionHeader_getExports((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(expOut));
+      hkPackfileSectionHeader_getImports((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(impOut));
+      index = index + 1;
+      index2 = index2 + 0x40;
+    } while (index < *(int *)(loadedBuffer + 0x20));
   }
   return;
 }
@@ -429,8 +429,8 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
     uint8_t t6;
     uint8_t t7;
     uint8_t t8;
-    uint8_t* r9;
-    int32_t r10;
+    uint8_t* currentVersion;
+    int32_t strCmp;
     if (((uint64_t)a1 == (uint64_t)0)) {
         if (((uint64_t)a2 != (uint64_t)0)) {
             *(uint64_t*)(a2) = (uint64_t)str_Pointer_is_null;
@@ -529,16 +529,16 @@ uint8_t* hkNativePackfileUtils_validatePackfileHeader(uint8_t* a0, uint8_t* a1, 
                                         *(uint32_t*)(a0) = 1;
                                         return a0;
                                     } else {
-                                        r9 = hkVersionUtil_getCurrentVersion();
-                                        r10 = hkString_strCmp((a1 + 0x28), r9);
-                                        if (((uint32_t)r10 != 0)) {
+                                        currentVersion = hkVersionUtil_getCurrentVersion();
+                                        strCmp = hkString_strCmp((a1 + 0x28), currentVersion);
+                                        if (((uint32_t)strCmp != 0)) {
                                             if (((uint64_t)a2 != (uint64_t)0)) {
                                                 *(uint64_t*)(a2) = (uint64_t)str_Packfile_contents_are_not_up_to_date;
                                                 v13 = a2;
                                                 v14 = str_Packfile_contents_are_not_up_to_date;
                                             } else {
                                                 v13 = 0;
-                                                v14 = (uint8_t*)r10;
+                                                v14 = (uint8_t*)strCmp;
                                             }
                                             *(uint32_t*)(a0) = 1;
                                             return a0;
@@ -785,7 +785,7 @@ Item* hkPackfileHeader_getSectionHeader(Container* container, Container* other, 
 void hkPackfileSectionHeader_getExports(Item* item, void* target, void* arg);
 void hkPackfileSectionHeader_getImports(Item* item, void* target, void* arg);
 
-void getImportsExportsInPlace(Container* container, void* arg2, void* arg3)
+void getImportsExportsInPlace(Container* container, void* expOut, void* impOut)
 {
     int i = 0;
     Item* item;
@@ -796,8 +796,8 @@ void getImportsExportsInPlace(Container* container, void* arg2, void* arg3)
 
     for (; i < container->count; ++i) {
         uint8_t* target = (uint8_t*)container + item->offset;
-        hkPackfileSectionHeader_getExports(item, target, arg2);
-        hkPackfileSectionHeader_getImports(item, target, arg3);
+        hkPackfileSectionHeader_getExports(item, target, expOut);
+        hkPackfileSectionHeader_getImports(item, target, impOut);
         ++item;
     }
 }
@@ -2202,20 +2202,20 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 
 // @f4 0x14174c590
 namespace ns_hkArray_char_hkContainerHeapAllocator_swap {
-void hkArray_char_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_char_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_char_hkContainerHeapAllocator_swap

@@ -211,10 +211,10 @@ struct vc0 {
 };
 
 
-void BGSAIWorldLocation_GetOuterBoundRadius(__int64 a0)
+void BGSAIWorldLocation_GetOuterBoundRadius(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s11();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s11();
     return;
 }
 }   // namespace ns_BGSAIWorldLocation_GetOuterBoundRadius
@@ -246,10 +246,10 @@ struct vc0 {
 };
 
 
-void BGSAIWorldLocation_GetHeight(__int64 a0)
+void BGSAIWorldLocation_GetHeight(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s11();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s11();
     return;
 }
 }   // namespace ns_BGSAIWorldLocation_GetHeight

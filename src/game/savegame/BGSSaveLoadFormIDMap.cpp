@@ -458,8 +458,8 @@ unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64);
 
 unsigned int BGSSaveLoadFormIDMap_GetFormID(Object* apThis, unsigned int auiArg1)
 {
-	unsigned char r0 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
-	if ((unsigned char)r0)
+	unsigned char formIDCreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
+	if ((unsigned char)formIDCreated)
 	{
 	return (unsigned int)auiArg1;
 	}

@@ -10,11 +10,11 @@ extern uint64_t hkString_strLen(uint64_t);
 
 void hkSubString_operator_assign(int64_t *argument1,int64_t argument2)
 {
-  int value1;
+  int strLen;
 
   *argument1 = argument2;
-  value1 = (int)hkString_strLen((uint64_t)(argument2));
-  argument1[1] = (int64_t)value1 + *argument1;
+  strLen = (int)hkString_strLen((uint64_t)(argument2));
+  argument1[1] = (int64_t)strLen + *argument1;
   return;
 }
 }   // namespace ns_hkSubString_operator_assign
@@ -106,9 +106,9 @@ hkBool hkSubString::operator==(const hkSubString& rhs) const
 namespace ns_operator_shl {
 extern void hkOstream_write(uint64_t, uint64_t, uint32_t);
 
-uint64_t operator_shl(uint64_t argument1,int *argument2)
+uint64_t operator_shl(uint64_t stream,int *text)
 {
-  hkOstream_write((uint64_t)(argument1), (uint64_t)(*(uint64_t *)argument2), (uint32_t)(argument2[2] - *argument2));
-  return argument1;
+  hkOstream_write((uint64_t)(stream), (uint64_t)(*(uint64_t *)text), (uint32_t)(text[2] - *text));
+  return stream;
 }
 }   // namespace ns_operator_shl

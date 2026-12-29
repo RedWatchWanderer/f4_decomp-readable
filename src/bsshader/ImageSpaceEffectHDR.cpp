@@ -394,11 +394,11 @@ void BSGraphics_RenderTargetManager_AcquireDepthStencil(void*, unsigned int);
 
 void ImageSpaceTexture_AcquireTarget(Object* apThis)
 {
-	unsigned int v0 = apThis->u10;
-	if ((int)v0 >= 0)
+	unsigned int u102 = apThis->u10;
+	if ((int)u102 >= 0)
 	{
-	unsigned char r0 = BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(BSGraphics_gRenderTargetManager, v0);
-	unsigned char v1 = !(unsigned char)r0;
+	unsigned char isAcquiredRenderTarget = BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(BSGraphics_gRenderTargetManager, u102);
+	unsigned char v1 = !(unsigned char)isAcquiredRenderTarget;
 	apThis->u24 = v1;
 	if (!v1)
 	{
@@ -407,11 +407,11 @@ void ImageSpaceTexture_AcquireTarget(Object* apThis)
 	BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics_gRenderTargetManager, apThis->u10);
 	return;
 	}
-	unsigned int v2 = apThis->u14;
-	if ((int)v2 >= 0)
+	unsigned int u142 = apThis->u14;
+	if ((int)u142 >= 0)
 	{
-	unsigned char r2 = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, v2);
-	unsigned char v3 = !(unsigned char)r2;
+	unsigned char isAcquiredDepthStencil = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, u142);
+	unsigned char v3 = !(unsigned char)isAcquiredDepthStencil;
 	apThis->u24 = v3;
 	if (!v3)
 	{
@@ -420,11 +420,11 @@ void ImageSpaceTexture_AcquireTarget(Object* apThis)
 	BSGraphics_RenderTargetManager_AcquireDepthStencil(BSGraphics_gRenderTargetManager, apThis->u14);
 	return;
 	}
-	unsigned int v4 = apThis->u18;
-	if ((int)v4 >= 0)
+	unsigned int u182 = apThis->u18;
+	if ((int)u182 >= 0)
 	{
-	unsigned char r4 = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, v4);
-	unsigned char v5 = !(unsigned char)r4;
+	unsigned char isAcquiredDepthStencil2 = BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(BSGraphics_gRenderTargetManager, u182);
+	unsigned char v5 = !(unsigned char)isAcquiredDepthStencil2;
 	apThis->u24 = v5;
 	if (v5)
 	{

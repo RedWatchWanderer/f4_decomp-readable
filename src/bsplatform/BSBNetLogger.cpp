@@ -25,13 +25,13 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern "C" void* BSPlatform_BSBethesdaPlatform_GetRequest(void* self, void* arg);
 extern "C" void BSPlatform_BSAsyncRequestBase_SetName(void* self, void* arg);
 
-extern "C" void BSPlatform_BSBNetLogger_SubmitRequestForLogging(void* arg1, void* arg2)
+extern "C" void BSPlatform_BSBNetLogger_SubmitRequestForLogging(void* aRequestId, void* apRequestName)
 {
     void* obj = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x54) != 0) {
-        void* result = BSPlatform_BSBethesdaPlatform_GetRequest(obj, arg1);
+        void* result = BSPlatform_BSBethesdaPlatform_GetRequest(obj, aRequestId);
         if (result != nullptr) {
-            BSPlatform_BSAsyncRequestBase_SetName(result, arg2);
+            BSPlatform_BSAsyncRequestBase_SetName(result, apRequestName);
         }
     }
 }

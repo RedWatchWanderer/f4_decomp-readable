@@ -190,12 +190,12 @@ void BSTArrayBase_ctor(char*);
 void BSTArrayHeapAllocator_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ActiveEffectList_ctor(char* arg0)
+char* ActiveEffectList_ctor(char* self)
 {
-    BSTArrayHeapAllocator_ctor(arg0);
-    BSTArrayBase_ctor((arg0 + 0x10));
-    *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = 0x0;
-    return arg0;
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor((self + 0x10));
+    *reinterpret_cast<uint8_t*>((self + 0x18)) = 0x0;
+    return self;
 }
 }   // namespace ns_ActiveEffectList_ctor
 

@@ -244,19 +244,19 @@ int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int val
     unsigned int value6;
     unsigned int value7;
     unsigned int result;
-    __int64 value8;
+    __int64 bSTArrayHeapAllocator;
     __int64 value9;
     value5 = value3;
     value6 = *(int*)((char*)obj + 0x10);
     value7 = value;
     result = value4;
     if (value6 != 0) {
-        value8 = FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(obj, (__int64)&value);
-        if ((unsigned int)value8 == -1) {
+        bSTArrayHeapAllocator = FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(obj, (__int64)&value);
+        if ((unsigned int)bSTArrayHeapAllocator == -1) {
             value9 = value6 + -1;
         } else {
-            if ((unsigned int)value8 == 0) goto done;
-            value9 = (unsigned int)value8 + -1;
+            if ((unsigned int)bSTArrayHeapAllocator == 0) goto done;
+            value9 = (unsigned int)bSTArrayHeapAllocator + -1;
         }
         value5 = *(int*)((char*)*(__int64*)obj + value9 * 4);
         done:
@@ -722,23 +722,23 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BSGameSound_Pause(uint64_t arg1, uint64_t arg2)
+void BSGameSound_Pause(uint64_t self, uint64_t abFromCategory)
 {
-    if (static_cast<uint8_t>(arg2) != 0) {
-        const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x98);
+    if (static_cast<uint8_t>(abFromCategory) != 0) {
+        const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x98);
         if ((static_cast<uint8_t>((value1 >> 7)) & 1) == 0) {
             return;
         }
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        reinterpret_cast<DispatchInterface_1e*>(arg1)->Invoke();
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+        reinterpret_cast<DispatchInterface_1e*>(self)->Invoke();
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x98) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x98) | 0x80000);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x98);
+    *reinterpret_cast<uint32_t*>(self + 0x98) = (*reinterpret_cast<const uint32_t*>(self + 0x98) | 0x80000);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x98);
     if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_1e*>(arg1)->Invoke();
+    reinterpret_cast<DispatchInterface_1e*>(self)->Invoke();
     return;
 }
 }   // namespace ns_BSGameSound_Pause
@@ -780,38 +780,38 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BSGameSound_UnPause(uint64_t arg1, uint64_t arg2)
+void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
 {
-    if (!(static_cast<uint8_t>(arg2) != 0)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x98) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x98) & 0xfff7ffffu);
+    if (!(static_cast<uint8_t>(abFromCategory) != 0)) {
+        *reinterpret_cast<uint32_t*>(self + 0x98) = (*reinterpret_cast<const uint32_t*>(self + 0x98) & 0xfff7ffffu);
     }
-    const uint32_t value231 = *reinterpret_cast<const uint32_t*>(arg1 + 0x98);
+    const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x98);
     if (!((static_cast<uint8_t>((value231 >> 9)) & 1) == 0)) {
-        if (static_cast<uint8_t>(arg2) == 0) {
-            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
+        if (static_cast<uint8_t>(abFromCategory) == 0) {
+            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x70);
             if (value501 == 0) {
-                const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg1);
-                reinterpret_cast<DispatchInterface_50*>(arg1)->Invoke();
+                const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
+                reinterpret_cast<DispatchInterface_50*>(self)->Invoke();
             } else {
                 const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                 const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->Invoke();
                 if (!(static_cast<uint8_t>(callResult621) != 0)) {
-                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg1);
-                    reinterpret_cast<DispatchInterface_50*>(arg1)->Invoke();
+                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
+                    reinterpret_cast<DispatchInterface_50*>(self)->Invoke();
                 }
             }
         } else {
             if (!((static_cast<uint8_t>((value231 >> 0x13)) & 1) != 0)) {
-                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
+                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x70);
                 if (value501 == 0) {
-                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg1);
-                    reinterpret_cast<DispatchInterface_50*>(arg1)->Invoke();
+                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
+                    reinterpret_cast<DispatchInterface_50*>(self)->Invoke();
                 } else {
                     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                     const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->Invoke();
                     if (!(static_cast<uint8_t>(callResult621) != 0)) {
-                        const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg1);
-                        reinterpret_cast<DispatchInterface_50*>(arg1)->Invoke();
+                        const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
+                        reinterpret_cast<DispatchInterface_50*>(self)->Invoke();
                     }
                 }
             }
@@ -1651,10 +1651,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 a0)
+void BSISoundOutputModel_GetAttenuatesWithDistance(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s4();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuatesWithDistance
@@ -1679,10 +1679,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetEffectChain(__int64 a0)
+void BSISoundOutputModel_GetEffectChain(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s13();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s13();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetEffectChain
@@ -1746,10 +1746,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetStaticAttenuation(__int64 a0)
+void BSISoundOutputModel_GetStaticAttenuation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s12();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s12();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetStaticAttenuation
@@ -1762,10 +1762,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetUsesHRTF(__int64 a0)
+void BSISoundOutputModel_GetUsesHRTF(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetUsesHRTF

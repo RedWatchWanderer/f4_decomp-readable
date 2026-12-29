@@ -384,42 +384,42 @@ public:
     uint64_t unk40;             // 0x40
     uint64_t unk48;             // 0x48
     uint64_t unk50;             // 0x50
-    uint64_t pCombatBlackboard;             // 0x58
-    uint64_t pBehaviorController;             // 0x60
+    uint64_t unk58;             // 0x58
+    uint64_t unk60;             // 0x60
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker;   // 0x68
-    uint32_t hTarget_iBits;                                                     // 0x6c
+    uint32_t unk6c;                                                     // 0x6c
     uint64_t unk70;             // 0x70
     uint64_t unk78;             // 0x78
-    uint64_t pCurrentCombatStyle;             // 0x80
+    uint64_t unk80;             // 0x80
     uint64_t unk88;             // 0x88
     uint64_t unk90;             // 0x90
-    uint64_t AimControllerArray_pBuffer;             // 0x98
+    uint64_t unk98;             // 0x98
     uint64_t unka0;             // 0xa0
     uint64_t unka8;             // 0xa8
-    uint64_t pActiveAimController;             // 0xb0
-    uint64_t pCurrentAimController;             // 0xb8
-    uint64_t ViewControllerArray_pBuffer;             // 0xc0
+    uint64_t unkb0;             // 0xb0
+    uint64_t unkb8;             // 0xb8
+    uint64_t unkc0;             // 0xc0
     uint64_t unkc8;             // 0xc8
     uint64_t unkd0;             // 0xd0
-    uint64_t pActiveViewController;             // 0xd8
-    uint64_t CombatAreaArray_pBuffer;             // 0xe0
+    uint64_t unkd8;             // 0xd8
+    uint64_t unke0;             // 0xe0
     uint64_t unke8;             // 0xe8
     uint64_t unkf0;             // 0xf0
-    uint64_t pActiveCombatArea;             // 0xf8
-    uint64_t TargetSelectorArray_pBuffer;            // 0x100
+    uint64_t unkf8;             // 0xf8
+    uint64_t unk100;            // 0x100
     uint64_t unk108;            // 0x108
     uint64_t unk110;            // 0x110
-    uint64_t spDefaultTargetSelector_m_pObject;            // 0x118
-    uint64_t pActiveTargetSelector;            // 0x120
-    uint64_t CombatObjectArray_pBuffer;            // 0x128
+    uint64_t unk118;            // 0x118
+    uint64_t unk120;            // 0x120
+    uint64_t unk128;            // 0x128
     uint64_t unk130;            // 0x130
     uint64_t unk138;            // 0x138
     uint64_t unk140;            // 0x140
     uint64_t unk148;            // 0x148
     uint64_t unk150;            // 0x150
-    uint64_t BehaviorTreeMap_pTerminator;            // 0x158
+    uint64_t unk158;            // 0x158
     uint64_t unk160;            // 0x160
-    uint64_t BehaviorTreeMap_pTable;            // 0x168
+    uint64_t unk168;            // 0x168
     uint64_t unk170;            // 0x170
     Actor* pCachedAttacker;                                             // 0x178
 };

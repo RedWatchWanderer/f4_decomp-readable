@@ -69,9 +69,9 @@ void BSShaderUtil_SetMaterialAlpha(Target* target, float value, bool flag)
 namespace ns_BSShaderUtil_RecursiveSetPropertyWireframe {
 uint64_t BSShaderProperty_SetFlagRecurse(uint64_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t arg1, uint64_t arg2)
+uint64_t BSShaderUtil_RecursiveSetPropertyWireframe(uint64_t apObject, uint64_t abWireframe)
 {
-    const uint64_t callResult1 = BSShaderProperty_SetFlagRecurse(arg1, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(arg2)), 0, 0x40);
+    const uint64_t callResult1 = BSShaderProperty_SetFlagRecurse(apObject, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x30), static_cast<uint32_t>(static_cast<uint8_t>(abWireframe)), 0, 0x40);
     return callResult1;
 }
 }   // namespace ns_BSShaderUtil_RecursiveSetPropertyWireframe
@@ -736,7 +736,7 @@ uint64_t BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(uint64_t, uint64_
 
 extern unsigned char GeomTestFuncs_IsEditorModifiable[];
 
-uint64_t BSShaderUtil_SetEditorAlphaTestRef(uint64_t arg1, uint64_t arg2)
+uint64_t BSShaderUtil_SetEditorAlphaTestRef(uint64_t apRoot, uint64_t ausTestRef)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -746,8 +746,8 @@ uint64_t BSShaderUtil_SetEditorAlphaTestRef(uint64_t arg1, uint64_t arg2)
     LocalHelperState1 localState1;
     localState1.value3 = 0;
     localState1.value1 = reinterpret_cast<uintptr_t>(GeomTestFuncs_IsEditorModifiable);
-    localState1.value2 = static_cast<uint32_t>(static_cast<uint16_t>(arg2));
-    const uint64_t callResult1 = BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(arg1, reinterpret_cast<uintptr_t>(&localState1));
+    localState1.value2 = static_cast<uint32_t>(static_cast<uint16_t>(ausTestRef));
+    const uint64_t callResult1 = BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(apRoot, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 }   // namespace ns_BSShaderUtil_SetEditorAlphaTestRef
@@ -2433,7 +2433,7 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64);
 
 void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 obj)
 {
-    __int64 value2;
+    __int64 allocate;
     __int64 value3;
     unsigned int index;
     __int64 value4;
@@ -2445,9 +2445,9 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 obj)
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
             }
-            value2 = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, 136, 0, 0);
-            if (value2 != 0) {
-                value3 = BSEffectShaderProperty_ctor(value2);
+            allocate = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, 136, 0, 0);
+            if (allocate != 0) {
+                value3 = BSEffectShaderProperty_ctor(allocate);
             } else {
                 value3 = 0;
             }
@@ -5614,7 +5614,7 @@ namespace ns_BSTObjectArena_ClearFront_BSShaderUtil {
 
 void BSTObjectArenaScrapAlloc_Deallocate(uint8_t*, uint8_t*);
 
-void BSTObjectArena_ClearFront_BSShaderUtil(uint8_t* self, bool a1)
+void BSTObjectArena_ClearFront_BSShaderUtil(uint8_t* self, bool abFreeMemory)
 {
     uint64_t t0;
     uint64_t t1;
@@ -5630,7 +5630,7 @@ void BSTObjectArena_ClearFront_BSShaderUtil(uint8_t* self, bool a1)
         } else {
             *(uint64_t*)(self + 0x30) = t1;
         }
-        if (((uint8_t)(uint8_t)a1 != (uint8_t)0x0)) {
+        if (((uint8_t)(uint8_t)abFreeMemory != (uint8_t)0x0)) {
             BSTObjectArenaScrapAlloc_Deallocate(self, (uint8_t*)t0);
         } else {
             *(uint64_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x20100)) = *(uint64_t*)(self + 0x20);
@@ -5858,20 +5858,20 @@ uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup(uint64_t arg1, uint32_t arg2, uint32_t arg3)
+void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup(uint64_t self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0;
+    localState1.value2 = self;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(arg1 + 0x18, reinterpret_cast<uintptr_t>(&localState1), (arg2 > arg3) ? arg2 : arg3, 8);
+    const uint64_t callResult1 = BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 8);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        if (!(arg3 == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x18) = arg3;
+        if (!(aiInitialSize == 0)) {
+            *reinterpret_cast<uint32_t*>(self + 0x18) = aiInitialSize;
             return;
         }
         return;

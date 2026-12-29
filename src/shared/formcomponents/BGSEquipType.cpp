@@ -261,18 +261,18 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t BGSEquipType_GetFormAsEquipType(uint64_t);
 extern uint64_t BGSEquipSlot_GetBaseSlotIndex(uint64_t, uint64_t);
 
-uint64_t BGSEquipType_GetEquipSlotIndex(uint64_t *argument1,int64_t argument2)
+uint64_t BGSEquipType_GetEquipSlotIndex(uint64_t *arObject,int64_t apEquipSlot)
 {
-  int64_t *value1;
+  int64_t *formAsEquipType;
   int64_t value2;
   uint64_t value3;
 
-  value3 = argument1[1];
-  value1 = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(*argument1));
-  if (value1 != (int64_t *)0x0) {
-    value2 = ((Callback2R)(*(uint64_t *)(*value1 + 0x38)))((uint64_t)(value1), (uint64_t)(value3));
-    if ((value2 != 0) && (value2 != argument2)) {
-      value3 = BGSEquipSlot_GetBaseSlotIndex((uint64_t)(value2), (uint64_t)(argument2));
+  value3 = arObject[1];
+  formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(*arObject));
+  if (formAsEquipType != (int64_t *)0x0) {
+    value2 = ((Callback2R)(*(uint64_t *)(*formAsEquipType + 0x38)))((uint64_t)(formAsEquipType), (uint64_t)(value3));
+    if ((value2 != 0) && (value2 != apEquipSlot)) {
+      value3 = BGSEquipSlot_GetBaseSlotIndex((uint64_t)(value2), (uint64_t)(apEquipSlot));
       return value3;
     }
   }

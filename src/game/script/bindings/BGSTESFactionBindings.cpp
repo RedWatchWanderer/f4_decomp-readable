@@ -281,16 +281,16 @@ public:
     virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
 };
 
-uint8_t GameScript_SendPlayerToJailFunctor_LoadImpl(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t GameScript_SendPlayerToJailFunctor_LoadImpl(uint64_t self, uint64_t aStorage, uint64_t arg3, uint64_t arg4)
 {
     uint8_t outputValue1;
-    const uint64_t callResult1 = GameScript_ReadFormIDFromSave(arg2, arg1 + 0x10, arg3, arg4);
+    const uint64_t callResult1 = GameScript_ReadFormIDFromSave(aStorage, self + 0x10, arg3, arg4);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_30*>(arg2)->Invoke(1, reinterpret_cast<uintptr_t>(&outputValue1));
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aStorage);
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_30*>(aStorage)->Invoke(1, reinterpret_cast<uintptr_t>(&outputValue1));
         if (!(static_cast<uint32_t>(callResult2) != 0)) {
             const uint8_t value4 = outputValue1;
-            *reinterpret_cast<uint8_t*>(arg1 + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
+            *reinterpret_cast<uint8_t*>(self + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
             return 1;
         }
         return 0;
@@ -305,11 +305,11 @@ uint32_t TESObjectREFR_GetGoldAmount(char*);
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool GameScript_mem_Faction_CanPayCrimeGold(char* arg0, char* arg1, char* arg2)
+bool GameScript_mem_Faction_CanPayCrimeGold(char* apVM, char* auiStackID, char* apSelf)
 {
     char* value1 = pPlayer_2;
     char* value2 = *reinterpret_cast<char**>(value1);
-    uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, char*)>(value1))[217](value1, arg2);
+    uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, char*)>(value1))[217](value1, apSelf);
     uint32_t result4 = TESObjectREFR_GetGoldAmount(value1);
     bool value5 = result4 >= result3;
     return value5;

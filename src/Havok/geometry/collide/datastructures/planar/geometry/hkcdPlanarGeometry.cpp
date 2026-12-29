@@ -1324,18 +1324,18 @@ namespace ns_hkInt128Vector4_subMul_3 {
 extern void hkSimdInt_128_setMul(uint64_t, uint64_t, uint64_t);
 extern void hkSimdInt_128_setSub(uint64_t, uint64_t, uint64_t);
 
-void hkInt128Vector4_subMul_3(int64_t argument1,uint64_t argument2,uint64_t *argument3)
+void hkInt128Vector4_subMul_3(int64_t self,uint64_t sA,uint64_t *vB)
 {
   uint8_t buffer48 [16];
   uint8_t buffer38 [16];
   uint8_t buffer28 [32];
 
-  hkSimdInt_128_setMul((uint64_t)(buffer48), (uint64_t)(argument2), (uint64_t)(*argument3));
-  hkSimdInt_128_setMul((uint64_t)(buffer38), (uint64_t)(argument2), (uint64_t)(argument3[1]));
-  hkSimdInt_128_setMul((uint64_t)(buffer28), (uint64_t)(argument2), (uint64_t)(argument3[2]));
-  hkSimdInt_128_setSub((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(buffer48));
-  hkSimdInt_128_setSub((uint64_t)(argument1 + 0x10), (uint64_t)(argument1 + 0x10), (uint64_t)(buffer38));
-  hkSimdInt_128_setSub((uint64_t)(argument1 + 0x20), (uint64_t)(argument1 + 0x20), (uint64_t)(buffer28));
+  hkSimdInt_128_setMul((uint64_t)(buffer48), (uint64_t)(sA), (uint64_t)(*vB));
+  hkSimdInt_128_setMul((uint64_t)(buffer38), (uint64_t)(sA), (uint64_t)(vB[1]));
+  hkSimdInt_128_setMul((uint64_t)(buffer28), (uint64_t)(sA), (uint64_t)(vB[2]));
+  hkSimdInt_128_setSub((uint64_t)(self), (uint64_t)(self), (uint64_t)(buffer48));
+  hkSimdInt_128_setSub((uint64_t)(self + 0x10), (uint64_t)(self + 0x10), (uint64_t)(buffer38));
+  hkSimdInt_128_setSub((uint64_t)(self + 0x20), (uint64_t)(self + 0x20), (uint64_t)(buffer28));
   return;
 }
 }   // namespace ns_hkInt128Vector4_subMul_3
@@ -3057,12 +3057,12 @@ namespace ns_hkSimdInt_256_addMul {
 extern void hkSimdInt_256_setAdd(uint64_t, uint64_t, uint64_t);
 extern void hkSimdInt_256_setMul_hkcdPlanarGeometry(uint64_t);
 
-void hkSimdInt_256_addMul(uint64_t argument1)
+void hkSimdInt_256_addMul(uint64_t self)
 {
   uint8_t buffer28 [32];
 
   hkSimdInt_256_setMul_hkcdPlanarGeometry((uint64_t)(buffer28));
-  hkSimdInt_256_setAdd((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(buffer28));
+  hkSimdInt_256_setAdd((uint64_t)(self), (uint64_t)(self), (uint64_t)(buffer28));
   return;
 }
 }   // namespace ns_hkSimdInt_256_addMul
@@ -4002,11 +4002,11 @@ void hkSimdInt_256_setShiftLeft(WideIntValue* result, const WideValue* value, in
 {
     Work work;
     int count;
-    __m128 v0 = _mm_load_ps((const float*)&value->low);
-    __m128 v1 = _mm_load_ps((const float*)&value->high);
+    __m128 low2 = _mm_load_ps((const float*)&value->low);
+    __m128 high2 = _mm_load_ps((const float*)&value->high);
 
-    _mm_store_ps((float*)&work.part0, v0);
-    _mm_store_si128(&work.part1, _mm_castps_si128(v1));
+    _mm_store_ps((float*)&work.part0, low2);
+    _mm_store_si128(&work.part1, _mm_castps_si128(high2));
 
     if (shift > 128) {
         count = shift - 128;

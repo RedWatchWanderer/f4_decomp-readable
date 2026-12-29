@@ -4234,15 +4234,15 @@ void Scaleform_GFx_AS3_Value_Pick_Object(unsigned __int64, Result0*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuBuiltInItems_MakeObject(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	Result0* r0 = Scaleform_GFx_AS3_Traits_Alloc(auiArg2);
+	Result0* alloc = Scaleform_GFx_AS3_Traits_Alloc(auiArg2);
 	Result0* v0;
-	if (r0)
+	if (alloc)
 	{
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(r0, auiArg2);
-	r0->u40 = 0x1010101;
-	r0->p0 = Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_vftable;
-	r0->u44 = 0x1010101;
-	v0 = r0;
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(alloc, auiArg2);
+	alloc->u40 = 0x1010101;
+	alloc->p0 = Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuBuiltInItems_vftable;
+	alloc->u44 = 0x1010101;
+	v0 = alloc;
 	}
 	else
 	{
@@ -4271,15 +4271,15 @@ void Scaleform_GFx_AS3_Value_Pick_Object(unsigned __int64, Result0*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_ui_ContextMenuClipboardItems_MakeObject(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	Result0* r0 = Scaleform_GFx_AS3_Traits_Alloc(auiArg2);
+	Result0* alloc = Scaleform_GFx_AS3_Traits_Alloc(auiArg2);
 	Result0* v0;
-	if (r0)
+	if (alloc)
 	{
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(r0, auiArg2);
-	r0->u40 = 0;
-	r0->p0 = Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_vftable;
-	r0->u44 = 1;
-	v0 = r0;
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(alloc, auiArg2);
+	alloc->u40 = 0;
+	alloc->p0 = Scaleform_GFx_AS3_Instances_fl_ui_ContextMenuClipboardItems_vftable;
+	alloc->u44 = 1;
+	v0 = alloc;
 	}
 	else
 	{

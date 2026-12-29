@@ -20,6 +20,8 @@
 #include "shared/ScatterTableCounts.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "fields/IngredientItem.h"
+#include "fields/MagicItem.h"
 
 // @f4 0x140074fe0
 namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
@@ -160,8 +162,8 @@ namespace ns_IngredientItem_InitializeData {
 extern "C" void MagicItem_InitializeData(void* self);
 
 void IngredientItem_InitializeData(void* self) {
-    *(int*)((char*)self + 0x178) = -1;
-    *(int*)((char*)self + 0x17c) = 0;
+    ((fields::IngredientItem *)self)->data_iCostOverride = -1;
+    *(int *)&((fields::IngredientItem *)self)->data_iFlags = 0;
     MagicItem_InitializeData(self);
 }
 }   // namespace ns_IngredientItem_InitializeData
@@ -183,7 +185,7 @@ namespace ns_IngredientItem_InitItemImpl {
 extern "C" void MagicItem_InitItemImpl(void* self);
 
 void IngredientItem_InitItemImpl(void* self) {
-    uint8_t b = (uint8_t)((*(uint32_t*)((char*)self + 0x10)) >> 3);
+    uint8_t b = (uint8_t)((((fields::IngredientItem *)self)->iFormFlags) >> 3);
     if (!(b & 1)) MagicItem_InitItemImpl(self);
 }
 }   // namespace ns_IngredientItem_InitItemImpl
@@ -213,7 +215,7 @@ namespace ns_IngredientItem_SetIngredientEffectLearned {
 typedef void (*Fn)(void*, int);
 
 void IngredientItem_SetIngredientEffectLearned(void* self, int shift) {
-    *(uint16_t*)((char*)self + 0x180) |= (uint16_t)(1u << (shift & 0xff));
+    ((fields::IngredientItem *)self)->gamedata_usKnownEffectFlags |= (uint16_t)(1u << (shift & 0xff));
     Fn fn = ((Fn*)*(void***)self)[13];
     fn(self, (int)0x80000000);
 }
@@ -1236,9 +1238,9 @@ void LoadIngredientChunk(IngredientItem *item, TESFile *file, int type) {
 namespace ns_IngredientItem_CopyMagicItemData {
 void IngredientItem_CopyMagicItemData(void* self, void* other) {
     if (!other) return;
-    if (*(uint8_t*)((char*)other + 0x1a) != *(uint8_t*)((char*)self + 0x1a)) return;
-    *(int*)((char*)self + 0x178) = *(int*)((char*)other + 0x178);
-    *(int*)((char*)self + 0x17c) = *(int*)((char*)other + 0x17c);
+    if (((fields::MagicItem *)other)->cFormType != ((fields::IngredientItem *)self)->cFormType) return;
+    ((fields::IngredientItem *)self)->data_iCostOverride = *(int*)((char*)other + 0x178);
+    *(int *)&((fields::IngredientItem *)self)->data_iFlags = *(int*)((char*)other + 0x17c);
 }
 }   // namespace ns_IngredientItem_CopyMagicItemData
 

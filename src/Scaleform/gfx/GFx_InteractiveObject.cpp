@@ -819,7 +819,7 @@ int64_t * Scaleform_GFx_InteractiveObject_CreateRenderNode(uint64_t argument1,in
 {
   int64_t *value1;
   uint64_t *value2;
-  int64_t value3;
+  int64_t createEntryHelper;
 
   value2 = (uint64_t *)((Callback3R)(*(uint64_t *)(*(int64_t *)*argument3 + 0x50)))((uint64_t)((int64_t *)*argument3), (uint64_t)(0xa0), (uint64_t)(0));
   if (value2 != (uint64_t *)0x0) {
@@ -828,16 +828,16 @@ int64_t * Scaleform_GFx_InteractiveObject_CreateRenderNode(uint64_t argument1,in
     value2[0x13] = 0;
     value2[0x12] = 0;
   }
-  value3 = Scaleform_Render_ContextImpl_Context_createEntryHelper((uint64_t)(argument3), (uint64_t)(value2));
-  if (value3 != 0) {
-    *(int64_t *)(value3 + 8) = *(int64_t *)(value3 + 8) + 1;
+  createEntryHelper = Scaleform_Render_ContextImpl_Context_createEntryHelper((uint64_t)(argument3), (uint64_t)(value2));
+  if (createEntryHelper != 0) {
+    *(int64_t *)(createEntryHelper + 8) = *(int64_t *)(createEntryHelper + 8) + 1;
   }
-  *argument2 = value3;
-  if (value3 != 0) {
-    value1 = (int64_t *)(value3 + 8);
+  *argument2 = createEntryHelper;
+  if (createEntryHelper != 0) {
+    value1 = (int64_t *)(createEntryHelper + 8);
     *value1 = *value1 + -1;
     if (*value1 == 0) {
-      Scaleform_Render_ContextImpl_Entry_destroyHelper((uint64_t)(value3));
+      Scaleform_Render_ContextImpl_Entry_destroyHelper((uint64_t)(createEntryHelper));
     }
   }
   return argument2;
@@ -1632,18 +1632,18 @@ extern void Scaleform_GFx_MovieImpl_StopDragCharacter(uint64_t, uint64_t);
 extern void Scaleform_GFx_DisplayObject_OnEventUnload(uint64_t);
 extern void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(void);
 
-void Scaleform_GFx_InteractiveObject_OnEventUnload(int64_t argument1)
+void Scaleform_GFx_InteractiveObject_OnEventUnload(int64_t self)
 {
   int64_t value1;
 
-  *(uint16_t *)(argument1 + 0x6a) = *(uint16_t *)(argument1 + 0x6a) | 0x1000;
-  value1 = *(int64_t *)(*(int64_t *)(argument1 + 0x20) + 0x10);
+  *(uint16_t *)(self + 0x6a) = *(uint16_t *)(self + 0x6a) | 0x1000;
+  value1 = *(int64_t *)(*(int64_t *)(self + 0x20) + 0x10);
   Scaleform_GFx_InteractiveObject_RemoveFromPlayList();
-  Scaleform_GFx_MovieImpl_StopDragCharacter((uint64_t)(value1), (uint64_t)(argument1));
+  Scaleform_GFx_MovieImpl_StopDragCharacter((uint64_t)(value1), (uint64_t)(self));
   if (value1 != 0) {
-    Scaleform_GFx_MovieImpl_ResetFocusForChar((uint64_t)(value1), (uint64_t)(argument1));
+    Scaleform_GFx_MovieImpl_ResetFocusForChar((uint64_t)(value1), (uint64_t)(self));
   }
-  Scaleform_GFx_DisplayObject_OnEventUnload((uint64_t)(argument1));
+  Scaleform_GFx_DisplayObject_OnEventUnload((uint64_t)(self));
   return;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_OnEventUnload

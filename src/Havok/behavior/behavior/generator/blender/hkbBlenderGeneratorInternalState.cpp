@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "fields/hkbBlenderGenerator.h"
 
 // @f4 0x1419b9f60
 namespace ns_hkbBlenderGenerator_createInternalState {
@@ -53,7 +54,7 @@ typedef uint64_t code_t(...);
 
 extern uint64_t PTR_PTR;
 
-void hkbBlenderGenerator_getInternalState(int64_t a1,int64_t a2)
+void hkbBlenderGenerator_getInternalState(int64_t self,int64_t internalStateOut)
 {
   int i1;
   uint16_t *pu2;
@@ -64,21 +65,21 @@ void hkbBlenderGenerator_getInternalState(int64_t a1,int64_t a2)
   uint32_t u7;
   int h8 [2];
 
-  u7 = *(uint32_t *)(a2 + 0x1c) & 0x3fffffff;
-  if ((int)u7 < *(int *)(a1 + 0xb8)) {
-    if ((int)*(uint32_t *)(a2 + 0x1c) >= 0) {
-      (**(code_t **)(PTR_PTR + 0x20)) (&PTR_PTR,*(uint64_t *)(a2 + 0x10),u7 * 2);
+  u7 = *(uint32_t *)(internalStateOut + 0x1c) & 0x3fffffff;
+  if ((int)u7 < ((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_size) {
+    if ((int)*(uint32_t *)(internalStateOut + 0x1c) >= 0) {
+      (**(code_t **)(PTR_PTR + 0x20)) (&PTR_PTR,*(uint64_t *)(internalStateOut + 0x10),u7 * 2);
     }
-    h8[0] = *(int *)(a1 + 0xb8) * 2;
+    h8[0] = ((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_size * 2;
     u4 = (**(code_t **)(PTR_PTR + 0x18))(&PTR_PTR,h8);
-    *(uint64_t *)(a2 + 0x10) = u4;
-    *(int *)(a2 + 0x1c) = h8[0] / 2;
+    *(uint64_t *)(internalStateOut + 0x10) = u4;
+    *(int *)(internalStateOut + 0x1c) = h8[0] / 2;
   }
-  i1 = *(int *)(a1 + 0xb8);
+  i1 = ((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_size;
   l5 = (int64_t)i1;
-  pu2 = *(uint16_t **)(a2 + 0x10);
-  *(int *)(a2 + 0x18) = i1;
-  l3 = *(int64_t *)(a1 + 0xb0);
+  pu2 = *(uint16_t **)(internalStateOut + 0x10);
+  *(int *)(internalStateOut + 0x18) = i1;
+  l3 = *(int64_t *)&((fields::hkbBlenderGenerator *)self)->m_childrenInternalStates_m_data;
   if (i1 > 0) {
     pu6 = pu2;
     do {
@@ -87,21 +88,21 @@ void hkbBlenderGenerator_getInternalState(int64_t a1,int64_t a2)
       pu6 = pu6 + 1;
     } while (l5 != 0);
   }
-  u7 = *(uint32_t *)(a2 + 0x2c) & 0x3fffffff;
-  if ((int)u7 < *(int *)(a1 + 200)) {
-    if ((int)*(uint32_t *)(a2 + 0x2c) >= 0) {
-      (**(code_t **)(PTR_PTR + 0x20)) (&PTR_PTR,*(uint64_t *)(a2 + 0x20),u7 * 2);
+  u7 = *(uint32_t *)(internalStateOut + 0x2c) & 0x3fffffff;
+  if ((int)u7 < ((fields::hkbBlenderGenerator *)self)->m_sortedChildren_m_size) {
+    if ((int)*(uint32_t *)(internalStateOut + 0x2c) >= 0) {
+      (**(code_t **)(PTR_PTR + 0x20)) (&PTR_PTR,*(uint64_t *)(internalStateOut + 0x20),u7 * 2);
     }
-    h8[0] = *(int *)(a1 + 200) * 2;
+    h8[0] = ((fields::hkbBlenderGenerator *)self)->m_sortedChildren_m_size * 2;
     u4 = (**(code_t **)(PTR_PTR + 0x18))(&PTR_PTR,h8);
-    *(uint64_t *)(a2 + 0x20) = u4;
-    *(int *)(a2 + 0x2c) = h8[0] / 2;
+    *(uint64_t *)(internalStateOut + 0x20) = u4;
+    *(int *)(internalStateOut + 0x2c) = h8[0] / 2;
   }
-  i1 = *(int *)(a1 + 200);
+  i1 = ((fields::hkbBlenderGenerator *)self)->m_sortedChildren_m_size;
   l5 = (int64_t)i1;
-  pu2 = *(uint16_t **)(a2 + 0x20);
-  *(int *)(a2 + 0x28) = i1;
-  l3 = *(int64_t *)(a1 + 0xc0);
+  pu2 = *(uint16_t **)(internalStateOut + 0x20);
+  *(int *)(internalStateOut + 0x28) = i1;
+  l3 = *(int64_t *)&((fields::hkbBlenderGenerator *)self)->m_sortedChildren_m_data;
   if (i1 > 0) {
     pu6 = pu2;
     do {
@@ -110,12 +111,12 @@ void hkbBlenderGenerator_getInternalState(int64_t a1,int64_t a2)
       pu6 = pu6 + 1;
     } while (l5 != 0);
   }
-  *(uint32_t *)(a2 + 0x30) = *(uint32_t *)(a1 + 0xd0);
-  *(uint32_t *)(a2 + 0x34) = *(uint32_t *)(a1 + 0xd4);
-  *(uint16_t *)(a2 + 0x38) = *(uint16_t *)(a1 + 0xd8);
-  *(uint16_t *)(a2 + 0x3a) = *(uint16_t *)(a1 + 0xda);
-  *(uint8_t *)(a2 + 0x3c) = *(uint8_t *)(a1 + 0xdc);
-  *(uint8_t *)(a2 + 0x3d) = *(uint8_t *)(a1 + 0xdd);
+  *(uint32_t *)(internalStateOut + 0x30) = *(uint32_t *)&((fields::hkbBlenderGenerator *)self)->m_endIntervalWeight;
+  *(uint32_t *)(internalStateOut + 0x34) = *(uint32_t *)&((fields::hkbBlenderGenerator *)self)->m_numActiveChildren;
+  *(uint16_t *)(internalStateOut + 0x38) = *(uint16_t *)&((fields::hkbBlenderGenerator *)self)->m_beginIntervalIndex;
+  *(uint16_t *)(internalStateOut + 0x3a) = *(uint16_t *)&((fields::hkbBlenderGenerator *)self)->m_endIntervalIndex;
+  *(uint8_t *)(internalStateOut + 0x3c) = *(uint8_t *)&((fields::hkbBlenderGenerator *)self)->m_initSync_m_bool;
+  *(uint8_t *)(internalStateOut + 0x3d) = *(uint8_t *)&((fields::hkbBlenderGenerator *)self)->m_doSubtractiveBlend_m_bool;
   return;
 }
 }   // namespace ns_hkbBlenderGenerator_getInternalState

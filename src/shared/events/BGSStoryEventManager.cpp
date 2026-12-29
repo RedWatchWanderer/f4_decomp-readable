@@ -45,15 +45,15 @@ struct Self
 
 // Initialises the object and its sub-record.
 // src: reasoned name
-Self* BGSRegisteredStoryEvent_ctor(Self* self, void* a2, unsigned int a3, void* a4, unsigned char a5)
+Self* BGSRegisteredStoryEvent_ctor(Self* self, void* apName, unsigned int auiUniqueID, void* apMemberArray, unsigned char abImmediate)
 {
-    self->m_u0 = a3;
-    self->m_p8 = a4;
+    self->m_u0 = auiUniqueID;
+    self->m_p8 = apMemberArray;
     Sub* sub = &self->m_sub;
     sub->m_p0 = NULL;
     sub->m_u8 = 0;
-    self->m_b20 = a5;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(sub, a2, 0);
+    self->m_b20 = abImmediate;
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(sub, apName, 0);
     return self;
 }
 }   // namespace ns_BGSRegisteredStoryEvent_ctor_char
@@ -566,11 +566,11 @@ struct Parts
 
 void BGSStoryEventManager_BuildDisplayStringsForEvent(void* arg0, Parts* parts, void* arg2);
 
-void BGSStoryEventManager_BuildDisplayStringForEvent(void* arg0, char* buffer, uint32_t size, void* arg3)
+void BGSStoryEventManager_BuildDisplayStringForEvent(void* self, char* buffer, uint32_t size, void* arEvent)
 {
     Parts parts;
     buffer[0] = 0;
-    BGSStoryEventManager_BuildDisplayStringsForEvent(arg0, &parts, arg3);
+    BGSStoryEventManager_BuildDisplayStringsForEvent(self, &parts, arEvent);
     for (uint32_t i = 0; i < 6; ++i)
     {
         if (parts.text[i][0])
@@ -977,11 +977,11 @@ struct TableHeader {
 void BGSStoryEvent_ctor_uint(TableEntry* entry, uint32_t a4, void* a5);
 
 // Visits a run of table records, skipping an absent table position.
-void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t first, uint32_t count, uint32_t a4, void* a5) {
+void BSTArray_ConstructItems_BGSStoryEventManager(TableHeader* table, uint32_t first, uint32_t count, uint32_t aP0, void* aP1) {
     TableEntry* entry = table->entries + first;
     for (uint32_t i = 0; i < count; ++i, ++entry) {
         if (entry)
-            BGSStoryEvent_ctor_uint(entry, a4, a5);
+            BGSStoryEvent_ctor_uint(entry, aP0, aP1);
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BGSStoryEventManager
@@ -992,13 +992,13 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 extern unsigned char str_empty[];
 
-uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(uint64_t arg1, uint64_t arg2)
+uint64_t BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager(uint64_t self, uint64_t arString)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(str_empty), 0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    return self;
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_BGSStoryEventManager
 
@@ -1195,17 +1195,17 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  if (*argument1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      destination2 = (int64_t *)(*argument1 + 0x10);
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 2);
+  if (*self != 0) {
+    if (*(uint32_t *)(self + 2) != 0) {
+      destination2 = (int64_t *)(*self + 0x10);
+      value3 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -1219,10 +1219,10 @@ void BSTArray_BGSRegisteredStoryEvent_BSTArrayHeapAllocator_Clear(int64_t *argum
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }

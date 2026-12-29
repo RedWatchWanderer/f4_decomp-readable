@@ -10,6 +10,8 @@
 #include <new>
 #include "shared/IAnimationStreamWrite.h"
 #include "shared/BGSSaveLoadBuffer.h"
+#include "fields/AnimationStreamLoadGame.h"
+#include "fields/AnimationStreamSaveGame.h"
 
 // @f4 0x140f8f910
 namespace ns_AnimationStreamLoadGame_dtor {
@@ -171,10 +173,10 @@ bool LocalPathingStreamLoadGame::AnimationStreamLoadGame_ReadImpl_bool(void* buf
 namespace ns_AnimationStreamLoadGame_ReadImpl_float {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint8_t AnimationStreamLoadGame_ReadImpl_float(uint64_t arg1, uint64_t arg2)
+uint8_t AnimationStreamLoadGame_ReadImpl_float(uint64_t self, uint64_t arfFloat)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    BGSLoadGameBuffer_LoadDataEndian(value1, arg2, 4, 4);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    BGSLoadGameBuffer_LoadDataEndian(value1, arfFloat, 4, 4);
     return 1;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_float
@@ -230,12 +232,12 @@ extern "C" {
     void BGSLoadGameBuffer_LoadDataEndian(void* param_rcx, void* param_rdx, uint32_t param_r8, uint32_t param_r9);
 }
 
-int8_t AnimationStreamLoadGame_ReadImpl_hkVector4f(void* param_rcx, void* param_rdx, void* param_r8, uint32_t param_r9)
+int8_t AnimationStreamLoadGame_ReadImpl_hkVector4f(void* self, void* arVector, void* param_r8, uint32_t param_r9)
 {
-    void* param_rcx_8 = *(void**)((uint8_t*)param_rcx + 8);
+    void* param_rcx_8 = *(void* *)&((fields::AnimationStreamLoadGame *)self)->apLoadGameBuffer;
     uint32_t param_r8_adj = 0x10;
 
-    BGSLoadGameBuffer_LoadDataEndian(param_rcx_8, param_rdx, param_r8_adj, 4);
+    BGSLoadGameBuffer_LoadDataEndian(param_rcx_8, arVector, param_r8_adj, 4);
 
     return 1;
 }
@@ -247,12 +249,12 @@ extern "C" {
     void BGSLoadGameBuffer_LoadDataEndian(void* param_rcx, void* param_rdx, uint32_t param_r8, uint32_t param_r9);
 }
 
-int8_t AnimationStreamLoadGame_ReadImpl_hkQuaternionf(void* param_rcx, void* param_rdx, void* param_r8, uint32_t param_r9)
+int8_t AnimationStreamLoadGame_ReadImpl_hkQuaternionf(void* self, void* arQuaternion, void* param_r8, uint32_t param_r9)
 {
-    void* param_rcx_8 = *(void**)((uint8_t*)param_rcx + 8);
+    void* param_rcx_8 = *(void* *)&((fields::AnimationStreamLoadGame *)self)->apLoadGameBuffer;
     uint32_t param_r8_adj = 0x10;
 
-    BGSLoadGameBuffer_LoadDataEndian(param_rcx_8, param_rdx, param_r8_adj, 4);
+    BGSLoadGameBuffer_LoadDataEndian(param_rcx_8, arQuaternion, param_r8_adj, 4);
 
     return 1;
 }
@@ -350,10 +352,10 @@ extern "C" {
     void BGSSaveGameBuffer_SaveString(void* param_rcx, void* param_rdx, uint32_t param_r8);
 }
 
-uint8_t AnimationStreamSaveGame_WriteImpl_char(void* param_rcx, void* param_rdx)
+uint8_t AnimationStreamSaveGame_WriteImpl_char(void* self, void* apString)
 {
-    void* param_rdx_deref = *(void**)param_rdx;
-    void* param_rcx_deref_1 = *(void**)((uint8_t*)param_rcx + 0x8);
+    void* param_rdx_deref = *(void**)apString;
+    void* param_rcx_deref_1 = *(void* *)&((fields::AnimationStreamSaveGame *)self)->apSaveGameBuffer;
 
     BGSSaveGameBuffer_SaveString(param_rcx_deref_1, param_rdx_deref, 0);
 
@@ -776,12 +778,12 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t arg1, uint64_t arg2)
+uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, uint64_t arIdentifierC)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arIdentifierC);
     outputValue1 = value1;
-    reinterpret_cast<DispatchInterface_14*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_14*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     return 1;
 }
 }   // namespace ns_AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier

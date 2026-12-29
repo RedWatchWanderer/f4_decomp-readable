@@ -126,14 +126,14 @@ void BSNullImplGameSound_UpdateEmitterPosition(BSNullImplGameSound*)
 namespace ns_BSNullImplGameSound_Update {
 uint64_t BSGameSound_Update();
 
-uint8_t BSNullImplGameSound_Update(uint64_t arg1)
+uint8_t BSNullImplGameSound_Update(uint64_t self)
 {
     BSGameSound_Update();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x94);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x94);
     if (!((value2 & (1u << 11)) != 0)) {
         if (!((value2 & (1u << 13)) != 0)) {
             if (!((value2 & (1u << 12)) != 0)) {
-                *reinterpret_cast<uint32_t*>(arg1 + 0x98) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x98) & 0xffffff7fu);
+                *reinterpret_cast<uint32_t*>(self + 0x98) = (*reinterpret_cast<const uint32_t*>(self + 0x98) & 0xffffff7fu);
                 return 1;
             }
             return 1;

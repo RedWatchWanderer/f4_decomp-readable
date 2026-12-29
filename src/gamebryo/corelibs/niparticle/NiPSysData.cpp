@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <stddef.h>
 #include <new>
+#include "fields/NiPSysData.h"
 
 // @f4 0x141c637d0
 namespace ns_NiPSysData_CreateClone {
@@ -95,7 +96,7 @@ namespace ns_NiPSysData_SaveBinary {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 void NiParticlesData_SaveBinary();
 
-void NiPSysData_SaveBinary(int64_t argument1,int64_t argument2)
+void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
 
 {
 
@@ -107,9 +108,9 @@ void NiPSysData_SaveBinary(int64_t argument1,int64_t argument2)
 
   NiParticlesData_SaveBinary();
 
-  auStackX_8[0] = *(int64_t *)(argument1 + 0x98) != 0;
+  auStackX_8[0] = *(int64_t *)&((fields::NiPSysData *)self)->m_pfRotationSpeeds != 0;
 
-  value1 = *(int64_t **)(argument2 + 0x3a0);
+  value1 = *(int64_t **)(kStream + 0x3a0);
 
   value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(auStackX_8), (uint64_t)(1));
 
@@ -199,18 +200,18 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 extern void NiFree_NiMemoryDefines(uint64_t);
 extern void NiParticlesData_dtor(uint64_t);
 
-void NiPSysData_dtor(uint64_t *argument1)
+void NiPSysData_dtor(uint64_t *self)
 {
   uint64_t value1;
 
-  value1 = argument1[0x12];
-  *argument1 = reinterpret_cast<uint64_t>(NiPSysData_vftable);
+  value1 = self[0x12];
+  *self = reinterpret_cast<uint64_t>(NiPSysData_vftable);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
   MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
-  NiFree_NiMemoryDefines((uint64_t)(argument1[0x13]));
-  NiParticlesData_dtor((uint64_t)(argument1));
+  NiFree_NiMemoryDefines((uint64_t)(self[0x13]));
+  NiParticlesData_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_NiPSysData_dtor
@@ -231,12 +232,12 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void NiPSysData_Replace(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u90;
+	unsigned __int64 u902 = apThis->u90;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u902, false);
 	apThis->u90 = auiArg1;
 }
 }   // namespace ns_NiPSysData_Replace
@@ -245,11 +246,11 @@ void NiPSysData_Replace(Object* apThis, unsigned __int64 auiArg1)
 namespace ns_NiPSysData_ReplaceRotationSpeeds {
 uint64_t NiFree_NiMemoryDefines(uint64_t);
 
-uint64_t NiPSysData_ReplaceRotationSpeeds(uint64_t arg1, uint64_t arg2)
+uint64_t NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpeeds)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     const uint64_t callResult1 = NiFree_NiMemoryDefines(value1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = arg2;
+    *reinterpret_cast<uint64_t*>(self + 0x98) = pfRotationSpeeds;
     return callResult1;
 }
 }   // namespace ns_NiPSysData_ReplaceRotationSpeeds

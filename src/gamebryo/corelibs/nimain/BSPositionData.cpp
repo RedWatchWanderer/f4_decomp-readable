@@ -37,16 +37,16 @@ public:
 };
 uint64_t BSPositionData_LoadData(uint64_t, uint64_t, uint32_t);
 
-uint64_t BSPositionData_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
     NiExtraData_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
     outputValue1 = 0;
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3a*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint32_t value7 = outputValue1;
-    const uint64_t callResult3 = BSPositionData_LoadData(arg1, arg2, value7);
+    const uint64_t callResult3 = BSPositionData_LoadData(self, arStream, value7);
     return callResult3;
 }
 }   // namespace ns_BSPositionData_LoadBinary
@@ -226,24 +226,24 @@ void NiExtraData_dtor(Object*);
 
 void BSPositionData_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u18;
+	unsigned __int64 u182 = apThis->u18;
 	apThis->pVtable = BSPositionData_vftable;
-	if (v0)
+	if (u182)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
 	}
-	unsigned __int64 v1 = apThis->u20;
-	if (v1)
+	unsigned __int64 u202 = apThis->u20;
+	if (u202)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u202, false);
 	}
 	NiExtraData_dtor(apThis);
 }
@@ -303,10 +303,10 @@ void NiObjectNET_AddExtraData(unsigned __int64, Result2*);
 Result2* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, Arg1* apArg1)
 {
 	Local10 kLocal10;
-	Type2_398* v0 = apArg1->p398;
+	Type2_398* p3982 = apArg1->p398;
 	kLocal10.u0 = 0;
-	unsigned __int64 r0 = v0->V5(&kLocal10, 4);
-	v0->u8 = v0->u8 + r0;
+	unsigned __int64 r0 = p3982->V5(&kLocal10, 4);
+	p3982->u8 = p3982->u8 + r0;
 	Result2* v2;
 	if (kLocal10.u0)
 	{

@@ -894,7 +894,7 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(LockedTable* table, uint32_t key, void* arg1, void* arg2, void* arg3, uint8_t flag, uint64_t value1, uint64_t value2, uint64_t value3)
+bool BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(LockedTable* table, uint32_t key, void* areRole, void* arRefr, void* arTargetA, uint8_t flag, uint64_t value1, uint64_t value2, uint64_t value3)
 {
     bool result = false;
     ReadGuard guard(&table->lock);
@@ -902,7 +902,7 @@ bool BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(LockedTable* table
     if (Find(table, key, &index)) {
         if (index < table->maxIndex) {
             Element* element = &table->elements[index];
-            result = RaceSubGraphData_GetBestMatch(element, arg1, arg2, arg3, flag, value1, value2, value3);
+            result = RaceSubGraphData_GetBestMatch(element, areRole, arRefr, arTargetA, flag, value1, value2, value3);
         }
     }
     return result;

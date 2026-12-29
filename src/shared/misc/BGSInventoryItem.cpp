@@ -19,6 +19,7 @@
 #include "MemoryManager.h"
 #include "BSExtraData.h"
 #include "shared/HandleManager.h"
+#include "fields/BGSInventoryItem.h"
 
 // @f4 0x1401a5530
 namespace ns_BGSInventoryItem_lambda_3763db3e_ctor {
@@ -804,12 +805,12 @@ BGSInventoryItem::Stack& BGSInventoryItem::Stack::BGSInventoryItem_Stack_operato
 namespace ns_BGSInventoryItem_ctor_Stack {
 uint64_t BGSInventoryItem_Stack_MakeDeepCopy(uint64_t, uint64_t);
 
-uint64_t BGSInventoryItem_ctor_Stack(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BGSInventoryItem_ctor_Stack(uint64_t self, uint64_t apObject, uint64_t arStack)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
-    BGSInventoryItem_Stack_MakeDeepCopy(arg3, arg1 + 0x8);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = apObject;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
+    BGSInventoryItem_Stack_MakeDeepCopy(arStack, self + 0x8);
+    return self;
 }
 }   // namespace ns_BGSInventoryItem_ctor_Stack
 
@@ -2201,17 +2202,17 @@ unsigned int BGSInventoryItem::GetEquippedCount() const
 namespace ns_BGSInventoryItem_GetEquippedSlots {
 uint64_t BGSInventoryItem_ForEachStack_lambda_5cf4822e(uint64_t, uint64_t);
 
-uint32_t BGSInventoryItem_GetEquippedSlots(uint64_t arg1, uint64_t arg2)
+uint32_t BGSInventoryItem_GetEquippedSlots(uint64_t self, uint64_t arEquipSlotArray)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg2;
-    localState1.value1 = arg1;
-    BGSInventoryItem_ForEachStack_lambda_5cf4822e(arg1, reinterpret_cast<uintptr_t>(&localState1));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
+    localState1.value2 = arEquipSlotArray;
+    localState1.value1 = self;
+    BGSInventoryItem_ForEachStack_lambda_5cf4822e(self, reinterpret_cast<uintptr_t>(&localState1));
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arEquipSlotArray + 0x18);
     return value4;
 }
 }   // namespace ns_BGSInventoryItem_GetEquippedSlots
@@ -2803,11 +2804,11 @@ static inline bool HasStack(uint64_t p, uint64_t q)
     return p != 0 && q != 0;
 }
 
-int BGSInventoryItem_GetInventoryValue(uint64_t* a1, uint8_t a2)
+int BGSInventoryItem_GetInventoryValue(uint64_t* self, uint8_t abScale)
 {
-    uint64_t l2 = a1[1];
-    uint8_t scale = a2;
-    uint64_t* p = a1;
+    uint64_t l2 = self[1];
+    uint8_t scale = abScale;
+    uint64_t* p = self;
     int i3 = 0;
     while (HasStack(l2, l2))
     {
@@ -3638,8 +3639,8 @@ unsigned char BGSInventoryItem_CompareExtraDataFunctor_CompareData(Object* apThi
 	unsigned __int64 v0 = apThis->u8;
 	if (v0)
 	{
-	unsigned char r0 = ExtraDataList_CompareListForContainer(v0, apArg1->u18);
-	unsigned __int64 v1 = r0;
+	unsigned char u182 = ExtraDataList_CompareListForContainer(v0, apArg1->u18);
+	unsigned __int64 v1 = u182;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -3755,14 +3756,14 @@ struct Self
     Obj* m_p8;
 };
 
-bool BGSInventoryItem_IsUIEquivalentStackFunctor_CompareData(Self* self, Obj* a2)
+bool BGSInventoryItem_IsUIEquivalentStackFunctor_CompareData(Self* self, Obj* arStack)
 {
     Obj* p = self->m_p8;
-    if (p != a2)
+    if (p != arStack)
     {
-        if ((p->m_w24 & ~0x17) != (a2->m_w24 & ~0x17))
+        if ((p->m_w24 & ~0x17) != (arStack->m_w24 & ~0x17))
             return false;
-        if (!ExtraDataList_CompareListForUI(p->m_p18, a2->m_p18))
+        if (!ExtraDataList_CompareListForUI(p->m_p18, arStack->m_p18))
             return true;
     }
     return false;
@@ -3926,25 +3927,25 @@ struct RefHandle {
 void BGSInventoryItem_WriteStackData(uint8_t *, RefHandle, uint8_t *);
 void TaskQueueInterface_QueueInventoryItemStackUpdated(uint8_t *, uint8_t *, uint8_t *);
 
-bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *a1,uint64_t a2,char a3, uint8_t *a5)
+bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *arCompareFunc,uint64_t arWriteFunc,char abManualMerge, uint8_t *ahListOwner)
 {
     char v1;
     bool v2;
     int64_t v3;
 
-    v3 = *(int64_t *)(self + 8);
+    v3 = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
     do {
         if (v3 == 0) {
 LAB:
-            v1 = (*(char (**)(int64_t *))(*a1 + 8))(a1);
+            v1 = (*(char (**)(int64_t *))(*arCompareFunc + 8))(arCompareFunc);
             if (v1 != '\0') {
-                v3 = *(int64_t *)(self + 8);
+                v3 = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
             }
             if (v3 != 0) {
 LocalLAB:
-                BGSInventoryItem_WriteStackData(self,RefHandle(v3),(uint8_t *)(a2));
-                if ((a3 == '\0') && (((BGSInventoryItem *)(self))->MergeStacks(), *(int *)a5 != BSUntypedPointerHandle_21_5_hNull)) {
-                    TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance,a5,*(uint8_t **)self);
+                BGSInventoryItem_WriteStackData(self,RefHandle(v3),(uint8_t *)(arWriteFunc));
+                if ((abManualMerge == '\0') && (((BGSInventoryItem *)(self))->MergeStacks(), *(int *)ahListOwner != BSUntypedPointerHandle_21_5_hNull)) {
+                    TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance,ahListOwner,*(uint8_t **)self);
                 }
                 v2 = true;
             }
@@ -3953,7 +3954,7 @@ LocalLAB:
             }
             return v2;
         }
-        v1 = (*(char (**)(int64_t *, int64_t))*a1)(a1,v3);
+        v1 = (*(char (**)(int64_t *, int64_t))*arCompareFunc)(arCompareFunc,v3);
         if (v1 != '\0') {
             if (v3 != 0) goto LocalLAB;
             goto LAB;
@@ -5780,11 +5781,11 @@ unsigned int TESValueForm_GetFormValue(unsigned __int64, unsigned __int64);
 
 unsigned int GetValueFunctor_operator_call(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apArg1->u20;
-	unsigned __int64 r0 = ExtraDataList_GetInstanceData(apArg1->u18);
-	unsigned __int64 v1 = r0;
-	unsigned int r1 = TESValueForm_GetFormValue(apThis->u0, v1);
-	apThis->u8 = apThis->u8 + ((unsigned int)r1 * v0);
+	unsigned int u202 = apArg1->u20;
+	unsigned __int64 u182 = ExtraDataList_GetInstanceData(apArg1->u18);
+	unsigned __int64 v1 = u182;
+	unsigned int formValue = TESValueForm_GetFormValue(apThis->u0, v1);
+	apThis->u8 = apThis->u8 + ((unsigned int)formValue * u202);
 	return 1;
 }
 }   // namespace ns_GetValueFunctor_operator_call
@@ -6488,7 +6489,7 @@ static __forceinline void Help_3(unsigned int& v1009, __int64& v1008, unsigned s
     *(unsigned short*)((char*)((__int64)(a2)) + 36) = (unsigned short)(v1011);
 }
 
-void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 a0, __int64 a1, __int64 a2)
+void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1, __int64 arStack)
 {
     __int64 v1003;
     __int64 v1004;
@@ -6501,7 +6502,7 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 a0, __int64 a1, _
     unsigned short v1011;
     __int64 v1012;
 
-    unsigned char v1018;
+    unsigned char favorite;
     __int64 v1027;
     __int64 v1028;
 
@@ -6509,34 +6510,34 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 a0, __int64 a1, _
     __int64 v1043;
     unsigned int v1044;
     unsigned char t1;
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 16));
-    v1004 = (__int64)((__int64)(a2));
+    v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
+    v1004 = (__int64)((__int64)(arStack));
     t1 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1003) + 36) & (unsigned char)7);
-    v1005 = (__int64)((__int64)(a0));
+    v1005 = (__int64)((__int64)(self));
     if (t1 != (unsigned char)0) {
         unsigned int v1007;
-        v1006 = (unsigned int)(*(unsigned short*)((char*)((__int64)(a2)) + 36));
+        v1006 = (unsigned int)(*(unsigned short*)((char*)((__int64)(arStack)) + 36));
         v1007 = (unsigned int)(v1006 & (unsigned int)(-8));
-        Help_2(a2, v1007, v1008, a0);
+        Help_2(arStack, v1007, v1008, self);
         {
             unsigned int& v1009_in1 = v1009;
             __int64& v1008_in1 = v1008;
             unsigned short& v1010_in1 = v1010;
             unsigned short& v1011_in1 = v1011;
             unsigned int& v1007_in1 = v1007;
-            __int64& a2_in1 = a2;
+            __int64& a2_in1 = arStack;
             v1009_in1 = (unsigned int)(*(unsigned short*)((char*)(v1008_in1) + 36));
             v1010_in1 = (unsigned short)((unsigned short)(v1009_in1) & (unsigned short)7);
             v1011_in1 = (unsigned short)((unsigned short)(v1007_in1) | v1010_in1);
             *(unsigned short*)((char*)((__int64)(a2_in1)) + 36) = (unsigned short)(v1011_in1);
         }
     }
-    v1012 = (__int64)(*(__int64*)((signed char*)((__int64)(a0)) + 16));
+    v1012 = (__int64)(*(__int64*)((signed char*)((__int64)(self)) + 16));
     __int64 v1013;
     v1013 = (__int64)(*(__int64*)((char*)(v1012) + 24));
-    v1018 = (unsigned char)ExtraDataList_IsFavorite((__int64)(v1013));
+    favorite = (unsigned char)ExtraDataList_IsFavorite((__int64)(v1013));
     __int64 v1029;
-    if (v1018 != (unsigned char)0) {
+    if (favorite != (unsigned char)0) {
         Help_1(v1027, v1005, v1028, v1004, v1029, v1034);
         v1043 = (__int64)(v1028);
         v1044 = (unsigned int)(v1034);

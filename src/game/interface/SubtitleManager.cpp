@@ -150,9 +150,9 @@ extern char bDialogueSubtitles_G[];
 extern uint8_t bDialogueSubtitles_G_uValue_str;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void SubtitleManager_SetDialogueSubtitlesEnabled(void* p0, uint8_t p1)
+void SubtitleManager_SetDialogueSubtitlesEnabled(void* self, uint8_t abFlag)
 {
-    bDialogueSubtitles_G_uValue_str = p1;
+    bDialogueSubtitles_G_uValue_str = abFlag;
     SettingHandlerMap_SettingUpdated(bDialogueSubtitles_G);
 }
 }   // namespace ns_SubtitleManager_SetDialogueSubtitlesEnabled
@@ -547,11 +547,11 @@ void BSFixedStringCS_ctor_char(char*);
 void BSFixedStringCS_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* HUDSubtitleDisplayData_ctor_char(char* p0, void* p1, void* p2)
+char* HUDSubtitleDisplayData_ctor_char(char* self, void* apSpeakerName, void* arSubtitleText)
 {
-    BSFixedStringCS_ctor_char(p0);
-    BSFixedStringCS_ctor_2((p0 + 0x8), p2);
-    return p0;
+    BSFixedStringCS_ctor_char(self);
+    BSFixedStringCS_ctor_2((self + 0x8), arSubtitleText);
+    return self;
 }
 }   // namespace ns_HUDSubtitleDisplayData_ctor_char
 
@@ -560,18 +560,18 @@ namespace ns_SubtitleInfo_ctor_SubtitleManager {
 void BSFixedStringCS_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* SubtitleInfo_ctor_SubtitleManager(char* p0, char* p1)
+char* SubtitleInfo_ctor_SubtitleManager(char* self, char* p1)
 {
     uint32_t v1 = *reinterpret_cast<uint32_t*>(p1);
-    *reinterpret_cast<uint32_t*>(p0) = v1;
-    BSFixedStringCS_ctor_2((p0 + 0x8), (p1 + 0x8));
+    *reinterpret_cast<uint32_t*>(self) = v1;
+    BSFixedStringCS_ctor_2((self + 0x8), (p1 + 0x8));
     char* v3 = *reinterpret_cast<char**>((p1 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0x10)) = v3;
+    *reinterpret_cast<char**>((self + 0x10)) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>((p1 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0x18)) = v4;
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = v4;
     uint32_t v5 = *reinterpret_cast<uint32_t*>((p1 + 0x1C));
-    *reinterpret_cast<uint32_t*>((p0 + 0x1C)) = v5;
-    return p0;
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = v5;
+    return self;
 }
 }   // namespace ns_SubtitleInfo_ctor_SubtitleManager
 
@@ -579,15 +579,15 @@ char* SubtitleInfo_ctor_SubtitleManager(char* p0, char* p1)
 namespace ns_SubtitleInfo_ctor_BSPointerHandle {
 uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
-uint64_t SubtitleInfo_ctor_BSPointerHandle(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, float arg6)
+uint64_t SubtitleInfo_ctor_BSPointerHandle(uint64_t self, uint64_t ahSpeaker, uint64_t arSubtitleText, uint64_t apTopicInfo, uint64_t aePriority, float afDistFromPlayer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>((arg1 + 8) - 0x8) = value1;
-    BSFixedStringCS_ctor_2((arg1 + 8), arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg4;
-    *reinterpret_cast<float*>(arg1 + 0x1c) = arg6;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = static_cast<uint32_t>(arg5);
-    return arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahSpeaker);
+    *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = value1;
+    BSFixedStringCS_ctor_2((self + 8), arSubtitleText);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = apTopicInfo;
+    *reinterpret_cast<float*>(self + 0x1c) = afDistFromPlayer;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = static_cast<uint32_t>(aePriority);
+    return self;
 }
 }   // namespace ns_SubtitleInfo_ctor_BSPointerHandle
 
@@ -613,10 +613,10 @@ namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_MoveItems {
 void BSTArrayBase_MoveItems(char*, char*, uint32_t, uint32_t, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_MoveItems(char* p0, uint32_t p1, uint32_t p2, uint32_t p3)
+void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_MoveItems(char* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    char* v1 = *reinterpret_cast<char**>(p0);
-    BSTArrayBase_MoveItems((p0 + 0x10), v1, p1, p2, p3, 0x20);
+    char* v1 = *reinterpret_cast<char**>(self);
+    BSTArrayBase_MoveItems((self + 0x10), v1, aiDestIndex, aiSrcIndex, aiCount, 0x20);
 }
 }   // namespace ns_BSTArray_SubtitleInfo_BSTArrayHeapAllocator_MoveItems
 

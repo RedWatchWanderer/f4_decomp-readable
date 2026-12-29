@@ -1916,9 +1916,9 @@ int MinHeap::hkMinHeap_getSmallerChild(int i) const
 
 // @f4 0x141763d90
 namespace ns_hkFreeListArray_isAllocated {
-bool hkFreeListArray_isAllocated(int64_t *argument1,uint8_t argument2)
+bool hkFreeListArray_isAllocated(int64_t *self,uint8_t index)
 {
-  return *(char *)((uint64_t)argument2 * 0x58 + 0x4c + *argument1) == '\0';
+  return *(char *)((uint64_t)index * 0x58 + 0x4c + *self) == '\0';
 }
 }   // namespace ns_hkFreeListArray_isAllocated
 

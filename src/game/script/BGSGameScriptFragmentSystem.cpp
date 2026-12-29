@@ -3407,12 +3407,12 @@ void BSScript_BoundScript_ClearProperties(char*);
 void BSFixedString_dtor(void* member);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript(char* arg0)
+void BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSScript_BoundScript_ClearProperties(value1);
             BSFixedString_dtor((value1 + 0x8));
             int value5 = MemoryManager_Instance_uiinitFence;
@@ -3472,12 +3472,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void GameScript_FragmentSystem_PackageFragments_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_PackageFragments(char* arg0)
+void BSTScatterTableDefaultKVStorage_dtor_PackageFragments(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             GameScript_FragmentSystem_PackageFragments_dtor(value1);
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -3750,13 +3750,13 @@ void BSScript_BoundScript_ClearProperties(char*);
 void BSFixedString_dtor(void* member);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableEntry_dtor_BSScript_BoundScript(char* arg0)
+void BSTScatterTableEntry_dtor_BSScript_BoundScript(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    *reinterpret_cast<char**>((self + 0x10)) = 0;
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSScript_BoundScript_ClearProperties(value1);
             BSFixedString_dtor((value1 + 0x8));
             int value5 = MemoryManager_Instance_uiinitFence;
@@ -4132,9 +4132,9 @@ struct P1_196 {
     void* f00;              // +0x00
 };
 
-void BSTSmartPointer_dtor_PackageFragments(P1_196* p1)
+void BSTSmartPointer_dtor_PackageFragments(P1_196* self)
 {
-    void* obj = p1->f00;
+    void* obj = self->f00;
     if (obj && _InterlockedDecrement((long*)obj) == 0) {
         GameScript_FragmentSystem_PackageFragments_dtor(obj);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4451,32 +4451,32 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void GameScript_FragmentSystem_PackageFragments_dtor(Object* apThis)
 {
-	Type1_18* v0 = apThis->p18;
-	if (v0)
+	Type1_18* p182 = apThis->p18;
+	if (p182)
 	{
-	if (!_InterlockedDecrement(&v0->u0))
+	if (!_InterlockedDecrement(&p182->u0))
 	{
-	v0->k10.~BSFixedString();
-	v0->k8.~BSFixedString();
+	p182->k10.~BSFixedString();
+	p182->k8.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p182, false);
 	}
 	}
-	Type2_10* v1 = apThis->p10;
-	if (v1)
+	Type2_10* p102 = apThis->p10;
+	if (p102)
 	{
-	if (!_InterlockedDecrement(&v1->u0))
+	if (!_InterlockedDecrement(&p102->u0))
 	{
-	v1->k10.~BSFixedString();
-	v1->k8.~BSFixedString();
+	p102->k10.~BSFixedString();
+	p102->k8.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p102, false);
 	}
 	}
 	Type3_8* v2 = apThis->p8;
@@ -4558,18 +4558,18 @@ void GameScript_FragmentSystem_SceneFragments_dtor(Object* apThis)
 {
 	BSTScatterTableBase_KillTable_BeginEndFragments(&apThis->k50, BSTScatterTableKernel_NoOpFunctor_BeginEndFragments, 1);
 	BSTScatterTableBase_KillTable_Fragment(&apThis->k20, BSTScatterTableKernel_NoOpFunctor_Fragment, 1);
-	Type1_10* v0 = apThis->p10;
-	if (v0)
+	Type1_10* p102 = apThis->p10;
+	if (p102)
 	{
-	if (!_InterlockedDecrement(&v0->u0))
+	if (!_InterlockedDecrement(&p102->u0))
 	{
-	v0->k10.~BSFixedString();
-	v0->k8.~BSFixedString();
+	p102->k10.~BSFixedString();
+	p102->k8.~BSFixedString();
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p102, false);
 	}
 	}
 	Type2_8* v1 = apThis->p8;
@@ -8461,12 +8461,12 @@ extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments(void*
 
 // Removes the entry for the key.
 // src: reasoned name
-bool BSTScatterTableBase_RemoveImpl_PackageFragments(Self* self, const unsigned int* a2)
+bool BSTScatterTableBase_RemoveImpl_PackageFragments(Self* self, const unsigned int* aKey)
 {
     Hash h;
-    BSCRC32_GenerateCRC_2(&h, *a2, 0);
+    BSCRC32_GenerateCRC_2(&h, *aKey, 0);
     Iter it;
-    return BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments(self, self->m_p20, h.value, a2, &it);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments(self, self->m_p20, h.value, aKey, &it);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_PackageFragments
 

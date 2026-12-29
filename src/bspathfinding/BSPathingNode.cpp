@@ -81,7 +81,7 @@ struct Cls {
     uint32_t unk40;
 };
 
-extern "C" Cls* BSPathingNode_ctor_BSPathingLocation_NiPoint3(Cls* self, void* a2, Sub* src)
+extern "C" Cls* BSPathingNode_ctor_BSPathingLocation_NiPoint3(Cls* self, void* arLocation, Sub* src)
 {
     BSPathingLocation_ctor_2(self);
     uint32_t v0 = src->unk00;

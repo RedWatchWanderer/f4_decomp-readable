@@ -7,6 +7,8 @@
 #include <new>
 #include "Setting.h"
 #include <string.h>
+#include "fields/BSScaleformExternalTexture.h"
+#include "fields/BSScaleformManager.h"
 
 // @f4 0x142114320
 namespace ns_BSScaleformExternalTexture_ctor {
@@ -15,7 +17,7 @@ void BSFixedString_ctor(void*);
 void* BSScaleformExternalTexture_ctor(void* apArg1)
 {
     *(uintptr_t*)((uint8_t*)apArg1 + 0) = 0;
-    *(int*)((uint8_t*)apArg1 + 8) = 0;
+    *(int *)&((fields::BSScaleformExternalTexture *)apArg1)->uiRenderTarget = 0;
     BSFixedString_ctor((uint8_t*)apArg1 + 0x10);
     return apArg1;
 }
@@ -253,13 +255,13 @@ uint64_t BSScaleformImageLoader_AddTexture(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
-uint64_t BSScaleformExternalTexture_SetTextureRenderTarget(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSScaleformExternalTexture_SetTextureRenderTarget(uint64_t self, uint64_t arName, uint64_t auiTarget)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = static_cast<uint32_t>(arg3);
-    BSFixedString_operator_assign((arg1 + 16));
+    *reinterpret_cast<uint32_t*>(self + 0x8) = static_cast<uint32_t>(auiTarget);
+    BSFixedString_operator_assign((self + 16));
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
-    return BSScaleformImageLoader_AddTexture(value4, arg1);
+    return BSScaleformImageLoader_AddTexture(value4, self);
 }
 }   // namespace ns_BSScaleformExternalTexture_SetTextureRenderTarget
 
@@ -375,6 +377,6 @@ namespace ns_BSScaleformManager_QImageLoader {
 
 void* BSScaleformManager_QImageLoader(void* self, void* a2)
 {
-    return *(void**)((char*)self + 0x28);
+    return *(void* *)&((fields::BSScaleformManager *)self)->spImageLoader_pObject;
 }
 }   // namespace ns_BSScaleformManager_QImageLoader

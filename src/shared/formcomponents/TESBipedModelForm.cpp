@@ -407,19 +407,19 @@ extern "C" int BSFixedString_QLength(void* self);
 extern "C" void* TESBipedModelForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 
-extern "C" void* TESBipedModelForm_GetWorldModel(void* self, void* a2)
+extern "C" void* TESBipedModelForm_GetWorldModel(void* self, void* apRef)
 {
     void* rdi = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &TESBipedModelForm_RTTI_Type_Descriptor, 0);
     if (rdi == nullptr) {
         return nullptr;
     }
     int ebx;
-    if (a2 == nullptr) {
+    if (apRef == nullptr) {
         void* rcx = reinterpret_cast<uint8_t*>(rdi) + 8;
         void** vtbl = *reinterpret_cast<void***>(rcx);
         return reinterpret_cast<void*(*)(void*)>(vtbl[7])(rcx);
     }
-    void* rax = TESObjectREFR_GetOwnerAsNPC(a2);
+    void* rax = TESObjectREFR_GetOwnerAsNPC(apRef);
     if (rax != nullptr) {
         ebx = TESActorBase_GetSex(rax);
     } else {

@@ -692,10 +692,10 @@ namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call
 void PipboyRadioData_AddStation(char*, float, void*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call(char* arg0, char* arg1, void* arg2, void* arg3)
+uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call(char* self, char* akKey, void* arg2, void* arg3)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    float value2 = *reinterpret_cast<float*>(arg1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    float value2 = *reinterpret_cast<float*>(akKey);
     char* value3 = *reinterpret_cast<char**>(value1);
     PipboyRadioData_AddStation(value3, value2, arg2, arg3);
     return 1;

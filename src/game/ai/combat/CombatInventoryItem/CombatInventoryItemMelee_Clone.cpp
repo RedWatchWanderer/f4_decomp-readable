@@ -29,7 +29,7 @@ struct __declspec(novtable) CombatInventoryItem {
 };
 
 struct CombatInventoryItemMelee : CombatInventoryItem {
-    uint32_t fMaxRange;
+    uint32_t unk38;
 
     virtual void Unk00() {}
 };

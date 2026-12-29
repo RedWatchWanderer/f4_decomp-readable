@@ -796,17 +796,17 @@ int BGSAddonNode_GetIndex(Obj* self) { return self->m_value; }
 
 // @f4 0x140128c70
 namespace ns_BSSystemDir_GetInfo {
-uint8_t BSSystemDir_GetInfo(uint64_t arg1, uint64_t arg2)
+uint8_t BSSystemDir_GetInfo(uint64_t self, uint64_t arInfo)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x114);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x10) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x11c);
-    *reinterpret_cast<uint64_t*>(arg2) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x124);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x130);
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg1 + 0x12c);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x18) = ((static_cast<uint64_t>(value8) << 0x20) | static_cast<uint64_t>(value7));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x114);
+    *reinterpret_cast<uint64_t*>(arInfo + 0x10) = value1;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x11c);
+    *reinterpret_cast<uint64_t*>(arInfo) = value3;
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x124);
+    *reinterpret_cast<uint64_t*>(arInfo + 0x8) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x130);
+    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(self + 0x12c);
+    *reinterpret_cast<uint64_t*>(arInfo + 0x18) = ((static_cast<uint64_t>(value8) << 0x20) | static_cast<uint64_t>(value7));
     return 1;
 }
 }   // namespace ns_BSSystemDir_GetInfo
@@ -1040,15 +1040,15 @@ inline uint8_t * acc_0x18_0(uint8_t *r) { return *(uint8_t * *)(r + 0x18); }
 uint8_t * BarterFindFunctor_GetOriginalReference(uint8_t *self, uint8_t *a1, uint8_t *a2)
 {
     int v1;
-    uint8_t *v2;
+    uint8_t *originalReference;
     int64_t v3;
     uint64_t home_8;
 
     v3 = *(int64_t *)(a2 + 8);
     do {
         if (v3 == 0) break;
-        v2 = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));
-        v1 = *(int *)v2;
+        originalReference = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));
+        v1 = *(int *)originalReference;
         *(int *)(self + 0xc) = v1;
         v3 = *(int64_t *)(v3 + 0x10);
     } while (v1 == BSUntypedPointerHandle_21_5_hNull);
@@ -1102,8 +1102,8 @@ unsigned int BSSystemFile_GetSizeOfFile(unsigned __int64 auiArg0, Arg1* apArg1)
 	unsigned int v3;
 	if (!(kLocalm18.u0 & 0x3fffffff))
 	{
-	unsigned int r1 = BSSystemFile_DoGetSize(&kLocalm18, apArg1);
-	unsigned int v0 = (unsigned int)r1;
+	unsigned int doGetSize = BSSystemFile_DoGetSize(&kLocalm18, apArg1);
+	unsigned int v0 = (unsigned int)doGetSize;
 	unsigned int v1 = (kLocalm18.u0 & 0x80000000) | v0;
 	kLocalm18.u0 = v1;
 	v3 = v0;
@@ -1746,18 +1746,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_NavMesh_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_NavMesh_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,
@@ -4142,9 +4142,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* param1, void* param2);
 }
 
-void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler(void* param, void* param2) {
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler(void* param, void* aRhs) {
     BSFixedString_operator_assign(param);
-    BSTSmartPointer_operator_assign_BSResource_TESDataHandler((uint8_t*)param + 8, (uint8_t*)param2 + 8);
+    BSTSmartPointer_operator_assign_BSResource_TESDataHandler((uint8_t*)param + 8, (uint8_t*)aRhs + 8);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler
 
@@ -4155,9 +4155,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_BSResource_TESDataHandler(void* param1, void* param2);
 }
 
-void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler_2(void* param_rcx, void* param_rdx, void* param_r8) {
-    void* rbx = param_rcx;
-    void* rdi = param_r8;
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_BSResource_TESDataHandler_2(void* self, void* aKey, void* aValue) {
+    void* rbx = self;
+    void* rdi = aValue;
 
     BSFixedString_operator_assign(rbx);
 

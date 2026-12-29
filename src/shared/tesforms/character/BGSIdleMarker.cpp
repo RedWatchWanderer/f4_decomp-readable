@@ -21,21 +21,21 @@ extern unsigned char BGSIdleMarker_vftable_IKeywordFormBase[];
 extern unsigned char BGSIdleMarker_vftable_TESModel[];
 extern unsigned char BGSIdleMarker_vftable_BGSIdleCollection[];
 
-uint64_t BGSIdleMarker_ctor(uint64_t arg1)
+uint64_t BGSIdleMarker_ctor(uint64_t self)
 {
     TESBoundObject_ctor();
-    BGSKeywordForm_ctor(arg1 + 0x68);
-    TESModel_ctor(arg1 + 0x88);
-    BGSIdleCollection_ctor(arg1 + 0xb8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x31;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESBoundObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BaseFormComponent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x70) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_IKeywordFormBase);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESModel);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BGSIdleCollection);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xe0) = static_cast<uint64_t>(0);
-    return arg1;
+    BGSKeywordForm_ctor(self + 0x68);
+    TESModel_ctor(self + 0x88);
+    BGSIdleCollection_ctor(self + 0xb8);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x31;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESBoundObject);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>(self + 0x70) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(self + 0x88) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESModel);
+    *reinterpret_cast<uint64_t*>(self + 0xb8) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BGSIdleCollection);
+    *reinterpret_cast<uint64_t*>(self + 0xd8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0xe0) = static_cast<uint64_t>(0);
+    return self;
 }
 }   // namespace ns_BGSIdleMarker_ctor
 
@@ -52,17 +52,17 @@ extern unsigned char BGSIdleMarker_vftable_IKeywordFormBase[];
 extern unsigned char BGSIdleMarker_vftable_TESModel[];
 extern unsigned char BGSIdleMarker_vftable_BGSIdleCollection[];
 
-uint64_t BGSIdleMarker_dtor(uint64_t arg1)
+uint64_t BGSIdleMarker_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8) - 0xb8) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESBoundObject);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8) - 0x50) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BaseFormComponent);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8) - 0x48) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_IKeywordFormBase);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8) - 0x30) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESModel);
-    *reinterpret_cast<uint64_t*>((arg1 + 0xb8)) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BGSIdleCollection);
-    BGSIdleCollection_dtor((arg1 + 0xb8));
-    TESModel_dtor(arg1 + 0x88);
-    BGSKeywordForm_dtor(arg1 + 0x68);
-    return TESBoundObject_dtor(arg1);
+    *reinterpret_cast<uint64_t*>((self + 0xb8) - 0xb8) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESBoundObject);
+    *reinterpret_cast<uint64_t*>((self + 0xb8) - 0x50) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>((self + 0xb8) - 0x48) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>((self + 0xb8) - 0x30) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_TESModel);
+    *reinterpret_cast<uint64_t*>((self + 0xb8)) = reinterpret_cast<uintptr_t>(BGSIdleMarker_vftable_BGSIdleCollection);
+    BGSIdleCollection_dtor((self + 0xb8));
+    TESModel_dtor(self + 0x88);
+    BGSKeywordForm_dtor(self + 0x68);
+    return TESBoundObject_dtor(self);
 }
 }   // namespace ns_BGSIdleMarker_dtor
 
@@ -193,7 +193,7 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
     return count;
 }
 
-void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2)
+void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
 {
     int64_t *v1;
     int64_t *v2;
@@ -207,10 +207,10 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2)
     uint64_t home_20;
     uint8_t s28[16];
 
-    v2 = *(int64_t **)a2;
+    v2 = *(int64_t **)arsp3d;
     v7 = (int64_t *)0x0;
     if (v2 != (int64_t *)0x0) {
-        *(uint64_t *)a2 = 0;
+        *(uint64_t *)arsp3d = 0;
         v1 = v2 + 1;
         decref_17(v1, v2);
     }
@@ -223,7 +223,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2)
             v5 = "marker_idle.nif";
         }
         v6 = (uint8_t *)BSFixedString_ctor((uint8_t *)(&home_20));
-        TESBoundObject_Clone3DMarker((uint8_t *)self,(uint8_t *)0x0,a2,v6,v5,1.0f);
+        TESBoundObject_Clone3DMarker((uint8_t *)self,(uint8_t *)0x0,arsp3d,v6,v5,1.0f);
         v6 = (uint8_t *)(&home_20);
     }
     else {
@@ -234,12 +234,12 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2)
         if (this_00 != (uint8_t *)0x0) {
             v7 = (int64_t *)BSFadeNode_ctor(this_00);
         }
-        v2 = *(int64_t **)a2;
+        v2 = *(int64_t **)arsp3d;
         if (v2 != v7) {
             if (v7 != (int64_t *)0x0) {
                 _InterlockedIncrement((long *)&*(int *)(v7 + 1));
             }
-            *(int64_t **)a2 = v7;
+            *(int64_t **)arsp3d = v7;
             if (v2 != (int64_t *)0x0) {
                 v7 = v2 + 1;
                 if (_InterlockedDecrement((long *)&*(int *)v7) == 0) {
@@ -247,7 +247,7 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2)
                 }
             }
         }
-        v3 = *(uint64_t *)a2;
+        v3 = *(uint64_t *)arsp3d;
         v5 = (char *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)self + 0x1d0))(self);
         v8 = BSFixedString_ctor_char(s28,v5);
         NiObjectNET_SetName_2(v3,v8);

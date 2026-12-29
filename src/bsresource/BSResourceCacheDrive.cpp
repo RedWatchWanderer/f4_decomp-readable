@@ -600,14 +600,14 @@ void Task::AccumulateTotals(unsigned __int64& arRunningTotal) throw()
 namespace ns_BSResource_CacheDrive_Task_CleanFilesFromDrive {
 uint64_t BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(uint64_t, uint64_t);
 
-void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t arg1, uint64_t arg2)
+void BSResource_CacheDrive_Task_CleanFilesFromDrive(uint64_t self, uint64_t arCtx)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value1 == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arCtx + 0x20);
     outputValue1 = value2;
     BSResource_TraverseNameTextList_BSResource_CleanFilesFunctor(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return;
@@ -1557,7 +1557,7 @@ struct Queue {
 };
 
 // Processes the elements until the callback returns false.  src: reasoned name
-int BSResource_CacheDrive_DoGetInfo_LocationTraverser(Queue* self, void* arg2, void* arg3, void* arg4)
+int BSResource_CacheDrive_DoGetInfo_LocationTraverser(Queue* self, void* apPath, void* arResult, void* apTraverser)
 {
     uint32_t remaining = self->count;
     Element* element = self->data;
@@ -1568,7 +1568,7 @@ int BSResource_CacheDrive_DoGetInfo_LocationTraverser(Queue* self, void* arg2, v
             --remaining;
             if (keepGoing == 0)
                 break;
-            keepGoing = ((ElementVtbl*)element->vtable)->process(element, arg2, arg3, arg4);
+            keepGoing = ((ElementVtbl*)element->vtable)->process(element, apPath, arResult, apTraverser);
             element = (Element*)((char*)element + 0x20);
         } while (remaining != 0);
     }
@@ -2837,24 +2837,24 @@ extern "C" __declspec(dllimport) uint8_t * __stdcall OpenMutexA(uint32_t, int, c
 extern "C" __declspec(dllimport) uint8_t * __stdcall VirtualAlloc(uint8_t *, uint64_t, uint32_t, uint32_t);
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(uint8_t *, uint32_t);
 
-uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *a1,uint32_t *a2, uint8_t *a3, uint32_t a4,uint32_t *a5)
+uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCacheDrive,uint32_t *arPauseFlags, uint8_t *arspTask, uint32_t auiInitialTargetPriority,uint32_t *aruiCurrentPriority)
 {
     int *v1;
     uint32_t v2;
     uint8_t * v3;
     uint8_t * v4;
 
-    *(uint8_t **)self = a1;
+    *(uint8_t **)self = arCacheDrive;
     *(uint64_t *)(self + 0x10) = 0;
     v2 = 0x40000;
-    *(uint32_t *)(self + 0x18) = (0x40000 < *(uint32_t *)(*(int64_t *)a3 + 0x34) ? *(uint32_t *)(*(int64_t *)a3 + 0x34) : v2);
-    *(uint64_t *)(self + 0x20) = *(uint64_t *)a3;
-    if (*(int64_t *)a3 != 0) {
-        v1 = (int *)(*(int64_t *)a3 + 8);
+    *(uint32_t *)(self + 0x18) = (0x40000 < *(uint32_t *)(*(int64_t *)arspTask + 0x34) ? *(uint32_t *)(*(int64_t *)arspTask + 0x34) : v2);
+    *(uint64_t *)(self + 0x20) = *(uint64_t *)arspTask;
+    if (*(int64_t *)arspTask != 0) {
+        v1 = (int *)(*(int64_t *)arspTask + 8);
         _InterlockedIncrement((long *)&*v1);
     }
-    *(uint32_t *)(self + 0x28) = a4;
-    *(uint32_t **)(self + 0x30) = a5;
+    *(uint32_t *)(self + 0x28) = auiInitialTargetPriority;
+    *(uint32_t **)(self + 0x30) = aruiCurrentPriority;
     if (BSResource_CachePauseEvent_uiCount == 0) {
         v3 = CreateEventA((uint8_t *)0x0,0,0,"CachePause");
     }
@@ -2871,7 +2871,7 @@ uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *a1,uint
     }
     *(uint8_t * *)(self + 0x40) = v3;
     BSResource_PauseBlockMutex_uiCount = BSResource_PauseBlockMutex_uiCount + 1;
-    *(uint32_t **)(self + 0x48) = a2;
+    *(uint32_t **)(self + 0x48) = arPauseFlags;
     WaitForSingleObject(*(uint8_t * *)(self + 0x40),0xffffffff);
     ((BSFixedString *)((uint8_t *)&AllocNameC_BSResourceCacheDrive))->QString();
     v4 = VirtualAlloc((uint8_t *)0x0,(uint64_t)*(uint32_t *)(self + 0x18),0x2000,4);
@@ -3033,16 +3033,16 @@ extern "C" Cls* BSResource_PauseBlockMutex_ctor(Cls* self)
 namespace ns_BSResource_CacheDrive_ValidateContext_ctor {
 uint64_t BSResource_CacheDrive_Task_AccumulateTotals(uint64_t, uint64_t);
 
-uint64_t BSResource_CacheDrive_ValidateContext_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSResource_CacheDrive_ValidateContext_ctor(uint64_t self, uint64_t arCacheDrive, uint64_t arspTask, uint64_t auiInitialTargetPriority)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(static_cast<uint32_t>(arg4));
-    *reinterpret_cast<uint8_t*>(arg1 + 0x38) = static_cast<uint8_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg3);
-    BSResource_CacheDrive_Task_AccumulateTotals(value6, arg1 + 0x28);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = arCacheDrive;
+    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(static_cast<uint32_t>(auiInitialTargetPriority));
+    *reinterpret_cast<uint8_t*>(self + 0x38) = static_cast<uint8_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = 0;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arspTask);
+    BSResource_CacheDrive_Task_AccumulateTotals(value6, self + 0x28);
+    return self;
 }
 }   // namespace ns_BSResource_CacheDrive_ValidateContext_ctor
 

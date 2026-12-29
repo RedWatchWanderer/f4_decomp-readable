@@ -1808,12 +1808,12 @@ void BSTArray_SetSize_BSSkin(unsigned __int64, unsigned int);
 void BSSkin_Instance_SetNumBones(Object* apThis, unsigned int auiArg1)
 {
 	BSTArray_NiAVObject_BSTArrayHeapAllocator_SetSize_BSSkinInstance(&apThis->k10);
-	unsigned __int64 r1 = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&apThis->k28, (unsigned int)auiArg1);
-	unsigned __int64 v0 = apThis->u40;
-	if (v0)
+	unsigned __int64 setSize = BSTArray_NiTransform_BSTArrayHeapAllocator_SetSize(&apThis->k28, (unsigned int)auiArg1);
+	unsigned __int64 u402 = apThis->u40;
+	if (u402)
 	{
-	unsigned __int64 v1 = r1;
-	BSTArray_SetSize_BSSkin(v0 + 0x10, (unsigned int)auiArg1);
+	unsigned __int64 v1 = setSize;
+	BSTArray_SetSize_BSSkin(u402 + 0x10, (unsigned int)auiArg1);
 	}
 }
 }   // namespace ns_BSSkin_Instance_SetNumBones
@@ -3329,16 +3329,16 @@ uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
-uint64_t BSTArray_InitialReserve_BSSkin(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_InitialReserve_BSSkin(uint64_t self, uint64_t aiReserveSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg1;
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(arg2), 0x50);
+    const uint64_t callResult1 = BSTArrayBase_InitialReserve((self + 16), reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(aiReserveSize), 0x50);
     return callResult1;
 }
 }   // namespace ns_BSTArray_InitialReserve_BSSkin
@@ -3442,9 +3442,9 @@ bool AnchoredTransformArray::BSTArray_InitialSetup_BSSkin(uint32_t capacity, uin
 namespace ns_BSTAlignedHeapArrayAllocator_Allocator_Reallocate {
 uint64_t BSTAlignedHeapArrayAllocatorBase_Reallocate(uint64_t, uint8_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t BSTAlignedHeapArrayAllocator_Allocator_Reallocate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+uint64_t BSTAlignedHeapArrayAllocator_Allocator_Reallocate(uint64_t self, uint64_t aiMinNewSizeInItems, uint64_t aiFrontCopyCount, uint64_t aiShiftCount, uint64_t aiBackCopyCount, uint64_t auiElemSize)
 {
-    const uint64_t callResult1 = BSTAlignedHeapArrayAllocatorBase_Reallocate(arg1, 16, static_cast<uint32_t>(arg2), static_cast<uint32_t>(arg3), static_cast<uint32_t>(arg4), static_cast<uint32_t>(arg5), static_cast<uint32_t>(arg6));
+    const uint64_t callResult1 = BSTAlignedHeapArrayAllocatorBase_Reallocate(self, 16, static_cast<uint32_t>(aiMinNewSizeInItems), static_cast<uint32_t>(aiFrontCopyCount), static_cast<uint32_t>(aiShiftCount), static_cast<uint32_t>(aiBackCopyCount), static_cast<uint32_t>(auiElemSize));
     return callResult1;
 }
 }   // namespace ns_BSTAlignedHeapArrayAllocator_Allocator_Reallocate

@@ -301,12 +301,12 @@ extern "C" void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* a
 extern "C" void BSScript_ICachedErrorMessage_dtor(CachedError* cached);
 extern "C" void GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(TargetPart* part, const char* message, const char* name, uint64_t arg3, uint64_t arg4, void* arg5);
 
-void GameScript_SleepEventHandler_DumpEventInformationToLog(Target* object, void* context, uint64_t arg3, uint64_t arg4, void* arg5)
+void GameScript_SleepEventHandler_DumpEventInformationToLog(Target* object, void* context, uint64_t aObject, uint64_t aScriptName, void* arLogger)
 {
     Local local;
     local.message = 0;
     local.unk48 = 0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&local, str_s_7, context, arg4);
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&local, str_s_7, context, aScriptName);
 
     CachedError cached;
     void* contextCopy = context;
@@ -317,12 +317,12 @@ void GameScript_SleepEventHandler_DumpEventInformationToLog(Target* object, void
     BSFixedString* str = reinterpret_cast<BSFixedString*>(&cached.strSlot);
     BSFixedString_ctor(str);
 
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arg5, &cached, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &cached, 0);
     str->~BSFixedString();
     BSScript_ICachedErrorMessage_dtor(&cached);
 
     const char* message = local.message != 0 ? local.message : str_empty;
-    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(&object->part, message, str_sleep, arg3, arg4, arg5);
+    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(&object->part, message, str_sleep, aObject, aScriptName, arLogger);
 }
 }   // namespace ns_GameScript_SleepEventHandler_DumpEventInformationToLog
 

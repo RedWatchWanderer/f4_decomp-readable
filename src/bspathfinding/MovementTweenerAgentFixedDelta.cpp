@@ -15,6 +15,7 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "BSFixedString.h"
 #include "shared/BSTDerivedCreator.h"
+#include "fields/MovementTweenerAgentFixedDelta.h"
 
 // @f4 0x1424f7ec0
 namespace ns_IMovementSetCorrectionData_dtor {
@@ -51,37 +52,37 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern void MovementTweenerAgent_ctor(void);
 
-uint64_t * MovementTweenerAgentFixedDelta_ctor(uint64_t *argument1)
+uint64_t * MovementTweenerAgentFixedDelta_ctor(uint64_t *self)
 {
   MovementTweenerAgent_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_MovementAgent);
-  argument1[3] = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent);
-  argument1[4] = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData);
-  argument1[5] = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_IMovementQueryTweenerState);
-  argument1[6] = 0;
-  *(float *)(argument1 + 7) = NiPoint3_ZERO;
-  *(float *)((int64_t)argument1 + 0x3c) = NiPoint3_ZERO_y;
-  *(float *)(argument1 + 8) = NiPoint3_ZERO_z;
-  *(float *)((int64_t)argument1 + 0x44) = NiPoint3_ZERO;
-  *(float *)(argument1 + 9) = NiPoint3_ZERO_y;
-  *(float *)((int64_t)argument1 + 0x4c) = NiPoint3_ZERO_z;
-  *(float *)(argument1 + 10) = NiPoint3_ZERO;
-  *(float *)((int64_t)argument1 + 0x54) = NiPoint3_ZERO_y;
-  *(float *)(argument1 + 0xb) = NiPoint3_ZERO_z;
-  *(float *)((int64_t)argument1 + 0x5c) = NiPoint3_ZERO;
-  *(float *)(argument1 + 0xc) = NiPoint3_ZERO_y;
-  *(float *)((int64_t)argument1 + 100) = NiPoint3_ZERO_z;
-  *(float *)(argument1 + 0xd) = NiPoint3_ZERO;
-  *(float *)((int64_t)argument1 + 0x6c) = NiPoint3_ZERO_y;
-  *(float *)(argument1 + 0xe) = NiPoint3_ZERO_z;
-  *(float *)((int64_t)argument1 + 0x74) = NiPoint3_ZERO;
-  *(float *)(argument1 + 0xf) = NiPoint3_ZERO_y;
-  *(float *)((int64_t)argument1 + 0x7c) = NiPoint3_ZERO_z;
-  argument1[0x10] = 0;
-  argument1[0x11] = 0;
-  *(uint32_t *)(argument1 + 0x12) = 0;
-  argument1[0x13] = 0;
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_MovementAgent);
+  self[3] = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent);
+  self[4] = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData);
+  self[5] = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_IMovementQueryTweenerState);
+  self[6] = 0;
+  *(float *)(self + 7) = NiPoint3_ZERO;
+  ((fields::MovementTweenerAgentFixedDelta *)self)->NormalizedTranslation_y = NiPoint3_ZERO_y;
+  *(float *)(self + 8) = NiPoint3_ZERO_z;
+  ((fields::MovementTweenerAgentFixedDelta *)self)->StartVelocity_x = NiPoint3_ZERO;
+  *(float *)(self + 9) = NiPoint3_ZERO_y;
+  ((fields::MovementTweenerAgentFixedDelta *)self)->StartVelocity_z = NiPoint3_ZERO_z;
+  *(float *)(self + 10) = NiPoint3_ZERO;
+  ((fields::MovementTweenerAgentFixedDelta *)self)->EndVelocity_y = NiPoint3_ZERO_y;
+  *(float *)(self + 0xb) = NiPoint3_ZERO_z;
+  ((fields::MovementTweenerAgentFixedDelta *)self)->NormalizedRotation_x = NiPoint3_ZERO;
+  *(float *)(self + 0xc) = NiPoint3_ZERO_y;
+  ((fields::MovementTweenerAgentFixedDelta *)self)->NormalizedRotation_z = NiPoint3_ZERO_z;
+  *(float *)(self + 0xd) = NiPoint3_ZERO;
+  ((fields::MovementTweenerAgentFixedDelta *)self)->StartRotSpeed_y = NiPoint3_ZERO_y;
+  *(float *)(self + 0xe) = NiPoint3_ZERO_z;
+  ((fields::MovementTweenerAgentFixedDelta *)self)->EndRotSpeed_x = NiPoint3_ZERO;
+  *(float *)(self + 0xf) = NiPoint3_ZERO_y;
+  ((fields::MovementTweenerAgentFixedDelta *)self)->EndRotSpeed_z = NiPoint3_ZERO_z;
+  self[0x10] = 0;
+  self[0x11] = 0;
+  *(uint32_t *)(self + 0x12) = 0;
+  self[0x13] = 0;
+  return self;
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_ctor
 
@@ -115,29 +116,29 @@ extern unsigned char IMovementSetCorrectionData_vftable[];
 extern unsigned char IMovementSetCorrectionData_TypeString[];
 extern unsigned char IMovementQueryTweenerState_TypeString[];
 
-uint64_t MovementTweenerAgentFixedDelta_dtor(uint64_t arg1)
+uint64_t MovementTweenerAgentFixedDelta_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_MovementAgent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_IMovementQueryTweenerState);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_MovementAgent);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_IMovementQueryTweenerState);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     if (value5 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_vftable);
-        const uint64_t callResult1 = IMovementInterface_dtor(arg1 + 0x28);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_vftable);
-        const uint64_t callResult2 = IMovementInterface_dtor(arg1 + 0x20);
-        return MovementTweenerAgent_dtor(arg1);
+        *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_vftable);
+        const uint64_t callResult1 = IMovementInterface_dtor(self + 0x28);
+        *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_vftable);
+        const uint64_t callResult2 = IMovementInterface_dtor(self + 0x20);
+        return MovementTweenerAgent_dtor(self);
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_53*>(value5)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_TypeString));
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_67*>(value8)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_TypeString));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_vftable);
-    IMovementInterface_dtor(arg1 + 0x28);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_vftable);
-    IMovementInterface_dtor(arg1 + 0x20);
-    return MovementTweenerAgent_dtor(arg1);
+    *reinterpret_cast<uint64_t*>(self + 0x98) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_vftable);
+    IMovementInterface_dtor(self + 0x28);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_vftable);
+    IMovementInterface_dtor(self + 0x20);
+    return MovementTweenerAgent_dtor(self);
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_dtor
 

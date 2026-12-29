@@ -434,22 +434,22 @@ void CombatSharedPathT_CombatCoveredPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(char* p0, void* p1, char* p2, void* p3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(char* self, void* apActor, char* arDestination, void* aParameters)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_Actor(p0, p1, p3);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<char**>((p0 + 0xD0)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0xD8)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0xDC)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
-    *reinterpret_cast<uint32_t*>((p0 + 0xE0)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p2 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0xE8)) = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>((p2 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0xF0)) = v6;
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath;
-    return p0;
+    CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arDestination);
+    *reinterpret_cast<char**>((self + 0xD0)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0xD8)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arDestination + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0xDC)) = v3;
+    uint32_t v4 = *reinterpret_cast<uint32_t*>((arDestination + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0xE0)) = v4;
+    char* v5 = *reinterpret_cast<char**>((arDestination + 0x10));
+    *reinterpret_cast<char**>((self + 0xE8)) = v5;
+    uint32_t v6 = *reinterpret_cast<uint32_t*>((arDestination + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0xF0)) = v6;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor
 
@@ -925,14 +925,14 @@ extern char CombatPathT_vftable_68[];
 extern char CombatPathT_vftable_69[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathUtilities(char* p0)
+char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathUtilities(char* self)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(p0);
-    CombatPathRequestWeightedMultiGoal_ctor((p0 + 0x120));
-    CombatPathDestinationRefs_ctor_CombatPathUtilities_2((p0 + 0xD0));
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_68;
-    *reinterpret_cast<char**>((p0 + 0xD0)) = CombatPathT_vftable_69;
-    return p0;
+    CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(self);
+    CombatPathRequestWeightedMultiGoal_ctor((self + 0x120));
+    CombatPathDestinationRefs_ctor_CombatPathUtilities_2((self + 0xD0));
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_68;
+    *reinterpret_cast<char**>((self + 0xD0)) = CombatPathT_vftable_69;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPathUtilities_14
 
@@ -1460,18 +1460,18 @@ void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(ch
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(char* arg0, char* arg1, char* arg2, char* arg3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
-    CombatSharedPathT_CombatPath_ctor_Actor(arg0, arg1, arg3);
-    char* value2 = *reinterpret_cast<char**>(arg2);
-    *reinterpret_cast<char**>((arg0 + 0x98)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arg2);
+    CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
+    char* value2 = *reinterpret_cast<char**>(arRequest);
+    *reinterpret_cast<char**>((self + 0x98)) = value2;
+    char* value3 = *reinterpret_cast<char**>(arRequest);
     if (value3 != 0) {
-        long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
-    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover((arg0 + 0xA0), (arg2 + 0x8));
-    *reinterpret_cast<char**>(arg0) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone;
-    return arg0;
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover((self + 0xA0), (arRequest + 0x8));
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor
 
@@ -1725,13 +1725,13 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(char* p0, void* p1, void* p2, void* p3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(char* self, void* apActor, void* arDestination, void* aParameters)
 {
-    CombatSharedPathT_CombatPath_ctor_Actor(p0, p1, p3);
-    *reinterpret_cast<char**>((p0 + 0x98)) = 0;
-    BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities((p0 + 0xA0), p2);
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations;
-    return p0;
+    CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
+    *reinterpret_cast<char**>((self + 0x98)) = 0;
+    BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities((self + 0xA0), arDestination);
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations_Actor
 
@@ -1803,14 +1803,14 @@ extern char CombatPathT_vftable_57[];
 extern char CombatPathT_vftable_58[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(char* p0, void* p1, void* p2, void* p3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(char* self, void* apActor, void* arDestination, void* aParameters)
 {
-    CombatSharedPathT_CombatPath_ctor_Actor(p0, p1, p3);
-    *reinterpret_cast<char**>((p0 + 0xE8)) = 0;
-    CombatPathDestinationRefs_ctor_CombatPathUtilities((p0 + 0x98), p2);
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_57;
-    *reinterpret_cast<char**>((p0 + 0x98)) = CombatPathT_vftable_58;
-    return p0;
+    CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
+    *reinterpret_cast<char**>((self + 0xE8)) = 0;
+    CombatPathDestinationRefs_ctor_CombatPathUtilities((self + 0x98), arDestination);
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_57;
+    *reinterpret_cast<char**>((self + 0x98)) = CombatPathT_vftable_58;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor
 
@@ -1822,14 +1822,14 @@ extern char CombatPathT_vftable_57[];
 extern char CombatPathT_vftable_58[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathUtilities(char* p0)
+char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathUtilities(char* self)
 {
-    CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(p0);
-    *reinterpret_cast<char**>((p0 + 0xE8)) = 0;
-    CombatPathDestinationRefs_ctor_CombatPathUtilities_2((p0 + 0x98));
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_57;
-    *reinterpret_cast<char**>((p0 + 0x98)) = CombatPathT_vftable_58;
-    return p0;
+    CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(self);
+    *reinterpret_cast<char**>((self + 0xE8)) = 0;
+    CombatPathDestinationRefs_ctor_CombatPathUtilities_2((self + 0x98));
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_57;
+    *reinterpret_cast<char**>((self + 0x98)) = CombatPathT_vftable_58;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_CombatPathUtilities
 
@@ -2096,22 +2096,22 @@ void CombatSharedPathT_CombatPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(char* p0, void* p1, char* p2, void* p3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(char* self, void* apActor, char* arDestination, void* aParameters)
 {
-    CombatSharedPathT_CombatPath_ctor_Actor(p0, p1, p3);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<char**>((p0 + 0x98)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0xA0)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0xA4)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
-    *reinterpret_cast<uint32_t*>((p0 + 0xA8)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p2 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0xB0)) = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>((p2 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0xB8)) = v6;
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath;
-    return p0;
+    CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arDestination);
+    *reinterpret_cast<char**>((self + 0x98)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0xA0)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arDestination + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0xA4)) = v3;
+    uint32_t v4 = *reinterpret_cast<uint32_t*>((arDestination + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0xA8)) = v4;
+    char* v5 = *reinterpret_cast<char**>((arDestination + 0x10));
+    *reinterpret_cast<char**>((self + 0xB0)) = v5;
+    uint32_t v6 = *reinterpret_cast<uint32_t*>((arDestination + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0xB8)) = v6;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor
 
@@ -2275,22 +2275,22 @@ void CombatSharedPathT_CombatPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(char* p0, void* p1, char* p2, void* p3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(char* self, void* apActor, char* arDestination, void* aParameters)
 {
-    CombatSharedPathT_CombatPath_ctor_Actor(p0, p1, p3);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<char**>((p0 + 0x98)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0xA0)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0xA4)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
-    *reinterpret_cast<uint32_t*>((p0 + 0xA8)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p2 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0xB0)) = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>((p2 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0xB8)) = v6;
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
-    return p0;
+    CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arDestination);
+    *reinterpret_cast<char**>((self + 0x98)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0xA0)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arDestination + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0xA4)) = v3;
+    uint32_t v4 = *reinterpret_cast<uint32_t*>((arDestination + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0xA8)) = v4;
+    char* v5 = *reinterpret_cast<char**>((arDestination + 0x10));
+    *reinterpret_cast<char**>((self + 0xB0)) = v5;
+    uint32_t v6 = *reinterpret_cast<uint32_t*>((arDestination + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0xB8)) = v6;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor
 
@@ -2474,22 +2474,22 @@ void CombatSharedPathT_CombatPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(char* p0, void* p1, char* p2, void* p3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(char* self, void* apActor, char* arDestination, void* aParameters)
 {
-    CombatSharedPathT_CombatPath_ctor_Actor(p0, p1, p3);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<char**>((p0 + 0x98)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0xA0)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0xA4)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
-    *reinterpret_cast<uint32_t*>((p0 + 0xA8)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p2 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0xB0)) = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>((p2 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0xB8)) = v6;
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath;
-    return p0;
+    CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arDestination);
+    *reinterpret_cast<char**>((self + 0x98)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0xA0)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arDestination + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0xA4)) = v3;
+    uint32_t v4 = *reinterpret_cast<uint32_t*>((arDestination + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0xA8)) = v4;
+    char* v5 = *reinterpret_cast<char**>((arDestination + 0x10));
+    *reinterpret_cast<char**>((self + 0xB0)) = v5;
+    uint32_t v6 = *reinterpret_cast<uint32_t*>((arDestination + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0xB8)) = v6;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor
 
@@ -2966,14 +2966,14 @@ extern char CombatPathT_vftable_66[];
 extern char CombatPathT_vftable_67[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathUtilities(char* p0)
+char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathUtilities(char* self)
 {
-    CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(p0);
-    CombatPathRequestWeightedMultiGoal_ctor((p0 + 0xE8));
-    CombatPathDestinationRefs_ctor_CombatPathUtilities_2((p0 + 0x98));
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_66;
-    *reinterpret_cast<char**>((p0 + 0x98)) = CombatPathT_vftable_67;
-    return p0;
+    CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(self);
+    CombatPathRequestWeightedMultiGoal_ctor((self + 0xE8));
+    CombatPathDestinationRefs_ctor_CombatPathUtilities_2((self + 0x98));
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_66;
+    *reinterpret_cast<char**>((self + 0x98)) = CombatPathT_vftable_67;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPathUtilities_21
 
@@ -3857,14 +3857,14 @@ extern char CombatPathT_vftable_55[];
 extern char CombatPathT_vftable_56[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(char* p0, void* p1, void* p2, void* p3)
+char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(char* self, void* apActor, void* arDestination, void* aParameters)
 {
-    CombatCoveredPath_ctor_Actor(p0, p1, p3);
-    *reinterpret_cast<char**>((p0 + 0xC8)) = 0;
-    CombatPathDestinationRefs_ctor_CombatPathUtilities((p0 + 0x78), p2);
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_55;
-    *reinterpret_cast<char**>((p0 + 0x78)) = CombatPathT_vftable_56;
-    return p0;
+    CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    *reinterpret_cast<char**>((self + 0xC8)) = 0;
+    CombatPathDestinationRefs_ctor_CombatPathUtilities((self + 0x78), arDestination);
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_55;
+    *reinterpret_cast<char**>((self + 0x78)) = CombatPathT_vftable_56;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor
 
@@ -4170,22 +4170,22 @@ void CombatCoveredPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(char* p0, void* p1, char* p2, void* p3)
+char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(char* self, void* apActor, char* arDestination, void* aParameters)
 {
-    CombatCoveredPath_ctor_Actor(p0, p1, p3);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<char**>((p0 + 0x78)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0x80)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0x84)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
-    *reinterpret_cast<uint32_t*>((p0 + 0x88)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p2 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0x90)) = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>((p2 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0x98)) = v6;
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation;
-    return p0;
+    CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arDestination);
+    *reinterpret_cast<char**>((self + 0x78)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x80)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arDestination + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0x84)) = v3;
+    uint32_t v4 = *reinterpret_cast<uint32_t*>((arDestination + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0x88)) = v4;
+    char* v5 = *reinterpret_cast<char**>((arDestination + 0x10));
+    *reinterpret_cast<char**>((self + 0x90)) = v5;
+    uint32_t v6 = *reinterpret_cast<uint32_t*>((arDestination + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0x98)) = v6;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor
 
@@ -4330,22 +4330,22 @@ void CombatCoveredPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(char* p0, void* p1, char* p2, void* p3)
+char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(char* self, void* apActor, char* arDestination, void* aParameters)
 {
-    CombatCoveredPath_ctor_Actor(p0, p1, p3);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<char**>((p0 + 0x78)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0x80)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0x84)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
-    *reinterpret_cast<uint32_t*>((p0 + 0x88)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p2 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0x90)) = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>((p2 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0x98)) = v6;
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
-    return p0;
+    CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arDestination);
+    *reinterpret_cast<char**>((self + 0x78)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x80)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arDestination + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0x84)) = v3;
+    uint32_t v4 = *reinterpret_cast<uint32_t*>((arDestination + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0x88)) = v4;
+    char* v5 = *reinterpret_cast<char**>((arDestination + 0x10));
+    *reinterpret_cast<char**>((self + 0x90)) = v5;
+    uint32_t v6 = *reinterpret_cast<uint32_t*>((arDestination + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0x98)) = v6;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor
 
@@ -5387,19 +5387,19 @@ void CombatPath_ctor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(char* arg0, char* arg1, char* arg2, char* arg3)
+char* CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
-    CombatPath_ctor(arg0, arg1, arg3);
-    char* value2 = *reinterpret_cast<char**>(arg2);
-    *reinterpret_cast<char**>((arg0 + 0x40)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arg2);
+    CombatPath_ctor(self, apActor, aParameters);
+    char* value2 = *reinterpret_cast<char**>(arRequest);
+    *reinterpret_cast<char**>((self + 0x40)) = value2;
+    char* value3 = *reinterpret_cast<char**>(arRequest);
     if (value3 != 0) {
-        long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg2 + 0x8));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x48)) = value5;
-    *reinterpret_cast<char**>(arg0) = CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
-    return arg0;
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0x48)) = value5;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor
 
@@ -5489,18 +5489,18 @@ void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(ch
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDestinationNone[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(char* arg0, char* arg1, char* arg2, char* arg3)
+char* CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
-    CombatPath_ctor(arg0, arg1, arg3);
-    char* value2 = *reinterpret_cast<char**>(arg2);
-    *reinterpret_cast<char**>((arg0 + 0x40)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arg2);
+    CombatPath_ctor(self, apActor, aParameters);
+    char* value2 = *reinterpret_cast<char**>(arRequest);
+    *reinterpret_cast<char**>((self + 0x40)) = value2;
+    char* value3 = *reinterpret_cast<char**>(arRequest);
     if (value3 != 0) {
-        long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
-    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover((arg0 + 0x48), (arg2 + 0x8));
-    *reinterpret_cast<char**>(arg0) = CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDestinationNone;
-    return arg0;
+    BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover((self + 0x48), (arRequest + 0x8));
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDestinationNone;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor
 
@@ -5799,13 +5799,13 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations_Actor(char* p0, void* p1, void* p2, void* p3)
+char* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations_Actor(char* self, void* apActor, void* arDestination, void* aParameters)
 {
-    CombatPath_ctor(p0, p1, p3);
-    *reinterpret_cast<char**>((p0 + 0x40)) = 0;
-    BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities((p0 + 0x48), p2);
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations;
-    return p0;
+    CombatPath_ctor(self, apActor, aParameters);
+    *reinterpret_cast<char**>((self + 0x40)) = 0;
+    BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities((self + 0x48), arDestination);
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations_Actor
 
@@ -5896,14 +5896,14 @@ extern char CombatPathT_vftable_53[];
 extern char CombatPathT_vftable_54[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(char* p0, void* p1, void* p2, void* p3)
+char* CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(char* self, void* apActor, void* arDestination, void* aParameters)
 {
-    CombatPath_ctor(p0, p1, p3);
-    *reinterpret_cast<char**>((p0 + 0x90)) = 0;
-    CombatPathDestinationRefs_ctor_CombatPathUtilities((p0 + 0x40), p2);
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_53;
-    *reinterpret_cast<char**>((p0 + 0x40)) = CombatPathT_vftable_54;
-    return p0;
+    CombatPath_ctor(self, apActor, aParameters);
+    *reinterpret_cast<char**>((self + 0x90)) = 0;
+    CombatPathDestinationRefs_ctor_CombatPathUtilities((self + 0x40), arDestination);
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_53;
+    *reinterpret_cast<char**>((self + 0x40)) = CombatPathT_vftable_54;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor
 
@@ -6130,22 +6130,22 @@ void CombatPath_ctor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(char* p0, void* p1, char* p2, void* p3)
+char* CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor(char* self, void* apActor, char* arDestination, void* aParameters)
 {
-    CombatPath_ctor(p0, p1, p3);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<char**>((p0 + 0x40)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0x48)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0x4C)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
-    *reinterpret_cast<uint32_t*>((p0 + 0x50)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p2 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0x58)) = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>((p2 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0x60)) = v6;
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation;
-    return p0;
+    CombatPath_ctor(self, apActor, aParameters);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arDestination);
+    *reinterpret_cast<char**>((self + 0x40)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x48)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arDestination + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0x4C)) = v3;
+    uint32_t v4 = *reinterpret_cast<uint32_t*>((arDestination + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0x50)) = v4;
+    char* v5 = *reinterpret_cast<char**>((arDestination + 0x10));
+    *reinterpret_cast<char**>((self + 0x58)) = v5;
+    uint32_t v6 = *reinterpret_cast<uint32_t*>((arDestination + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0x60)) = v6;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation_Actor
 
@@ -6321,22 +6321,22 @@ void CombatPath_ctor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(char* p0, void* p1, char* p2, void* p3)
+char* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor(char* self, void* apActor, char* arDestination, void* aParameters)
 {
-    CombatPath_ctor(p0, p1, p3);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<char**>((p0 + 0x40)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0x48)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0x4C)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
-    *reinterpret_cast<uint32_t*>((p0 + 0x50)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p2 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0x58)) = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>((p2 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0x60)) = v6;
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
-    return p0;
+    CombatPath_ctor(self, apActor, aParameters);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arDestination);
+    *reinterpret_cast<char**>((self + 0x40)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x48)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arDestination + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0x4C)) = v3;
+    uint32_t v4 = *reinterpret_cast<uint32_t*>((arDestination + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0x50)) = v4;
+    char* v5 = *reinterpret_cast<char**>((arDestination + 0x10));
+    *reinterpret_cast<char**>((self + 0x58)) = v5;
+    uint32_t v6 = *reinterpret_cast<uint32_t*>((arDestination + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0x60)) = v6;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation_Actor
 
@@ -6395,9 +6395,9 @@ struct Dest {
 
 #pragma pack(pop)
 
-void* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* self, uint32_t arg2, Source* other, uint64_t arg4)
+void* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_Actor(void* self, uint32_t apActor, Source* other, uint64_t aParameters)
 {
-    CombatPath_ctor(self, arg2, arg4);
+    CombatPath_ctor(self, apActor, aParameters);
 
     Dest* d = (Dest*)self;
     d->h = 0;
@@ -6499,22 +6499,22 @@ void CombatPath_ctor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(char* p0, void* p1, char* p2, void* p3)
+char* CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor(char* self, void* apActor, char* arDestination, void* aParameters)
 {
-    CombatPath_ctor(p0, p1, p3);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<char**>((p0 + 0x40)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0x48)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0x4C)) = v3;
-    uint32_t v4 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
-    *reinterpret_cast<uint32_t*>((p0 + 0x50)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p2 + 0x10));
-    *reinterpret_cast<char**>((p0 + 0x58)) = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>((p2 + 0x18));
-    *reinterpret_cast<uint32_t*>((p0 + 0x60)) = v6;
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation;
-    return p0;
+    CombatPath_ctor(self, apActor, aParameters);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arDestination);
+    *reinterpret_cast<char**>((self + 0x40)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x48)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arDestination + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0x4C)) = v3;
+    uint32_t v4 = *reinterpret_cast<uint32_t*>((arDestination + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0x50)) = v4;
+    char* v5 = *reinterpret_cast<char**>((arDestination + 0x10));
+    *reinterpret_cast<char**>((self + 0x58)) = v5;
+    uint32_t v6 = *reinterpret_cast<uint32_t*>((arDestination + 0x18));
+    *reinterpret_cast<uint32_t*>((self + 0x60)) = v6;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor
 
@@ -7374,42 +7374,42 @@ namespace ns_CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities {
 void BSTArray_ctor_BSTTuple3_uint_float_CombatPathUtilities(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(char* arg0, char* arg1)
+char* CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(char* self, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(arg0) = value1;
+    *reinterpret_cast<char**>(self) = value1;
     char* value2 = *reinterpret_cast<char**>((arg1 + 0x8));
-    *reinterpret_cast<char**>(((arg0 + 0x38) - 0x30)) = value2;
+    *reinterpret_cast<char**>(((self + 0x38) - 0x30)) = value2;
     uint16_t value3 = *reinterpret_cast<uint16_t*>((arg1 + 0x10));
-    *reinterpret_cast<uint16_t*>(((arg0 + 0x38) - 0x28)) = value3;
+    *reinterpret_cast<uint16_t*>(((self + 0x38) - 0x28)) = value3;
     uint32_t value4 = *reinterpret_cast<uint32_t*>(((arg1 + 0x38) - 0x20));
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x38) - 0x20)) = value4;
+    *reinterpret_cast<uint32_t*>(((self + 0x38) - 0x20)) = value4;
     uint32_t value5 = *reinterpret_cast<uint32_t*>(((arg1 + 0x38) - 0x1C));
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x38) - 0x1C)) = value5;
+    *reinterpret_cast<uint32_t*>(((self + 0x38) - 0x1C)) = value5;
     uint32_t value6 = *reinterpret_cast<uint32_t*>(((arg1 + 0x38) - 0x18));
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x38) - 0x18)) = value6;
+    *reinterpret_cast<uint32_t*>(((self + 0x38) - 0x18)) = value6;
     uint32_t value7 = *reinterpret_cast<uint32_t*>(((arg1 + 0x38) - 0x10));
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x38) - 0x10)) = value7;
+    *reinterpret_cast<uint32_t*>(((self + 0x38) - 0x10)) = value7;
     uint32_t value8 = *reinterpret_cast<uint32_t*>(((arg1 + 0x38) - 0xC));
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x38) - 0xC)) = value8;
+    *reinterpret_cast<uint32_t*>(((self + 0x38) - 0xC)) = value8;
     uint32_t value9 = *reinterpret_cast<uint32_t*>(((arg1 + 0x38) - 0x8));
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x38) - 0x8)) = value9;
+    *reinterpret_cast<uint32_t*>(((self + 0x38) - 0x8)) = value9;
     uint32_t value10 = *reinterpret_cast<uint32_t*>(((arg1 + 0x38) - 0x4));
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x38) - 0x4)) = value10;
-    BSTArray_ctor_BSTTuple3_uint_float_CombatPathUtilities((arg0 + 0x38), (arg1 + 0x38));
+    *reinterpret_cast<uint32_t*>(((self + 0x38) - 0x4)) = value10;
+    BSTArray_ctor_BSTTuple3_uint_float_CombatPathUtilities((self + 0x38), (arg1 + 0x38));
     uint32_t value12 = *reinterpret_cast<uint32_t*>((arg1 + 0x50));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x50)) = value12;
+    *reinterpret_cast<uint32_t*>((self + 0x50)) = value12;
     uint32_t value13 = *reinterpret_cast<uint32_t*>((arg1 + 0x54));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x54)) = value13;
+    *reinterpret_cast<uint32_t*>((self + 0x54)) = value13;
     char* value14 = *reinterpret_cast<char**>((arg1 + 0x58));
-    *reinterpret_cast<char**>((arg0 + 0x58)) = value14;
+    *reinterpret_cast<char**>((self + 0x58)) = value14;
     char* value15 = *reinterpret_cast<char**>((arg1 + 0x58));
     if (value15 != 0) {
-        long value16 = _InterlockedIncrement(reinterpret_cast<long*>(value15));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value15));
     }
     uint32_t value17 = *reinterpret_cast<uint32_t*>((arg1 + 0x60));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x60)) = value17;
-    return arg0;
+    *reinterpret_cast<uint32_t*>((self + 0x60)) = value17;
+    return self;
 }
 }   // namespace ns_CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities
 
@@ -8060,12 +8060,12 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMulti
 	}
 	BSTArrayBase_dtor(&apThis->ue8);
 	BSTArrayHeapAllocator_dtor(&apThis->kd8);
-	Type1_d0* v0 = apThis->pd0;
-	if (v0)
+	Type1_d0* pd02 = apThis->pd0;
+	if (pd02)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&pd02->u8))
 	{
-	v0->V0(1);
+	pd02->V0(1);
 	}
 	}
 	CombatSharedPathT_CombatCoveredPath_dtor(apThis);
@@ -8123,12 +8123,12 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMulti
 	}
 	BSTArrayBase_dtor(&apThis->u118);
 	BSTArrayHeapAllocator_dtor(&apThis->k108);
-	Type1_120* v0 = apThis->p120;
-	if (v0)
+	Type1_120* p1202 = apThis->p120;
+	if (p1202)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p1202->u8))
 	{
-	v0->V0(1);
+	p1202->V0(1);
 	}
 	}
 	CombatSharedPathT_CombatCoveredPath_dtor(apThis);
@@ -8473,12 +8473,12 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeigh
 	}
 	BSTArrayBase_dtor(&apThis->ue8);
 	BSTArrayHeapAllocator_dtor(&apThis->kd8);
-	Type1_d0* v0 = apThis->pd0;
-	if (v0)
+	Type1_d0* pd02 = apThis->pd0;
+	if (pd02)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&pd02->u8))
 	{
-	v0->V0(1);
+	pd02->V0(1);
 	}
 	}
 	CombatSharedPathT_CombatCoveredPath_dtor(apThis);
@@ -8545,12 +8545,12 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeigh
 	}
 	BSTArrayBase_dtor(&apThis->u138);
 	BSTArrayHeapAllocator_dtor(&apThis->k128);
-	Type1_120* v0 = apThis->p120;
-	if (v0)
+	Type1_120* p1202 = apThis->p120;
+	if (p1202)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p1202->u8))
 	{
-	v0->V0(1);
+	p1202->V0(1);
 	}
 	}
 	CombatSharedPathT_CombatCoveredPath_dtor(apThis);
@@ -8997,12 +8997,12 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal(Ob
 	}
 	BSTArrayBase_dtor(&apThis->ub0);
 	BSTArrayHeapAllocator_dtor(&apThis->ka0);
-	Type1_98* v0 = apThis->p98;
-	if (v0)
+	Type1_98* p982 = apThis->p98;
+	if (p982)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p982->u8))
 	{
-	v0->V0(1);
+	p982->V0(1);
 	}
 	}
 	CombatSharedPathT_CombatPath_dtor_CombatPath(apThis);
@@ -9441,12 +9441,12 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMult
 	}
 	BSTArrayBase_dtor(&apThis->ub0);
 	BSTArrayHeapAllocator_dtor(&apThis->ka0);
-	Type1_98* v0 = apThis->p98;
-	if (v0)
+	Type1_98* p982 = apThis->p98;
+	if (p982)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p982->u8))
 	{
-	v0->V0(1);
+	p982->V0(1);
 	}
 	}
 	CombatSharedPathT_CombatPath_dtor_CombatPath(apThis);
@@ -9511,12 +9511,12 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMult
 	}
 	BSTArrayBase_dtor(&apThis->u100);
 	BSTArrayHeapAllocator_dtor(&apThis->kf0);
-	Type1_e8* v0 = apThis->pe8;
-	if (v0)
+	Type1_e8* pe82 = apThis->pe8;
+	if (pe82)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&pe82->u8))
 	{
-	v0->V0(1);
+	pe82->V0(1);
 	}
 	}
 	CombatSharedPathT_CombatPath_dtor_CombatPath(apThis);
@@ -10696,12 +10696,12 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinatio
 	}
 	BSTArrayBase_dtor(&apThis->u58);
 	BSTArrayHeapAllocator_dtor(&apThis->k48);
-	Type1_40* v0 = apThis->p40;
-	if (v0)
+	Type1_40* p402 = apThis->p40;
+	if (p402)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p402->u8))
 	{
-	v0->V0(1);
+	p402->V0(1);
 	}
 	}
 	CombatPath_dtor(apThis);
@@ -10759,12 +10759,12 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinatio
 	}
 	BSTArrayBase_dtor(&apThis->u88);
 	BSTArrayHeapAllocator_dtor(&apThis->k78);
-	Type1_90* v0 = apThis->p90;
-	if (v0)
+	Type1_90* p902 = apThis->p90;
+	if (p902)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p902->u8))
 	{
-	v0->V0(1);
+	p902->V0(1);
 	}
 	}
 	CombatPath_dtor(apThis);
@@ -11086,12 +11086,12 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDe
 	}
 	BSTArrayBase_dtor(&apThis->u58);
 	BSTArrayHeapAllocator_dtor(&apThis->k48);
-	Type1_40* v0 = apThis->p40;
-	if (v0)
+	Type1_40* p402 = apThis->p40;
+	if (p402)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p402->u8))
 	{
-	v0->V0(1);
+	p402->V0(1);
 	}
 	}
 	CombatPath_dtor(apThis);
@@ -11158,12 +11158,12 @@ void CombatPathT_dtor_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDe
 	}
 	BSTArrayBase_dtor(&apThis->ua8);
 	BSTArrayHeapAllocator_dtor(&apThis->k98);
-	Type1_90* v0 = apThis->p90;
-	if (v0)
+	Type1_90* p902 = apThis->p90;
+	if (p902)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p902->u8))
 	{
-	v0->V0(1);
+	p902->V0(1);
 	}
 	}
 	CombatPath_dtor(apThis);
@@ -11395,17 +11395,17 @@ void BSTArrayHeapAllocator_dtor(void*);
 
 void CombatPathingGoalPolicyFollow_dtor(Object* apThis)
 {
-	Type1_58* v0 = apThis->p58;
-	if (v0)
+	Type1_58* p582 = apThis->p58;
+	if (p582)
 	{
-	if (!_InterlockedDecrement(&v0->u0))
+	if (!_InterlockedDecrement(&p582->u0))
 	{
-	BSPathingSolution_dtor(v0);
+	BSPathingSolution_dtor(p582);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p582, false);
 	}
 	}
 	if (apThis->k38.data)

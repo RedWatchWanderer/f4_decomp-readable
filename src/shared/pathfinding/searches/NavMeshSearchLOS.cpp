@@ -431,7 +431,7 @@ void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(Unk* self);
 bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(Unk* self);
 void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(Unk* self, void* item, void* arg1, void* arg2);
 
-bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Unk* self, void* arg1, void* arg2, bool force)
+bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(Unk* self, void* aReturnArray, void* aReturnLinkArray, bool force)
 {
     self->unk160 = BSPathManagerUtils_QIsTaskletThread();
     AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(self);
@@ -455,7 +455,7 @@ timeout:
     }
 process:
     if (item && !self->unk118)
-        AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(self, item, arg1, arg2);
+        AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(self, item, aReturnArray, aReturnLinkArray);
     return result;
 }
 }   // namespace ns_AStarSearch_Search_BSFastNavmeshTriLocation
@@ -646,9 +646,9 @@ struct Elem2_0
 
 unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{

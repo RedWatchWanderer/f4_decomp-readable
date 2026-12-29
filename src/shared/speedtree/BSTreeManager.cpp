@@ -284,13 +284,13 @@ void BSTreeManager_SetTreesEnabled(Owner* p, bool value) { p->value = value; }
 namespace ns_BSTreeManager_UpdateBranchAnimations {
 extern "C" void UpdateBranchAnimations_Impl(void* self, void* a2, void* a3, void* a4, float a5);
 
-extern "C" void BSTreeManager_UpdateBranchAnimations(void* self, void* a2, void* a3, void* a4)
+extern "C" void BSTreeManager_UpdateBranchAnimations(void* self, void* apTreeNode, void* apTreeRef, void* apBaseData)
 {
     float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x78);
-    void* r10 = a4;
-    void* p20 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a4) + 0x20);
+    void* r10 = apBaseData;
+    void* p20 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apBaseData) + 0x20);
     void* p8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r10) + 8);
-    UpdateBranchAnimations_Impl(a2, reinterpret_cast<uint8_t*>(a3) + 0xD8, p8, p20, value);
+    UpdateBranchAnimations_Impl(apTreeNode, reinterpret_cast<uint8_t*>(apTreeRef) + 0xD8, p8, p20, value);
 }
 }   // namespace ns_BSTreeManager_UpdateBranchAnimations
 
@@ -1447,8 +1447,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 
 float BSPrecisionTimer_ElapsedTime(Object* apThis)
 {
-	unsigned __int64 r0 = BSPrecisionTimer_GetTimer();
-	return (float)((__int64)(r0 - apThis->u0)) * BSPrecisionTimer_fFrequencyMSRecip;
+	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
+	return (float)((__int64)(timer - apThis->u0)) * BSPrecisionTimer_fFrequencyMSRecip;
 }
 }   // namespace ns_BSPrecisionTimer_ElapsedTime
 

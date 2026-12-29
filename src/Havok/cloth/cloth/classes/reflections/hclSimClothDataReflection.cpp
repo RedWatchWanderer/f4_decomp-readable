@@ -104,11 +104,11 @@ uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
 extern unsigned char hclSimClothData_vftable[];
 
-void finishLoadedObjecthclSimClothData(uint64_t arg1)
+void finishLoadedObjecthclSimClothData(uint64_t p)
 {
-    if (!(arg1 == 0)) {
-        *reinterpret_cast<uint64_t*>((arg1 + 0x30) - 0x30) = reinterpret_cast<uintptr_t>(hclSimClothData_vftable);
-        hkStringPtr_ctor_hkFinishLoadedObjectFlag((arg1 + 0x30));
+    if (!(p == 0)) {
+        *reinterpret_cast<uint64_t*>((p + 0x30) - 0x30) = reinterpret_cast<uintptr_t>(hclSimClothData_vftable);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag((p + 0x30));
     }
 }
 }   // namespace ns_finishLoadedObjecthclSimClothData

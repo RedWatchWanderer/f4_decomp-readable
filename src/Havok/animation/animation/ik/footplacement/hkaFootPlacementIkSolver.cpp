@@ -642,12 +642,12 @@ struct Object
 };
 
 // Forwards the arguments to one of two interface methods.  src: reasoned name
-bool hkaFootPlacementIkSolver_castRay(void* context, Object* object, uint64_t a3, uint64_t a4,
-                   uint64_t a5, uint64_t a6)
+bool hkaFootPlacementIkSolver_castRay(void* context, Object* object, uint64_t fromWS, uint64_t toWS,
+                   uint64_t hitFractionOut, uint64_t normalWSOut)
 {
     Local local;
     if (object->selector)
-        return *object->impl->withLimit(&local, a3, a4, object->limit, a5, a6) != 0;
-    return *object->impl->plain(&local, a3, a4, a5, a6) != 0;
+        return *object->impl->withLimit(&local, fromWS, toWS, object->limit, hitFractionOut, normalWSOut) != 0;
+    return *object->impl->plain(&local, fromWS, toWS, hitFractionOut, normalWSOut) != 0;
 }
 }   // namespace ns_hkaFootPlacementIkSolver_castRay

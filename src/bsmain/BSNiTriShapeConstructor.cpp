@@ -366,28 +366,28 @@ void* ScrapHeap_Allocate(void*, unsigned __int64, unsigned __int64);
 void* memcpy_2(void*, const void*, unsigned __int64);
 void BSGeometry_AttachProperty_NiShadeProperty(void*, void*);
 
-void BSNiTriShapeConstructor_Flush(Ctor* a1)
+void BSNiTriShapeConstructor_Flush(Ctor* self)
 {
-    if (a1->uiVertexCount > 0 && a1->uiIndicesCount > 0)
+    if (self->uiVertexCount > 0 && self->uiIndicesCount > 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* scrap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-        void* positions = ScrapHeap_Allocate(scrap, (unsigned __int64)a1->uiVertexCount * 12, 8);
-        void* colors = ScrapHeap_Allocate(scrap, (unsigned __int64)a1->uiVertexCount * 16, 8);
-        void* indices = ScrapHeap_Allocate(scrap, (unsigned __int64)a1->uiIndicesCount * 2, 8);
-        memcpy_2(positions, a1->pVertexArray, (unsigned __int64)a1->uiVertexCount * 12);
-        memcpy_2(colors, a1->pColorArray, (unsigned __int64)a1->uiVertexCount * 16);
-        memcpy_2(indices, a1->pIndicesArray, (unsigned __int64)a1->uiIndicesCount * 2);
+        void* positions = ScrapHeap_Allocate(scrap, (unsigned __int64)self->uiVertexCount * 12, 8);
+        void* colors = ScrapHeap_Allocate(scrap, (unsigned __int64)self->uiVertexCount * 16, 8);
+        void* indices = ScrapHeap_Allocate(scrap, (unsigned __int64)self->uiIndicesCount * 2, 8);
+        memcpy_2(positions, self->pVertexArray, (unsigned __int64)self->uiVertexCount * 12);
+        memcpy_2(colors, self->pColorArray, (unsigned __int64)self->uiVertexCount * 16);
+        memcpy_2(indices, self->pIndicesArray, (unsigned __int64)self->uiIndicesCount * 2);
         void* mgr = IRendererResourceManager_pInstance;
-        void* shape = ((Obj1*)mgr)->vf1((int)(a1->uiIndicesCount / 3u), indices, a1->uiVertexCount, positions, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
+        void* shape = ((Obj1*)mgr)->vf1((int)(self->uiIndicesCount / 3u), indices, self->uiVertexCount, positions, 0, 0, 0, 0, 0, colors, 0, 0, 0, 0, 0, false);
         void* prop = ((Obj2*)IRendererResourceManager_pInstance)->vf42(0, 0);
         BSGeometry_AttachProperty_NiShadeProperty(shape, prop);
-        ((Obj3*)a1->spParentNode)->vf58(shape, true);
-        a1->uiVertexCount = 0;
-        a1->uiIndicesCount = 0;
+        ((Obj3*)self->spParentNode)->vf58(shape, true);
+        self->uiVertexCount = 0;
+        self->uiIndicesCount = 0;
         ScrapHeap_Deallocate(scrap, indices);
         ScrapHeap_Deallocate(scrap, colors);
         ScrapHeap_Deallocate(scrap, positions);

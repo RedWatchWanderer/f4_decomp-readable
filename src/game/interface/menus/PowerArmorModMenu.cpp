@@ -89,14 +89,14 @@ extern char PowerArmorModMenu_vftable_SWFToCodeFunctionHandler[];
 extern char PowerArmorModMenu_vftable_BSInputEventUser[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PowerArmorModMenu_ctor(char* arg0)
+char* PowerArmorModMenu_ctor(char* self)
 {
-    ExamineMenu_ctor_WorkbenchMenuBase(arg0, 2);
-    *reinterpret_cast<char**>(arg0) = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = PowerArmorModMenu_vftable_BSInputEventUser;
-    WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject((arg0 + 0x810), 0, 0, 0);
-    *reinterpret_cast<uint8_t*>((arg0 + 0x848)) = 0x0;
-    return arg0;
+    ExamineMenu_ctor_WorkbenchMenuBase(self, 2);
+    *reinterpret_cast<char**>(self) = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((self + 0x10)) = PowerArmorModMenu_vftable_BSInputEventUser;
+    WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject((self + 0x810), 0, 0, 0);
+    *reinterpret_cast<uint8_t*>((self + 0x848)) = 0x0;
+    return self;
 }
 }   // namespace ns_PowerArmorModMenu_ctor
 
@@ -134,8 +134,8 @@ void PowerArmorModMenu_dtor(Object* apThis)
 	apThis->pVtable = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = PowerArmorModMenu_vftable_BSInputEventUser;
 	TESObjectREFR_RemoveTemporaryInventoryItems(apThis->u2f8);
-	unsigned __int64 v0 = apThis->u2f8;
-	TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(TaskQueueInterface_pInstance, v0, 0, 0, 0, 0);
+	unsigned __int64 u2f82 = apThis->u2f8;
+	TaskQueueInterface_QueueSyncPowerArmorFurnitureVisuals(TaskQueueInterface_pInstance, u2f82, 0, 0, 0, 0);
 	TESObjectREFR_RemoveTemporaryInventoryItems(pPlayer_2);
 	WorkbenchMenuBase_ModChoiceData_dtor(&apThis->k810);
 	ExamineMenu_dtor(apThis);
@@ -521,9 +521,9 @@ char* ExamineMenu_GetBuildConfirmButtonLabel();
 extern char* pRepairConfirmButtonLabelC;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PowerArmorModMenu_GetBuildConfirmButtonLabel(char* arg0)
+char* PowerArmorModMenu_GetBuildConfirmButtonLabel(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x2F0));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x2F0));
     if (value1 != 0) {
         char* value2 = pRepairConfirmButtonLabelC;
         return value2;
@@ -1479,11 +1479,11 @@ namespace ns_PowerArmorModMenu_QCurrentModChoiceData {
 char* WorkbenchMenuBase_QCurrentModChoiceData();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PowerArmorModMenu_QCurrentModChoiceData(char* arg0)
+char* PowerArmorModMenu_QCurrentModChoiceData(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x2F0));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x2F0));
     if (value1 != 0) {
-        return (arg0 + 0x810);
+        return (self + 0x810);
     }
     return WorkbenchMenuBase_QCurrentModChoiceData();
 }
@@ -2044,15 +2044,15 @@ int PowerArmorModMenu_lambda_cf9576ac_operator_call(Target** slot)
 namespace ns_PowerArmorModMenu_lambda_bfd0e16a_operator_call {
 void BGSConstructibleObject_CalcRequiredItemListForTier(uint64_t, uint64_t, uint64_t);
 
-uint64_t PowerArmorModMenu_lambda_bfd0e16a_operator_call(uint64_t *argument1,int64_t argument2)
+uint64_t PowerArmorModMenu_lambda_bfd0e16a_operator_call(uint64_t *self,int64_t apForm)
 
 {
 
-  if (*(int64_t *)(argument2 + 0x60) == **(int64_t **)*argument1) {
+  if (*(int64_t *)(apForm + 0x60) == **(int64_t **)*self) {
 
-    *(int64_t *)(argument1[1] + 0x818) = argument2;
+    *(int64_t *)(self[1] + 0x818) = apForm;
 
-    BGSConstructibleObject_CalcRequiredItemListForTier((uint64_t)(argument2),(uint64_t)(argument1[1] + 0x820),(uint64_t)(0));
+    BGSConstructibleObject_CalcRequiredItemListForTier((uint64_t)(apForm),(uint64_t)(self[1] + 0x820),(uint64_t)(0));
 
     return 0;
 
@@ -2228,15 +2228,15 @@ namespace ns_PowerArmorModMenu_lambda_636a6957_operator_call {
 uint8_t ExtraDataList_IsBroken(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PowerArmorModMenu_lambda_636a6957_operator_call(char* arg0, char* arg1, uint32_t arg2)
+uint32_t PowerArmorModMenu_lambda_636a6957_operator_call(char* self, char* arStack, uint32_t aStackIndex)
 {
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((arStack + 0x18));
     uint8_t result2 = ExtraDataList_IsBroken(value1);
     if (result2 == 0) {
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint32_t*>(value3) = arg2;
+        char* value3 = *reinterpret_cast<char**>(self);
+        *reinterpret_cast<uint32_t*>(value3) = aStackIndex;
     }
-    char* value5 = *reinterpret_cast<char**>(arg0);
+    char* value5 = *reinterpret_cast<char**>(self);
     uint32_t value6 = *reinterpret_cast<uint32_t*>(value5);
     bool value7 = value6 == 0xFFFFFFFF;
     return value7;
@@ -2901,15 +2901,15 @@ extern "C" uint32_t PowerArmorModMenu_lambda_8a9ad0e5_operator_call(Cls* self, v
 {
     uint32_t r8d = 1;
     Inner* inner = reinterpret_cast<Inner*>(self->unk00);
-    uint16_t* r9;
+    uint16_t* data2;
     if (inner->flags & 0x80000000U) {
-        r9 = reinterpret_cast<uint16_t*>(&inner->data);
+        data2 = reinterpret_cast<uint16_t*>(&inner->data);
     } else {
-        r9 = inner->data;
+        data2 = inner->data;
     }
     uint32_t ecx = *self->unk08;
     uint32_t* rax = self->unk10;
-    uint16_t edx = r9[ecx];
+    uint16_t edx = data2[ecx];
     if (edx == *rax) {
         uint8_t* rcx = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(arg) + 0x18);
         uint8_t* rdi = self->unk18;
@@ -3982,14 +3982,14 @@ struct TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct
     void* unkf8;
 };
 
-extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_6fac978e(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* param_rdx, uint8_t param_r8)
+extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_6fac978e(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
     void* p = self->unkf8;
     if (p != nullptr) {
-        BGSInventoryList_ForEach_lambda_6fac978e(p, param_rdx);
+        BGSInventoryList_ForEach_lambda_6fac978e(p, arFunctor);
         return;
     }
-    if (param_r8 != 0) {
+    if (abSkipIfOriginalContainer != 0) {
         return;
     }
     void* obj = TESObjectREFR_HasContainer(self);
@@ -3997,7 +3997,7 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_6fac978e(TESObjectREFR
         void* v = BGSInventoryItem_GetScratchItem();
         void* local[2];
         local[0] = v;
-        local[1] = param_rdx;
+        local[1] = arFunctor;
         TESContainer_ForEachContainerObject_lambda_6651f1b0(obj, local);
     }
 }
@@ -4016,14 +4016,14 @@ struct TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct
     void* unkf8;
 };
 
-extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_d5ab705b(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* param_rdx, uint8_t param_r8)
+extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_d5ab705b(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
     void* p = self->unkf8;
     if (p != nullptr) {
-        BGSInventoryList_ForEach_lambda_d5ab705b(p, param_rdx);
+        BGSInventoryList_ForEach_lambda_d5ab705b(p, arFunctor);
         return;
     }
-    if (param_r8 != 0) {
+    if (abSkipIfOriginalContainer != 0) {
         return;
     }
     void* obj = TESObjectREFR_HasContainer(self);
@@ -4031,7 +4031,7 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_d5ab705b(TESObjectREFR
         void* v = BGSInventoryItem_GetScratchItem();
         void* local[2];
         local[0] = v;
-        local[1] = param_rdx;
+        local[1] = arFunctor;
         TESContainer_ForEachContainerObject_lambda_b549ae02(obj, local);
     }
 }
@@ -4272,7 +4272,7 @@ void BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator(__int64);
 __int64 MemoryManager_GetThreadScrapHeap(__int64);
 void MemoryManager_UpdateInitState(__int64, __int64);
 
-void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__int64 a0, __int64 a1)
+void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__int64 self, __int64 arFunc)
 {
     struct { __int64 q[10]; } lframe;
     __int64 v1007;
@@ -4282,7 +4282,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     __int64 v1011;
     __int64 v1012;
     __int64 v1026;
-    __int64 v1031;
+    __int64 threadScrapHeap;
     __declspec(align(16)) int v_lh2;
     int v_lh0;
     __int64 v1040;
@@ -4305,15 +4305,15 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     __int64 v1057;
     unsigned int v1062;
     __int64 v1071;
-    __int64 v1076;
+    __int64 parentItem;
     __int64 v1088;
     unsigned int v1105;
     __int64 v1106;
     unsigned int v1107;
     v1007 = (unsigned int)((unsigned int)0);
     v1008 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator);
-    v1009 = (__int64)((__int64)(a1));
-    v1010 = (__int64)((__int64)(a0));
+    v1009 = (__int64)((__int64)(arFunc));
+    v1010 = (__int64)((__int64)(self));
     *(__int64*)((char*)((__int64)&lframe) + 44) = (__int64)(v1007);
     *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1008);
     *(int*)((char*)((__int64)&lframe) + 52) = (int)((unsigned int)(v1007));
@@ -4323,11 +4323,11 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
         MemoryManager_UpdateInitState((__int64)(v1012), (__int64)(v1011));
     }
     v1026 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-    v1031 = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1026));
+    threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1026));
     *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1007);
     v_lh2 = (int)((int)1);
     v_lh0 = (int)((unsigned int)(v1007));
-    *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(v1031);
+    *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(threadScrapHeap);
     if (v1010 == (__int64)0) goto L140ba7225;
     LocalL:;
     v1040 = (__int64)(*(__int64*)((char*)(v1010) + 16));
@@ -4375,9 +4375,9 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(__i
     if (v_lh2 == (int)1) {
         v_lh0 = (int)(v_lh0 + (int)1);
         v1071 = (__int64)(v1010);
-        v1076 = (__int64)BGSMod_Template_Item_GetParentItem((__int64)(v1071));
-        v1010 = (__int64)(v1076);
-        if (v1076 != (__int64)0) goto LocalL;
+        parentItem = (__int64)BGSMod_Template_Item_GetParentItem((__int64)(v1071));
+        v1010 = (__int64)(parentItem);
+        if (parentItem != (__int64)0) goto LocalL;
     }
     L140ba7225:;
     v1088 = (__int64)((__int64)&lframe + (__int64)40);
@@ -5294,10 +5294,10 @@ bool BSTScatterTableBase_GetAtImpl_BGSKeyword_BSTScatterTableScrapAllocator(uint
 // @f4 0x140ba8110
 namespace ns_PowerArmorModMenu_GetCurrent3DLoaded {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool PowerArmorModMenu_GetCurrent3DLoaded(char* arg0)
+bool PowerArmorModMenu_GetCurrent3DLoaded(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[51](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[51](self);
     bool value3 = result2 != 0;
     return value3;
 }

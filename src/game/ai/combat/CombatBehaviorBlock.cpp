@@ -31,6 +31,8 @@
 #include "shared/BGSEquipIndex.h"
 #include "Actor.h"
 #include "AITimer.h"
+#include "fields/CombatBehaviorThread.h"
+#include "fields/CombatBehaviorTreeNode.h"
 
 // @f4 0x1410f1750
 namespace ns_CombatBehaviorBlock_lambda_3763db3e_ctor {
@@ -3166,13 +3168,13 @@ struct CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter_Struct
     uint32_t unk120;
 };
 
-extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorBlock_Enter(CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter_Struct* self, CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter_Struct* param_rdx)
+extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorBlock_Enter(CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter_Struct* self, CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter_Struct* apThread)
 {
-    uint32_t newSize = param_rdx->unk0c + 0x18;
-    CombatBehaviorStack_CheckBuffer(param_rdx, newSize);
-    uint32_t oldSize = param_rdx->unk0c;
-    param_rdx->unk0c = newSize;
-    uint32_t* p = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(param_rdx->unk00) + oldSize);
+    uint32_t newSize = apThread->unk0c + 0x18;
+    CombatBehaviorStack_CheckBuffer(apThread, newSize);
+    uint32_t oldSize = apThread->unk0c;
+    apThread->unk0c = newSize;
+    uint32_t* p = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(apThread->unk00) + oldSize);
     if (p != nullptr)
     {
         p[0] = 0xff7fffff;
@@ -3182,8 +3184,8 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorBlock_Enter(CombatBeh
         p[4] = 0xff7fffff;
         p[5] = 0xff7fffff;
     }
-    uint32_t offset = param_rdx->unk120;
-    void* target = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(param_rdx->unk00) + offset);
+    uint32_t offset = apThread->unk120;
+    void* target = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(apThread->unk00) + offset);
     CombatBehaviorBlock_Enter(target);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBlock_Enter
@@ -4044,10 +4046,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_LoadGame(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBash_LoadGame
 
@@ -4160,9 +4162,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_LoadGame(void* a
         timers[1].fStartTime = -FLT_MAX;
         timers[1].fTargetTime = -FLT_MAX;
     }
-    AITimer* v8 = (AITimer*)(apThread->Stack.pBuffer + apThread->uiStackPosition);
-    AITimer_LoadGame(v8, apLoadGameBuffer);
-    AITimer_LoadGame(v8 + 1, apLoadGameBuffer);
+    AITimer* uiStackPosition2 = (AITimer*)(apThread->Stack.pBuffer + apThread->uiStackPosition);
+    AITimer_LoadGame(uiStackPosition2, apLoadGameBuffer);
+    AITimer_LoadGame(uiStackPosition2 + 1, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlockThreat_LoadGame
 
@@ -4172,10 +4174,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_LoadGame(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorParry_LoadGame
 
@@ -4487,14 +4489,14 @@ void CreateContextNode_Block_SyncThreadSlot() { CombatBehaviorController_pCurren
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc2_CombatBehaviorTarget {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc2_CombatBehaviorTarget: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc2_CombatBehaviorTarget(void* self, void* other) { return *(int*)((char*)other + 0x20) == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc2_CombatBehaviorTarget(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorFunc2_CombatBehaviorTarget
 
 // @f4 0x1410f7140
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Validate {
 // CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Validate: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Validate(void* self, void* other) { return *(int*)((char*)other + 0x20) == 1; }
+bool CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Validate(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBlock_Validate
 
 // @f4 0x1410f7150

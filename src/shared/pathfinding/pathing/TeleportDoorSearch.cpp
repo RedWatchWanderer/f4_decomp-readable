@@ -397,21 +397,21 @@ uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint3
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-void AllocateSufficient_ParentSpaceNode_BSTArrayHeapAllocator(uint64_t arg1, uint64_t arg2)
+void AllocateSufficient_ParentSpaceNode_BSTArrayHeapAllocator(uint64_t arArray, uint64_t auiNumToAdd)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    if ((value1 + static_cast<uint32_t>(arg2)) <= value2) {
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arArray + 0x10);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arArray + 0x8);
+    if ((value1 + static_cast<uint32_t>(auiNumToAdd)) <= value2) {
         return;
     }
-    localState1.value2 = arg1;
+    localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    BSTArrayBase_SetAllocSize((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(arg2)), 0x18);
+    BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(auiNumToAdd)), 0x18);
     return;
 }
 }   // namespace ns_AllocateSufficient_ParentSpaceNode_BSTArrayHeapAllocator
@@ -1263,14 +1263,13 @@ bool AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator(ASt
         bResult = false;
         goto checkPath;
     }
-    goto returnFalse;
+    return false;
 
 checkPath:
     if (pBestNodeSoFar != nullptr && aThis->pLastSearchedNode == nullptr)
         AStarSearch_GetPathToNode_ParentSpaceNode(aThis, pBestNodeSoFar, aReturnArray, aReturnLinkArray);
     return bResult;
 
-returnFalse:
     return false;
 }
 }   // namespace ns_AStarSearch_ParentSpaceNode_TeleportLink_1_Search_BSTArrayHeapAllocator

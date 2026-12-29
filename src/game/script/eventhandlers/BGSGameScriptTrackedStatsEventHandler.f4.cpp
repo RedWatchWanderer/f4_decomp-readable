@@ -42,7 +42,7 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(Obj* self, void* a2, void* a3, uint16_t ver, BSStorage* storage, void* a6) {
+bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(Obj* self, void* aSaveLoadInterface, void* aHandleReaderWriter, uint16_t ver, BSStorage* storage, void* arDataValid) {
     LockGuard guard(&self->lock_18);
     if (ver <= 0xb) {
         uint32_t tmpCount;
@@ -56,7 +56,7 @@ bool __fastcall GameScript_TrackedStatsEventHandler_LoadGame(Obj* self, void* a2
         return ok;
     }
     BSStorage* s = storage;
-    return GameScript_LoadMap_StatsEventList(&self->sub_20, &s, a2, a3, storage, a6);
+    return GameScript_LoadMap_StatsEventList(&self->sub_20, &s, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
 }
 }   // namespace ns_GameScript_TrackedStatsEventHandler_LoadGame
 

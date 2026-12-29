@@ -7,6 +7,8 @@
 #include <string.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "fields/AbstractHeap.h"
+#include "fields/HeapBlock.h"
 
 // @f4 0x141b1e110
 namespace ns_AbstractHeap_ctor {
@@ -38,12 +40,12 @@ struct Heap {
     uint8_t unka5;
 };
 
-Heap* AbstractHeap_ctor(Heap* self, uint64_t arg48, uint64_t arg50, uint64_t arg30, uint32_t arg40, uint8_t arga5, uint8_t arga4)
+Heap* AbstractHeap_ctor(Heap* self, uint64_t aiSize, uint64_t aiInitialSize, uint64_t apName, uint32_t aiPageSize, uint8_t arga5, uint8_t arga4)
 {
     IMemoryStore_ctor((ConstructedObject*)self);
     self->vtable = &AbstractHeap_vftable;
     InitializeCriticalSection(&self->lock);
-    self->unk40 = arg40;
+    self->unk40 = aiPageSize;
     self->unk60 = 0;
     self->unk68 = 0;
     self->unk70 = 0;
@@ -54,11 +56,11 @@ Heap* AbstractHeap_ctor(Heap* self, uint64_t arg48, uint64_t arg50, uint64_t arg
     self->unk98 = 0;
     self->unka0 = 0;
     self->unka4 = arga4;
-    self->unk30 = arg30;
+    self->unk30 = apName;
     self->unka5 = arga5;
-    self->unk48 = arg48;
-    self->unk50 = arg50;
-    self->unk58 = arg50;
+    self->unk48 = aiSize;
+    self->unk50 = aiInitialSize;
+    self->unk58 = aiInitialSize;
     self->unk44 = 0;
     self->unk38 = 0x30;
     return self;
@@ -71,11 +73,11 @@ uint64_t IMemoryHeap_dtor(uint64_t);
 
 extern unsigned char AbstractHeap_vftable[];
 
-uint64_t AbstractHeap_dtor(uint64_t arg1)
+uint64_t AbstractHeap_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(AbstractHeap_vftable);
-    DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>((arg1 + 8)));
-    return IMemoryHeap_dtor(arg1);
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(AbstractHeap_vftable);
+    DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>((self + 8)));
+    return IMemoryHeap_dtor(self);
 }
 }   // namespace ns_AbstractHeap_dtor
 
@@ -534,7 +536,7 @@ void AbstractHeap_TryAndDefragment(__int64 obj, __int64 obj2)
     __int64 value3;
     ptr = obj2;
     if (obj2 != 0) {
-        ptr2 = *(__int64*)((char*)obj2 + 8);
+        ptr2 = *(__int64 *)&((fields::HeapBlock *)obj2)->pPrevious;
         if (ptr2 != 0) {
             again:
             value = (unsigned __int64)*(__int64*)ptr2 >> 62;
@@ -545,7 +547,7 @@ void AbstractHeap_TryAndDefragment(__int64 obj, __int64 obj2)
                 if (ptr2 != 0) goto again;
             }
         }
-        if (ptr != *(__int64*)((char*)obj + 0x98)) {
+        if (ptr != *(__int64 *)&((fields::AbstractHeap *)obj)->pBlockTail) {
             value2 = -2305843009213693952;
             again2:
             ptr3 = (*(__int64*)ptr & 2305843009213693951) + 32 + ptr;
@@ -555,14 +557,14 @@ void AbstractHeap_TryAndDefragment(__int64 obj, __int64 obj2)
                 *(__int64*)ptr |= *(__int64*)ptr3 & 2305843009213693952;
                 value3 = *(__int64*)ptr;
                 *(__int64*)ptr = ((((*(__int64*)ptr3 & 2305843009213693951) + 15) & -16) + 32 + (value3 & 2305843009213693951)) | (value3 & value2);
-                if (ptr3 == *(__int64*)((char*)obj + 0x98)) {
-                    *(__int64*)((char*)obj + 0x98) = ptr;
+                if (ptr3 == *(__int64 *)&((fields::AbstractHeap *)obj)->pBlockTail) {
+                    *(__int64 *)&((fields::AbstractHeap *)obj)->pBlockTail = ptr;
                 } else {
                     *(__int64*)((char*)(*(__int64*)ptr3 & 2305843009213693951) + ptr3 + 40) = ptr;
                 }
-                *(int*)((char*)obj + 0x88) -= 1;
+                ((fields::AbstractHeap *)obj)->iNumBlocks -= 1;
                 AbstractHeap_AddBlockToFreeList(obj, ptr);
-                if (ptr != *(__int64*)((char*)obj + 0x98)) goto again2;
+                if (ptr != *(__int64 *)&((fields::AbstractHeap *)obj)->pBlockTail) goto again2;
             }
         }
     }

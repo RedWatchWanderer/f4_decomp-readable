@@ -11,6 +11,7 @@
 #include "shared/HashSlot.h"
 #include "shared/hkDataObject_Handle.h"
 #include "shared/hkStringMapOperations.h"
+#include "fields/Copier.h"
 
 // @f4 0x1417db800
 namespace ns_hkDataObjectUtil_toResource {
@@ -42,7 +43,7 @@ typedef uint64_t (*Callback1R)(uint64_t);
 extern int64_t * hkSingleton_hkBuiltinTypeRegistry_s_instance;
 extern void hkDataObjectUtil_toObjectWithRegistry(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkDataObjectUtil_toObject(uint64_t argument1,uint32_t argument2)
+void hkDataObjectUtil_toObject(uint64_t src,uint32_t destroyOnCopy)
 {
   int64_t *value1;
   uint64_t value2;
@@ -51,7 +52,7 @@ void hkDataObjectUtil_toObject(uint64_t argument1,uint32_t argument2)
   value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
   value2 = ((Callback1R)(*(uint64_t *)(*hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x20)))((uint64_t)(hkSingleton_hkBuiltinTypeRegistry_s_instance));
   value3 = ((Callback1R)(*(uint64_t *)(*value1 + 0x28)))((uint64_t)(value1));
-  hkDataObjectUtil_toObjectWithRegistry((uint64_t)(argument1), (uint64_t)(value3), (uint64_t)(value2), (uint64_t)(argument2));
+  hkDataObjectUtil_toObjectWithRegistry((uint64_t)(src), (uint64_t)(value3), (uint64_t)(value2), (uint64_t)(destroyOnCopy));
   return;
 }
 }   // namespace ns_hkDataObjectUtil_toObject
@@ -1416,69 +1417,69 @@ int64_t * hkDataObject_Value_asArray(uint64_t *argument1,int64_t *argument2)
 
 // @f4 0x1417dd200
 namespace ns_hkMapBase_clear_int {
-void hkMapBase_clear_int(int64_t *argument1)
+void hkMapBase_clear_int(int64_t *self)
 {
   int value1;
-  int64_t value2;
+  int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)argument1 + 0xc) + 1;
+  value1 = *(int *)((int64_t)self + 0xc) + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
-    value2 = 0;
+    index = 0;
     do {
-      *(uint64_t *)(value2 + *argument1) = 0xffffffffffffffff;
+      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
       value3 = value3 + -1;
-      value2 = value2 + 0x18;
+      index = index + 0x18;
     } while (value3 != 0);
   }
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
+  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
 }   // namespace ns_hkMapBase_clear_int
 
 // @f4 0x1417dd230
 namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations {
-void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(int64_t *argument1)
+void hkMapBase_clear_hkDataObject_Handle_hkMapOperations(int64_t *self)
 {
   int value1;
-  int64_t value2;
+  int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)argument1 + 0xc) + 1;
+  value1 = *(int *)((int64_t)self + 0xc) + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
-    value2 = 0;
+    index = 0;
     do {
-      *(uint64_t *)(value2 + *argument1) = 0xffffffffffffffff;
+      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
       value3 = value3 + -1;
-      value2 = value2 + 0x20;
+      index = index + 0x20;
     } while (value3 != 0);
   }
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
+  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
 }   // namespace ns_hkMapBase_clear_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dd260
 namespace ns_hkMapBase_clear_Copier {
-void hkMapBase_clear_Copier(int64_t *argument1)
+void hkMapBase_clear_Copier(int64_t *self)
 {
   int value1;
-  int64_t value2;
+  int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)argument1 + 0xc) + 1;
+  value1 = *(int *)((int64_t)self + 0xc) + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
-    value2 = 0;
+    index = 0;
     do {
-      *(uint64_t *)(value2 + *argument1) = 0xffffffffffffffff;
+      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
       value3 = value3 + -1;
-      value2 = value2 + 0x28;
+      index = index + 0x28;
     } while (value3 != 0);
   }
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
+  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
 }   // namespace ns_hkMapBase_clear_Copier
@@ -3150,15 +3151,15 @@ extern uint8_t hkReferencedObjectClass_2[];
 extern uint64_t hkClass_isSuperClass(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkClass_hasVtable(uint64_t, uint64_t);
 
-uint64_t Copier_isReferencedObject(uint64_t argument1,uint64_t argument2)
+uint64_t Copier_isReferencedObject(uint64_t self,uint64_t klass)
 {
   char *value1;
   uint8_t buffer18 [8];
   uint8_t buffer20 [8];
 
-  value1 = (char *)hkClass_hasVtable((uint64_t)(argument2), (uint64_t)(buffer18));
+  value1 = (char *)hkClass_hasVtable((uint64_t)(klass), (uint64_t)(buffer18));
   if (*value1 != '\0') {
-    value1 = (char *)hkClass_isSuperClass((uint64_t)(hkReferencedObjectClass_2), (uint64_t)(buffer20), (uint64_t)(argument2));
+    value1 = (char *)hkClass_isSuperClass((uint64_t)(hkReferencedObjectClass_2), (uint64_t)(buffer20), (uint64_t)(klass));
     if (*value1 != '\0') {
       return 1;
     }
@@ -3172,21 +3173,21 @@ namespace ns_Copier_postFinishObjects {
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t hkClass_getAttribute(uint64_t, uint64_t);
 
-void Copier_postFinishObjects(int64_t argument1)
+void Copier_postFinishObjects(int64_t self)
 {
   uint64_t value1;
-  uint64_t *value2;
+  uint64_t *attribute;
   uint64_t *value3;
 
-  value3 = *(uint64_t **)(argument1 + 0x58);
-  if (value3 < value3 + (int64_t)*(int *)(argument1 + 0x60) * 2) {
+  value3 = *(uint64_t * *)&((fields::Copier *)self)->m_postFinishObjects_m_data;
+  if (value3 < value3 + (int64_t)((fields::Copier *)self)->m_postFinishObjects_m_size * 2) {
     do {
       value1 = *value3;
-      value2 = (uint64_t *)hkClass_getAttribute((uint64_t)(value3[1]), (uint64_t)("hk.PostFinish"));
-      ((Callback1V)(*(uint64_t *)*value2))((uint64_t)(value1));
+      attribute = (uint64_t *)hkClass_getAttribute((uint64_t)(value3[1]), (uint64_t)("hk.PostFinish"));
+      ((Callback1V)(*(uint64_t *)*attribute))((uint64_t)(value1));
       value3 = value3 + 2;
     } while (value3 < (uint64_t *)
-                      ((int64_t)*(int *)(argument1 + 0x60) * 0x10 + *(int64_t *)(argument1 + 0x58)));
+                      ((int64_t)((fields::Copier *)self)->m_postFinishObjects_m_size * 0x10 + *(int64_t *)&((fields::Copier *)self)->m_postFinishObjects_m_data));
   }
   return;
 }

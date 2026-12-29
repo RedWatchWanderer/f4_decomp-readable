@@ -262,11 +262,11 @@ uint64_t NiExtraDataController_dtor(uint64_t);
 
 extern unsigned char NiFloatsExtraDataPoint3Controller_vftable[];
 
-uint64_t NiFloatsExtraDataPoint3Controller_dtor(uint64_t arg1)
+uint64_t NiFloatsExtraDataPoint3Controller_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x68) - 0x68) = reinterpret_cast<uintptr_t>(NiFloatsExtraDataPoint3Controller_vftable);
-    BSFixedString_dtor((arg1 + 0x68));
-    return NiExtraDataController_dtor(arg1);
+    *reinterpret_cast<uint64_t*>((self + 0x68) - 0x68) = reinterpret_cast<uintptr_t>(NiFloatsExtraDataPoint3Controller_vftable);
+    BSFixedString_dtor((self + 0x68));
+    return NiExtraDataController_dtor(self);
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_dtor
 

@@ -930,7 +930,7 @@ extern unsigned char Scaleform_Memory_pGlobalHeap[];
 unsigned char Scaleform_Render_TGA_TGAFileImageSource_ReadHeader(__int64, __int64);
 void Scaleform_Render_FileImageSource_ctor(__int64, __int64, int, int);
 
-__int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 a0, __int64 a1, __int64 a2)
+__int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 file, __int64 args)
 {
     __int64 v1004;
     __int64 v1005;
@@ -952,16 +952,16 @@ __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 a0, __int64 a1, 
     __int64 v1058;
     __int64 v1059;
     __int64 v1060;
-    unsigned char v1065;
+    unsigned char readHeader;
     __int64 v1074;
     __int64 v1075;
     __int64 v1089;
     unsigned int v1093;
-    v1004 = (__int64)((__int64)(a2));
-    v1005 = (__int64)((__int64)(a1));
-    if ((__int64)(a1) != (__int64)0) {
-        v1006 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
-        v1007 = (__int64)((__int64)(a1));
+    v1004 = (__int64)((__int64)(args));
+    v1005 = (__int64)((__int64)(file));
+    if ((__int64)(file) != (__int64)0) {
+        v1006 = (__int64)(*(__int64*)((char*)((__int64)(file))));
+        v1007 = (__int64)((__int64)(file));
         v1012 = (unsigned char)((unsigned char (*)(__int64))(*(__int64*)((char*)(v1006) + 16)))((__int64)(v1007));
         if (v1012 != (unsigned char)0) {
             v1021 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
@@ -985,8 +985,8 @@ __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 a0, __int64 a1, 
                 v1058 = (__int64)(*(__int64*)((char*)(v1004) + 8));
                 v1059 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                 v1060 = (__int64)((v1058 != (__int64)0) ? v1058 : v1059);
-                v1065 = (unsigned char)Scaleform_Render_TGA_TGAFileImageSource_ReadHeader((__int64)(v1057), (__int64)(v1060));
-                if (v1065 != (unsigned char)0) goto LocalL;
+                readHeader = (unsigned char)Scaleform_Render_TGA_TGAFileImageSource_ReadHeader((__int64)(v1057), (__int64)(v1060));
+                if (readHeader != (unsigned char)0) goto LocalL;
                 v1074 = (__int64)(*(__int64*)((char*)(v1038)));
                 v1075 = (__int64)(v1038);
                 ((void (*)(__int64))(*(__int64*)((char*)(v1074) + 16)))((__int64)(v1075));

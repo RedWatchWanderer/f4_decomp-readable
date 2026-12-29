@@ -42,6 +42,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "OBJ_REFR.h"
 #include "TESObjectREFR.h"
+#include "stddef.h"
 
 // @f4 0x1410aebd0
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -586,12 +587,10 @@ public:
     float fRange;
     float fLifetime;
 };
-#if defined(__clang__) && defined(_WIN32)
-static_assert(__builtin_offsetof(Projectile, angle) == 0xc0, "projectile angle");
-static_assert(__builtin_offsetof(Projectile, location) == 0xd0, "projectile location");
-static_assert(__builtin_offsetof(Projectile, velocity) == 0x18c, "projectile velocity");
-static_assert(__builtin_offsetof(Projectile, fRange) == 0x220, "projectile range");
-#endif
+static_assert(offsetof(Projectile, angle) == 0xc0, "projectile angle");
+static_assert(offsetof(Projectile, location) == 0xd0, "projectile location");
+static_assert(offsetof(Projectile, velocity) == 0x18c, "projectile velocity");
+static_assert(offsetof(Projectile, fRange) == 0x220, "projectile range");
 
 class CombatUtilities {
 public:

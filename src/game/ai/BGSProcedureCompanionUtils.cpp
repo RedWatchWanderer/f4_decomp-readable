@@ -276,19 +276,19 @@ float CompanionWarpUtil::CalculatePathToStraightLineRatio(const Actor& aActor, c
 namespace ns_CompanionWarpUtil_IsInAirCheck {
 uint64_t Actor_IsInAir(uint64_t);
 
-uint8_t CompanionWarpUtil_IsInAirCheck(uint64_t argument1,int64_t argument2,int64_t argument3)
+uint8_t CompanionWarpUtil_IsInAirCheck(uint64_t self,int64_t aWarpSubject,int64_t aWarpToTarget)
 
 {
-  char value1;
+  char inAir;
   uint32_t value2;
 
-  value1 = (char)(Actor_IsInAir((uint64_t)(argument3)));
-  if (value1 == '\0') {
-    value2 = *(uint32_t *)(argument3 + 0x130) >> 0xe & 7;
+  inAir = (char)(Actor_IsInAir((uint64_t)(aWarpToTarget)));
+  if (inAir == '\0') {
+    value2 = *(uint32_t *)(aWarpToTarget + 0x130) >> 0xe & 7;
     if ((value2 == 0) || (value2 == 5)) {
-      value1 = (char)(Actor_IsInAir((uint64_t)(argument2)));
-      if (value1 == '\0') {
-        value2 = *(uint32_t *)(argument2 + 0x130) >> 0xe & 7;
+      inAir = (char)(Actor_IsInAir((uint64_t)(aWarpSubject)));
+      if (inAir == '\0') {
+        value2 = *(uint32_t *)(aWarpSubject + 0x130) >> 0xe & 7;
         if ((value2 == 0) || (value2 == 5)) {
           return static_cast<uint8_t>(0);
         }
@@ -315,12 +315,12 @@ struct Cls {
     uint16_t unk0a;
 };
 
-extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(Cls* self, void* a2, void* a3)
+extern "C" bool CompanionWarpUtil_CheckTargetCellForFollowerWarping(Cls* self, void* aWarpToSubject, void* aWarpToTarget)
 {
-    if (a3 == TESObjectREFR_pPlayerRefr) {
-        if (!Actor_IsInPlayerFollowerWarpRestrictedArea(a2)) {
-            void* rax = TESObjectREFR_GetWorldSpace(a3);
-            void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a3) + 0xb8);
+    if (aWarpToTarget == TESObjectREFR_pPlayerRefr) {
+        if (!Actor_IsInPlayerFollowerWarpRestrictedArea(aWarpToSubject)) {
+            void* rax = TESObjectREFR_GetWorldSpace(aWarpToTarget);
+            void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(aWarpToTarget) + 0xb8);
             bool ok = false;
             if (rax != nullptr) {
                 if (TESWorldSpace_PlayerFollowersCantWarpHere(rax)) {

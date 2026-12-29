@@ -312,11 +312,11 @@ static void releaseItem(void* item)
     memory->allocator->deallocate(item, 0x58);
 }
 
-void hknpSimulationThreadContext_shutdownThreadContext(Target* self, void* arg2, void* arg3)
+void hknpSimulationThreadContext_shutdownThreadContext(Target* self, void* tempAllocator, void* heapAllocator)
 {
     delete self->owned;
     self->owned = nullptr;
-    hkBlockStreamBase_Stream_clear(self->subobject, arg3);
+    hkBlockStreamBase_Stream_clear(self->subobject, heapAllocator);
 
     if (self->first != self->last && self->first)
         releaseItem(self->first);

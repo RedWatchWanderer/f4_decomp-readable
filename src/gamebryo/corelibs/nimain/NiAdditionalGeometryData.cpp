@@ -405,35 +405,35 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(uint64_t self, uint64_t kStream)
 {
     uint8_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2d*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     const uint8_t value5 = outputValue1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    *reinterpret_cast<uint8_t*>(self + 0x1) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_54*>(value7)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult2);
     const uint8_t value11 = outputValue1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x2) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_7a*>(value13)->Invoke(arg1 + 0x4, 4);
+    *reinterpret_cast<uint8_t*>(self + 0x2) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
+    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_7a*>(value13)->Invoke(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value13 + 0x8) = (*reinterpret_cast<const uint64_t*>(value13 + 0x8) + callResult3);
-    const uint64_t value17 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    const uint64_t value17 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_99*>(value17)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value17 + 0x8) = (*reinterpret_cast<const uint64_t*>(value17 + 0x8) + callResult4);
     const uint8_t value21 = outputValue1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x3) = static_cast<uint8_t>(static_cast<uint32_t>(value21));
-    const uint64_t value23 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    *reinterpret_cast<uint8_t*>(self + 0x3) = static_cast<uint8_t>(static_cast<uint32_t>(value21));
+    const uint64_t value23 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_c0*>(value23)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value23 + 0x8) = (*reinterpret_cast<const uint64_t*>(value23 + 0x8) + callResult5);
-    const uint64_t value27 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_de*>(value27)->Invoke(arg1 + 0x8, 4);
+    const uint64_t value27 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_de*>(value27)->Invoke(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value27 + 0x8) = (*reinterpret_cast<const uint64_t*>(value27 + 0x8) + callResult6);
-    const uint64_t value31 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_fb*>(value31)->Invoke(arg1, 1);
+    const uint64_t value31 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_fb*>(value31)->Invoke(self, 1);
     *reinterpret_cast<uint64_t*>(value31 + 0x8) = (*reinterpret_cast<const uint64_t*>(value31 + 0x8) + callResult7);
     return callResult7;
 }

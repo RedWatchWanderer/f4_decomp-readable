@@ -2175,12 +2175,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x140b883b0
-void PipboyMapMenu::OnRightStickInput(float a2, float a3)
+void PipboyMapMenu::OnRightStickInput(float self, float afXDelta)
 {
     ScrapHeapContextScope scope(0x44);
     if ((uiState & 0x8f) == 0x0a)
     {
-        Scaleform::GFx::Value args[2] = { Scaleform::GFx::Value(a2), Scaleform::GFx::Value(a3) };
+        Scaleform::GFx::Value args[2] = { Scaleform::GFx::Value(self), Scaleform::GFx::Value(afXDelta) };
         pInterface->Invoke(pValue, 0, str_OnRightStickInput, args, 2, (uiState & 0x8f) == 0x0a);
     }
 }

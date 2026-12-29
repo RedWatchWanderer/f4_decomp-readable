@@ -44,6 +44,8 @@
 #include "TESFileContainer.h"
 #include "shared/BGSLocalizedString.h"
 #include "BSTSingletonSDM.h"
+#include "fields/TESObjectCELL.h"
+#include "fields/TESObjectREFR.h"
 
 // @f4 0x1403e1000
 namespace ns_TESObjectCELL_QueueAttachChild {
@@ -1514,15 +1516,15 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void TESObjectCELL_RemoveWaterRef(uint8_t *self, uint8_t *a2)
+void TESObjectCELL_RemoveWaterRef(uint8_t *self, uint8_t *ahRef)
 {
     struct { uint8_t *v; } w_this_00;
 
     MemoryContextScope ctx0(0x67);
-    if (*(int64_t *)(self + 0xd0) != 0) {
-        w_this_00.v = (uint8_t *)(*(int64_t *)(self + 0xd0) + 0x180);
+    if (*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData != 0) {
+        w_this_00.v = (uint8_t *)(*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData + 0x180);
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-        BSSimpleList_Remove((uint8_t *)(*(int64_t *)(self + 0xd0) + 0x1a8),a2, (vfunc_t *)0x0,(uint8_t *)0x0);
+        BSSimpleList_Remove((uint8_t *)(*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData + 0x1a8),ahRef, (vfunc_t *)0x0,(uint8_t *)0x0);
         if (w_this_00.v != (uint8_t *)0x0) {
             ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
         }
@@ -1823,26 +1825,26 @@ static __forceinline void DecRefCount(uint8_t *obj)
     }
 }
 
-void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *a1)
+void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
 {
     int64_t v6;
     bool v7;
-    char v8;
+    char refPersists;
     uint32_t home_10;
     int64_t home_18;
 
     MemoryContextScope ctx0(0x67);
-    if (!((a1 == (uint8_t *)0x0) || ((*(uint32_t *)(a1 + 0x28) & 0x3ff) != 0))) {
+    if (!((apRef == (uint8_t *)0x0) || ((((fields::TESObjectREFR *)apRef)->m_uiRefCount & 0x3ff) != 0))) {
         home_10 = BSUntypedPointerHandle_21_5_hNull;
     }
     else {
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&home_10,a1);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&home_10,apRef);
     }
-    if ((a1 != (uint8_t *)0x0) && (*(int64_t *)(a1 + 0xe0) != 0)) {
+    if ((apRef != (uint8_t *)0x0) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
         v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
         if (v7) {
             ((TESObjectCELL *)((uint8_t *)self))->CellRefLockEnter();
-            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),a1);
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
             ((TESObjectCELL *)((uint8_t *)self))->CellRefLockLeave();
             home_18 = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&home_10, (uint8_t *)&home_18);
@@ -1854,20 +1856,20 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *a1)
             DecRefCount((uint8_t *)(v6 + 0x20));
         }
         else {
-            if (*(uint8_t **)(a1 + 0xb8) != (uint8_t *)0x0) {
-                ((TESObjectCELL *)(*(uint8_t **)(a1 + 0xb8)))->RemoveReference((TESObjectREFR *)(a1));
+            if (*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell != (uint8_t *)0x0) {
+                ((TESObjectCELL *)(*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell))->RemoveReference((TESObjectREFR *)(apRef));
             }
             ((TESObjectCELL *)((uint8_t *)self))->CellRefLockEnter();
-            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),a1);
-            (*(void (**)(uint8_t *, uint8_t *))(*(int64_t *)a1 + 0x5f8))(a1,self);
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
+            (*(void (**)(uint8_t *, uint8_t *))(*(int64_t *)apRef + 0x5f8))(apRef,self);
             ((TESObjectCELL *)((uint8_t *)self))->CellRefLockLeave();
-            if (!bit_14(*(uint32_t *)(a1 + 0x10))) {
-                v8 = TESObjectREFR_GetRefPersists(a1);
-                if ((v8 == '\0') && (TESDataHandler_bSaveLoad == '\0')) {
+            if (!bit_14(((fields::TESObjectREFR *)apRef)->iFormFlags)) {
+                refPersists = TESObjectREFR_GetRefPersists(apRef);
+                if ((refPersists == '\0') && (TESDataHandler_bSaveLoad == '\0')) {
                     (*(void (**)(uint8_t *, bool))(*(int64_t *)self + 0x148))(self,true);
                 }
             }
-            ((TESObjectREFR *)(a1))->AddLight();
+            ((TESObjectREFR *)(apRef))->AddLight();
         }
     }
     return;
@@ -2537,12 +2539,12 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void TESObjectCELL_AddMovingRef(uint8_t *self, uint8_t *a2)
+void TESObjectCELL_AddMovingRef(uint8_t *self, uint8_t *ahRef)
 {
 
     MemoryContextScope ctx0(0x67);
-    if (*(int64_t *)(self + 0xd0) != 0) {
-        AddUnique_BSPointerHandle_TESObjectREFR ((uint8_t *)(*(int64_t *)(self + 0xd0) + 0x120),a2);
+    if (*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData != 0) {
+        AddUnique_BSPointerHandle_TESObjectREFR ((uint8_t *)(*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData + 0x120),ahRef);
     }
     return;
 }

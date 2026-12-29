@@ -152,14 +152,14 @@ extern char GameScript_LOSEventHandler_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_LOSEventHandler_dtor(char* arg0)
+void GameScript_LOSEventHandler_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x20) - 0x20)) = GameScript_LOSEventHandler_vftable;
-    BSTArray_dtor_LOSEventData((arg0 + 0x20));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
+    *reinterpret_cast<char**>(((self + 0x20) - 0x20)) = GameScript_LOSEventHandler_vftable;
+    BSTArray_dtor_LOSEventData((self + 0x20));
+    char* value2 = *reinterpret_cast<char**>((self + 0x10));
     if (value2 != 0) {
-        long value3 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
-        if (value3 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value4 = *reinterpret_cast<char**>(value2);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
         }
@@ -1138,13 +1138,13 @@ extern uint8_t str_Unknown_LOS_event_type_u[];
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(uint64_t *argument1,uint64_t argument2)
+void BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call(uint64_t *self,uint64_t arsError)
 
 {
   uint8_t value1 [1024];
 
-  BSsprintf_char_uint64((uint64_t)(value1),(uint64_t)(0x400),(uint64_t)(str_Unknown_LOS_event_type_u),(uint64_t)(*(uint8_t *)*argument1));
-  BSFixedString_operator_shl((uint64_t)(argument2),(uint64_t)(value1));
+  BSsprintf_char_uint64((uint64_t)(value1),(uint64_t)(0x400),(uint64_t)(str_Unknown_LOS_event_type_u),(uint64_t)(*(uint8_t *)*self));
+  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(value1));
   return;
 }
 }   // namespace ns_BGSGameScriptLOSEventHandler_lambda_4713f507_operator_call
@@ -1495,34 +1495,34 @@ void BGSGameScriptLOSEventHandler_lambda_072ca50f_operator_call(const char** a_p
 // @f4 0x141332a40
 namespace ns_BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call(char* arg0, char* arg1, char* arg2)
+uint32_t BGSGameScriptLOSEventHandler_lambda_c89ef14c_operator_call(char* self, char* apCurEvent, char* arbRemove)
 {
-    *reinterpret_cast<uint8_t*>(arg2) = 0;
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg0);
+    *reinterpret_cast<uint8_t*>(arbRemove) = 0;
+    char* value1 = *reinterpret_cast<char**>(apCurEvent);
+    char* value2 = *reinterpret_cast<char**>(self);
     char* value3 = *reinterpret_cast<char**>(value2);
     char* value4 = *reinterpret_cast<char**>((value1 + 0x10));
     if (value4 == value3) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
         char* value6 = *reinterpret_cast<char**>(value5);
         char* value7 = *reinterpret_cast<char**>((value1 + 0x18));
         if (value7 == value6) {
-            char* value8 = *reinterpret_cast<char**>((arg0 + 0x10));
+            char* value8 = *reinterpret_cast<char**>((self + 0x10));
             char* value9 = *reinterpret_cast<char**>(value8);
             char* value10 = *reinterpret_cast<char**>((value1 + 0x20));
             if (value10 == value9) {
                 char* value11 = *reinterpret_cast<char**>(value1);
-                uint32_t result12 = (*reinterpret_cast<uint32_t (***)(char*, char*, char*, char*)>(value1))[2](value1, value9, arg2, value6);
+                uint32_t result12 = (*reinterpret_cast<uint32_t (***)(char*, char*, char*, char*)>(value1))[2](value1, value9, arbRemove, value6);
                 if (result12 == 0) {
-                    char* value13 = *reinterpret_cast<char**>((arg0 + 0x18));
+                    char* value13 = *reinterpret_cast<char**>((self + 0x18));
                     uint8_t value14 = *reinterpret_cast<uint8_t*>(value13);
-                    char* value15 = *reinterpret_cast<char**>(arg1);
+                    char* value15 = *reinterpret_cast<char**>(apCurEvent);
                     *reinterpret_cast<uint32_t*>((value15 + 0x28)) = value14;
-                    char* value16 = *reinterpret_cast<char**>((arg0 + 0x20));
+                    char* value16 = *reinterpret_cast<char**>((self + 0x20));
                     *reinterpret_cast<uint8_t*>(value16) = 1;
                     return 0;
                 }
-                *reinterpret_cast<uint8_t*>(arg2) = 1;
+                *reinterpret_cast<uint8_t*>(arbRemove) = 1;
                 return 0;
             }
             return 1;
@@ -1542,38 +1542,38 @@ public:
 };
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
-uint32_t BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BGSGameScriptLOSEventHandler_lambda_2dc86873_operator_call(uint64_t self, uint64_t apCurEvent, uint64_t arbRemove)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apCurEvent);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x10);
     if (!(value4 != value3)) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
         if (!(value7 != value6)) {
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x10);
             const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
             const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
             if (!(value10 != value9)) {
                 const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value1);
-                const uint64_t callResult1 = reinterpret_cast<DispatchInterface_48*>(value1)->Invoke(value9, arg3, value6);
+                const uint64_t callResult1 = reinterpret_cast<DispatchInterface_48*>(value1)->Invoke(value9, arbRemove, value6);
                 if (!(static_cast<uint32_t>(callResult1) != 1)) {
-                    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+                    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x18);
                     const uint8_t value14 = *reinterpret_cast<const uint8_t*>(value13);
-                    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(arg2);
+                    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(apCurEvent);
                     *reinterpret_cast<uint32_t*>(value15 + 0x28) = static_cast<uint32_t>(value14);
-                    const uint64_t value17 = *reinterpret_cast<const uint64_t*>(arg2);
-                    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-                    const uint64_t value19 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+                    const uint64_t value17 = *reinterpret_cast<const uint64_t*>(apCurEvent);
+                    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+                    const uint64_t value19 = *reinterpret_cast<const uint64_t*>(self + 0x28);
                     BSFixedString_operator_assign(value17 + 0x30, value18);
                     BSFixedString_operator_assign(value17 + 0x38, value19);
-                    const uint64_t value22 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+                    const uint64_t value22 = *reinterpret_cast<const uint64_t*>(self + 0x30);
                     *reinterpret_cast<uint8_t*>(value22) = 1;
                     return 0;
                 }
-                *reinterpret_cast<uint8_t*>(arg3) = 1;
+                *reinterpret_cast<uint8_t*>(arbRemove) = 1;
                 return 0;
             }
             return 1;
@@ -2830,21 +2830,21 @@ struct EventData {
     BSFixedString value;
 };
 
-EventData* GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(EventData* self, void** arg2, void* arg3, void* arg4,
-                         uint32_t arg5, const BSFixedString* arg6, const BSFixedString* arg7)
+EventData* GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(EventData* self, void** apObject, void* aViewer, void* aTarget,
+                         uint32_t aeEventType, const BSFixedString* asViewerNode, const BSFixedString* asTargetNode)
 {
     uint32_t* p = (uint32_t*)self + 2;
     *p = 0;
     self->vtable = &GameScript_Internal_LOSEventData_vftable;
-    self->source = *arg2;
-    if (*arg2)
-        BSScript_Object_IncRef(*arg2);
-    self->unk28 = arg5;
-    self->target = arg3;
+    self->source = *apObject;
+    if (*apObject)
+        BSScript_Object_IncRef(*apObject);
+    self->unk28 = aeEventType;
+    self->target = aViewer;
     self->vtable = &GameScript_Internal_LOSDirectEventData_vftable;
-    self->unk20 = arg4;
-    BSFixedString_ctor_2(&self->name, arg6);
-    BSFixedString_ctor_2(&self->value, arg7);
+    self->unk20 = aTarget;
+    BSFixedString_ctor_2(&self->name, asViewerNode);
+    BSFixedString_ctor_2(&self->value, asTargetNode);
     return self;
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer
@@ -2855,17 +2855,17 @@ void BSFixedString_ctor(char*);
 extern char GameScript_Internal_LOSDirectEventData_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_Internal_LOSDirectEventData_ctor_BGSGameScriptLOSEventHandler(char* p0)
+char* GameScript_Internal_LOSDirectEventData_ctor_BGSGameScriptLOSEventHandler(char* self)
 {
-    *reinterpret_cast<uint32_t*>(((p0 + 0x30) - 0x28)) = 0;
-    *reinterpret_cast<char**>(((p0 + 0x30) - 0x20)) = 0;
-    *reinterpret_cast<char**>(((p0 + 0x30) - 0x18)) = 0;
-    *reinterpret_cast<char**>(((p0 + 0x30) - 0x10)) = 0;
-    *reinterpret_cast<uint32_t*>(((p0 + 0x30) - 0x8)) = 0;
-    *reinterpret_cast<char**>(((p0 + 0x30) - 0x30)) = GameScript_Internal_LOSDirectEventData_vftable;
-    BSFixedString_ctor((p0 + 0x30));
-    BSFixedString_ctor((p0 + 0x38));
-    return p0;
+    *reinterpret_cast<uint32_t*>(((self + 0x30) - 0x28)) = 0;
+    *reinterpret_cast<char**>(((self + 0x30) - 0x20)) = 0;
+    *reinterpret_cast<char**>(((self + 0x30) - 0x18)) = 0;
+    *reinterpret_cast<char**>(((self + 0x30) - 0x10)) = 0;
+    *reinterpret_cast<uint32_t*>(((self + 0x30) - 0x8)) = 0;
+    *reinterpret_cast<char**>(((self + 0x30) - 0x30)) = GameScript_Internal_LOSDirectEventData_vftable;
+    BSFixedString_ctor((self + 0x30));
+    BSFixedString_ctor((self + 0x38));
+    return self;
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_ctor_BGSGameScriptLOSEventHandler
 
@@ -2894,8 +2894,8 @@ struct LOSEventData {
 };
 
 // src: reasoned name — initialises a line-of-sight event from its arguments.
-LOSEventData* GameScript_Internal_LOSEventData_ctor(LOSEventData* self, ObjectRef* ref, void* arg3, void* arg4,
-                            uint32_t arg5)
+LOSEventData* GameScript_Internal_LOSEventData_ctor(LOSEventData* self, ObjectRef* ref, void* aViewer, void* aTarget,
+                            uint32_t aeEventType)
 {
     uint32_t& field08 = self->m_field08;
     field08 = 0;
@@ -2906,9 +2906,9 @@ LOSEventData* GameScript_Internal_LOSEventData_ctor(LOSEventData* self, ObjectRe
     if (ref->m_pObject00 != NULL)
         BSScript_Object_IncRef(ref->m_pObject00);
 
-    self->m_pField18 = arg3;
-    self->m_pField20 = arg4;
-    self->m_field28 = arg5;
+    self->m_pField18 = aViewer;
+    self->m_pField20 = aTarget;
+    self->m_field28 = aeEventType;
     return self;
 }
 }   // namespace ns_GameScript_Internal_LOSEventData_ctor
@@ -3121,11 +3121,11 @@ namespace ns_GameScript_Internal_LOSDirectEventData_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t GameScript_Internal_LOSEventData_dtor(uint64_t);
 
-uint64_t GameScript_Internal_LOSDirectEventData_dtor(uint64_t arg1)
+uint64_t GameScript_Internal_LOSDirectEventData_dtor(uint64_t self)
 {
-    BSFixedString_dtor((arg1 + 0x38));
-    BSFixedString_dtor(arg1 + 0x30);
-    return GameScript_Internal_LOSEventData_dtor(arg1);
+    BSFixedString_dtor((self + 0x38));
+    BSFixedString_dtor(self + 0x30);
+    return GameScript_Internal_LOSEventData_dtor(self);
 }
 }   // namespace ns_GameScript_Internal_LOSDirectEventData_dtor
 
@@ -3139,16 +3139,16 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 extern void BSScript_Object_dtor(uint64_t);
 extern uint32_t BSScript_Object_DecRef(uint64_t);
 
-void GameScript_Internal_LOSEventData_dtor(uint64_t *argument1)
+void GameScript_Internal_LOSEventData_dtor(uint64_t *self)
 {
   int64_t value1;
-  int value2;
+  int decRef;
 
-  value1 = argument1[2];
-  *argument1 = reinterpret_cast<uint64_t>(GameScript_Internal_LOSEventData_vftable);
+  value1 = self[2];
+  *self = reinterpret_cast<uint64_t>(GameScript_Internal_LOSEventData_vftable);
   if (value1 != 0) {
-    value2 = BSScript_Object_DecRef((uint64_t)(value1));
-    if (value2 == 0) {
+    decRef = BSScript_Object_DecRef((uint64_t)(value1));
+    if (decRef == 0) {
       BSScript_Object_dtor((uint64_t)(value1));
       if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
@@ -3196,14 +3196,14 @@ uint32_t BSScript_Object_DecRef(char*);
 void BSScript_Object_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(char* arg0, char* arg1)
+char* BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(char* self, char* apRhs)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    if (arg1 != value1) {
-        if (arg1 != 0) {
-            BSScript_Object_IncRef(arg1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    if (apRhs != value1) {
+        if (apRhs != 0) {
+            BSScript_Object_IncRef(apRhs);
         }
-        *reinterpret_cast<char**>(arg0) = arg1;
+        *reinterpret_cast<char**>(self) = apRhs;
         if (value1 != 0) {
             uint32_t result3 = BSScript_Object_DecRef(value1);
             if (result3 == 0) {
@@ -3216,7 +3216,7 @@ char* BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler(char* arg0, c
             }
         }
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptLOSEventHandler
 
@@ -3245,12 +3245,12 @@ struct Self
 
 // Invokes the stored callback with the forwarded arguments.
 // src: reasoned name
-void std_Func_class_operator_call_Object_TESObjectREFR(Self* self, int a2, unsigned char a3, void* a4, void* a5)
+void std_Func_class_operator_call_Object_TESObjectREFR(Self* self, int _Vx0, unsigned char _Vx1, void* _Vx2, void* _Vx3)
 {
     if (self->m_p18 == NULL)
         std::_Xbad_function_call();
 
-    self->m_p18->Invoke(a2, a3, a4, a5);
+    self->m_p18->Invoke(_Vx0, _Vx1, _Vx2, _Vx3);
 }
 }   // namespace ns_std_Func_class_operator_call_Object_TESObjectREFR
 

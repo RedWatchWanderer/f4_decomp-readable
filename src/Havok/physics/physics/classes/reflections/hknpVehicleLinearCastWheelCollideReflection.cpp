@@ -5,6 +5,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hknpVehicleLinearCastWheelCollide.h"
+#include "fields/hknpVehicleWheelCollide.h"
 
 // @f4 0x141e09b80
 namespace ns_cleanupLoadedObjecthknpVehicleLinearCastWheelCollideWheelState {
@@ -18,16 +20,16 @@ namespace ns_finishLoadedObjecthknpVehicleLinearCastWheelCollide {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleLinearCastWheelCollide_vftable[];
 
-void finishLoadedObjecthknpVehicleLinearCastWheelCollide(uint64_t *argument1,int argument2)
+void finishLoadedObjecthknpVehicleLinearCastWheelCollide(uint64_t *p,int finishing)
 {
-  if (argument1 != (uint64_t *)0x0) {
-    *argument1 = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
-    if (argument2 != 0) {
-      *(uint8_t *)((int64_t)argument1 + 0x11) = 0;
+  if (p != (uint64_t *)0x0) {
+    *p = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
+    if (finishing != 0) {
+      *(uint8_t *)((int64_t)p + 0x11) = 0;
     }
-    *argument1 = reinterpret_cast<uint64_t>(hknpVehicleLinearCastWheelCollide_vftable);
-    if (argument2 != 0) {
-      *(uint8_t *)((int64_t)argument1 + 0x11) = 2;
+    *p = reinterpret_cast<uint64_t>(hknpVehicleLinearCastWheelCollide_vftable);
+    if (finishing != 0) {
+      *(uint8_t *)((int64_t)p + 0x11) = 2;
     }
   }
   return;
@@ -111,17 +113,17 @@ namespace ns_hknpVehicleLinearCastWheelCollide_ctor {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 extern uint8_t hknpVehicleLinearCastWheelCollide_vftable[];
 
-uint64_t * hknpVehicleLinearCastWheelCollide_ctor(uint64_t *argument1,int argument2)
+uint64_t * hknpVehicleLinearCastWheelCollide_ctor(uint64_t *self,int f)
 {
-  *argument1 = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
-  if (argument2 != 0) {
-    *(uint8_t *)((int64_t)argument1 + 0x11) = 0;
+  *self = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
+  if (f != 0) {
+    ((fields::hknpVehicleLinearCastWheelCollide *)self)->m_type_m_storage = 0;
   }
-  *argument1 = reinterpret_cast<uint64_t>(hknpVehicleLinearCastWheelCollide_vftable);
-  if (argument2 != 0) {
-    *(uint8_t *)((int64_t)argument1 + 0x11) = 2;
+  *self = reinterpret_cast<uint64_t>(hknpVehicleLinearCastWheelCollide_vftable);
+  if (f != 0) {
+    ((fields::hknpVehicleLinearCastWheelCollide *)self)->m_type_m_storage = 2;
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_ctor
 
@@ -129,13 +131,13 @@ uint64_t * hknpVehicleLinearCastWheelCollide_ctor(uint64_t *argument1,int argume
 namespace ns_hknpVehicleWheelCollide_ctor {
 extern uint8_t hknpVehicleWheelCollide_vftable[];
 
-uint64_t * hknpVehicleWheelCollide_ctor(uint64_t *argument1,int argument2)
+uint64_t * hknpVehicleWheelCollide_ctor(uint64_t *self,int f)
 {
-  *argument1 = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
-  if (argument2 != 0) {
-    *(uint8_t *)((int64_t)argument1 + 0x11) = 0;
+  *self = reinterpret_cast<uint64_t>(hknpVehicleWheelCollide_vftable);
+  if (f != 0) {
+    ((fields::hknpVehicleWheelCollide *)self)->m_type_m_storage = 0;
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_hknpVehicleWheelCollide_ctor
 

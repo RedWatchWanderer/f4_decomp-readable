@@ -474,12 +474,12 @@ namespace ns_hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer {
 extern uint8_t str_empty[];
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
 
-uint32_t * hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer(uint32_t *argument1)
+uint32_t * hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer(uint32_t *self)
 {
-  *argument1 = 0;
-  *(uint64_t *)(argument1 + 1) = 0;
-  hkStringPtr_ctor_char((uint64_t)(argument1 + 4), (uint64_t)(str_empty));
-  return argument1;
+  *self = 0;
+  *(uint64_t *)(self + 1) = 0;
+  hkStringPtr_ctor_char((uint64_t)(self + 4), (uint64_t)(str_empty));
+  return self;
 }
 }   // namespace ns_hkxVertexDescription_ElementDecl_ctor_hkxVertexBuffer
 

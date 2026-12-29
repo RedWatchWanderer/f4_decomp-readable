@@ -92,8 +92,8 @@ void HUDComponentBase_SetWidgetDisplayEnabled(Object*, unsigned int);
 
 Object* HUDFloatingQuestMarkers_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 r0 = nsHUDModes_QFQMModesA();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 fQMModesA = nsHUDModes_QFQMModesA();
+	unsigned __int64 v0 = fQMModesA;
 	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, v0);
 	apThis->pVtable = HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_BSTEventSink;

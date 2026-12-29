@@ -28,7 +28,7 @@ void Calendar::Update(float afSeconds)
 {
     uint8_t *self = (uint8_t *)this;
     float v1;
-    uint16_t v2;
+    uint16_t daysInMonth;
     uint8_t *this_00;
     uint8_t *this_01;
     float v3;
@@ -41,14 +41,14 @@ void Calendar::Update(float afSeconds)
         v4 = *(float *)(*(int64_t *)(self + 0x18) + 0x30);
         v5 = *(float *)(*(int64_t *)(self + 0x10) + 0x30);
         v1 = *(float *)(*(int64_t *)(self + 8) + 0x30);
-        v2 = Date_GetDaysInMonth((int)(char)(int)v5);
+        daysInMonth = Date_GetDaysInMonth((int)(char)(int)v5);
         do {
             v3 = v3 + -24.0f;
             v4 = v4 + 1.0f;
         } while (24.0f < v3);
-        if (v4 > (float)v2) {
+        if (v4 > (float)daysInMonth) {
             v5 = v5 + 1.0f;
-            v4 = v4 - (float)v2;
+            v4 = v4 - (float)daysInMonth;
             if (v5 >= 13.0f) {
                 v5 = v5 + -12.0f;
                 *(float *)(*(int64_t *)(self + 8) + 0x30) = v1 + 1.0f;

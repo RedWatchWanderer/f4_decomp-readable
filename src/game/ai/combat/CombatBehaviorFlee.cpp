@@ -64,6 +64,7 @@
 #include "shared/CombatPathT.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/CombatInventory.h"
+#include "fields/CombatBehaviorThread.h"
 
 // @f4 0x14113a520
 namespace ns_CombatBehaviorFlee_lambda_3763db3e_ctor {
@@ -434,14 +435,14 @@ float CombatState_GetUnreachableTargetDistance(uint64_t, uint32_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-float CombatBehaviorContextHide_Enter(uint64_t arg1)
+float CombatBehaviorContextHide_Enter(uint64_t self)
 {
     const uint64_t value331 = CombatBehaviorController_pCurrentThread;
     const uint64_t value371 = *reinterpret_cast<const uint64_t*>(value331 + 0x158);
     const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371 + 0x68);
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value441 + 0x48);
     const float callResult541 = CombatState_GetUnreachableTargetDistance(value481, 0);
-    *reinterpret_cast<float*>(arg1 + 0x18) = callResult541;
+    *reinterpret_cast<float*>(self + 0x18) = callResult541;
     return callResult541;
 }
 }   // namespace ns_CombatBehaviorContextHide_Enter
@@ -5024,15 +5025,15 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t CombatBlackboardUtilities_LoadObject_TESObjectREFR(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBlackboardUtilities_LoadObject_TESObjectREFR(uint64_t apLoadGameBuffer, uint64_t arObject)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    BGSLoadGameBuffer_LoadFormID(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg2) = callResult3;
+    *reinterpret_cast<uint64_t*>(arObject) = callResult3;
     return callResult3;
 }
 }   // namespace ns_CombatBlackboardUtilities_LoadObject_TESObjectREFR
@@ -6316,11 +6317,11 @@ extern const void* const CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float_
 void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
-CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float(CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float* object, const float& arg1)
+CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float(CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);
     object->vtable = CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float_vftable;
-    object->arg1 = arg1;
+    object->arg1 = arData1;
     return object;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float_ctor
@@ -6920,32 +6921,32 @@ struct InterlockedWord4At8 {
 
 extern unsigned char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover[];
 
-uint64_t CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(uint64_t self, uint64_t apActor, uint64_t arRequest, uint64_t arDestination, uint64_t aParameters)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_Actor(arg1, arg2, arg5);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd0) = value261;
-    const uint64_t value361 = *reinterpret_cast<const uint64_t*>(arg3);
+    CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arRequest);
+    *reinterpret_cast<uint64_t*>(self + 0xd0) = value261;
+    const uint64_t value361 = *reinterpret_cast<const uint64_t*>(arRequest);
     if (!(value361 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value);
     }
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = value481;
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg3 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xe0) = value591;
-    const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arg3 + 0x10);
+    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arRequest + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0xd8) = value481;
+    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arRequest + 0x10);
+    *reinterpret_cast<uint64_t*>(self + 0xe0) = value591;
+    const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arRequest + 0x10);
     if (!(value701 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0xe0) = value701;
-    const uint64_t value901 = *reinterpret_cast<const uint64_t*>(arg3 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xe8) = value901;
-    const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(arg3 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = value1011;
-    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(arg3 + 0x28);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf8) = value1121;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0xe0) = value701;
+    const uint64_t value901 = *reinterpret_cast<const uint64_t*>(arRequest + 0x18);
+    *reinterpret_cast<uint64_t*>(self + 0xe8) = value901;
+    const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(arRequest + 0x20);
+    *reinterpret_cast<uint64_t*>(self + 0xf0) = value1011;
+    const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(arRequest + 0x28);
+    *reinterpret_cast<uint64_t*>(self + 0xf8) = value1121;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover);
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatBehaviorFlee
 
@@ -7258,32 +7259,32 @@ struct InterlockedWord4At8 {
 
 extern unsigned char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover[];
 
-uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee(uint64_t self, uint64_t apActor, uint64_t arRequest, uint64_t arDestination, uint64_t aParameters)
 {
-    CombatCoveredPath_ctor_Actor(arg1, arg2, arg5);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = value261;
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg3);
+    CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arRequest);
+    *reinterpret_cast<uint64_t*>(self + 0x78) = value261;
+    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arRequest);
     if (!(value331 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value);
     }
-    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = value451;
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arg3 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = value561;
-    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg3 + 0x10);
+    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arRequest + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x80) = value451;
+    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arRequest + 0x10);
+    *reinterpret_cast<uint64_t*>(self + 0x88) = value561;
+    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arRequest + 0x10);
     if (!(value671 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = value671;
-    const uint64_t value871 = *reinterpret_cast<const uint64_t*>(arg3 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x90) = value871;
-    const uint64_t value981 = *reinterpret_cast<const uint64_t*>(arg3 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = value981;
-    const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(arg3 + 0x28);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xa0) = value1091;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x88) = value671;
+    const uint64_t value871 = *reinterpret_cast<const uint64_t*>(arRequest + 0x18);
+    *reinterpret_cast<uint64_t*>(self + 0x90) = value871;
+    const uint64_t value981 = *reinterpret_cast<const uint64_t*>(arRequest + 0x20);
+    *reinterpret_cast<uint64_t*>(self + 0x98) = value981;
+    const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(arRequest + 0x28);
+    *reinterpret_cast<uint64_t*>(self + 0xa0) = value1091;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover);
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee
 
@@ -7429,9 +7430,9 @@ extern "C" char CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPa
 extern "C" void CombatPath_ctor(CombatPath* self, void* arg2, void* arg5, void* arg4);
 
 // Copy-constructs the path state from the source.  src: RTTI
-CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(CombatPath* self, void* arg2, const SourceState* source, void* arg4, void* arg5)
+CombatPath* CombatPathT_ctor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(CombatPath* self, void* apActor, const SourceState* source, void* arDestination, void* aParameters)
 {
-    CombatPath_ctor(self, arg2, arg5, arg4);
+    CombatPath_ctor(self, apActor, aParameters, arDestination);
 
     self->p40 = source->p00;
     if (source->p00 != NULL)
@@ -13045,20 +13046,20 @@ typedef void (*Callback1V)(uint64_t);
 extern void CombatBehaviorThread_Ascend(uint64_t);
 extern void CombatBehaviorThread_Descend_uint(uint64_t, uint64_t);
 
-void CombatBehaviorTreeConditionalNode_Enter_SettingT(int64_t argument1,int64_t argument2)
+void CombatBehaviorTreeConditionalNode_Enter_SettingT(int64_t self,int64_t apThread)
 {
   char value1;
 
-  ((Callback1V)(*(uint64_t *)(argument1 + 0x30)))((uint64_t)(*(uint64_t *)(argument1 + 0x38)));
-  value1 = (char)(((Callback0R)(*(uint64_t *)(argument1 + 0x28)))());
+  ((Callback1V)(*(uint64_t *)(self + 0x30)))((uint64_t)(*(uint64_t *)(self + 0x38)));
+  value1 = (char)(((Callback0R)(*(uint64_t *)(self + 0x28)))());
   if (value1 != '\0') {
-    CombatBehaviorThread_Descend_uint((uint64_t)(argument2), (uint64_t)(0));
+    CombatBehaviorThread_Descend_uint((uint64_t)(apThread), (uint64_t)(0));
     return;
   }
-  if (*(char *)(argument1 + 0x40) != '\0') {
-    *(uint32_t *)(argument2 + 0x148) = 1;
+  if (*(char *)(self + 0x40) != '\0') {
+    *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
   }
-  CombatBehaviorThread_Ascend((uint64_t)(argument2));
+  CombatBehaviorThread_Ascend((uint64_t)(apThread));
   return;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_SettingT
@@ -13070,21 +13071,21 @@ extern uint64_t CombatBehaviorController_GetCurrentAttacker(void);
 extern void CombatBehaviorThread_Ascend(uint64_t);
 extern void CombatBehaviorThread_Descend_uint(uint64_t, uint64_t);
 
-void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorMemberFunc_Actor(int64_t argument1,int64_t argument2)
+void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorMemberFunc_Actor(int64_t self,int64_t apThread)
 {
-  int64_t value1;
+  int64_t currentAttacker;
   char value2;
 
-  value1 = CombatBehaviorController_GetCurrentAttacker();
-  value2 = (char)(((Callback1R)(*(uint64_t *)(argument1 + 0x28)))((uint64_t)(*(int *)(argument1 + 0x30) + value1)));
+  currentAttacker = CombatBehaviorController_GetCurrentAttacker();
+  value2 = (char)(((Callback1R)(*(uint64_t *)(self + 0x28)))((uint64_t)(*(int *)(self + 0x30) + currentAttacker)));
   if (value2 != '\0') {
-    CombatBehaviorThread_Descend_uint((uint64_t)(argument2), (uint64_t)(0));
+    CombatBehaviorThread_Descend_uint((uint64_t)(apThread), (uint64_t)(0));
     return;
   }
-  if (*(char *)(argument1 + 0x38) != '\0') {
-    *(uint32_t *)(argument2 + 0x148) = 1;
+  if (*(char *)(self + 0x38) != '\0') {
+    *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
   }
-  CombatBehaviorThread_Ascend((uint64_t)(argument2));
+  CombatBehaviorThread_Ascend((uint64_t)(apThread));
   return;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorMemberFunc_Actor
@@ -13098,7 +13099,7 @@ extern __declspec(thread) uint8_t CombatBehaviorController_pCurrentThread;
 void CombatBehaviorThread_Ascend(int64_t a1);
 void CombatBehaviorThread_Descend_uint(int64_t a1,uint32_t a2);
 
-void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlee(int64_t a1,int64_t a2)
+void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlee(int64_t self,int64_t apThread)
 {
   int64_t l1;
   int64_t *pl2;
@@ -13111,15 +13112,15 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlee(int64_t a
   if ((*(uint32_t *)(pl2 + 2) & 0x80000000) == 0) {
     pl4 = (int64_t *)(*(int64_t **)(l1 + 0x128))[3];
   }
-  c3 = (char)((**(code_t **)(a1 + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
+  c3 = (char)((**(code_t **)(self + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
   if (c3 != '\0') {
-    CombatBehaviorThread_Descend_uint(a2,0);
+    CombatBehaviorThread_Descend_uint(apThread,0);
     return;
   }
-  if (*(char *)(a1 + 0x30) != '\0') {
-    *(uint32_t *)(a2 + 0x148) = 1;
+  if (*(char *)(self + 0x30) != '\0') {
+    *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
   }
-  CombatBehaviorThread_Ascend(a2);
+  CombatBehaviorThread_Ascend(apThread);
   return;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextFlee
@@ -13529,7 +13530,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorFleeToCover_Enter(void* unused, 
         entry[3] = 0;
         entry[4] = 0;
     }
-    char* p = self->entries + *(uint32_t*)((char*)self + 0x120);
+    char* p = self->entries + ((fields::CombatBehaviorThread *)self)->uiStackPosition;
     CombatBehaviorFleeToCover_Enter(p);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFleeToCover_Enter

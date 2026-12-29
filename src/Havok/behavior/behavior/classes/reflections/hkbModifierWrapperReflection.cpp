@@ -15,11 +15,11 @@ namespace ns_finishLoadedObjecthkbModifierWrapper {
 extern uint8_t hkbModifierWrapper_vftable[];
 extern void hkbNode_ctor_hkFinishLoadedObjectFlag(void);
 
-void finishLoadedObjecthkbModifierWrapper(uint64_t *argument1)
+void finishLoadedObjecthkbModifierWrapper(uint64_t *p)
 {
-  if (argument1 != (uint64_t *)0x0) {
+  if (p != (uint64_t *)0x0) {
     hkbNode_ctor_hkFinishLoadedObjectFlag();
-    *argument1 = reinterpret_cast<uint64_t>(hkbModifierWrapper_vftable);
+    *p = reinterpret_cast<uint64_t>(hkbModifierWrapper_vftable);
   }
   return;
 }

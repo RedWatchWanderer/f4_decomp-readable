@@ -17,6 +17,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTHashMapTraits.h"
+#include "fields/BSFaceGenModel.h"
 
 // @f4 0x14067e8b0
 namespace ns_BSFaceGenModelMeshData_dtor {
@@ -257,7 +258,7 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v3)
     return count;
 }
 
-bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1)
+bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *aspReturnMesh)
 {
     int64_t *v1;
     int64_t *v3;
@@ -272,23 +273,23 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1)
 
     v9 = (uint8_t *)0x0;
     MemoryContextScope ctx0(0x4f);
-    v3 = *(int64_t **)a1;
+    v3 = *(int64_t **)aspReturnMesh;
     if (v3 != (int64_t *)0x0) {
-        *(uint64_t *)a1 = 0;
+        *(uint64_t *)aspReturnMesh = 0;
         v1 = v3 + 1;
         decref_17(v1, v3);
     }
-    if ((*(int64_t *)(self + 0x10) == 0) || (v4 = *(uint8_t **)(*(int64_t *)(self + 0x10) + 0x10), v4 == (uint8_t *)0x0)) {
+    if ((*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr == 0) || (v4 = *(uint8_t **)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x10), v4 == (uint8_t *)0x0)) {
         v5 = false;
         goto LocalLAB;
     }
     v6 = ((uint8_t *)(((NiObject *)(v4))->Clone()));
-    v4 = *(uint8_t **)a1;
+    v4 = *(uint8_t **)aspReturnMesh;
     if (v4 != v6) {
         if (v6 != (uint8_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v6 + 8));
         }
-        *(uint8_t **)a1 = v6;
+        *(uint8_t **)aspReturnMesh = v6;
         if (v4 != (uint8_t *)0x0) {
             v6 = v4 + 8;
             if (_InterlockedDecrement((long *)&*(int *)v6) == 0) {
@@ -296,20 +297,20 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1)
             }
         }
     }
-    this_00 = *(uint8_t **)(*(int64_t *)a1 + 0x138);
+    this_00 = *(uint8_t **)(*(int64_t *)aspReturnMesh + 0x138);
     if (this_00 != (uint8_t *)0x0) {
         ((BSShaderProperty *)(this_00))->SetMaterial((BSShaderMaterial *)(*(uint8_t **)(this_00 + 0x58)), true);
     }
-    if (*(int64_t *)(*(int64_t *)(self + 0x10) + 0x18) != 0) {
+    if (*(int64_t *)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x18) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
         }
         v7 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
         if (v7 != (uint8_t *)0x0) {
-            v8 = (uint8_t *) BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS (v7,*(uint8_t **)a1, (uint8_t *)(*(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x10) + 0x18) + 0x20) + 0x10));
+            v8 = (uint8_t *) BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS (v7,*(uint8_t **)aspReturnMesh, (uint8_t *)(*(int64_t *)(*(int64_t *)(*(int64_t *)&((fields::BSFaceGenModel *)self)->spMeshData_pPtr + 0x18) + 0x20) + 0x10));
 LAB:
             if (v8 != (uint8_t *)0x0) {
-                ((NiObjectNET *)(*(uint8_t **)a1))->AddExtraData((NiExtraData *)(v8));
+                ((NiObjectNET *)(*(uint8_t **)aspReturnMesh))->AddExtraData((NiExtraData *)(v8));
             }
         }
     }
@@ -319,7 +320,7 @@ LAB:
         }
         v7 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
         if (v7 != (uint8_t *)0x0) {
-            v8 = (uint8_t *)BSFaceGenBaseMorphExtraData_ctor_BSFaceGenMorphData(v7,*(uint8_t **)a1);
+            v8 = (uint8_t *)BSFaceGenBaseMorphExtraData_ctor_BSFaceGenMorphData(v7,*(uint8_t **)aspReturnMesh);
             goto LAB;
         }
     }
@@ -330,7 +331,7 @@ LAB:
     if (this_01 != (uint8_t *)0x0) {
         v9 = (uint8_t *)BSFaceGenModelExtraData_ctor(this_01,self);
     }
-    ((NiObjectNET *)(*(uint8_t **)a1))->AddExtraData((NiExtraData *)(v9));
+    ((NiObjectNET *)(*(uint8_t **)aspReturnMesh))->AddExtraData((NiExtraData *)(v9));
     v5 = true;
 LocalLAB:
     ;

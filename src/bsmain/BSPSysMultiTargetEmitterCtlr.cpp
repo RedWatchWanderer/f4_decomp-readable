@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "NiObject.h"
 #include "NiPointer.h"
+#include "fields/NiPSysEmitter.h"
 
 // @f4 0x141ce51e0
 namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers {
@@ -31,8 +32,8 @@ void NiPSysEmitterCtlr_CopyMembers();
 void BSPSysMultiTargetEmitterCtlr_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPSysEmitterCtlr_CopyMembers();
-	unsigned short v0 = apThis->u88;
-	apArg1->u88 = (unsigned short)v0;
+	unsigned short u882 = apThis->u88;
+	apArg1->u88 = (unsigned short)u882;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers
 
@@ -176,13 +177,13 @@ struct MultiTargetCtlr {
     EmitterNode* field_3a0;
 };
 
-void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* a1, MultiTargetCtlr* a2)
+void BSPSysMultiTargetEmitterCtlr_SaveBinary(TgtCtlrArg* self, MultiTargetCtlr* kStream)
 {
-    NiPSysEmitterCtlr_SaveBinary(a1, a2);
-    EmitterNode* node = a2->field_3a0;
-    __int64 r = node->v6(&a1->field_88, 2);
+    NiPSysEmitterCtlr_SaveBinary(self, kStream);
+    EmitterNode* node = kStream->field_3a0;
+    __int64 r = node->v6(&self->field_88, 2);
     node->field_8 += r;
-    a2->w11(a1->field_80);
+    kStream->w11(self->field_80);
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_SaveBinary
 
@@ -491,7 +492,7 @@ namespace ns_NiPSysEmitter_GetScale {
 
 float NiPSysEmitter_GetScale(void* self, void* a2)
 {
-    return *(float*)((char*)self + 0x6c);
+    return ((fields::NiPSysEmitter *)self)->m_fScale;
 }
 }   // namespace ns_NiPSysEmitter_GetScale
 
@@ -499,9 +500,9 @@ float NiPSysEmitter_GetScale(void* self, void* a2)
 namespace ns_NiPSysEmitter_SetScale {
 // movss dword ptr [rcx + 0x6c], xmm1. // src: reasoned name
 
-void NiPSysEmitter_SetScale(void* self, float a1)
+void NiPSysEmitter_SetScale(void* self, float fScale)
 {
-    *(float*)((char*)self + 0x6c) = a1;
+    ((fields::NiPSysEmitter *)self)->m_fScale = fScale;
 }
 }   // namespace ns_NiPSysEmitter_SetScale
 

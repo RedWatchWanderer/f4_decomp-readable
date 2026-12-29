@@ -213,17 +213,17 @@ uint64_t hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 extern unsigned char str_A_BSRetargetBodyBlend_must_have_a_target[];
 extern unsigned char str_A_BSRetargetBodyBlend_must_have_a_defaul[];
 
-bool BSRetargetBodyBlend_isValid(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+bool BSRetargetBodyBlend_isValid(uint64_t self, uint64_t arg2, uint64_t aspErrorString)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x90);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x90);
     if (!(value101 != 0)) {
-        hkStringPtr_operator_assign_char(arg3, reinterpret_cast<uintptr_t>(str_A_BSRetargetBodyBlend_must_have_a_defaul));
+        hkStringPtr_operator_assign_char(aspErrorString, reinterpret_cast<uintptr_t>(str_A_BSRetargetBodyBlend_must_have_a_defaul));
     }
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arg1 + 0xa0);
+    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(self + 0xa0);
     if (!(value411 != 0)) {
-        hkStringPtr_operator_assign_char(arg3, reinterpret_cast<uintptr_t>(str_A_BSRetargetBodyBlend_must_have_a_target));
+        hkStringPtr_operator_assign_char(aspErrorString, reinterpret_cast<uintptr_t>(str_A_BSRetargetBodyBlend_must_have_a_target));
     }
-    const uint64_t callResult691 = hkStringPtr_getLength(arg3);
+    const uint64_t callResult691 = hkStringPtr_getLength(aspErrorString);
     return static_cast<uint32_t>(callResult691) == 0;
 }
 }   // namespace ns_BSRetargetBodyBlend_isValid
@@ -312,9 +312,9 @@ Object* BSRetargetBodyBlend_ctor(Object* apThis, Arg1* apArg1)
 	apThis->pVtable = BSRetargetBodyBlend_vftable;
 	apThis->u78 = 0;
 	apThis->u90 = apArg1->u90;
-	unsigned __int64 v0 = apArg1->ua0;
+	unsigned __int64 ua02 = apArg1->ua0;
 	apThis->u30 = apThis->u30 | 1;
-	apThis->ua0 = v0;
+	apThis->ua0 = ua02;
 	return apThis;
 }
 }   // namespace ns_BSRetargetBodyBlend_ctor_2
@@ -324,7 +324,7 @@ namespace ns_AddChildInfo {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void AddChildInfo(int64_t *argument1,int64_t argument2)
+void AddChildInfo(int64_t *arChildrenInfo,int64_t apGenerator)
 
 {
 
@@ -332,17 +332,17 @@ void AddChildInfo(int64_t *argument1,int64_t argument2)
 
   int64_t *destination2;
 
-  if (argument2 != 0) {
+  if (apGenerator != 0) {
 
-    argument1 = (int64_t *)*argument1;
+    arChildrenInfo = (int64_t *)*arChildrenInfo;
 
-    if (*(uint32_t *)(argument1 + 1) == (*(uint32_t *)((int64_t)argument1 + 0xc) & 0x3fffffff)) {
+    if (*(uint32_t *)(arChildrenInfo + 1) == (*(uint32_t *)((int64_t)arChildrenInfo + 0xc) & 0x3fffffff)) {
 
-      hkArrayUtil_reserveMore((uint64_t)(reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc)),(uint64_t)(argument1),(uint64_t)(0x18));
+      hkArrayUtil_reserveMore((uint64_t)(reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc)),(uint64_t)(arChildrenInfo),(uint64_t)(0x18));
 
     }
 
-    destination1 = (uint64_t *)(*argument1 + (int64_t)(int)argument1[1] * 0x18);
+    destination1 = (uint64_t *)(*arChildrenInfo + (int64_t)(int)arChildrenInfo[1] * 0x18);
 
     if (destination1 != (uint64_t *)0x0) {
 
@@ -354,11 +354,11 @@ void AddChildInfo(int64_t *argument1,int64_t argument2)
 
     }
 
-    destination2 = (int64_t *)(*argument1 + (int64_t)(int)argument1[1] * 0x18);
+    destination2 = (int64_t *)(*arChildrenInfo + (int64_t)(int)arChildrenInfo[1] * 0x18);
 
-    *(int *)(argument1 + 1) = (int)argument1[1] + 1;
+    *(int *)(arChildrenInfo + 1) = (int)arChildrenInfo[1] + 1;
 
-    *destination2 = argument2;
+    *destination2 = apGenerator;
 
     *(uint8_t *)((int64_t)destination2 + 0x12) = 0;
 

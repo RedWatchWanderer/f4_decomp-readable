@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "shared/Pointer.h"
+#include "fields/BSTreadTransfInterpolator.h"
 
 // @f4 0x141c49c10
 namespace ns_BSTreadTransfInterpolator_LinkObject {
@@ -259,20 +260,20 @@ extern uint8_t BSTreadTransfInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
 uint64_t *
-BSTreadTransfInterpolator_ctor_uint(uint64_t *argument1,uint32_t argument2,uint64_t argument3,int64_t argument4)
+BSTreadTransfInterpolator_ctor_uint(uint64_t *self,uint32_t auiNumLinks,uint64_t apLinks,int64_t apLerpData)
 
 {
   NiKeyBasedInterpolator_ctor();
-  *argument1 = (uint64_t)BSTreadTransfInterpolator_vftable;
-  argument1[3] = argument3;
-  *(uint64_t *)((int64_t)argument1 + 0x24) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x2c) = 0;
-  *(uint32_t *)(argument1 + 4) = argument2;
-  argument1[6] = argument4;
-  if (argument4 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument4 + 8)));
+  *self = (uint64_t)BSTreadTransfInterpolator_vftable;
+  self[3] = apLinks;
+  *(uint64_t *)((int64_t)self + 0x24) = 0;
+  ((fields::BSTreadTransfInterpolator *)self)->uiLastLerpIdx = 0;
+  *(uint32_t *)(self + 4) = auiNumLinks;
+  self[6] = apLerpData;
+  if (apLerpData != 0) {
+        _InterlockedIncrement((long *)((int *)(apLerpData + 8)));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_BSTreadTransfInterpolator_ctor_uint
 

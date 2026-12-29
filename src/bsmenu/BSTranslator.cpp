@@ -218,12 +218,12 @@ NiObject* BSTScatterTableDefaultKVStorage_BSFixedStringWCS_BSFixedStringWCS_ctor
 namespace ns_BSTScatterTableEntry_ctor_BSFixedStringWCS {
 uint64_t BSFixedStringWCS_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSTScatterTableEntry_ctor_BSFixedStringWCS(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSTScatterTableEntry_ctor_BSFixedStringWCS(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    BSFixedStringWCS_ctor_2(arg1, arg3);
-    BSFixedStringWCS_ctor_2(arg1 + 0x8, arg4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
-    return arg1;
+    BSFixedStringWCS_ctor_2(self, aKey);
+    BSFixedStringWCS_ctor_2(self + 0x8, aValue);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSFixedStringWCS
 
@@ -260,12 +260,12 @@ ListNode* ListAllocator::BSTScatterTableHeapAllocator_Allocate_BSFixedStringWCS(
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS {
 uint64_t BSFixedStringWCS_ctor_2(uint64_t, uint64_t);
 
-void BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(arg1 == 0)) {
-        BSFixedStringWCS_ctor_2(arg1, arg3);
-        BSFixedStringWCS_ctor_2(arg1 + 0x8, arg4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
+    if (!(apEntry == 0)) {
+        BSFixedStringWCS_ctor_2(apEntry, aKey);
+        BSFixedStringWCS_ctor_2(apEntry + 0x8, aValue);
+        *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringWCS

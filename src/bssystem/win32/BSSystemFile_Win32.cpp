@@ -159,7 +159,7 @@ extern unsigned char imp_MoveFileA[];
 extern unsigned char imp_GetLastError[];
 int BSTranslateFileError_ulong(int);
 
-int BSSystemFile_RenameFile(__int64 a0, __int64 a1, unsigned char a2)
+int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned char abFailIfExists)
 {
     int ret_p2;
     unsigned int v1004;
@@ -181,9 +181,9 @@ int BSSystemFile_RenameFile(__int64 a0, __int64 a1, unsigned char a2)
     unsigned int v1074;
     unsigned int v1080;
     int t10;
-    v1004 = (unsigned int)((unsigned char)(a2));
-    v1005 = (__int64)((__int64)(a1));
-    v1006 = (__int64)((__int64)(a0));
+    v1004 = (unsigned int)((unsigned char)(abFailIfExists));
+    v1005 = (__int64)((__int64)(apcNewPath));
+    v1006 = (__int64)((__int64)(apcOldPath));
     v1011 = (int)((int (*)(void))((__int64)(*(__int64*)imp_MoveFileA)))();
     if (v1011 != (unsigned int)0) {
         v1020 = (unsigned int)((unsigned int)0);
@@ -902,15 +902,15 @@ struct Cls {
     void* ptr18;
 };
 
-extern "C" void BSSystemFileIOCompletionRoutine(Cls* self, uint32_t a2, Cls* a3)
+extern "C" void BSSystemFileIOCompletionRoutine(Cls* self, uint32_t dwTransferred, Cls* lpOverlapped)
 {
-    if (a3->ptr18 != nullptr) {
+    if (lpOverlapped->ptr18 != nullptr) {
         uint32_t r = BSTranslateFileError_ulong(self);
-        void* obj = a3->ptr18;
+        void* obj = lpOverlapped->ptr18;
         void** vt = *reinterpret_cast<void***>(obj);
         typedef void (*Fn)(void*, uint32_t, uint32_t);
         Fn fn = reinterpret_cast<Fn>(vt[1]);
-        fn(obj, r, a2);
+        fn(obj, r, dwTransferred);
         *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 8) = 1;
     }
 }

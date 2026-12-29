@@ -36,7 +36,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbHandIkControlsModifier_ctor(uint64_t, uint64_t);
 
-void hkbHandIkControlsModifier_cloneNode(uint64_t argument1)
+void hkbHandIkControlsModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -45,7 +45,7 @@ void hkbHandIkControlsModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbHandIkControlsModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbHandIkControlsModifier_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbHandIkControlsModifier_cloneNode

@@ -429,10 +429,10 @@ void InventoryUserUIInterfaceEntry_SetQuickkeyIndex(unsigned __int64 auiArg0, un
 	kLocalm38.u0 = auiArg0;
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 	kLocalm38.p8 = &auiArg1;
-	unsigned __int64 r0 = BGSInventoryInterface_RequestInventoryItem(v0, auiArg0);
+	unsigned __int64 requestInventoryItem = BGSInventoryInterface_RequestInventoryItem(v0, auiArg0);
 	unsigned __int64 v1;
-	v1 = r0;
-	if (r0)
+	v1 = requestInventoryItem;
+	if (requestInventoryItem)
 	{
 	kLocalm28.u0 = auiArg0;
 	kLocal8.u0 = 0;
@@ -440,7 +440,7 @@ void InventoryUserUIInterfaceEntry_SetQuickkeyIndex(unsigned __int64 auiArg0, un
 	kLocalm28.p8 = &kLocal8;
 	kLocalm28.p10 = &kLocal18;
 	kLocalm28.p18 = &kLocalm38;
-	unsigned __int64 r1 = BGSInventoryItem_ForEachStack_lambda_5aacbcfe(r0, &kLocalm28);
+	unsigned __int64 r1 = BGSInventoryItem_ForEachStack_lambda_5aacbcfe(requestInventoryItem, &kLocalm28);
 	v1 = r1;
 	}
 }
@@ -754,8 +754,8 @@ unsigned char InventoryItemDisplayData_operator_eq(Object* apThis, Arg1* apArg1)
 	{
 	if (apThis->u16 == (unsigned char)apArg1->u16)
 	{
-	unsigned char v0 = apArg1->u17;
-	if (apThis->u17 == (unsigned char)v0)
+	unsigned char u172 = apArg1->u17;
+	if (apThis->u17 == (unsigned char)u172)
 	{
 	return 1;
 	}
@@ -824,8 +824,8 @@ void InventoryItemDisplayData_PopulateFlashObject(Object* apThis)
 {
 	Localm48 kLocalm48;
 	BSGFxObject_ctor_Scaleform_Value(&kLocalm48);
-	unsigned __int64 r1 = BSFixedStringCS_QString(apThis);
-	BSGFxObject_SetMemberString(&kLocalm48, str_text, r1);
+	unsigned __int64 string = BSFixedStringCS_QString(apThis);
+	BSGFxObject_SetMemberString(&kLocalm48, str_text, string);
 	BSGFxObject_SetMemberUInt(&kLocalm48, str_count, apThis->u8);
 	BSGFxObject_SetMemberUInt(&kLocalm48, str_equipState, apThis->uc);
 	BSGFxObject_SetMemberInt(&kLocalm48, str_filterFlag, apThis->u10);
@@ -2236,11 +2236,10 @@ int TheBestFunctor::InventoryUserUIUtils_TheBestFunctor_operator_call(InventoryU
                     goto foundSlot;
                 ++slot;
             } while (slot < 0x20);
-            goto doneArmor;
+            break;
 
         foundSlot:
             InventoryUserUIUtils_TheBestFunctor_StoreBest(this, (uint8_t*)this + (static_cast<int64_t>(slot) + 0x16) * 8, &arEntry);
-        doneArmor:
             break;
         }
         }
@@ -2447,43 +2446,43 @@ void InitResistanceActorValuePointers(void)
 
 {
 
-  int64_t value1;
+  int64_t instance;
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  Resistances = *(uint64_t *)(value1 + 0xa8);
+  Resistances = *(uint64_t *)(instance + 0xa8);
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  Resistances_1_pResistance = *(uint64_t *)(value1 + 0x2e8);
+  Resistances_1_pResistance = *(uint64_t *)(instance + 0x2e8);
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  Resistances_2_pResistance = *(uint64_t *)(value1 + 0x2f8);
+  Resistances_2_pResistance = *(uint64_t *)(instance + 0x2f8);
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  Resistances_3_pResistance = *(uint64_t *)(value1 + 0x318);
+  Resistances_3_pResistance = *(uint64_t *)(instance + 0x318);
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  Resistances_4_pResistance = *(uint64_t *)(value1 + 0x300);
+  Resistances_4_pResistance = *(uint64_t *)(instance + 0x300);
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  Resistances_5_pResistance = *(uint64_t *)(value1 + 0x308);
+  Resistances_5_pResistance = *(uint64_t *)(instance + 0x308);
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  Resistances_6_pResistance = *(uint64_t *)(value1 + 0x2e0);
+  Resistances_6_pResistance = *(uint64_t *)(instance + 0x2e0);
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  Resistances_7_pResistance = *(uint64_t *)(value1 + 0x2f0);
+  Resistances_7_pResistance = *(uint64_t *)(instance + 0x2f0);
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  Resistances_8_pResistance = *(uint64_t *)(value1 + 0x188);
+  Resistances_8_pResistance = *(uint64_t *)(instance + 0x188);
 
   return;
 
@@ -2849,23 +2848,23 @@ uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t, uint64_t, uint64_t
 uint64_t BGSInventoryItem_GetEquippedStackID(uint64_t);
 uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, uint64_t, uint32_t);
 
-uint32_t InventoryUserUIInterface_lambda_0c8daead_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t InventoryUserUIInterface_lambda_0c8daead_operator_call(uint64_t self, uint64_t arItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arItem);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value3 + 0x1a);
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
     if (value5 != static_cast<uint8_t>(static_cast<uint32_t>(value4))) {
         return 1;
     }
-    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arg2, 0, value3, value2);
+    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arItem, 0, value3, value2);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return 1;
     }
-    const uint64_t callResult2 = BGSInventoryItem_GetEquippedStackID(arg2);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    BSTArray_Add_BGSInventoryItem_uint(value8, arg2, static_cast<uint32_t>(callResult2));
+    const uint64_t callResult2 = BGSInventoryItem_GetEquippedStackID(arItem);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    BSTArray_Add_BGSInventoryItem_uint(value8, arItem, static_cast<uint32_t>(callResult2));
     return 1;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_0c8daead_operator_call
@@ -3043,14 +3042,14 @@ extern "C" float CombatFormulas_GetWeaponDisplayRateOfFire(void* a1, void* a2);
 
 // Resolves the value and applies it.
 // src: reasoned name
-float InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl(Self* self, Some* a2)
+float InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl(Self* self, Some* apStack)
 {
     Obj* p = self->m_p0;
     if (p != NULL)
     {
         void* r = NULL;
-        if (a2 != NULL)
-            r = ExtraDataList_GetInstanceData(a2->m_p18);
+        if (apStack != NULL)
+            r = ExtraDataList_GetInstanceData(apStack->m_p18);
         if (r == NULL)
             r = p->m_pVtable->m_pVf2b8(p);
 
@@ -4002,7 +4001,7 @@ bool Scaleform_GFx_Value_ObjectInterface_GetElement(uint8_t*, uint8_t*, uint32_t
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(uint8_t*, uint8_t*, uint8_t*, uint8_t*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint8_t*, uint8_t*, uint8_t*);
 
-uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* a0, uint64_t a1)
+uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, uint64_t arEntry)
 {
     uint64_t l48[4];
     uint64_t l28[4];
@@ -4018,99 +4017,99 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* a0, uin
     uint64_t t3;
     uint64_t t4;
     uint32_t t5;
-    bool r6;
+    bool element;
     uint64_t t7;
     uint64_t t8;
     uint64_t t9;
     uint64_t t10;
     uint64_t t11;
     uint32_t t12;
-    bool r13;
+    bool element2;
     uint64_t t14;
     uint64_t t15;
     uint64_t t16;
     uint64_t t17;
     uint64_t t18;
     uint32_t t19;
-    bool r20;
+    bool element3;
     uint64_t t21;
     uint64_t t22;
     uint64_t t23;
     uint64_t t24;
     uint64_t t25;
     uint32_t t26;
-    bool r27;
+    bool element4;
     uint64_t t28;
     uint64_t t29;
     uint64_t t30;
     uint64_t t31;
     uint64_t t32;
     uint32_t t33;
-    bool r34;
+    bool element5;
     uint32_t t35;
     uint64_t t36;
     uint64_t t37;
-    t0 = *(uint64_t*)(a0);
+    t0 = *(uint64_t*)(self);
     *(uint64_t*)((uint8_t*)l48) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l48 + 0x8) = 0;
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x98) == a1)) {
-        t1 = *(uint64_t*)(a0 + 0x8);
-        t2 = *(uint64_t*)(a0 + 0x10);
+    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x98) == arEntry)) {
+        t1 = *(uint64_t*)(self + 0x8);
+        t2 = *(uint64_t*)(self + 0x10);
         t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x10);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t1);
         t5 = *(uint32_t*)((uint8_t*)(uint8_t*)t2);
-        r6 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t4, (uint8_t*)t3, t5, ((uint8_t*)l48));
-        v0 = (uint64_t)r6;
+        element = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t4, (uint8_t*)t3, t5, ((uint8_t*)l48));
+        v0 = (uint64_t)element;
     } else {
         v0 = t0;
     }
-    t7 = *(uint64_t*)(a0);
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0xa0) == a1)) {
-        t8 = *(uint64_t*)(a0 + 0x8);
-        t9 = *(uint64_t*)(a0 + 0x10);
+    t7 = *(uint64_t*)(self);
+    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0xa0) == arEntry)) {
+        t8 = *(uint64_t*)(self + 0x8);
+        t9 = *(uint64_t*)(self + 0x10);
         t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t8 + 0x10);
         t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t8);
         t12 = *(uint32_t*)((uint8_t*)(uint8_t*)t9);
-        r13 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t11, (uint8_t*)t10, t12, ((uint8_t*)l48));
-        v1 = (uint64_t)r13;
+        element2 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t11, (uint8_t*)t10, t12, ((uint8_t*)l48));
+        v1 = (uint64_t)element2;
     } else {
         v1 = t7;
     }
-    t14 = *(uint64_t*)(a0);
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t14 + 0xa8) == a1)) {
-        t15 = *(uint64_t*)(a0 + 0x8);
-        t16 = *(uint64_t*)(a0 + 0x10);
+    t14 = *(uint64_t*)(self);
+    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t14 + 0xa8) == arEntry)) {
+        t15 = *(uint64_t*)(self + 0x8);
+        t16 = *(uint64_t*)(self + 0x10);
         t17 = *(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x10);
         t18 = *(uint64_t*)((uint8_t*)(uint8_t*)t15);
         t19 = *(uint32_t*)((uint8_t*)(uint8_t*)t16);
-        r20 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t18, (uint8_t*)t17, t19, ((uint8_t*)l48));
-        v2 = (uint64_t)r20;
+        element3 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t18, (uint8_t*)t17, t19, ((uint8_t*)l48));
+        v2 = (uint64_t)element3;
     } else {
         v2 = t14;
     }
-    t21 = *(uint64_t*)(a0);
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t21 + 0x1b0) == a1)) {
-        t22 = *(uint64_t*)(a0 + 0x8);
-        t23 = *(uint64_t*)(a0 + 0x10);
+    t21 = *(uint64_t*)(self);
+    if ((*(uint64_t*)((uint8_t*)(uint8_t*)t21 + 0x1b0) == arEntry)) {
+        t22 = *(uint64_t*)(self + 0x8);
+        t23 = *(uint64_t*)(self + 0x10);
         t24 = *(uint64_t*)((uint8_t*)(uint8_t*)t22 + 0x10);
         t25 = *(uint64_t*)((uint8_t*)(uint8_t*)t22);
         t26 = *(uint32_t*)((uint8_t*)(uint8_t*)t23);
-        r27 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t25, (uint8_t*)t24, t26, ((uint8_t*)l48));
-        v3 = (uint64_t)r27;
+        element4 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t25, (uint8_t*)t24, t26, ((uint8_t*)l48));
+        v3 = (uint64_t)element4;
     } else {
         v3 = t21;
     }
     v4 = (uint64_t)0xb0;
     do {
-        t28 = *(uint64_t*)(a0);
-        if ((*(uint64_t*)(((uint8_t*)(uint8_t*)v4 + t28)) == a1)) {
-            t29 = *(uint64_t*)(a0 + 0x8);
-            t30 = *(uint64_t*)(a0 + 0x10);
+        t28 = *(uint64_t*)(self);
+        if ((*(uint64_t*)(((uint8_t*)(uint8_t*)v4 + t28)) == arEntry)) {
+            t29 = *(uint64_t*)(self + 0x8);
+            t30 = *(uint64_t*)(self + 0x10);
             t31 = *(uint64_t*)((uint8_t*)(uint8_t*)t29 + 0x10);
             t32 = *(uint64_t*)((uint8_t*)(uint8_t*)t29);
             t33 = *(uint32_t*)((uint8_t*)(uint8_t*)t30);
-            r34 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t32, (uint8_t*)t31, t33, ((uint8_t*)l48));
-            v5 = (uint64_t)r34;
+            element5 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t32, (uint8_t*)t31, t33, ((uint8_t*)l48));
+            v5 = (uint64_t)element5;
         } else {
             v5 = t28;
         }
@@ -4128,7 +4127,7 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* a0, uin
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)((uint8_t*)l28), ((uint8_t*)l28), (uint8_t*)*(uint64_t*)((uint8_t*)l28 + 0x10));
         }
     }
-    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0 + 0x10)) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0 + 0x10)) + 1);
+    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10)) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10)) + 1);
     if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)l48 + 0x8) >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0)) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)((uint8_t*)l48), ((uint8_t*)l48), (uint8_t*)*(uint64_t*)((uint8_t*)l48 + 0x10));
     }
@@ -4695,19 +4694,19 @@ uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_GetEquippedStackID(uint64_t);
 uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, uint64_t, uint32_t);
 
-uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(uint64_t self, uint64_t apContObj)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg2);
+    if (!(apContObj == 0)) {
+        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value181 = *reinterpret_cast<const uint64_t*>(apContObj + 0x8);
+        const uint32_t value221 = *reinterpret_cast<const uint32_t*>(apContObj);
         *reinterpret_cast<uint64_t*>(value151) = value181;
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value151 + 0x8);
         if (!(value281 == 0)) {
             *reinterpret_cast<uint32_t*>(value281 + 0x20) = (value221 < 1) ? 1 : value221;
         }
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value671 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value631);
         const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value671);
         const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value701);
@@ -4753,9 +4752,9 @@ extern "C" int InventoryUserUIInterface_lambda_3e9f394c_operator_call(void* self
 namespace ns_InventoryUserUIInterface_lambda_356d7052_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int InventoryUserUIInterface_lambda_18b00a79_operator_call(void*, void*);
-int InventoryUserUIInterface_lambda_356d7052_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return InventoryUserUIInterface_lambda_18b00a79_operator_call(*self, arg2);
+int InventoryUserUIInterface_lambda_356d7052_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return InventoryUserUIInterface_lambda_18b00a79_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -7368,16 +7367,16 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(int64_t argument1)
+void BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(int64_t self)
 {
   int64_t value1;
   int64_t *value2;
   uint64_t value3;
 
-  value2 = *(int64_t **)(argument1 + 8);
+  value2 = *(int64_t **)(self + 8);
   if (value2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value3 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         value1 = *value2;
         if (value1 != 0) {
@@ -7391,10 +7390,10 @@ void BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAlloc
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    BSScrapArrayAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 0x18) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x18));
+  BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
 }   // namespace ns_BSTArray_dtor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator
@@ -7753,17 +7752,17 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(int64_t argument1,char argument2)
+void BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator(int64_t self,char abFreeMemory)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = *(int64_t **)(argument1 + 8);
+  destination2 = *(int64_t **)(self + 8);
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value3 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -7777,10 +7776,10 @@ void BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllo
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    if (argument2 != '\0') {
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
   }
   return;
 }
@@ -8333,20 +8332,20 @@ bool BSTTupleBGSKeywordBoolArray::BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAl
 namespace ns_Scaleform_GFx_Value_SetString {
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_Value_SetString(uint64_t arg1, uint64_t arg2)
+void Scaleform_GFx_Value_SetString(uint64_t self, uint64_t p)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!((static_cast<uint8_t>((value1 >> 6)) & 1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, arg1, value2);
-        *reinterpret_cast<uint64_t*>(arg1) = 0;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 6;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, value2);
+        *reinterpret_cast<uint64_t*>(self) = 0;
+        *reinterpret_cast<uint32_t*>(self + 0x8) = 6;
+        *reinterpret_cast<uint64_t*>(self + 0x10) = p;
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 6;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 6;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = p;
     return;
 }
 }   // namespace ns_Scaleform_GFx_Value_SetString

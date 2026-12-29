@@ -1393,14 +1393,14 @@ struct Target {
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_char(Target* self, uint64_t a2, const void* a3, const uint64_t* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_char(Target* self, uint64_t apNext, const void* aKey, const uint64_t* aValue)
 {
     if (self == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(&self->str, a3);
-    uint64_t v = *a4;
-    self->unk10 = a2;
+    BSFixedString_ctor_2(&self->str, aKey);
+    uint64_t v = *aValue;
+    self->unk10 = apNext;
     self->unk08 = v;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_char

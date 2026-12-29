@@ -624,16 +624,16 @@ void ActiveEffect_Adjust(char*, float, uint32_t);
 extern float real_3f800000;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CloakEffectCallbackFunctor_ModifyActiveEffect(char* arg0, char* arg1)
+void CloakEffectCallbackFunctor_ModifyActiveEffect(char* self, char* apEffect)
 {
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
+    if (apEffect != 0) {
+        char* value1 = *reinterpret_cast<char**>((self + 0x10));
+        char* value2 = *reinterpret_cast<char**>((self + 0x8));
         if (value2 != value1) {
-            ActiveEffect_EnableAudioVisuals(arg1, 0);
+            ActiveEffect_EnableAudioVisuals(apEffect, 0);
         }
         float value5 = real_3f800000;
-        ActiveEffect_Adjust(arg1, value5, 0);
+        ActiveEffect_Adjust(apEffect, value5, 0);
     }
 }
 }   // namespace ns_CloakEffectCallbackFunctor_ModifyActiveEffect

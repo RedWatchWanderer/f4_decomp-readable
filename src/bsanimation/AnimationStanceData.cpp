@@ -1425,20 +1425,20 @@ uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern unsigned char AnimationStanceData_NiPoint3_vftable[];
 extern unsigned char IAnimationStanceData_vftable[];
 
-uint64_t AnimationStanceData_NiPoint3_dtor(uint64_t arg1)
+uint64_t AnimationStanceData_NiPoint3_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(AnimationStanceData_NiPoint3_vftable);
-    BSTArray_Clear_AnimationStanceFireLocationData_NiPoint3((arg1 + 0x28), 1);
-    BSTArrayBase_dtor(arg1 + 0x38);
-    BSTArrayHeapAllocator_dtor(arg1 + 0x28);
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(AnimationStanceData_NiPoint3_vftable);
+    BSTArray_Clear_AnimationStanceFireLocationData_NiPoint3((self + 0x28), 1);
+    BSTArrayBase_dtor(self + 0x38);
+    BSTArrayHeapAllocator_dtor(self + 0x28);
+    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value521 == 0)) {
-        BSTArrayHeapAllocator_Deallocate(arg1 + 0x10);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0;
+        BSTArrayHeapAllocator_Deallocate(self + 0x10);
+        *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
     }
-    BSTArrayBase_dtor(arg1 + 0x20);
-    BSTArrayHeapAllocator_dtor(arg1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IAnimationStanceData_vftable);
+    BSTArrayBase_dtor(self + 0x20);
+    BSTArrayHeapAllocator_dtor(self + 0x10);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IAnimationStanceData_vftable);
     return reinterpret_cast<uintptr_t>(IAnimationStanceData_vftable);
 }
 }   // namespace ns_AnimationStanceData_NiPoint3_dtor
@@ -2211,7 +2211,7 @@ uint32_t AnimationStanceData<NiPoint3>::AddFireLocationData(uint32_t auiFireLoca
 namespace ns_AnimationStanceData_NiPoint3_AddFireLocationData {
 void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int64, __int64, __int64, int);
 
-float AnimationStanceData_NiPoint3_AddFireLocationData(__int64 a0, uint32_t a1, __int64 a2, __int64 a3)
+float AnimationStanceData_NiPoint3_AddFireLocationData(__int64 self, uint32_t auiFireLocationIndex, __int64 arGridLocation, __int64 arFireLocationTransformData)
 {
     struct { __int64 q[4]; } lframe;
     uint32_t v1003;
@@ -2228,18 +2228,18 @@ float AnimationStanceData_NiPoint3_AddFireLocationData(__int64 a0, uint32_t a1, 
     float v1029;
     float v1030;
     float v1031;
-    v1003 = (uint32_t)(a1);
-    v1006 = (uint32_t)(*(signed char*)((char*)((__int64)(a2))));
+    v1003 = (uint32_t)(auiFireLocationIndex);
+    v1006 = (uint32_t)(*(signed char*)((char*)((__int64)(arGridLocation))));
     v1007 = (__int64)v1003 * 6;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 0x28));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 0x28));
     v1008 = (uint32_t)(*(signed char*)((char*)(v1004) + (v1007)*8 + 0x15));
     v1011 = (uint32_t)(v1008 * v1006);
-    v1012 = (uint32_t)(*(signed char*)((char*)((__int64)(a2)) + 1));
+    v1012 = (uint32_t)(*(signed char*)((char*)((__int64)(arGridLocation)) + 1));
     v1013 = (uint32_t)(v1011 + v1012);
     v1014 = (__int64)v1013 + ((__int64)v1013 << 1);
     v1009 = (__int64)(*(__int64*)((char*)(v1004) + (v1007)*8 + 0x28));
     v1010 = (__int64)(__int64)&lframe;
-    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform((__int64)(a3), (__int64)(v1010), (__int64)(a2), (int)(a3));
+    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform((__int64)(arFireLocationTransformData), (__int64)(v1010), (__int64)(arGridLocation), (int)(arFireLocationTransformData));
     v1029 = (float)(*(float*)((char*)((__int64)&lframe) + 16));
     v1030 = (float)(*(float*)((char*)((__int64)&lframe) + 20));
     *(float*)((char*)(v1009) + (v1014)*4) = (float)(v1029);
@@ -2254,7 +2254,7 @@ float AnimationStanceData_NiPoint3_AddFireLocationData(__int64 a0, uint32_t a1, 
 namespace ns_AnimationStanceFireLocationData_NiPoint3_AddFireLocationData {
 void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(__int64, __int64, __int64, int);
 
-float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 a0, __int64 a1, __int64 a2)
+float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 self, __int64 arGridLocation, __int64 arFireLocationTransformData)
 {
     struct { __int64 q[4]; } lframe;
     unsigned int v1003;
@@ -2269,16 +2269,16 @@ float AnimationStanceFireLocationData_NiPoint3_AddFireLocationData(__int64 a0, _
     float v1025;
     float v1026;
     float v1027;
-    v1004 = (unsigned int)(*(signed char*)((char*)((__int64)(a1))));
-    v1003 = (unsigned int)(*(signed char*)((char*)((__int64)(a0)) + 13));
+    v1004 = (unsigned int)(*(signed char*)((char*)((__int64)(arGridLocation))));
+    v1003 = (unsigned int)(*(signed char*)((char*)((__int64)(self)) + 13));
     v1006 = (unsigned int)(v1003 * v1004);
-    v1007 = (unsigned int)(*(signed char*)((char*)((__int64)(a1)) + 1));
+    v1007 = (unsigned int)(*(signed char*)((char*)((__int64)(arGridLocation)) + 1));
     v1010 = (unsigned int)(v1006 + v1007);
     v1011 = (__int64)v1010 + ((__int64)v1010 << 1);
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 32));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
     v1008 = (__int64)(__int64)&lframe;
-    v1009 = (__int64)(__int64)(a2);
-    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform((__int64)(v1009), (__int64)(v1008), (__int64)((__int64)(a2)), (int)((int)(v1010)));
+    v1009 = (__int64)(__int64)(arFireLocationTransformData);
+    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform((__int64)(v1009), (__int64)(v1008), (__int64)((__int64)(arFireLocationTransformData)), (int)((int)(v1010)));
     v1025 = (float)(*(float*)((char*)((__int64)&lframe) + 16));
     v1026 = (float)(*(float*)((char*)((__int64)&lframe) + 20));
     *(float*)((char*)(v1005) + (v1011)*4) = (float)(v1025);
@@ -2340,14 +2340,14 @@ namespace ns_AnimationStanceData_NiPoint3_AddNodeLocationData {
 extern uint32_t BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3(uint64_t, uint64_t, uint64_t);
 extern void AnimationStanceNodeLocationData_NiPoint3_Init(uint64_t, uint64_t);
 
-void AnimationStanceData_NiPoint3_AddNodeLocationData(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void AnimationStanceData_NiPoint3_AddNodeLocationData(int64_t self,uint64_t auiStanceKey,uint64_t aTransformDataArray)
 {
-  uint32_t value1;
+  uint32_t niPoint;
   {
     uint8_t buffer38 [48];
-    value1 = BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3((uint64_t)((int64_t *)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(buffer38));
+    niPoint = BSTArray_Add_AnimationStanceNodeLocationData_NiPoint3((uint64_t)((int64_t *)(self + 0x10)), (uint64_t)(auiStanceKey), (uint64_t)(buffer38));
   }
-  AnimationStanceNodeLocationData_NiPoint3_Init((uint64_t)(*(int64_t *)(argument1 + 0x10) + 4 + (uint64_t)value1 * 0x28), (uint64_t)(argument3));
+  AnimationStanceNodeLocationData_NiPoint3_Init((uint64_t)(*(int64_t *)(self + 0x10) + 4 + (uint64_t)niPoint * 0x28), (uint64_t)(aTransformDataArray));
   return;
 }
 }   // namespace ns_AnimationStanceData_NiPoint3_AddNodeLocationData

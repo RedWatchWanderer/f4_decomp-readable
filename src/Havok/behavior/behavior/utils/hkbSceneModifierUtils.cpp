@@ -274,7 +274,7 @@ void hkbRagdollSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apAr
     if (apArg1->m10 != 0)
     {
         int value7 = 0;
-        int value8 = 0;
+        int index = 0;
         if (apArg2->m18 > 0)
         {
             __int64 cur = 0;
@@ -286,9 +286,9 @@ void hkbRagdollSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apAr
                     hkbRagdollDriver_driveToPose(sub->m0->m40, apArg3, sub->m10, sub->m8);
                 }
                 cur = cur + 8;
-                value8 = value8 + 1;
-            } while (value8 < apArg2->m18);
-            value7 = value8;
+                index = index + 1;
+            } while (index < apArg2->m18);
+            value7 = index;
         }
         if (apArg2->m20 == 0)
         {

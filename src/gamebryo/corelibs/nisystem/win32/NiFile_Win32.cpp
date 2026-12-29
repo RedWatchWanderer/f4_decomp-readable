@@ -92,12 +92,12 @@ void Seek(NiFileSeekView* file, int64_t offset, int whence)
 namespace ns_NiFile_GetFileSize {
 uint64_t BSSystemFile_DoGetSize(uint64_t, uint64_t);
 
-uint64_t NiFile_GetFileSize(uint64_t arg1)
+uint64_t NiFile_GetFileSize(uint64_t self)
 {
     uint64_t outputValue1;
-    const uint64_t callResult1 = BSSystemFile_DoGetSize(arg1 + 0x38, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) & 0x80000000u);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) | static_cast<uint32_t>(callResult1));
+    const uint64_t callResult1 = BSSystemFile_DoGetSize(self + 0x38, reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) & 0x80000000u);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) | static_cast<uint32_t>(callResult1));
     const uint64_t value4 = outputValue1;
     return value4;
 }
@@ -225,15 +225,15 @@ unsigned __int64 NiFile::DoWrite(void const* pBuffer, unsigned __int64 uiBytes)
 namespace ns_NiFile_DiskRead {
 uint64_t BSSystemFile_DoRead(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t NiFile_DiskRead(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiFile_DiskRead(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
 {
     uint64_t outputValue1;
     outputValue1 = 0;
-    const uint64_t callResult1 = BSSystemFile_DoRead((arg1 + 0x38), arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) & 0x80000000u);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) | static_cast<uint32_t>(callResult1));
+    const uint64_t callResult1 = BSSystemFile_DoRead((self + 0x38), pBuffer, auiBytes, reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) & 0x80000000u);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) | static_cast<uint32_t>(callResult1));
     const uint64_t value5 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x28) + static_cast<uint64_t>(static_cast<uint32_t>(value5)));
+    *reinterpret_cast<uint64_t*>(self + 0x28) = (*reinterpret_cast<const uint64_t*>(self + 0x28) + static_cast<uint64_t>(static_cast<uint32_t>(value5)));
     return value5;
 }
 }   // namespace ns_NiFile_DiskRead
@@ -347,13 +347,13 @@ bool NiFile::Flush()
 namespace ns_NiFile_DiskWrite {
 uint64_t BSSystemFile_DoWrite(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t NiFile_DiskWrite(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiFile_DiskWrite(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
 {
     uint64_t outputValue1;
     outputValue1 = 0;
-    const uint64_t callResult1 = BSSystemFile_DoWrite(arg1 + 0x38, arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) & 0x80000000u);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) | static_cast<uint32_t>(callResult1));
+    const uint64_t callResult1 = BSSystemFile_DoWrite(self + 0x38, pBuffer, auiBytes, reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) & 0x80000000u);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) | static_cast<uint32_t>(callResult1));
     const uint64_t value5 = outputValue1;
     return value5;
 }

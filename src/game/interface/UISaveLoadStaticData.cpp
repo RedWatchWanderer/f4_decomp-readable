@@ -157,20 +157,20 @@ extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 extern char* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void UISaveLoadStaticData_LoadGame(char* arg0)
+void UISaveLoadStaticData_LoadGame(char* apLoadGameBuffer)
 {
     uint8_t out1;
-    if (arg0 != 0) {
+    if (apLoadGameBuffer != 0) {
         out1 = 0x0;
-        BGSLoadGameBuffer_LoadDataEndian(arg0, &out1, 1, 1);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out1, 1, 1);
         uint8_t value2 = out1;
         QuestMenuUtils_SetDisplayingMiscObjectives(value2);
         char* value4 = BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
-        HelpMessageManager_LoadGame(value4, arg0);
+        HelpMessageManager_LoadGame(value4, apLoadGameBuffer);
         char* value6 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
-        FavoritesManager_LoadGame(value6, arg0);
+        FavoritesManager_LoadGame(value6, apLoadGameBuffer);
         char* value8 = BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;
-        HolotapeDataManager_LoadGame(value8, arg0);
+        HolotapeDataManager_LoadGame(value8, apLoadGameBuffer);
     }
 }
 }   // namespace ns_UISaveLoadStaticData_LoadGame

@@ -280,10 +280,10 @@ Entry* BSMultiTargetTreadTransfController_GetBlendInterpolator(const EntryTable*
 
 // @f4 0x141c1aae0
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorTarget {
-uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t arg1, uint64_t arg2)
+uint64_t BSMultiTargetTreadTransfController_GetInterpolatorTarget(uint64_t self, uint64_t ausIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg2))) * 8));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     return value3;
 }
@@ -325,15 +325,15 @@ void BSMultiTargetTreadTransfController_SetInterpolatorTarget_BSTreadTransfInter
 
 // @f4 0x141c1ab50
 namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget {
-void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uint64_t ausIndex, uint64_t apTarget)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg2))) * 8));
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = arg3;
-    if (arg3 == 0) {
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
+    *reinterpret_cast<uint64_t*>(value2 + 0x8) = apTarget;
+    if (apTarget == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg3 + 0x108) = (*reinterpret_cast<const uint64_t*>(arg3 + 0x108) | 0x80);
+    *reinterpret_cast<uint64_t*>(apTarget + 0x108) = (*reinterpret_cast<const uint64_t*>(apTarget + 0x108) | 0x80);
     return;
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_SetInterpolatorTarget
@@ -545,12 +545,12 @@ unsigned int BSMultiTargetTreadTransfController_GetInterpolatorCount(BSMultiTarg
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorID {
 uint64_t BSFixedString_QString(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSMultiTargetTreadTransfController_GetInterpolatorID(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSMultiTargetTreadTransfController_GetInterpolatorID(uint64_t self, uint64_t ausIndex, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg2))) * 8));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausIndex))) * 8));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    return BSFixedString_QString((value3 + 16), arg2, arg3, arg4);
+    return BSFixedString_QString((value3 + 16), ausIndex, arg3, arg4);
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorID
 

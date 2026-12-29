@@ -11644,27 +11644,27 @@ uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
 extern unsigned char Scaleform_GFx_TextField_CSSHolderBase_vftable[];
 
-uint64_t Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor(uint64_t arg1)
+uint64_t Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value1 == 0)) {
         if (!((static_cast<uint8_t>(value1) & 1) == 0)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x28) = value1 - 0x1;
-            *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
-            return Scaleform_ArrayDataBase_dtor_TextField(arg1 + 0x8);
+            *reinterpret_cast<uint64_t*>(self + 0x28) = value1 - 0x1;
+            *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
+            return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
         if (!((value2 & 0x3fffff) == 0)) {
             *reinterpret_cast<uint32_t*>(value1 + 0x20) = (value2 - 1);
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
-            *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
-            return Scaleform_ArrayDataBase_dtor_TextField(arg1 + 0x8);
+            *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
+            return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
         }
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
-        return Scaleform_ArrayDataBase_dtor_TextField(arg1 + 0x8);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
+        return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
     }
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
-    return Scaleform_ArrayDataBase_dtor_TextField(arg1 + 0x8);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_TextField_CSSHolderBase_vftable);
+    return Scaleform_ArrayDataBase_dtor_TextField(self + 0x8);
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmTextField_CSSHolder_dtor
 
@@ -14930,8 +14930,8 @@ unsigned __int64 Scaleform_Render_Text_DocView_AppendText(unsigned __int64);
 
 void Scaleform_GFx_TextField_AppendText(Object* apThis)
 {
-	unsigned __int64 r0 = Scaleform_Render_Text_DocView_AppendText(apThis->ue0);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 ue02 = Scaleform_Render_Text_DocView_AppendText(apThis->ue0);
+	unsigned __int64 v0 = ue02;
 	apThis->ufc = apThis->ufc | 0x10000;
 }
 }   // namespace ns_Scaleform_GFx_TextField_AppendText
@@ -15418,18 +15418,18 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashsetNodeEntry_Free_StyleKey(uint64_t arg1)
+void Scaleform_HashsetNodeEntry_Free_StyleKey(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value1 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
     if (!(atomicValue2 != 0)) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         reinterpret_cast<DispatchInterface_21*>(value3)->Invoke((value1 & 0xfffffffffffffffcULL));
-        *reinterpret_cast<uint64_t*>(arg1) = 0xfffffffffffffffeULL;
+        *reinterpret_cast<uint64_t*>(self) = 0xfffffffffffffffeULL;
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1) = 0xfffffffffffffffeULL;
+    *reinterpret_cast<uint64_t*>(self) = 0xfffffffffffffffeULL;
     return;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_Free_StyleKey
@@ -16612,24 +16612,24 @@ void Scaleform_GFx_AS3_Value_Pick_Object(uint8_t*, uint8_t*);
 void Scaleform_StringLH_ctor_SF_String(uint8_t*);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(uint8_t*, uint8_t*);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeObject(uint8_t* self, uint8_t* a1, uint8_t* a2)
+void Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeObject(uint8_t* self, uint8_t* result, uint8_t* t)
 {
     uint8_t* v0;
-    uint8_t* r0;
-    r0 = Scaleform_GFx_AS3_Traits_Alloc(a2);
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(r0, a2);
-        *(uint64_t*)(r0) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_vftable;
-        *(uint64_t*)(r0 + 0x58) = (uint64_t)Scaleform_GFx_Text_StyleManager_vftable;
-        ((uint64_t*)(r0 + 0x60))[0] = (uint64_t)0;
-        *(uint32_t*)(r0 + 0x68) = 2;
-        Scaleform_StringLH_ctor_SF_String((r0 + 0x70));
-        *(uint32_t*)(r0 + 0x80) = 0;
-        v0 = r0;
+    uint8_t* alloc;
+    alloc = Scaleform_GFx_AS3_Traits_Alloc(t);
+    if (((uint64_t)alloc != (uint64_t)0)) {
+        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(alloc, t);
+        *(uint64_t*)(alloc) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_vftable;
+        *(uint64_t*)(alloc + 0x58) = (uint64_t)Scaleform_GFx_Text_StyleManager_vftable;
+        ((uint64_t*)(alloc + 0x60))[0] = (uint64_t)0;
+        *(uint32_t*)(alloc + 0x68) = 2;
+        Scaleform_StringLH_ctor_SF_String((alloc + 0x70));
+        *(uint32_t*)(alloc + 0x80) = 0;
+        v0 = alloc;
     } else {
         v0 = 0;
     }
-    Scaleform_GFx_AS3_Value_Pick_Object(a1, v0);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, v0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_StyleSheet_MakeObject
 
@@ -16745,14 +16745,14 @@ void Scaleform_GFx_AS3_Value_Pick_Object(unsigned __int64, Result0*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextSnapshot_MakeObject(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	Result0* r0 = Scaleform_GFx_AS3_Traits_Alloc(auiArg2);
+	Result0* alloc = Scaleform_GFx_AS3_Traits_Alloc(auiArg2);
 	Result0* v0;
-	if (r0)
+	if (alloc)
 	{
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(r0, auiArg2);
-	r0->p0 = Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_vftable;
-	Scaleform_GFx_StaticTextSnapshotData_ctor(&r0->k40);
-	v0 = r0;
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(alloc, auiArg2);
+	alloc->p0 = Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_vftable;
+	Scaleform_GFx_StaticTextSnapshotData_ctor(&alloc->k40);
+	v0 = alloc;
 	}
 	else
 	{
@@ -16826,25 +16826,25 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_TextFormat(CountedHandle* destination,
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_text {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_text(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_text(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_text
 
@@ -16862,8 +16862,8 @@ unsigned __int64 Scaleform_Render_Text_ParagraphFormat_AllocTabStops();
 
 void Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum(Object* apThis)
 {
-	unsigned __int64 r0 = Scaleform_Render_Text_ParagraphFormat_AllocTabStops();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 allocTabStops = Scaleform_Render_Text_ParagraphFormat_AllocTabStops();
+	unsigned __int64 v0 = allocTabStops;
 	apThis->u22 = apThis->u22 | 0x40;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStopsNum
@@ -16876,10 +16876,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t Scaleform_GFx_AS3_ToAvmTextField(uint64_t arg1)
+uint64_t Scaleform_GFx_AS3_ToAvmTextField(uint64_t po)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x6d);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(arg1 + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4))->Invoke();
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(po + 0x6d);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(po + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4))->Invoke();
     if (!(callResult1 == 0)) {
         return (callResult1 + 0xffffffffffffffc8ULL);
     }
@@ -17240,10 +17240,10 @@ struct Cls {
     void* field60;
 };
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText(Cls* self, void* arg2, void** arg3)
+extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_appendText(Cls* self, void* result, void** newText)
 {
     void* rbx = self->field60;
-    void** rdi = arg3;
+    void** rdi = newText;
     if (!Scaleform_GFx_TextField_HasStyleSheet(rbx)) {
         void* rdx = *rdi;
         void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0xe0);
@@ -18110,8 +18110,8 @@ unsigned int Scaleform_GFx_StaticTextSnapshotData_GetCharCount(unsigned __int64)
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet(unsigned __int64 auiArg0, Arg1* apArg1)
 {
-	unsigned int r0 = Scaleform_GFx_StaticTextSnapshotData_GetCharCount(auiArg0 + 0x40);
-	unsigned __int64 v0 = r0;
+	unsigned int charCount = Scaleform_GFx_StaticTextSnapshotData_GetCharCount(auiArg0 + 0x40);
+	unsigned __int64 v0 = charCount;
 	apArg1->u0 = (unsigned int)v0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_charCountGet
@@ -18291,10 +18291,10 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(unsigned __int
 Arg1* Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_AS3_Obj_Text_All(Object* apThis, Arg1* apArg1)
 {
 	apArg1->u0 = 0;
-	unsigned __int64 v0 = apThis->p60->pe0->p10->u38;
-	unsigned __int64 v1 = apThis->p60->pe0->p10->u30;
+	unsigned __int64 u382 = apThis->p60->pe0->p10->u38;
+	unsigned __int64 u302 = apThis->p60->pe0->p10->u30;
 	Scaleform_GFx_AS3_ASVM_constructInstance(apThis->p28->p80, apArg1, apThis->p28->p80->u3a0, 0, 0);
-	Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(apArg1->u0, v1, v0);
+	Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(apArg1->u0, u302, u382);
 	return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_AS3_Obj_Text_All
@@ -18358,10 +18358,10 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(unsigned __int
 
 void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->p60->pe0->p10->u38;
-	unsigned __int64 v1 = apThis->p60->pe0->p10->u30;
+	unsigned __int64 u382 = apThis->p60->pe0->p10->u38;
+	unsigned __int64 u302 = apThis->p60->pe0->p10->u30;
 	Scaleform_GFx_AS3_ASVM_constructInstance(apThis->p28->p80, apArg1, apThis->p28->p80->u3a0, 0, 0);
-	Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(apArg1->u0, v1, v0);
+	Scaleform_GFx_AS3_Instances_fl_text_TextFormat_SetTextFormat(apArg1->u0, u302, u382);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatGet_SPtr
 

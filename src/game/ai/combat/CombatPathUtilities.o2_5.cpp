@@ -5686,11 +5686,11 @@ void CombatPathingRequest_LoadGame(char*);
 void CombatPathingGoalPolicyFollow_LoadGame(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow(char* p0, void* p1)
+void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow(char* self, void* apLoadGameBuffer)
 {
-    CombatPathingRequest_LoadGame(p0);
-    CombatPathingGoalPolicyFollow_LoadGame((p0 + 0x168), p1);
-    CombatPathingSearchPolicyStandard_LoadGame((p0 + 0x1D0), p1);
+    CombatPathingRequest_LoadGame(self);
+    CombatPathingGoalPolicyFollow_LoadGame((self + 0x168), apLoadGameBuffer);
+    CombatPathingSearchPolicyStandard_LoadGame((self + 0x1D0), apLoadGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow
 
@@ -5714,8 +5714,8 @@ struct SmartPtr {
 };
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern "C" bool CombatPathManager_QueuePath(void*, void*, const SmartPtr& p);
-bool CombatPathRequest_Queue_CombatPathingGoalPolicyFollow(Ref** self, void* arg2) {
-    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, SmartPtr(*self));
+bool CombatPathRequest_Queue_CombatPathingGoalPolicyFollow(Ref** self, void* apPath) {
+    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, SmartPtr(*self));
 }
 }   // namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFollow
 
@@ -5739,8 +5739,8 @@ struct SmartPtr {
 };
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern "C" bool CombatPathManager_QueuePath(void*, void*, const SmartPtr& p);
-bool CombatPathRequest_CombatPathingRequestMultiGoal_Queue(Ref** self, void* arg2) {
-    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, SmartPtr(*self));
+bool CombatPathRequest_CombatPathingRequestMultiGoal_Queue(Ref** self, void* apPath) {
+    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, SmartPtr(*self));
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_Queue
 
@@ -5764,8 +5764,8 @@ struct SmartPtr {
 };
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern "C" bool CombatPathManager_QueuePath(void*, void*, const SmartPtr& p);
-bool CombatPathRequest_CombatPathingRequestStandard_Queue(Ref** self, void* arg2) {
-    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, SmartPtr(*self));
+bool CombatPathRequest_CombatPathingRequestStandard_Queue(Ref** self, void* apPath) {
+    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, SmartPtr(*self));
 }
 }   // namespace ns_CombatPathRequest_CombatPathingRequestStandard_Queue
 
@@ -8870,11 +8870,11 @@ void CombatPathingRequest_SaveGame(char*);
 void CombatPathingGoalPolicyFollow_SaveGame(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow(char* p0, void* p1)
+void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow(char* self, void* apSaveGameBuffer)
 {
-    CombatPathingRequest_SaveGame(p0);
-    CombatPathingGoalPolicyFollow_SaveGame((p0 + 0x168), p1);
-    CombatPathingSearchPolicyStandard_SaveGame((p0 + 0x1D0), p1);
+    CombatPathingRequest_SaveGame(self);
+    CombatPathingGoalPolicyFollow_SaveGame((self + 0x168), apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame((self + 0x1D0), apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow
 
@@ -11229,21 +11229,21 @@ void CombatPathingGoalPolicyFollow_operator_assign(char*, char*);
 char* CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFollow(char* arg0, char* arg1)
+bool CombatPathingRequestGeneric_SetupSearch_CombatPathingGoalPolicyFollow(char* self, char* apSearch)
 {
     bool result1 = CombatPathingRequest_SetupSearch();
     if (result1 != 0) {
-        char* result2 = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFollow(arg1);
+        char* result2 = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFollow(apSearch);
         if (result2 != 0) {
-            CombatPathingGoalPolicyFollow_operator_assign(result2, (arg0 + 0x168));
+            CombatPathingGoalPolicyFollow_operator_assign(result2, (self + 0x168));
         }
-        char* result5 = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(arg1);
+        char* result5 = CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(apSearch);
         if (result5 != 0) {
-            char* value6 = *reinterpret_cast<char**>((arg0 + 0x1D0));
+            char* value6 = *reinterpret_cast<char**>((self + 0x1D0));
             *reinterpret_cast<char**>(result5) = value6;
-            char* value7 = *reinterpret_cast<char**>((arg0 + 0x1D8));
+            char* value7 = *reinterpret_cast<char**>((self + 0x1D8));
             *reinterpret_cast<char**>((result5 + 0x8)) = value7;
-            char* value8 = *reinterpret_cast<char**>((arg0 + 0x1E0));
+            char* value8 = *reinterpret_cast<char**>((self + 0x1E0));
             *reinterpret_cast<char**>((result5 + 0x10)) = value8;
         }
     }

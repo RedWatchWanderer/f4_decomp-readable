@@ -8,17 +8,18 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "havok_base.h"
+#include "fields/hkPseudoRandomGenerator.h"
 
 // @f4 0x141891cc0
 namespace ns_hkPseudoRandomGenerator_getRandReal01 {
 extern float real_2f800000;
 
-float hkPseudoRandomGenerator_getRandReal01(int64_t argument1)
+float hkPseudoRandomGenerator_getRandReal01(int64_t self)
 {
   uint32_t value1;
 
-  value1 = *(int *)(argument1 + 4) * 0x19660d + 0x3c6ef35f;
-  *(uint32_t *)(argument1 + 4) = value1;
+  value1 = *(int *)&((fields::hkPseudoRandomGenerator *)self)->m_current * 0x19660d + 0x3c6ef35f;
+  ((fields::hkPseudoRandomGenerator *)self)->m_current = value1;
   return (float)value1 * real_2f800000;
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandReal01

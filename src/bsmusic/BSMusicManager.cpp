@@ -1090,10 +1090,10 @@ struct vc0 {
 };
 
 
-void BSIMusicType_Finish(__int64 a0)
+void BSIMusicType_Finish(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s3();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s3();
     return;
 }
 }   // namespace ns_BSIMusicType_Finish

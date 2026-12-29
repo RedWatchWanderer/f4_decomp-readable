@@ -97,10 +97,10 @@ extern "C" {
     void BSSystemFileStreamer_Streamer_RegisterPath(void* param_rcx, void* param_rdx, void* param_r8);
 }
 
-void BSSystemFileStreamer_GetIDForPath_BSFixedString(void* param_rcx, void* param_rdx) {
-    void* result_rax = BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance(param_rcx);
-    void* arg_r8 = param_rdx;
-    void* arg_rdx = param_rcx;
+void BSSystemFileStreamer_GetIDForPath_BSFixedString(void* arID, void* arPath) {
+    void* result_rax = BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance(arID);
+    void* arg_r8 = arPath;
+    void* arg_rdx = arID;
     void* arg_rcx = result_rax;
 
     BSSystemFileStreamer_Streamer_RegisterPath(arg_rcx, arg_rdx, arg_r8);
@@ -366,11 +366,11 @@ extern "C" bool BSSystemFileStreamer_Streamer_ReadAtAsync(void* streamer, const 
 
 struct Streamer { uint8_t pad[0x275]; volatile uint8_t flag; };
 
-int32_t ReadAtAsync(const void* file, const uint64_t& id, void* buffer, uint64_t size, uint64_t a5, uint64_t a6) {
+int32_t ReadAtAsync(const void* file, const uint64_t& id, void* buffer, uint64_t size, uint64_t aOffset, uint64_t arParams) {
     Streamer* s = (Streamer*)BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
     int32_t result = 6;
     if (s->flag) {
-        if (BSSystemFileStreamer_Streamer_ReadAtAsync(s, file, id, buffer, size, a5, a6)) result = 0;
+        if (BSSystemFileStreamer_Streamer_ReadAtAsync(s, file, id, buffer, size, aOffset, arParams)) result = 0;
     }
     return result;
 }
@@ -526,18 +526,18 @@ void WaitInactive(unsigned int aWaitTimeMS)
 namespace ns_BSSystemFileStreamer_QueryHitMissStats {
 uint64_t BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
 
-uint64_t BSSystemFileStreamer_QueryHitMissStats(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSSystemFileStreamer_QueryHitMissStats(uint64_t aHit, uint64_t aMiss, uint64_t aPinHit, uint64_t aPinMiss)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1a8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b0);
-    *reinterpret_cast<uint64_t*>(arg1) = (value2 - value3);
+    *reinterpret_cast<uint64_t*>(aHit) = (value2 - value3);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b0);
-    *reinterpret_cast<uint64_t*>(arg2) = value5;
+    *reinterpret_cast<uint64_t*>(aMiss) = value5;
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b8);
-    *reinterpret_cast<uint64_t*>(arg3) = value7;
+    *reinterpret_cast<uint64_t*>(aPinHit) = value7;
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1c0);
-    *reinterpret_cast<uint64_t*>(arg4) = value9;
+    *reinterpret_cast<uint64_t*>(aPinMiss) = value9;
     return value9;
 }
 }   // namespace ns_BSSystemFileStreamer_QueryHitMissStats
@@ -730,17 +730,17 @@ struct Cls {
     uint8_t unk1c;
 };
 
-extern "C" Cls* BSSystemFileStreamer_AsyncParams_Reset(Cls* self, uint32_t a2, uint8_t a3)
+extern "C" Cls* BSSystemFileStreamer_AsyncParams_Reset(Cls* self, uint32_t aPriority, uint8_t abCache)
 {
     void* p = self->unk00;
     if (p != nullptr) {
         ResetEvent(*reinterpret_cast<void**>(p));
     }
-    self->unk14 = a2;
+    self->unk14 = aPriority;
     self->unk08 = 0;
     self->unk18 = 0;
     self->unk10 = 0;
-    self->unk1c = a3;
+    self->unk1c = abCache;
     return self;
 }
 }   // namespace ns_BSSystemFileStreamer_AsyncParams_Reset
@@ -2961,14 +2961,14 @@ struct BSFixedString {
     void* unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(BSFixedString* self, void* a2, const void* a3, uint32_t* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(BSFixedString* self, void* apNext, const void* aKey, uint32_t* aValue)
 {
     if (self == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(self, a3);
-    uint32_t value = *a4;
-    self->unk10 = a2;
+    BSFixedString_ctor_2(self, aKey);
+    uint32_t value = *aValue;
+    self->unk10 = apNext;
     self->unk08 = value;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_uint
@@ -4104,8 +4104,8 @@ unsigned __int64 BSSystemFile_DoReadAt(Object*, unsigned __int64, unsigned __int
 
 void BSSystemFile_ReadAt(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	unsigned __int64 r0 = BSSystemFile_DoReadAt(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 doReadAt = BSSystemFile_DoReadAt(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
+	unsigned __int64 v0 = doReadAt;
 	apThis->u0 = apThis->u0 & 0x80000000;
 	apThis->u0 = apThis->u0 | (unsigned int)v0;
 }
@@ -4301,7 +4301,7 @@ namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest {
 extern unsigned char imp_SetEvent[];
 __int64 BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(__int64, __int64);
 
-__int64 BSSystemFileStreamer_Streamer_ReleaseRequest(__int64 a0, __int64 a1)
+__int64 BSSystemFileStreamer_Streamer_ReleaseRequest(__int64 self, __int64 apReq)
 {
 
     __int64 v1005;
@@ -4312,10 +4312,10 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(__int64 a0, __int64 a1)
     unsigned int v1023;
     __int64 v1024;
     __int64 v1004;
-    auto t1 = *(__int64*)((char*)((__int64)(a0)) + 472);
+    auto t1 = *(__int64*)((char*)((__int64)(self)) + 472);
     v1004 = (__int64)(t1);
-    v1005 = (__int64)((__int64)(a1));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
+    v1005 = (__int64)((__int64)(apReq));
+    v1006 = (__int64)(*(__int64*)((char*)((__int64)(apReq))));
     __int64 v1007;
     v1007 = (__int64)(*(__int64*)((char*)(v1006) + 112));
     {
@@ -6521,15 +6521,15 @@ namespace ns_BSSystemFileStreamer_Streamer_UpdateFileVersion {
 extern void BSReadWriteLock_LockForRead(uint64_t);
 extern void BSReadWriteLock_UnlockRead(uint64_t);
 
-void BSSystemFileStreamer_Streamer_UpdateFileVersion(int64_t argument1,uint32_t *argument2)
+void BSSystemFileStreamer_Streamer_UpdateFileVersion(int64_t self,uint32_t *arFileID)
 {
   int64_t value1;
   int64_t *value2;
 
-  if (*argument2 != 0xffffffff) {
-    value1 = argument1 + 0x50;
+  if (*arFileID != 0xffffffff) {
+    value1 = self + 0x50;
     BSReadWriteLock_LockForRead((uint64_t)(value1));
-    value2 = (int64_t *)(*(int64_t *)(argument1 + 0x38) + (uint64_t)*argument2 * 8);
+    value2 = (int64_t *)(*(int64_t *)(self + 0x38) + (uint64_t)*arFileID * 8);
 _InterlockedIncrement64((__int64 *)(value2));
     if (value1 != 0) {
       BSReadWriteLock_UnlockRead((uint64_t)(value1));

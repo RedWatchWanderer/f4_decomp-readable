@@ -26,8 +26,8 @@ void NiPSysVolumeEmitter_CopyMembers();
 void NiPSysSphereEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPSysVolumeEmitter_CopyMembers();
-	unsigned int v0 = apThis->u78;
-	apArg1->u78 = v0;
+	unsigned int u782 = apThis->u78;
+	apArg1->u78 = u782;
 }
 }   // namespace ns_NiPSysSphereEmitter_CopyMembers
 

@@ -33,6 +33,7 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "shared/BSPointerHandleManagerInterface.h"
+#include "fields/BSExtraData.h"
 
 // @f4 0x14007fc10
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
@@ -406,17 +407,17 @@ namespace ns_BaseExtraList_RemoveExtra_BSExtraData {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 uint64_t BaseExtraList_UnlinkExtra(uint64_t, uint64_t);
 
-void BaseExtraList_RemoveExtra_BSExtraData(uint64_t argument1,int64_t argument2,char argument3)
+void BaseExtraList_RemoveExtra_BSExtraData(uint64_t self,int64_t apExtra,char abDelete)
 
 {
 
   uint64_t *value1;
 
-  if (((argument2 != 0) &&
+  if (((apExtra != 0) &&
 
-      (value1 = (uint64_t *)BaseExtraList_UnlinkExtra((uint64_t)(argument1),(uint64_t)(*(uint8_t *)(argument2 + 0x12))),
+      (value1 = (uint64_t *)BaseExtraList_UnlinkExtra((uint64_t)(self),(uint64_t)(((fields::BSExtraData *)apExtra)->cEtype)),
 
-      value1 != (uint64_t *)0x0)) && (argument3 != '\0')) {
+      value1 != (uint64_t *)0x0)) && (abDelete != '\0')) {
 
     (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(1));
 
@@ -725,7 +726,7 @@ void ClearEmbeddedList(Record* record)
 
 // @f4 0x1400807b0
 namespace ns_ExtraDataList_IsCopyableExtra {
-uint8_t ExtraDataList_IsCopyableExtra(int64_t argument1)
+uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 
 {
 
@@ -733,9 +734,9 @@ uint8_t ExtraDataList_IsCopyableExtra(int64_t argument1)
 
   value1 = 1;
 
-  if (argument1 != 0) {
+  if (apExtra != 0) {
 
-    switch(*(uint8_t *)(argument1 + 0x12)) {
+    switch(((fields::BSExtraData *)apExtra)->cEtype) {
 
     case 1:
 
@@ -2325,9 +2326,9 @@ void ExtraDataList_SetRagDollDataFromCopy(void* aList, void* apRagData)
 namespace ns_ExtraDataList_GetPackageExtraDoneOnce {
 uint64_t ExtraDataList_GetExtraData(uint64_t, uint8_t);
 
-uint64_t ExtraDataList_GetPackageExtraDoneOnce(uint64_t arg1)
+uint64_t ExtraDataList_GetPackageExtraDoneOnce(uint64_t self)
 {
-    const uint64_t callResult1 = ExtraDataList_GetExtraData(arg1, 0x19);
+    const uint64_t callResult1 = ExtraDataList_GetExtraData(self, 0x19);
     if (!(callResult1 == 0)) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x2a);
         return static_cast<uint64_t>(static_cast<uint32_t>(value2));
@@ -6730,7 +6731,7 @@ namespace ns_ExtraDataList_GetIsLinkedTo {
 uint64_t ExtraDataList_GetExtraData(uint64_t, uint8_t);
 uint64_t BSTArray_ForEach_lambda_348cf5da(uint64_t, uint64_t);
 
-uint32_t ExtraDataList_GetIsLinkedTo(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t ExtraDataList_GetIsLinkedTo(uint64_t self, uint64_t apRef, uint64_t appByKeyword)
 {
     uint8_t localState1;
     struct LocalHelperState2 {
@@ -6747,14 +6748,14 @@ uint32_t ExtraDataList_GetIsLinkedTo(uint64_t arg1, uint64_t arg2, uint64_t arg3
     LocalHelperState3 localState3;
     uint8_t localState4;
     localState4 = 0;
-    const uint64_t callResult1 = ExtraDataList_GetExtraData(arg1, 0x50);
+    const uint64_t callResult1 = ExtraDataList_GetExtraData(self, 0x50);
     if (callResult1 == 0) {
         const uint8_t value3 = localState4;
         return static_cast<uint32_t>(value3);
     }
-    localState2.value2 = arg2;
+    localState2.value2 = apRef;
     localState2.value1 = reinterpret_cast<uintptr_t>(&localState4);
-    localState2.value3 = arg3;
+    localState2.value3 = appByKeyword;
     localState3.value1 = reinterpret_cast<uintptr_t>(&localState2);
     localState1 = 1;
     localState3.value3 = reinterpret_cast<uintptr_t>(&localState1);
@@ -7244,9 +7245,9 @@ extern "C" {
     void* ExtraDataList_GetExtraData(void* a1, uint8_t type);
 }
 
-void* ExtraDataList_GetActivateParentList(void* a1)
+void* ExtraDataList_GetActivateParentList(void* self)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0x52);
+    void* p = ExtraDataList_GetExtraData(self, 0x52);
     if (p) return (char*)p + 0x20;
     return 0;
 }
@@ -7815,9 +7816,9 @@ extern "C" {
     void* ExtraDataList_GetExtraData(void* a1, uint8_t type);
 }
 
-uint32_t ExtraDataList_GetLevCreaModifier(void* a1)
+uint32_t ExtraDataList_GetLevCreaModifier(void* self)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0x1e);
+    void* p = ExtraDataList_GetExtraData(self, 0x1e);
     if (p) return *(uint32_t*)((char*)p + 0x18);
     return 4;
 }
@@ -8849,7 +8850,7 @@ public:
     BSExtraData * GetExtraData(unsigned char) const;
 };
 
-uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,int *a2)
+uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,int *ahRef)
 {
     uint8_t *v1;
     int *v2;
@@ -8861,7 +8862,7 @@ uint8_t ExtraDataList_GetRoomIsLinked(uint8_t *self,int *a2)
     v2 = (int *)(*(int64_t *)(v1 + 0x18) + 0x10);
     if (v2 != (int *)0x0) {
         do {
-            if (*v2 == *a2) break;
+            if (*v2 == *ahRef) break;
             v2 = *(int **)(v2 + 2);
         } while (v2 != (int *)0x0);
     }
@@ -13132,7 +13133,7 @@ uint64_t ExtraDataList_ForEachAliasInExtraInstanceArray(uint64_t, uint64_t);
 
 extern unsigned char VoiceTypeFinder_vftable[];
 
-uint64_t ExtraDataList_GetForcedVoiceType(uint64_t arg1)
+uint64_t ExtraDataList_GetForcedVoiceType(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -13141,9 +13142,9 @@ uint64_t ExtraDataList_GetForcedVoiceType(uint64_t arg1)
     LocalHelperState1 localState1;
     localState1.value2 = 0;
     localState1.value1 = reinterpret_cast<uintptr_t>(VoiceTypeFinder_vftable);
-    ExtraDataList_ForEachAliasInExtraInstanceArray(arg1, reinterpret_cast<uintptr_t>(&localState1));
-    const uint64_t value4 = localState1.value2;
-    return value4;
+    ExtraDataList_ForEachAliasInExtraInstanceArray(self, reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t value22 = localState1.value2;
+    return value22;
 }
 }   // namespace ns_ExtraDataList_GetForcedVoiceType
 
@@ -13328,9 +13329,9 @@ void ExtraDataList::SetEnchantmentData(EnchantmentItem* apEnchantment, unsigned 
 // @f4 0x140098fd0
 namespace ns_ExtraDataList_GetEnchantment {
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
-void* ExtraDataList_GetEnchantment(void* a1)
+void* ExtraDataList_GetEnchantment(void* self)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0x9b);
+    void* p = ExtraDataList_GetExtraData(self, 0x9b);
     if (p) return *(void**)((char*)p + 0x20);
     return 0;
 }
@@ -13339,9 +13340,9 @@ void* ExtraDataList_GetEnchantment(void* a1)
 // @f4 0x140099000
 namespace ns_ExtraDataList_GetBaseCharge {
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
-uint32_t ExtraDataList_GetBaseCharge(void* a1)
+uint32_t ExtraDataList_GetBaseCharge(void* self)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0x9b);
+    void* p = ExtraDataList_GetExtraData(self, 0x9b);
     if (p) return *(uint16_t*)((char*)p + 0x18);
     return 0;
 }
@@ -13350,9 +13351,9 @@ uint32_t ExtraDataList_GetBaseCharge(void* a1)
 // @f4 0x140099030
 namespace ns_ExtraDataList_GetRemoveEnchantmentOnUnequip {
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
-uint32_t ExtraDataList_GetRemoveEnchantmentOnUnequip(void* a1)
+uint32_t ExtraDataList_GetRemoveEnchantmentOnUnequip(void* self)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0x9b);
+    void* p = ExtraDataList_GetExtraData(self, 0x9b);
     if (p) return *(uint8_t*)((char*)p + 0x1a);
     return 0;
 }
@@ -13799,9 +13800,9 @@ bool ExtraDataList_GetPowerArmorHandle(void* self, int* out)
 // @f4 0x140099bd0
 namespace ns_ExtraDataList_SetPowerArmorCollisionGroup {
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
-void ExtraDataList_SetPowerArmorCollisionGroup(void* a1, uint32_t v)
+void ExtraDataList_SetPowerArmorCollisionGroup(void* self, uint32_t v)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0xbb);
+    void* p = ExtraDataList_GetExtraData(self, 0xbb);
     if (p) *(uint32_t*)((char*)p + 0x1c) = v;
 }
 }   // namespace ns_ExtraDataList_SetPowerArmorCollisionGroup
@@ -13809,9 +13810,9 @@ void ExtraDataList_SetPowerArmorCollisionGroup(void* a1, uint32_t v)
 // @f4 0x140099c00
 namespace ns_ExtraDataList_GetPowerArmorCollisionGroup {
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
-bool ExtraDataList_GetPowerArmorCollisionGroup(void* a1, uint32_t* out)
+bool ExtraDataList_GetPowerArmorCollisionGroup(void* self, uint32_t* out)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0xbb);
+    void* p = ExtraDataList_GetExtraData(self, 0xbb);
     if (p) { *out = *(uint32_t*)((char*)p + 0x1c); return true; }
     return false;
 }
@@ -13820,9 +13821,9 @@ bool ExtraDataList_GetPowerArmorCollisionGroup(void* a1, uint32_t* out)
 // @f4 0x140099c30
 namespace ns_ExtraDataList_SetPowerArmorRace {
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
-void ExtraDataList_SetPowerArmorRace(void* a1, void* v)
+void ExtraDataList_SetPowerArmorRace(void* self, void* v)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0xbb);
+    void* p = ExtraDataList_GetExtraData(self, 0xbb);
     if (p) *(void**)((char*)p + 0x20) = v;
 }
 }   // namespace ns_ExtraDataList_SetPowerArmorRace

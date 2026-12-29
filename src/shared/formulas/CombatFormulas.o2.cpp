@@ -207,10 +207,10 @@ namespace ns_CombatFormulas_CalcWeaponDamagePerSecond {
 extern "C" float HitData_PredictBaseDamage(void* self, void* arg);
 extern "C" float CombatFormulas_CalcWeaponAttacksPerSecond(void* self, void* arg);
 
-extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* self, void* arg, void* arg2)
+extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* self, void* arg, void* arWeapon)
 {
     float scale = HitData_PredictBaseDamage(self, arg);
-    float value = CombatFormulas_CalcWeaponAttacksPerSecond(self, arg2);
+    float value = CombatFormulas_CalcWeaponAttacksPerSecond(self, arWeapon);
     return value * scale;
 }
 }   // namespace ns_CombatFormulas_CalcWeaponDamagePerSecond
@@ -650,13 +650,13 @@ uint64_t CombatFormulas_CalcStagger(uint32_t, uint64_t, uint32_t, uint64_t);
 
 extern float fCombatExplosionStaggerPowerThreshold_uValue_str;
 
-uint64_t CombatFormulas_CalcExplosionStagger(uint64_t arg1, uint64_t arg2, float arg3, uint64_t arg4)
+uint64_t CombatFormulas_CalcExplosionStagger(uint64_t apTarget, uint64_t apExplosion, float afPower, uint64_t arg4)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x140);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apExplosion + 0x140);
     if (!(value1 == 0)) {
         const float value2 = fCombatExplosionStaggerPowerThreshold_uValue_str;
-        if (!(!(arg3 > value2))) {
-            return CombatFormulas_CalcStagger(0, arg1, value1, arg4);
+        if (!(!(afPower > value2))) {
+            return CombatFormulas_CalcStagger(0, apTarget, value1, arg4);
         }
         return static_cast<uint64_t>(0);
     }
@@ -2739,27 +2739,27 @@ uint32_t CombatFormulas_lambda_c6672402_operator_call(Accumulator* self, ArgObje
 namespace ns_CombatFormulas_lambda_3309ef2b_operator_call {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
-uint8_t CombatFormulas_lambda_3309ef2b_operator_call(uint64_t argument1,int64_t argument2)
+uint8_t CombatFormulas_lambda_3309ef2b_operator_call(uint64_t self,int64_t apInfo)
 
 {
 
-  int64_t value1;
+  int64_t instance;
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  if (*(int64_t *)(value1 + 0x1f8) != argument2) {
+  if (*(int64_t *)(instance + 0x1f8) != apInfo) {
 
-    value1 = BSTSingletonImplicit_ActorValue_QInstance();
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-    if (*(int64_t *)(value1 + 0x118) != argument2) {
+    if (*(int64_t *)(instance + 0x118) != apInfo) {
 
-      value1 = BSTSingletonImplicit_ActorValue_QInstance();
+      instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-      if (*(int64_t *)(value1 + 0x328) != argument2) {
+      if (*(int64_t *)(instance + 0x328) != apInfo) {
 
-        value1 = BSTSingletonImplicit_ActorValue_QInstance();
+        instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-        if (*(int64_t *)(value1 + 0x330) != argument2) {
+        if (*(int64_t *)(instance + 0x330) != apInfo) {
 
           return 0;
 
@@ -2780,27 +2780,27 @@ uint8_t CombatFormulas_lambda_3309ef2b_operator_call(uint64_t argument1,int64_t 
 namespace ns_CombatFormulas_lambda_3309ef2b_helper_func_cdecl {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
-uint8_t CombatFormulas_lambda_3309ef2b_helper_func_cdecl(int64_t argument1)
+uint8_t CombatFormulas_lambda_3309ef2b_helper_func_cdecl(int64_t apInfo)
 
 {
 
-  int64_t value1;
+  int64_t instance;
 
-  value1 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  if (*(int64_t *)(value1 + 0x1f8) != argument1) {
+  if (*(int64_t *)(instance + 0x1f8) != apInfo) {
 
-    value1 = BSTSingletonImplicit_ActorValue_QInstance();
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-    if (*(int64_t *)(value1 + 0x118) != argument1) {
+    if (*(int64_t *)(instance + 0x118) != apInfo) {
 
-      value1 = BSTSingletonImplicit_ActorValue_QInstance();
+      instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-      if (*(int64_t *)(value1 + 0x328) != argument1) {
+      if (*(int64_t *)(instance + 0x328) != apInfo) {
 
-        value1 = BSTSingletonImplicit_ActorValue_QInstance();
+        instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-        if (*(int64_t *)(value1 + 0x330) != argument1) {
+        if (*(int64_t *)(instance + 0x330) != apInfo) {
 
           return 0;
 
@@ -2821,22 +2821,22 @@ uint8_t CombatFormulas_lambda_3309ef2b_helper_func_cdecl(int64_t argument1)
 namespace ns_CombatFormulas_lambda_ccbd8470_operator_call {
 typedef float (*MemberCallback_27)(uint64_t, uint64_t);
 
-uint64_t CombatFormulas_lambda_ccbd8470_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t CombatFormulas_lambda_ccbd8470_operator_call(uint64_t self, uint64_t arBodyPart)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2 + 0x100);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arBodyPart + 0x100);
     if (!(value61 == 0)) {
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(value61 != value211)) {
-            const uint64_t value271 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value271 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value271 + 0x58);
             const float callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value311 + 0x8))((value271 + 0x58), value61);
             if (!(callResult391 > _mm_cvtss_f32(_mm_setzero_ps()))) {
-                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self);
                 *reinterpret_cast<uint8_t*>(value501) = 1;
             }
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value611 = *reinterpret_cast<const uint8_t*>(value561);
     return static_cast<uint8_t>(value611 == static_cast<uint8_t>(0));
 }
@@ -3012,14 +3012,14 @@ namespace ns_CombatFormulas_lambda_057807cb_operator_call {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 uint64_t Actor_IsCrippled(uint64_t, uint64_t);
 
-uint8_t CombatFormulas_lambda_057807cb_operator_call(uint64_t *argument1,int64_t argument2)
+uint8_t CombatFormulas_lambda_057807cb_operator_call(uint64_t *self,int64_t arBodyPart)
 
 {
   int64_t value1;
-  char value2;
+  char crippled;
   int64_t value3;
 
-  value1 = *(int64_t *)(argument2 + 0x100);
+  value1 = *(int64_t *)(arBodyPart + 0x100);
   if (value1 != 0) {
     value3 = BSTSingletonImplicit_ActorValue_QInstance();
     if ((((*(int64_t *)(value3 + 0x1f8) != value1) &&
@@ -3028,9 +3028,9 @@ uint8_t CombatFormulas_lambda_057807cb_operator_call(uint64_t *argument1,int64_t
        (value3 = BSTSingletonImplicit_ActorValue_QInstance(), *(int64_t *)(value3 + 0x330) != value1)) {
       return static_cast<uint8_t>(1);
     }
-    value2 = (char)(Actor_IsCrippled((uint64_t)(argument1[1]),(uint64_t)(value1)));
-    if (value2 != '\0') {
-      *(int *)*argument1 = *(int *)*argument1 + 1;
+    crippled = (char)(Actor_IsCrippled((uint64_t)(self[1]),(uint64_t)(value1)));
+    if (crippled != '\0') {
+      *(int *)*self = *(int *)*self + 1;
     }
   }
   return static_cast<uint8_t>(1);
@@ -3294,7 +3294,7 @@ namespace ns_GetCount_lambda_3309ef2b {
 uint64_t Actor_GetBodyPartData(uint64_t);
 uint64_t BGSBodyPartData_ForEachPart_lambda_057807cb(uint64_t, uint64_t);
 
-uint32_t GetCount_lambda_3309ef2b(uint64_t arg1, uint64_t arg2)
+uint32_t GetCount_lambda_3309ef2b(uint64_t arFunc, uint64_t arActor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -3304,14 +3304,14 @@ uint32_t GetCount_lambda_3309ef2b(uint64_t arg1, uint64_t arg2)
     LocalHelperState1 localState1;
     uint32_t localState2;
     localState2 = 0;
-    const uint64_t callResult1 = Actor_GetBodyPartData(arg2);
+    const uint64_t callResult1 = Actor_GetBodyPartData(arActor);
     if (callResult1 == 0) {
         const uint32_t value3 = localState2;
         return value3;
     }
-    localState1.value2 = arg2;
+    localState1.value2 = arActor;
     localState1.value1 = reinterpret_cast<uintptr_t>(&localState2);
-    localState1.value3 = arg1;
+    localState1.value3 = arFunc;
     BGSBodyPartData_ForEachPart_lambda_057807cb(callResult1, reinterpret_cast<uintptr_t>(&localState1));
     const uint32_t value7 = localState2;
     return value7;
@@ -3323,7 +3323,7 @@ namespace ns_GetCount_lambda_5e3d6897 {
 uint64_t Actor_GetBodyPartData(uint64_t);
 uint64_t Actor_IsCrippled(uint64_t, uint64_t);
 
-int GetCount_lambda_5e3d6897(int64_t *arg1,uint64_t arg2)
+int GetCount_lambda_5e3d6897(int64_t *arFunc,uint64_t arActor)
 {
   int64_t value1;
   uint64_t value2;
@@ -3332,13 +3332,13 @@ int GetCount_lambda_5e3d6897(int64_t *arg1,uint64_t arg2)
   int value5;
 
   value5 = 0;
-  value1 = Actor_GetBodyPartData((uint64_t)(arg2));
+  value1 = Actor_GetBodyPartData((uint64_t)(arActor));
   if (value1 != 0) {
     value4 = 0x1a;
     value3 = (int64_t *)(value1 + 0x58);
     do {
       if ((((*value3 != 0) && (value1 = *(int64_t *)(*value3 + 0x100), value1 != 0)) &&
-          (value1 == *arg1)) && (value2 = Actor_IsCrippled((uint64_t)(arg2), (uint64_t)(value1)), (char)value2 != 0)) {
+          (value1 == *arFunc)) && (value2 = Actor_IsCrippled((uint64_t)(arActor), (uint64_t)(value1)), (char)value2 != 0)) {
         value5 = value5 + 1;
       }
       value3 = value3 + 1;
@@ -3381,16 +3381,16 @@ struct Self
 
 // Picks the value and divides it by the matching scale.
 // src: reasoned name
-float TESObjectWEAP_GetFireTime(Self* self, Some* a2)
+float TESObjectWEAP_GetFireTime(Self* self, Some* apData)
 {
     float v = TESObjectWEAP_fDefaultFireSeconds;
 
-    if (a2 != NULL && a2->m_p98 != NULL)
-        v = a2->m_p98->m_f8;
+    if (apData != NULL && apData->m_p98 != NULL)
+        v = apData->m_p98->m_f8;
     else if (self->m_p230 != NULL)
         v = self->m_p230->m_f8;
 
-    float d = (a2 != NULL) ? a2->m_fC8 : self->m_f260;
+    float d = (apData != NULL) ? apData->m_fC8 : self->m_f260;
     return v / d;
 }
 }   // namespace ns_TESObjectWEAP_GetFireTime
@@ -3616,9 +3616,9 @@ uint8_t BGSBodyPart_GetToHitChance(void* object)
 
 // @f4 0x140663510
 namespace ns_ActorState_IsCrouching {
-bool ActorState_IsCrouching(uint64_t arg1)
+bool ActorState_IsCrouching(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xc);
     return (((value1 >> 11) & 7) - 1) <= 3;
 }
 }   // namespace ns_ActorState_IsCrouching

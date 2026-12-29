@@ -408,17 +408,17 @@ int Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAl
     uint32_t iSize = arArray->base.size;
     int result = -1;
     uint32_t v4 = 0;
-    __int64 v5 = 0;
+    __int64 index = 0;
 
     if (iSize != 0) {
-        v5 = 0;
+        index = 0;
         do {
             if (result != -1)
                 break;
-            if (*(void**)((char*)arArray->allocator.data + v5) == arValue->pPtr)
+            if (*(void**)((char*)arArray->allocator.data + index) == arValue->pPtr)
                 result = v4;
             ++v4;
-            v5 += 8;
+            index += 8;
         } while (v4 < iSize);
     }
     return result;
@@ -2013,17 +2013,17 @@ void BSThread_dtor(Object*);
 
 void DynamicNavmesh_BuildThread_dtor(Object* apThis)
 {
-	Type1_a8* v0 = apThis->pa8;
-	if (v0)
+	Type1_a8* pa82 = apThis->pa8;
+	if (pa82)
 	{
-	if (!_InterlockedDecrement(&v0->u0))
+	if (!_InterlockedDecrement(&pa82->u0))
 	{
-	DynamicNavmesh_BuildTask_dtor(v0);
+	DynamicNavmesh_BuildTask_dtor(pa82);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate(pa82, false);
 	}
 	}
 	CloseHandle((void*)apThis->ua0);

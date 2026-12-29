@@ -1318,14 +1318,14 @@ extern "C" void BSTArray_Add_ExtraDataList(__int64, __int64, __int64, int);
 extern "C" __int64 MemoryManager_Allocate(__int64, int, int, int);
 extern "C" void MemoryManager_UpdateInitState(__int64, __int64);
 
-int BGSInventoryList_lambda_3e19872c_operator_call(__int64 a0, __int64 a1)
+int BGSInventoryList_lambda_3e19872c_operator_call(__int64 self, __int64 apObject)
 {
     int ret_p2;
     __int64 v1007;
     __int64 v1008;
     __int64 v1009;
     unsigned int v1010;
-    __int64 v1015;
+    __int64 formComponent;
     __int64 v1024;
     unsigned int v1025;
     unsigned int v1026;
@@ -1335,7 +1335,7 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 a0, __int64 a1)
     __int64 v1043;
     unsigned int v1044;
     unsigned int v1045;
-    __int64 v1050;
+    __int64 allocate;
     __int64 v1059;
     __int64 v1064;
     __int64 v1073;
@@ -1358,7 +1358,7 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 a0, __int64 a1)
     __int64 v1148;
     unsigned int v1149;
     unsigned int v1150;
-    __int64 v1155;
+    __int64 allocate2;
     __int64 v1164;
     __int64 v1169;
     __int64 v1178;
@@ -1372,14 +1372,14 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 a0, __int64 a1)
     unsigned int v1200;
     unsigned int v1204;
     unsigned int v1209;
-    v1007 = (__int64)((__int64)(a1));
-    v1008 = (__int64)((__int64)(a0));
-    if ((__int64)(a1) != (__int64)0) {
+    v1007 = (__int64)((__int64)(apObject));
+    v1008 = (__int64)((__int64)(self));
+    if ((__int64)(apObject) != (__int64)0) {
         v1009 = (__int64)(*(__int64*)((char*)(v1007) + 8));
         v1010 = (unsigned int)((int)1414152783);
-        v1015 = (__int64)TESForm_GetFormComponent_2((__int64)(v1009), (int)((int)(v1010)));
-        if (v1015 != (__int64)0) {
-            if ((int)*(int*)((char*)(v1015) + 24) != (int)0) {
+        formComponent = (__int64)TESForm_GetFormComponent_2((__int64)(v1009), (int)((int)(v1010)));
+        if (formComponent != (__int64)0) {
+            if ((int)*(int*)((char*)(formComponent) + 24) != (int)0) {
                 v1024 = (unsigned int)((unsigned int)0);
                 v1025 = (unsigned int)((unsigned int)(v1024));
                 if ((int)*(int*)((char*)(v1007)) <= (int)((unsigned int)(v1024))) goto LCopy;
@@ -1394,9 +1394,9 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 a0, __int64 a1)
                     v1043 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
                     v1044 = (unsigned int)((unsigned int)0);
                     v1045 = (unsigned int)(v1042 + (unsigned int)40);
-                    v1050 = (__int64)MemoryManager_Allocate((__int64)(v1043), (int)((int)(v1045)), (int)((int)(v1044)), (int)((int)(v1042)));
-                    if (v1050 != (__int64)0) {
-                        v1059 = (__int64)(v1050);
+                    allocate = (__int64)MemoryManager_Allocate((__int64)(v1043), (int)((int)(v1045)), (int)((int)(v1044)), (int)((int)(v1042)));
+                    if (allocate != (__int64)0) {
+                        v1059 = (__int64)(allocate);
                         v1064 = (__int64)ExtraDataList_ctor((__int64)(v1059));
                         v1073 = (__int64)(v1064);
                     } else {
@@ -1437,9 +1437,9 @@ int BGSInventoryList_lambda_3e19872c_operator_call(__int64 a0, __int64 a1)
             v1148 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
             v1149 = (unsigned int)((unsigned int)0);
             v1150 = (int)(v1147 + (unsigned int)40);
-            v1155 = (__int64)MemoryManager_Allocate((__int64)(v1148), (int)((int)(v1150)), (int)((int)(v1149)), (int)((int)(v1147)));
-            if (v1155 != (__int64)0) {
-                v1164 = (__int64)(v1155);
+            allocate2 = (__int64)MemoryManager_Allocate((__int64)(v1148), (int)((int)(v1150)), (int)((int)(v1149)), (int)((int)(v1147)));
+            if (allocate2 != (__int64)0) {
+                v1164 = (__int64)(allocate2);
                 v1169 = (__int64)ExtraDataList_ctor((__int64)(v1164));
                 v1178 = (__int64)(v1169);
             } else {
@@ -2003,18 +2003,18 @@ uint64_t BGSInventoryItem_FindAndWriteStackData(uint64_t, uint64_t, uint64_t, ui
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-uint32_t BGSInventoryList_lambda_90944fee_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSInventoryList_lambda_90944fee_operator_call(uint64_t self, uint64_t arItem)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arItem);
     if (!(value3 != value2)) {
         const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         outputValue1 = value4;
-        BGSInventoryItem_FindAndWriteStackData(arg2, value6, value5, 0, reinterpret_cast<uintptr_t>(&outputValue1));
+        BGSInventoryItem_FindAndWriteStackData(arItem, value6, value5, 0, reinterpret_cast<uintptr_t>(&outputValue1));
         return 0;
     }
     return 1;
@@ -2027,7 +2027,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint64_t ExtraDataList_GetOriginalReference(uint64_t, uint64_t);
 void BGSInventoryItem_StackDataWriteFunctor_WriteData(uint64_t, uint64_t, uint64_t);
 
-uint64_t BGSInventoryList_lambda_e03788c3_operator_call(uint64_t *argument1,int64_t *argument2)
+uint64_t BGSInventoryList_lambda_e03788c3_operator_call(uint64_t *self,int64_t *arItem)
 
 {
 
@@ -2039,19 +2039,19 @@ uint64_t BGSInventoryList_lambda_e03788c3_operator_call(uint64_t *argument1,int6
 
   uint8_t auStackX_8 [8];
 
-  if ((*(int64_t *)*argument1 == 0) || (*argument2 == *(int64_t *)*argument1)) {
+  if ((*(int64_t *)*self == 0) || (*arItem == *(int64_t *)*self)) {
 
-    value2 = *argument2;
+    value2 = *arItem;
 
-    for (value1 = argument2[1]; value1 != 0; value1 = *(int64_t *)(value1 + 0x10)) {
+    for (value1 = arItem[1]; value1 != 0; value1 = *(int64_t *)(value1 + 0x10)) {
 
-      if ((*(char *)argument1[1] != '\0') ||
+      if ((*(char *)self[1] != '\0') ||
 
          (destination3 = (int *)ExtraDataList_GetOriginalReference((uint64_t)(*(uint64_t *)(value1 + 0x18)),(uint64_t)(auStackX_8)),
 
          *destination3 == BSUntypedPointerHandle_21_5_hNull)) {
 
-        BGSInventoryItem_StackDataWriteFunctor_WriteData((uint64_t)(argument1[2]),(uint64_t)(value2),(uint64_t)(value1));
+        BGSInventoryItem_StackDataWriteFunctor_WriteData((uint64_t)(self[2]),(uint64_t)(value2),(uint64_t)(value1));
 
       }
 
@@ -2226,9 +2226,9 @@ struct Elem1_8
 
 unsigned int BSTArray_Add_BSTTuple_uint_BSScrapArrayAllocator(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -5639,19 +5639,19 @@ void ExtraDataList_ClearMatchingTextData(unsigned __int64, unsigned __int64, uns
 
 void RemoveQuestAliasFunctor_WriteDataImpl(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
 {
-	Type2_10* v0 = apThis->p10;
-	ExtraDataList_RemoveAliasFromExtraInstanceArray(apArg2->u18, v0);
-	Type2_10* v1 = apThis->p10;
-	if (((unsigned char)(v1->u1c >> 0x11) & 1))
+	Type2_10* p102 = apThis->p10;
+	ExtraDataList_RemoveAliasFromExtraInstanceArray(apArg2->u18, p102);
+	Type2_10* p103 = apThis->p10;
+	if (((unsigned char)(p103->u1c >> 0x11) & 1))
 	{
-	unsigned int v2 = v1->u1c >> 0x11;
-	unsigned __int64 r1 = BGSRefAlias_QDisplayName(v1);
-	if (r1)
+	unsigned int v2 = p103->u1c >> 0x11;
+	unsigned __int64 displayName = BGSRefAlias_QDisplayName(p103);
+	if (displayName)
 	{
-	unsigned __int64 v3 = r1;
-	unsigned __int64 r2 = BGSRefAlias_QDisplayName(v1);
-	unsigned __int64 v4 = r2;
-	ExtraDataList_ClearMatchingTextData(apArg2->u18, r2, v1->u10, auiArg1);
+	unsigned __int64 v3 = displayName;
+	unsigned __int64 displayName2 = BGSRefAlias_QDisplayName(p103);
+	unsigned __int64 v4 = displayName2;
+	ExtraDataList_ClearMatchingTextData(apArg2->u18, displayName2, p103->u10, auiArg1);
 	}
 	}
 }

@@ -253,7 +253,7 @@ namespace ns_BSScript_Struct_Reset {
 void BSScript_Variable_Cleanup(uint64_t);
 void BSScript_StructTypeInfo_ConstructInstanceVars(uint64_t, uint64_t);
 
-void BSScript_Struct_Reset(int64_t argument1)
+void BSScript_Struct_Reset(int64_t self)
 
 {
 
@@ -265,15 +265,15 @@ void BSScript_Struct_Reset(int64_t argument1)
 
   bool value4;
 
-  if (*(char *)(argument1 + 0x18) != '\0') {
+  if (*(char *)(self + 0x18) != '\0') {
 
-    value1 = *(uint32_t *)(*(int64_t *)(argument1 + 0x10) + 0x30);
+    value1 = *(uint32_t *)(*(int64_t *)(self + 0x10) + 0x30);
 
     if (value1 != 0) {
 
       value3 = (uint64_t)value1;
 
-      value2 = argument1 + 0x20;
+      value2 = self + 0x20;
 
       do {
 
@@ -287,19 +287,19 @@ void BSScript_Struct_Reset(int64_t argument1)
 
     }
 
-    *(uint8_t *)(argument1 + 0x18) = 0;
+    *(uint8_t *)(self + 0x18) = 0;
 
   }
 
-  value4 = *(int *)(*(int64_t *)(argument1 + 0x10) + 0x68) == 3;
+  value4 = *(int *)(*(int64_t *)(self + 0x10) + 0x68) == 3;
 
-  *(bool *)(argument1 + 0x19) = value4;
+  *(bool *)(self + 0x19) = value4;
 
   if (value4) {
 
-    BSScript_StructTypeInfo_ConstructInstanceVars((uint64_t)(*(int64_t *)(argument1 + 0x10)),(uint64_t)(argument1 + 0x20));
+    BSScript_StructTypeInfo_ConstructInstanceVars((uint64_t)(*(int64_t *)(self + 0x10)),(uint64_t)(self + 0x20));
 
-    *(uint8_t *)(argument1 + 0x18) = 1;
+    *(uint8_t *)(self + 0x18) = 1;
 
   }
 
@@ -312,19 +312,19 @@ void BSScript_Struct_Reset(int64_t argument1)
 namespace ns_BSScript_Struct_DestructVariables {
 uint64_t BSScript_Variable_Cleanup(uint64_t);
 
-void BSScript_Struct_DestructVariables(uint64_t arg1)
+void BSScript_Struct_DestructVariables(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
+    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     if (value61 == 0) {
         return;
     } else {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint32_t value191 = *reinterpret_cast<const uint32_t*>(value151 + 0x30);
         if (value191 == 0) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x18) = 0;
+            *reinterpret_cast<uint8_t*>(self + 0x18) = 0;
             return;
         } else {
-            uint64_t loopValue1 = arg1 + 0x20;
+            uint64_t loopValue1 = self + 0x20;
             uint64_t loopValue2 = static_cast<uint64_t>(value191);
             for (;;) {
                 BSScript_Variable_Cleanup(loopValue1);
@@ -333,7 +333,7 @@ void BSScript_Struct_DestructVariables(uint64_t arg1)
                 if (loopValue2 != 0) {
                     continue;
                 } else {
-                    *reinterpret_cast<uint8_t*>(arg1 + 0x18) = 0;
+                    *reinterpret_cast<uint8_t*>(self + 0x18) = 0;
                     return;
                 }
             }
@@ -346,17 +346,17 @@ void BSScript_Struct_DestructVariables(uint64_t arg1)
 namespace ns_BSScript_Struct_ClearCircularRefsToSelf {
 uint64_t BSScript_Variable_ClearIfRefTo(uint64_t, uint64_t);
 
-uint64_t BSScript_Struct_ClearCircularRefsToSelf(uint64_t arg1)
+uint64_t BSScript_Struct_ClearCircularRefsToSelf(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint32_t value131 = *reinterpret_cast<const uint32_t*>(value61 + 0x30);
     if (value131 == 0) {
         return value61;
     } else {
-        uint64_t loopValue1 = arg1 + 0x20;
+        uint64_t loopValue1 = self + 0x20;
         uint64_t loopValue2 = static_cast<uint64_t>(value131);
         for (;;) {
-            const uint64_t callResult421 = BSScript_Variable_ClearIfRefTo(loopValue1, arg1);
+            const uint64_t callResult421 = BSScript_Variable_ClearIfRefTo(loopValue1, self);
             loopValue1 = (loopValue1 + 16);
             loopValue2 = (loopValue2 - 1);
             if (loopValue2 != 0) {

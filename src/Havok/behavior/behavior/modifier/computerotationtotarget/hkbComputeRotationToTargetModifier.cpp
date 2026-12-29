@@ -209,7 +209,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbComputeRotationToTargetModifier_ctor(uint64_t, uint64_t);
 
-void hkbComputeRotationToTargetModifier_cloneNode(uint64_t argument1)
+void hkbComputeRotationToTargetModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -218,7 +218,7 @@ void hkbComputeRotationToTargetModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbComputeRotationToTargetModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbComputeRotationToTargetModifier_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbComputeRotationToTargetModifier_cloneNode

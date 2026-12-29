@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hkbDelayedModifier.h"
 
 // @f4 0x141ececd0
 namespace ns_hkbDelayedModifier_ctor {
@@ -242,7 +243,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbDelayedModifier_ctor_2(uint64_t, uint64_t);
 
-void hkbDelayedModifier_cloneNode(uint64_t argument1)
+void hkbDelayedModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -251,7 +252,7 @@ void hkbDelayedModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbDelayedModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkbDelayedModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbDelayedModifier_cloneNode
@@ -292,12 +293,12 @@ void hkbDelayedModifier::modify(const hkbContext& context, hkbGeneratorOutput& o
 namespace ns_hkbDelayedModifier_predictiveModify {
 extern void hkbModifierUtils_modify(uint64_t, uint64_t);
 
-void hkbDelayedModifier_predictiveModify(int64_t argument1,uint64_t argument2)
+void hkbDelayedModifier_predictiveModify(int64_t self,uint64_t context)
 {
-  if (*(char *)(argument1 + 0x6c) == '\0') {
+  if (((fields::hkbDelayedModifier *)self)->m_isActive_m_bool == '\0') {
     return;
   }
-  hkbModifierUtils_modify((uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0x58)));
+  hkbModifierUtils_modify((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbDelayedModifier *)self)->m_modifier_m_pntr));
   return;
 }
 }   // namespace ns_hkbDelayedModifier_predictiveModify

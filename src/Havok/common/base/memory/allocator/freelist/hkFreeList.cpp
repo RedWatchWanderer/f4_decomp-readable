@@ -94,28 +94,28 @@ void hkFreeList_freeAllMemory(Object* apArg1)
 
 // @f4 0x1419e8e30
 namespace ns_hkFreeList_freeAll {
-void hkFreeList_freeAll(uint64_t *argument1)
+void hkFreeList_freeAll(uint64_t *self)
 {
   int64_t *value1;
   int64_t value2;
   uint64_t value3;
 
-  argument1[0xd] = argument1[0xc];
-  value1 = (int64_t *)argument1[3];
+  self[0xd] = self[0xc];
+  value1 = (int64_t *)self[3];
   if (value1 != (int64_t *)0x0) {
-    *argument1 = 0;
+    *self = 0;
     value2 = *value1;
     while (value2 != 0) {
       value1 = (int64_t *)*value1;
       value2 = *value1;
     }
-    *value1 = argument1[4];
-    value3 = argument1[3];
-    argument1[3] = 0;
-    argument1[8] = 0;
-    argument1[9] = 0;
-    argument1[2] = 0;
-    argument1[4] = value3;
+    *value1 = self[4];
+    value3 = self[3];
+    self[3] = 0;
+    self[8] = 0;
+    self[9] = 0;
+    self[2] = 0;
+    self[4] = value3;
   }
   return;
 }
@@ -578,12 +578,12 @@ void* hkFreeList_bestBlockSize(void* base, uint64_t index)
 
 // @f4 0x1419e93c0
 namespace ns_hkFreeList_calcNumBlocks {
-int hkFreeList_calcNumBlocks(uint64_t *argument1)
+int hkFreeList_calcNumBlocks(uint64_t *blocks)
 {
   int value1;
 
   value1 = 0;
-  for (; argument1 != (uint64_t *)0x0; argument1 = (uint64_t *)*argument1) {
+  for (; blocks != (uint64_t *)0x0; blocks = (uint64_t *)*blocks) {
     value1 = value1 + 1;
   }
   return value1;
@@ -769,18 +769,18 @@ void* hkFreeList::addSpace()
 
 // @f4 0x1419e9630
 namespace ns_hkFreeList_calcNumFreeElements {
-int64_t hkFreeList_calcNumFreeElements(uint64_t *argument1)
+int64_t hkFreeList_calcNumFreeElements(uint64_t *self)
 {
   uint64_t *value1;
   int64_t value2;
 
   value2 = 0;
-  for (value1 = (uint64_t *)*argument1; value1 != (uint64_t *)0x0; value1 = (uint64_t *)*value1)
+  for (value1 = (uint64_t *)*self; value1 != (uint64_t *)0x0; value1 = (uint64_t *)*value1)
   {
     value2 = value2 + 1;
   }
-  value2 = value2 + (uint64_t)(argument1[9] - argument1[8]) / (uint64_t)argument1[1];
-  for (value1 = (uint64_t *)argument1[4]; value1 != (uint64_t *)0x0;
+  value2 = value2 + (uint64_t)(self[9] - self[8]) / (uint64_t)self[1];
+  for (value1 = (uint64_t *)self[4]; value1 != (uint64_t *)0x0;
       value1 = (uint64_t *)*value1) {
     value2 = value2 + value1[3];
   }
@@ -822,13 +822,13 @@ unsigned __int64 hkFreeList::_calcTotalNumElements() const
 
 // @f4 0x1419e96d0
 namespace ns_hkFreeList_calcTotalNumElements_Block {
-int64_t hkFreeList_calcTotalNumElements(uint64_t *argument1)
+int64_t hkFreeList_calcTotalNumElements(uint64_t *cur)
 {
   int64_t value1;
 
   value1 = 0;
-  for (; argument1 != (uint64_t *)0x0; argument1 = (uint64_t *)*argument1) {
-    value1 = value1 + argument1[3];
+  for (; cur != (uint64_t *)0x0; cur = (uint64_t *)*cur) {
+    value1 = value1 + cur[3];
   }
   return value1;
 }

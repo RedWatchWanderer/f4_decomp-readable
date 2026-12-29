@@ -48,6 +48,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/HandleManager.h"
 #include "shared/RefCounted.h"
+#include "fields/TESObjectCELL.h"
 
 // @f4 0x1403df4a0
 namespace ns_TESObjectCELL_Reference_lambda_3917b636_operator_call {
@@ -1423,7 +1424,7 @@ extern "C" {
 
 extern "C" void TESObjectCELL_RemoveFlightAvoidArea(void* rcx)
 {
-    void* unk_d0 = *(void**)((uint8_t*)rcx + 0xD0);
+    void* unk_d0 = *(void* *)&((fields::TESObjectCELL *)rcx)->pLoadedData;
 
     if (unk_d0 != nullptr)
     {
@@ -1652,11 +1653,11 @@ uint64_t TESObjectCELL_IDecalRefFunctor_dtor(uint64_t);
 
 extern unsigned char UpdateAllDecalsRefFunctor_vftable[];
 
-uint64_t TESObjectCELL_UpdateAllDecals(uint64_t arg1)
+uint64_t TESObjectCELL_UpdateAllDecals(uint64_t self)
 {
     uint64_t outputValue1;
     outputValue1 = reinterpret_cast<uintptr_t>(UpdateAllDecalsRefFunctor_vftable);
-    TESObjectCELL_ForEachDecalRef(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    TESObjectCELL_ForEachDecalRef(self, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t callResult2 = TESObjectCELL_IDecalRefFunctor_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
 }
@@ -3073,7 +3074,7 @@ struct State {
 
 void QueuedCellAttachManager_UnqueueAttachImpl(State* object, void* arg2, void* arg3);
 
-void QueuedCellAttachManager_UnqueueAttach_NiPointer(State* object, void* arg2, void* arg3)
+void QueuedCellAttachManager_UnqueueAttach_NiPointer(State* object, void* aChildRef, void* arspTargetParent)
 {
     long* lock = &object->lock;
     uint32_t spinCount = 0;
@@ -3087,7 +3088,7 @@ void QueuedCellAttachManager_UnqueueAttach_NiPointer(State* object, void* arg2, 
     }
     _mm_mfence();
 
-    QueuedCellAttachManager_UnqueueAttachImpl(object, arg2, arg3);
+    QueuedCellAttachManager_UnqueueAttachImpl(object, aChildRef, arspTargetParent);
 
     if (lock) {
         _mm_mfence();
@@ -3611,18 +3612,18 @@ int TESObjectCELL_Reference_lambda_929c5b2e_operator_call(void* unused, Block* b
 namespace ns_TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl {
 uint64_t TESObjectCELL_Reference_lambda_929c5b2e_operator_call(uint32_t, uint64_t, uint32_t);
 
-uint64_t TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl(uint64_t arg1, uint64_t arg2)
+uint64_t TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl(uint64_t aRefData, uint64_t aOpFlags)
 {
     struct LocalHelperState1 {
         uint32_t value1;
         uint32_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aRefData);
     localState1.value1 = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(aRefData + 0x4);
     localState1.value2 = value3;
-    const uint64_t callResult1 = TESObjectCELL_Reference_lambda_929c5b2e_operator_call(0, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(arg2));
+    const uint64_t callResult1 = TESObjectCELL_Reference_lambda_929c5b2e_operator_call(0, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(aOpFlags));
     return callResult1;
 }
 }   // namespace ns_TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl
@@ -5679,14 +5680,14 @@ struct Obj {
 };
 
 // Looks the object up when the high flag is set.  src: reasoned name
-void** BSChildLockExtra_AutoLock_ctor(void** out, Obj* a2)
+void** BSChildLockExtra_AutoLock_ctor(void** out, Obj* arNode)
 {
     *out = 0;
 
-    uint8_t bit = (uint8_t)(a2->m_uField108 >> 47) & 1;
+    uint8_t bit = (uint8_t)(arNode->m_uField108 >> 47) & 1;
     if (bit)
     {
-        void* r = NiObjectNET_GetExtraData(a2, NodeChildLockTag);
+        void* r = NiObjectNET_GetExtraData(arNode, NodeChildLockTag);
         *out = r;
 
         if (r)
@@ -5934,10 +5935,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t QueuedNodeAttaches_dtor(uint64_t arg1)
+uint64_t QueuedNodeAttaches_dtor(uint64_t self)
 {
-    const uint64_t callResult1 = BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor((arg1 + 16));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t callResult1 = BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor((self + 16));
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     if (value2 == 0) {
         return callResult1;
     }
@@ -6482,9 +6483,9 @@ struct Elem2_0
 
 unsigned int BSTArray_Add_QueuedNodeAttaches(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
 	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
@@ -7711,14 +7712,14 @@ struct Object
 
 unsigned char TESObjectLIGH_GetNoFlicker(Object* apThis)
 {
-	unsigned int v0 = apThis->u154;
-	if (!((unsigned char)(v0 >> 3) & 1))
+	unsigned int u1542 = apThis->u154;
+	if (!((unsigned char)(u1542 >> 3) & 1))
 	{
-	if (!((unsigned char)(v0 >> 6) & 1))
+	if (!((unsigned char)(u1542 >> 6) & 1))
 	{
-	if (!((unsigned char)(v0 >> 7) & 1))
+	if (!((unsigned char)(u1542 >> 7) & 1))
 	{
-	if (!((unsigned char)(v0 >> 8) & 1))
+	if (!((unsigned char)(u1542 >> 8) & 1))
 	{
 	return 1;
 	}

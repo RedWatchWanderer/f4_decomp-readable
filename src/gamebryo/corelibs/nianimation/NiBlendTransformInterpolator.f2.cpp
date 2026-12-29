@@ -577,15 +577,15 @@ bool NiBlendTransformInterpolator::BlendValues(float fTime, NiObjectNET* pkInter
 namespace ns_NiBlendInterpolator_GetSingleUpdateTime {
 extern float NiBlendInterpolator_INVALID_TIME;
 
-uint8_t NiBlendInterpolator_GetSingleUpdateTime(uint64_t arg1, uint64_t arg2)
+uint8_t NiBlendInterpolator_GetSingleUpdateTime(uint64_t self, uint64_t fTime)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     if (!((value1 & 1) == 0)) {
-        const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x34);
-        *reinterpret_cast<uint32_t*>(arg2) = value61;
+        const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x34);
+        *reinterpret_cast<uint32_t*>(fTime) = value61;
     }
     const float value111 = NiBlendInterpolator_INVALID_TIME;
-    const float value191 = *reinterpret_cast<const float*>(arg2);
+    const float value191 = *reinterpret_cast<const float*>(fTime);
     if (!(value111 != value191)) {
         return 0;
     } else {
@@ -598,19 +598,19 @@ uint8_t NiBlendInterpolator_GetSingleUpdateTime(uint64_t arg1, uint64_t arg2)
 namespace ns_NiBlendInterpolator_GetUpdateTimeForItem {
 extern float NiBlendInterpolator_INVALID_TIME;
 
-uint8_t NiBlendInterpolator_GetUpdateTimeForItem(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint8_t NiBlendInterpolator_GetUpdateTimeForItem(uint64_t self, uint64_t fTime, uint64_t kItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kItem);
     if (!(value1 == 0)) {
-        const float value91 = *reinterpret_cast<const float*>(arg3 + 0xc);
+        const float value91 = *reinterpret_cast<const float*>(kItem + 0xc);
         if (!(_mm_cvtss_f32(_mm_setzero_ps()) == value91)) {
-            const uint8_t value161 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
+            const uint8_t value161 = *reinterpret_cast<const uint8_t*>(self + 0x18);
             if (!((value161 & 1) == 0)) {
-                const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg3 + 0x18);
-                *reinterpret_cast<uint32_t*>(arg2) = value221;
+                const uint32_t value221 = *reinterpret_cast<const uint32_t*>(kItem + 0x18);
+                *reinterpret_cast<uint32_t*>(fTime) = value221;
             }
             const float value281 = NiBlendInterpolator_INVALID_TIME;
-            const float value361 = *reinterpret_cast<const float*>(arg2);
+            const float value361 = *reinterpret_cast<const float*>(fTime);
             if (!(value281 == value361)) {
                 return 1;
             } else {

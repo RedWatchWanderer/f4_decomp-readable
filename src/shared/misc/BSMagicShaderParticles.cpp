@@ -305,7 +305,7 @@ struct Provider {
 
 void BSMagicShaderParticles_Apply_NiNode(void* self, void* value, uint32_t arg3);
 
-void BSMagicShaderParticles_Apply_TESObjectREFR(void* self, Provider* provider, uint32_t arg3)
+void BSMagicShaderParticles_Apply_TESObjectREFR(void* self, Provider* provider, uint32_t auiBoneDepth)
 {
     Object* object = provider->unk460();
     if (object != 0) {
@@ -316,7 +316,7 @@ void BSMagicShaderParticles_Apply_TESObjectREFR(void* self, Provider* provider, 
             value = current->unk30();
         else
             value = 0;
-        BSMagicShaderParticles_Apply_NiNode(self, value, arg3);
+        BSMagicShaderParticles_Apply_NiNode(self, value, auiBoneDepth);
         long count0 = _InterlockedDecrement(&object->refCount);
         if (count0 == 0)
             object->Release();

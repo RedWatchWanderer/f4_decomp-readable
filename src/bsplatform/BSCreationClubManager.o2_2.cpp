@@ -188,7 +188,7 @@ bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
 __int64 BSPlatform_BSCreationClubManager_PurchaseCreationAsync(__int64, __int64, __int64);
 void BSPlatform_BSBethesdaPlatform_FlushRequest(__int64, __int64);
 
-int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 a0, __int64 a1)
+int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCreation)
 {
     __int64 lframe[4];
     __int64 parent;
@@ -199,12 +199,12 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 a0, __int64 a1)
     try
     {
         eresult = 4;
-        parent = *(__int64*)a0;
+        parent = *(__int64*)self;
         if (parent != 0)
         {
             if (*(unsigned char*)(parent + 0xa) != 0)
             {
-                acct = *(__int64*)(a0 + 8);
+                acct = *(__int64*)(self + 8);
                 if (acct != 0)
                 {
                     if (BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
@@ -212,10 +212,10 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 a0, __int64 a1)
                         lframe[0] = (__int64)std_Func_impl_vftable_lambda_a48f425a;
                         lframe[1] = (__int64)&eresult;
                         lframe[3] = (__int64)&lframe[0];
-                        request = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(a0, a1, (__int64)&lframe[0]);
+                        request = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(self, arCreation, (__int64)&lframe[0]);
                         if (request != -1)
                         {
-                            BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)a0, request);
+                            BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, request);
                             return eresult;
                         }
                         return 2;
@@ -2390,7 +2390,7 @@ bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
 __int64 BSPlatform_BSCreationClubManager_UpdateCreationAsync(__int64, __int64, __int64);
 void BSPlatform_BSBethesdaPlatform_FlushRequest(__int64, __int64);
 
-int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 a0, __int64 a1)
+int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 self, __int64 arCreation)
 {
     __int64 lframe[4];
     __int64 parent;
@@ -2401,12 +2401,12 @@ int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 a0, __int64 a1)
     try
     {
         eresult = 4;
-        parent = *(__int64*)a0;
+        parent = *(__int64*)self;
         if (parent != 0)
         {
             if (*(unsigned char*)(parent + 0xa) != 0)
             {
-                acct = *(__int64*)(a0 + 8);
+                acct = *(__int64*)(self + 8);
                 if (acct != 0)
                 {
                     if (BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
@@ -2414,10 +2414,10 @@ int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 a0, __int64 a1)
                         lframe[0] = (__int64)std_Func_impl_vftable_lambda_a4dff8ae;
                         lframe[1] = (__int64)&eresult;
                         lframe[3] = (__int64)&lframe[0];
-                        request = BSPlatform_BSCreationClubManager_UpdateCreationAsync(a0, a1, (__int64)&lframe[0]);
+                        request = BSPlatform_BSCreationClubManager_UpdateCreationAsync(self, arCreation, (__int64)&lframe[0]);
                         if (request != -1)
                         {
-                            BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)a0, request);
+                            BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, request);
                             return eresult;
                         }
                         return 2;
@@ -2442,7 +2442,7 @@ bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
 __int64 BSPlatform_BSCreationClubManager_DeleteCreationAsync(__int64, __int64, __int64);
 void BSPlatform_BSBethesdaPlatform_FlushRequest(__int64, __int64);
 
-int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 a0, __int64 a1)
+int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 self, __int64 apContentId)
 {
     __int64 lframe[4];
     __int64 parent;
@@ -2453,12 +2453,12 @@ int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 a0, __int64 a1)
     try
     {
         eresult = 4;
-        parent = *(__int64*)a0;
+        parent = *(__int64*)self;
         if (parent != 0)
         {
             if (*(unsigned char*)(parent + 0xa) != 0)
             {
-                acct = *(__int64*)(a0 + 8);
+                acct = *(__int64*)(self + 8);
                 if (acct != 0)
                 {
                     if (BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
@@ -2466,10 +2466,10 @@ int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 a0, __int64 a1)
                         lframe[0] = (__int64)std_Func_impl_vftable_lambda_a9ebd384;
                         lframe[1] = (__int64)&eresult;
                         lframe[3] = (__int64)&lframe[0];
-                        request = BSPlatform_BSCreationClubManager_DeleteCreationAsync(a0, a1, (__int64)&lframe[0]);
+                        request = BSPlatform_BSCreationClubManager_DeleteCreationAsync(self, apContentId, (__int64)&lframe[0]);
                         if (request != -1)
                         {
-                            BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)a0, request);
+                            BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, request);
                             return eresult;
                         }
                         return 2;

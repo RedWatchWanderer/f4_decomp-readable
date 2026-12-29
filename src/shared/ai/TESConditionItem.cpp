@@ -10,6 +10,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "SCRIPT_PARAMETER.h"
+#include "fields/TESConditionItem.h"
 
 // @f4 0x14072bac0
 namespace ns_TESConditionItem_lambda_3917b636_operator_call {
@@ -144,8 +145,8 @@ void CONDITION_ITEM_DATA_Copy(Object* apThis, Arg1* apArg1)
 	apThis->uc = apArg1->uc;
 	TESParameters_Copy(&apArg1->k10, &apThis->k10);
 	apThis->u28 = (unsigned char)apArg1->u28;
-	unsigned char v0 = apArg1->u29;
-	apThis->u29 = (unsigned char)v0;
+	unsigned char u292 = apArg1->u29;
+	apThis->u29 = (unsigned char)u292;
 }
 }   // namespace ns_CONDITION_ITEM_DATA_Copy
 
@@ -228,19 +229,19 @@ Result* CONDITION_ITEM_DATA_GetLinkedKeyword(Self* self)
 namespace ns_TESConditionItem_ctor {
 void TESConditionItem_SetDefaultDataForFunction(uint64_t, uint64_t, uint64_t);
 
-uint64_t * TESConditionItem_ctor(uint64_t *argument1)
+uint64_t * TESConditionItem_ctor(uint64_t *self)
 
 {
-  *argument1 = 0;
-  argument1[1] = 0;
-  *(uint32_t *)(argument1 + 2) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x14) = 0xffffffff;
-  *(uint16_t *)(argument1 + 3) = 0;
-  argument1[4] = 0;
-  argument1[5] = 0;
-  *(uint16_t *)(argument1 + 6) = 0;
-  TESConditionItem_SetDefaultDataForFunction((uint64_t)(argument1),(uint64_t)(0x1048),(uint64_t)(0));
-  return argument1;
+  *self = 0;
+  self[1] = 0;
+  *(uint32_t *)(self + 2) = 0;
+  ((fields::TESConditionItem *)self)->Data_uiDataID = 0xffffffff;
+  *(uint16_t *)(self + 3) = 0;
+  self[4] = 0;
+  self[5] = 0;
+  *(uint16_t *)(self + 6) = 0;
+  TESConditionItem_SetDefaultDataForFunction((uint64_t)(self),(uint64_t)(0x1048),(uint64_t)(0));
+  return self;
 }
 }   // namespace ns_TESConditionItem_ctor
 
@@ -649,10 +650,10 @@ unsigned char TESConditionItem_Compare(Object* apThis, Arg1* apArg1)
 	{
 	if (apThis->u14 == apArg1->u14)
 	{
-	unsigned char r0 = TESParameters_Compare(&apArg1->k18, &apThis->k18, apArg1);
-	if (!(unsigned char)r0)
+	unsigned char compare = TESParameters_Compare(&apArg1->k18, &apThis->k18, apArg1);
+	if (!(unsigned char)compare)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)compare;
 	}
 	}
 	}
@@ -782,14 +783,14 @@ struct Self
     char m_b30;            // 0x30
 };
 
-void TESConditionItem_SetHasAliasParams(Self* self, unsigned char a2)
+void TESConditionItem_SetHasAliasParams(Self* self, unsigned char abVal)
 {
     int flags = self->m_b30;
     unsigned char bit = (unsigned char)(((unsigned int)flags >> 1) & 1);
-    if (a2 == bit)
+    if (abVal == bit)
         return;
 
-    if (a2)
+    if (abVal)
     {
         flags |= 2;
         self->m_b30 = (char)flags;
@@ -818,14 +819,14 @@ struct Self
 
 // Sets or clears the third state bit and resets the two pointers.
 // src: reasoned name
-void TESConditionItem_SetHasPackDataParams(Self* self, unsigned char a2)
+void TESConditionItem_SetHasPackDataParams(Self* self, unsigned char abVal)
 {
     int flags = self->m_b30;
     unsigned char bit = (unsigned char)(((unsigned int)flags >> 3) & 1);
-    if (a2 == bit)
+    if (abVal == bit)
         return;
 
-    if (a2)
+    if (abVal)
     {
         flags |= 8;
         self->m_b30 = (char)flags;
@@ -891,11 +892,11 @@ float TESConditionItem::GetComparisonValue() const {
 
 // @f4 0x14072c470
 namespace ns_TESConditionItem_GetComparisonValueGlobal {
-uint64_t TESConditionItem_GetComparisonValueGlobal(uint64_t arg1)
+uint64_t TESConditionItem_GetComparisonValueGlobal(uint64_t self)
 {
-    const int8_t value1 = *reinterpret_cast<const int8_t*>(arg1 + 0x30);
+    const int8_t value1 = *reinterpret_cast<const int8_t*>(self + 0x30);
     if (!((static_cast<uint8_t>((static_cast<uint32_t>(static_cast<int32_t>(value1)) >> 2)) & 1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         return value2;
     }
     return static_cast<uint64_t>(0);

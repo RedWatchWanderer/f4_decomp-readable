@@ -818,10 +818,10 @@ struct vc0 {
 };
 
 
-void MovementAgentPathFollowerVirtual_IsMoving(__int64 a0)
+void MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s4();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_IsMoving
@@ -1031,15 +1031,15 @@ public:
 uint64_t BSPathingSolution_IsValid(uint64_t);
 typedef uint64_t (*MemberCallback_5e)(uint64_t);
 
-uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
-    reinterpret_cast<DispatchInterface_20*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_20*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value351 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x40) = value351;
-    reinterpret_cast<DispatchInterface_34*>(arg2)->Invoke(arg1 + 0x48);
-    const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arg2)->Invoke(arg1 + 0x50);
-    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    *reinterpret_cast<uint32_t*>(self + 0x40) = value351;
+    reinterpret_cast<DispatchInterface_34*>(arStream)->Invoke(self + 0x48);
+    const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arStream)->Invoke(self + 0x50);
+    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value681 == 0) {
         return callResult651;
     } else {
@@ -1047,8 +1047,8 @@ uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t arg1, uint64_t arg2)
         if (static_cast<uint8_t>(callResult771) != 0) {
             return callResult771;
         } else {
-            const uint64_t value861 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-            const uint64_t callResult941 = (*reinterpret_cast<const MemberCallback_5e*>(value861 + 0x30))(arg1 + 0x20);
+            const uint64_t value861 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+            const uint64_t callResult941 = (*reinterpret_cast<const MemberCallback_5e*>(value861 + 0x30))(self + 0x20);
             return callResult941;
         }
     }

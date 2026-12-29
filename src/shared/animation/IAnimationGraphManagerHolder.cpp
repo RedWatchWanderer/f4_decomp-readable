@@ -371,12 +371,11 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
     if (sp)
     {
         if (_InterlockedDecrement(&sp->refCount) != 0)
-            goto out;
+            return flagOut;
         sp->Release(1);
         return flagOut;
     }
     return flag;
-out:
     return flagOut;
 }
 }   // namespace ns_IAnimationGraphManagerHolder_LoadAnimationGraphManager
@@ -3810,18 +3809,18 @@ namespace ns_BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefC
 char* BSTObjectArena_Reserve_BShkbAnimationGraph();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount(char* arg0, char* arg1)
+uint32_t BSTObjectArena_Add_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BShkbAnimationGraph();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arg1);
+        char* value3 = *reinterpret_cast<char**>(arElem);
         if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
         }
     }
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arg0 + 0x38));
+    uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0x38));
     uint32_t value7 = value6 - 1;
     return value7;
 }

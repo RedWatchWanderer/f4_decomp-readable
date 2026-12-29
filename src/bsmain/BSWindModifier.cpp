@@ -94,8 +94,8 @@ void NiPSysModifier_CopyMembers();
 void BSWindModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_CopyMembers();
-	unsigned int v0 = apThis->u30;
-	apArg1->u30 = v0;
+	unsigned int u302 = apThis->u30;
+	apArg1->u30 = u302;
 }
 }   // namespace ns_BSWindModifier_CopyMembers
 

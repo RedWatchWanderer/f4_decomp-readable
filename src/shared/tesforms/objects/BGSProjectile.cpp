@@ -12,6 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "BSFixedString.h"
 #include "shared/TESObjectWEAP.h"
+#include "fields/Projectile.h"
 
 // @f4 0x1402f9580
 namespace ns_BGSProjectile_lambda_3763db3e_ctor {
@@ -265,21 +266,21 @@ extern unsigned char BGSProjectile_vftable_BGSPreloadable[];
 extern unsigned char BGSProjectile_vftable_BGSDestructibleObjectForm[];
 extern unsigned char BaseFormComponent_vftable[];
 
-uint64_t BGSProjectile_dtor(uint64_t arg1)
+uint64_t BGSProjectile_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0x150) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESBoundObject);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xe8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESFullName);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xd8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESModel);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_BGSPreloadable);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa0) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_BGSDestructibleObjectForm);
-    reinterpret_cast<DispatchInterface_68*>((arg1 + 0x150))->Invoke();
-    TESModel_dtor(arg1 + 0x150);
-    BGSDestructibleObjectForm_dtor(arg1 + 0xb0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xa8) = reinterpret_cast<uintptr_t>(BaseFormComponent_vftable);
-    TESModel_dtor(arg1 + 0x78);
-    BSFixedStringCS_dtor(arg1 + 0x70);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(BaseFormComponent_vftable);
-    return TESBoundObject_dtor(arg1);
+    *reinterpret_cast<uint64_t*>((self + 0x150) - 0x150) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESBoundObject);
+    *reinterpret_cast<uint64_t*>((self + 0x150) - 0xe8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESFullName);
+    *reinterpret_cast<uint64_t*>((self + 0x150) - 0xd8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESModel);
+    *reinterpret_cast<uint64_t*>((self + 0x150) - 0xa8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_BGSPreloadable);
+    *reinterpret_cast<uint64_t*>((self + 0x150) - 0xa0) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_BGSDestructibleObjectForm);
+    reinterpret_cast<DispatchInterface_68*>((self + 0x150))->Invoke();
+    TESModel_dtor(self + 0x150);
+    BGSDestructibleObjectForm_dtor(self + 0xb0);
+    *reinterpret_cast<uint64_t*>(self + 0xa8) = reinterpret_cast<uintptr_t>(BaseFormComponent_vftable);
+    TESModel_dtor(self + 0x78);
+    BSFixedStringCS_dtor(self + 0x70);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BaseFormComponent_vftable);
+    return TESBoundObject_dtor(self);
 }
 }   // namespace ns_BGSProjectile_dtor
 
@@ -2400,10 +2401,10 @@ unsigned int TESObjectWEAP_GetNumProjectiles(Object* apThis, Arg1* apArg1)
 {
 	if (apArg1)
 	{
-	Type1_98* v0 = apArg1->p98;
-	if (v0)
+	Type1_98* p982 = apArg1->p98;
+	if (p982)
 	{
-	return v0->u2c;
+	return p982->u2c;
 	}
 	}
 	if (apThis->p230)
@@ -2502,7 +2503,7 @@ namespace ns_Projectile_IsFlagSet {
 // Projectile_IsFlagSet: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
 bool Projectile_IsFlagSet(char* self, uint64_t mask)
 {
-    return (*(uint64_t*)(self + 0x260) & mask) != 0;
+    return (*(uint64_t *)&((fields::Projectile *)self)->uiFlags & mask) != 0;
 }
 }   // namespace ns_Projectile_IsFlagSet
 

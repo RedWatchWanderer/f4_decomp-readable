@@ -172,25 +172,25 @@ extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void PatrolActorPackageData_dtor(uint64_t *argument1)
+void PatrolActorPackageData_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(PatrolActorPackageData_vftable);
+  *self = reinterpret_cast<uint64_t>(PatrolActorPackageData_vftable);
   if (*(char *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100d) == '\0') {
     PatrolActorPackageData_ClearReservedPatrolRef();
   }
-  if (argument1[3] != 0) {
-    *(uint32_t *)(argument1 + 5) = 0;
+  if (self[3] != 0) {
+    *(uint32_t *)(self + 5) = 0;
   }
-  *(uint32_t *)(argument1 + 5) = 0;
-  *(uint32_t *)(argument1 + 1) = 5;
-  *(uint32_t *)(argument1 + 2) = BSUntypedPointerHandle_21_5_hNull;
-  if (argument1[3] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 3));
-    *(uint32_t *)(argument1 + 5) = 0;
+  *(uint32_t *)(self + 5) = 0;
+  *(uint32_t *)(self + 1) = 5;
+  *(uint32_t *)(self + 2) = BSUntypedPointerHandle_21_5_hNull;
+  if (self[3] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 3));
+    *(uint32_t *)(self + 5) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 5));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 3));
-  ActorPackageData_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 5));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 3));
+  ActorPackageData_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_PatrolActorPackageData_dtor
@@ -601,9 +601,9 @@ struct PatrolActorPackageData {
 };
 
 // Loads the fixed fields and the trailing array.  src: reasoned name
-void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, void** arg2)
+void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, void** apCustomLoadGameBuffer)
 {
-    void* reader = *arg2;
+    void* reader = *apCustomLoadGameBuffer;
 
     BGSLoadGameBuffer_LoadDataEndian(reader, &self->field08, 4, 4);
     self->field08 = (self->field08 <= 3) ? self->field08 : 0;

@@ -395,9 +395,9 @@ struct TargetState {
 };
 
 // Returns the stored count, with a floor of one.
-int Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount(TargetState *a1)
+int Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount(TargetState *self)
 {
-    unsigned int value = a1->count;
+    unsigned int value = self->count;
     return value < 1U ? 1U : value;
 }
 }   // namespace ns_Scaleform_Render_SIF_SIFFileImageSource_GetMipmapCount

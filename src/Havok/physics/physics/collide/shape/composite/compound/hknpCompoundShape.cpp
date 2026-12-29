@@ -21,6 +21,7 @@
 #include "shared/hkFixedInplaceArray.h"
 #include "hknpSolverInfo.h"
 #include "hkbGeneratorOutput.h"
+#include "fields/hknpCompoundShape.h"
 
 // @f4 0x141659f80
 namespace ns_hknpCompoundShapeCinfo_ctor {
@@ -82,23 +83,23 @@ typedef uint64_t vfunc_t(...);
 
 void hkSignal1_unsigned_char_fire(uint8_t *, uint8_t);
 
-void hknpCompoundShape_setInstanceEnabled(uint8_t *self,short a2,uint8_t a3)
+void hknpCompoundShape_setInstanceEnabled(uint8_t *self,short instanceId,uint8_t isEnabled)
 {
     char v1;
     struct { uint8_t v; } w_v2;
     uint32_t v3;
-    int64_t v4;
+    int64_t instances_m_elements_m_data;
 
-    v4 = (int64_t)a2 * 0x80 + *(int64_t *)(self + 0x60);
-    v3 = *(uint32_t *)(v4 + 0xc);
-    if (((uint8_t)(v3 >> 6) & 1) != a3) {
-        if (a3 != 0) {
+    instances_m_elements_m_data = (int64_t)instanceId * 0x80 + *(int64_t *)&((fields::hknpCompoundShape *)self)->m_instances_m_elements_m_data;
+    v3 = *(uint32_t *)(instances_m_elements_m_data + 0xc);
+    if (((uint8_t)(v3 >> 6) & 1) != isEnabled) {
+        if (isEnabled != 0) {
             v3 = v3 & 0xc0ffffff | 0x40;
         }
         else {
             v3 = v3 & 0xc0ffffbf;
         }
-        *(uint32_t *)(v4 + 0xc) = v3 | 0x3f000000;
+        *(uint32_t *)(instances_m_elements_m_data + 0xc) = v3 | 0x3f000000;
         v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0xf0)))(self));
         w_v2.v = '\x02';
         if (v1 != '\0') {
@@ -1565,11 +1566,11 @@ struct Object {
 
 Object* hknpScaledConvexShapeBase_ctor_hknpConvexShape(void* first, void* second, void* third, uint32_t fourth);
 
-Object* hknpScaledConvexShapeBase_createInPlace(void* arg1, void* arg2, uint32_t arg3, void* arg4)
+Object* hknpScaledConvexShapeBase_createInPlace(void* childShape, void* scale, uint32_t scaleMode, void* buffer)
 {
     Object* obj;
-    if (arg4 != 0)
-        obj = hknpScaledConvexShapeBase_ctor_hknpConvexShape(arg4, arg1, arg2, arg3);
+    if (buffer != 0)
+        obj = hknpScaledConvexShapeBase_ctor_hknpConvexShape(buffer, childShape, scale, scaleMode);
     else
         obj = 0;
 

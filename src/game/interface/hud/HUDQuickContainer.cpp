@@ -2601,32 +2601,32 @@ uint64_t BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(u
 uint64_t QuickContainerStateData_ctor();
 uint64_t QuickContainerStateData_operator_assign();
 
-uint64_t BSTOptional_QuickContainerStateData_operator_assign(uint64_t arg1, uint64_t arg2)
+uint64_t BSTOptional_QuickContainerStateData_operator_assign(uint64_t self, uint64_t arRHS)
 {
-    if (!(arg2 == arg1)) {
-        const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0xb8);
+    if (!(arRHS == self)) {
+        const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arRHS + 0xb8);
         if (!(value1 == 0)) {
-            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0xb8);
+            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0xb8);
             if (!(value2 == 0)) {
                 const uint64_t callResult1 = QuickContainerStateData_operator_assign();
-                return arg1;
+                return self;
             }
             const uint64_t callResult1 = QuickContainerStateData_ctor();
-            *reinterpret_cast<uint8_t*>(arg1 + 0xb8) = 1;
-            return arg1;
+            *reinterpret_cast<uint8_t*>(self + 0xb8) = 1;
+            return self;
         }
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0xb8);
+        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0xb8);
         if (!(value2 == 0)) {
-            const uint64_t callResult1 = BSFixedStringCS_dtor((arg1 + 0xa0));
-            BSFixedString_dtor(arg1 + 0x98);
-            BSFixedStringCS_dtor(arg1 + 0x90);
-            BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(arg1);
-            *reinterpret_cast<uint8_t*>(arg1 + 0xb8) = 0;
-            return arg1;
+            const uint64_t callResult1 = BSFixedStringCS_dtor((self + 0xa0));
+            BSFixedString_dtor(self + 0x98);
+            BSFixedStringCS_dtor(self + 0x90);
+            BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(self);
+            *reinterpret_cast<uint8_t*>(self + 0xb8) = 0;
+            return self;
         }
-        return arg1;
+        return self;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_BSTOptional_QuickContainerStateData_operator_assign
 

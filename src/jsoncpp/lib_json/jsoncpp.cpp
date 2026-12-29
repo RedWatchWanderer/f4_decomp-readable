@@ -916,14 +916,14 @@ namespace ns_std_Move_Deque_iterator_Deque_val_Deque_simple_types_Json_Reader_Er
 uint8_t * std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(uint8_t *, uint8_t *, uint64_t, uint64_t);
 uint64_t std_Deque_iterator_operator_mul_Reader(int64_t);
 
-uint64_t * std_Move_Reader(uint64_t *a1,int64_t a2,int64_t a3,int64_t *a4)
+uint64_t * std_Move_Reader(uint64_t *_First,int64_t _Last,int64_t _Dest,int64_t *a4)
 {
     uint64_t *v1;
     uint64_t *v2;
 
-    if (*(int64_t *)(a2 + 0x10) != *(int64_t *)(a3 + 0x10)) {
+    if (*(int64_t *)(_Last + 0x10) != *(int64_t *)(_Dest + 0x10)) {
         do {
-            v1 = (uint64_t *)std_Deque_iterator_operator_mul_Reader(a2);
+            v1 = (uint64_t *)std_Deque_iterator_operator_mul_Reader(_Last);
             v2 = (uint64_t *)std_Deque_iterator_operator_mul_Reader((int64_t)(a4));
             *v2 = *v1;
             v2[1] = v1[1];
@@ -933,24 +933,24 @@ uint64_t * std_Move_Reader(uint64_t *a1,int64_t a2,int64_t a3,int64_t *a4)
             }
             v2[7] = v1[7];
             a4[2] = a4[2] + 1;
-            *(int64_t *)(a2 + 0x10) = *(int64_t *)(a2 + 0x10) + 1;
-        } while (*(int64_t *)(a2 + 0x10) != *(int64_t *)(a3 + 0x10));
+            *(int64_t *)(_Last + 0x10) = *(int64_t *)(_Last + 0x10) + 1;
+        } while (*(int64_t *)(_Last + 0x10) != *(int64_t *)(_Dest + 0x10));
     }
-    *a1 = 0;
-    a1[1] = 0;
+    *_First = 0;
+    _First[1] = 0;
     if ((int64_t *)*a4 != (int64_t *)0x0) {
         v1 = *(uint64_t **)*a4;
         if (v1 == (uint64_t *)0x0) {
             {
                 std::_Lockit lock(3);
             }
-            a1[2] = a4[2];
-            return a1;
+            _First[2] = a4[2];
+            return _First;
         }
-        *a1 = *v1;
+        *_First = *v1;
     }
-    a1[2] = a4[2];
-    return a1;
+    _First[2] = a4[2];
+    return _First;
 }
 }   // namespace ns_std_Move_Deque_iterator_Deque_val_Deque_simple_types_Json_Reader_ErrorInfo_Nonscalar_ptr_iterator_tag
 
@@ -2569,23 +2569,23 @@ LinkList* InitLinkList(LinkList* self)
 namespace ns_std_Deque_alloc_ctor_OurReader {
 uint64_t operator_new(uint32_t);
 
-uint64_t std_Deque_alloc_ctor_OurReader(uint64_t arg1)
+uint64_t std_Deque_alloc_ctor_OurReader(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
     if (!(callResult1 != 0)) {
         std::_Xbad_alloc();
     }
-    *reinterpret_cast<uint64_t*>(arg1) = callResult1;
+    *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(value10) = arg1;
-    return arg1;
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(value10) = self;
+    return self;
 }
 }   // namespace ns_std_Deque_alloc_ctor_OurReader
 
@@ -2593,23 +2593,23 @@ uint64_t std_Deque_alloc_ctor_OurReader(uint64_t arg1)
 namespace ns_std_Deque_alloc_ctor_Reader {
 uint64_t operator_new(uint32_t);
 
-uint64_t std_Deque_alloc_ctor_Reader(uint64_t arg1)
+uint64_t std_Deque_alloc_ctor_Reader(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
     if (!(callResult1 != 0)) {
         std::_Xbad_alloc();
     }
-    *reinterpret_cast<uint64_t*>(arg1) = callResult1;
+    *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(value10) = arg1;
-    return arg1;
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(value10) = self;
+    return self;
 }
 }   // namespace ns_std_Deque_alloc_ctor_Reader
 
@@ -3296,23 +3296,23 @@ StringStorage* StringStorage::std_basic_string_char_std_char_traits_char_std_all
 namespace ns_std_deque_Json_Value_std_allocator_Json_Value_ctor {
 uint64_t operator_new(uint32_t);
 
-uint64_t std_deque_Json_Value_std_allocator_Json_Value_ctor(uint64_t arg1)
+uint64_t std_deque_Json_Value_std_allocator_Json_Value_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
     if (!(callResult1 != 0)) {
         std::_Xbad_alloc();
     }
-    *reinterpret_cast<uint64_t*>(arg1) = callResult1;
+    *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(value10) = arg1;
-    return arg1;
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(value10) = self;
+    return self;
 }
 }   // namespace ns_std_deque_Json_Value_std_allocator_Json_Value_ctor
 
@@ -3320,23 +3320,23 @@ uint64_t std_deque_Json_Value_std_allocator_Json_Value_ctor(uint64_t arg1)
 namespace ns_std_deque_ctor {
 uint64_t operator_new(uint32_t);
 
-uint64_t std_deque_ctor(uint64_t arg1)
+uint64_t std_deque_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
     if (!(callResult1 != 0)) {
         std::_Xbad_alloc();
     }
-    *reinterpret_cast<uint64_t*>(arg1) = callResult1;
+    *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(value10) = arg1;
-    return arg1;
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(value10) = self;
+    return self;
 }
 }   // namespace ns_std_deque_ctor
 
@@ -3344,23 +3344,23 @@ uint64_t std_deque_ctor(uint64_t arg1)
 namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_ctor {
 uint64_t operator_new(uint32_t);
 
-uint64_t std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_ctor(uint64_t arg1)
+uint64_t std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     const uint64_t callResult1 = operator_new(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
     if (!(callResult1 != 0)) {
         std::_Xbad_alloc();
     }
-    *reinterpret_cast<uint64_t*>(arg1) = callResult1;
+    *reinterpret_cast<uint64_t*>(self) = callResult1;
     *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(value10) = arg1;
-    return arg1;
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(value10) = self;
+    return self;
 }
 }   // namespace ns_std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Reader_ErrorInfo_ctor
 
@@ -5098,7 +5098,7 @@ extern "C" void* Json_duplicateAndPrefixStringValue(const char* a1, int a2);
 
 // Initializes the object from the string.
 // src: reasoned name
-Self* Json_Value_ctor_basic_string(Self* self, Str* a2)
+Self* Json_Value_ctor_basic_string(Self* self, Str* value)
 {
     self->m_kind = 4;
     self->m_flag = 1;
@@ -5106,8 +5106,8 @@ Self* Json_Value_ctor_basic_string(Self* self, Str* a2)
     self->m_q18 = NULL;
     self->m_q20 = NULL;
 
-    unsigned long long n = a2->m_size;
-    const char* data = (a2->m_cap < 0x10) ? (const char*)a2 : a2->m_pData;
+    unsigned long long n = value->m_size;
+    const char* data = (value->m_cap < 0x10) ? (const char*)value : value->m_pData;
     self->m_p0 = Json_duplicateAndPrefixStringValue(data, (int)n);
     return self;
 }
@@ -6436,15 +6436,10 @@ void Json_Value_dtor(Variant* value)
         if (ptr)
         {
             void* first = *(void**)ptr;
-#ifdef __clang__
             // The hidden TreeIterator result contains a full pointer.
             // Preserve the existing declaration while reserving eight bytes.
             uint64_t local;
             std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(ptr, reinterpret_cast<uint32_t*>(&local), *(void**)first, first);
-#else
-            uint32_t local;
-            std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(ptr, &local, *(void**)first, first);
-#endif
             operator_delete_BGSAIWorldLocation(*(void**)ptr);
             operator_delete_BGSAIWorldLocation(ptr);
         }
@@ -9006,12 +9001,12 @@ void std_vector_Destroy_OurReader(SettingAllocator* allocator, NamedSetting* fir
 namespace ns_std_vector_Destroy_Reader {
 uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 
-void std_vector_Destroy_Reader(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void std_vector_Destroy_Reader(uint64_t self, uint64_t _First, uint64_t _Last)
 {
-    if (arg2 == arg3) {
+    if (_First == _Last) {
         return;
     } else {
-        uint64_t loopValue1 = arg2 + 0x28;
+        uint64_t loopValue1 = _First + 0x28;
         for (;;) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1);
             if (!(value321 < 16)) {
@@ -9022,7 +9017,7 @@ void std_vector_Destroy_Reader(uint64_t arg1, uint64_t arg2, uint64_t arg3)
             *reinterpret_cast<uint64_t*>(loopValue1 - 0x8) = static_cast<uint64_t>(0);
             *reinterpret_cast<uint8_t*>(loopValue1 - 0x18) = static_cast<uint8_t>(0);
             loopValue1 = (loopValue1 + 0x30);
-            if (loopValue1 - 0x28 != arg3) {
+            if (loopValue1 - 0x28 != _Last) {
                 continue;
             } else {
                 return;
@@ -9036,12 +9031,12 @@ void std_vector_Destroy_Reader(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 namespace ns_std_vector_Destroy_basic_string {
 uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 
-void std_vector_Destroy_basic_string(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void std_vector_Destroy_basic_string(uint64_t self, uint64_t _First, uint64_t _Last)
 {
-    if (arg2 == arg3) {
+    if (_First == _Last) {
         return;
     } else {
-        uint64_t loopValue1 = arg2;
+        uint64_t loopValue1 = _First;
         for (;;) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x18);
             if (!(value321 < 16)) {
@@ -9052,7 +9047,7 @@ void std_vector_Destroy_basic_string(uint64_t arg1, uint64_t arg2, uint64_t arg3
             *reinterpret_cast<uint64_t*>(loopValue1 + 0x10) = static_cast<uint64_t>(0);
             *reinterpret_cast<uint8_t*>(loopValue1) = static_cast<uint8_t>(0);
             loopValue1 = (loopValue1 + 0x20);
-            if (loopValue1 != arg3) {
+            if (loopValue1 != _Last) {
                 continue;
             } else {
                 return;
@@ -9192,7 +9187,7 @@ namespace ns_std_vector_Grow_to_basic_string {
 struct Elem { char m_a[0x20]; };
 struct Self { Elem* m_p0; char pad008[0x08]; Elem* m_p10; };
 
-size_t std_vector_Grow_to_basic_string(Self* self, size_t a2)
+size_t std_vector_Grow_to_basic_string(Self* self, size_t _Count)
 {
     size_t size = self->m_p10 - self->m_p0;
     size_t half = size / 2;
@@ -9200,7 +9195,7 @@ size_t std_vector_Grow_to_basic_string(Self* self, size_t a2)
         size = 0;
     else
         size += half;
-    return size < a2 ? a2 : size;
+    return size < _Count ? _Count : size;
 }
 }   // namespace ns_std_vector_Grow_to_basic_string
 

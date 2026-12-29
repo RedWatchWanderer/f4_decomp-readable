@@ -555,18 +555,18 @@ namespace ns_Scaleform_Render_Primitive_Prepare {
 extern uint64_t Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(uint64_t, uint64_t);
 extern void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_Primitive_Prepare(int64_t argument1,int64_t argument2,uint64_t *argument3,uint8_t argument4)
+uint64_t Scaleform_Render_Primitive_Prepare(int64_t self,int64_t item,uint64_t *qp,uint8_t waitForCache)
 {
-  uint64_t value1;
+  uint64_t processPrimitive;
 
-  if (*(int *)((int64_t)argument3 + 0x2c) != 0) {
+  if (*(int *)((int64_t)qp + 0x2c) != 0) {
     return 0;
   }
-  if (argument2 != argument3[9]) {
-    Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive((uint64_t)(argument3 + 9), (uint64_t)(argument2), (uint64_t)(argument1 + -0x10), (uint64_t)(argument3 + 0x21), (uint64_t)(*argument3), (uint64_t)(argument3[1]));
+  if (item != qp[9]) {
+    Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive((uint64_t)(qp + 9), (uint64_t)(item), (uint64_t)(self + -0x10), (uint64_t)(qp + 0x21), (uint64_t)(*qp), (uint64_t)(qp[1]));
   }
-  value1 = Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive((uint64_t)(argument3 + 9), (uint64_t)(argument4));
-  return value1;
+  processPrimitive = Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive((uint64_t)(qp + 9), (uint64_t)(waitForCache));
+  return processPrimitive;
 }
 }   // namespace ns_Scaleform_Render_Primitive_Prepare
 
@@ -1409,12 +1409,12 @@ struct Scanner
     void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* p0, Source* src, void* p1, Reader* rd, void* p3);
 };
 
-void Scanner::Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* p0, Source* src, void* p1, Reader* rd, void* p3)
+void Scanner::Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* self, Source* src, void* p, Reader* rd, void* hal)
 {
-    f00 = p0;
-    f08 = p1;
+    f00 = self;
+    f08 = p;
     reader = rd;
-    f18 = p3;
+    f18 = hal;
     source = src;
     count = 0;
     data = src->info->data;
@@ -2098,10 +2098,10 @@ void Scaleform_Render_Primitive_emitToHAL(Object* apThis, unsigned __int64 auiAr
 	unsigned __int64 v1;
 	if (auiArg1 != apArg3->u0)
 	{
-	unsigned __int64 v0 = apThis->u30;
+	unsigned __int64 u302 = apThis->u30;
 	apArg3->u0 = auiArg1;
-	apArg3->u8 = v0;
-	v1 = v0;
+	apArg3->u8 = u302;
+	v1 = u302;
 	}
 	else
 	{
@@ -2114,9 +2114,9 @@ void Scaleform_Render_Primitive_emitToHAL(Object* apThis, unsigned __int64 auiAr
 	}
 	else
 	{
-	unsigned __int64 v2 = apArg2->u58;
-	apArg3->u8 = v2;
-	v3 = v2;
+	unsigned __int64 u582 = apArg2->u58;
+	apArg3->u8 = u582;
+	v3 = u582;
 	}
 	if (apThis->u58 < apThis->u48)
 	{
@@ -2131,12 +2131,12 @@ namespace ns_Scaleform_Render_Primitive_prepare {
 void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(uint64_t* out, uint64_t a2, void* a1, uint64_t a4, uint64_t a5, uint64_t a6);
 int Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(uint64_t* node, bool flag);
 
-int Scaleform_Render_Primitive_prepare(void* a1, uint64_t a2, uint64_t* a3, uint64_t a4, uint64_t a5, uint64_t a6, bool a7)
+int Scaleform_Render_Primitive_prepare(void* self, uint64_t item, uint64_t* prepareBuffer, uint64_t emitBuffer, uint64_t hal, uint64_t cache, bool waitForCache)
 {
-    if (a2 != *a3) {
-        Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(a3, a2, a1, a4, a5, a6);
+    if (item != *prepareBuffer) {
+        Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(prepareBuffer, item, self, emitBuffer, hal, cache);
     }
-    return Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(a3, a7);
+    return Scaleform_Render_PrimitivePrepareBuffer_ProcessPrimitive(prepareBuffer, waitForCache);
 }
 }   // namespace ns_Scaleform_Render_Primitive_prepare
 

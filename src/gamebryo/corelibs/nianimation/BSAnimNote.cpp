@@ -182,8 +182,8 @@ void BSAnimNote_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiObject_CopyMembers();
 	apArg1->u10 = apThis->u10;
-	unsigned int v0 = apThis->u14;
-	apArg1->u14 = v0;
+	unsigned int u142 = apThis->u14;
+	apArg1->u14 = u142;
 }
 }   // namespace ns_BSAnimNote_CopyMembers
 

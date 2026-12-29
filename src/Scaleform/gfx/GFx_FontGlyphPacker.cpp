@@ -44,15 +44,15 @@ extern "C" {
     bool Scaleform_GFx_IsEqualGeometry(void* param_rcx, void* param_rdx);
 }
 
-bool Scaleform_HashNode_operator_eq_FontGlyphPacker(void* param_rcx, void** param_rdx)
+bool Scaleform_HashNode_operator_eq_FontGlyphPacker(void* self, void** src)
 {
-    void* ptr_rcx = *(void**)param_rcx;
-    void* ptr_rdx = *param_rdx;
+    void* ptr_rcx = *(void**)self;
+    void* ptr_rdx = *src;
 
     if (ptr_rcx == ptr_rdx)
     {
-        void* arg_rcx = *(void**)((uint8_t*)param_rcx + 8);
-        void* arg_rdx = *(void**)((uint8_t*)param_rdx + 8);
+        void* arg_rcx = *(void**)((uint8_t*)self + 8);
+        void* arg_rdx = *(void**)((uint8_t*)src + 8);
 
         if (Scaleform_GFx_IsEqualGeometry(arg_rcx, arg_rdx))
         {
@@ -1700,21 +1700,21 @@ extern "C" void Scaleform_RefCountNTSImpl_Release(void* request);
 
 // Creates a request object for the caller and hands it to the dispatcher.
 // src: reasoned name
-void Scaleform_GFx_GFx_GenerateFontBitmaps(void* self, void* a2, void* a3, void* a4, void* a5, void* a6, uint8_t a7)
+void Scaleform_GFx_GFx_GenerateFontBitmaps(void* self, void* fonts, void* pimageCreator, void* plog, void* pidGenerator, void* fontHeap, uint8_t threadedLoading)
 {
     if (self == NULL)
         return;
-    if (a3 == NULL)
+    if (pimageCreator == NULL)
         return;
 
     Allocator* allocator = Scaleform_Memory_pGlobalHeap;
     void* request = allocator->vtbl->allocate(allocator, 0x408, 0);
     if (request != NULL)
-        request = Scaleform_GFx_FontGlyphPacker_ctor(request, self, a3, a4, a5, a6, a7);
+        request = Scaleform_GFx_FontGlyphPacker_ctor(request, self, pimageCreator, plog, pidGenerator, fontHeap, threadedLoading);
     else
         request = NULL;
 
-    Scaleform_GFx_FontGlyphPacker_GenerateFontBitmaps(request, a2);
+    Scaleform_GFx_FontGlyphPacker_GenerateFontBitmaps(request, fonts);
     if (request != NULL)
         Scaleform_RefCountNTSImpl_Release(request);
 }
@@ -2198,22 +2198,22 @@ void Scaleform_ArrayPagedBase_PushBack_uint(Object* object, const uint32_t* valu
 namespace ns_Scaleform_ArrayPagedBase_PushBack_RectType {
 extern void Scaleform_ArrayPagedBase_allocatePage_RectType(uint64_t, uint64_t);
 
-void Scaleform_ArrayPagedBase_PushBack_RectType(int64_t argument1,uint32_t *argument2)
+void Scaleform_ArrayPagedBase_PushBack_RectType(int64_t self,uint32_t *val)
 {
   uint32_t *value1;
   uint64_t value2;
 
-  value2 = *(uint64_t *)(argument1 + 8) >> 8;
-  if (value2 >= *(uint64_t *)(argument1 + 0x10)) {
-    Scaleform_ArrayPagedBase_allocatePage_RectType((uint64_t)(argument1), (uint64_t)(value2));
+  value2 = *(uint64_t *)(self + 8) >> 8;
+  if (value2 >= *(uint64_t *)(self + 0x10)) {
+    Scaleform_ArrayPagedBase_allocatePage_RectType((uint64_t)(self), (uint64_t)(value2));
   }
   value1 = (uint32_t *)
-           (*(int64_t *)(*(int64_t *)(argument1 + 0x20) + value2 * 8) +
-           (uint64_t)*(uint8_t *)(argument1 + 8) * 0xc);
-  *value1 = *argument2;
-  value1[1] = argument2[1];
-  value1[2] = argument2[2];
-  *(int64_t *)(argument1 + 8) = *(int64_t *)(argument1 + 8) + 1;
+           (*(int64_t *)(*(int64_t *)(self + 0x20) + value2 * 8) +
+           (uint64_t)*(uint8_t *)(self + 8) * 0xc);
+  *value1 = *val;
+  value1[1] = val[1];
+  value1[2] = val[2];
+  *(int64_t *)(self + 8) = *(int64_t *)(self + 8) + 1;
   return;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_RectType

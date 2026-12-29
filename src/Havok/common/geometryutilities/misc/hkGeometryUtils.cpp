@@ -1050,7 +1050,7 @@ extern void hkErrStream_dtor(uint64_t);
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *argument1,int argument2)
+void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *self,int e)
 {
   uint32_t *value1;
   uint64_t value2;
@@ -1058,14 +1058,14 @@ void hkGeometryUtils_Node_warnAboutInconsistentWinding(uint32_t *argument1,int a
   uint8_t buffer228 [32];
   uint8_t buffer208 [512];
 
-  value3 = (uint32_t *)((int64_t)argument2 * 0x38 + *(int64_t *)(argument1 + 2));
+  value3 = (uint32_t *)((int64_t)e * 0x38 + *(int64_t *)(self + 2));
   if ((*(char *)((int64_t)value3 + 0x31) != '\0') && (1 < (int)value3[4])) {
     hkErrStream_ctor((uint64_t)(buffer228), (uint64_t)(buffer208), (uint64_t)(0x200));
     value1 = *(uint32_t **)(value3 + 6);
     value2 = hkOstream_operator_shl_char_2((uint64_t)(buffer228), (uint64_t)("Edge ("));
     value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*value3));
     value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_empty_14));
-    value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*argument1));
+    value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*self));
     value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(") has inconsistent winding in triangles "));
     value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*value1));
     value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_and));
@@ -1386,17 +1386,17 @@ void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node_Edge(Item56* items, int 
 namespace ns_hkArrayUtil_constructWithCopy_hkGeometryUtils_Node {
 extern void hkGeometryUtils_Node_ctor(uint64_t, uint64_t);
 
-void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node(int64_t argument1,uint32_t argument2,uint64_t argument3)
+void hkArrayUtil_constructWithCopy_hkGeometryUtils_Node(int64_t t,uint32_t n,uint64_t tcopy)
 {
   uint64_t value1;
 
-  if (0 < (int)argument2) {
-    value1 = (uint64_t)argument2;
+  if (0 < (int)n) {
+    value1 = (uint64_t)n;
     do {
-      if (argument1 != 0) {
-        hkGeometryUtils_Node_ctor((uint64_t)(argument1), (uint64_t)(argument3));
+      if (t != 0) {
+        hkGeometryUtils_Node_ctor((uint64_t)(t), (uint64_t)(tcopy));
       }
-      argument1 = argument1 + 0x18;
+      t = t + 0x18;
       value1 = value1 - 1;
     } while (value1 != 0);
   }
@@ -3533,40 +3533,40 @@ void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(ItemArray* ar
 
 // @f4 0x141837dd0
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap {
-void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap
 
 // @f4 0x141837e00
 namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_swap {
-void hkArray_hkVector4f_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkVector4f_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkVector4f_hkContainerHeapAllocator_swap

@@ -1137,13 +1137,13 @@ void NavMeshObstacleManager_RequestPause_Object::NavMeshObstacleManager_RequestP
 
 // @f4 0x1407582a0
 namespace ns_NavMeshObstacleManager_Resume {
-uint32_t NavMeshObstacleManager_Resume(uint64_t arg1)
+uint32_t NavMeshObstacleManager_Resume(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x2a8);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x2a8);
     if ((value1 + 0xfffffffeu) > 1) {
         return (value1 + 0xfffffffeu);
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2a8) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x2a8) = 0;
     return (value1 + 0xfffffffeu);
 }
 }   // namespace ns_NavMeshObstacleManager_Resume
@@ -4496,11 +4496,11 @@ extern "C" {
     void NavMeshObstacleManager_GatherObstaclesFor3DRecursive(void* param_rcx, uint8_t param_edx, void* param_r8);
 }
 
-int32_t NavMeshObstacleManager_lambda_7346a7c8_operator_call(void* param_rcx, void* param_rdx)
+int32_t NavMeshObstacleManager_lambda_7346a7c8_operator_call(void* self, void* apObject)
 {
-    void* param_rcx_vtable = *(void**)param_rcx;
-    void* param_r8 = *(void**)((uint8_t*)param_rcx + 8);
-    void* param_rcx_r9 = param_rdx;
+    void* param_rcx_vtable = *(void**)self;
+    void* param_r8 = *(void**)((uint8_t*)self + 8);
+    void* param_rcx_r9 = apObject;
     uint8_t param_edx = *(uint8_t*)param_rcx_vtable;
 
     NavMeshObstacleManager_GatherObstaclesFor3DRecursive(param_rcx_r9, param_edx, param_r8);
@@ -4515,11 +4515,11 @@ extern "C" {
     void NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(void* param_rcx, uint8_t param_edx, void* param_r8);
 }
 
-int32_t NavMeshObstacleManager_lambda_8bb11850_operator_call(void* param_rcx, void* param_rdx)
+int32_t NavMeshObstacleManager_lambda_8bb11850_operator_call(void* self, void* apObject)
 {
-    void* param_rcx_vtable = *(void**)param_rcx;
-    void* param_r8 = *(void**)((uint8_t*)param_rcx + 8);
-    void* param_rcx_r9 = param_rdx;
+    void* param_rcx_vtable = *(void**)self;
+    void* param_r8 = *(void**)((uint8_t*)self + 8);
+    void* param_rcx_r9 = apObject;
     uint8_t param_edx = *(uint8_t*)param_rcx_vtable;
 
     NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(param_rcx_r9, param_edx, param_r8);
@@ -6123,7 +6123,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
     __int64 ptr3;
     __int64 ptr4;
     __int64 ptr5;
-    int value4;
+    int interlockedDecrement;
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
@@ -6168,8 +6168,8 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
                 }
                 *(__int64*)((char*)ptr3 + 0x18) = ptr4;
                 if (ptr5 != 0) {
-                    value4 = _InterlockedDecrement((long*)((char*)ptr5 + 8));
-                    if (value4 == 0) {
+                    interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr5 + 8));
+                    if (interlockedDecrement == 0) {
                         ((VObject*)ptr5)->Unk_01();
                     }
                 }
@@ -6220,7 +6220,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
     __int64 ptr3;
     __int64 ptr4;
     __int64 ptr5;
-    int value4;
+    int interlockedDecrement;
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
@@ -6265,8 +6265,8 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
                 }
                 *(__int64*)((char*)ptr3 + 0x18) = ptr4;
                 if (ptr5 != 0) {
-                    value4 = _InterlockedDecrement((long*)((char*)ptr5 + 8));
-                    if (value4 == 0) {
+                    interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr5 + 8));
+                    if (interlockedDecrement == 0) {
                         ((VObject*)ptr5)->Unk_01();
                     }
                 }
@@ -6969,7 +6969,7 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
     return count;
 }
 
-void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t a1,uint64_t a2,char a3)
+void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
     int64_t *v1;
     int64_t *v2;
@@ -6977,13 +6977,13 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t a1,uint64_t a2,cha
     int v4;
     uint32_t *v5;
 
-    v5 = *(uint32_t **)(a1 + 0x20);
+    v5 = *(uint32_t **)(self + 0x20);
     if (v5 != (uint32_t *)0x0) {
-        v4 = *(int *)(a1 + 4);
+        v4 = *(int *)(self + 4);
         while (v4 != 0) {
             v4 = v4 + -1;
             if (*(int64_t *)(v5 + 4) != 0) {
-                ClearObstaclesFtor_operator_call(a2,*v5,v5 + 2);
+                ClearObstaclesFtor_operator_call(aFunctor,*v5,v5 + 2);
                 v2 = *(int64_t **)(v5 + 2);
                 *(uint64_t *)(v5 + 4) = 0;
                 if (v2 != (int64_t *)0x0) {
@@ -6993,21 +6993,21 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t a1,uint64_t a2,cha
             }
             v5 = v5 + 6;
         }
-        if (a3 != '\0') {
-            v3 = *(uint8_t **)(a1 + 0x20);
+        if (abFreeMemory != '\0') {
+            v3 = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
-            *(uint32_t *)(a1 + 4) = 0;
-            *(uint64_t *)(a1 + 0x20) = 0;
+            *(uint32_t *)(self + 4) = 0;
+            *(uint64_t *)(self + 0x20) = 0;
         }
     }
     else {
-        *(uint32_t *)(a1 + 4) = 0;
+        *(uint32_t *)(self + 4) = 0;
     }
-    *(uint32_t *)(a1 + 8) = *(uint32_t *)(a1 + 4);
-    *(uint32_t *)(a1 + 0xc) = *(uint32_t *)(a1 + 4);
+    *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
+    *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
     return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ClearObstaclesFtor
@@ -7611,10 +7611,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_bhkNPCollisionObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_bhkNPCollisionObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSTSetKeyValuePolicy(table);
     }
 }
@@ -7641,10 +7641,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_NavMeshObstacleManager(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_NavMeshObstacleManager(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_NavMeshObstacleManager(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_NavMeshObstacleManager(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshObstacleData(table);
     }
 }
@@ -9177,9 +9177,9 @@ struct Type3_0
 
 unsigned int BSTArray_Add_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -11246,10 +11246,10 @@ namespace ns_BSTScatterTableKernel_Remove_BSNavmeshReferenceObstacleArray {
 
 void* BSTScatterTableKernel_ConditionalRemoveAt_BSNavmeshReferenceObstacleArray(void* p1, void* p2, void* p3, void* p4, Scratch* scratch);
 
-void* BSTScatterTableKernel_Remove_BSNavmeshReferenceObstacleArray(void* p1, void* p2, void* p3, void* p4)
+void* BSTScatterTableKernel_Remove_BSNavmeshReferenceObstacleArray(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     Scratch scratch;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSNavmeshReferenceObstacleArray(p1, p2, p3, p4, &scratch);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSNavmeshReferenceObstacleArray(self, apTable, auiHashValue, aKey, &scratch);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BSNavmeshReferenceObstacleArray
 

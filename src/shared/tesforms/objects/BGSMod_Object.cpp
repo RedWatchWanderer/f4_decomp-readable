@@ -1279,18 +1279,18 @@ extern uint32_t TESModelDB_ExistsIn(uint64_t);
 extern uint32_t BGSMod_Attachment_Mod_GetHighResLODModel(uint64_t, uint64_t, uint32_t);
 extern uint32_t BGSMod_Attachment_Mod_GetFirstPersonModel(uint64_t, uint64_t, uint32_t);
 
-char BGSMod_Attachment_Mod_GetHighResOrFirstPersonModelName(uint64_t argument1,char argument2,int64_t argument3,uint32_t argument4)
+char BGSMod_Attachment_Mod_GetHighResOrFirstPersonModelName(uint64_t self,char abFirstPerson,int64_t apOutModelNameBuffer,uint32_t auiOutModelNameBufferSize)
 {
   char value1;
 
-  if (argument3 != 0) {
-    if (((argument2 != '\0') && (value1 = BGSMod_Attachment_Mod_GetFirstPersonModel((uint64_t)(argument1), (uint64_t)(argument3), (uint32_t)(argument4)), value1 != '\0')) &&
-       (value1 = TESModelDB_ExistsIn((uint64_t)(argument3)), value1 != '\0')) {
+  if (apOutModelNameBuffer != 0) {
+    if (((abFirstPerson != '\0') && (value1 = BGSMod_Attachment_Mod_GetFirstPersonModel((uint64_t)(self), (uint64_t)(apOutModelNameBuffer), (uint32_t)(auiOutModelNameBufferSize)), value1 != '\0')) &&
+       (value1 = TESModelDB_ExistsIn((uint64_t)(apOutModelNameBuffer)), value1 != '\0')) {
       return value1;
     }
-    value1 = BGSMod_Attachment_Mod_GetHighResLODModel((uint64_t)(argument1), (uint64_t)(argument3), (uint32_t)(argument4));
+    value1 = BGSMod_Attachment_Mod_GetHighResLODModel((uint64_t)(self), (uint64_t)(apOutModelNameBuffer), (uint32_t)(auiOutModelNameBufferSize));
     if (value1 != '\0') {
-      value1 = TESModelDB_ExistsIn((uint64_t)(argument3));
+      value1 = TESModelDB_ExistsIn((uint64_t)(apOutModelNameBuffer));
       return value1;
     }
   }
@@ -2287,27 +2287,27 @@ uint64_t TESDataHandler_ForEachFormOfType_lambda_6a926313(uint64_t, uint32_t, ui
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t arg1, uint64_t arg2)
+void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arModA)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    if (arg1 == 0) {
+    if (apLooseMod == 0) {
         return;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apLooseMod + 0x1a);
     if (value1 != 0x23) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apLooseMod + 0x10);
     if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
         return;
     }
-    localState1.value1 = arg1;
+    localState1.value1 = apLooseMod;
     const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    localState1.value2 = arg2;
+    localState1.value2 = arModA;
     TESDataHandler_ForEachFormOfType_lambda_6a926313(value4, 0x90, reinterpret_cast<uintptr_t>(&localState1));
     return;
 }
@@ -3168,11 +3168,11 @@ void BGSMod::Attachment::Mod::FreeModAssociationArray() const {
 namespace ns_BGSMod_DetachParentsAddedByNode {
 uint64_t BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(uint64_t, uint64_t);
 
-uint64_t BGSMod_DetachParentsAddedByNode(uint64_t arg1, uint64_t arg2)
+uint64_t BGSMod_DetachParentsAddedByNode(uint64_t arspNode, uint64_t arRoot)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    outputValue1 = arg2;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspNode);
+    outputValue1 = arRoot;
     const uint64_t callResult1 = BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -3183,20 +3183,20 @@ namespace ns_BGSMod_Object_lambda_1f42233b_operator_call {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 uint64_t BGSMod_Attachment_Mod_Attach3D_NiNode(uint64_t, uint64_t, uint64_t, uint64_t);
 
-bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *argument1,int64_t *argument2)
+bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *self,int64_t *apObject)
 
 {
-  uint32_t value1;
+  uint32_t niNode;
   int64_t value2;
 
-  if (argument2 != (int64_t *)0x0) {
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x20)))((uint64_t)(argument2));
-    if ((value2 != 0) && (value2 != *(int64_t *)*argument1)) {
-      value1 = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(argument1[2]),(uint64_t)(value2),(uint64_t)(*(int64_t *)*argument1),(uint64_t)(*(uint64_t *)argument1[3])));
-      *(uint32_t *)argument1[1] = value1;
+  if (apObject != (int64_t *)0x0) {
+    value2 = (*reinterpret_cast<const StoredCallback1*>((*apObject + 0x20)))((uint64_t)(apObject));
+    if ((value2 != 0) && (value2 != *(int64_t *)*self)) {
+      niNode = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(value2),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
+      *(uint32_t *)self[1] = niNode;
     }
   }
-  return *(int *)argument1[1] == 0;
+  return *(int *)self[1] == 0;
 }
 }   // namespace ns_BGSMod_Object_lambda_1f42233b_operator_call
 
@@ -5090,12 +5090,12 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable[];
 
-uint64_t ConcreteFormFactory_BGSMod_Attachment_Mod_144_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t ConcreteFormFactory_BGSMod_Attachment_Mod_144_ctor(uint64_t self, uint64_t apName)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable);
-    IFormFactory_RegisterFormFactory(0x90, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apName;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable);
+    IFormFactory_RegisterFormFactory(0x90, self);
+    return self;
 }
 }   // namespace ns_ConcreteFormFactory_BGSMod_Attachment_Mod_144_ctor
 
@@ -5106,13 +5106,13 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 extern unsigned char ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable[];
 extern unsigned char ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_vftable[];
 
-uint64_t ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_ctor(uint64_t self, uint64_t apName)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable);
-    IFormFactory_RegisterFormFactory(0x90, arg1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_vftable);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apName;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable);
+    IFormFactory_RegisterFormFactory(0x90, self);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_vftable);
+    return self;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_ctor
 
@@ -5322,11 +5322,11 @@ uint64_t IFormFactory_dtor(uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable[];
 
-uint64_t ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_dtor(uint64_t arg1)
+uint64_t ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSMod_Attachment_Mod_144_vftable);
     IFormFactory_UnregisterFormFactory(0x90);
-    return IFormFactory_dtor(arg1);
+    return IFormFactory_dtor(self);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMod_Attachment_Mod_144_110_1_dtor
 
@@ -6456,13 +6456,13 @@ namespace ns_BGSTypedKeywordValue_2_Load_TESFile {
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 uint64_t BGSTypedKeywordValue_2_Load_uint(uint64_t, uint32_t, uint64_t);
 
-uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uint64_t apOwner)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    TESFile_GetChunkData_uint(arg2, reinterpret_cast<uintptr_t>(&outputValue1), 4);
+    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 4);
     const uint32_t value3 = outputValue1;
-    const uint64_t callResult2 = BGSTypedKeywordValue_2_Load_uint(arg1, value3, arg3);
+    const uint64_t callResult2 = BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);
     return callResult2;
 }
 }   // namespace ns_BGSTypedKeywordValue_2_Load_TESFile
@@ -6510,41 +6510,41 @@ void TESForm_AddCompileIndex(__int64, __int64);
 __int64 BGSKeyword_GetIndexForTypedKeyword(__int64, int);
 __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 
-__int64 BGSTypedKeywordValue_5_Load(__int64 a0, int a1, __int64 a2)
+__int64 BGSTypedKeywordValue_5_Load(__int64 self, int auiID, __int64 apOwner)
 {
     __int64 v1002;
     __int64 v1003;
     int v_lh1;
     unsigned int v1004;
     __int64 v1005;
-    __int64 v1010;
+    __int64 file;
     __int64 v1019;
     __int64 v1020;
     unsigned int v1034;
-    __int64 v1039;
+    __int64 formByNumericID;
     __int64 v1048;
     __int64 v1049;
     unsigned int v1050;
     __int64 v1051;
     unsigned int v1064;
     __int64 v1065;
-    v1002 = (unsigned int)((unsigned int)(a1));
-    v1003 = (__int64)((__int64)(a0));
+    v1002 = (unsigned int)((unsigned int)(auiID));
+    v1003 = (__int64)((__int64)(self));
     v_lh1 = (int)((unsigned int)(v1002));
-    if ((unsigned int)(a1) != (unsigned int)0) {
-        if ((__int64)(a2) != (__int64)0) {
+    if ((unsigned int)(auiID) != (unsigned int)0) {
+        if ((__int64)(apOwner) != (__int64)0) {
             v1004 = (unsigned int)((int)(-1));
-            v1005 = (__int64)((__int64)(a2));
-            v1010 = (__int64)TESForm_GetFile((__int64)(v1005), (int)((int)(v1004)));
+            v1005 = (__int64)((__int64)(apOwner));
+            file = (__int64)TESForm_GetFile((__int64)(v1005), (int)((int)(v1004)));
             v1019 = (__int64)((__int64)&v_lh1);
-            v1020 = (__int64)(v1010);
+            v1020 = (__int64)(file);
             TESForm_AddCompileIndex((__int64)(v1019), (__int64)(v1020));
             v1034 = (unsigned int)(v_lh1);
-            v1039 = (__int64)TESForm_GetFormByNumericID((int)((int)(v1034)));
+            formByNumericID = (__int64)TESForm_GetFormByNumericID((int)((int)(v1034)));
             v1048 = (__int64)((__int64)BGSKeyword_RTTI_Type_Descriptor);
             v1049 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
             v1050 = (unsigned int)((unsigned int)0);
-            v1051 = (__int64)(v1039);
+            v1051 = (__int64)(formByNumericID);
             v1002 = (__int64)RTDynamicCast((__int64)(v1051), (int)((int)(v1050)), (__int64)(v1049), (__int64)(v1048), (int)((int)0));
         }
     }

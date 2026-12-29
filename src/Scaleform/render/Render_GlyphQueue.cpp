@@ -709,9 +709,9 @@ Object* Scaleform_Render_GlyphNode_operator_assign(Object* apThis, Arg1* apArg1)
 	apThis->u20 = apArg1->u20;
 	apThis->u28 = apArg1->u28;
 	apThis->u30 = apArg1->u30;
-	unsigned short v0 = apArg1->u3a;
+	unsigned short u3a2 = apArg1->u3a;
 	apThis->u38 = (unsigned short)apArg1->u38;
-	apThis->u3a = (unsigned short)v0;
+	apThis->u3a = (unsigned short)u3a2;
 	apThis->u3c = apArg1->u3c;
 	return apThis;
 }
@@ -925,16 +925,16 @@ uint64_t Scaleform_Render_GlyphParamHash_operator_call(void* unused, HashNode** 
 namespace ns_Scaleform_Hash_Add_GlyphParamHash {
 uint64_t Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Hash_Add_GlyphParamHash(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_Hash_Add_GlyphParamHash(uint64_t self, uint64_t key, uint64_t value)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg3;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-    localState1.value1 = arg2;
+    localState1.value2 = value;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(key);
+    localState1.value1 = key;
     const uint16_t value4 = *reinterpret_cast<const uint16_t*>(value2 + 0x12);
     const uint16_t value5 = *reinterpret_cast<const uint16_t*>(value2 + 0x10);
     const uint16_t value6 = *reinterpret_cast<const uint16_t*>(value2 + 0xe);
@@ -943,7 +943,7 @@ void Scaleform_Hash_Add_GlyphParamHash(uint64_t arg1, uint64_t arg2, uint64_t ar
     const uint16_t value9 = *reinterpret_cast<const uint16_t*>(value2 + 0x8);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value2);
-    Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(arg1, arg1, reinterpret_cast<uintptr_t>(&localState1), ((((((((static_cast<uint64_t>(static_cast<uint32_t>(value5)) + static_cast<uint64_t>(static_cast<uint32_t>(value5))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value4))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value6))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value7))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value8))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value9))) ^ (value10 >> 6)) ^ value11));
+    Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(self, self, reinterpret_cast<uintptr_t>(&localState1), ((((((((static_cast<uint64_t>(static_cast<uint32_t>(value5)) + static_cast<uint64_t>(static_cast<uint32_t>(value5))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value4))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value6))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value7))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value8))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value9))) ^ (value10 >> 6)) ^ value11));
     return;
 }
 }   // namespace ns_Scaleform_Hash_Add_GlyphParamHash
@@ -996,19 +996,19 @@ struct glyph_head {
   uint64_t words[7];
 };
 
-uint64_t * Scaleform_ListAllocBase_Alloc_GlyphNode(uint64_t argument1,uint64_t *argument2)
+uint64_t * Scaleform_ListAllocBase_Alloc_GlyphNode(uint64_t self,uint64_t *v)
 {
   uint16_t value1;
   uint16_t value3;
   uint64_t *value2;
 
   value2 = (uint64_t *)Scaleform_ListAllocBase_allocate_GlyphNode();
-  *(glyph_head *)value2 = *(glyph_head *)argument2;
-  value1 = *(uint16_t *)((int64_t)argument2 + 0x38);
-  value3 = *(uint16_t *)((int64_t)argument2 + 0x3a);
+  *(glyph_head *)value2 = *(glyph_head *)v;
+  value1 = *(uint16_t *)((int64_t)v + 0x38);
+  value3 = *(uint16_t *)((int64_t)v + 0x3a);
   *(uint16_t *)(value2 + 7) = value1;
   *(uint16_t *)((int64_t)value2 + 0x3a) = value3;
-  *(uint32_t *)((int64_t)value2 + 0x3c) = *(uint32_t *)((int64_t)argument2 + 0x3c);
+  *(uint32_t *)((int64_t)value2 + 0x3c) = *(uint32_t *)((int64_t)v + 0x3c);
   return value2;
 }
 }   // namespace ns_Scaleform_ListAllocBase_Alloc_GlyphNode
@@ -1752,9 +1752,9 @@ void Scaleform_ListAllocBase_ClearAndRelease_GlyphSlot(Object* apThis)
 	v1 = (Type1_0*)v0;
 	do
 	{
-	unsigned __int64 v2 = v1->u3398;
+	unsigned __int64 u33982 = v1->u3398;
 	Scaleform_Memory_pGlobalHeap->V12(v1);
-	v1 = (Type1_0*)v2;
+	v1 = (Type1_0*)u33982;
 	} while (v1);
 	}
 	apThis->u10 = 0x7f;
@@ -1839,18 +1839,18 @@ uint32_t Scaleform_Render_GlyphQueue_ComputeUsedArea(Owner* owner)
 namespace ns_Scaleform_Render_GlyphQueue_CreateNotifier {
 uint64_t Scaleform_ListAllocBase_allocate_TextNotifier(uint64_t);
 
-uint64_t Scaleform_Render_GlyphQueue_CreateNotifier(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t Scaleform_Render_GlyphQueue_CreateNotifier(uint64_t self, uint64_t node, uint64_t tm)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x18);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(node + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x50);
     if (!(value2 == value1 + 0x50)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x10);
-        if (!(arg3 != value3)) {
+        if (!(tm != value3)) {
             return static_cast<uint64_t>(0);
         }
-        const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_TextNotifier((arg1 + 0x118));
+        const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_TextNotifier((self + 0x118));
         *reinterpret_cast<uint64_t*>(callResult1 + 0x18) = value1;
-        *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = arg3;
+        *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = tm;
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value1 + 0x50);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = value1 + 0x50;
         *reinterpret_cast<uint64_t*>(callResult1) = value7;
@@ -1859,9 +1859,9 @@ uint64_t Scaleform_Render_GlyphQueue_CreateNotifier(uint64_t arg1, uint64_t arg2
         *reinterpret_cast<uint64_t*>(value1 + 0x50) = callResult1;
         return callResult1;
     }
-    const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_TextNotifier((arg1 + 0x118));
+    const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_TextNotifier((self + 0x118));
     *reinterpret_cast<uint64_t*>(callResult1 + 0x18) = value1;
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = arg3;
+    *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = tm;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value1 + 0x50);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = value1 + 0x50;
     *reinterpret_cast<uint64_t*>(callResult1) = value6;
@@ -2634,14 +2634,14 @@ void Scaleform_Render_GlyphQueue_PrintMemStats()
 
 // @f4 0x142474890
 namespace ns_Scaleform_List2_PushBack {
-uint64_t Scaleform_List2_PushBack(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_List2_PushBack(uint64_t self, uint64_t p)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x20) = arg1;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x18) = value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(value4 + 0x20) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    *reinterpret_cast<uint64_t*>(p + 0x20) = self;
+    *reinterpret_cast<uint64_t*>(p + 0x18) = value1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    *reinterpret_cast<uint64_t*>(value4 + 0x20) = p;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = p;
     return value4;
 }
 }   // namespace ns_Scaleform_List2_PushBack
@@ -2688,28 +2688,28 @@ void Scaleform_List_PushBack_TextNotifier(ListNode* node, ListNode* other)
 
 // @f4 0x1424748f0
 namespace ns_Scaleform_List2_PushFront {
-uint64_t Scaleform_List2_PushFront(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_List2_PushFront(uint64_t self, uint64_t p)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x28) = arg1;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x30) = value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    *reinterpret_cast<uint64_t*>(value4 + 0x28) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = arg2;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    *reinterpret_cast<uint64_t*>(p + 0x28) = self;
+    *reinterpret_cast<uint64_t*>(p + 0x30) = value1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    *reinterpret_cast<uint64_t*>(value4 + 0x28) = p;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = p;
     return value4;
 }
 }   // namespace ns_Scaleform_List2_PushFront
 
 // @f4 0x142474910
 namespace ns_Scaleform_List_PushFront_GlyphSlot {
-uint64_t Scaleform_List_PushFront_GlyphSlot(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_List_PushFront_GlyphSlot(uint64_t self, uint64_t p)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(value4) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(p) = self;
+    *reinterpret_cast<uint64_t*>(p + 0x8) = value1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(value4) = p;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = p;
     return value4;
 }
 }   // namespace ns_Scaleform_List_PushFront_GlyphSlot
@@ -2727,13 +2727,13 @@ void Scaleform_Hash_Remove_Render(void)
 
 // @f4 0x142474940
 namespace ns_Scaleform_List2_Remove_GlyphSlot_Active {
-void Scaleform_List2_Remove_GlyphSlot_Active(uint64_t arg1)
+void Scaleform_List2_Remove_GlyphSlot_Active(uint64_t p)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p + 0x28);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(p + 0x30);
     *reinterpret_cast<uint64_t*>(value1 + 0x30) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(p + 0x30);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(p + 0x28);
     *reinterpret_cast<uint64_t*>(value4 + 0x28) = value5;
 }
 }   // namespace ns_Scaleform_List2_Remove_GlyphSlot_Active
@@ -2755,13 +2755,13 @@ void Scaleform_List2_Remove_GlyphSlot_Band(Node* node)
 
 // @f4 0x142474980
 namespace ns_Scaleform_List_Remove {
-void Scaleform_List_Remove(uint64_t arg1)
+void Scaleform_List_Remove(uint64_t p)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(p + 0x8);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(p + 0x8);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(p);
     *reinterpret_cast<uint64_t*>(value4) = value5;
 }
 }   // namespace ns_Scaleform_List_Remove
@@ -2897,10 +2897,10 @@ namespace ns_Scaleform_Render_GlyphQueue_UnpinAllSlots {
 uint64_t Scaleform_Render_Fence_Release(uint64_t);
 uint64_t Scaleform_Render_FenceImpl_WaitFence(uint64_t, uint32_t);
 
-void Scaleform_Render_GlyphQueue_UnpinAllSlots(uint64_t arg1)
+void Scaleform_Render_GlyphQueue_UnpinAllSlots(uint64_t self)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
-    if (value101 == arg1 + 0x48) {
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (value101 == self + 0x48) {
         return;
     } else {
         uint64_t loopValue1 = value101;
@@ -2923,7 +2923,7 @@ void Scaleform_Render_GlyphQueue_UnpinAllSlots(uint64_t arg1)
             *reinterpret_cast<uint64_t*>(loopValue1 + 0x60) = static_cast<uint64_t>(0);
             const uint64_t value861 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x8);
             loopValue1 = value861;
-            if (loopValue1 != arg1 + 0x48) {
+            if (loopValue1 != self + 0x48) {
                 continue;
             } else {
                 return;

@@ -10,6 +10,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "BSPointerHandle.h"
+#include "fields/ScriptEffect.h"
 
 // @f4 0x140c7eaf0
 namespace ns_ScriptEffect_lambda_3917b636_operator_call {
@@ -50,13 +51,13 @@ extern "C" void ActiveEffect_ctor(void* self);
 extern "C" void* EffectItem_GetScript(void* self);
 extern "C" void* ScriptEffect_vftable;
 
-extern "C" void* ScriptEffect_ctor(void* self, void* a2, void* a3, void* a4)
+extern "C" void* ScriptEffect_ctor(void* self, void* apCaster, void* apSpell, void* apEffect)
 {
     ActiveEffect_ctor(self);
     *(void**)self = &ScriptEffect_vftable;
-    void* result = EffectItem_GetScript(a4);
-    *(void**)((uint8_t*)self + 0x98) = result;
-    *(void**)((uint8_t*)self + 0xA0) = nullptr;
+    void* result = EffectItem_GetScript(apEffect);
+    *(void* *)&((fields::ScriptEffect *)self)->pScript = result;
+    *(void* *)&((fields::ScriptEffect *)self)->pEffectLocals = nullptr;
     return self;
 }
 }   // namespace ns_ScriptEffect_ctor
@@ -86,9 +87,9 @@ void ScriptLocals_dtor(char*);
 void ActiveEffect_ClearTargetImpl(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScriptEffect_ClearTargetImpl(char* arg0)
+void ScriptEffect_ClearTargetImpl(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xA0));
+    char* value1 = *reinterpret_cast<char**>((self + 0xA0));
     if (value1 != 0) {
         ScriptLocals_dtor(value1);
         int value3 = MemoryManager_Instance_uiinitFence;
@@ -97,7 +98,7 @@ void ScriptEffect_ClearTargetImpl(char* arg0)
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
     }
-    ActiveEffect_ClearTargetImpl(arg0);
+    ActiveEffect_ClearTargetImpl(self);
 }
 }   // namespace ns_ScriptEffect_ClearTargetImpl
 
@@ -144,20 +145,20 @@ void Script_RunScriptEffectFinish(char*, char*, char*);
 void ScriptLocals_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScriptEffect_Finish(char* arg0)
+void ScriptEffect_Finish(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x98));
+    char* value1 = *reinterpret_cast<char**>((self + 0x98));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x58));
+        char* value2 = *reinterpret_cast<char**>((self + 0x58));
         if (value2 != 0) {
             char* value3 = *reinterpret_cast<char**>(value2);
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0xA0));
+            char* value4 = *reinterpret_cast<char**>((self + 0xA0));
             char* result5 = (*reinterpret_cast<char* (***)(char*)>(value2))[2](value2);
-            char* value6 = *reinterpret_cast<char**>((arg0 + 0x98));
+            char* value6 = *reinterpret_cast<char**>((self + 0x98));
             Script_RunScriptEffectFinish(value6, result5, value4);
         }
     }
-    char* value8 = *reinterpret_cast<char**>((arg0 + 0xA0));
+    char* value8 = *reinterpret_cast<char**>((self + 0xA0));
     if (value8 != 0) {
         ScriptLocals_dtor(value8);
         int value10 = MemoryManager_Instance_uiinitFence;
@@ -165,7 +166,7 @@ void ScriptEffect_Finish(char* arg0)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value8, false);
-        *reinterpret_cast<char**>((arg0 + 0xA0)) = 0;
+        *reinterpret_cast<char**>((self + 0xA0)) = 0;
     }
 }
 }   // namespace ns_ScriptEffect_Finish
@@ -199,10 +200,10 @@ void ScriptEffect_Update(Object* apThis, float afArg1)
 {
 	if (apThis->u98)
 	{
-	Type1_58* v0 = apThis->p58;
-	if (v0)
+	Type1_58* p582 = apThis->p58;
+	if (p582)
 	{
-	unsigned __int64 r0 = v0->V2();
+	unsigned __int64 r0 = p582->V2();
 	Script_RunScriptEffectUpdate(apThis->u98, r0, apThis->ua0, afArg1);
 	}
 	}
@@ -603,15 +604,15 @@ extern char ScriptEffect_vftable[];
 extern char ScriptedRefEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* ScriptedRefEffect_ctor(char* arg0, char* arg1, char* arg2, char* arg3)
+char* ScriptedRefEffect_ctor(char* self, char* apCaster, char* apSpell, char* apEffect)
 {
     ActiveEffect_ctor();
-    *reinterpret_cast<char**>(arg0) = ScriptEffect_vftable;
-    char* result2 = EffectItem_GetScript(arg3);
-    *reinterpret_cast<char**>((arg0 + 0x98)) = result2;
-    *reinterpret_cast<char**>((arg0 + 0xA0)) = 0;
-    *reinterpret_cast<char**>(arg0) = ScriptedRefEffect_vftable;
-    return arg0;
+    *reinterpret_cast<char**>(self) = ScriptEffect_vftable;
+    char* result2 = EffectItem_GetScript(apEffect);
+    *reinterpret_cast<char**>((self + 0x98)) = result2;
+    *reinterpret_cast<char**>((self + 0xA0)) = 0;
+    *reinterpret_cast<char**>(self) = ScriptedRefEffect_vftable;
+    return self;
 }
 }   // namespace ns_ScriptedRefEffect_ctor
 

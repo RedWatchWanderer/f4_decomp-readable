@@ -391,11 +391,11 @@ extern "C" void* BSInputEventQueue_GetCachedEvent_MouseMoveEvent(void* self, uin
 extern "C" void MouseMoveEvent_Init(void* self, uint32_t a2, uint32_t a3, uint32_t a4);
 extern "C" void BSInputEventQueue_PushOntoInputQueue(void* self, void* a2);
 
-extern "C" void BSInputEventQueue_AddMouseMoveEvent(void* self, uint32_t a2, uint32_t a3, uint32_t a4)
+extern "C" void BSInputEventQueue_AddMouseMoveEvent(void* self, uint32_t aDeviceID, uint32_t aiInputX, uint32_t aiInputY)
 {
     void* result = BSInputEventQueue_GetCachedEvent_MouseMoveEvent(self, 1, (uint8_t*)self + 0xa58, 3);
     if (result != nullptr) {
-        MouseMoveEvent_Init(result, a2, a3, a4);
+        MouseMoveEvent_Init(result, aDeviceID, aiInputX, aiInputY);
         BSInputEventQueue_PushOntoInputQueue(self, result);
     }
 }
@@ -540,14 +540,14 @@ void BSInputEventQueue_PushOntoInputQueue(Object*, Result0*);
 
 void BSInputEventQueue_AddKinectEvent(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	Result0* r0 = BSInputEventQueue_GetCachedEvent_KinectEvent(apThis, 6, &apThis->ke18, 3);
-	if (r0)
+	Result0* kinectEvent = BSInputEventQueue_GetCachedEvent_KinectEvent(apThis, 6, &apThis->ke18, 3);
+	if (kinectEvent)
 	{
-	r0->u24 = 0;
-	BSFixedString_operator_assign(&r0->k28, auiArg1);
-	BSFixedString_operator_assign(&r0->k38, auiArg2);
-	r0->u34 = 0;
-	BSInputEventQueue_PushOntoInputQueue(apThis, r0);
+	kinectEvent->u24 = 0;
+	BSFixedString_operator_assign(&kinectEvent->k28, auiArg1);
+	BSFixedString_operator_assign(&kinectEvent->k38, auiArg2);
+	kinectEvent->u34 = 0;
+	BSInputEventQueue_PushOntoInputQueue(apThis, kinectEvent);
 	}
 }
 }   // namespace ns_BSInputEventQueue_AddKinectEvent

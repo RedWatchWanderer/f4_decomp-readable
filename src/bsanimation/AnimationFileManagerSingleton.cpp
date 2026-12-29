@@ -348,13 +348,13 @@ void AnimationFileManagerSingleton::CancelAllLoadingIdlesForGraphManager(const S
 namespace ns_AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager {
 uint64_t BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(uint64_t, uint64_t);
 
-uint32_t AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(uint64_t arg1, uint64_t arg2)
+uint32_t AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(uint64_t self, uint64_t arManagerC)
 {
     uint8_t outputValue1;
     uint64_t outputValue2;
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     outputValue1 = 0;
-    BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(arg2, reinterpret_cast<uintptr_t>(&outputValue2));
+    BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(arManagerC, reinterpret_cast<uintptr_t>(&outputValue2));
     const uint8_t value4 = outputValue1;
     return static_cast<uint32_t>(value4);
 }
@@ -629,12 +629,12 @@ unsigned int BSBehaviorGraphSwapSingleton_GetClipGeneratorBinding(unsigned __int
 
 unsigned int AnimationFileManagerSingleton_GetBindingForClipGeneratorImpl(void*, Arg1* apArg1, Arg2* apArg2)
 {
-	unsigned __int64 r0 = BShkbAnimationGraphHelpers_GetGraphFromContext(apArg1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 graphFromContext = BShkbAnimationGraphHelpers_GetGraphFromContext(apArg1);
+	unsigned __int64 v0 = graphFromContext;
 	if (v0)
 	{
-	Type2_10* v1 = apArg1->p10;
-	if (v1)
+	Type2_10* p102 = apArg1->p10;
+	if (p102)
 	{
 	return BSBehaviorGraphSwapSingleton_GetClipGeneratorBinding(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, v0, apArg1->p10->u30, apArg2->u90 & 0xfffffffffffffffe);
 
@@ -1123,7 +1123,7 @@ void PrepareToSendEvents(LinkEntryArray* array) {
 namespace ns_SendEventForLoadedIdles {
 uint64_t BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(uint64_t, uint64_t);
 
-uint32_t SendEventForLoadedIdles(uint64_t arg1)
+uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -1131,8 +1131,8 @@ uint32_t SendEventForLoadedIdles(uint64_t arg1)
     };
     LocalHelperState1 localState1;
     uint8_t localState2;
-    localState1.value1 = arg1;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    localState1.value1 = arSendEventA;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arSendEventA + 0x20);
     localState2 = 0;
     localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
     BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(value2, reinterpret_cast<uintptr_t>(&localState1));
@@ -1145,16 +1145,16 @@ uint32_t SendEventForLoadedIdles(uint64_t arg1)
 namespace ns_AnimationFileManagerSingleton_lambda_24438e4e_operator_call {
 uint64_t BShkbAnimationGraph_ReceiveRequestImpl(uint64_t, uint64_t, uint32_t);
 
-uint64_t AnimationFileManagerSingleton_lambda_24438e4e_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t AnimationFileManagerSingleton_lambda_24438e4e_operator_call(uint64_t self, uint64_t aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aspGraph);
     if (value3 != value2) {
         return value1;
     }
     const uint64_t callResult1 = BShkbAnimationGraph_ReceiveRequestImpl(value2, value1, 0);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint8_t*>(value5) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
@@ -2627,7 +2627,7 @@ namespace ns_LoadingHandleQueue_Clear {
 void LoadingIdleAnimData_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void LoadingHandleQueue_Clear(int64_t *argument1)
+void LoadingHandleQueue_Clear(int64_t *self)
 
 {
 
@@ -2635,13 +2635,13 @@ void LoadingHandleQueue_Clear(int64_t *argument1)
 
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
 
   if (value1 != 0) {
 
-    if (*(uint32_t *)(argument1 + 2) != 0) {
+    if (*(uint32_t *)(self + 2) != 0) {
 
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
 
       do {
 
@@ -2655,9 +2655,9 @@ void LoadingHandleQueue_Clear(int64_t *argument1)
 
     }
 
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
 
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
 
   }
 

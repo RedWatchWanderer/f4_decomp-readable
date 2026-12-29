@@ -49,29 +49,29 @@ namespace ns_BSMultiIndexTriShape_ctor {
 extern uint8_t BSMultiIndexTriShape_vftable[];
 void BSTriShape_ctor(uint8_t*);
 
-uint64_t BSMultiIndexTriShape_ctor(uint64_t a0)
+uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
 {
     uint64_t t0;
-    int32_t r1;
-    BSTriShape_ctor((uint8_t*)a0);
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0) = (uint64_t)BSMultiIndexTriShape_vftable;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x170) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x178) = 0;
-    ((uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x1c0))[0] = (uint64_t)0;
-    *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x1c8) = (uint8_t)0x0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x1cc) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x1d4) = (uint64_t)0;
-    ((uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x1dc))[0] = (uint64_t)0;
-    t0 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x1c0);
+    int32_t interlockedDecrement;
+    BSTriShape_ctor((uint8_t*)self);
+    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x170) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x178) = 0;
+    ((uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0))[0] = (uint64_t)0;
+    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x1c8) = (uint8_t)0x0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1cc) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1d4) = (uint64_t)0;
+    ((uint64_t*)((uint8_t*)(uint8_t*)self + 0x1dc))[0] = (uint64_t)0;
+    t0 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0);
     if ((t0 != (uint64_t)0)) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x1c0) = (uint64_t)0;
-        r1 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-        if ((r1 == 0)) {
+        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1c0) = (uint64_t)0;
+        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+        if ((interlockedDecrement == 0)) {
             ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x158) = (uint8_t)0x7;
-    return a0;
+    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x158) = (uint8_t)0x7;
+    return self;
 }
 }   // namespace ns_BSMultiIndexTriShape_ctor
 

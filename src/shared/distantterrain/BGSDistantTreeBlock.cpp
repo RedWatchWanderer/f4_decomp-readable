@@ -495,10 +495,10 @@ void BGSDistantTreeBlock_OnLoadFinished(Object* apThis)
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x53;
 	apThis->u80 = 1;
-	Type3_78* v1 = apThis->p78;
+	Type3_78* p782 = apThis->p78;
 	kLocal8.u0 = apThis->p78->u4a;
-	kLocal10.u0 = v1->u48;
-	BGSTerrainManager_SetNeedsImmediateUpdate(v1->u0, &kLocal10, &kLocal8);
+	kLocal10.u0 = p782->u48;
+	BGSTerrainManager_SetNeedsImmediateUpdate(p782->u0, &kLocal10, &kLocal8);
 	etMemContextS = v0;
 }
 }   // namespace ns_BGSDistantTreeBlock_OnLoadFinished
@@ -555,15 +555,15 @@ void BGSDistantTreeBlock_CompressInstance(Object* apThis, Arg1* apArg1)
 	unsigned short r2 = BSUtilities_ConvertFloatToHalf(apThis->f8);
 	apArg1->u8 = (unsigned short)r2;
 	unsigned __int64 v2 = r2;
-	unsigned short r3 = BSUtilities_ConvertFloatToHalf(apThis->f10);
-	apArg1->uc = (unsigned short)r3;
-	unsigned __int64 v3 = r3;
+	unsigned short f102 = BSUtilities_ConvertFloatToHalf(apThis->f10);
+	apArg1->uc = (unsigned short)f102;
+	unsigned __int64 v3 = f102;
 	float v4 = apThis->fc;
-	unsigned short r4 = BSUtilities_ConvertFloatToHalf(v4);
-	apArg1->ua = (unsigned short)r4;
+	unsigned short convertFloatToHalf = BSUtilities_ConvertFloatToHalf(v4);
+	apArg1->ua = (unsigned short)convertFloatToHalf;
 	apArg1->u0 = apThis->u14;
-	unsigned char v5 = apThis->u1c;
-	apArg1->ue = (unsigned char)v5;
+	unsigned char u1c2 = apThis->u1c;
+	apArg1->ue = (unsigned char)u1c2;
 }
 }   // namespace ns_BGSDistantTreeBlock_CompressInstance
 
@@ -571,27 +571,27 @@ void BGSDistantTreeBlock_CompressInstance(Object* apThis, Arg1* apArg1)
 namespace ns_BGSDistantTreeBlock_ExpandInstance {
 float BSUtilities_ConvertHalfToFloat(uint32_t);
 
-uint32_t BGSDistantTreeBlock_ExpandInstance(uint64_t arg1, uint64_t arg2)
+uint32_t BGSDistantTreeBlock_ExpandInstance(uint64_t aSourceInstance, uint64_t aDestInstance)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg1 + 0x4);
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0x4);
     const float callResult1 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value1));
-    *reinterpret_cast<float*>(arg2) = callResult1;
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arg1 + 0x6);
+    *reinterpret_cast<float*>(aDestInstance) = callResult1;
+    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0x6);
     const float callResult2 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value4));
-    *reinterpret_cast<float*>(arg2 + 0x4) = callResult2;
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(arg1 + 0x8);
+    *reinterpret_cast<float*>(aDestInstance + 0x4) = callResult2;
+    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0x8);
     const float callResult3 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value7));
-    *reinterpret_cast<float*>(arg2 + 0x8) = callResult3;
-    const uint16_t value10 = *reinterpret_cast<const uint16_t*>(arg1 + 0xc);
+    *reinterpret_cast<float*>(aDestInstance + 0x8) = callResult3;
+    const uint16_t value10 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xc);
     const float callResult4 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value10));
-    *reinterpret_cast<float*>(arg2 + 0x10) = callResult4;
-    const uint16_t value13 = *reinterpret_cast<const uint16_t*>(arg1 + 0xa);
+    *reinterpret_cast<float*>(aDestInstance + 0x10) = callResult4;
+    const uint16_t value13 = *reinterpret_cast<const uint16_t*>(aSourceInstance + 0xa);
     const float callResult5 = BSUtilities_ConvertHalfToFloat(static_cast<uint32_t>(value13));
-    *reinterpret_cast<float*>(arg2 + 0xc) = callResult5;
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x14) = value16;
-    const uint8_t value18 = *reinterpret_cast<const uint8_t*>(arg1 + 0xe);
-    *reinterpret_cast<uint8_t*>(arg2 + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
+    *reinterpret_cast<float*>(aDestInstance + 0xc) = callResult5;
+    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(aSourceInstance);
+    *reinterpret_cast<uint32_t*>(aDestInstance + 0x14) = value16;
+    const uint8_t value18 = *reinterpret_cast<const uint8_t*>(aSourceInstance + 0xe);
+    *reinterpret_cast<uint8_t*>(aDestInstance + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
     return static_cast<uint32_t>(value18);
 }
 }   // namespace ns_BGSDistantTreeBlock_ExpandInstance
@@ -3079,14 +3079,14 @@ EntryTable::EntryTable() throw()
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType {
 uint64_t BSFixedString_ctor_2(uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType(uint64_t self, uint64_t aNameText, uint64_t arUserArgs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
-    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg3 + 0x8);
-    *reinterpret_cast<uint32_t*>((arg1 + 16) - 0x8) = value3;
-    BSFixedString_ctor_2((arg1 + 16));
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arUserArgs);
+    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arUserArgs + 0x8);
+    *reinterpret_cast<uint32_t*>((self + 16) - 0x8) = value3;
+    BSFixedString_ctor_2((self + 16));
+    return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType
 
@@ -3094,14 +3094,14 @@ uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_ArgsType(uint64_t arg1, ui
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock(uint64_t arg1, uint64_t arg2)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock(uint64_t self, uint64_t arRhs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>((arg2 + 16) - 0x8);
-    *reinterpret_cast<uint32_t*>((arg1 + 16) - 0x8) = value3;
-    BSFixedString_ctor_2((arg1 + 16), (arg2 + 16));
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arRhs);
+    *reinterpret_cast<uint64_t*>(self) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>((arRhs + 16) - 0x8);
+    *reinterpret_cast<uint32_t*>((self + 16) - 0x8) = value3;
+    BSFixedString_ctor_2((self + 16), (arRhs + 16));
+    return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBttDB_BGSDistantTreeBlock
 
@@ -4366,9 +4366,9 @@ struct Type3_20
 
 unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x28);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -4383,12 +4383,12 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	v2->u14 = apArg1->u14;
 	v2->u18 = apArg1->u18;
 	v2->p20 = apArg1->p20;
-	Type3_20* v3 = (Type3_20*)apArg1->p20;
-	if (v3)
+	Type3_20* p202 = (Type3_20*)apArg1->p20;
+	if (p202)
 	{
-	_InterlockedIncrement(&v3->u8);
+	_InterlockedIncrement(&p202->u8);
 	}
-	v2->p20 = v3;
+	v2->p20 = p202;
 	}
 	}
 	return v1;
@@ -6811,13 +6811,13 @@ int32_t BSResource_EntryDBBaseUtil_RequestEntryAction(void* a1, void* a2, int32_
 void BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(void* a1, void* a2);
 int32_t BSResource_EntryDBBase_QueueToStreamer_BGSBttDB(void* a1, void* a2, void* a3, uint32_t a4, void* a5);
 
-int32_t BSResource_EntryDBBase_RequestEntry_BGSBttDB(void* a1, void* a2, void* a3, void* a4, uint32_t a5, void* a6)
+int32_t BSResource_EntryDBBase_RequestEntry_BGSBttDB(void* self, void* apNameText, void* apEntry, void* arResult, uint32_t aPriority, void* arUserArgs)
 {
     int32_t claimed = 0;
-    int32_t result = BSResource_EntryDBBaseUtil_RequestEntryAction(a1, a3, &claimed, a5);
-    BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(a4, a3);
+    int32_t result = BSResource_EntryDBBaseUtil_RequestEntryAction(self, apEntry, &claimed, aPriority);
+    BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(arResult, apEntry);
     if (claimed == 1)
-        return BSResource_EntryDBBase_QueueToStreamer_BGSBttDB(a1, a2, a3, a5, a6);
+        return BSResource_EntryDBBase_QueueToStreamer_BGSBttDB(self, apNameText, apEntry, aPriority, arUserArgs);
     return result;
 }
 }   // namespace ns_BSResource_EntryDBBase_RequestEntry_BGSBttDB
@@ -7511,8 +7511,8 @@ void BSResource_Streamer_UnscheduleRequest_BGSDistantTreeBlock(Object* apThis, u
 {
 	if (auiArg1 == apThis->u22490)
 	{
-	unsigned __int64 r0 = BSTIntrusiveRBTree_Iterate_BGSDistantTreeBlock(auiArg1);
-	apThis->u22490 = r0;
+	unsigned __int64 bGSDistantTreeBlock = BSTIntrusiveRBTree_Iterate_BGSDistantTreeBlock(auiArg1);
+	apThis->u22490 = bGSDistantTreeBlock;
 	}
 	BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(auiArg1);
 }

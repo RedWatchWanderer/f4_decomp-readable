@@ -251,15 +251,15 @@ void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned
 
 void BSLookAtModifier_getActiveEvents(Object* apThis, unsigned __int64 auiArg1)
 {
-	int v0 = apThis->u2b4;
-	if ((int)((unsigned int)v0) >= 0)
+	int u2b42 = apThis->u2b4;
+	if ((int)((unsigned int)u2b42) >= 0)
 	{
-	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, v0, 1);
+	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, u2b42, 1);
 	}
-	int v1 = apThis->u2e8;
-	if ((int)((unsigned int)v1) >= 0)
+	int u2e82 = apThis->u2e8;
+	if ((int)((unsigned int)u2e82) >= 0)
 	{
-	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, v1, 1);
+	hkMapBase_insert_uint64(auiArg1, hkContainerHeapAllocator_s_alloc, u2e82, 1);
 	}
 }
 }   // namespace ns_BSLookAtModifier_getActiveEvents

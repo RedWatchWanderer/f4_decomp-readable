@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "fields/BSSubIndexTriShape.h"
 
 // @f4 0x141cd4c90
 namespace ns_BSSubIndexTriShape_CopyMembers {
@@ -24,17 +25,17 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSSubIndexTriShape_CopyMembers(uint64_t arg1, uint64_t arg2)
+uint64_t BSSubIndexTriShape_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     BSTriShape_CopyMembers();
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
+    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(self + 0x170);
     const uint64_t callResult281 = NiObject_Clone(value211);
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg2 + 0x170);
+    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(pkDest + 0x170);
     if (!(value331 == callResult281)) {
         if (!(callResult281 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult281)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg2 + 0x170) = callResult281;
+        *reinterpret_cast<uint64_t*>(pkDest + 0x170) = callResult281;
         if (!(value331 == 0)) {
             const uint32_t atomicValue661 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value));
             if (!(atomicValue661 != 0)) {
@@ -624,16 +625,16 @@ unsigned __int64 BSGraphics_Renderer_IncRef_IndexBuffer(void*, unsigned __int64)
 
 void BSSubIndexTriShape_SetCustomIndexBuffer(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 v0 = apThis->u178;
-	if (v0)
+	unsigned __int64 u1782 = apThis->u178;
+	if (u1782)
 	{
-	BSGraphics_Renderer_DecRef_IndexBuffer(BSGraphics_gRenderer, v0);
+	BSGraphics_Renderer_DecRef_IndexBuffer(BSGraphics_gRenderer, u1782);
 	apThis->u178 = 0;
 	apThis->u180 = 0;
 	}
 	apThis->u178 = auiArg2;
-	unsigned __int64 r1 = BSGraphics_Renderer_IncRef_IndexBuffer(BSGraphics_gRenderer, auiArg2);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 indexBuffer = BSGraphics_Renderer_IncRef_IndexBuffer(BSGraphics_gRenderer, auiArg2);
+	unsigned __int64 v1 = indexBuffer;
 	apThis->u180 = (unsigned int)auiArg1;
 }
 }   // namespace ns_BSSubIndexTriShape_SetCustomIndexBuffer
@@ -643,16 +644,16 @@ namespace ns_BSSubIndexTriShape_ctor {
 extern uint8_t BSSubIndexTriShape_vftable[];
 void BSTriShape_ctor();
 
-uint64_t * BSSubIndexTriShape_ctor(uint64_t *argument1)
+uint64_t * BSSubIndexTriShape_ctor(uint64_t *self)
 
 {
   BSTriShape_ctor();
-  *argument1 = (uint64_t)BSSubIndexTriShape_vftable;
-  argument1[0x2e] = 0;
-  argument1[0x2f] = 0;
-  *(uint32_t *)(argument1 + 0x30) = 0;
-  *(uint8_t *)(argument1 + 0x2b) = 8;
-  return argument1;
+  *self = (uint64_t)BSSubIndexTriShape_vftable;
+  self[0x2e] = 0;
+  self[0x2f] = 0;
+  *(uint32_t *)(self + 0x30) = 0;
+  *(uint8_t *)(self + 0x2b) = 8;
+  return self;
 }
 }   // namespace ns_BSSubIndexTriShape_ctor
 
@@ -1047,7 +1048,7 @@ struct RefCountedObject
 extern "C" void BSSubIndexTriShape_SetSegmentData(RefCountedObject* self, RefCountedObject* target)
 {
     RefCountedObject* rax = self;
-    RefCountedObject* current = *(RefCountedObject**)((uint8_t*)self + 0x170);
+    RefCountedObject* current = *(RefCountedObject* *)&((fields::BSSubIndexTriShape *)self)->spSegmentData_m_pObject;
 
     if (current != target)
     {

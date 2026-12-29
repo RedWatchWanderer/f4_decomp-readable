@@ -37,6 +37,8 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpStaticCompoundShapeInternals.h"
+#include "stddef.h"
+#include "fields/hknpCollisionQueryContext.h"
 
 // @f4 0x1415425d0
 namespace ns_hknpStaticCompoundShape_getInstanceAabb {
@@ -1099,7 +1101,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_hknpStaticCompoundShape(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -1124,7 +1126,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpStaticCompoundShape(Walker* wal
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpStaticCompoundShape
@@ -52437,10 +52439,8 @@ public:
     void* m_field8;                            // 0x08..0x10
     hkVector4f m_field10;                      // 0x10..0x20
 };
-#if defined(__clang__) && defined(_WIN32)
-static_assert(__builtin_offsetof(hknpCollisionQueryCollector, m_field10) == 0x10, "hit fraction");
+static_assert(offsetof(hknpCollisionQueryCollector, m_field10) == 0x10, "hit fraction");
 static_assert(sizeof(hknpCollisionQueryCollector) == 0x20, "collector base");
-#endif
 
 struct hknpCollisionResult
 {
@@ -53765,10 +53765,10 @@ void hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap();
 void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUlong(Object* apThis, Arg1* apArg1)
 {
 	hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap();
-	unsigned __int64 v0 = apArg1->u10;
-	unsigned __int64 v1 = apThis->u10;
-	apThis->u10 = v0;
-	apArg1->u10 = v1;
+	unsigned __int64 u102 = apArg1->u10;
+	unsigned __int64 u103 = apThis->u10;
+	apThis->u10 = u102;
+	apArg1->u10 = u103;
 }
 }   // namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUlong
 
@@ -54673,18 +54673,18 @@ void hkcdDynamicTree_Tree_SAHTask_init(SlotStore* self, void* payload, int flags
 
 // @f4 0x1415731b0
 namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals {
-uint32_t hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint32_t hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
-    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(arg3));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), value1);
-    const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(arg4));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = arg5;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = arg2;
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x30), value3);
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg5 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value7;
-    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(arg5 + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), value9);
+    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(scale));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value1);
+    const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(invScale));
+    *reinterpret_cast<uint64_t*>(self + 0x48) = childCollector;
+    *reinterpret_cast<uint64_t*>(self + 0x40) = transform;
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value3);
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(childCollector + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value7;
+    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(childCollector + 0x10));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
     return value7;
 }
 }   // namespace ns_hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCompoundShapeInternals
@@ -54720,15 +54720,15 @@ struct CallRecord {
 };
 
 // Captures the arguments.
-void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hkArray(Source* source, void* arg2, void* arg3, void* first, Context* context, void* arg6, void* last)
+void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hkArray(Source* source, void* queryContext, void* query, void* first, Context* context, void* targetShapeInfo, void* last)
 {
     void* value = context->value;
     this->first = first;
-    this->arg6 = arg6;
+    this->arg6 = targetShapeInfo;
     contextValue = value;
     this->source = source;
-    this->arg2 = arg2;
-    this->arg3 = arg3;
+    this->arg2 = queryContext;
+    this->arg3 = query;
     this->context = context;
     sourceValue = source->value;
     this->last = last;
@@ -54766,15 +54766,15 @@ struct CallRecord {
 };
 
 // Captures the arguments.
-void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hknpCollisionQueryCollector(Source* source, void* arg2, void* arg3, void* first, Context* context, void* arg6, void* last)
+void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hknpCollisionQueryCollector(Source* source, void* queryContext, void* query, void* first, Context* context, void* targetShapeInfo, void* last)
 {
     void* value = context->value;
     this->first = first;
-    this->arg6 = arg6;
+    this->arg6 = targetShapeInfo;
     contextValue = value;
     this->source = source;
-    this->arg2 = arg2;
-    this->arg3 = arg3;
+    this->arg2 = queryContext;
+    this->arg3 = query;
     this->context = context;
     sourceValue = source->value;
     this->last = last;
@@ -54812,15 +54812,15 @@ struct CallRecord {
 };
 
 // Captures the arguments.
-void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_hkArray_uint(Source* source, void* arg2, void* arg3, void* first, Context* context, void* arg6, void* last)
+void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_hkArray_uint(Source* source, void* queryContext, void* query, void* first, Context* context, void* targetShapeInfo, void* last)
 {
     void* value = context->value;
     this->first = first;
-    this->arg6 = arg6;
+    this->arg6 = targetShapeInfo;
     contextValue = value;
     this->source = source;
-    this->arg2 = arg2;
-    this->arg3 = arg3;
+    this->arg2 = queryContext;
+    this->arg3 = query;
     this->context = context;
     sourceValue = source->value;
     this->last = last;
@@ -54858,15 +54858,15 @@ struct CallRecord {
 };
 
 // Captures the arguments.
-void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpStaticCompoundShapeInternals(Source* source, void* arg2, void* arg3, void* first, Context* context, void* arg6, void* last)
+void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpStaticCompoundShapeInternals(Source* source, void* queryContext, void* query, void* first, Context* context, void* targetShapeInfo, void* last)
 {
     void* value = context->value;
     this->first = first;
-    this->arg6 = arg6;
+    this->arg6 = targetShapeInfo;
     contextValue = value;
     this->source = source;
-    this->arg2 = arg2;
-    this->arg3 = arg3;
+    this->arg2 = queryContext;
+    this->arg3 = query;
     this->context = context;
     sourceValue = source->value;
     this->last = last;
@@ -55047,31 +55047,31 @@ void hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::ClosestPoints
 
 // @f4 0x141573400
 namespace ns_hknpCompoundShapeInternals_RayCast_1_initialize {
-void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *argument1,int64_t argument2,uint64_t argument3,uint64_t argument4,
+void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
 
-                  int64_t argument5,uint64_t argument6,uint64_t argument7)
+                  int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
 
 {
 
   uint64_t value1;
 
-  value1 = *(uint64_t *)(argument5 + 0x28);
+  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
 
-  *argument1 = argument4;
+  *self = targetShape;
 
-  argument1[3] = argument3;
+  self[3] = query;
 
-  argument1[1] = value1;
+  self[1] = value1;
 
-  argument1[2] = argument2;
+  self[2] = queryContext;
 
-  argument1[6] = argument6;
+  self[6] = targetShapeFilterData;
 
-  argument1[5] = argument5;
+  self[5] = targetShapeInfo;
 
-  argument1[7] = argument7;
+  self[7] = collector;
 
-  argument1[4] = *(uint64_t *)(argument2 + 8);
+  self[4] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
 
   return;
 
@@ -55080,31 +55080,31 @@ void hknpCompoundShapeInternals_RayCast_1_initialize(uint64_t *argument1,int64_t
 
 // @f4 0x141573440
 namespace ns_hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals {
-void hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals(uint64_t *argument1,int64_t argument2,uint64_t argument3,uint64_t argument4,
+void hknpCompoundShapeInternals_RayCast_0_initialize_hknpStaticCompoundShapeInternals(uint64_t *self,int64_t queryContext,uint64_t query,uint64_t targetShape,
 
-                  int64_t argument5,uint64_t argument6,uint64_t argument7)
+                  int64_t targetShapeInfo,uint64_t targetShapeFilterData,uint64_t collector)
 
 {
 
   uint64_t value1;
 
-  value1 = *(uint64_t *)(argument5 + 0x28);
+  value1 = *(uint64_t *)(targetShapeInfo + 0x28);
 
-  *argument1 = argument4;
+  *self = targetShape;
 
-  argument1[3] = argument3;
+  self[3] = query;
 
-  argument1[1] = value1;
+  self[1] = value1;
 
-  argument1[2] = argument2;
+  self[2] = queryContext;
 
-  argument1[6] = argument6;
+  self[6] = targetShapeFilterData;
 
-  argument1[5] = argument5;
+  self[5] = targetShapeInfo;
 
-  argument1[7] = argument7;
+  self[7] = collector;
 
-  argument1[4] = *(uint64_t *)(argument2 + 8);
+  self[4] = *(uint64_t *)&((fields::hknpCollisionQueryContext *)queryContext)->m_shapeTagCodec;
 
   return;
 
@@ -57567,20 +57567,20 @@ void hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap(ArrBase
 
 // @f4 0x141577f80
 namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_swap {
-void hkArray_unsigned_int64_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_unsigned_int64_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_unsigned_int64_hkContainerHeapAllocator_swap
@@ -57589,26 +57589,26 @@ void hkArray_unsigned_int64_hkContainerHeapAllocator_swap(uint64_t *argument1,ui
 namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong {
 extern uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong(uint64_t, uint64_t, uint64_t);
 
-int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(int64_t *argument1,int *argument2)
+int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong(int64_t *self,int *res)
 {
   int value1;
   int64_t value2;
-  int *value3;
+  int *codecRawUlong;
   uint8_t buffer8 [8];
 
-  if (argument1[2] == 0) {
-    value3 = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong((uint64_t)(argument1), (uint64_t)(buffer8), (uint64_t)(1));
-    value1 = *value3;
-    *argument2 = value1;
+  if (self[2] == 0) {
+    codecRawUlong = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUlong((uint64_t)(self), (uint64_t)(buffer8), (uint64_t)(1));
+    value1 = *codecRawUlong;
+    *res = value1;
     if (value1 != 0) {
       return 0;
     }
   }
   else {
-    *argument2 = 0;
+    *res = 0;
   }
-  value2 = argument1[2];
-  argument1[2] = *(int64_t *)((int64_t)(int)value2 * 0x40 + *argument1);
+  value2 = self[2];
+  self[2] = *(int64_t *)((int64_t)(int)value2 * 0x40 + *self);
   return value2;
 }
 }   // namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUlong

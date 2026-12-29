@@ -318,10 +318,10 @@ void NiFloatInterpolator_Collapse(Interpolator* self)
 
 // @f4 0x141c1e4d0
 namespace ns_NiInterpolator_TimeHasChanged {
-uint8_t NiInterpolator_TimeHasChanged(uint64_t arg1, float arg2)
+uint8_t NiInterpolator_TimeHasChanged(uint64_t self, float fTime)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg1 + 0x10);
-    if (!(arg2 == value1)) {
+    const float value1 = *reinterpret_cast<const float*>(self + 0x10);
+    if (!(fTime == value1)) {
         return 1;
     } else {
         return 0;

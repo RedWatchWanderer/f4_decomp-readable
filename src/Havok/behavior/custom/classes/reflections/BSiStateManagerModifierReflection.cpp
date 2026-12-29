@@ -16,11 +16,11 @@ void cleanupLoadedObjectBSIStateManagerModifierBSiStateData()
 namespace ns_finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener {
 extern unsigned char BSIStateManagerModifier_BSIStateManagerStateListener_vftable[];
 
-void finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener(uint64_t arg1)
+void finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener(uint64_t p)
 {
-    if (!(arg1 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = 0;
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSIStateManagerModifier_BSIStateManagerStateListener_vftable);
+    if (!(p == 0)) {
+        *reinterpret_cast<uint64_t*>(p + 0x10) = 0;
+        *reinterpret_cast<uint64_t*>(p) = reinterpret_cast<uintptr_t>(BSIStateManagerModifier_BSIStateManagerStateListener_vftable);
     }
 }
 }   // namespace ns_finishLoadedObjectBSIStateManagerModifierBSIStateManagerStateListener

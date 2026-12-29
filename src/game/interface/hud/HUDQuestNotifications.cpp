@@ -40,18 +40,18 @@ extern unsigned char HUDQuestVaultBoy_vftable_BSGFxDisplayObject[];
 extern unsigned char HUDQuestVaultBoy_vftable_BSTEventSink[];
 extern float fQuestFadePerSecond_uValue_str;
 
-uint64_t HUDQuestVaultBoy_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t HUDQuestVaultBoy_ctor(uint64_t self, uint64_t arFlashObject, uint64_t apMemberName)
 {
     const uint64_t callResult1 = nsHUDModes_QQuestUpdateModesA();
-    HUDComponentBase_ctor(arg1, arg2, arg3, callResult1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(HUDQuestVaultBoy_vftable_BSGFxDisplayObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(HUDQuestVaultBoy_vftable_BSTEventSink);
-    BSTValueEventSink_HUDQuestVaultBoySwfName_ctor(arg1 + 0xf8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x120) = 0;
-    HUDComponentBase_DisableWidgetDisplay(arg1);
+    HUDComponentBase_ctor(self, arFlashObject, apMemberName, callResult1);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HUDQuestVaultBoy_vftable_BSGFxDisplayObject);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(HUDQuestVaultBoy_vftable_BSTEventSink);
+    BSTValueEventSink_HUDQuestVaultBoySwfName_ctor(self + 0xf8);
+    *reinterpret_cast<uint8_t*>(self + 0x120) = 0;
+    HUDComponentBase_DisableWidgetDisplay(self);
     const float value8 = fQuestFadePerSecond_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0xe8) = value8;
-    return arg1;
+    *reinterpret_cast<float*>(self + 0xe8) = value8;
+    return self;
 }
 }   // namespace ns_HUDQuestVaultBoy_ctor
 
@@ -1785,13 +1785,13 @@ namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDNotificationDisplayEven
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTValueEventSink_BSTEventValueData_dtor_HUDNotificationDisplayEvent(char* arg0)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDNotificationDisplayEvent(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDNotificationDisplayEvent

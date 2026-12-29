@@ -13,16 +13,16 @@ uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 extern unsigned char BGSAction_vftable[];
 extern uint32_t BGSAction_uiActionCount;
 
-uint64_t BGSAction_ctor(uint64_t arg1)
+uint64_t BGSAction_ctor(uint64_t self)
 {
     BGSKeyword_ctor();
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 6;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSAction_vftable);
-    TESForm_SetInitialized(arg1, 1);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 6;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSAction_vftable);
+    TESForm_SetInitialized(self, 1);
     const uint32_t value5 = BGSAction_uiActionCount;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value5;
+    *reinterpret_cast<uint32_t*>(self + 0x28) = value5;
     BGSAction_uiActionCount = (BGSAction_uiActionCount + 1);
-    return arg1;
+    return self;
 }
 }   // namespace ns_BGSAction_ctor
 

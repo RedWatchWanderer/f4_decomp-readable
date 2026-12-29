@@ -1518,10 +1518,10 @@ struct vc0 {
 };
 
 
-void BSIMusicTrack_Finish(__int64 a0)
+void BSIMusicTrack_Finish(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s4();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_BSIMusicTrack_Finish
@@ -1769,10 +1769,10 @@ struct vc0 {
 };
 
 
-void BSIMusicTrack_Pause(__int64 a0)
+void BSIMusicTrack_Pause(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s3();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s3();
     return;
 }
 }   // namespace ns_BSIMusicTrack_Pause

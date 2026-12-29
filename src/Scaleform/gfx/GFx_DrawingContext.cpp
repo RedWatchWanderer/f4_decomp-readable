@@ -651,16 +651,16 @@ namespace ns_Scaleform_Render_ShapeDataPacked_AddStrokeStyle {
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
-uint32_t Scaleform_Render_ShapeDataPacked_AddStrokeStyle(int64_t argument1,uint64_t argument2)
+uint32_t Scaleform_Render_ShapeDataPacked_AddStrokeStyle(int64_t self,uint64_t stroke)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(argument1 + 0x48), (uint64_t)(argument1 + 0x48), (uint64_t)(*(int64_t *)(argument1 + 0x50) + 1));
-  value1 = *(int64_t *)(argument1 + 0x48) + (*(int64_t *)(argument1 + 0x50) * 5 + -5) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self + 0x48), (uint64_t)(self + 0x48), (uint64_t)(*(int64_t *)(self + 0x50) + 1));
+  value1 = *(int64_t *)(self + 0x48) + (*(int64_t *)(self + 0x50) * 5 + -5) * 8;
   if (value1 != 0) {
-    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(argument2));
+    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(stroke));
   }
-  return *(uint32_t *)(argument1 + 0x50);
+  return *(uint32_t *)(self + 0x50);
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_AddStrokeStyle
 
@@ -2638,14 +2638,14 @@ namespace ns_Scaleform_ArrayBase_PushBack_StrokeStyleType {
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_StrokeStyleType(int64_t *argument1,uint64_t argument2)
+void Scaleform_ArrayBase_PushBack_StrokeStyleType(int64_t *self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = *argument1 + (argument1[1] * 5 + -5) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = *self + (self[1] * 5 + -5) * 8;
   if (value1 != 0) {
-    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(argument2));
+    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(val));
   }
   return;
 }
@@ -2656,14 +2656,14 @@ namespace ns_Scaleform_ArrayData_PushBack_StrokeStyleType {
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_StrokeStyleType(int64_t *argument1,uint64_t argument2)
+void Scaleform_ArrayData_PushBack_StrokeStyleType(int64_t *self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = *argument1 + (argument1[1] * 5 + -5) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = *self + (self[1] * 5 + -5) * 8;
   if (value1 != 0) {
-    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(argument2));
+    Scaleform_Render_StrokeStyleType_ctor((uint64_t)(value1), (uint64_t)(val));
   }
   return;
 }
@@ -3401,12 +3401,12 @@ template unsigned Scaleform::Render::PathDataDecoder<Scaleform::ArrayDH<unsigned
 
 // @f4 0x142267f50
 namespace ns_Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode {
-void Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode(int64_t *argument1)
+void Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 0x18) = argument1[1];
-  *(int64_t *)(argument1[1] + 0x10) = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 0x18) = self[1];
+  *(int64_t *)(self[1] + 0x10) = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_Scaleform_GFx_DrawingContext_RemoveNode

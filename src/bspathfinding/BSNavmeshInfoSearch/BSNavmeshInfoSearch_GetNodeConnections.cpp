@@ -65,7 +65,7 @@ class BSPathingCell {
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void GetType();
+    virtual void Unk08();
     virtual bool IsLoaded() const;
 };
 
@@ -123,7 +123,7 @@ class BSPathingDoor : public BSIntrusiveRefCounted {
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void GetType();
+    virtual void Unk08();
     virtual void Unk09();
     virtual bool GetThisSideLocation(BSPathingLocation &arLocation) const;
     virtual bool GetOtherSideLocation(BSPathingLocation &arLocation) const;

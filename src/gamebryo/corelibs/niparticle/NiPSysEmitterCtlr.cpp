@@ -83,15 +83,15 @@ unsigned char NiPSysModifierCtlr_RegisterStreamables();
 
 unsigned char NiPSysEmitterCtlr_RegisterStreamables(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned char r0 = NiPSysModifierCtlr_RegisterStreamables();
-	if (!(unsigned char)r0)
+	unsigned char registerStreamables = NiPSysModifierCtlr_RegisterStreamables();
+	if (!(unsigned char)registerStreamables)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)registerStreamables;
 	}
-	Type1_60* v0 = apThis->p60;
-	if (v0)
+	Type1_60* p602 = apThis->p60;
+	if (p602)
 	{
-	v0->V29(auiArg1);
+	p602->V29(auiArg1);
 	}
 	return 1;
 }
@@ -409,10 +409,10 @@ void NiSingleInterpController_GuaranteeTimeRange();
 void NiPSysEmitterCtlr_GuaranteeTimeRange(Object* apThis, float afArg1, float afArg2)
 {
 	NiSingleInterpController_GuaranteeTimeRange();
-	Type1_60* v0 = apThis->p60;
-	if (v0)
+	Type1_60* p602 = apThis->p60;
+	if (p602)
 	{
-	v0->V53(afArg1, afArg2);
+	p602->V53(afArg1, afArg2);
 	}
 }
 }   // namespace ns_NiPSysEmitterCtlr_GuaranteeTimeRange
@@ -526,14 +526,14 @@ uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NameResolver* resolver, const ch
 
 // @f4 0x141c5e020
 namespace ns_NiPSysEmitterCtlr_GetInterpolator {
-uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t arg1, uint64_t arg2)
+uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t self, uint64_t usIndex)
 {
-    if (!(static_cast<uint16_t>(arg2) != 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+    if (!(static_cast<uint16_t>(usIndex) != 0)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x48);
         return value1;
     }
-    if (!(static_cast<uint16_t>(arg2) != 1)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+    if (!(static_cast<uint16_t>(usIndex) != 1)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
         return value1;
     }
     return static_cast<uint64_t>(0);
@@ -711,14 +711,14 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t arg1, uint64_t arg2)
+uint64_t NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
 {
     const uint64_t callResult1 = NiPSysModifierCtlr_ProcessClone();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     if (value2 == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(arg2);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(kCloning);
     return callResult2;
 }
 }   // namespace ns_NiPSysEmitterCtlr_ProcessClone
@@ -1419,21 +1419,21 @@ const NiRTTI* NiPSysEmitterCtlr::GetRTTI() const
 
 // @f4 0x141c5eb30
 namespace ns_NiBlendInterpolator_GetTime {
-float NiBlendInterpolator_GetTime(uint64_t arg1, uint64_t arg2)
+float NiBlendInterpolator_GetTime(uint64_t self, uint64_t ucIndex)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1a);
     if (!(value1 != 1)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1b);
-        if (!(static_cast<uint8_t>(arg2) != value2)) {
-            const float value3 = *reinterpret_cast<const float*>(arg1 + 0x34);
+        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x1b);
+        if (!(static_cast<uint8_t>(ucIndex) != value2)) {
+            const float value3 = *reinterpret_cast<const float*>(self + 0x34);
             return value3;
         }
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-        const float value4 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg2))) << 5) + value3 + 0x18);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+        const float value4 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value3 + 0x18);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    const float value3 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg2))) << 5) + value2 + 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const float value3 = *reinterpret_cast<const float*>((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(ucIndex))) << 5) + value2 + 0x18);
     return value3;
 }
 }   // namespace ns_NiBlendInterpolator_GetTime

@@ -365,29 +365,29 @@ char* BSScaleformExternalTexture_QGamebryoTexture(char*);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LevelUpMenu_AdvanceMovie(char* arg0)
+void LevelUpMenu_AdvanceMovie(char* self)
 {
     IMenu_AdvanceMovie();
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0x188));
+    uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0x188));
     if (value2 == 0) {
-        uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0xF0));
+        uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0xF0));
         uint32_t value4 = value3 & 0x8f;
         if (value4 == 0xA) {
-            char* result5 = BSScaleformExternalTexture_QGamebryoTexture((arg0 + 0x120));
+            char* result5 = BSScaleformExternalTexture_QGamebryoTexture((self + 0x120));
             if (result5 != 0) {
-                char* result6 = BSScaleformExternalTexture_QGamebryoTexture((arg0 + 0x138));
+                char* result6 = BSScaleformExternalTexture_QGamebryoTexture((self + 0x138));
                 if (result6 != 0) {
-                    char* result7 = BSScaleformExternalTexture_QGamebryoTexture((arg0 + 0x150));
+                    char* result7 = BSScaleformExternalTexture_QGamebryoTexture((self + 0x150));
                     if (result7 != 0) {
-                        char* result8 = BSScaleformExternalTexture_QGamebryoTexture((arg0 + 0x168));
+                        char* result8 = BSScaleformExternalTexture_QGamebryoTexture((self + 0x168));
                         if (result8 != 0) {
-                            uint32_t value9 = *reinterpret_cast<uint32_t*>((arg0 + 0xF0));
-                            char* value10 = *reinterpret_cast<char**>((arg0 + 0xF8));
-                            char* value11 = *reinterpret_cast<char**>((arg0 + 0xE8));
+                            uint32_t value9 = *reinterpret_cast<uint32_t*>((self + 0xF0));
+                            char* value10 = *reinterpret_cast<char**>((self + 0xF8));
+                            char* value11 = *reinterpret_cast<char**>((self + 0xE8));
                             uint32_t value12 = value9 & 0x8f;
                             bool value13 = value12 == 0xA;
                             Scaleform_GFx_Value_ObjectInterface_Invoke(value11, value10, 0, "onTexturesRegistered", 0, 0, value13);
-                            *reinterpret_cast<uint8_t*>((arg0 + 0x188)) = 1;
+                            *reinterpret_cast<uint8_t*>((self + 0x188)) = 1;
                         }
                     }
                 }
@@ -402,18 +402,18 @@ namespace ns_LevelUpMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LevelUpMenu_MapCodeObjectFunctions(char* arg0)
+void LevelUpMenu_MapCodeObjectFunctions(char* self)
 {
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "RegisterPerkGridComponents", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "PlaySound", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "PlayZoomSound", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "PlayPerkSound", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "StopPerkSound", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "GetPerkInfoByRank", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "GetXPInfo", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "SelectPerk", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "onGridAddedToStage", 8);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "CloseMenu", 9);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "RegisterPerkGridComponents", 0);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "PlaySound", 1);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "PlayZoomSound", 2);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "PlayPerkSound", 3);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "StopPerkSound", 4);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "GetPerkInfoByRank", 5);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "GetXPInfo", 6);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "SelectPerk", 7);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "onGridAddedToStage", 8);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "CloseMenu", 9);
 }
 }   // namespace ns_LevelUpMenu_MapCodeObjectFunctions
 
@@ -488,15 +488,15 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const ch
 extern char* TESObjectREFR_pPlayerRefr;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t LevelUpMenu_ProcessEvent(char* arg0, char* arg1)
+uint32_t LevelUpMenu_ProcessEvent(char* self, char* arEvt)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(arEvt);
     if (value1 != 0) {
         char* value2 = TESObjectREFR_pPlayerRefr;
         if (value1 == value2) {
-            uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 - 0xB8));
-            char* value4 = *reinterpret_cast<char**>((arg0 - 0xB0));
-            char* value5 = *reinterpret_cast<char**>((arg0 - 0xC0));
+            uint32_t value3 = *reinterpret_cast<uint32_t*>((self - 0xB8));
+            char* value4 = *reinterpret_cast<char**>((self - 0xB0));
+            char* value5 = *reinterpret_cast<char**>((self - 0xC0));
             uint32_t value6 = value3 & 0x8f;
             bool value7 = value6 == 0xA;
             Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "InvalidateGrid", 0, 0, value7);
@@ -1163,10 +1163,10 @@ extern "C" void nsLevelUpMenu_ShowMenu(uint8_t flag)
         }
     }
     void* rbx2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    void* r2 = InterfaceStrings_QVignetteMenu();
-    UIMessageQueue_AddMessage(rbx2, r2, 1);
-    void* r3 = InterfaceStrings_QLevelUpMenu();
-    BSUIMessageData_SendUIBoolMessage(r3, 1, flag);
+    void* vignetteMenu = InterfaceStrings_QVignetteMenu();
+    UIMessageQueue_AddMessage(rbx2, vignetteMenu, 1);
+    void* levelUpMenu = InterfaceStrings_QLevelUpMenu();
+    BSUIMessageData_SendUIBoolMessage(levelUpMenu, 1, flag);
     if (nsLevelUpMenu_ShouldPlayLevelUpSound != 0) {
         UIUtils_PlayMenuSound_char("MUSSpecialSuccess");
         nsLevelUpMenu_ShouldPlayLevelUpSound = 0;

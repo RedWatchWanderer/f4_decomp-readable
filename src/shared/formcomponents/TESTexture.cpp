@@ -49,10 +49,10 @@ extern "C" {
     const void* BaseFormComponent_vftable[];
 }
 
-void TESTexture_dtor(void* param1) {
-    *(const void**)param1 = TESTexture_vftable;
-    BSFixedString_dtor((uint8_t*)param1 + 0x8);
-    *(const void**)param1 = BaseFormComponent_vftable;
+void TESTexture_dtor(void* self) {
+    *(const void**)self = TESTexture_vftable;
+    BSFixedString_dtor((uint8_t*)self + 0x8);
+    *(const void**)self = BaseFormComponent_vftable;
 }
 }   // namespace ns_TESTexture_dtor
 
@@ -173,8 +173,8 @@ void TESTexture_GetAsNormalFile_2(unsigned __int64, unsigned __int64);
 
 void TESTexture_GetAsNormalFile(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = BSFixedString_QString(auiArg0 + 8);
-	TESTexture_GetAsNormalFile_2(auiArg1, r0);
+	unsigned __int64 string = BSFixedString_QString(auiArg0 + 8);
+	TESTexture_GetAsNormalFile_2(auiArg1, string);
 }
 }   // namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol
 
@@ -346,9 +346,9 @@ uint64_t BSFixedString_QLength(uint64_t);
 extern unsigned char TESTexture_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t TESTexture_GetTextureNameLength_TESForm(uint64_t arg1)
+uint64_t TESTexture_GetTextureNameLength_TESForm(uint64_t apObj)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTexture_RTTI_Type_Descriptor), 0);
+    const uint64_t callResult1 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTexture_RTTI_Type_Descriptor), 0);
     if (!(callResult1 == 0)) {
         return BSFixedString_QLength(callResult1 + 0x8);
     }
@@ -397,11 +397,11 @@ extern unsigned char BGSMessageIcon_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char str_empty[];
 
-uint64_t TESTexture_GetMessageIconName(uint64_t arg1, uint64_t arg2)
+uint64_t TESTexture_GetMessageIconName(uint64_t apObj, uint64_t apRef)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSMessageIcon_RTTI_Type_Descriptor), 0);
+    const uint64_t callResult1 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSMessageIcon_RTTI_Type_Descriptor), 0);
     if (!(callResult1 != 0)) {
-        const uint64_t callResult2 = TESBipedModelForm_GetMessageIcon(arg1, arg2);
+        const uint64_t callResult2 = TESBipedModelForm_GetMessageIcon(apObj, apRef);
         return (callResult2 != 0) ? callResult2 : reinterpret_cast<uintptr_t>(str_empty);
     }
     return BSFixedString_QString(callResult1 + 0x10);

@@ -130,32 +130,32 @@ public:
 extern unsigned char ReferenceEffect_vftable[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-uint64_t ReferenceEffect_dtor(uint64_t arg1)
+uint64_t ReferenceEffect_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ReferenceEffect_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ReferenceEffect_vftable);
     const uint32_t value2 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x38) = value2;
     const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = value4;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (value6 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-        return BSTempEffect_dtor(arg1);
+        *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+        return BSTempEffect_dtor(self);
     }
-    reinterpret_cast<DispatchInterface_34*>(value6)->Invoke(arg1);
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(arg1 + 0x41);
+    reinterpret_cast<DispatchInterface_34*>(value6)->Invoke(self);
+    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(self + 0x41);
     if (value9 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-        return BSTempEffect_dtor(arg1);
+        *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+        return BSTempEffect_dtor(self);
     }
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (value10 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-        return BSTempEffect_dtor(arg1);
+        *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+        return BSTempEffect_dtor(self);
     }
     reinterpret_cast<DispatchInterface_4e*>(value10)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-    return BSTempEffect_dtor(arg1);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+    return BSTempEffect_dtor(self);
 }
 }   // namespace ns_ReferenceEffect_dtor
 
@@ -194,15 +194,15 @@ void ProcessLists_AddTempEffect(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ReferenceEffect_InitializeBipedAnimHitEffect(char* arg0)
+bool ReferenceEffect_InitializeBipedAnimHitEffect(char* apEffect)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = 0xBF800000;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x41)) = 1;
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[58](arg0);
+    char* value1 = *reinterpret_cast<char**>(apEffect);
+    *reinterpret_cast<uint32_t*>((apEffect + 0x10)) = 0xBF800000;
+    *reinterpret_cast<uint8_t*>((apEffect + 0x41)) = 1;
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(apEffect))[58](apEffect);
     if (result2 != 0) {
         char* value3 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        ProcessLists_AddTempEffect(value3, arg0);
+        ProcessLists_AddTempEffect(value3, apEffect);
         return true;
     }
     return false;
@@ -1197,11 +1197,11 @@ uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 extern unsigned char ConcreteTempEffectFactory_ReferenceEffect_8_vftable[];
 extern unsigned char ITempEffectFactory_vftable[];
 
-uint64_t ConcreteTempEffectFactory_ReferenceEffect_8_dtor(uint64_t arg1)
+uint64_t ConcreteTempEffectFactory_ReferenceEffect_8_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_ReferenceEffect_8_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_ReferenceEffect_8_vftable);
     ITempEffectFactory_UnregisterFactory(8);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
     return reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
 }
 }   // namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_dtor

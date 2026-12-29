@@ -333,22 +333,22 @@ public:
     virtual uint64_t Invoke(float) = 0;
 };
 
-uint64_t MovementHandlerAgentAnimationDriven_SaveGame(uint64_t arg1, uint64_t arg2)
+uint64_t MovementHandlerAgentAnimationDriven_SaveGame(uint64_t self, uint64_t arStream)
 {
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
-    reinterpret_cast<DispatchInterface_19*>(arg2)->Invoke(value2);
-    const float value5 = *reinterpret_cast<const float*>(arg1 + 0x3c);
-    reinterpret_cast<DispatchInterface_27*>(arg2)->Invoke(value5);
-    const float value8 = *reinterpret_cast<const float*>(arg1 + 0x40);
-    reinterpret_cast<DispatchInterface_35*>(arg2)->Invoke(value8);
-    const float value11 = *reinterpret_cast<const float*>(arg1 + 0x44);
-    reinterpret_cast<DispatchInterface_43*>(arg2)->Invoke(value11);
-    const float value14 = *reinterpret_cast<const float*>(arg1 + 0x48);
-    reinterpret_cast<DispatchInterface_51*>(arg2)->Invoke(value14);
-    const float value17 = *reinterpret_cast<const float*>(arg1 + 0x4c);
-    reinterpret_cast<DispatchInterface_5f*>(arg2)->Invoke(value17);
-    const float value20 = *reinterpret_cast<const float*>(arg1 + 0x50);
-    return reinterpret_cast<DispatchInterface_77*>(arg2)->Invoke(value20);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x20);
+    reinterpret_cast<DispatchInterface_19*>(arStream)->Invoke(value2);
+    const float value5 = *reinterpret_cast<const float*>(self + 0x3c);
+    reinterpret_cast<DispatchInterface_27*>(arStream)->Invoke(value5);
+    const float value8 = *reinterpret_cast<const float*>(self + 0x40);
+    reinterpret_cast<DispatchInterface_35*>(arStream)->Invoke(value8);
+    const float value11 = *reinterpret_cast<const float*>(self + 0x44);
+    reinterpret_cast<DispatchInterface_43*>(arStream)->Invoke(value11);
+    const float value14 = *reinterpret_cast<const float*>(self + 0x48);
+    reinterpret_cast<DispatchInterface_51*>(arStream)->Invoke(value14);
+    const float value17 = *reinterpret_cast<const float*>(self + 0x4c);
+    reinterpret_cast<DispatchInterface_5f*>(arStream)->Invoke(value17);
+    const float value20 = *reinterpret_cast<const float*>(self + 0x50);
+    return reinterpret_cast<DispatchInterface_77*>(arStream)->Invoke(value20);
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_SaveGame
 

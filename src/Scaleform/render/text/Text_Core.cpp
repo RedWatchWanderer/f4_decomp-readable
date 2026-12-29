@@ -17,12 +17,12 @@ namespace ns_Scaleform_HashSetBase_Add_ParagraphFormat {
 extern void Scaleform_HashSetBase_add_ParagraphFormat(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(uint64_t);
 
-void Scaleform_HashSetBase_Add_ParagraphFormat(uint64_t argument1,uint64_t argument2,uint64_t *argument3)
+void Scaleform_HashSetBase_Add_ParagraphFormat(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t value1;
+  uint64_t calcHash;
 
-  value1 = Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash((uint64_t)(*argument3));
-  Scaleform_HashSetBase_add_ParagraphFormat((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(value1));
+  calcHash = Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash((uint64_t)(*key));
+  Scaleform_HashSetBase_add_ParagraphFormat((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(calcHash));
   return;
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_ParagraphFormat
@@ -32,12 +32,12 @@ namespace ns_Scaleform_HashSetBase_Add_TextFormat {
 extern void Scaleform_HashSetBase_add_TextFormat_74(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash(uint64_t);
 
-void Scaleform_HashSetBase_Add_TextFormat(uint64_t argument1,uint64_t argument2,uint64_t *argument3)
+void Scaleform_HashSetBase_Add_TextFormat(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t value1;
+  uint64_t calcHash;
 
-  value1 = Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash((uint64_t)(*argument3));
-  Scaleform_HashSetBase_add_TextFormat_74((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(value1));
+  calcHash = Scaleform_Render_Text_TextFormat_HashFunctor_CalcHash((uint64_t)(*key));
+  Scaleform_HashSetBase_add_TextFormat_74((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(calcHash));
   return;
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_TextFormat
@@ -769,7 +769,7 @@ void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long 
 namespace ns_Scaleform_HashSetBase_findIndex_ParagraphFormat {
 __int64 Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(__int64);
 
-__int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 a0, __int64 a1)
+__int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 key)
 {
     __int64 v1004;
     __int64 v1005;
@@ -785,12 +785,12 @@ __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 a0, __int64 a1)
     __int64 t4;
     __int64 t10;
     __int64 t11;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     if (v1004 == (__int64)0) {
         v1005 = (__int64)((__int64)(-1));
         return (__int64)(v1005);
     }
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
+    v1007 = (__int64)(*(__int64*)((char*)((__int64)(key))));
     v1023 = (__int64)((__int64)Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash((__int64)(v1007)) & (__int64)*(__int64*)((char*)(v1004) + 8));
     v1024 = (__int64)(v1023);
     v1025 = (__int64)(v1023 + (__int64)1);
@@ -1755,10 +1755,10 @@ void Scaleform_Render_Text_ParagraphFormat_ClearTabStops(Target* target)
 namespace ns_Scaleform_Render_Text_TextFormat_ClearUrl {
 extern void Scaleform_String_Clear(uint64_t);
 
-void Scaleform_Render_Text_TextFormat_ClearUrl(int64_t argument1)
+void Scaleform_Render_Text_TextFormat_ClearUrl(int64_t self)
 {
-  Scaleform_String_Clear((uint64_t)(argument1 + 0x20));
-  *(uint16_t *)(argument1 + 0x4a) = *(uint16_t *)(argument1 + 0x4a) & 0xfeff;
+  Scaleform_String_Clear((uint64_t)(self + 0x20));
+  *(uint16_t *)(self + 0x4a) = *(uint16_t *)(self + 0x4a) & 0xfeff;
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_ClearUrl
@@ -2577,10 +2577,10 @@ bool Scaleform_Render_Text_TextFormat_IsUrlCleared(FlaggedObject* object)
 namespace ns_Scaleform_Render_Text_Allocator_Remove_ParagraphFormat {
 extern void Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(uint64_t, uint64_t);
 
-void Scaleform_Render_Text_Allocator_Remove_ParagraphFormat(int64_t argument1,uint64_t argument2)
+void Scaleform_Render_Text_Allocator_Remove_ParagraphFormat(int64_t self,uint64_t pfmt)
 {
 
-  Scaleform_HashSetBase_RemoveAlt_ParagraphFormat((uint64_t)(argument1 + 0x18), (uint64_t)(&argument2));
+  Scaleform_HashSetBase_RemoveAlt_ParagraphFormat((uint64_t)(self + 0x18), (uint64_t)(&pfmt));
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_Allocator_Remove_ParagraphFormat
@@ -2589,10 +2589,10 @@ void Scaleform_Render_Text_Allocator_Remove_ParagraphFormat(int64_t argument1,ui
 namespace ns_Scaleform_Render_Text_Allocator_Remove_TextFormat {
 extern void Scaleform_HashSetBase_RemoveAlt_TextFormat(uint64_t, uint64_t);
 
-void Scaleform_Render_Text_Allocator_Remove_TextFormat(int64_t argument1,uint64_t argument2)
+void Scaleform_Render_Text_Allocator_Remove_TextFormat(int64_t self,uint64_t pfmt)
 {
 
-  Scaleform_HashSetBase_RemoveAlt_TextFormat((uint64_t)(argument1 + 0x10), (uint64_t)(&argument2));
+  Scaleform_HashSetBase_RemoveAlt_TextFormat((uint64_t)(self + 0x10), (uint64_t)(&pfmt));
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_Allocator_Remove_TextFormat
@@ -2798,12 +2798,12 @@ namespace ns_Scaleform_Render_Text_TextFormat_SetFontName_wchar_t {
 extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern void Scaleform_Render_Text_TextFormat_SetFontList_wchar_t(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Render_Text_TextFormat_SetFontName_wchar_t(uint64_t argument1,uint64_t argument2,int64_t argument3)
+void Scaleform_Render_Text_TextFormat_SetFontName_wchar_t(uint64_t self,uint64_t pfontName,int64_t fontNameSz)
 {
-  if (argument3 == -1) {
-    argument3 = Scaleform_SFwcslen((uint64_t)(argument2));
+  if (fontNameSz == -1) {
+    fontNameSz = Scaleform_SFwcslen((uint64_t)(pfontName));
   }
-  Scaleform_Render_Text_TextFormat_SetFontList_wchar_t((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_Render_Text_TextFormat_SetFontList_wchar_t((uint64_t)(self), (uint64_t)(pfontName), (uint64_t)(fontNameSz));
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontName_wchar_t
@@ -3230,13 +3230,13 @@ void Scaleform_Render_Text_ParagraphFormat_SetTabStops(HandleObject* object, uin
 
 // @f4 0x142271b20
 namespace ns_Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement {
-void Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement(int64_t argument1,uint32_t argument2,uint32_t argument3)
+void Scaleform_Render_Text_ParagraphFormat_SetTabStopsElement(int64_t self,uint32_t idx,uint32_t val)
 {
   uint32_t *value1;
 
-  value1 = *(uint32_t **)(argument1 + 0x10);
-  if ((value1 != (uint32_t *)0x0) && (argument2 < *value1)) {
-    value1[argument2 + 1] = argument3;
+  value1 = *(uint32_t **)(self + 0x10);
+  if ((value1 != (uint32_t *)0x0) && (idx < *value1)) {
+    value1[idx + 1] = val;
   }
   return;
 }
@@ -3272,10 +3272,10 @@ void Scaleform_Render_Text_TextFormat_SetUnderline(TextFormat* object, bool unde
 namespace ns_Scaleform_Render_Text_TextFormat_SetUrl_String {
 extern void Scaleform_String_operator_assign_SF_String(uint64_t);
 
-void Scaleform_Render_Text_TextFormat_SetUrl_String(int64_t argument1)
+void Scaleform_Render_Text_TextFormat_SetUrl_String(int64_t self)
 {
-  Scaleform_String_operator_assign_SF_String((uint64_t)(argument1 + 0x20));
-  *(uint16_t *)(argument1 + 0x4a) = *(uint16_t *)(argument1 + 0x4a) | 0x100;
+  Scaleform_String_operator_assign_SF_String((uint64_t)(self + 0x20));
+  *(uint16_t *)(self + 0x4a) = *(uint16_t *)(self + 0x4a) | 0x100;
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetUrl_String
@@ -3285,17 +3285,17 @@ namespace ns_Scaleform_Render_Text_TextFormat_SetUrl_char {
 extern void Scaleform_String_AppendString_char(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_String_Clear(uint64_t);
 
-void Scaleform_Render_Text_TextFormat_SetUrl_char(int64_t argument1,int64_t argument2,int64_t argument3)
+void Scaleform_Render_Text_TextFormat_SetUrl_char(int64_t self,int64_t purl,int64_t urlSz)
 {
-  if (argument3 == -1) {
-    argument3 = -1;
+  if (urlSz == -1) {
+    urlSz = -1;
     do {
-      argument3 = argument3 + 1;
-    } while (*(char *)(argument2 + argument3) != '\0');
+      urlSz = urlSz + 1;
+    } while (*(char *)(purl + urlSz) != '\0');
   }
-  Scaleform_String_Clear((uint64_t)(argument1 + 0x20));
-  Scaleform_String_AppendString_char((uint64_t)(argument1 + 0x20), (uint64_t)(argument2), (uint64_t)(argument3));
-  *(uint16_t *)(argument1 + 0x4a) = *(uint16_t *)(argument1 + 0x4a) | 0x100;
+  Scaleform_String_Clear((uint64_t)(self + 0x20));
+  Scaleform_String_AppendString_char((uint64_t)(self + 0x20), (uint64_t)(purl), (uint64_t)(urlSz));
+  *(uint16_t *)(self + 0x4a) = *(uint16_t *)(self + 0x4a) | 0x100;
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetUrl_char
@@ -3306,32 +3306,32 @@ extern uint64_t Scaleform_SFwcslen(uint64_t);
 extern void Scaleform_String_AppendString_wchar_t(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_String_Clear(uint64_t);
 
-void Scaleform_Render_Text_TextFormat_SetUrl_wchar_t(int64_t argument1,uint64_t argument2,int64_t argument3)
+void Scaleform_Render_Text_TextFormat_SetUrl_wchar_t(int64_t self,uint64_t purl,int64_t urlSz)
 {
-  if (argument3 == -1) {
-    argument3 = Scaleform_SFwcslen((uint64_t)(argument2));
+  if (urlSz == -1) {
+    urlSz = Scaleform_SFwcslen((uint64_t)(purl));
   }
-  Scaleform_String_Clear((uint64_t)(argument1 + 0x20));
-  Scaleform_String_AppendString_wchar_t((uint64_t)(argument1 + 0x20), (uint64_t)(argument2), (uint64_t)(argument3));
-  *(uint16_t *)(argument1 + 0x4a) = *(uint16_t *)(argument1 + 0x4a) | 0x100;
+  Scaleform_String_Clear((uint64_t)(self + 0x20));
+  Scaleform_String_AppendString_wchar_t((uint64_t)(self + 0x20), (uint64_t)(purl), (uint64_t)(urlSz));
+  *(uint16_t *)(self + 0x4a) = *(uint16_t *)(self + 0x4a) | 0x100;
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetUrl_wchar_t
 
 // @f4 0x142271c70
 namespace ns_Scaleform_Render_Text_ParagraphFormat_TabStopsEqual {
-bool Scaleform_Render_Text_ParagraphFormat_TabStopsEqual(int64_t argument1,uint32_t *argument2)
+bool Scaleform_Render_Text_ParagraphFormat_TabStopsEqual(int64_t self,uint32_t *psrcTabStops)
 {
   uint32_t *value1;
   int value2;
 
-  value1 = *(uint32_t **)(argument1 + 0x10);
-  if (value1 == argument2) {
+  value1 = *(uint32_t **)(self + 0x10);
+  if (value1 == psrcTabStops) {
     return true;
   }
-  if ((value1 != (uint32_t *)0x0) && (argument2 != (uint32_t *)0x0)) {
-    if (*value1 == *argument2) {
-      value2 = memcmp((const void *)(value1 + 1), (const void *)(argument2 + 1), (size_t)(((uint64_t)*value1) << 2));
+  if ((value1 != (uint32_t *)0x0) && (psrcTabStops != (uint32_t *)0x0)) {
+    if (*value1 == *psrcTabStops) {
+      value2 = memcmp((const void *)(value1 + 1), (const void *)(psrcTabStops + 1), (size_t)(((uint64_t)*value1) << 2));
       return value2 == 0;
     }
   }

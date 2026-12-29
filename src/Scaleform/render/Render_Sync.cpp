@@ -141,12 +141,12 @@ struct TargetStruct
     uint64_t unk18;
 };
 
-extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_RenderSync(TargetStruct* self, void* arg1, void* arg2, uint64_t arg3, void* arg4)
+extern "C" TargetStruct* Scaleform_Render_FenceImpl_ctor_RenderSync(TargetStruct* self, void* ctx, void* parent, uint64_t apiHandle, void* id)
 {
-    self->unk00 = reinterpret_cast<uint64_t>(arg1);
-    self->unk08 = reinterpret_cast<uint64_t>(arg2);
-    self->unk10 = arg3;
-    self->unk18 = reinterpret_cast<uint64_t>(arg4);
+    self->unk00 = reinterpret_cast<uint64_t>(ctx);
+    self->unk08 = reinterpret_cast<uint64_t>(parent);
+    self->unk10 = apiHandle;
+    self->unk18 = reinterpret_cast<uint64_t>(id);
 
     return self;
 }
@@ -1020,12 +1020,12 @@ bool Scaleform::Render::RenderSync::EndFrame()
 namespace ns_Scaleform_ListAllocBase_Free {
 uint64_t Scaleform_Render_FenceFrame_dtor(uint64_t);
 
-uint64_t Scaleform_ListAllocBase_Free(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_ListAllocBase_Free(uint64_t self, uint64_t element)
 {
-    Scaleform_Render_FenceFrame_dtor(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg2) = value2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
+    Scaleform_Render_FenceFrame_dtor(element);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    *reinterpret_cast<uint64_t*>(element) = value2;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = element;
     return value2;
 }
 }   // namespace ns_Scaleform_ListAllocBase_Free
@@ -1390,28 +1390,28 @@ namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Fence {
 uint64_t Scaleform_ArrayDataBase_Reserve_Fence(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_ConstructorMov_DestructArray_Fence(uint64_t, uint64_t);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(uint64_t self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(arg3 >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Fence(value2 + (arg3 * 8), (value1 - arg3));
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        if (!(arg3 >= (value4 >> 1))) {
-            Scaleform_ArrayDataBase_Reserve_Fence(arg1, arg2, arg3);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(newSize >= value1)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Fence(value2 + (newSize * 8), (value1 - newSize));
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        if (!(newSize >= (value4 >> 1))) {
+            Scaleform_ArrayDataBase_Reserve_Fence(self, pheapAddr, newSize);
+            *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
             return;
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (!(arg3 <= value2)) {
-        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Fence(arg1, arg2, ((arg3 >> 2) + arg3));
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (!(newSize <= value2)) {
+        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Fence(self, pheapAddr, ((newSize >> 2) + newSize));
+        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
     return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Fence

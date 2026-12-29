@@ -118,15 +118,15 @@ namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool {
 extern uint8_t hkcdConvexCellsTree3D_vftable[];
 extern void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(void);
 
-uint64_t * hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool(uint64_t *argument1,uint64_t argument2,uint64_t argument3,uint8_t argument4)
+uint64_t * hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool(uint64_t *self,uint64_t cells,uint64_t geom,uint8_t withConnectivity)
 {
   hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2();
-  *(uint8_t *)(argument1 + 8) = argument4;
-  *argument1 = reinterpret_cast<uint64_t>(hkcdConvexCellsTree3D_vftable);
-  argument1[5] = 0;
-  argument1[6] = 0;
-  argument1[7] = 0;
-  return argument1;
+  *(uint8_t *)(self + 8) = withConnectivity;
+  *self = reinterpret_cast<uint64_t>(hkcdConvexCellsTree3D_vftable);
+  self[5] = 0;
+  self[6] = 0;
+  self[7] = 0;
+  return self;
 }
 }   // namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool
 

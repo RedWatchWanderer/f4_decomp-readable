@@ -29,6 +29,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/SharedObject.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "fields/BSClothExtraData.h"
 
 // @f4 0x141da6040
 namespace ns_BSClothExtraData_LinkObject {
@@ -130,11 +131,11 @@ void* BSClothExtraData_ctor(void* self)
     ((void**)self)[0] = &BSClothExtraData_vftable;
     InitArray((uint8_t*)self + 0x18);
     *(uint64_t*)((uint8_t*)self + 0x3c) = zero;
-    *(uint32_t*)((uint8_t*)self + 0x44) = (uint32_t)zero;
-    *(uint64_t*)((uint8_t*)self + 0x48) = (uint64_t)&BSTScatterTableKernel_deadbeef_hkRefPtr;
-    *(uint64_t*)((uint8_t*)self + 0x58) = zero;
+    ((fields::BSClothExtraData *)self)->SkeletonSet_uiLastFree = (uint32_t)zero;
+    *(uint64_t *)&((fields::BSClothExtraData *)self)->SkeletonSet_pTerminator = (uint64_t)&BSTScatterTableKernel_deadbeef_hkRefPtr;
+    *(uint64_t *)&((fields::BSClothExtraData *)self)->SkeletonSet_pTable = zero;
     InitArray((uint8_t*)self + 0x60);
-    *(uint64_t*)((uint8_t*)self + 0x78) = zero;
+    *(uint64_t *)&((fields::BSClothExtraData *)self)->spClothWorld_m_pntr = zero;
     return self;
 }
 }   // namespace ns_BSClothExtraData_ctor

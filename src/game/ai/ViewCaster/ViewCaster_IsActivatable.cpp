@@ -4,13 +4,27 @@
 #include "Actor.h"
 #include <math.h>
 #include <xmmintrin.h>
-#include "shared/HandleManager.h"
-#include "NiPointer.h"
-#include "ActorValue.h"
-#include "BSTSingletonImplicit.h"
 
 class BGSKeyword;
+class HandleManager;
 
+// A smart pointer to an object that holds its own reference count (the engine's NiPointer).
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;                          // 0x00
+};
 
 // Resolves a reference handle to the object it points to, when the object still exists.
 template <class T, class TManager>
@@ -289,7 +303,125 @@ public:
 
 class ActorValueInfo;
 
+// The registry of the actor values (the shared headers declare it by name only).
+class ActorValue
+{
+public:
+    void* unk000;                         // 0x000
+    void* unk008;                         // 0x008
+    void* unk010;                         // 0x010
+    void* unk018;                         // 0x018
+    void* unk020;                         // 0x020
+    void* unk028;                         // 0x028
+    void* unk030;                         // 0x030
+    void* unk038;                         // 0x038
+    void* unk040;                         // 0x040
+    void* unk048;                         // 0x048
+    void* unk050;                         // 0x050
+    void* unk058;                         // 0x058
+    void* unk060;                         // 0x060
+    void* unk068;                         // 0x068
+    void* unk070;                         // 0x070
+    void* unk078;                         // 0x078
+    void* unk080;                         // 0x080
+    void* unk088;                         // 0x088
+    void* unk090;                         // 0x090
+    void* unk098;                         // 0x098
+    void* unk0a0;                         // 0x0A0
+    void* unk0a8;                         // 0x0A8
+    void* unk0b0;                         // 0x0B0
+    void* unk0b8;                         // 0x0B8
+    void* unk0c0;                         // 0x0C0
+    void* unk0c8;                         // 0x0C8
+    void* unk0d0;                         // 0x0D0
+    void* unk0d8;                         // 0x0D8
+    void* unk0e0;                         // 0x0E0
+    void* unk0e8;                         // 0x0E8
+    void* unk0f0;                         // 0x0F0
+    void* unk0f8;                         // 0x0F8
+    void* unk100;                         // 0x100
+    void* unk108;                         // 0x108
+    void* unk110;                         // 0x110
+    void* unk118;                         // 0x118
+    void* unk120;                         // 0x120
+    void* unk128;                         // 0x128
+    void* unk130;                         // 0x130
+    void* unk138;                         // 0x138
+    void* unk140;                         // 0x140
+    void* unk148;                         // 0x148
+    void* unk150;                         // 0x150
+    void* unk158;                         // 0x158
+    void* unk160;                         // 0x160
+    void* unk168;                         // 0x168
+    void* unk170;                         // 0x170
+    void* unk178;                         // 0x178
+    void* unk180;                         // 0x180
+    void* unk188;                         // 0x188
+    void* unk190;                         // 0x190
+    void* unk198;                         // 0x198
+    void* unk1a0;                         // 0x1A0
+    void* unk1a8;                         // 0x1A8
+    void* unk1b0;                         // 0x1B0
+    void* unk1b8;                         // 0x1B8
+    void* unk1c0;                         // 0x1C0
+    void* unk1c8;                         // 0x1C8
+    void* unk1d0;                         // 0x1D0
+    void* unk1d8;                         // 0x1D8
+    void* unk1e0;                         // 0x1E0
+    void* unk1e8;                         // 0x1E8
+    void* unk1f0;                         // 0x1F0
+    void* unk1f8;                         // 0x1F8
+    void* unk200;                         // 0x200
+    void* unk208;                         // 0x208
+    void* unk210;                         // 0x210
+    void* unk218;                         // 0x218
+    void* unk220;                         // 0x220
+    void* unk228;                         // 0x228
+    void* unk230;                         // 0x230
+    void* unk238;                         // 0x238
+    void* unk240;                         // 0x240
+    void* unk248;                         // 0x248
+    void* unk250;                         // 0x250
+    void* unk258;                         // 0x258
+    void* unk260;                         // 0x260
+    void* unk268;                         // 0x268
+    void* unk270;                         // 0x270
+    void* unk278;                         // 0x278
+    void* unk280;                         // 0x280
+    void* unk288;                         // 0x288
+    void* unk290;                         // 0x290
+    void* unk298;                         // 0x298
+    void* unk2a0;                         // 0x2A0
+    void* unk2a8;                         // 0x2A8
+    void* unk2b0;                         // 0x2B0
+    void* unk2b8;                         // 0x2B8
+    void* unk2c0;                         // 0x2C0
+    void* unk2c8;                         // 0x2C8
+    void* unk2d0;                         // 0x2D0
+    void* unk2d8;                         // 0x2D8
+    void* unk2e0;                         // 0x2E0
+    void* unk2e8;                         // 0x2E8
+    void* unk2f0;                         // 0x2F0
+    void* unk2f8;                         // 0x2F8
+    void* unk300;                         // 0x300
+    void* unk308;                         // 0x308
+    void* unk310;                         // 0x310
+    void* unk318;                         // 0x318
+    void* unk320;                         // 0x320
+    void* unk328;                         // 0x328
+    void* unk330;                         // 0x330
+    void* unk338;                         // 0x338
+    void* unk340;                         // 0x340
+    void* unk348;                         // 0x348
+    ActorValueInfo* unk350;                // 0x350: the value a workshop object reads before Workshop::IsPowered
+};
 
+template <class T>
+class BSTSingletonImplicit
+{
+public:
+    static T& QInstance();
+};
 
 // callees
 bool TESObjectREFR_HasDisplayFullName(const TESObjectREFR* apThis);            // TESObjectREFR::HasDisplayFullName
@@ -408,7 +540,7 @@ __forceinline bool IsTerminalUsable(const TESObjectREFR* apRef)
     bool bResult = true;
     if (Workshop::IsWorkshopItem(*apRef))
     {
-        const ActorValueInfo* pPower = BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_REQUIRED;
+        const ActorValueInfo* pPower = BSTSingletonImplicit<ActorValue>::QInstance().unk350;
         if (apRef->GetBaseActorValue(*pPower) > 0.0f)
             bResult = Workshop::IsPowered(*const_cast<TESObjectREFR*>(apRef));
     }

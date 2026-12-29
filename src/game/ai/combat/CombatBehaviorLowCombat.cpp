@@ -18,6 +18,7 @@
 #include "shared/RefCounted.h"
 #include "Actor.h"
 #include "shared/CombatState.h"
+#include "fields/CombatBehaviorThread.h"
 
 // @f4 0x14115bbb0
 namespace ns_CombatBehaviorLowCombat_lambda_3763db3e_ctor {
@@ -415,11 +416,11 @@ uint64_t CombatBehaviorController_GetCurrentCombatController();
 uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 typedef uint64_t (*MemberCallback_24)(uint64_t, uint64_t);
 
-uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1(uint64_t arg1)
+uint32_t CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1(uint64_t self)
 {
     const uint64_t callResult131 = CombatBehaviorController_GetCurrentCombatController();
-    const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(arg1 + 0x8);
-    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(arg1))(callResult131, callResult251);
+    const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(self + 0x8);
+    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(self))(callResult131, callResult251);
     return static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint8_t>(callResult361) == 0));
 }
 }   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatController
@@ -448,11 +449,11 @@ uint64_t CombatBehaviorController_GetCurrentCombatController();
 uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 typedef uint64_t (*MemberCallback_24)(uint64_t, uint64_t);
 
-uint32_t CombatBehaviorMemberFunc1_operator_cast_unsigned_int_unsigned_int(uint64_t arg1)
+uint32_t CombatBehaviorMemberFunc1_operator_cast_unsigned_int_unsigned_int(uint64_t self)
 {
     const uint64_t callResult131 = CombatBehaviorController_GetCurrentCombatController();
-    const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(arg1 + 0x8);
-    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(arg1))(callResult131, callResult251);
+    const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(self + 0x8);
+    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(self))(callResult131, callResult251);
     return static_cast<uint32_t>(static_cast<uint8_t>(callResult361));
 }
 }   // namespace ns_CombatBehaviorMemberFunc1_operator_cast_unsigned_int_unsigned_int_CombatController
@@ -499,11 +500,11 @@ uint64_t CombatBehaviorController_GetCurrentCombatController();
 uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 typedef uint64_t (*MemberCallback_24)(uint64_t, uint64_t);
 
-uint32_t CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1(uint64_t arg1)
+uint32_t CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1(uint64_t self)
 {
     const uint64_t callResult131 = CombatBehaviorController_GetCurrentCombatController();
-    const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(arg1 + 0x8);
-    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(arg1))(callResult131, callResult251);
+    const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(self + 0x8);
+    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(self))(callResult131, callResult251);
     return static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint8_t>(callResult361) == 0));
 }
 }   // namespace ns_CombatBehaviorUnaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorMemberFunc1
@@ -1662,10 +1663,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObject_CombatBehaviorAttackLow_Enter(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAttackLow_Enter
 
@@ -1927,11 +1928,11 @@ uint64_t CombatBehaviorController_GetCurrentCombatController();
 uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 typedef uint64_t (*MemberCallback_24)(uint64_t, uint64_t);
 
-uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatController(uint64_t arg1)
+uint32_t CombatBehaviorTreeValueNodeT_GetValue_CombatController(uint64_t self)
 {
     const uint64_t callResult131 = CombatBehaviorController_GetCurrentCombatController();
-    const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(arg1 + 0x38);
-    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(arg1 + 0x30))(callResult131, callResult251);
+    const uint64_t callResult251 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(self + 0x38);
+    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(self + 0x30))(callResult131, callResult251);
     return static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint8_t>(callResult361) == 0));
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatController
@@ -1965,10 +1966,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_LoadGame(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackLow_LoadGame
 

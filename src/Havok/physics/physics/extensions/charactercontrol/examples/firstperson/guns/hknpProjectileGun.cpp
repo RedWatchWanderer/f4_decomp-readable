@@ -27,6 +27,7 @@
 #include "shared/hknpSimulation.h"
 #include "hknpSolverInfo.h"
 #include "shared/hknpStepInput.h"
+#include "fields/hknpProjectileGun.h"
 
 // @f4 0x141f8c690
 namespace ns_hknpGunProjectile_dtor {
@@ -444,11 +445,11 @@ void hknpProjectileGun_stepGun(hknpProjectileGun* object, float delta, hknpWorld
 namespace ns_hknpProjectileGun_fireGun {
 typedef void (*Callback0V)(void);
 
-void hknpProjectileGun_fireGun(int64_t *argument1)
+void hknpProjectileGun_fireGun(int64_t *self)
 {
-  if (*(float *)(argument1 + 9) <= 0.0) {
-    *(uint32_t *)(argument1 + 9) = *(uint32_t *)((int64_t)argument1 + 0x44);
-                     ((Callback0V)(*(uint64_t *)(*argument1 + 0x50)))();
+  if (*(float *)(self + 9) <= 0.0) {
+    *(uint32_t *)(self + 9) = *(uint32_t *)&((fields::hknpProjectileGun *)self)->m_reloadTime;
+                     ((Callback0V)(*(uint64_t *)(*self + 0x50)))();
     return;
   }
   return;

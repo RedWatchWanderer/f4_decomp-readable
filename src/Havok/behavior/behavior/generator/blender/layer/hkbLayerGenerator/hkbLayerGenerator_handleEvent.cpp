@@ -17,7 +17,7 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_name_m_stringAndFlag;
+    void* unk38;
     void* unk40;
     void* unk48;
     void* unk50;
@@ -69,7 +69,7 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_name_m_stringAndFlag;
+    void* unk38;
     void* unk40;
     void* unk48;
     void* unk50;

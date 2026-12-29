@@ -14,6 +14,7 @@
 #include "havok_base.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "fields/hkMultipleVertexBuffer.h"
 
 // @f4 0x141f5f4e0
 namespace ns_hkMultipleVertexBuffer_ctor_hkVertexFormat {
@@ -506,49 +507,49 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkMultipleVertexBuffer_unlock(int64_t a1)
+void hkMultipleVertexBuffer_unlock(int64_t self)
 {
   int *pi1;
 
   int64_t *pl3;
   uint32_t u4;
   int64_t l5;
-  int64_t l6;
+  int64_t index;
   uint8_t *pb7;
 
   uint8_t s28 [32];
 
-  if (*(char *)(a1 + 0x154) != '\0') {
-    if (*(int64_t **)(a1 + 0x128) != (int64_t *)0x0) {
-      u4 = ((**(uint32_t (**)(...))(**(int64_t **)(a1 + 0x128) + 0x38))(*(int64_t **)(a1 + 0x128)));
-      l5 = (int64_t)*(int *)(a1 + 0x120);
+  if (((fields::hkMultipleVertexBuffer *)self)->m_isLocked_m_bool != '\0') {
+    if (*(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr != (int64_t *)0x0) {
+      u4 = ((**(uint32_t (**)(...))(**(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr + 0x38))(*(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr));
+      l5 = (int64_t)((fields::hkMultipleVertexBuffer *)self)->m_lockedElements_m_size;
       if (l5 > 0) {
-        l6 = 0;
+        index = 0;
         do {
-          pb7 = (uint8_t *)(*(int64_t *)(a1 + 0x118) + l6);
+          pb7 = (uint8_t *)(*(int64_t *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedElements_m_data + index);
           if (((pb7[4] & 2) != 0) && ((char)pb7[6] >= 0)) {
-            hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(*(uint64_t *)(a1 + 0x128),(int)(char)pb7[6],(int64_t *)(s28));
-            hkMeshVertexBufferUtil_convert_LockedVertices((uint64_t *)(s28),(uint64_t *)(*(int64_t *) (*(int64_t *)(a1 + 0x140) + 8 + (uint64_t)*pb7 * 0x18) + (uint64_t)pb7[2] * 0x18),u4);
+            hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(*(uint64_t *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr,(int)(char)pb7[6],(int64_t *)(s28));
+            hkMeshVertexBufferUtil_convert_LockedVertices((uint64_t *)(s28),(uint64_t *)(*(int64_t *) (*(int64_t *)&((fields::hkMultipleVertexBuffer *)self)->m_vertexBufferInfos_m_data + 8 + (uint64_t)*pb7 * 0x18) + (uint64_t)pb7[2] * 0x18),u4);
           }
-          l6 = l6 + 7;
+          index = index + 7;
           l5 = l5 + -1;
         } while (l5 != 0);
       }
-      pl3 = *(int64_t **)(a1 + 0x128);
+      pl3 = *(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr;
       if ((pl3 != (int64_t *)0x0)) {
         HkRemoveReference((void *)pl3);
       }
-      *(uint64_t *)(a1 + 0x128) = 0;
+      *(uint64_t *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr = 0;
     }
-    hkMultipleVertexBuffer_unlockVertexBuffers(a1);
-    if (*(char *)(a1 + 0x15c) != '\0') {
-      pi1 = (int *)(a1 + 0x158);
+    hkMultipleVertexBuffer_unlockVertexBuffers(self);
+    if (((fields::hkMultipleVertexBuffer *)self)->m_writeLock_m_bool != '\0') {
+      pi1 = (int *)(self + 0x158);
       *pi1 = *pi1 + 1;
       if (*pi1 == 0) {
-        *(uint32_t *)(a1 + 0x158) = 1;
+        ((fields::hkMultipleVertexBuffer *)self)->m_updateCount = 1;
       }
     }
-    *(uint8_t *)(a1 + 0x154) = 0;
+    *(uint8_t *)&((fields::hkMultipleVertexBuffer *)self)->m_isLocked_m_bool = 0;
   }
   return;
 }

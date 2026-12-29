@@ -36,6 +36,7 @@
 #include "NiObjectNET.h"
 #include "shared/NiTObjectArray.h"
 #include "shared/BSTArrayIteratorBase.h"
+#include "fields/ShadowSceneNode.h"
 
 // @f4 0x14280f220
 namespace ns_ShadowSceneNode_PreOnVisible {
@@ -61,10 +62,10 @@ void BSCullingProcess_ClearSharedMap(Arg1*);
 void ShadowSceneNode_PreOnVisible(Object* apThis, Arg1* apArg1)
 {
 	BSCullingProcess_ClearSharedMap(apArg1);
-	unsigned char v0 = apThis->u224;
-	unsigned __int64 v1 = apArg1->u18;
-	BSShaderManager_St_cSceneGraph = (unsigned char)v0;
-	BSShaderManager_spCamera = v1;
+	unsigned char u2242 = apThis->u224;
+	unsigned __int64 u182 = apArg1->u18;
+	BSShaderManager_St_cSceneGraph = (unsigned char)u2242;
+	BSShaderManager_spCamera = u182;
 }
 }   // namespace ns_ShadowSceneNode_PreOnVisible
 
@@ -1207,10 +1208,10 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
     int64_t *v1;
     uint8_t *v2;
     uint32_t v3;
-    uint32_t v4;
+    uint32_t index;
 
     ((BSLight *)(a1))->RemoveAllObjects();
-    v4 = 0;
+    index = 0;
     for (v3 = 0; v3 < *(uint16_t *)(self + 0x132); v3 = v3 + 1) {
         v1 = *(int64_t **)(*(int64_t *)(self + 0x128) + (uint64_t)v3 * 8);
         if (v1 != (int64_t *)0x0) {
@@ -1224,13 +1225,13 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
         v3 = ((BSPortalGraph *)(*(uint8_t **)(self + 0x238)))->GetAlwaysRenderArrayCount();
         if (v3 != 0) {
             do {
-                v2 = ((uint8_t *)(((BSPortalGraph *)(*(uint8_t **)(self + 0x238)))->GetAlwaysRenderAt(v4)));
+                v2 = ((uint8_t *)(((BSPortalGraph *)(*(uint8_t **)(self + 0x238)))->GetAlwaysRenderAt(index)));
                 if (v2 != (uint8_t *)0x0) {
                     ((BSLight *)(a1))->AddObject((NiAVObject *)(v2), (BSCullingProcess *)((uint8_t *)0x0), false);
                 }
-                v4 = v4 + 1;
+                index = index + 1;
                 v3 = ((BSPortalGraph *)(acc_0x238_2((uint8_t *)(self))))->GetAlwaysRenderArrayCount();
-            } while (v4 < v3);
+            } while (index < v3);
         }
     }
     return;
@@ -1475,35 +1476,35 @@ uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
 uint8_t* BSLight_ctor(uint8_t*);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
-void ShadowSceneNode_SetLocalSunLight(uint8_t* self, uint8_t* a1)
+void ShadowSceneNode_SetLocalSunLight(uint8_t* self, uint8_t* apLight)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint8_t* v2;
     uint8_t* v3;
-    uint8_t* r0;
+    uint8_t* allocate;
     uint8_t* r1;
-    if ((*(uint64_t*)(self + 0x210) != (uint64_t)0)) {
-        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x210))))(*(uint64_t*)(self + 0x210), 1);
-        *(uint64_t*)(self + 0x210) = (uint64_t)0;
+    if ((*(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight != (uint64_t)0)) {
+        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight)))(*(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight, 1);
+        *(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight = (uint64_t)0;
     }
-    if (((uint64_t)a1 != (uint64_t)0)) {
+    if (((uint64_t)apLight != (uint64_t)0)) {
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
-        r0 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x190, 0x10, true);
-        if (((uint64_t)r0 != (uint64_t)0)) {
-            r1 = BSLight_ctor(r0);
+        allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x190, 0x10, true);
+        if (((uint64_t)allocate != (uint64_t)0)) {
+            r1 = BSLight_ctor(allocate);
             v0 = r1;
             v1 = r1;
         } else {
             v0 = 0;
             v1 = 0;
         }
-        *(uint64_t*)(self + 0x210) = (uint64_t)v1;
-        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(v1) + 0x10))(v1, a1);
+        *(uint64_t *)&((fields::ShadowSceneNode *)self)->pLocalSunLight = (uint64_t)v1;
+        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(v1) + 0x10))(v1, apLight);
         v2 = v1;
-        v3 = a1;
+        v3 = apLight;
     } else {
         v2 = 0;
         v3 = 0;
@@ -3127,20 +3128,20 @@ namespace ns_AddToAccumArray {
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 
-void AddToAccumArray(uint64_t a0, uint64_t a1)
+void AddToAccumArray(uint64_t apAccumA, uint64_t apNode)
 {
     uint64_t l18[2];
     uint32_t t0;
-    uint32_t r1;
-    t0 = *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x8);
-    *(uint64_t*)((uint8_t*)l18 + 0x8) = a0;
+    uint32_t addUninitialized;
+    t0 = *(uint32_t*)((uint8_t*)(uint8_t*)apAccumA + 0x8);
+    *(uint64_t*)((uint8_t*)l18 + 0x8) = apAccumA;
     *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    r1 = BSTArrayBase_AddUninitialized((uint8_t*)(a0 + (uint64_t)0x10), ((uint8_t*)l18), t0, 8);
-    if ((r1 != 0xffffffffu)) {
-        if (((*(uint64_t*)((uint8_t*)(uint8_t*)a0) + ((uint64_t)r1 * (uint64_t)8)) != (uint64_t)0)) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)a0) + ((uint64_t)r1 * (uint64_t)8))) = a1;
-            if ((a1 != (uint64_t)0)) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)a1 + 0x8));
+    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(apAccumA + (uint64_t)0x10), ((uint8_t*)l18), t0, 8);
+    if ((addUninitialized != 0xffffffffu)) {
+        if (((*(uint64_t*)((uint8_t*)(uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8))) = apNode;
+            if ((apNode != (uint64_t)0)) {
+                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)apNode + 0x8));
                 return;
             } else {
                 return;
@@ -4932,18 +4933,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,
@@ -5052,15 +5053,15 @@ public:
     void BSTArray_BSPortal_BSTArrayHeapAllocator_Remove(uint32_t p2, uint32_t p3);
 };
 
-void Cls::BSTArray_BSPortal_BSTArrayHeapAllocator_Remove(uint32_t p2, uint32_t p3)
+void Cls::BSTArray_BSPortal_BSTArrayHeapAllocator_Remove(uint32_t self, uint32_t aiIndex)
 {
-    if (p3 == f10.size) {
+    if (aiIndex == f10.size) {
         if (data != 0) {
             f10.size = 0;
         }
     } else {
-        f10.MoveItems(data, p2, p2 + p3, f10.size - p2 - p3, 8);
-        f10.size -= p3;
+        f10.MoveItems(data, self, self + aiIndex, f10.size - self - aiIndex, 8);
+        f10.size -= aiIndex;
     }
 }
 }   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Remove

@@ -189,20 +189,20 @@ namespace ns_MovementMessageApproachingDoor_ctor_BSTSmartPointer {
 extern uint8_t MovementMessageDoor_vftable[];
 extern uint8_t MovementMessageApproachingDoor_vftable[];
 
-uint64_t * MovementMessageApproachingDoor_ctor_BSTSmartPointer(uint64_t *argument1,int64_t *argument2)
+uint64_t * MovementMessageApproachingDoor_ctor_BSTSmartPointer(uint64_t *self,int64_t *aspDoor)
 
 {
   int *value1;
 
-  *(uint32_t *)(argument1 + 1) = 0;
-  *argument1 = (uint64_t)MovementMessageDoor_vftable;
-  argument1[2] = *argument2;
-  if (*argument2 != 0) {
-    value1 = (int *)(*argument2 + 8);
+  *(uint32_t *)(self + 1) = 0;
+  *self = (uint64_t)MovementMessageDoor_vftable;
+  self[2] = *aspDoor;
+  if (*aspDoor != 0) {
+    value1 = (int *)(*aspDoor + 8);
     _InterlockedIncrement((long *)(value1));
   }
-  *argument1 = (uint64_t)MovementMessageApproachingDoor_vftable;
-  return argument1;
+  *self = (uint64_t)MovementMessageApproachingDoor_vftable;
+  return self;
 }
 }   // namespace ns_MovementMessageApproachingDoor_ctor_BSTSmartPointer
 
@@ -272,21 +272,21 @@ extern uint8_t MovementMessageDoor_vftable[];
 extern uint8_t MovementMessageActivateDoor_vftable_MovementMessageDoor[];
 extern uint8_t MovementMessageActivateDoor_vftable_IPathFollowerAction[];
 
-uint64_t * MovementMessageActivateDoor_ctor(uint64_t *argument1,int64_t *argument2)
+uint64_t * MovementMessageActivateDoor_ctor(uint64_t *self,int64_t *aspDoor)
 
 {
   int *value1;
 
-  *(uint32_t *)(argument1 + 1) = 0;
-  *argument1 = (uint64_t)MovementMessageDoor_vftable;
-  argument1[2] = *argument2;
-  if (*argument2 != 0) {
-    value1 = (int *)(*argument2 + 8);
+  *(uint32_t *)(self + 1) = 0;
+  *self = (uint64_t)MovementMessageDoor_vftable;
+  self[2] = *aspDoor;
+  if (*aspDoor != 0) {
+    value1 = (int *)(*aspDoor + 8);
     _InterlockedIncrement((long *)(value1));
   }
-  *argument1 = (uint64_t)MovementMessageActivateDoor_vftable_MovementMessageDoor;
-  argument1[3] = (uint64_t)MovementMessageActivateDoor_vftable_IPathFollowerAction;
-  return argument1;
+  *self = (uint64_t)MovementMessageActivateDoor_vftable_MovementMessageDoor;
+  self[3] = (uint64_t)MovementMessageActivateDoor_vftable_IPathFollowerAction;
+  return self;
 }
 }   // namespace ns_MovementMessageActivateDoor_ctor
 

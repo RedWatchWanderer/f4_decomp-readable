@@ -954,9 +954,9 @@ struct Elem2_0
 
 unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, Arg1* apArg1, float afArg2, float afArg3, unsigned int auiArg4)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, v0, 0x24);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0x24);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{

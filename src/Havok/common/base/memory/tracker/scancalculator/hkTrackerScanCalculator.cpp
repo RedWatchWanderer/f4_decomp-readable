@@ -26,10 +26,10 @@ extern void* hkMemoryTracker_s_singleton;
 void hkTrackerTypeInit_registerTypes(Manager* manager);
 uint64_t hkTrackerScanCalculator_createSnapshot_2(uint64_t arg1, uint64_t arg2, uint64_t arg3);
 
-uint64_t hkTrackerScanCalculator_createSnapshot(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t hkTrackerScanCalculator_createSnapshot(uint64_t self, uint64_t snapshot, uint64_t layoutCalc)
 {
     hkTrackerTypeInit_registerTypes((*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton)));
-    uint64_t result = hkTrackerScanCalculator_createSnapshot_2(arg1, arg2, arg3);
+    uint64_t result = hkTrackerScanCalculator_createSnapshot_2(self, snapshot, layoutCalc);
     if ((*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton)) != 0)
         (*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton))->unk38();
     return result;

@@ -21,21 +21,21 @@ extern unsigned char BSTEventSink_BlurEvent_vftable[];
 extern unsigned char BSTEventSink_DefaultObjectsReadyEvent_Event_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UIBlurManager;
 
-uint64_t UIBlurManager_dtor(uint64_t arg1)
+uint64_t UIBlurManager_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable_DefaultObjectsReadyEvent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable_BlurEvent);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable_DefaultObjectsReadyEvent);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable_BlurEvent);
     DefaultObjectsReadyEvent_UnregisterSink();
     const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_BlurEvent;
     if (value4 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BlurEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BlurEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
         BSTSingletonSDMBase_pinstanceS_UIBlurManager = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
     }
-    BSTEventSource_BlurEvent_UnregisterSink((value4 + 16), arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BlurEvent_vftable);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
+    BSTEventSource_BlurEvent_UnregisterSink((value4 + 16), self + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BlurEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
     BSTSingletonSDMBase_pinstanceS_UIBlurManager = 0;
     return reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
 }
@@ -46,11 +46,11 @@ namespace ns_UIBlurManager_ProcessEvent_DefaultObjectsReadyEvent {
 char* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t UIBlurManager_ProcessEvent(char* p0)
+uint32_t UIBlurManager_ProcessEvent(char* self)
 {
-    char* r1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(p0);
-    char* v2 = *reinterpret_cast<char**>((r1 + 0x6C8));
-    *reinterpret_cast<char**>((p0 + 0x18)) = v2;
+    char* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(self);
+    char* v2 = *reinterpret_cast<char**>((instance + 0x6C8));
+    *reinterpret_cast<char**>((self + 0x18)) = v2;
     return 0;
 }
 }   // namespace ns_UIBlurManager_ProcessEvent_DefaultObjectsReadyEvent

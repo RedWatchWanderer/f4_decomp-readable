@@ -1376,21 +1376,21 @@ uint64_t PipboyPlayerInfoData_FillWeaponData(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-uint32_t PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent(uint64_t arg1, uint64_t arg2)
+uint32_t PipboyPlayerInfoData_ProcessEvent_ActorEquipManagerEvent(uint64_t self, uint64_t arEvent)
 {
     uint32_t result;
     const uint64_t value41 = pPlayer_2;
-    const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+    const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvent + 0x10);
     if (!(value111 != value41)) {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arEvent + 0x8);
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(value171);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value211 + 0x1a);
         if (!(static_cast<uint8_t>(static_cast<uint32_t>(value241)) != 0x2b)) {
-            PipboyPlayerInfoData_FillWeaponData((arg1 + 0xffffffffffffff58ULL), value211);
+            PipboyPlayerInfoData_FillWeaponData((self + 0xffffffffffffff58ULL), value211);
         } else {
             if (!(static_cast<uint8_t>(static_cast<uint32_t>(value241)) != 0x1d)) {
-                PipboyPlayerInfoData_FillArmorData(arg1 - 0xa8, value211);
-                PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xa8);
+                PipboyPlayerInfoData_FillArmorData(self - 0xa8, value211);
+                PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xa8);
             }
         }
     }
@@ -1409,16 +1409,16 @@ uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
 
 extern uint32_t hPlayer_2;
 
-uint32_t PipboyPlayerInfoData_ProcessEvent_PerkValueEvents(uint64_t arg1, uint64_t arg2)
+uint32_t PipboyPlayerInfoData_ProcessEvent_PerkValueEvents(uint64_t self, uint64_t arEvent)
 {
     const uint32_t value41 = hPlayer_2;
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arEvent);
     if (!(value101 != value41)) {
-        PipboyDataGroup_LockDataGroup(arg1 - 0xc0);
-        PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xc0);
-        PipboyPlayerInfoData_FillArmorData(arg1 - 0xc0);
-        PipboyPlayerInfoData_FillWeaponData(arg1 - 0xc0);
-        PipboyDataGroup_UnlockDataGroup(arg1 - 0xc0);
+        PipboyDataGroup_LockDataGroup(self - 0xc0);
+        PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xc0);
+        PipboyPlayerInfoData_FillArmorData(self - 0xc0);
+        PipboyPlayerInfoData_FillWeaponData(self - 0xc0);
+        PipboyDataGroup_UnlockDataGroup(self - 0xc0);
     }
     return 0;
 }
@@ -1557,11 +1557,11 @@ void PipboyDataGroup_UnlockDataGroup(char*);
 void PipboyPlayerInfoData_UpdateHPGain(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent(char* arg0)
+uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent(char* self)
 {
-    PipboyDataGroup_LockDataGroup((arg0 - 0xD8));
-    PipboyPlayerInfoData_UpdateHPGain((arg0 - 0xD8));
-    PipboyDataGroup_UnlockDataGroup((arg0 - 0xD8));
+    PipboyDataGroup_LockDataGroup((self - 0xD8));
+    PipboyPlayerInfoData_UpdateHPGain((self - 0xD8));
+    PipboyDataGroup_UnlockDataGroup((self - 0xD8));
     return 0;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerUpdateEvent
@@ -1627,11 +1627,11 @@ uint64_t PipboyDataGroup_LockDataGroup(uint64_t);
 uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
 uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
 
-uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerCharacterQuestEvent(uint64_t arg1)
+uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerCharacterQuestEvent(uint64_t self)
 {
-    PipboyDataGroup_LockDataGroup(arg1 - 0xf0);
-    PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xf0);
-    PipboyDataGroup_UnlockDataGroup(arg1 - 0xf0);
+    PipboyDataGroup_LockDataGroup(self - 0xf0);
+    PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xf0);
+    PipboyDataGroup_UnlockDataGroup(self - 0xf0);
     return 0;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerCharacterQuestEvent
@@ -1642,11 +1642,11 @@ uint64_t PipboyDataGroup_LockDataGroup(uint64_t);
 uint64_t PipboyPlayerInfoData_UpdateCarryWeightData(uint64_t);
 uint64_t PipboyDataGroup_UnlockDataGroup(uint64_t);
 
-uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerDifficultySettingChanged(uint64_t arg1)
+uint32_t PipboyPlayerInfoData_ProcessEvent_PlayerDifficultySettingChanged(uint64_t self)
 {
-    PipboyDataGroup_LockDataGroup(arg1 - 0xf8);
-    PipboyPlayerInfoData_UpdateCarryWeightData(arg1 - 0xf8);
-    PipboyDataGroup_UnlockDataGroup(arg1 - 0xf8);
+    PipboyDataGroup_LockDataGroup(self - 0xf8);
+    PipboyPlayerInfoData_UpdateCarryWeightData(self - 0xf8);
+    PipboyDataGroup_UnlockDataGroup(self - 0xf8);
     return 0;
 }
 }   // namespace ns_PipboyPlayerInfoData_ProcessEvent_PlayerDifficultySettingChanged
@@ -1949,9 +1949,9 @@ bool PipboyPlayerInfoData_lambda_ff2012ea_helper_func_cdecl(ManagedObject* const
 namespace ns_PipboyPlayerInfoData_lambda_091428da_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int PipboyPlayerInfoData_lambda_f660576b_operator_call(void*, void*);
-int PipboyPlayerInfoData_lambda_091428da_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return PipboyPlayerInfoData_lambda_f660576b_operator_call(*self, arg2);
+int PipboyPlayerInfoData_lambda_091428da_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return PipboyPlayerInfoData_lambda_f660576b_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -1961,9 +1961,9 @@ int PipboyPlayerInfoData_lambda_091428da_operator_call(void** self, void* arg2) 
 namespace ns_PipboyPlayerInfoData_lambda_b416b61a_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int PipboyPlayerInfoData_lambda_5cbc311f_operator_call(void*, void*);
-int PipboyPlayerInfoData_lambda_b416b61a_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return PipboyPlayerInfoData_lambda_5cbc311f_operator_call(*self, arg2);
+int PipboyPlayerInfoData_lambda_b416b61a_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return PipboyPlayerInfoData_lambda_5cbc311f_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -2756,12 +2756,12 @@ void PipboyValue_ctor(char*, void*);
 extern char PipboyPrimitiveValue_char_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_char_ctor(char* arg0, uint8_t arg1, void* arg2)
+char* PipboyPrimitiveValue_char_ctor(char* self, uint8_t aValue, void* apParent)
 {
-    PipboyValue_ctor(arg0, arg2);
-    *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = arg1;
-    *reinterpret_cast<char**>(arg0) = PipboyPrimitiveValue_char_vftable;
-    return arg0;
+    PipboyValue_ctor(self, apParent);
+    *reinterpret_cast<uint8_t*>((self + 0x18)) = aValue;
+    *reinterpret_cast<char**>(self) = PipboyPrimitiveValue_char_vftable;
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_char_ctor
 
@@ -2858,15 +2858,15 @@ void BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_dtor(RegisteredObject* se
 // @f4 0x140c3e920
 namespace ns_PipboyPrimitiveValue_char_operator_assign {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_char_operator_assign(char* arg0, uint8_t arg1)
+char* PipboyPrimitiveValue_char_operator_assign(char* self, uint8_t aValue)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x18));
-    if (value1 != arg1) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = arg1;
-        (*reinterpret_cast<void (***)(char*)>(arg0))[5](arg0);
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x18));
+    if (value1 != aValue) {
+        char* value2 = *reinterpret_cast<char**>(self);
+        *reinterpret_cast<uint8_t*>((self + 0x18)) = aValue;
+        (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_char_operator_assign
 
@@ -3700,8 +3700,8 @@ void Json_Value_operator_assign(unsigned __int64, unsigned __int64);
 void PipboyPrimitiveValue_char_Serialize(Object* apThis, unsigned __int64 auiArg1)
 {
 	Localm38 kLocalm38;
-	unsigned __int64 r0 = Json_Value_ctor_int(&kLocalm38, apThis->u18);
-	Json_Value_operator_assign(auiArg1, r0);
+	unsigned __int64 u182 = Json_Value_ctor_int(&kLocalm38, apThis->u18);
+	Json_Value_operator_assign(auiArg1, u182);
 }
 }   // namespace ns_PipboyPrimitiveValue_char_Serialize
 
@@ -3711,11 +3711,11 @@ void PipboyValue_SerializeChanges(char*);
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyPrimitiveValue_char_SerializeChanges(char* arg0, char* arg1)
+void PipboyPrimitiveValue_char_SerializeChanges(char* self, char* arSerializer)
 {
-    PipboyValue_SerializeChanges(arg0);
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    BSByteBuffer_Write(value2, (arg0 + 0x18), 1);
+    PipboyValue_SerializeChanges(self);
+    char* value2 = *reinterpret_cast<char**>(arSerializer);
+    BSByteBuffer_Write(value2, (self + 0x18), 1);
 }
 }   // namespace ns_PipboyPrimitiveValue_char_SerializeChanges
 

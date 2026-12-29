@@ -5,6 +5,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "fields/hkMT19937RandomGenerator.h"
 
 // @f4 0x141fd4c20
 namespace ns_hkMT19937RandomGenerator_ctor {
@@ -30,14 +31,14 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkMT19937RandomGenerator_dtor(int64_t argument1)
+void hkMT19937RandomGenerator_dtor(int64_t self)
 {
   int64_t value1;
 
-  if (*(int64_t *)(argument1 + 8) != 0) {
+  if (*(int64_t *)&((fields::hkMT19937RandomGenerator *)self)->m_state != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(0x9c0));
-    *(uint64_t *)(argument1 + 8) = 0;
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(*(uint64_t *)&((fields::hkMT19937RandomGenerator *)self)->m_state), (uint64_t)(0x9c0));
+    *(uint64_t *)&((fields::hkMT19937RandomGenerator *)self)->m_state = 0;
   }
   return;
 }

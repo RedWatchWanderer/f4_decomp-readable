@@ -446,25 +446,25 @@ void BSPlatform_BSBethesdaPlatform_Update(Object* apThis)
 	if (apThis->ua)
 	{
 	bnet_BNet_Pump();
-	unsigned __int64 v0 = apThis->ua0;
-	if (v0)
+	unsigned __int64 ua02 = apThis->ua0;
+	if (ua02)
 	{
-	BSPlatform_BSBNetAccountManager_Update(v0);
+	BSPlatform_BSBNetAccountManager_Update(ua02);
 	}
-	unsigned __int64 v1 = apThis->ua8;
-	if (v1)
+	unsigned __int64 ua82 = apThis->ua8;
+	if (ua82)
 	{
-	BSPlatform_BSModsManager_Update(v1);
+	BSPlatform_BSModsManager_Update(ua82);
 	}
-	unsigned __int64 v2 = apThis->ub0;
-	if (v2)
+	unsigned __int64 ub02 = apThis->ub0;
+	if (ub02)
 	{
-	BSPlatform_BSCreationClubManager_Update(v2);
+	BSPlatform_BSCreationClubManager_Update(ub02);
 	}
-	unsigned __int64 v3 = apThis->ub8;
-	if (v3)
+	unsigned __int64 ub82 = apThis->ub8;
+	if (ub82)
 	{
-	BSPlatform_BSCoreServicesManager_Update(v3);
+	BSPlatform_BSCoreServicesManager_Update(ub82);
 	return;
 	}
 	}

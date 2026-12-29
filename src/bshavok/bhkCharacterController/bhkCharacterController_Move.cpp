@@ -17,10 +17,6 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include <float.h>
-#include "shared/hkPtrAndInt.h"
-#include "shared/hkBitFieldStorage.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 
 // Layouts follow PC_PDB_2019. Names for local helpers, enum values, parameters of
 // reconstructed declarations and unresolved virtual slots are ours.
@@ -237,11 +233,21 @@ public:
 template <> class hkBlockStream<char> : public hkBlockStreamBase::Stream {};
 
 class hkSlot;
+template <typename T, typename INT, int MASK>
+class hkPtrAndInt {
+public:
+    hkUint64 m_ptrAndInt;
+};
 class hkSignal {
 public:
     hkPtrAndInt<hkSlot, unsigned int, 3> m_slots;
 };
 
+template <class Storage>
+struct hkBitFieldStorage {
+    Storage m_words;
+    int m_numBits;
+};
 class hkBitField {
 public:
     hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAllocator> > m_storage;
@@ -595,10 +601,10 @@ class bhkICharOrientationController
 {
 public:
     virtual ~bhkICharOrientationController();
-    virtual void SetSizeImpl(); virtual void UpdateSupportQueryLocationsImpl(); virtual void AddToClosestSupportImpl(); virtual void AdjustCastBasedOnSupportImpl(); virtual void AdjustMovingBumpedObjectImpl();
-    virtual void ApplyRotationForBumpedCharacterImpl(); virtual void IsContactPointTooHighImpl(); virtual void CalculatePitchAndRollImpl(); virtual void ResetSupportImpl(); virtual void IsReleasableImpl();
-    virtual void UpdateSupportedImpl(); virtual void SetWorldImpl();
-    virtual void UpdateNoSimImpl();
+    virtual void vf08(); virtual void vf10(); virtual void vf18(); virtual void vf20(); virtual void vf28();
+    virtual void vf30(); virtual void vf38(); virtual void vf40(); virtual void vf48(); virtual void vf50();
+    virtual void vf58(); virtual void vf60();
+    virtual void vf68();
 };
 
 class hkStepInfo {
@@ -624,6 +630,9 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& aruiResult, unsigned int auiKey, unsigned int auiSeed);
 }
 
+struct BSTScatterTableDefaultKVStorage
+{
+};
 template <class KEY> struct BSTScatterTableDefaultHashPolicy
 {
 };
@@ -632,6 +641,9 @@ template <class KEY, class VALUE, class STORAGE> struct BSTScatterTableEntry
     KEY key;
     VALUE value;
     BSTScatterTableEntry* pNext;
+};
+template <class ENTRY> struct BSTScatterTableHeapAllocator
+{
 };
 template <class KEY, class VALUE, class STORAGE, class HASH, class ALLOCATOR, int N> struct BSTScatterTableTraits
 {
@@ -1199,7 +1211,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         ApplyRotation(hkrot, true);
         // Q14: Pass the converted warp position as a temporary.
         SetPositionImpl(ConvertPosition(kNewPos), true, true);
-        pOrientationCtrl->UpdateNoSimImpl();
+        pOrientationCtrl->vf68();
         arData.bDeferMove = false;
         eResult = MOVE_RESULT_MOVED;
     }

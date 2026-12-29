@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkxAttributeGroup.h"
 
 // @f4 0x141a99350
 namespace ns_hkxAttributeGroup_getBoolValue {
@@ -252,23 +253,23 @@ void hkxAttributeGroup_findMatrixAttributeByName(void* apArg1, void* apArg2)
 namespace ns_hkxAttributeGroup_findAttributeIndexByName {
 extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
 
-int hkxAttributeGroup_findAttributeIndexByName(int64_t argument1,uint64_t argument2)
+int hkxAttributeGroup_findAttributeIndexByName(int64_t self,uint64_t name)
 {
-  int value1;
-  int value2;
-  int64_t value3;
+  int strCasecmp;
+  int index;
+  int64_t index2;
 
-  value2 = 0;
-  if (0 < *(int *)(argument1 + 0x10)) {
-    value3 = 0;
+  index = 0;
+  if (0 < ((fields::hkxAttributeGroup *)self)->m_attributes_m_size) {
+    index2 = 0;
     do {
-      value1 = (int)hkString_strCasecmp((uint64_t)(*(uint64_t *)(value3 + *(int64_t *)(argument1 + 8)) & 0xfffffffffffffffe), (uint64_t)(argument2));
-      if (value1 == 0) {
-        return value2;
+      strCasecmp = (int)hkString_strCasecmp((uint64_t)(*(uint64_t *)(index2 + *(int64_t *)&((fields::hkxAttributeGroup *)self)->m_attributes_m_data) & 0xfffffffffffffffe), (uint64_t)(name));
+      if (strCasecmp == 0) {
+        return index;
       }
-      value2 = value2 + 1;
-      value3 = value3 + 0x10;
-    } while (value2 < *(int *)(argument1 + 0x10));
+      index = index + 1;
+      index2 = index2 + 0x10;
+    } while (index < ((fields::hkxAttributeGroup *)self)->m_attributes_m_size);
   }
   return -1;
 }

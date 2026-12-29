@@ -467,9 +467,9 @@ extern "C" {
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
 }
 
-bool BSSemaphore_Test(void* param_rcx)
+bool BSSemaphore_Test(void* self)
 {
-    void* handle = *reinterpret_cast<void**>(param_rcx);
+    void* handle = *reinterpret_cast<void**>(self);
     uint32_t result = imp_WaitForSingleObject(handle, 0);
 
     return (result == 0x102);
@@ -483,9 +483,9 @@ extern "C" {
     extern PFN_WaitForSingleObject imp_WaitForSingleObject;
 }
 
-bool BSSemaphoreBase_Test(void* param_rcx)
+bool BSSemaphoreBase_Test(void* self)
 {
-    void* handle = *reinterpret_cast<void**>(param_rcx);
+    void* handle = *reinterpret_cast<void**>(self);
     uint32_t result = imp_WaitForSingleObject(handle, 0);
 
     return (result == 0x102);
@@ -1311,8 +1311,8 @@ void BSResource_Streamer_UnscheduleRequest_Data(Object* apThis, unsigned __int64
 {
 	if (auiArg1 == apThis->u710)
 	{
-	unsigned __int64 r0 = BSTIntrusiveRBTree_Iterate_Data(auiArg1);
-	apThis->u710 = r0;
+	unsigned __int64 data = BSTIntrusiveRBTree_Iterate_Data(auiArg1);
+	apThis->u710 = data;
 	}
 	BSTIntrusiveRBTree_Remove_Data(auiArg1);
 }

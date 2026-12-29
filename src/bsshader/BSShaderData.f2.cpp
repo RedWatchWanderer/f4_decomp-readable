@@ -490,39 +490,39 @@ struct Type2_58
 
 void BSShaderData_ApplyWetnessMaterialData(Object* apThis, Arg1* apArg1)
 {
-	float v0 = apThis->f3c;
-	if (v0 != -1.0f)
+	float f3c2 = apThis->f3c;
+	if (f3c2 != -1.0f)
 	{
-	apArg1->p58->f94 = v0;
+	apArg1->p58->f94 = f3c2;
 	}
-	float v1 = apThis->f40;
-	if (v1 != -1.0f)
+	float f402 = apThis->f40;
+	if (f402 != -1.0f)
 	{
-	apArg1->p58->f98 = v1;
+	apArg1->p58->f98 = f402;
 	}
-	float v2 = apThis->f44;
-	if (v2 != -1.0f)
+	float f442 = apThis->f44;
+	if (f442 != -1.0f)
 	{
-	apArg1->p58->f9c = v2;
+	apArg1->p58->f9c = f442;
 	}
-	float v3 = apThis->f48;
-	if (v3 != -1.0f)
+	float f482 = apThis->f48;
+	if (f482 != -1.0f)
 	{
-	apArg1->p58->fa0 = v3;
+	apArg1->p58->fa0 = f482;
 	}
-	float v4 = apThis->f4c;
-	if (v4 != -1.0f)
+	float f4c2 = apThis->f4c;
+	if (f4c2 != -1.0f)
 	{
-	apArg1->p58->fa4 = v4;
+	apArg1->p58->fa4 = f4c2;
 	}
-	float v5 = apThis->f50;
-	if (v5 != -1.0f)
+	float f502 = apThis->f50;
+	if (f502 != -1.0f)
 	{
-	apArg1->p58->fa8 = v5;
+	apArg1->p58->fa8 = f502;
 	}
 	if (apThis->u54 == 1)
 	{
-	Type2_58* v6 = (Type2_58*)apArg1->p58;
+	Type2_58* p582 = (Type2_58*)apArg1->p58;
 	apArg1->p58->ud5 = 1;
 	}
 }

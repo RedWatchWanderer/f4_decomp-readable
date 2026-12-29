@@ -30,6 +30,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "NiAVObject.h"
 #include "shared/NiTObjectArray.h"
+#include "fields/NiControllerManager.h"
 
 // @f4 0x141c0c090
 namespace ns_NiControllerManager_CreateClone {
@@ -266,23 +267,23 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiControllerManager_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiControllerManager_LoadBinary(uint64_t self, uint64_t kStream)
 {
     uint8_t outputValue1;
     NiTimeController_LoadBinary();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
     const uint64_t callResult501 = reinterpret_cast<DispatchInterface_32*>(value261)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value261 + 0x8) = (*reinterpret_cast<const uint64_t*>(value261 + 0x8) + callResult501);
     const uint8_t value601 = outputValue1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0xa8) = static_cast<uint8_t>(value601 != 0);
-    NiStream_ReadMultipleLinkIDs(arg2);
-    const uint64_t callResult821 = NiStream_ResolveLinkID(arg2);
-    const uint64_t value871 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc0);
+    *reinterpret_cast<uint8_t*>(self + 0xa8) = static_cast<uint8_t>(value601 != 0);
+    NiStream_ReadMultipleLinkIDs(kStream);
+    const uint64_t callResult821 = NiStream_ResolveLinkID(kStream);
+    const uint64_t value871 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
     if (!(value871 == callResult821)) {
         if (!(callResult821 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult821)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0xc0) = callResult821;
+        *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult821;
         if (!(value871 == 0)) {
             const uint32_t atomicValue1201 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value871)->value));
             if (!(atomicValue1201 != 0)) {
@@ -706,11 +707,11 @@ struct NiControllerSequence
 
 __declspec(noalias) void NiControllerManager_RemoveSequence_NiPointer(void*, NiControllerSequence*, NiPointer*);
 
-void NiControllerManager_RemoveSequence(void* a1, NiControllerSequence* pkSequence, void* a3)
+void NiControllerManager_RemoveSequence(void* self, NiControllerSequence* pkSequence, void* a3)
 {
     NiPointer spsequence;
     spsequence.m_pObject = 0;
-    NiControllerManager_RemoveSequence_NiPointer(a1, pkSequence, &spsequence);
+    NiControllerManager_RemoveSequence_NiPointer(self, pkSequence, &spsequence);
     if (spsequence.m_pObject)
     {
         if (_InterlockedDecrement(&spsequence.m_pObject->m_uiRefCount) == 0)
@@ -2874,7 +2875,7 @@ bool NiControllerManager_BlendFromPose(void* object, Object* object2, float amou
 namespace ns_NiControllerManager_StopBlendFromPose {
 uint64_t BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 
-uint8_t NiControllerManager_StopBlendFromPose(int64_t argument1,int64_t *argument2)
+uint8_t NiControllerManager_StopBlendFromPose(int64_t self,int64_t *kSequenceName)
 
 {
 
@@ -2882,25 +2883,25 @@ uint8_t NiControllerManager_StopBlendFromPose(int64_t argument1,int64_t *argumen
 
   uint32_t auStackX_8 [2];
 
-  destination1 = (int64_t *)BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*argument2),(uint64_t)(0));
+  destination1 = (int64_t *)BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*kSequenceName),(uint64_t)(0));
 
-  if (((*(int64_t *)(argument1 + 0x98) != 0) &&
+  if (((*(int64_t *)&((fields::NiControllerManager *)self)->m_kStringMap_pTable != 0) &&
 
       (destination1 = (int64_t *)
 
-                (*(int64_t *)(argument1 + 0x98) +
+                (*(int64_t *)&((fields::NiControllerManager *)self)->m_kStringMap_pTable +
 
-                (uint64_t)(*(int *)(argument1 + 0x7c) - 1U & auStackX_8[0]) * 0x18),
+                (uint64_t)(*(int *)&((fields::NiControllerManager *)self)->m_kStringMap_uiSize - 1U & auStackX_8[0]) * 0x18),
 
       destination1 != (int64_t *)0x0)) && (destination1[2] != 0)) {
 
     do {
 
-      if ((*destination1 == *argument2) || (destination1 = (int64_t *)destination1[2], destination1 == (int64_t *)0x0))
+      if ((*destination1 == *kSequenceName) || (destination1 = (int64_t *)destination1[2], destination1 == (int64_t *)0x0))
 
       break;
 
-    } while (destination1 != *(int64_t **)(argument1 + 0x88));
+    } while (destination1 != *(int64_t * *)&((fields::NiControllerManager *)self)->m_kStringMap_pTerminator);
 
   }
 
@@ -3759,7 +3760,7 @@ __int64 NiControllerSequence_ctor_BSFixedString(__int64, __int64, int, int);
 void NiControllerSequence_ClearTargets(__int64);
 void NiControllerSequence_PopulatePoseSequence(__int64, __int64, int, __int64, unsigned char);
 
-__int64 NiControllerManager_CreateTempBlendSequence(__int64 a0, __int64 a1, __int64 a2)
+__int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequence, __int64 pkSequenceToSynchronize)
 {
     unsigned int v1009;
     unsigned int v1010;
@@ -3779,7 +3780,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 a0, __int64 a1, __in
     unsigned int v1036;
     unsigned int v1037;
     unsigned int v1038;
-    __int64 v1043;
+    __int64 allocate;
     unsigned int v1052;
     __int64 v1053;
     __int64 v1054;
@@ -3789,7 +3790,7 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 a0, __int64 a1, __in
     unsigned int v1070;
     __int64 v1071;
     __int64 v1072;
-    __int64 v1077;
+    __int64 bSFixedString;
     __int64 v1086;
     __int64 v1100;
     unsigned int v1101;
@@ -3833,17 +3834,17 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 a0, __int64 a1, __in
     __int64 t46;
     int t48;
     unsigned char t51;
-    v1009 = (unsigned int)(*(int*)((char*)((__int64)(a0)) + 188));
-    v1010 = (unsigned int)(*(int*)((char*)((__int64)(a1)) + 24));
+    v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 188));
+    v1010 = (unsigned int)(*(int*)((char*)((__int64)(pkSequence)) + 24));
     v1011 = (unsigned int)((unsigned int)0);
-    v1012 = (__int64)((__int64)(a2));
-    v1013 = (__int64)((__int64)(a1));
-    v1014 = (__int64)((__int64)(a0));
+    v1012 = (__int64)((__int64)(pkSequenceToSynchronize));
+    v1013 = (__int64)((__int64)(pkSequence));
+    v1014 = (__int64)((__int64)(self));
     v_lh0.value = (int)((unsigned int)(v1011));
     v1015 = (unsigned int)((unsigned int)(v1011));
     v1016 = (unsigned int)((unsigned int)(v1011));
     if (v1009 != (unsigned int)0) {
-        v1017 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 176));
+        v1017 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 176));
         LocalL:;
         v1018 = (__int64)(*(__int64*)((char*)(v1017)));
         if ((int)*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {
@@ -3866,10 +3867,10 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 a0, __int64 a1, __in
         v1036 = (unsigned int)((unsigned int)0);
         v1037 = (unsigned int)((unsigned int)0);
         v1038 = (unsigned int)((int)184);
-        v1043 = (__int64)MemoryManager_Allocate((__int64)(v1035), (int)((int)(v1038)), (int)((int)(v1037)), (int)((int)(v1036)));
+        allocate = (__int64)MemoryManager_Allocate((__int64)(v1035), (int)((int)(v1038)), (int)((int)(v1037)), (int)((int)(v1036)));
         v1052 = (unsigned int)((int)1);
-        v1053 = (__int64)(v1043);
-        if (v1043 != (__int64)0) {
+        v1053 = (__int64)(allocate);
+        if (allocate != (__int64)0) {
             v1054 = (__int64)(const char*)"__TempBlendSequence__";
             v1055 = (__int64)((__int64)&v_lh1);
             v1011 = (unsigned int)(v1052);
@@ -3878,8 +3879,8 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 a0, __int64 a1, __in
             v1070 = (unsigned int)(v1010);
             v1071 = (__int64)(v1060);
             v1072 = (__int64)(v1053);
-            v1077 = (__int64)NiControllerSequence_ctor_BSFixedString((__int64)(v1072), (__int64)(v1071), (int)((int)(v1070)), (int)((int)(v1069)));
-            v1015 = (__int64)(v1077);
+            bSFixedString = (__int64)NiControllerSequence_ctor_BSFixedString((__int64)(v1072), (__int64)(v1071), (int)((int)(v1070)), (int)((int)(v1069)));
+            v1015 = (__int64)(bSFixedString);
         } else {
             v1015 = (__int64)(v1011);
         }
@@ -4317,8 +4318,8 @@ Object* NiTPrimitiveSet_NiControllerSequence_ctor(Object* apThis, unsigned int a
 {
 	if ((unsigned int)auiArg1)
 	{
-	unsigned __int64 r0 = NiMalloc_uint64((unsigned __int64)((unsigned int)auiArg1) << 3);
-	apThis->u0 = r0;
+	unsigned __int64 uint = NiMalloc_uint64((unsigned __int64)((unsigned int)auiArg1) << 3);
+	apThis->u0 = uint;
 	}
 	else
 	{
@@ -4371,8 +4372,8 @@ Object* NiTSet_ctor(Object* apThis, unsigned int auiArg1)
 {
 	if ((unsigned int)auiArg1)
 	{
-	unsigned __int64 r0 = NiTNewInterface_NiPointer_NiControllerSequence_Allocate((unsigned int)auiArg1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 allocate = NiTNewInterface_NiPointer_NiControllerSequence_Allocate((unsigned int)auiArg1);
+	unsigned __int64 v0 = allocate;
 	apThis->u0 = v0;
 	}
 	else

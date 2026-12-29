@@ -89,15 +89,15 @@ BSByteBuffer::~BSByteBuffer()
 namespace ns_BSByteBuffer_Write {
 uint64_t BSByteBuffer_HandleExpansion(uint64_t, uint64_t);
 
-uint32_t BSByteBuffer_Write(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSByteBuffer_Write(uint64_t self, uint64_t apSource, uint64_t aSize)
 {
-    BSByteBuffer_HandleExpansion(arg1, arg3);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    const uint32_t callResult2 = static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>((value3 + value5)), static_cast<size_t>((value2 - value4)), reinterpret_cast<const void*>(arg2), static_cast<size_t>(arg3)));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x28) + arg3);
+    BSByteBuffer_HandleExpansion(self, aSize);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint32_t callResult2 = static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>((value3 + value5)), static_cast<size_t>((value2 - value4)), reinterpret_cast<const void*>(apSource), static_cast<size_t>(aSize)));
+    *reinterpret_cast<uint64_t*>(self + 0x28) = (*reinterpret_cast<const uint64_t*>(self + 0x28) + aSize);
     return callResult2;
 }
 }   // namespace ns_BSByteBuffer_Write
@@ -112,11 +112,11 @@ void BSByteBuffer_Clear(void* self)
 
 // @f4 0x141b0a7a0
 namespace ns_BSByteBuffer_CopyDataTo {
-uint32_t BSByteBuffer_CopyDataTo(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSByteBuffer_CopyDataTo(uint64_t self, uint64_t aBuffer, uint64_t aSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    return static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(arg2), static_cast<size_t>(arg3), reinterpret_cast<const void*>(value2), static_cast<size_t>((arg3 < value1) ? arg3 : value1)));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    return static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(aBuffer), static_cast<size_t>(aSize), reinterpret_cast<const void*>(value2), static_cast<size_t>((aSize < value1) ? aSize : value1)));
 }
 }   // namespace ns_BSByteBuffer_CopyDataTo
 
@@ -154,12 +154,12 @@ void BSByteBuffer_ExpandBy(Object* apThis, unsigned __int64 auiArg1)
 	}
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(v0, 0, false);
 	memcpy_s((void*)r1, v0, (const void*)apThis->u18, apThis->u20);
-	unsigned __int64 v1 = apThis->u18;
+	unsigned __int64 u182 = apThis->u18;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
 	apThis->u18 = r1;
 	apThis->u20 = v0;
 	unsigned __int64 r5 = BSFixedString_QString(&apThis->k8);

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
+#include "fields/TESLevCharacter.h"
 
 // @f4 0x14031b6a0
 namespace ns_TESLevCharacter_lambda_3763db3e_ctor {
@@ -178,7 +179,7 @@ void* TESLevCharacter_ctor(void* self)
     TESLeveledList_ctor((char*)self + 0x68);
     BGSModelMaterialSwap_ctor((char*)self + 0x98);
     *(void**)self = TESLevCharacter_vftable_TESBoundAnimObject;
-    *(unsigned char*)((char*)self + 0x1A) = 0x2E;
+    ((fields::TESLevCharacter *)self)->cFormType = 0x2E;
     *(void**)((char*)self + 0x68) = TESLevCharacter_vftable_TESLeveledList;
     *(void**)((char*)self + 0x98) = TESLevCharacter_vftable_BGSModelMaterialSwap;
     TESForm_InitializeData(self);

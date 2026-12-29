@@ -539,55 +539,55 @@ void* Scaleform_Render_Renderer2DImpl_GetToleranceParams(Object* apArg1)
 
 // @f4 0x142142320
 namespace ns_Scaleform_Render_Renderer2D_SetToleranceParams {
-void Scaleform_Render_Renderer2D_SetToleranceParams(int64_t argument1,uint32_t *argument2)
+void Scaleform_Render_Renderer2D_SetToleranceParams(int64_t self,uint32_t *params)
 {
   int64_t value1;
 
-  value1 = *(int64_t *)(argument1 + 0x10);
-  *(uint32_t *)(value1 + 0xcd8) = *argument2;
-  *(uint32_t *)(value1 + 0xcdc) = argument2[1];
-  *(uint32_t *)(value1 + 0xce0) = argument2[2];
-  *(uint32_t *)(value1 + 0xce4) = argument2[3];
-  *(uint32_t *)(value1 + 0xce8) = argument2[4];
-  *(uint32_t *)(value1 + 0xcec) = argument2[5];
-  *(uint32_t *)(value1 + 0xcf0) = argument2[6];
-  *(uint32_t *)(value1 + 0xcf4) = argument2[7];
-  *(uint32_t *)(value1 + 0xcf8) = argument2[8];
-  *(uint32_t *)(value1 + 0xcfc) = argument2[9];
-  *(uint32_t *)(value1 + 0xd00) = argument2[10];
-  *(uint32_t *)(value1 + 0xd04) = argument2[0xb];
-  *(uint32_t *)(value1 + 0xd08) = argument2[0xc];
-  *(uint32_t *)(value1 + 0xd0c) = argument2[0xd];
-  *(uint32_t *)(value1 + 0xd10) = argument2[0xe];
-  *(uint32_t *)(value1 + 0xd14) = argument2[0xf];
-  *(uint32_t *)(value1 + 0xd18) = argument2[0x10];
-  *(uint32_t *)(value1 + 0xd1c) = argument2[0x11];
+  value1 = *(int64_t *)(self + 0x10);
+  *(uint32_t *)(value1 + 0xcd8) = *params;
+  *(uint32_t *)(value1 + 0xcdc) = params[1];
+  *(uint32_t *)(value1 + 0xce0) = params[2];
+  *(uint32_t *)(value1 + 0xce4) = params[3];
+  *(uint32_t *)(value1 + 0xce8) = params[4];
+  *(uint32_t *)(value1 + 0xcec) = params[5];
+  *(uint32_t *)(value1 + 0xcf0) = params[6];
+  *(uint32_t *)(value1 + 0xcf4) = params[7];
+  *(uint32_t *)(value1 + 0xcf8) = params[8];
+  *(uint32_t *)(value1 + 0xcfc) = params[9];
+  *(uint32_t *)(value1 + 0xd00) = params[10];
+  *(uint32_t *)(value1 + 0xd04) = params[0xb];
+  *(uint32_t *)(value1 + 0xd08) = params[0xc];
+  *(uint32_t *)(value1 + 0xd0c) = params[0xd];
+  *(uint32_t *)(value1 + 0xd10) = params[0xe];
+  *(uint32_t *)(value1 + 0xd14) = params[0xf];
+  *(uint32_t *)(value1 + 0xd18) = params[0x10];
+  *(uint32_t *)(value1 + 0xd1c) = params[0x11];
   return;
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_SetToleranceParams
 
 // @f4 0x1421423e0
 namespace ns_Scaleform_Render_Renderer2DImpl_SetToleranceParams {
-void Scaleform_Render_Renderer2DImpl_SetToleranceParams(int64_t argument1,uint32_t *argument2)
+void Scaleform_Render_Renderer2DImpl_SetToleranceParams(int64_t self,uint32_t *params)
 {
-  *(uint32_t *)(argument1 + 0xcd8) = *argument2;
-  *(uint32_t *)(argument1 + 0xcdc) = argument2[1];
-  *(uint32_t *)(argument1 + 0xce0) = argument2[2];
-  *(uint32_t *)(argument1 + 0xce4) = argument2[3];
-  *(uint32_t *)(argument1 + 0xce8) = argument2[4];
-  *(uint32_t *)(argument1 + 0xcec) = argument2[5];
-  *(uint32_t *)(argument1 + 0xcf0) = argument2[6];
-  *(uint32_t *)(argument1 + 0xcf4) = argument2[7];
-  *(uint32_t *)(argument1 + 0xcf8) = argument2[8];
-  *(uint32_t *)(argument1 + 0xcfc) = argument2[9];
-  *(uint32_t *)(argument1 + 0xd00) = argument2[10];
-  *(uint32_t *)(argument1 + 0xd04) = argument2[0xb];
-  *(uint32_t *)(argument1 + 0xd08) = argument2[0xc];
-  *(uint32_t *)(argument1 + 0xd0c) = argument2[0xd];
-  *(uint32_t *)(argument1 + 0xd10) = argument2[0xe];
-  *(uint32_t *)(argument1 + 0xd14) = argument2[0xf];
-  *(uint32_t *)(argument1 + 0xd18) = argument2[0x10];
-  *(uint32_t *)(argument1 + 0xd1c) = argument2[0x11];
+  *(uint32_t *)(self + 0xcd8) = *params;
+  *(uint32_t *)(self + 0xcdc) = params[1];
+  *(uint32_t *)(self + 0xce0) = params[2];
+  *(uint32_t *)(self + 0xce4) = params[3];
+  *(uint32_t *)(self + 0xce8) = params[4];
+  *(uint32_t *)(self + 0xcec) = params[5];
+  *(uint32_t *)(self + 0xcf0) = params[6];
+  *(uint32_t *)(self + 0xcf4) = params[7];
+  *(uint32_t *)(self + 0xcf8) = params[8];
+  *(uint32_t *)(self + 0xcfc) = params[9];
+  *(uint32_t *)(self + 0xd00) = params[10];
+  *(uint32_t *)(self + 0xd04) = params[0xb];
+  *(uint32_t *)(self + 0xd08) = params[0xc];
+  *(uint32_t *)(self + 0xd0c) = params[0xd];
+  *(uint32_t *)(self + 0xd10) = params[0xe];
+  *(uint32_t *)(self + 0xd14) = params[0xf];
+  *(uint32_t *)(self + 0xd18) = params[0x10];
+  *(uint32_t *)(self + 0xd1c) = params[0x11];
   return;
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_SetToleranceParams

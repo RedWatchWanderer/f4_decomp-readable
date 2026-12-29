@@ -1179,23 +1179,23 @@ namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStrin
 extern void hkStringPtr_dtor(uint64_t);
 extern void BSFixedString_ctor_char(uint64_t, uint64_t);
 
-void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStringPtr(int64_t *argument1,uint32_t argument2,uint32_t argument3,uint64_t *argument4)
+void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStringPtr(int64_t *self,uint32_t aiStartIndex,uint32_t aiCount,uint64_t *aP0)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1 + (uint64_t)argument2 * 8;
-  if (argument3 != 0) {
-    value2 = (uint64_t)argument3;
+  value1 = *self + (uint64_t)aiStartIndex * 8;
+  if (aiCount != 0) {
+    value2 = (uint64_t)aiCount;
     do {
       if (value1 != 0) {
-        BSFixedString_ctor_char((uint64_t)(value1), (uint64_t)(*argument4 & 0xfffffffffffffffe));
+        BSFixedString_ctor_char((uint64_t)(value1), (uint64_t)(*aP0 & 0xfffffffffffffffe));
       }
       value1 = value1 + 8;
       value2 = value2 - 1;
     } while (value2 != 0);
   }
-  hkStringPtr_dtor((uint64_t)(argument4));
+  hkStringPtr_dtor((uint64_t)(aP0));
   return;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems_hkStringPtr
@@ -2284,14 +2284,14 @@ uint64_t QueuedFile_QueueMe(uint64_t);
 
 extern unsigned char BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable[];
 
-void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(uint64_t arg1)
+void BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable);
+    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value191 == 0)) {
         QueuedFile_QueueMe(value191);
     }
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value331 == 0)) {
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value331 + 0x30)->fetch_sub(1) - 1);
         if (!(atomicValue421 != 0)) {
@@ -2525,7 +2525,7 @@ __int64 BSTObjectArena_dtor_BSSubBehaviorGraphSingletonData(__int64) throw();
 unsigned char QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(__int64, __int64);
 int IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
-__int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 a0)
+__int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 self)
 {
     __int64 zero;
     union {
@@ -2538,13 +2538,13 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 a0)
 
 
     zero = 0;
-    *(__int64*)(((char*)a0)) = (__int64)CleanupQueue_vftable_BSSubBehaviorGraphSingletonDataQueuePolicy;
+    *(__int64*)(((char*)self)) = (__int64)CleanupQueue_vftable_BSSubBehaviorGraphSingletonDataQueuePolicy;
 
     unsigned char popped;
 
     do {
         item = (RefCounted*)zero;
-        popped = QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(a0 + 0x80, (__int64)&item);
+        popped = QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(self + 0x80, (__int64)&item);
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 0x30));
             if (refs == 0)
@@ -2555,11 +2555,11 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 a0)
 
     coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
     if (coll != 0)
-        IDDQueueCollection_UnregisterQueue(coll, a0);
+        IDDQueueCollection_UnregisterQueue(coll, self);
 
-    BSTObjectArena_dtor_BSSubBehaviorGraphSingletonData(a0 + 0xe88);
+    BSTObjectArena_dtor_BSSubBehaviorGraphSingletonData(self + 0xe88);
 
-    p = (RefCounted**)((char*)a0 + 0x280);
+    p = (RefCounted**)((char*)self + 0x280);
     i = 63;
     do {
         RefCounted* obj = *--p;
@@ -2573,7 +2573,7 @@ __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 a0)
 
     vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonDataQueuePolicy = zero;
-    *(__int64*)((char*)a0) = vt;
+    *(__int64*)((char*)self) = vt;
     return vt;
 }
 }   // namespace ns_CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy

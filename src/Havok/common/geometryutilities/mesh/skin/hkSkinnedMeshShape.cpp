@@ -15,6 +15,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "fields/hkStorageSkinnedMeshShape.h"
 
 // @f4 0x141f56de0
 namespace ns_hkSkinnedMeshShape_BoneSection_ctor {
@@ -166,9 +167,9 @@ int hkStorageSkinnedMeshShape::getNumBoneSections() const
 namespace ns_hkStorageSkinnedMeshShape_getBoneSection {
 extern void hkSkinnedMeshShape_BoneSection_operator_assign(uint64_t, uint64_t);
 
-void hkStorageSkinnedMeshShape_getBoneSection(int64_t argument1,int argument2,uint64_t argument3)
+void hkStorageSkinnedMeshShape_getBoneSection(int64_t self,int boneSectionIndex,uint64_t boneSectionOut)
 {
-  hkSkinnedMeshShape_BoneSection_operator_assign((uint64_t)(argument3), (uint64_t)((int64_t)argument2 * 0x10 + *(int64_t *)(argument1 + 0x30)));
+  hkSkinnedMeshShape_BoneSection_operator_assign((uint64_t)(boneSectionOut), (uint64_t)((int64_t)boneSectionIndex * 0x10 + *(int64_t *)&((fields::hkStorageSkinnedMeshShape *)self)->m_boneSections_m_data));
   return;
 }
 }   // namespace ns_hkStorageSkinnedMeshShape_getBoneSection

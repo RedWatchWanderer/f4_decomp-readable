@@ -687,23 +687,23 @@ void hkbCharacter_setBehavior(unsigned __int64, Result0*);
 
 Result0* BShkbUtils_CloneRootGraph(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	Result0* r0 = hkbBehaviorGraph_cloneShallow(auiArg1, 0);
-	if (r0)
+	Result0* cloneShallow = hkbBehaviorGraph_cloneShallow(auiArg1, 0);
+	if (cloneShallow)
 	{
-	Type1_b8* v0 = r0->pb8;
-	if (v0)
+	Type1_b8* pb82 = cloneShallow->pb8;
+	if (pb82)
 	{
 	if (bRandomizeGraphSeedS_uValue_str)
 	{
 	unsigned int r1 = BSRandom_Int();
-	v0->u0 = (unsigned int)r1;
-	v0->u4 = (unsigned int)r1;
+	pb82->u0 = (unsigned int)r1;
+	pb82->u4 = (unsigned int)r1;
 	}
 	}
-	r0->u88 = 1;
+	cloneShallow->u88 = 1;
 	}
-	hkbCharacter_setBehavior(auiArg0, r0);
-	return r0;
+	hkbCharacter_setBehavior(auiArg0, cloneShallow);
+	return cloneShallow;
 }
 }   // namespace ns_BShkbUtils_CloneRootGraph
 
@@ -1153,7 +1153,7 @@ struct Cls {
     uint32_t unk60;
 };
 
-extern "C" Cls* BShkbUtils_GraphTraverser_ctor(Cls* self, uint32_t arg2, void* arg3)
+extern "C" Cls* BShkbUtils_GraphTraverser_ctor(Cls* self, uint32_t aFlags, void* apFirst)
 {
     BSTObjectArenaScrapAllocBase_ctor(self);
     self->unk08 = nullptr;
@@ -1172,13 +1172,13 @@ extern "C" Cls* BShkbUtils_GraphTraverser_ctor(Cls* self, uint32_t arg2, void* a
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x68) = 0;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x30) = nullptr;
     self->unk50 = rax;
-    self->unk60 = arg2;
-    if (arg3 != nullptr) {
+    self->unk60 = aFlags;
+    if (apFirst != nullptr) {
         void* p = BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Reserve(self);
         if (p != nullptr) {
-            *reinterpret_cast<void**>(p) = arg3;
+            *reinterpret_cast<void**>(p) = apFirst;
         }
-        BSTBTreePolicy_SetAtImpl_hkbNode_BSTScrapSet(&self->unk40, &arg3, &arg3);
+        BSTBTreePolicy_SetAtImpl_hkbNode_BSTScrapSet(&self->unk40, &apFirst, &apFirst);
     }
     return self;
 }
@@ -3406,16 +3406,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_hkbNode_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_hkbNode_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_hkbNode_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *pp;
     LocalA a;
     a.f8 = 0;
     int status = 0;
     LocalS s;
-    s.f0 = p5;
+    s.f0 = arPreviousValue;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_hkbNode_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_hkbNode_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -5039,27 +5039,27 @@ KeyedReference::KeyedReference(const KeyedReference& other) : key(other.key), va
 namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t arg1, uint64_t arg2)
+uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t self, uint64_t arCopyClip)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    BSFixedString_ctor_2((arg1 + 8), (arg2 + 8));
-    BSFixedString_ctor_2(arg1 + 0x10, arg2 + 0x10);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value11;
-    const uint8_t value13 = *reinterpret_cast<const uint8_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value13));
-    const uint8_t value15 = *reinterpret_cast<const uint8_t*>(arg2 + 0x29);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value15));
-    const uint8_t value17 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2a);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arCopyClip);
+    *reinterpret_cast<uint64_t*>(self) = value1;
+    BSFixedString_ctor_2((self + 8), (arCopyClip + 8));
+    BSFixedString_ctor_2(self + 0x10, arCopyClip + 0x10);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value7;
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
+    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arCopyClip + 0x24);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value11;
+    const uint8_t value13 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x28);
+    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value13));
+    const uint8_t value15 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x29);
+    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value15));
+    const uint8_t value17 = *reinterpret_cast<const uint8_t*>(arCopyClip + 0x2a);
+    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
+    return self;
 }
 }   // namespace ns_AnimationGraphData_WeightedClipData_ctor_BShkbUtils
 
@@ -6394,15 +6394,15 @@ namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add {
 uint64_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve();
 uint64_t LoadedBehavior_ctor_BSLoadedBehavior_2(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add(uint64_t self, uint64_t arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         return (value2 - 1);
     }
-    LoadedBehavior_ctor_BSLoadedBehavior_2(callResult1, arg2);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    LoadedBehavior_ctor_BSLoadedBehavior_2(callResult1, arElem);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     return (value3 - 1);
 }
 }   // namespace ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add
@@ -6440,15 +6440,15 @@ namespace ns_BSTObjectArena_Add_AnimationGraphData {
 uint64_t BSTObjectArena_Reserve_AnimationGraphData();
 uint64_t AnimationGraphData_WeightedClipData_ctor_BShkbUtils(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_Add_AnimationGraphData(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_Add_AnimationGraphData(uint64_t self, uint64_t amValue)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_AnimationGraphData();
     if (callResult1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         return (value2 - 1);
     }
-    AnimationGraphData_WeightedClipData_ctor_BShkbUtils(callResult1, arg2);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    AnimationGraphData_WeightedClipData_ctor_BShkbUtils(callResult1, amValue);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     return (value3 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_AnimationGraphData
@@ -7068,14 +7068,14 @@ struct LocalBSFixedString {
     void* unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_int(LocalBSFixedString* self, void* a2, const void* a3, uint32_t* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_int(LocalBSFixedString* self, void* apNext, const void* aKey, uint32_t* aValue)
 {
     if (self == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(self, a3);
-    uint32_t value = *a4;
-    self->unk10 = a2;
+    BSFixedString_ctor_2(self, aKey);
+    uint32_t value = *aValue;
+    self->unk10 = apNext;
     self->unk08 = value;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_int
@@ -7094,14 +7094,14 @@ struct BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAl
     void* ptr10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator(BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator_Struct* self, void* a2, const void* a3, const void* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator(BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator_Struct* self, void* apNext, const void* aKey, const void* aValue)
 {
     if (self == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(&self->str0, a3);
-    BSFixedString_ctor_2(&self->str8, a4);
-    self->ptr10 = a2;
+    BSFixedString_ctor_2(&self->str0, aKey);
+    BSFixedString_ctor_2(&self->str8, aValue);
+    self->ptr10 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTScatterTableScrapAllocator
 

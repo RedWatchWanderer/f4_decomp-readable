@@ -24,6 +24,8 @@
 #include "shared/hkArr.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "fields/hkcdPlanarCsgOperand.h"
+#include "fields/hkcdConvexCellsCollection.h"
 
 // @f4 0x141efb600
 namespace ns_hkcdPlanarCsgOperand_GeomSource_ctor_int {
@@ -116,18 +118,18 @@ hkcdPlanarCsgOperand::GeomSource::~GeomSource()
 namespace ns_hkcdPlanarCsgOperand_ctor {
 extern uint8_t hkcdPlanarCsgOperand_vftable[];
 
-uint64_t * hkcdPlanarCsgOperand_ctor(uint64_t *argument1)
+uint64_t * hkcdPlanarCsgOperand_ctor(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(hkcdPlanarCsgOperand_vftable);
-  argument1[2] = 0;
-  argument1[3] = 0;
-  argument1[4] = 0;
-  argument1[5] = 0;
-  *(uint32_t *)(argument1 + 6) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x34) = 0x80000000;
-  argument1[7] = 0;
-  return argument1;
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *self = reinterpret_cast<uint64_t>(hkcdPlanarCsgOperand_vftable);
+  self[2] = 0;
+  self[3] = 0;
+  self[4] = 0;
+  self[5] = 0;
+  *(uint32_t *)(self + 6) = 0;
+  *(uint32_t *)&((fields::hkcdPlanarCsgOperand *)self)->m_geomSources_m_capacityAndFlags = 0x80000000;
+  self[7] = 0;
+  return self;
 }
 }   // namespace ns_hkcdPlanarCsgOperand_ctor
 
@@ -772,15 +774,15 @@ namespace ns_hkcdConvexCellsCollection_ctor {
 extern uint8_t hkcdConvexCellsCollection_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
-uint64_t * hkcdConvexCellsCollection_ctor(uint64_t *argument1)
+uint64_t * hkcdConvexCellsCollection_ctor(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(hkcdConvexCellsCollection_vftable);
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *(uint32_t *)&((fields::hkcdConvexCellsCollection *)self)->m_storage_m_capacityAndFlags = 0x80000000;
+  self[2] = 0;
+  *(uint32_t *)(self + 3) = 0;
+  *self = reinterpret_cast<uint64_t>(hkcdConvexCellsCollection_vftable);
   hkcdPlanarGeometryPrimitives_Collection_28_clear();
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkcdConvexCellsCollection_ctor
 

@@ -13,6 +13,8 @@
 #include "NiPointer.h"
 #include "BSTSingletonSDM.h"
 #include "NiAVObject.h"
+#include "fields/BGSDecalNode.h"
+#include "fields/BSTempEffectGeometryDecal.h"
 
 // @f4 0x14018a5d0
 namespace ns_BGSDecalNode_CreateClone {
@@ -44,9 +46,9 @@ typedef void* (*VFunc)(Obj* self);
 
 extern "C" void NiNode_AttachChild(void* a1, void* a2, bool a3);
 
-void BGSDecalNode_AttachChildEffect(void* a1, Obj* a2, bool a3)
+void BGSDecalNode_AttachChildEffect(void* self, Obj* apDecal, bool bFirstAvail)
 {
-    NiNode_AttachChild(a1, ((VFunc)a2->m_pVt[0x2c])(a2), a3);
+    NiNode_AttachChild(self, ((VFunc)apDecal->m_pVt[0x2c])(apDecal), bFirstAvail);
 }
 }   // namespace ns_BGSDecalNode_AttachChildEffect
 
@@ -312,26 +314,26 @@ unsigned __int64 NiNode_DetachChild_NiPointer(Object*, unsigned __int64, unsigne
 void BGSDecalNode_DetachChildEffect_NiPointer(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
 {
 	Local8 kLocal8;
-	Result0* r0 = BSFadeNode_FindParentFadeNode();
-	if (r0)
+	Result0* parentFadeNode = BSFadeNode_FindParentFadeNode();
+	if (parentFadeNode)
 	{
-	_InterlockedIncrement(&r0->u8);
-	r0->u108 = r0->u108 & 0xffffffffbfffffff;
+	_InterlockedIncrement(&parentFadeNode->u8);
+	parentFadeNode->u108 = parentFadeNode->u108 & 0xffffffffbfffffff;
 	}
-	unsigned char v0 = apThis->u170;
+	unsigned char u1702 = apThis->u170;
 	kLocal8.p0 = apArg1;
-	RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&apThis->k140, &apThis->k158, &kLocal8, v0);
+	RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&apThis->k140, &apThis->k158, &kLocal8, u1702);
 	unsigned __int64 r2 = apArg1->V44();
-	unsigned __int64 r3 = NiNode_DetachChild_NiPointer(apThis, r2, auiArg2);
+	unsigned __int64 niPointer = NiNode_DetachChild_NiPointer(apThis, r2, auiArg2);
 	unsigned __int64 v2;
-	v2 = r3;
-	if (r0)
+	v2 = niPointer;
+	if (parentFadeNode)
 	{
 	unsigned __int64 v1;
-	v1 = r3;
-	if (!_InterlockedDecrement(&r0->u8))
+	v1 = niPointer;
+	if (!_InterlockedDecrement(&parentFadeNode->u8))
 	{
-	unsigned __int64 r4 = r0->V1();
+	unsigned __int64 r4 = parentFadeNode->V1();
 	v1 = r4;
 	}
 	v2 = v1;
@@ -347,10 +349,10 @@ namespace ns_BGSDecalNode_OnVisible {
 
 void NiAVObject_Cull(uint8_t*, uint8_t*);
 
-void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* a1)
+void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
 {
     uint64_t v0;
-    uint32_t v1;
+    uint32_t decalA_iSize;
     uint32_t v2;
     uint64_t v3;
     uint64_t v4;
@@ -359,25 +361,25 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* a1)
     uint64_t t0;
     uint64_t t1;
     uint64_t r2;
-    if ((*(uint32_t*)(self + 0xbc) != 0)) {
-        v0 = (((*(uint32_t*)(self + 0x150) == 0)) ? (0) : ((*(uint64_t*)(self + 0x140) + ((uint64_t)(*(uint32_t*)(self + 0x150) + 0xffffffffu) * (uint64_t)8))));
-        v1 = (((*(uint32_t*)(self + 0x150) == 0)) ? (0) : (*(uint32_t*)(self + 0x150)));
-        if ((v1 != 0)) {
-            v2 = v1;
-            v3 = (*(uint64_t*)(self + 0x140) - (uint64_t)8);
+    if ((*(uint32_t *)&((fields::BGSDecalNode *)self)->m_kWorldBound_m_iRadiusAsInt != 0)) {
+        v0 = (((((fields::BGSDecalNode *)self)->DecalA_iSize == 0)) ? (0) : ((*(uint64_t *)&((fields::BGSDecalNode *)self)->DecalA_pBuffer + ((uint64_t)(((fields::BGSDecalNode *)self)->DecalA_iSize + 0xffffffffu) * (uint64_t)8))));
+        decalA_iSize = (((((fields::BGSDecalNode *)self)->DecalA_iSize == 0)) ? (0) : (((fields::BGSDecalNode *)self)->DecalA_iSize));
+        if ((decalA_iSize != 0)) {
+            v2 = decalA_iSize;
+            v3 = (*(uint64_t *)&((fields::BGSDecalNode *)self)->DecalA_pBuffer - (uint64_t)8);
         } else {
             v2 = 0;
             v3 = 0;
         }
         if ((v0 != v3)) {
             v4 = v0;
-            v5 = a1;
+            v5 = arCuller;
             do {
                 t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v4);
                 t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
                 r2 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x160))(t0);
                 if ((r2 != (uint64_t)0)) {
-                    NiAVObject_Cull((uint8_t*)r2, a1);
+                    NiAVObject_Cull((uint8_t*)r2, arCuller);
                 }
                 v4 = (v4 - (uint64_t)8);
             } while ((v4 != v3));
@@ -980,7 +982,7 @@ namespace ns_BSTempEffectGeometryDecal_IsFading {
 
 unsigned char BSTempEffectGeometryDecal_IsFading(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xca);
+    return *(unsigned char *)&((fields::BSTempEffectGeometryDecal *)self)->bFading;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_IsFading
 

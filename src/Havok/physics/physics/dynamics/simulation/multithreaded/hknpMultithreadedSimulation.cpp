@@ -808,13 +808,13 @@ namespace ns_hkTimeFunctionHelper_ctor {
 extern uint32_t hkMonitorStream_m_instance;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-uint64_t * hkTimeFunctionHelper_ctor(uint64_t *argument1)
+uint64_t * hkTimeFunctionHelper_ctor(uint64_t *self)
 {
   uint64_t value1;
 
   value1 = (uint64_t)TlsGetValue((uint32_t)(hkMonitorStream_m_instance));
-  *argument1 = value1;
-  return argument1;
+  *self = value1;
+  return self;
 }
 }   // namespace ns_hkTimeFunctionHelper_ctor
 

@@ -714,9 +714,9 @@ extern "C" {
     void BGSImpactDataSet_GetImpactData_BGSMaterialType(void* param_rcx, void* param_rdx);
 }
 
-void BGSImpactDataSet_GetImpactData_uint(void* param_rcx, int32_t param_edx) {
+void BGSImpactDataSet_GetImpactData_uint(void* self, int32_t param_edx) {
     void* result = BGSMaterialType_GetMaterialFromID(param_edx, param_edx);
-    BGSImpactDataSet_GetImpactData_BGSMaterialType(param_rcx, result);
+    BGSImpactDataSet_GetImpactData_BGSMaterialType(self, result);
 }
 }   // namespace ns_BGSImpactDataSet_GetImpactData_uint
 
@@ -1384,16 +1384,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_BGSImpactData_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *pp;
     LocalA a;
     a.f8 = 0;
     int status = 0;
     LocalS s;
-    s.f0 = p5;
+    s.f0 = arPreviousValue;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -1446,16 +1446,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_BGSTextureSet_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_BGSTextureSet_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *pp;
     LocalA a;
     a.f8 = 0;
     int status = 0;
     LocalS s;
-    s.f0 = p5;
+    s.f0 = arPreviousValue;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_BGSTextureSet_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {

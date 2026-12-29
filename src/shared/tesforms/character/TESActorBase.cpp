@@ -660,18 +660,18 @@ public:
 };
 uint64_t BGSSaveGameBuffer_SaveString(uint64_t, uint64_t, uint32_t);
 
-void TESActorBase_SaveGame(uint64_t arg1, uint64_t arg2)
+void TESActorBase_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     TESForm_SaveGame();
-    TESActorBaseData_SaveGame(arg1 + 0x68, arg2);
-    TESSpellList_SaveGame(arg1 + 0xe8, arg2);
-    TESAIForm_SaveGame(arg1 + 0xf8, arg2);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1b);
+    TESActorBaseData_SaveGame(self + 0x68, apSaveGameBuffer);
+    TESSpellList_SaveGame(self + 0xe8, apSaveGameBuffer);
+    TESAIForm_SaveGame(self + 0xf8, apSaveGameBuffer);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x1b);
     if ((static_cast<uint8_t>((value5 >> 5)) & 1) == 0) {
         return;
     }
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_53*>(arg1 + 0x120)->Invoke();
-    BGSSaveGameBuffer_SaveString(arg2, callResult5, 0);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_53*>(self + 0x120)->Invoke();
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult5, 0);
     return;
 }
 }   // namespace ns_TESActorBase_SaveGame
@@ -998,19 +998,19 @@ void* Reset3DMobIterator_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 namespace ns_Reset3DMobIterator_Operate {
 uint64_t AIProcess_Set3DUpdateFlag(uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint64_t Reset3DMobIterator_Operate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t Reset3DMobIterator_Operate(uint64_t self, uint64_t apMob, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apMob + 0xe0);
     if (value2 != value1) {
         return value1;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x300);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apMob + 0x300);
     if (value3 == 0) {
         return value1;
     }
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-    return AIProcess_Set3DUpdateFlag(value3, static_cast<uint32_t>(value4), arg1, arg4);
+    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    return AIProcess_Set3DUpdateFlag(value3, static_cast<uint32_t>(value4), self, arg4);
 }
 }   // namespace ns_Reset3DMobIterator_Operate
 

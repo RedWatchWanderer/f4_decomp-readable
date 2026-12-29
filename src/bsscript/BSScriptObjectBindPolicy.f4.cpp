@@ -4515,9 +4515,9 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *a1,bool a2)
+void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *aFunctor,bool abFreeMemory)
 {
-    int v1;
+    int interlockedDecrement;
     int64_t v3;
     uint8_t *this_00;
     uint8_t *v4;
@@ -4532,17 +4532,17 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                 v8 = v8 + -1;
                 if (v6[3] != 0) {
                     v3 = *v6;
-                    if (v3 != *(int64_t *)(a1 + 8)) {
+                    if (v3 != *(int64_t *)(aFunctor + 8)) {
                         MemoryContextScope ctx0(0x16);
-                        (*(void (**)(int64_t *, int64_t))(**(int64_t **)a1 + 0x28))(*(int64_t **)a1,v3);
+                        (*(void (**)(int64_t *, int64_t))(**(int64_t **)aFunctor + 0x28))(*(int64_t **)aFunctor,v3);
                     }
                     int64_t *pv = v6 + 1;
                     v6[3] = 0;
                     if (*(int *)pv == 1) {
                         this_00 = *(uint8_t **)(pv + 1);
                         if (this_00 != (uint8_t *)0x0) {
-                        v1 = _InterlockedDecrement((long *)&*(int *)this_00);
-                        if (v1 == 0) {
+                        interlockedDecrement = _InterlockedDecrement((long *)&*(int *)this_00);
+                        if (interlockedDecrement == 0) {
                             ((BSScript::BoundScript *)(this_00))->ClearProperties();
                             BSFixedString_dtor((uint8_t *)(this_00 + 8));
                             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4556,7 +4556,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                 v6 = v6 + 4;
             }
         }
-        if (a2) {
+        if (abFreeMemory) {
             v4 = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

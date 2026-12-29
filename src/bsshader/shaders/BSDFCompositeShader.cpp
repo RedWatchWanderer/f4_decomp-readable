@@ -22,21 +22,21 @@ extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
 extern unsigned char BSDFCompositeShader_vftable_BSReloadShaderI[];
 extern uint64_t BSDFCompositeShader_pInstance;
 
-uint64_t BSDFCompositeShader_dtor(uint64_t arg1)
+uint64_t BSDFCompositeShader_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_NiRefObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_BSReloadShaderI);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_NiRefObject);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSDFCompositeShader_vftable_BSReloadShaderI);
     BSDFCompositeShader_pInstance = 0;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x120);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x120);
     if (value4 == 0) {
-        return BSShader_dtor(arg1);
+        return BSShader_dtor(self);
     }
     const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue5 != 0) {
-        return BSShader_dtor(arg1);
+        return BSShader_dtor(self);
     }
     reinterpret_cast<DispatchInterface_3e*>(value4)->Invoke();
-    return BSShader_dtor(arg1);
+    return BSShader_dtor(self);
 }
 }   // namespace ns_BSDFCompositeShader_dtor
 

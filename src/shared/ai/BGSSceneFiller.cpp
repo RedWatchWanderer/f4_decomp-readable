@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "BSTSingletonSDM.h"
+#include "fields/BGSSceneFillerSingleton.h"
 
 // @f4 0x140029e50
 namespace ns_BGSSceneFiller_lambda_3917b636_operator_call {
@@ -143,7 +144,7 @@ namespace ns_BGSSceneFillerSingleton_SaveGame {
 void BGSSceneFillerData_SaveGame(uint8_t*, uint8_t*);
 void BGSSaveGameBuffer_SaveVariableSizedValue(uint8_t*, uint32_t);
 
-void BGSSceneFillerSingleton_SaveGame(uint8_t* self, uint8_t* a1)
+void BGSSceneFillerSingleton_SaveGame(uint8_t* self, uint8_t* apSaveGameBuffer)
 {
     uint32_t v0;
     uint8_t* v1;
@@ -151,14 +152,14 @@ void BGSSceneFillerSingleton_SaveGame(uint8_t* self, uint8_t* a1)
     uint64_t v3;
     uint64_t v4;
     uint64_t v5;
-    v0 = ((((uint64_t)(self + 0x8) != (uint64_t)0)) ? (*(uint32_t*)(self + 0x18)) : (0));
+    v0 = ((((uint64_t)(self + 0x8) != (uint64_t)0)) ? (((fields::BGSSceneFillerSingleton *)self)->SceneFillers_iSize) : (0));
     v1 = ((((uint64_t)(self + 0x8) != (uint64_t)0)) ? ((self + 0x8)) : (0));
-    BGSSaveGameBuffer_SaveVariableSizedValue(a1, v0);
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, v0);
     if ((v0 != 0)) {
         v2 = 0;
         v3 = (uint64_t)v0;
         do {
-            BGSSceneFillerData_SaveGame((uint8_t*)(*(uint64_t*)(v1) + v2), a1);
+            BGSSceneFillerData_SaveGame((uint8_t*)(*(uint64_t*)(v1) + v2), apSaveGameBuffer);
             v2 = (v2 + (uint64_t)0xc);
             v3 = (v3 - (uint64_t)1);
         } while ((v3 != (uint64_t)0));

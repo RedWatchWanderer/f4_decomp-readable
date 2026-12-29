@@ -20,6 +20,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "shared/NiTNewInterface.h"
+#include "fields/BSFlattenedBoneRef.h"
 
 // @f4 0x14284a840
 namespace ns_BSParticleShaderEmitter_dtor {
@@ -829,9 +830,9 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 obj2, __int64 obj3)
     } locals;
     __int64 ptr;
     __int64 ptr2;
-    unsigned int value4;
-    __int64 value5;
-    int value6;
+    unsigned int iBone2;
+    __int64 sixth2;
+    int interlockedDecrement;
     unsigned int value = *(int*)((char*)obj + 8);
     locals.second = obj;
     __int64 value2 = (__int64)&locals;
@@ -845,15 +846,15 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 obj2, __int64 obj3)
         }
         ptr2 = *(__int64*)obj2;
         locals.third = ptr;
-        locals.fourth = (unsigned int)*(int*)((char*)obj3 + 8);
+        locals.fourth = (unsigned int)((fields::BSFlattenedBoneRef *)obj3)->iBone;
         if (ptr2 != 0) {
             _InterlockedIncrement((long*)((char*)ptr2 + 8));
         }
         locals.sixth = ptr2;
-        value4 = *(int*)((char*)obj2 + 8);
-        value5 = (__int64)&locals.sixth;
-        locals.seventh = value4;
-        BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(obj, result, 1, value5, (__int64)&locals.third);
+        iBone2 = ((fields::BSFlattenedBoneRef *)obj2)->iBone;
+        sixth2 = (__int64)&locals.sixth;
+        locals.seventh = iBone2;
+        BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(obj, result, 1, sixth2, (__int64)&locals.third);
     }
     __int64 ptr3 = *(__int64*)obj2;
     if (ptr3 != 0) {
@@ -863,8 +864,8 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 obj2, __int64 obj3)
     }
     __int64 ptr4 = *(__int64*)obj3;
     if (ptr4 != 0) {
-        value6 = _InterlockedDecrement((long*)((char*)ptr4 + 8));
-        if (value6 == 0) {
+        interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr4 + 8));
+        if (interlockedDecrement == 0) {
             ((VObject2*)ptr4)->Unk_01();
         }
     }
@@ -1295,18 +1296,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BSFlattenedBoneSmartRef_ClearRef(uint64_t arg1)
+void BSFlattenedBoneSmartRef_ClearRef(uint64_t self)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value91 == 0)) {
         const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value91)->value));
         if (!(atomicValue171 != 0)) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value91);
             reinterpret_cast<DispatchInterface_1f*>(value91)->Invoke();
         }
-        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self);
         if (!(value341 == 0)) {
-            *reinterpret_cast<uint64_t*>(arg1) = 0;
+            *reinterpret_cast<uint64_t*>(self) = 0;
             const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
             if (!(atomicValue491 != 0)) {
                 const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value341);

@@ -196,12 +196,8 @@ public:
 TESCombatStyle::TESCombatStyle() : uiFlags(1)
 {
     formType = 0x53;
-#ifdef __clang__
     // The reduced class declaration omits virtual slots before InitializeData.
     TESCombatStyle::InitializeData();
-#else
-    InitializeData();
-#endif
 }
 }   // namespace ns_TESCombatStyle_ctor
 

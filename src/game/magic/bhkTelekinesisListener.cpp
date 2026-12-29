@@ -60,16 +60,16 @@ __int64 bhkNPCollisionObject_AccessWorld();
 
 void bhkTelekinesisListener_SubscribeForContacts(__int64 value)
 {
-    __int64 value2;
+    __int64 accessWorld;
     __int64 value3;
     __int64 value4;
     unsigned int value5;
     __int64 value6;
     __int64 value7;
-    value2 = bhkNPCollisionObject_AccessWorld();
-    value3 = value2;
-    if (value2 != 0) {
-        value4 = value2;
+    accessWorld = bhkNPCollisionObject_AccessWorld();
+    value3 = accessWorld;
+    if (accessWorld != 0) {
+        value4 = accessWorld;
         value5 = 1;
         if (bhkAutoWorldMark_UseEmptyMarks == 0) {
             hknpBSWorld_markForWrite(value4);

@@ -249,11 +249,11 @@ extern "C" void hkbContext_dtor(Object* self)
 
 // @f4 0x141720620
 namespace ns_hkbContext_getPhysicsInterface {
-uint64_t hkbContext_getPhysicsInterface(uint64_t arg1)
+uint64_t hkbContext_getPhysicsInterface(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (!(value1 != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
         if (!(value3 == 0)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf8);
@@ -301,11 +301,11 @@ void* hkbContext_getWorldUpWS(const Handle* handle)
 
 // @f4 0x141720680
 namespace ns_hkbContext_getAttachmentManager {
-uint64_t hkbContext_getAttachmentManager(uint64_t arg1)
+uint64_t hkbContext_getAttachmentManager(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     if (!(value1 != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xa0);
         if (!(value3 == 0)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0xf0);

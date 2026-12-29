@@ -1651,7 +1651,7 @@ void Scaleform_GFx_FontCompactor_dtor(Object* object)
 
 // @f4 0x1424252d0
 namespace ns_Scaleform_FixedSizeHash_unsigned_short_operator_call {
-int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t argument1,int64_t argument2)
+int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t self,int64_t data)
 
 {
 
@@ -1671,7 +1671,7 @@ int64_t Scaleform_FixedSizeHash_unsigned_short_operator_call(uint64_t argument1,
 
     value3 = value3 + -1;
 
-    value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + argument2);
+    value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + data);
 
   } while (value3 != 0);
 
@@ -2011,25 +2011,25 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint64_t arg3, uint64_t arg4)
 {
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x105;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(value1)->Invoke(arg2, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(value1)->Invoke(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_261_Alloc
 
 // @f4 0x1424255a0
 namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphAdvance {
-void Scaleform_GFx_FontCompactor_AssignGlyphAdvance(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_GFx_FontCompactor_AssignGlyphAdvance(uint64_t self, uint64_t glyphIndex, uint64_t advanceX)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xb8);
-    if (!(static_cast<uint64_t>(static_cast<uint32_t>(arg2)) >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0xd0);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) >> 6) * 8));
-        *reinterpret_cast<uint16_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(arg2) & 0x3f)) * 8) + 0x2) = static_cast<uint16_t>(arg3);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
+    if (!(static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >= value1)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex)) >> 6) * 8));
+        *reinterpret_cast<uint16_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(glyphIndex) & 0x3f)) * 8) + 0x2) = static_cast<uint16_t>(advanceX);
     }
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_AssignGlyphAdvance
@@ -4022,39 +4022,39 @@ struct FontCompactor {
 };
 
 // src: PC_PDB_2019 0x142427420
-void FontCompactor::UpdateMetrics(int a1, int a2, int a3) {
+void FontCompactor::UpdateMetrics(int self, int ascent, int descent) {
     unsigned int p = m_pos + 4;
-    WriteByte(p, (unsigned char)a1);
-    WriteByte(p + 1, (unsigned char)(a1 >> 8));
+    WriteByte(p, (unsigned char)self);
+    WriteByte(p + 1, (unsigned char)(self >> 8));
     unsigned int p2 = m_pos + 6;
-    WriteByte(p2, (unsigned char)a2);
-    WriteByte(p2 + 1, (unsigned char)(a2 >> 8));
+    WriteByte(p2, (unsigned char)ascent);
+    WriteByte(p2 + 1, (unsigned char)(ascent >> 8));
     unsigned int p3 = m_pos + 8;
-    WriteByte(p3, (unsigned char)a3);
-    WriteByte(p3 + 1, (unsigned char)(a3 >> 8));
+    WriteByte(p3, (unsigned char)descent);
+    WriteByte(p3 + 1, (unsigned char)(descent >> 8));
 }
 }   // namespace ns_Scaleform_GFx_FontCompactor_UpdateMetrics
 
 // @f4 0x142427590
 namespace ns_Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen {
-void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(uint64_t arg1, uint32_t arg2, uint32_t arg3)
+void Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen(uint64_t self, uint32_t pos, uint32_t v)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x20);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((static_cast<uint64_t>(arg2) >> 12) * 8));
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((arg2 & 0xfff)) + value3) = static_cast<uint8_t>(arg3);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((static_cast<uint64_t>(pos) >> 12) * 8));
+    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((pos & 0xfff)) + value3) = static_cast<uint8_t>(v);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x20);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(arg2) + 0x1)) >> 12) * 8));
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(arg2) + 0x1) & 0xfff)) + value7) = static_cast<uint8_t>((arg3 >> 8));
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x1)) >> 12) * 8));
+    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x1) & 0xfff)) + value7) = static_cast<uint8_t>((v >> 8));
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9 + 0x20);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(arg2) + 0x2)) >> 12) * 8));
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(arg2) + 0x2) & 0xfff)) + value11) = static_cast<uint8_t>((arg3 >> 16));
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x2)) >> 12) * 8));
+    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x2) & 0xfff)) + value11) = static_cast<uint8_t>((v >> 16));
+    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value14 = *reinterpret_cast<const uint64_t*>(value13 + 0x20);
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(value14 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(arg2) + 0x3)) >> 12) * 8));
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(arg2) + 0x3) & 0xfff)) + value15) = static_cast<uint8_t>((arg3 >> 0x18));
+    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(value14 + ((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x3)) >> 12) * 8));
+    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>((static_cast<uint32_t>(static_cast<uint64_t>(pos) + 0x3) & 0xfff)) + value15) = static_cast<uint8_t>((v >> 0x18));
     return;
 }
 }   // namespace ns_Scaleform_GFx_PathDataEncoder_UpdateUInt32fixlen
@@ -4772,9 +4772,9 @@ inline void FontCompactor::extendBounds(int* x1, int* y1, int* x2, int* y2,
     if (y > *y2) *y2 = y;
 }
 
-void FontCompactor::computeBounds(int* x1, int* y1, int* x2, int* y2) const
+void FontCompactor::computeBounds(int* self, int* y1, int* x2, int* y2) const
 {
-    *x1 =  16383;
+    *self =  16383;
     *y1 =  16383;
     *x2 = -16383;
     *y2 = -16383;
@@ -4785,7 +4785,7 @@ void FontCompactor::computeBounds(int* x1, int* y1, int* x2, int* y2) const
         const ContourType& c = TmpContours[i];
         VertexType v1 = TmpVertices[c.DataStart];
         v1.x >>= 1;
-        extendBounds(x1, y1, x2, y2, v1.x, v1.y);
+        extendBounds(self, y1, x2, y2, v1.x, v1.y);
         for (j = 1; j < c.DataSize; ++j)
         {
             const VertexType& v2 = TmpVertices[c.DataStart + j];
@@ -4801,7 +4801,7 @@ void FontCompactor::computeBounds(int* x1, int* y1, int* x2, int* y2) const
                                                   float(v2.x >> 1), float(v2.y),
                                                   float(v3.x >> 1), float(v3.y),
                                                   t, &x, &y);
-                    extendBounds(x1, y1, x2, y2, int(floorf(x) + 0.5f), int(floorf(y) + 0.5f));
+                    extendBounds(self, y1, x2, y2, int(floorf(x) + 0.5f), int(floorf(y) + 0.5f));
                 }
                 t = Render::Math2D::QuadCurveExtremum(float(v1.y), float(v2.y), float(v3.y));
                 if (t > 0 && t < 1)
@@ -4810,7 +4810,7 @@ void FontCompactor::computeBounds(int* x1, int* y1, int* x2, int* y2) const
                                                   float(v2.x >> 1), float(v2.y),
                                                   float(v3.x >> 1), float(v3.y),
                                                   t, &x, &y);
-                    extendBounds(x1, y1, x2, y2, int(floorf(x) + 0.5f), int(floorf(y) + 0.5f));
+                    extendBounds(self, y1, x2, y2, int(floorf(x) + 0.5f), int(floorf(y) + 0.5f));
                 }
                 v1 = v3;
             }
@@ -4818,7 +4818,7 @@ void FontCompactor::computeBounds(int* x1, int* y1, int* x2, int* y2) const
                 v1 = v2;
 
             v1.x >>= 1;
-            extendBounds(x1, y1, x2, y2, v1.x, v1.y);
+            extendBounds(self, y1, x2, y2, v1.x, v1.y);
         }
     }
 }

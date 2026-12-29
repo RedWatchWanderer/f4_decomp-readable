@@ -90,14 +90,14 @@ uint64_t hclSimClothInstance_ctor(uint64_t, uint64_t, uint64_t);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-uint64_t hclSimClothData_createInstance(uint64_t arg1, uint64_t arg2)
+uint64_t hclSimClothData_createInstance(uint64_t self, uint64_t initTransform)
 {
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_28*>(value3)->Invoke(0x1e0);
     if (!(callResult2 == 0)) {
-        return hclSimClothInstance_ctor(callResult2, arg1, arg2);
+        return hclSimClothInstance_ctor(callResult2, self, initTransform);
     }
     return callResult2;
 }
@@ -314,25 +314,25 @@ void Object::hclSimClothData_disableTransferMotion()
 namespace ns_hkArrayUtil_construct_hclSimClothData_ParticleData {
 void hclSimClothData_ParticleData_ctor(uint64_t);
 
-void hkArrayUtil_construct_hclSimClothData_ParticleData(int64_t argument1,uint32_t argument2)
+void hkArrayUtil_construct_hclSimClothData_ParticleData(int64_t t,uint32_t n)
 
 {
 
   uint64_t value1;
 
-  if (0 < (int)argument2) {
+  if (0 < (int)n) {
 
-    value1 = (uint64_t)argument2;
+    value1 = (uint64_t)n;
 
     do {
 
-      if (argument1 != 0) {
+      if (t != 0) {
 
-        hclSimClothData_ParticleData_ctor((uint64_t)(argument1));
+        hclSimClothData_ParticleData_ctor((uint64_t)(t));
 
       }
 
-      argument1 = argument1 + 0x10;
+      t = t + 0x10;
 
       value1 = value1 - 1;
 

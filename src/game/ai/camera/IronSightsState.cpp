@@ -123,24 +123,24 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void IronSightsState_GetTranslation(char* arg0, char* arg1)
+void IronSightsState_GetTranslation(char* self, char* arTranslation)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x28));
+    char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
         uint32_t value5 = *reinterpret_cast<uint32_t*>((value1 + 0xA0));
-        *reinterpret_cast<uint32_t*>(arg1) = value5;
+        *reinterpret_cast<uint32_t*>(arTranslation) = value5;
         uint32_t value6 = *reinterpret_cast<uint32_t*>((value1 + 0xA4));
-        *reinterpret_cast<uint32_t*>((arg1 + 0x4)) = value6;
+        *reinterpret_cast<uint32_t*>((arTranslation + 0x4)) = value6;
         uint32_t value7 = *reinterpret_cast<uint32_t*>((value1 + 0xA8));
-        *reinterpret_cast<uint32_t*>((arg1 + 0x8)) = value7;
+        *reinterpret_cast<uint32_t*>((arTranslation + 0x8)) = value7;
         return;
     }
     float value2 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arg1) = value2;
+    *reinterpret_cast<float*>(arTranslation) = value2;
     float value3 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((arg1 + 0x4)) = value3;
+    *reinterpret_cast<float*>((arTranslation + 0x4)) = value3;
     float value4 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((arg1 + 0x8)) = value4;
+    *reinterpret_cast<float*>((arTranslation + 0x8)) = value4;
 }
 }   // namespace ns_IronSightsState_GetTranslation
 

@@ -317,22 +317,22 @@ extern uint8_t Scaleform_Mutex_AreadyLockedAcquireInterface_vftable[];
 extern "C" __declspec(dllimport) uint64_t __stdcall CreateMutexA(uint32_t, uint32_t, uint32_t);
 extern "C" __declspec(dllimport) uint64_t __stdcall CreateSemaphoreA(uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_MutexImpl_ctor(uint8_t* a0, uint64_t a1, uint8_t a2)
+uint64_t Scaleform_MutexImpl_ctor(uint8_t* self, uint64_t pmutex, uint8_t recursive)
 {
     uint64_t r0;
     uint64_t r1;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)Scaleform_Mutex_AreadyLockedAcquireInterface_vftable;
-    ((uint8_t*)(a0 + 0x8))[0] = a2;
-    *(uint64_t*)(a0 + 0x18) = a1;
-    ((uint16_t*)((uint8_t*)(a0 + 0xc) + 2))[0] = (uint16_t)0x0; ((uint16_t*)(a0 + 0xc))[0] = (uint16_t)0x0;
-    if ((*(uint8_t*)(a0 + 0x8) != (uint8_t)0x0)) {
+    *(uint64_t*)(self + 0x10) = (uint64_t)Scaleform_Mutex_AreadyLockedAcquireInterface_vftable;
+    ((uint8_t*)(self + 0x8))[0] = recursive;
+    *(uint64_t*)(self + 0x18) = pmutex;
+    ((uint16_t*)((uint8_t*)(self + 0xc) + 2))[0] = (uint16_t)0x0; ((uint16_t*)(self + 0xc))[0] = (uint16_t)0x0;
+    if ((*(uint8_t*)(self + 0x8) != (uint8_t)0x0)) {
         r0 = CreateMutexA(0, 0, 0);
-        *(uint64_t*)(a0) = r0;
-        return (uint64_t)a0;
+        *(uint64_t*)(self) = r0;
+        return (uint64_t)self;
     } else {
         r1 = CreateSemaphoreA(0, 1, 1, 0);
-        *(uint64_t*)(a0) = r1;
-        return (uint64_t)a0;
+        *(uint64_t*)(self) = r1;
+        return (uint64_t)self;
     }
 }
 }   // namespace ns_Scaleform_MutexImpl_ctor
@@ -460,16 +460,16 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId(void);
 extern void Scaleform_Mutex_ctor(uint64_t, uint8_t, uint64_t);
 extern void Scaleform_WaitCondition_ctor(uint64_t);
 
-uint64_t * Scaleform_ThreadList_ctor(uint64_t *argument1)
+uint64_t * Scaleform_ThreadList_ctor(uint64_t *self)
 {
   uint32_t value1;
 
-  *argument1 = 0;
-  Scaleform_Mutex_ctor((uint64_t)(argument1 + 1), (uint8_t)(1), (uint64_t)(0));
-  Scaleform_WaitCondition_ctor((uint64_t)(argument1 + 6));
+  *self = 0;
+  Scaleform_Mutex_ctor((uint64_t)(self + 1), (uint8_t)(1), (uint64_t)(0));
+  Scaleform_WaitCondition_ctor((uint64_t)(self + 6));
   value1 = GetCurrentThreadId();
-  argument1[7] = (uint64_t)value1;
-  return argument1;
+  self[7] = (uint64_t)value1;
+  return self;
 }
 }   // namespace ns_Scaleform_ThreadList_ctor
 
@@ -727,10 +727,10 @@ namespace ns_Scaleform_MutexImpl_dtor {
 extern uint8_t Scaleform_AcquireInterface_vftable[];
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 
-void Scaleform_MutexImpl_dtor(uint64_t *argument1)
+void Scaleform_MutexImpl_dtor(uint64_t *self)
 {
-  CloseHandle((void *)(*argument1));
-  argument1[2] = reinterpret_cast<uint64_t>(Scaleform_AcquireInterface_vftable);
+  CloseHandle((void *)(*self));
+  self[2] = reinterpret_cast<uint64_t>(Scaleform_AcquireInterface_vftable);
   return;
 }
 }   // namespace ns_Scaleform_MutexImpl_dtor
@@ -1117,9 +1117,9 @@ bool Scaleform_Mutex_AreadyLockedAcquireInterface_CanAcquire()
 namespace ns_Scaleform_Thread_CanAcquire {
 typedef void (*Callback1V)(uint64_t);
 
-void Scaleform_Thread_CanAcquire(int64_t argument1)
+void Scaleform_Thread_CanAcquire(int64_t self)
 {
-                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(argument1 + -0x18) + 8)))((uint64_t)(argument1 + -0x18));
+                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(self + -0x18) + 8)))((uint64_t)(self + -0x18));
   return;
 }
 }   // namespace ns_Scaleform_Thread_CanAcquire
@@ -1242,13 +1242,13 @@ void Scaleform_HashSetBase_Clear_Thread(Object* object)
 namespace ns_Scaleform_Mutex_DoLock {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
 
-void Scaleform_Mutex_DoLock(int64_t argument1)
+void Scaleform_Mutex_DoLock(int64_t self)
 {
   int *value1;
   uint64_t *value2;
   int value3;
 
-  value2 = *(uint64_t **)(argument1 + 0x20);
+  value2 = *(uint64_t **)(self + 0x20);
   value3 = WaitForSingleObject((void *)(*value2), (uint32_t)(0xffffffff));
   if (value3 == 0) {
     value1 = (int *)((int64_t)value2 + 0xc);
@@ -1262,13 +1262,13 @@ void Scaleform_Mutex_DoLock(int64_t argument1)
 namespace ns_Scaleform_MutexImpl_DoLock {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void *, uint32_t);
 
-void Scaleform_MutexImpl_DoLock(uint64_t *argument1)
+void Scaleform_MutexImpl_DoLock(uint64_t *self)
 {
   int value1;
 
-  value1 = WaitForSingleObject((void *)(*argument1), (uint32_t)(0xffffffff));
+  value1 = WaitForSingleObject((void *)(*self), (uint32_t)(0xffffffff));
   if (value1 == 0) {
-    *(int *)((int64_t)argument1 + 0xc) = *(int *)((int64_t)argument1 + 0xc) + 1;
+    *(int *)((int64_t)self + 0xc) = *(int *)((int64_t)self + 0xc) + 1;
   }
   return;
 }
@@ -2332,15 +2332,15 @@ void Scaleform_Mutex_AreadyLockedAcquireInterface_Release() {
 namespace ns_Scaleform_WaitConditionImpl_ReleaseEvent {
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void *);
 
-void Scaleform_WaitConditionImpl_ReleaseEvent(int64_t argument1,uint64_t *argument2)
+void Scaleform_WaitConditionImpl_ReleaseEvent(int64_t self,uint64_t *pevent)
 {
   uint64_t value1;
 
-  ResetEvent((void *)(*argument2));
-  value1 = *(uint64_t *)(argument1 + 0x28);
-  argument2[2] = 0;
-  argument2[1] = value1;
-  *(uint64_t **)(argument1 + 0x28) = argument2;
+  ResetEvent((void *)(*pevent));
+  value1 = *(uint64_t *)(self + 0x28);
+  pevent[2] = 0;
+  pevent[1] = value1;
+  *(uint64_t **)(self + 0x28) = pevent;
   return;
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_ReleaseEvent
@@ -2590,9 +2590,9 @@ void Scaleform_Thread_SetThreadName() {
 namespace ns_Scaleform_Thread_Sleep {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
 
-uint8_t Scaleform_Thread_Sleep(int argument1)
+uint8_t Scaleform_Thread_Sleep(int secs)
 {
-  Sleep((uint32_t)(argument1 * 1000));
+  Sleep((uint32_t)(secs * 1000));
   return 1;
 }
 }   // namespace ns_Scaleform_Thread_Sleep
@@ -2869,9 +2869,9 @@ bool Scaleform_Thread_TryAcquire(Base* self)
 namespace ns_Scaleform_Mutex_TryAcquireCancel {
 extern void Scaleform_MutexImpl_Unlock(uint64_t, uint64_t);
 
-uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t argument1)
+uint8_t Scaleform_Mutex_TryAcquireCancel(int64_t self)
 {
-  Scaleform_MutexImpl_Unlock((uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument1 + -0x18));
+  Scaleform_MutexImpl_Unlock((uint64_t)(*(uint64_t *)(self + 8)), (uint64_t)(self + -0x18));
   return 1;
 }
 }   // namespace ns_Scaleform_Mutex_TryAcquireCancel

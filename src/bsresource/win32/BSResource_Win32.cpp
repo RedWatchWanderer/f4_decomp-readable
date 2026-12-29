@@ -274,13 +274,13 @@ struct LooseFileLocation {
     uint8_t unk1c;
 };
 
-extern "C" LooseFileLocation* BSResource_LooseFileLocation_ctor_uint(LooseFileLocation* self, uint32_t a2, uint32_t a3, uint8_t a4)
+extern "C" LooseFileLocation* BSResource_LooseFileLocation_ctor_uint(LooseFileLocation* self, uint32_t apPrefix, uint32_t auiMinimumAsyncPacketSize, uint8_t abAsyncSupported)
 {
     self->unk08 = 0;
     self->vtable = &BSResource_LooseFileLocation_vftable;
     BSFixedString_ctor_char(&self->unk10);
-    self->unk18 = a3;
-    self->unk1c = a4;
+    self->unk18 = auiMinimumAsyncPacketSize;
+    self->unk1c = abAsyncSupported;
     return self;
 }
 }   // namespace ns_BSResource_LooseFileLocation_ctor_uint

@@ -1344,24 +1344,24 @@ typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_TESWeather(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESWeather(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESWeather(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(arg2)(arg3, static_cast<uint32_t>(arg4), 0);
-    BSScript_Internal_CreateVarFromValue_TESWeather(reinterpret_cast<uintptr_t>(&localState1), callResult1, arg3);
-    const uint64_t value3 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg5);
-    *reinterpret_cast<uint64_t*>(arg5) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg5 + 0x8);
+    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
+    BSScript_Internal_CreateVarFromValue_TESWeather(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
+    const uint64_t value12 = localState1.value1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
+    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
     localState1.value1 = value4;
-    const uint64_t value8 = localState1.value2;
+    const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arg5 + 0x8) = value8;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arg5);
+    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESWeather
@@ -1372,24 +1372,24 @@ typedef uint64_t (*HelperCallback_19)(uint64_t, uint32_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_TESWeather(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_TESWeather(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+uint8_t BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_TESWeather(uint64_t arg1, uint64_t apStub, uint64_t p1, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t callResult1 = reinterpret_cast<HelperCallback_19>(arg2)(arg4, static_cast<uint32_t>(arg5), 0, static_cast<uint32_t>(arg3));
-    BSScript_Internal_CreateVarFromValue_TESWeather(reinterpret_cast<uintptr_t>(&localState1), callResult1, arg4);
-    const uint64_t value3 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg6);
-    *reinterpret_cast<uint64_t*>(arg6) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg6 + 0x8);
+    const uint64_t callResult1 = reinterpret_cast<HelperCallback_19>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0, static_cast<uint32_t>(p1));
+    BSScript_Internal_CreateVarFromValue_TESWeather(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
+    const uint64_t value12 = localState1.value1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
+    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
     localState1.value1 = value4;
-    const uint64_t value8 = localState1.value2;
+    const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arg6 + 0x8) = value8;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arg6);
+    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_TESWeather

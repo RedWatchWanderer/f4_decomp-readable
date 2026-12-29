@@ -168,13 +168,13 @@ void ApplySourceWSCounterAct(Object* self, bool enabled, void* arg, float delta,
     negA = -negA;
     float b = BSCustomUtils_ComputePitchOffsetBetweenVectors(self->data140, arg);
 
-    float v1 = self->valueC4;
-    float r1 = GetClampedSourceWSCounterActAngle(negA, v1 - delta);
-    self->valueC4 = v1 - r1;
+    float valueC42 = self->valueC4;
+    float r1 = GetClampedSourceWSCounterActAngle(negA, valueC42 - delta);
+    self->valueC4 = valueC42 - r1;
 
-    float v2 = self->valueC8;
-    float r2 = GetClampedSourceWSCounterActAngle(b, v2 - delta2);
-    self->valueC8 = v2 - r2;
+    float valueC82 = self->valueC8;
+    float r2 = GetClampedSourceWSCounterActAngle(b, valueC82 - delta2);
+    self->valueC8 = valueC82 - r2;
 }
 }   // namespace ns_ApplySourceWSCounterAct
 
@@ -222,14 +222,14 @@ void UpdateGains(BSDirectAtModifier& arMod, hkBool aDirectAt, float aTimeStep)
 
 // @f4 0x142008140
 namespace ns_UpdateAngles {
-void UpdateAngles(int64_t argument1,float argument2,float argument3)
+void UpdateAngles(int64_t arMod,float aYawTargetOffset,float aPitchTargetOffset)
 {
-  *(float *)(argument1 + 0xc4) =
-       (argument2 - *(float *)(argument1 + 0xc4)) * *(float *)(argument1 + 0xbc) +
-       *(float *)(argument1 + 0xc4);
-  *(float *)(argument1 + 200) =
-       (argument3 - *(float *)(argument1 + 200)) * *(float *)(argument1 + 0xbc) +
-       *(float *)(argument1 + 200);
+  *(float *)(arMod + 0xc4) =
+       (aYawTargetOffset - *(float *)(arMod + 0xc4)) * *(float *)(arMod + 0xbc) +
+       *(float *)(arMod + 0xc4);
+  *(float *)(arMod + 200) =
+       (aPitchTargetOffset - *(float *)(arMod + 200)) * *(float *)(arMod + 0xbc) +
+       *(float *)(arMod + 200);
   return;
 }
 }   // namespace ns_UpdateAngles
@@ -238,7 +238,7 @@ void UpdateAngles(int64_t argument1,float argument2,float argument3)
 namespace ns_ApplyHeuristics {
 extern unsigned char real_3c23d70a[];
 
-int ApplyHeuristics(__int64 a0, unsigned char a1, float a2, float a3)
+int ApplyHeuristics(__int64 arMod, unsigned char aDirectAt, float aYawTargetOffset, float aPitchTargetOffset)
 {
     float t1004;
     unsigned int t1006;
@@ -273,8 +273,8 @@ int ApplyHeuristics(__int64 a0, unsigned char a1, float a2, float a3)
     float t5012;
     t1004 = (float)((float)(*(float*)real_3c23d70a));
     t1006 = (unsigned int)((unsigned int)0);
-    if ((unsigned char)(a1) == (unsigned char)0) {
-        t1001 = (float)(*(float*)((char*)((__int64)(a0)) + 196));
+    if ((unsigned char)(aDirectAt) == (unsigned char)0) {
+        t1001 = (float)(*(float*)((char*)((__int64)(arMod)) + 196));
         v_lh1 = (float)(t1001);
         t5001 = _mm_load_ss((float*)((__int64)&v_lh1));
         t1002 = _mm_castps_si128(t5001);
@@ -283,9 +283,9 @@ int ApplyHeuristics(__int64 a0, unsigned char a1, float a2, float a3)
         t5002 = _mm_castsi128_ps(t1005);
         t5003 = _mm_cvtss_f32(t5002);
         if (!(t5003 >= t1004)) {
-            *(int*)((char*)((__int64)(a0)) + 196) = (int)(t1006);
+            *(int*)((char*)((__int64)(arMod)) + 196) = (int)(t1006);
         }
-        t1007 = (float)(*(float*)((char*)((__int64)(a0)) + 200));
+        t1007 = (float)(*(float*)((char*)((__int64)(arMod)) + 200));
         v_lh1 = (float)(t1007);
         t5004 = _mm_load_ss((float*)((__int64)&v_lh1));
         t1008 = _mm_castps_si128(t5004);
@@ -294,10 +294,10 @@ int ApplyHeuristics(__int64 a0, unsigned char a1, float a2, float a3)
         t5005 = _mm_castsi128_ps(t1010);
         t5006 = _mm_cvtss_f32(t5005);
         if (!(t5006 >= t1004)) {
-            *(int*)((char*)((__int64)(a0)) + 200) = (int)(t1006);
+            *(int*)((char*)((__int64)(arMod)) + 200) = (int)(t1006);
         }
     }
-    t1011 = (float)((float)(a2) - (float)*(float*)((char*)((__int64)(a0)) + 196));
+    t1011 = (float)((float)(aYawTargetOffset) - (float)*(float*)((char*)((__int64)(arMod)) + 196));
     v_lh1 = (float)(t1011);
     t5007 = _mm_load_ss((float*)((__int64)&v_lh1));
     t1012 = _mm_castps_si128(t5007);
@@ -306,7 +306,7 @@ int ApplyHeuristics(__int64 a0, unsigned char a1, float a2, float a3)
     t5008 = _mm_castsi128_ps(t1014);
     t5009 = _mm_cvtss_f32(t5008);
     if (!(t5009 >= t1004)) {
-        t1015 = (float)((float)(a3) - (float)*(float*)((char*)((__int64)(a0)) + 200));
+        t1015 = (float)((float)(aPitchTargetOffset) - (float)*(float*)((char*)((__int64)(arMod)) + 200));
         v_lh1 = (float)(t1015);
         t5010 = _mm_load_ss((float*)((__int64)&v_lh1));
         t1016 = _mm_castps_si128(t5010);
@@ -315,7 +315,7 @@ int ApplyHeuristics(__int64 a0, unsigned char a1, float a2, float a3)
         t5011 = _mm_castsi128_ps(t1018);
         t5012 = _mm_cvtss_f32(t5011);
         if (!(t5012 >= t1004)) {
-            *(int*)((char*)((__int64)(a0)) + 188) = (int)(t1006);
+            *(int*)((char*)((__int64)(arMod)) + 188) = (int)(t1006);
         }
     }
     return (int)((int)(t1006));

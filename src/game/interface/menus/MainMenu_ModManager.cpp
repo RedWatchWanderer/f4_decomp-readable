@@ -567,12 +567,12 @@ namespace ns_StartMenuBase_AttemptCloseModManager {
 void ModManager_AttemptToCloseManager(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_AttemptCloseModManager(char* arg0)
+void StartMenuBase_AttemptCloseModManager(char* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x28));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x28));
     uint32_t value2 = value1 & 0x8f;
     if (value2 == 0xA) {
-        ModManager_AttemptToCloseManager((arg0 + 0x20));
+        ModManager_AttemptToCloseManager((self + 0x20));
     }
 }
 }   // namespace ns_StartMenuBase_AttemptCloseModManager
@@ -6030,13 +6030,13 @@ extern void* imp_strrchr;
 extern void* imp_stricmp;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t MainMenu_ModManager_lambda_9e1d48c8_helper_func_cdecl(char* arg0)
+uint32_t MainMenu_ModManager_lambda_9e1d48c8_helper_func_cdecl(char* apFilePath)
 {
-    char* result1 = reinterpret_cast<char* (*)(char*, uint32_t)>(imp_strrchr)(arg0, 0x2E);
+    char* result1 = reinterpret_cast<char* (*)(char*, uint32_t)>(imp_strrchr)(apFilePath, 0x2E);
     if (result1 != 0) {
         uint32_t result2 = reinterpret_cast<uint32_t (*)(char*, const char*)>(imp_stricmp)(result1, ".ckm");
         if (result2 == 0) {
-            BSSystemFile_DeleteFileA(arg0);
+            BSSystemFile_DeleteFileA(apFilePath);
         }
     }
     return 1;
@@ -7512,15 +7512,15 @@ void BSPlatform_BSUserContent_ctor(char*);
 extern char ModManager_GetDetailsRequest_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ModManager_GetDetailsRequest_ctor(char* arg0, uint32_t arg1, char* arg2, char* arg3)
+char* ModManager_GetDetailsRequest_ctor(char* self, uint32_t aType, char* aID, char* aAffectedContent)
 {
-    *reinterpret_cast<char**>((arg0 + 0x8)) = arg2;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = arg1;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x14)) = 0x145;
-    *reinterpret_cast<char**>((arg0 + 0x18)) = arg3;
-    *reinterpret_cast<char**>(arg0) = ModManager_GetDetailsRequest_vftable;
-    BSPlatform_BSUserContent_ctor((arg0 + 0x20));
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x8)) = aID;
+    *reinterpret_cast<uint32_t*>((self + 0x10)) = aType;
+    *reinterpret_cast<uint32_t*>((self + 0x14)) = 0x145;
+    *reinterpret_cast<char**>((self + 0x18)) = aAffectedContent;
+    *reinterpret_cast<char**>(self) = ModManager_GetDetailsRequest_vftable;
+    BSPlatform_BSUserContent_ctor((self + 0x20));
+    return self;
 }
 }   // namespace ns_ModManager_GetDetailsRequest_ctor
 
@@ -8299,23 +8299,23 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void ModManager_DownloadImageRequest_dtor(uint64_t *argument1)
+void ModManager_DownloadImageRequest_dtor(uint64_t *self)
 
 {
   int64_t value1;
 
-  *argument1 = (uint64_t)ModManager_DownloadImageRequest_vftable;
-  value1 = argument1[4];
+  *self = (uint64_t)ModManager_DownloadImageRequest_vftable;
+  value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    argument1[4] = 0;
-    *argument1 = (uint64_t)ModManager_AsyncModRequest_vftable;
+    self[4] = 0;
+    *self = (uint64_t)ModManager_AsyncModRequest_vftable;
     return;
   }
-  *argument1 = (uint64_t)ModManager_AsyncModRequest_vftable;
+  *self = (uint64_t)ModManager_AsyncModRequest_vftable;
   return;
 }
 }   // namespace ns_ModManager_DownloadImageRequest_dtor
@@ -8329,23 +8329,23 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void ModManager_DownloadModRequest_dtor(uint64_t *argument1)
+void ModManager_DownloadModRequest_dtor(uint64_t *self)
 
 {
   int64_t value1;
 
-  *argument1 = (uint64_t)ModManager_DownloadModRequest_vftable;
-  value1 = argument1[4];
+  *self = (uint64_t)ModManager_DownloadModRequest_vftable;
+  value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    argument1[4] = 0;
-    *argument1 = (uint64_t)ModManager_AsyncModRequest_vftable;
+    self[4] = 0;
+    *self = (uint64_t)ModManager_AsyncModRequest_vftable;
     return;
   }
-  *argument1 = (uint64_t)ModManager_AsyncModRequest_vftable;
+  *self = (uint64_t)ModManager_AsyncModRequest_vftable;
   return;
 }
 }   // namespace ns_ModManager_DownloadModRequest_dtor
@@ -8358,13 +8358,13 @@ extern unsigned char ModManager_GetDependencyRequest_vftable[];
 extern unsigned char ModManager_GetDetailsRequest_vftable[];
 extern unsigned char ModManager_AsyncModRequest_vftable[];
 
-uint64_t ModManager_GetDependencyRequest_dtor(uint64_t arg1)
+uint64_t ModManager_GetDependencyRequest_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x180) - 0x180) = reinterpret_cast<uintptr_t>(ModManager_GetDependencyRequest_vftable);
-    BSPlatform_BSUserContent_dtor((arg1 + 0x180));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ModManager_GetDetailsRequest_vftable);
-    BSPlatform_BSUserContent_dtor(arg1 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ModManager_AsyncModRequest_vftable);
+    *reinterpret_cast<uint64_t*>((self + 0x180) - 0x180) = reinterpret_cast<uintptr_t>(ModManager_GetDependencyRequest_vftable);
+    BSPlatform_BSUserContent_dtor((self + 0x180));
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ModManager_GetDetailsRequest_vftable);
+    BSPlatform_BSUserContent_dtor(self + 0x20);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ModManager_AsyncModRequest_vftable);
     return reinterpret_cast<uintptr_t>(ModManager_AsyncModRequest_vftable);
 }
 }   // namespace ns_ModManager_GetDependencyRequest_dtor
@@ -8393,52 +8393,52 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSPlatform_BSUserContent_ReleaseNote_dtor(char* arg0)
+void BSPlatform_BSUserContent_ReleaseNote_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x40));
+    char* value1 = *reinterpret_cast<char**>((self + 0x40));
     if (value1 != 0) {
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((arg0 + 0x40)) = 0;
+        *reinterpret_cast<char**>((self + 0x40)) = 0;
     }
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x30));
+    char* value5 = *reinterpret_cast<char**>((self + 0x30));
     if (value5 != 0) {
         int value6 = MemoryManager_Instance_uiinitFence;
         if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>((arg0 + 0x30)) = 0;
+        *reinterpret_cast<char**>((self + 0x30)) = 0;
     }
-    char* value9 = *reinterpret_cast<char**>((arg0 + 0x20));
+    char* value9 = *reinterpret_cast<char**>((self + 0x20));
     if (value9 != 0) {
         int value10 = MemoryManager_Instance_uiinitFence;
         if (value10 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value9, false);
-        *reinterpret_cast<char**>((arg0 + 0x20)) = 0;
+        *reinterpret_cast<char**>((self + 0x20)) = 0;
     }
-    char* value13 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value13 = *reinterpret_cast<char**>((self + 0x10));
     if (value13 != 0) {
         int value14 = MemoryManager_Instance_uiinitFence;
         if (value14 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value13, false);
-        *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
+        *reinterpret_cast<char**>((self + 0x10)) = 0;
     }
-    char* value17 = *reinterpret_cast<char**>(arg0);
+    char* value17 = *reinterpret_cast<char**>(self);
     if (value17 != 0) {
         int value18 = MemoryManager_Instance_uiinitFence;
         if (value18 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value17, false);
-        *reinterpret_cast<char**>(arg0) = 0;
+        *reinterpret_cast<char**>(self) = 0;
     }
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_dtor
@@ -8556,29 +8556,29 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void ModManager_StringStringRequest_dtor(uint64_t *argument1)
+void ModManager_StringStringRequest_dtor(uint64_t *self)
 
 {
   int64_t value1;
 
-  *argument1 = (uint64_t)ModManager_StringStringRequest_vftable;
-  value1 = argument1[6];
+  *self = (uint64_t)ModManager_StringStringRequest_vftable;
+  value1 = self[6];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    argument1[6] = 0;
+    self[6] = 0;
   }
-  value1 = argument1[4];
+  value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    argument1[4] = 0;
+    self[4] = 0;
   }
-  *argument1 = (uint64_t)ModManager_AsyncModRequest_vftable;
+  *self = (uint64_t)ModManager_AsyncModRequest_vftable;
   return;
 }
 }   // namespace ns_ModManager_StringStringRequest_dtor

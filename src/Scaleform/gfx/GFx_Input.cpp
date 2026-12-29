@@ -299,7 +299,7 @@ struct Owner {
 extern float real_00800000;
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent(Owner* owner, int index, float* pos, int arg3, uint8_t arg4)
+Object* Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent(Owner* owner, int index, float* pos, int buttonsSt, uint8_t flags)
 {
     float x = pos[0];
     if (x != real_00800000)
@@ -310,8 +310,8 @@ Object* Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent(Owner* owner, int ind
     entry->unk14 = (uint8_t)index;
     entry->unk08 = *(uint32_t*)pos;
     entry->unk0c = *(uint32_t*)((uint8_t*)pos + 4);
-    entry->unk10 = (uint16_t)arg3;
-    entry->unk13 = arg4;
+    entry->unk10 = (uint16_t)buttonsSt;
+    entry->unk13 = flags;
     return entry;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddMouseButtonEvent
@@ -864,13 +864,13 @@ void ArrayDataBase<Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>, Alloca
 
 // @f4 0x14220b520
 namespace ns_Scaleform_GFx_MouseState_ResetState {
-void Scaleform_GFx_MouseState_ResetState(int64_t argument1)
+void Scaleform_GFx_MouseState_ResetState(int64_t self)
 {
-  *(uint8_t *)(argument1 + 0x4c) = *(uint8_t *)(argument1 + 0x4c) & 0xe0;
-  *(uint32_t *)(argument1 + 0x40) = 0xffffffff;
-  *(uint64_t *)(argument1 + 0x44) = 0;
-  *(uint64_t *)(argument1 + 0x30) = 0;
-  *(uint64_t *)(argument1 + 0x38) = 0;
+  *(uint8_t *)(self + 0x4c) = *(uint8_t *)(self + 0x4c) & 0xe0;
+  *(uint32_t *)(self + 0x40) = 0xffffffff;
+  *(uint64_t *)(self + 0x44) = 0;
+  *(uint64_t *)(self + 0x30) = 0;
+  *(uint64_t *)(self + 0x38) = 0;
   return;
 }
 }   // namespace ns_Scaleform_GFx_MouseState_ResetState

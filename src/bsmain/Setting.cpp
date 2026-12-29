@@ -34,15 +34,15 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
 {
     Setting* v1006;
     void (*v1005)(const Setting&);
-    __int64 v1011;
+    __int64 settingEventHandlers;
     unsigned int v1037;
     __int64 v1038;
     __int64 v1043;
-    __int64 v1048;
+    __int64 noOpPreviousValueFunctor;
     __int64 v1057;
     __int64 v1071;
-    unsigned char v1081;
-    __int64 v1100;
+    unsigned char noOpPreviousValueFunctor2;
+    __int64 settingEventHandlers2;
     __int64 v1112;
     __int64 v1126;
     unsigned int v1127;
@@ -65,26 +65,26 @@ void SettingHandlerMap_InstallSettingHandler(Setting* pSetting, void (*apFn)(con
         {
             uint32_t v_lh3;
             char v_lh2;
-            v1011 = (__int64)SettingHandlerMap_QSettingEventHandlers();
-            v1043 = (__int64)(v1011 + (__int64)8);
+            settingEventHandlers = (__int64)SettingHandlerMap_QSettingEventHandlers();
+            v1043 = (__int64)(settingEventHandlers + (__int64)8);
             BSCRC32_GenerateCRC_uint64(&v_lh3, (uint64_t)v1006, 0);
             v1037 = v_lh3;
             v1038 = (__int64)(*(__int64*)((char*)(v1043) + 32));
-            v1048 = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1038, v1037, &pSetting, &apFn, (__int64)&v_lh2);
-            if ((unsigned char)(v1048) == (unsigned char)0) {
+            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1038, v1037, &pSetting, &apFn, (__int64)&v_lh2);
+            if ((unsigned char)(noOpPreviousValueFunctor) == (unsigned char)0) {
                 do {
                     v1057 = (__int64)(v1043);
                     BSTScatterTableBase_Rehash_Setting_BSTScatterTableHeapAllocator((__int64)(v1057));
                     v1071 = (__int64)(*(__int64*)((char*)(v1043) + 32));
-                    v1081 = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1071, v1037, &pSetting, &apFn, (__int64)&v_lh2);
-                } while (v1081 == (unsigned char)0);
+                    noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_Setting_NoOpPreviousValueFunctor(v1043, v1071, v1037, &pSetting, &apFn, (__int64)&v_lh2);
+                } while (noOpPreviousValueFunctor2 == (unsigned char)0);
             }
         }
         v1005(*v1006);
         return;
     }
-    v1100 = (__int64)SettingHandlerMap_QSettingEventHandlers();
-    v1112 = (__int64)(v1100);
+    settingEventHandlers2 = (__int64)SettingHandlerMap_QSettingEventHandlers();
+    v1112 = (__int64)(settingEventHandlers2);
     BSCRC32_GenerateCRC_uint64((uint32_t*)&pSetting, (uint64_t)v1006, 0);
     v1126 = (__int64)(*(__int64*)((char*)(v1112) + 40));
     if (v1126 != (__int64)0) {

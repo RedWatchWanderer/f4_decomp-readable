@@ -201,7 +201,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_Add_MovementMessageWarpToLocation(void* pThis, void* a2, void* a3) {
+uint32_t __fastcall BSTArray_Add_MovementMessageWarpToLocation(void* pThis, void* aP0, void* aP1) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
@@ -210,7 +210,7 @@ uint32_t __fastcall BSTArray_Add_MovementMessageWarpToLocation(void* pThis, void
     if (idx != static_cast<uint32_t>(-1)) {
         uint8_t* elem = *reinterpret_cast<uint8_t**>(pThis) + static_cast<uint64_t>(idx) * 0x50;
         if (elem) {
-            MovementMessageWarpToLocation_ctor_BSPathingLocation(elem, a2, a3);
+            MovementMessageWarpToLocation_ctor_BSPathingLocation(elem, aP0, aP1);
         }
     }
     return idx;
@@ -231,13 +231,13 @@ struct Owner50
     Entry50* entries;
 };
 
-void BSTArray_ConstructItems_MovementMessageWarpToLocation(Owner50* owner, uint32_t index, uint32_t count, void* arg1, void* arg2)
+void BSTArray_ConstructItems_MovementMessageWarpToLocation(Owner50* owner, uint32_t index, uint32_t count, void* aP0, void* aP1)
 {
     Entry50* entry = &owner->entries[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (entry)
-            MovementMessageWarpToLocation_ctor_BSPathingLocation(entry, arg1, arg2);
+            MovementMessageWarpToLocation_ctor_BSPathingLocation(entry, aP0, aP1);
         ++entry;
     }
 }

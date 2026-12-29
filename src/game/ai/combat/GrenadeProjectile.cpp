@@ -100,20 +100,20 @@ void GrenadeProjectile_dtor(Object* apThis)
 	apThis->pVtable48 = GrenadeProjectile_vftable_IAnimationGraphManagerHolder;
 	apThis->pVtable50 = GrenadeProjectile_vftable_IKeywordFormBase;
 	apThis->pVtable58 = GrenadeProjectile_vftable_ActorValueOwner;
-	unsigned __int64 v0 = apThis->u270;
-	if (v0)
+	unsigned __int64 u2702 = apThis->u270;
+	if (u2702)
 	{
-	BGSDecalGroup_RemoveAllDecals(v0);
+	BGSDecalGroup_RemoveAllDecals(u2702);
 	}
-	unsigned __int64 v1 = apThis->u270;
-	if (v1)
+	unsigned __int64 u2703 = apThis->u270;
+	if (u2703)
 	{
-	BGSDecalGroup_dtor(v1);
+	BGSDecalGroup_dtor(u2703);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u2703, false);
 	}
 	Projectile_dtor(apThis);
 }
@@ -1862,9 +1862,9 @@ struct TargetObject {
     void* field_270;
 };
 
-void GrenadeProjectile_LoadGame(void* param_rcx, void* param_rdx) {
-    void* param_rbx = param_rdx;
-    TargetObject* obj = static_cast<TargetObject*>(param_rcx);
+void GrenadeProjectile_LoadGame(void* self, void* apLoadGameBuffer) {
+    void* param_rbx = apLoadGameBuffer;
+    TargetObject* obj = static_cast<TargetObject*>(self);
 
     Projectile_LoadGame(obj);
 

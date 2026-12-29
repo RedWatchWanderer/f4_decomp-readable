@@ -456,13 +456,13 @@ namespace BSAudioEffects
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq {
 float asinf_2(float, float, float);
 
-float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float arg1, float arg2)
+float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float afSampleRate, float afQValue)
 {
     const float value41 = 2.0f;
     const float value201 = 1.0f;
-    const float callResult391 = asinf_2((value201 - (value201 / (arg2 * value41))), (arg2 * value41), (value201 / (arg2 * value41)));
+    const float callResult391 = asinf_2((value201 - (value201 / (afQValue * value41))), (afQValue * value41), (value201 / (afQValue * value41)));
     const float value441 = 0.318309873f;
-    return (callResult391 * (arg1 * value441));
+    return (callResult391 * (afSampleRate * value441));
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq
 

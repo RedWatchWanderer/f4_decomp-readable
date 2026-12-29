@@ -134,30 +134,30 @@ namespace ns_hkImage_Descriptor_getNumBitsPerPixel {
 extern uint64_t hkImage_Descriptor_isInterleaved(void);
 extern uint64_t hkImage_getSizeOf(uint64_t);
 
-int hkImage_Descriptor_getNumBitsPerPixel(int64_t argument1)
+int hkImage_Descriptor_getNumBitsPerPixel(int64_t self)
 {
-  char value1;
-  int value2;
+  char isInterleaved;
+  int sizeOf;
   uint8_t *value3;
   int64_t value4;
-  int value5;
+  int index;
 
-  value1 = (char)hkImage_Descriptor_isInterleaved();
-  if (value1 == '\0') {
+  isInterleaved = (char)hkImage_Descriptor_isInterleaved();
+  if (isInterleaved == '\0') {
     return -1;
   }
-  value4 = (int64_t)*(int *)(argument1 + 0x10);
-  value5 = 0;
+  value4 = (int64_t)*(int *)(self + 0x10);
+  index = 0;
   if (0 < value4) {
-    value3 = (uint8_t *)(*(int64_t *)(argument1 + 8) + 10);
+    value3 = (uint8_t *)(*(int64_t *)(self + 8) + 10);
     do {
-      value2 = (int)hkImage_getSizeOf((uint64_t)(*value3));
+      sizeOf = (int)hkImage_getSizeOf((uint64_t)(*value3));
       value3 = value3 + 0xc;
-      value5 = value5 + value2;
+      index = index + sizeOf;
       value4 = value4 + -1;
     } while (value4 != 0);
   }
-  return value5 * 8;
+  return index * 8;
 }
 }   // namespace ns_hkImage_Descriptor_getNumBitsPerPixel
 
@@ -186,7 +186,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkDefaultImage_ctor(uint64_t, uint64_t);
 
-void hkImage_createImage(uint64_t argument1)
+void hkImage_createImage(uint64_t imageInfo)
 {
   int64_t value1;
 
@@ -195,7 +195,7 @@ void hkImage_createImage(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkDefaultImage_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkDefaultImage_ctor((uint64_t)(value1), (uint64_t)(imageInfo));
   return;
 }
 }   // namespace ns_hkImage_createImage

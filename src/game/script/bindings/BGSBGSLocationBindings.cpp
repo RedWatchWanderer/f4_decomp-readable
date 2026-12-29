@@ -18,6 +18,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
 #include "MemoryManager.h"
+#include "fields/BGSLocation.h"
 
 // @f4 0x1413aa5f0
 namespace ns_GameScript_mem_Location_AddLinkedLocation {
@@ -3798,7 +3799,7 @@ namespace ns_BGSLocation_QLocationEverCleared {
 
 unsigned char BGSLocation_QLocationEverCleared(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x135);
+    return *(unsigned char *)&((fields::BGSLocation *)self)->bEverCleared;
 }
 }   // namespace ns_BGSLocation_QLocationEverCleared
 

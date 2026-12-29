@@ -698,8 +698,8 @@ unsigned __int64 BSTScatterTableBase_dtor_FinalizeDismembermentData(void*);
 
 void BGSDismembermentManager_dtor(Object* apThis)
 {
-	unsigned __int64 r0 = BSTScatterTableBase_dtor_FinalizeDismembermentData(&apThis->k8410);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k84102 = BSTScatterTableBase_dtor_FinalizeDismembermentData(&apThis->k8410);
+	unsigned __int64 v0 = k84102;
 	BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager = 0;
 }
 }   // namespace ns_BGSDismembermentManager_dtor
@@ -3053,17 +3053,17 @@ uint64_t bhkNPCollisionObject_HasInstance(uint64_t);
 uint64_t bhkNPCollisionObject_GetCollisionFilterInfo(uint64_t, uint64_t);
 typedef uint64_t (*MemberCallback_39)(uint64_t, uint32_t);
 
-uint32_t BSDismember_lambda_96b1420a_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSDismember_lambda_96b1420a_operator_call(uint64_t self, uint64_t apObject)
 {
     uint32_t outputValue1;
-    if (!(arg2 == 0)) {
-        const uint64_t callResult171 = bhkNPCollisionObject_HasInstance(arg2);
+    if (!(apObject == 0)) {
+        const uint64_t callResult171 = bhkNPCollisionObject_HasInstance(apObject);
         if (!(static_cast<uint8_t>(callResult171) == 0)) {
-            bhkNPCollisionObject_GetCollisionFilterInfo(arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+            bhkNPCollisionObject_GetCollisionFilterInfo(apObject, reinterpret_cast<uintptr_t>(&outputValue1));
             const uint32_t value391 = outputValue1;
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg2);
+            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(apObject);
             outputValue1 = (value391 | (1u << 14));
-            (*reinterpret_cast<const MemberCallback_39*>(value431 + 0x180))(arg2, (value391 | (1u << 14)));
+            (*reinterpret_cast<const MemberCallback_39*>(value431 + 0x180))(apObject, (value391 | (1u << 14)));
         }
     }
     return 0;
@@ -3642,13 +3642,13 @@ uint64_t BSGraphics_Renderer_IsBufferWritePending(uint64_t, uint64_t);
 
 extern unsigned char BSGraphics_gRenderer[];
 
-bool BSDismember_lambda_c90618e4_operator_call(uint64_t arg1, uint64_t arg2)
+bool BSDismember_lambda_c90618e4_operator_call(uint64_t self, uint64_t apDismemberComputeData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x100);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apDismemberComputeData + 0x100);
     const uint64_t callResult1 = BSGraphics_Renderer_IsBufferWritePending(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint32_t*>(value3) = static_cast<uint32_t>(static_cast<uint8_t>(callResult1));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5);
     return value6 == 0;
 }
@@ -4230,7 +4230,7 @@ struct FilterFlag
     uint8_t value;
 };
 
-int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 arg2)
+int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 pobj)
 {
     __int64 vtable;
     __int64 target;
@@ -4252,12 +4252,12 @@ int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 arg2)
     unsigned int result;
 
     vtable = *(__int64*)arg1;
-    target = arg2;
+    target = pobj;
     self = arg1;
-    if (arg2 != *(__int64*)((char*)vtable + 80)) {
-        if (arg2 != 0) {
-            objVtable = *(__int64*)arg2;
-            obj = arg2;
+    if (pobj != *(__int64*)((char*)vtable + 80)) {
+        if (pobj != 0) {
+            objVtable = *(__int64*)pobj;
+            obj = pobj;
             virtualResult = ((__int64 (*)(__int64))(*(__int64*)((char*)objVtable + 16)))(obj);
             tagAddress = (__int64)BSFlattenedBoneTree_ms_RTTI;
             if (virtualResult == tagAddress) goto done;
@@ -4300,7 +4300,7 @@ struct vc1 {
 void BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect(__int64, __int64, __int64, __int64, __int64, __int64, __int64, unsigned char);
 __int64 BSTObjectArenaScrapAlloc_Allocate(__int64, int);
 
-int BSDismember_lambda_0f436a40_operator_call(__int64 a0, __int64 a1)
+int BSDismember_lambda_0f436a40_operator_call(__int64 self, __int64 apColObj)
 {
     Frame lframe;
     __int64 v_lh3;
@@ -4310,7 +4310,7 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 a0, __int64 a1)
     __int64 v1007;
     unsigned int v1008;
     __int64 v1009;
-    __int64 v1014;
+    __int64 allocate;
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
@@ -4325,11 +4325,11 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 a0, __int64 a1)
     __int64 v1046;
     unsigned int v1047;
     __int64 v1048;
-    __int64 v1053;
+    __int64 allocate2;
     __int64 v1062;
     __int64 v1063;
     __int64 v1064;
-    unsigned int v1065;
+    unsigned int count2;
     __int64 v1066;
     __int64 v1067;
     __int64 v1081;
@@ -4344,12 +4344,12 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 a0, __int64 a1)
     int t28;
     __int64 t32;
     int t34;
-    v_lh3 = (__int64)((__int64)(a1));
-    if ((__int64)(a1) != (__int64)0) {
-        t2 = (__int64)((__int64)&*(int*)((char*)((__int64)(a1)) + 8));
+    v_lh3 = (__int64)((__int64)(apColObj));
+    if ((__int64)(apColObj) != (__int64)0) {
+        t2 = (__int64)((__int64)&*(int*)((char*)((__int64)(apColObj)) + 8));
         t4 = (int)_InterlockedIncrement((long*)(t2));
     }
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     v1005 = (unsigned int)((unsigned int)0);
     if ((__int64)*(__int64*)((char*)(v1004) + 16) == v1005) {
         v1006 = (__int64)(*(__int64*)((char*)(v1004) + 24));
@@ -4359,9 +4359,9 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 a0, __int64 a1)
         } else {
             v1008 = (unsigned int)((int)128);
             v1009 = (__int64)(v1004);
-            v1014 = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1009), (int)((int)(v1008)));
+            allocate = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1009), (int)((int)(v1008)));
             *(int*)((char*)(v1004) + 12) += (int)6;
-            v1006 = (__int64)(v1014);
+            v1006 = (__int64)(allocate);
         }
         *(int*)((char*)(v1006) + 104) = (int)((unsigned int)(v1005));
         *(__int64*)((char*)(v1004) + 16) = (__int64)(v1006);
@@ -4390,9 +4390,9 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 a0, __int64 a1)
         } else {
             v1047 = (unsigned int)((int)128);
             v1048 = (__int64)(v1004);
-            v1053 = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1048), (int)((int)(v1047)));
+            allocate2 = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1048), (int)((int)(v1047)));
             *(int*)((char*)(v1004) + 12) += (int)6;
-            v1045 = (__int64)(v1053);
+            v1045 = (__int64)(allocate2);
         }
         *(int*)((char*)(v1045) + 104) = (int)((int)1);
         *(__int64*)((char*)(v1045) + 48) = (__int64)(v1023);
@@ -4408,9 +4408,9 @@ int BSDismember_lambda_0f436a40_operator_call(__int64 a0, __int64 a1)
         *(__int64*)((char*)(v1045) + 56) = (__int64)(v1064);
         *(__int64*)((char*)(v1004) + 16) = (__int64)(v1045);
     }
-    v1065 = (unsigned int)(lframe.count);
+    count2 = (unsigned int)(lframe.count);
     v1066 = (((__int64*)&lframe)[0]);
-    *(int*)((char*)(v1004) + 8) += (int)(v1065);
+    *(int*)((char*)(v1004) + 8) += (int)(count2);
     if (v1066 != (__int64)0) {
         t26 = (__int64)((__int64)&*(int*)((char*)(v1066) + 8));
         t28 = (int)_InterlockedDecrement((long*)(t26));
@@ -4798,32 +4798,32 @@ extern "C" void BSDismember_DismemberCSData_ClearBuffers(void* __restrict p);
 extern "C" uint32_t BSGeometrySegmentData_GetSubSegmentCount(void* p, uint32_t a);
 extern "C" void BSGeometrySegmentData_DisableSegment(void* p, uint32_t a, uint32_t b, bool c);
 
-int BSDismember_lambda_18a1f8d4_operator_call(uint64_t* __restrict a1, intptr_t a2)
+int BSDismember_lambda_18a1f8d4_operator_call(uint64_t* __restrict self, intptr_t apDismemberComputeData)
 {
     int ret_p2;
     uint32_t n;
-    BSGraphics_Renderer_ReadBackStructuredBuffer(BSGraphics_gRenderer, *(void**)(a2 + 0x100), (void*)(0x60 + a2), 0x70, 1u);
-    *(uint32_t*)(a2 + 0xf8) = *(uint32_t*)(a2 + 0xc0);
-    BSDismember_DismemberCSData_ClearBuffers((void*)a2);
-    int32_t v = *(uint32_t*)(0x9c + a2);
+    BSGraphics_Renderer_ReadBackStructuredBuffer(BSGraphics_gRenderer, *(void**)(apDismemberComputeData + 0x100), (void*)(0x60 + apDismemberComputeData), 0x70, 1u);
+    *(uint32_t*)(apDismemberComputeData + 0xf8) = *(uint32_t*)(apDismemberComputeData + 0xc0);
+    BSDismember_DismemberCSData_ClearBuffers((void*)apDismemberComputeData);
+    int32_t v = *(uint32_t*)(0x9c + apDismemberComputeData);
     if (v != 255)
-        *(uint32_t*)*a1 = v;
-    void* p = *(void**)(a2 + 0x1f0);
+        *(uint32_t*)*self = v;
+    void* p = *(void**)(apDismemberComputeData + 0x1f0);
     void* geom;
     geom = ((void* (*)(void*))(*(void***)p)[0x1d8 / 8])(p);
 
-    auto t1 = *(1 + a1);
+    auto t1 = *(1 + self);
     n = BSGeometrySegmentData_GetSubSegmentCount(geom, *(uint32_t*)(t1 + 0x94));
     if (n != 0) {
         uint32_t i = 0;
         uint32_t mask = 1;
         for (; i < n; ++i) {
-            if (*(uint32_t*)(a2 + 0x98) & mask)
-                BSGeometrySegmentData_DisableSegment(geom, *(uint32_t*)(*(a1 + 1u) + 0x94), i, false);
+            if (*(uint32_t*)(apDismemberComputeData + 0x98) & mask)
+                BSGeometrySegmentData_DisableSegment(geom, *(uint32_t*)(*(self + 1u) + 0x94), i, false);
             mask = (mask << 1) | (mask >> 31);
         }
-    } else if (*(uint32_t*)(a2 + 0x98) > 0) {
-        BSGeometrySegmentData_DisableSegment(geom, *(uint32_t*)(*(1 + a1) + 0x94), 0xff, false);
+    } else if (*(uint32_t*)(apDismemberComputeData + 0x98) > 0) {
+        BSGeometrySegmentData_DisableSegment(geom, *(uint32_t*)(*(1 + self) + 0x94), 0xff, false);
     }
     return 1;
 }
@@ -5175,11 +5175,11 @@ uint32_t CopySourceData( TargetHolder* holder, SourceData* dst ) // src: reasone
         {
             dst->block30.CopyFrom( src->block30 );
             dst->block40.CopyFrom( src->block40 );
-            uint32_t v50 = src->value50;
+            uint32_t value502 = src->value50;
             float    x54 = src->vec54.x;
             float    y58 = src->vec54.y;
             float    z5c = src->vec54.z;
-            dst->value50 = v50;
+            dst->value50 = value502;
             dst->vec54.x = x54;
             dst->vec54.y = y58;
             dst->vec54.z = z5c;
@@ -5331,14 +5331,14 @@ unsigned int NamedObject3D::BSDismember_lambda_ff083842_helper_func_cdecl()
 namespace ns_BSDismember_lambda_39606f33_operator_call {
 uint64_t bhkNPCollisionObject_AccessBody(uint64_t);
 
-uint32_t BSDismember_lambda_39606f33_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSDismember_lambda_39606f33_operator_call(uint64_t self, uint64_t apColObj)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t callResult1 = bhkNPCollisionObject_AccessBody(arg2);
+    if (!(apColObj == 0)) {
+        const uint64_t callResult1 = bhkNPCollisionObject_AccessBody(apColObj);
         if (!(callResult1 == 0)) {
             const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x44);
             if (!((value2 & 0x1f00) != 0x100)) {
-                const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
                 const uint16_t value4 = *reinterpret_cast<const uint16_t*>(callResult1 + 0x46);
                 *reinterpret_cast<uint32_t*>(value3) = static_cast<uint32_t>(value4);
                 *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x40) | 0x10000000);
@@ -7906,7 +7906,7 @@ namespace ns_NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData {
 extern uint8_t BSDismembermentExtraData_sTag[];
 extern void NiObjectNET_GetOrCreateExtraData_lambda_d2df51ce(uint64_t, uint64_t, uint64_t);
 
-void NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(uint64_t argument1)
+void NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(uint64_t self)
 {
   uint64_t* buffer;
   {
@@ -7914,7 +7914,7 @@ void NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(uint64_t argu
     buffer = &storage;
   }
 
-  return NiObjectNET_GetOrCreateExtraData_lambda_d2df51ce(argument1, (uint64_t)BSDismembermentExtraData_sTag, (uint64_t)buffer);
+  return NiObjectNET_GetOrCreateExtraData_lambda_d2df51ce(self, (uint64_t)BSDismembermentExtraData_sTag, (uint64_t)buffer);
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData
 
@@ -7923,7 +7923,7 @@ namespace ns_NiObjectNET_GetOrCreateExtraDataType {
 extern uint8_t BSDismember_BSShaderDismembermentExtraData_sTag[];
 extern void NiObjectNET_GetOrCreateExtraData_lambda_fef31736(uint64_t, uint64_t, uint64_t);
 
-void NiObjectNET_GetOrCreateExtraDataType(uint64_t argument1)
+void NiObjectNET_GetOrCreateExtraDataType(uint64_t self)
 {
   uint64_t* buffer;
   {
@@ -7931,7 +7931,7 @@ void NiObjectNET_GetOrCreateExtraDataType(uint64_t argument1)
     buffer = &storage;
   }
 
-  return NiObjectNET_GetOrCreateExtraData_lambda_fef31736(argument1, (uint64_t)BSDismember_BSShaderDismembermentExtraData_sTag, (uint64_t)buffer);
+  return NiObjectNET_GetOrCreateExtraData_lambda_fef31736(self, (uint64_t)BSDismember_BSShaderDismembermentExtraData_sTag, (uint64_t)buffer);
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraDataType
 
@@ -9980,11 +9980,11 @@ uint64_t NiExtraData_SetName(uint64_t, uint64_t);
 extern unsigned char BSDismembermentExtraData_vftable[];
 extern unsigned char BSDismembermentExtraData_sTag[];
 
-uint64_t BSDismembermentExtraData_ctor(uint64_t arg1)
+uint64_t BSDismembermentExtraData_ctor(uint64_t self)
 {
     NiExtraData_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSDismembermentExtraData_vftable);
-    uint64_t loopValue1 = arg1 + 0x18;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSDismembermentExtraData_vftable);
+    uint64_t loopValue1 = self + 0x18;
     uint32_t loopValue2 = 15;
     do {
         BSTArrayHeapAllocator_ctor(loopValue1);
@@ -9992,8 +9992,8 @@ uint64_t BSDismembermentExtraData_ctor(uint64_t arg1)
         loopValue1 = (loopValue1 + 0x18);
         loopValue2 = (loopValue2 - 1);
     } while (static_cast<int32_t>(loopValue2) >= 0);
-    NiExtraData_SetName(arg1, reinterpret_cast<uintptr_t>(BSDismembermentExtraData_sTag));
-    return arg1;
+    NiExtraData_SetName(self, reinterpret_cast<uintptr_t>(BSDismembermentExtraData_sTag));
+    return self;
 }
 }   // namespace ns_BSDismembermentExtraData_ctor
 
@@ -10053,11 +10053,11 @@ void* BSDismember_BoneMapEntry_ctor_2(void* apArg1)
 namespace ns_BSTBTreePolicy_EntryAccum_ctor_uint {
 uint64_t BSFixedString_ctor_char(uint64_t, uint32_t);
 
-uint64_t BSTBTreePolicy_EntryAccum_ctor_uint(uint64_t arg1)
+uint64_t BSTBTreePolicy_EntryAccum_ctor_uint(uint64_t self)
 {
-    BSFixedString_ctor_char(arg1, 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
-    return arg1;
+    BSFixedString_ctor_char(self, 0);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
+    return self;
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_ctor_uint
 
@@ -12244,10 +12244,10 @@ void* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215FinalizeDismemberment
 namespace ns_BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate {
 uint64_t BSTAlignedHeapArrayAllocatorBase_Allocate(uint64_t, uint8_t, uint32_t, uint32_t);
 
-uint64_t BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate(uint64_t self, uint64_t auiSize, uint64_t auiElemSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    return BSTAlignedHeapArrayAllocatorBase_Allocate(value1, 16, static_cast<uint32_t>(arg2), static_cast<uint32_t>(arg3));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    return BSTAlignedHeapArrayAllocatorBase_Allocate(value1, 16, static_cast<uint32_t>(auiSize), static_cast<uint32_t>(auiElemSize));
 }
 }   // namespace ns_BSTAlignedHeapArrayAllocator_AllocatorFunctor_Allocate
 
@@ -12883,9 +12883,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(uint64_t arg1, uint8_t arg2)
+uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(uint64_t self, uint8_t abFreeMemory)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
     if (!(value201 == 0)) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value201)->value));
@@ -12894,15 +12894,15 @@ uint64_t BSTObjectArena_ClearFront_NiAVObject_BSTObjectArenaHeapAlloc_16(uint64_
             reinterpret_cast<DispatchInterface_25*>(value201)->Invoke();
         }
     }
-    const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x28) + 8);
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = (*reinterpret_cast<const uint64_t*>(self + 0x28) + 8);
+    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value521 < (value401 - 0xffffffffffffff80ULL)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x30) - 1);
+        *reinterpret_cast<uint32_t*>(self + 0x30) = (*reinterpret_cast<const uint32_t*>(self + 0x30) - 1);
         return (value401 - 0xffffffffffffff80ULL);
     } else {
-        const uint64_t callResult651 = BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg2))));
-        *reinterpret_cast<uint32_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x30) - 1);
+        const uint64_t callResult651 = BSTObjectArena_RemoveHeadPage_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        *reinterpret_cast<uint32_t*>(self + 0x30) = (*reinterpret_cast<const uint32_t*>(self + 0x30) - 1);
         return callResult651;
     }
 }
@@ -13264,14 +13264,14 @@ bool BSDismember::FindRootFunctor::DoFind(NiNode* apNode)
 namespace ns_BSDismember_FindRootFunctor_Find {
 uint64_t BSDismember_FindRootFunctor_DoFind();
 
-uint64_t BSDismember_FindRootFunctor_Find(uint64_t arg1, uint64_t arg2)
+uint64_t BSDismember_FindRootFunctor_Find(uint64_t self, uint64_t apNode)
 {
-    if (!(arg2 == 0)) {
+    if (!(apNode == 0)) {
         BSDismember_FindRootFunctor_DoFind();
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         return value2;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     return value1;
 }
 }   // namespace ns_BSDismember_FindRootFunctor_Find

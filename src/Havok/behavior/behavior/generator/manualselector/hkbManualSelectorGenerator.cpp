@@ -185,7 +185,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbManualSelectorGenerator_ctor(uint64_t, uint64_t);
 
-void hkbManualSelectorGenerator_cloneNode(uint64_t argument1)
+void hkbManualSelectorGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -194,7 +194,7 @@ void hkbManualSelectorGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbManualSelectorGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbManualSelectorGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbManualSelectorGenerator_cloneNode
@@ -696,9 +696,9 @@ struct Data
 
 void hkbCustomIdSelector_computeId_short(void* target, void* arg2, void* owner, int flags, uint16_t word, uint32_t index);
 
-void hkbManualSelectorGenerator_getSelectedGeneratorIndex(Data* owner, void* arg2)
+void hkbManualSelectorGenerator_getSelectedGeneratorIndex(Data* owner, void* context)
 {
-    hkbCustomIdSelector_computeId_short(owner->target, arg2, owner, -1, owner->word, owner->count - 1);
+    hkbCustomIdSelector_computeId_short(owner->target, context, owner, -1, owner->word, owner->count - 1);
 }
 }   // namespace ns_hkbManualSelectorGenerator_getSelectedGeneratorIndex
 

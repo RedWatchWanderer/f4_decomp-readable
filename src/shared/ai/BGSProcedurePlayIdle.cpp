@@ -20,6 +20,7 @@
 #include "shared/BGSProcedureParamInfo.h"
 #include "BSTEventSink.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "fields/ActionOutput.h"
 
 // @f4 0x140012980
 namespace ns_BGSProcedurePlayIdle_lambda_3763db3e_ctor {
@@ -161,16 +162,16 @@ void* TESObjectREFR_GetHandle(void*, void*);
 uint32_t Actor_GetProcessLevel(Entry*);
 void BGSProcedurePlayIdle_ProcessHigh(void*, void*);
 
-void BGSProcedurePlayIdle_Process(void* a0, void** a1)
+void BGSProcedurePlayIdle_Process(void* self, void** arContext)
 {
-    void* p0 = a1[0];
-    Out* o = (Out*)a1[1];
+    void* p0 = arContext[0];
+    Out* o = (Out*)arContext[1];
     Entry* e = *(Entry**)p0;
     char tmp[8];
     void* r = TESObjectREFR_GetHandle(e, tmp);
     o->f10 = *(uint32_t*)r;
     if (e->f300 && Actor_GetProcessLevel(e) <= 1)
-        BGSProcedurePlayIdle_ProcessHigh(a0, a1);
+        BGSProcedurePlayIdle_ProcessHigh(self, arContext);
 }
 }   // namespace ns_BGSProcedurePlayIdle_Process
 
@@ -345,9 +346,9 @@ public:
     void BGSProcedurePlayIdleExecState_CleanUp(Outer* arg2);
 };
 
-void Caller::BGSProcedurePlayIdleExecState_CleanUp(Outer* arg2)
+void Caller::BGSProcedurePlayIdleExecState_CleanUp(Outer* self)
 {
-    Inner* inner = reinterpret_cast<Inner*>(arg2->data);
+    Inner* inner = reinterpret_cast<Inner*>(self->data);
     void* p = inner->obj;
     if (!p)
         return;
@@ -2134,8 +2135,8 @@ namespace ns_ActionOutput_SetSequence {
 // Unknown object type: stores two fields, one 64-bit value at 0x18 and one 32-bit value at 0x28.
 void ActionOutput_SetSequence(void *obj, uint64_t value18, uint32_t value28)
 {
-    *(uint64_t *)((char *)obj + 0x18) = value18;
-    *(uint32_t *)((char *)obj + 0x28) = value28;
+    *(uint64_t *)&((fields::ActionOutput *)obj)->pSequence = value18;
+    ((fields::ActionOutput *)obj)->uiSequenceIndex = value28;
 }
 }   // namespace ns_ActionOutput_SetSequence
 

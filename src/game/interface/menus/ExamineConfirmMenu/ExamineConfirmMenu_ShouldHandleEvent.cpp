@@ -24,7 +24,7 @@ class InputEvent
 {
 public:
     virtual void Unk00();
-    virtual void HasIDCode();
+    virtual void Unk08();
     virtual BSFixedString* GetName() const;
     unsigned int eDevice;
     int iDeviceID;

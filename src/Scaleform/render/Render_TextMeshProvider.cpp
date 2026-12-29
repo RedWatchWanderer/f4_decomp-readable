@@ -847,19 +847,19 @@ void Scaleform_Render_TextMeshProvider_dtor(LoaderState* loader)
 namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider {
 uint64_t Scaleform_Render_Fence_Release(uint64_t);
 
-uint64_t Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(uint64_t self, uint64_t src)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(src);
     if (!(value101 == 0)) {
         *reinterpret_cast<uint16_t*>(value101 + 0x8) = (*reinterpret_cast<const uint16_t*>(value101 + 0x8) + 1);
     }
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value281 == 0)) {
         Scaleform_Render_Fence_Release(value281);
     }
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value411;
-    return arg1;
+    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(src);
+    *reinterpret_cast<uint64_t*>(self) = value411;
+    return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider
 
@@ -875,14 +875,14 @@ public:
     Cls* Scaleform_Ptr_Scaleform_Render_Mesh_operator_assign_Render_TextMeshProvider(void* p2);
 };
 
-Cls* Cls::Scaleform_Ptr_Scaleform_Render_Mesh_operator_assign_Render_TextMeshProvider(void* p2)
+Cls* Cls::Scaleform_Ptr_Scaleform_Render_Mesh_operator_assign_Render_TextMeshProvider(void* self)
 {
     void* old = f00;
     if (old) {
         Scaleform_RefCountImpl_Release(old);
-        f00 = p2;
+        f00 = self;
     } else {
-        f00 = p2;
+        f00 = self;
     }
     return this;
 }
@@ -1030,18 +1030,18 @@ void Scaleform::Render::TextMeshProvider::AddNotifier(TextNotifier* notifier) {
 
 // @f4 0x142469e10
 namespace ns_Scaleform_Render_TextMeshProvider_AddToInUseList {
-uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(uint64_t arg1)
+uint64_t Scaleform_Render_TextMeshProvider_AddToInUseList(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     if (!((static_cast<uint8_t>(value1) & 6) != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x20) = (value1 | 2);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+        *reinterpret_cast<uint32_t*>(self + 0x20) = (value1 | 2);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x1240);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value4;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value2 + 0x1238;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
+        *reinterpret_cast<uint64_t*>(self + 0x10) = value2 + 0x1238;
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value2 + 0x1240);
-        *reinterpret_cast<uint64_t*>(value7 + 0x10) = arg1;
-        *reinterpret_cast<uint64_t*>(value2 + 0x1240) = arg1;
+        *reinterpret_cast<uint64_t*>(value7 + 0x10) = self;
+        *reinterpret_cast<uint64_t*>(value2 + 0x1240) = self;
         return value7;
     }
     return static_cast<uint64_t>(value1);
@@ -3627,28 +3627,28 @@ namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer {
 uint64_t Scaleform_ArrayDataBase_Reserve_TextMeshLayer(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(uint64_t, uint64_t);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(uint64_t self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(arg3 >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((arg3 << 6) + value2), (value1 - arg3));
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        if (!(arg3 >= (value4 >> 1))) {
-            Scaleform_ArrayDataBase_Reserve_TextMeshLayer(arg1, arg2, arg3);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(newSize >= value1)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((newSize << 6) + value2), (value1 - newSize));
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        if (!(newSize >= (value4 >> 1))) {
+            Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, newSize);
+            *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
             return;
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (!(arg3 <= value2)) {
-        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TextMeshLayer(arg1, arg2, ((arg3 >> 2) + arg3));
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (!(newSize <= value2)) {
+        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, ((newSize >> 2) + newSize));
+        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
     return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer
@@ -3676,24 +3676,24 @@ extern void Scaleform_Render_Fence_Release(uint64_t);
 extern uint64_t Scaleform_Render_TextMeshProvider_GetLatestFence(void);
 extern void Scaleform_Render_GlyphQueue_UnpinSlot(uint64_t, uint64_t);
 
-void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t argument1)
+void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
 {
-  int64_t value1;
-  uint64_t value2;
+  int64_t latestFence;
+  uint64_t index;
 
-  value1 = Scaleform_Render_TextMeshProvider_GetLatestFence();
-  if (value1 != 0) {
-    *(short *)(value1 + 8) = *(short *)(value1 + 8) + 1;
+  latestFence = Scaleform_Render_TextMeshProvider_GetLatestFence();
+  if (latestFence != 0) {
+    *(short *)(latestFence + 8) = *(short *)(latestFence + 8) + 1;
   }
-  value2 = 0;
-  if (*(uint64_t *)(argument1 + 0x30) > 0) {
+  index = 0;
+  if (*(uint64_t *)(self + 0x30) > 0) {
     do {
-      Scaleform_Render_GlyphQueue_UnpinSlot((uint64_t)(*(uint64_t *)(*(int64_t *)(*(int64_t *)(argument1 + 0x28) + value2 * 8) + 0x18)), (uint64_t)(value1));
-      value2 = value2 + 1;
-    } while (value2 < *(uint64_t *)(argument1 + 0x30));
+      Scaleform_Render_GlyphQueue_UnpinSlot((uint64_t)(*(uint64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) + 0x18)), (uint64_t)(latestFence));
+      index = index + 1;
+    } while (index < *(uint64_t *)(self + 0x30));
   }
-  if (value1 != 0) {
-    Scaleform_Render_Fence_Release((uint64_t)(value1));
+  if (latestFence != 0) {
+    Scaleform_Render_Fence_Release((uint64_t)(latestFence));
   }
   return;
 }

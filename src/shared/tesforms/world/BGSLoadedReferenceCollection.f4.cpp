@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <string.h>
+#include "fields/LoadedReferenceMap.h"
 
 // @f4 0x140379a70
 namespace ns_LoadedReferenceMap_AddReference {
@@ -304,7 +305,7 @@ struct LoadedReferenceMap
 bool LoadedReferenceMap::RemoveReference(void* apRef)
 {
     BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> lock(Lock);
-    return ReferenceMap.Remove(*(uint32_t*)((uint8_t*)apRef + 0x14));
+    return ReferenceMap.Remove(((fields::LoadedReferenceMap *)apRef)->ReferenceMap_uiSize);
 }
 }   // namespace ns_LoadedReferenceMap_RemoveReference
 

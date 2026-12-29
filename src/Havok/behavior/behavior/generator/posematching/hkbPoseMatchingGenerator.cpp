@@ -9,6 +9,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/AllocatorVtable.h"
 #include "shared/hkArr.h"
+#include "fields/hkbPoseMatchingGenerator.h"
 
 // @f4 0x1419bc110
 namespace ns_hkMath_quadReciprocal_hkbPoseMatchingGenerator {
@@ -100,16 +101,16 @@ extern uint8_t hkbPoseMatchingGenerator_vftable[];
 extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
 extern void hkbBlenderGenerator_ctor_2(void);
 
-uint64_t * hkbPoseMatchingGenerator_ctor(uint64_t *argument1,int64_t argument2)
+uint64_t * hkbPoseMatchingGenerator_ctor(uint64_t *self,int64_t gen)
 {
   hkbBlenderGenerator_ctor_2();
-  *(uint64_t *)((int64_t)argument1 + 0x114) = 0xffffffffffffffff;
-  *argument1 = reinterpret_cast<uint64_t>(hkbPoseMatchingGenerator_vftable);
-  *(uint64_t *)((int64_t)argument1 + 0x11c) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x124) = 0;
-  argument1[0x25] = 0;
-  hkString_memCpy((uint64_t)(argument1 + 0x1c), (uint64_t)(argument2 + 0xe0), (uint64_t)(0x31));
-  return argument1;
+  *(uint64_t *)((int64_t)self + 0x114) = 0xffffffffffffffff;
+  *self = reinterpret_cast<uint64_t>(hkbPoseMatchingGenerator_vftable);
+  *(uint64_t *)((int64_t)self + 0x11c) = 0;
+  *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_resetCurrentMatchLocalTime_m_bool = 0;
+  self[0x25] = 0;
+  hkString_memCpy((uint64_t)(self + 0x1c), (uint64_t)(gen + 0xe0), (uint64_t)(0x31));
+  return self;
 }
 }   // namespace ns_hkbPoseMatchingGenerator_ctor_2
 
@@ -214,15 +215,15 @@ void hkbPoseMatchingGenerator_update(void* self, void* arg, float value)
 
 // @f4 0x1419bcaf0
 namespace ns_hkbPoseMatchingGenerator_handleEvent {
-void hkbPoseMatchingGenerator_handleEvent(int64_t argument1,uint64_t argument2,int *argument3)
+void hkbPoseMatchingGenerator_handleEvent(int64_t self,uint64_t context,int *e)
 {
-  if (*argument3 == *(int *)(argument1 + 0x100)) {
-    *(uint8_t *)(argument1 + 0x110) = 1;
+  if (*e == ((fields::hkbPoseMatchingGenerator *)self)->m_startPlayingEventId) {
+    *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_mode_m_storage = 1;
     return;
   }
-  if (*argument3 == *(int *)(argument1 + 0x104)) {
-    *(uint8_t *)(argument1 + 0x124) = 1;
-    *(uint8_t *)(argument1 + 0x110) = 0;
+  if (*e == ((fields::hkbPoseMatchingGenerator *)self)->m_startMatchingEventId) {
+    *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_resetCurrentMatchLocalTime_m_bool = 1;
+    *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_mode_m_storage = 0;
   }
   return;
 }
@@ -239,15 +240,15 @@ extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) uint64_t __stdcall TlsGetValue(uint32_t);
 void hkbBlenderGenerator_deactivate(uint8_t*, uint8_t*);
 
-void hkbPoseMatchingGenerator_deactivate(uint8_t* self, uint8_t* a1)
+void hkbPoseMatchingGenerator_deactivate(uint8_t* self, uint8_t* context)
 {
     uint64_t v0;
     uint64_t t0;
     uint32_t t1;
     uint32_t t2;
     uint64_t r3;
-    hkbBlenderGenerator_deactivate(self, a1);
-    t0 = *(uint64_t*)(self + 0x128);
+    hkbBlenderGenerator_deactivate(self, context);
+    t0 = *(uint64_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_poseMatchingUtility;
     if ((t0 != (uint64_t)0)) {
         t1 = *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc);
         *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = 0;
@@ -263,7 +264,7 @@ void hkbPoseMatchingGenerator_deactivate(uint8_t* self, uint8_t* a1)
     } else {
         v0 = (uint64_t)0;
     }
-    *(uint64_t*)(self + 0x128) = (uint64_t)0;
+    *(uint64_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_poseMatchingUtility = (uint64_t)0;
 }
 }   // namespace ns_hkbPoseMatchingGenerator_deactivate
 
@@ -358,7 +359,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbPoseMatchingGenerator_ctor(uint64_t, uint64_t);
 
-void hkbPoseMatchingGenerator_cloneNode(uint64_t argument1)
+void hkbPoseMatchingGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -367,7 +368,7 @@ void hkbPoseMatchingGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbPoseMatchingGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbPoseMatchingGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbPoseMatchingGenerator_cloneNode

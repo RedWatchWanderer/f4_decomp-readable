@@ -587,19 +587,19 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 
-uint32_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add(uint64_t self, uint64_t arElem)
 {
     const uint64_t callResult161 = BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Reserve();
     if (!(callResult161 == 0)) {
-        const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arElem);
         *reinterpret_cast<uint64_t*>(callResult161) = value261;
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arElem);
         if (!(value321 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value321)->value);
         }
         *reinterpret_cast<uint64_t*>(callResult161) = value321;
     }
-    const uint32_t value471 = *reinterpret_cast<const uint32_t*>(arg1 + 0x30);
+    const uint32_t value471 = *reinterpret_cast<const uint32_t*>(self + 0x30);
     return (value471 - 1);
 }
 }   // namespace ns_BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_Add

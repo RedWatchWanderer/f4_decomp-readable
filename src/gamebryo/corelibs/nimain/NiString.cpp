@@ -136,9 +136,9 @@ public:
     Owner* NiString_ctor_BSFixedString(void* a2);
 };
 
-Owner* Owner::NiString_ctor_BSFixedString(void* a2)
+Owner* Owner::NiString_ctor_BSFixedString(void* self)
 {
-    f00 = NiString_AllocateAndCopy(BSFixedString_QString(a2));
+    f00 = NiString_AllocateAndCopy(BSFixedString_QString(self));
     if (f00) {
         size_t n = (size_t)-1;
         do {
@@ -2438,16 +2438,16 @@ extern uint64_t NiString_AllocateAndCopy(uint64_t);
 
 int64_t * operator_add_BSFixedString_NiString_2(int64_t *argument1,uint64_t argument2,uint64_t *argument3)
 {
-  uint64_t value1;
-  int64_t value2;
+  uint64_t string;
+  int64_t allocateAndCopy;
   int64_t value3;
 
-  value1 = BSFixedString_QString(argument2);
-  value2 = NiString_AllocateAndCopy(value1);
-  *argument1 = value2;
-  if (value2 != 0) {
-    value3 = strlen((char *)value2);
-    *(int64_t *)(value2 + -8) = value3;
+  string = BSFixedString_QString(argument2);
+  allocateAndCopy = NiString_AllocateAndCopy(string);
+  *argument1 = allocateAndCopy;
+  if (allocateAndCopy != 0) {
+    value3 = strlen((char *)allocateAndCopy);
+    *(int64_t *)(allocateAndCopy + -8) = value3;
   }
   NiString_Concatenate((uint64_t)argument1, *argument3);
   return argument1;
@@ -2537,18 +2537,18 @@ void* NiString_AllocateAndCopy(const char* str)
 namespace ns_NiString_AllocateAndCopyHandle {
 uint64_t NiMalloc_uint64(uint64_t);
 
-uint64_t NiString_AllocateAndCopyHandle(uint64_t arg1)
+uint64_t NiString_AllocateAndCopyHandle(uint64_t kHandle)
 {
-    if (!(arg1 != 0)) {
+    if (!(kHandle != 0)) {
         return static_cast<uint64_t>(0);
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 - 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 - 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kHandle - 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kHandle - 0x8);
     const uint64_t callResult1 = NiMalloc_uint64(value1);
     *reinterpret_cast<uint64_t*>(callResult1) = value1;
     *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = 1;
     *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = value2;
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(callResult1 + 0x18), static_cast<size_t>(value2 + 0x1), reinterpret_cast<const void*>(arg1), static_cast<size_t>(value2 + 0x1)));
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(callResult1 + 0x18), static_cast<size_t>(value2 + 0x1), reinterpret_cast<const void*>(kHandle), static_cast<size_t>(value2 + 0x1)));
     return callResult1 + 0x18;
 }
 }   // namespace ns_NiString_AllocateAndCopyHandle

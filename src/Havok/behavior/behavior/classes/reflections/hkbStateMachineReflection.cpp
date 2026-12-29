@@ -373,14 +373,14 @@ namespace ns_hkbStateMachine_StateInfo_ctor_hkFinishLoadedObjectFlag {
 extern uint8_t hkbStateMachine_StateInfo_vftable[];
 extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
-uint64_t * hkbStateMachine_StateInfo_ctor(uint64_t *argument1)
+uint64_t * hkbStateMachine_StateInfo_ctor(uint64_t *self)
 {
-  *(uint32_t *)((int64_t)argument1 + 0x24) = 0x80000000;
-  argument1[3] = 0;
-  *(uint32_t *)(argument1 + 4) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(hkbStateMachine_StateInfo_vftable);
-  hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint64_t)(argument1 + 0xc));
-  return argument1;
+  *(uint32_t *)((int64_t)self + 0x24) = 0x80000000;
+  self[3] = 0;
+  *(uint32_t *)(self + 4) = 0;
+  *self = reinterpret_cast<uint64_t>(hkbStateMachine_StateInfo_vftable);
+  hkStringPtr_ctor_hkFinishLoadedObjectFlag((uint64_t)(self + 0xc));
+  return self;
 }
 }   // namespace ns_hkbStateMachine_StateInfo_ctor_hkFinishLoadedObjectFlag
 

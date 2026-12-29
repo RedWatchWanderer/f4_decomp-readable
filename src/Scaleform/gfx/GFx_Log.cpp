@@ -433,7 +433,7 @@ struct DispatchSource
 
 extern "C" CommandTarget* Scaleform_Log_GetGlobalLog(CommandTarget* current);
 
-void Scaleform_GFx_LogState_LogMessageVarg(DispatchSource* source, const uint32_t& value, void* arg3, void* arg4)
+void Scaleform_GFx_LogState_LogMessageVarg(DispatchSource* source, const uint32_t& value, void* fmt, void* argList)
 {
     CommandTarget* target = source->target;
     if (target == 0)
@@ -445,7 +445,7 @@ void Scaleform_GFx_LogState_LogMessageVarg(DispatchSource* source, const uint32_
     }
 
     uint32_t localValue = value;
-    target->unk08(&localValue, arg3, arg4);
+    target->unk08(&localValue, fmt, argList);
 }
 }   // namespace ns_Scaleform_GFx_LogState_LogMessageVarg
 

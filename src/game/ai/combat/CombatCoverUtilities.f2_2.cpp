@@ -26,6 +26,8 @@
 #include "shared/CombatPathingGoalPolicy.h"
 #include "shared/CombatPathingGoalPolicyFindCover.h"
 #include "BSScrapArray.h"
+#include "fields/CombatEnterCoverPathController.h"
+#include "fields/CombatPath.h"
 
 // @f4 0x141011200
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {
@@ -250,7 +252,7 @@ uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGS
 uint32_t CombatAnimation_Execute_Actor(int64_t a1, int32_t a2, uint32_t a3);
 void CombatCoverActorUtilities_ExitCoverLocation(int64_t);
 
-void CombatEnterCoverPathController_Fail(int64_t a1,int64_t a2)
+void CombatEnterCoverPathController_Fail(int64_t self,int64_t apPath)
 {
   uint32_t i2;
   uint32_t h10;
@@ -258,15 +260,15 @@ void CombatEnterCoverPathController_Fail(int64_t a1,int64_t a2)
   int64_t s18[2];
   float animValue;
 
-  h10 = *(uint32_t *)(a2 + 0x10);
+  h10 = ((fields::CombatPath *)apPath)->hActor_iBits;
   s18[0] = 0;
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint64_t)&h10, (uint64_t)s18);
   l3 = s18[0];
   if (s18[0] != 0) {
-    if (real_ff7fffff == *(float *)(a1 + 0x30)) {
+    if (real_ff7fffff == ((fields::CombatEnterCoverPathController *)self)->fEnterCoverDistance) {
       CombatCoverActorUtilities_ExitCoverLocation(l3);
     }
-    else if (real_ff7fffff == *(float *)(a1 + 0x38)) {
+    else if (real_ff7fffff == ((fields::CombatEnterCoverPathController *)self)->fCoverSprintDistanceMin) {
       animValue = 0.0f;
       CombatAnimation_Execute_Actor(l3, 0x18, *(uint32_t *)&animValue);
     }
@@ -1242,7 +1244,7 @@ struct NavSearchNode {
     void* CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(const NavSrc* src, float arg3);
 };
 
-void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(const NavSrc* src, float arg3) {
+void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(const NavSrc* src, float arStartNode) {
     NavSub* sub = this->p170;
     uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, const_cast<NavVec3*>(&src->pos), sub->fC0)) ? 1 : 0;
     uint8_t fl = ((uint8_t)hit) ? 4 : 0;
@@ -1275,7 +1277,7 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFi
             dist = 0.0f;
         }
     }
-    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arg3, dist);
+    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arStartNode, dist);
     if (!this->p120) this->p120 = res;
     return res;
 }
@@ -1322,7 +1324,7 @@ struct NavSearchNode {
     void* CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard(const NavSrc* src, float arg3);
 };
 
-void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard(const NavSrc* src, float arg3) {
+void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard(const NavSrc* src, float arStartNode) {
     NavSub* sub = this->p170;
     uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, const_cast<NavVec3*>(&src->pos), sub->fC0)) ? 1 : 0;
     uint8_t fl = ((uint8_t)hit) ? 4 : 0;
@@ -1355,7 +1357,7 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFi
             dist = 0.0f;
         }
     }
-    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arg3, dist);
+    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arStartNode, dist);
     if (!this->p120) this->p120 = res;
     return res;
 }

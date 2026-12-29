@@ -878,7 +878,7 @@ unsigned char GetTimesForClipFromEventOnActor_NiPointer_Actor(__int64, __int64, 
 __int64 BSFixedString_ctor_char(__int64, __int64);
 int BSFixedString_dtor(__int64);
 
-unsigned char GetTimeUntilImpactFrameSec(__int64 a0, __int64 a1, __int64 a2, unsigned char a3, unsigned char a4)
+unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, __int64 arVATSTarget, __int64 arHitFrameSec, unsigned char abSyncedAnim, unsigned char abAutomaticMelee)
 {
     unsigned char ret_p2;
     struct { __int64 q[1]; } lframe;
@@ -909,9 +909,9 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 a0, __int64 a1, __int64 a2, uns
       unsigned int t16;
       v1006 = (float)(real_7f7fffff);
       std::atomic_signal_fence(std::memory_order_seq_cst);
-      ((float*)a2)[0] = 3.402823466e+38f;
-      if ((unsigned char)(a3) != (bool)0) {
-          v1001 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
+      ((float*)arHitFrameSec)[0] = 3.402823466e+38f;
+      if ((unsigned char)(abSyncedAnim) != (bool)0) {
+          v1001 = (__int64)(*(__int64*)((char*)((__int64)(arVATSTarget))));
           v1009 = (unsigned int)((unsigned int)0);
           v1010 = (__int64)(((unsigned char)(&*(unsigned char*)((char*)(v1001) + 26))[0] == (unsigned char)65) ? v1001 : v1009);
           v_lh2 = (__int64)(v1010);
@@ -923,7 +923,7 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 a0, __int64 a1, __int64 a2, uns
               v1017 = (__int64)BSFixedString_ctor_char((__int64)(v1012), (__int64)(v1011));
               v1026 = (__int64)((__int64)&v_lh3);
               v1027 = (__int64)((__int64)&v_lh2);
-              GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)(v1027), (__int64)(v1017), (__int64)(a2), (__int64)(v1026));
+              GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)(v1027), (__int64)(v1017), (__int64)(arHitFrameSec), (__int64)(v1026));
               v1043 = (__int64)((__int64)&lframe);
               v1048 = (int)BSFixedString_dtor((__int64)(v1043));
               v1057 = (__int64)(v1010 + (__int64)32);
@@ -935,21 +935,21 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 a0, __int64 a1, __int64 a2, uns
                   v1060 = (__int64)(*(__int64*)((char*)(v1057)));
                   v1001 = (unsigned char)((vc0*)(v1057))->s1();
               }
-              if (v1006 != (float)((float*)a2)[0]) { ret_p2 = (unsigned char)1; {
+              if (v1006 != (float)((float*)arHitFrameSec)[0]) { ret_p2 = (unsigned char)1; {
                 return ret_p2;
               } }
           }
       }
-      if ((unsigned char)(a4) != (unsigned char)0) {
+      if ((unsigned char)(abAutomaticMelee) != (unsigned char)0) {
           v1073 = (float)(*(float*)fVATSCameraAutoMeleeHitTimeSec_uValue_str);
-          ((float*)a2)[0] = (float)(v1073);
+          ((float*)arHitFrameSec)[0] = (float)(v1073);
       } else {
           v1074 = (__int64)((__int64)&v_lh3);
           v1075 = (__int64)((__int64)FixedStrings_strHitFrame);
-          v1001 = (unsigned char)GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)(a0), (__int64)(v1075), (__int64)(a2), (__int64)(v1074));
+          v1001 = (unsigned char)GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)(arVATSAttacker), (__int64)(v1075), (__int64)(arHitFrameSec), (__int64)(v1074));
       }
     }
-    ret_p2 = (unsigned char)(v1006 != (float)((float*)a2)[0]);
+    ret_p2 = (unsigned char)(v1006 != (float)((float*)arHitFrameSec)[0]);
 
     return ret_p2;
 }

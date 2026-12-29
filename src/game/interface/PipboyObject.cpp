@@ -1664,12 +1664,12 @@ void PipboyObject::RecordRemovedMember(unsigned id)
 // @f4 0x140c31da0
 namespace ns_PipboyObject_lambda_80efccc5_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyObject_lambda_80efccc5_operator_call(char* arg0, char* arg1, char* arg2)
+uint32_t PipboyObject_lambda_80efccc5_operator_call(char* self, char* parameter0, char* apMember)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg2 + 0xC));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((apMember + 0xC));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg2);
-        (*reinterpret_cast<void (***)(char*)>(arg2))[1](arg2);
+        char* value2 = *reinterpret_cast<char**>(apMember);
+        (*reinterpret_cast<void (***)(char*)>(apMember))[1](apMember);
     }
     return 1;
 }
@@ -1678,12 +1678,12 @@ uint32_t PipboyObject_lambda_80efccc5_operator_call(char* arg0, char* arg1, char
 // @f4 0x140c31dd0
 namespace ns_PipboyObject_lambda_80efccc5_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyObject_lambda_80efccc5_helper_func_cdecl(char* arg0, char* arg1)
+uint32_t PipboyObject_lambda_80efccc5_helper_func_cdecl(char* parameter0, char* apMember)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg1 + 0xC));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((apMember + 0xC));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
-        (*reinterpret_cast<void (***)(char*)>(arg1))[1](arg1);
+        char* value2 = *reinterpret_cast<char**>(apMember);
+        (*reinterpret_cast<void (***)(char*)>(apMember))[1](apMember);
     }
     return 1;
 }

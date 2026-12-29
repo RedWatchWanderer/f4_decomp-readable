@@ -276,7 +276,7 @@ struct ObservedLayout1 {
     uint64_t field58;
 };
 
-uint64_t NiExtraDataController_SetTarget(ObservedLayout1* typed1, uint64_t arg2)
+uint64_t NiExtraDataController_SetTarget(ObservedLayout1* typed1, uint64_t pkTarget)
 {
     const uint64_t value181 = typed1->field58;
     if (!(value181 == 0)) {
@@ -287,7 +287,7 @@ uint64_t NiExtraDataController_SetTarget(ObservedLayout1* typed1, uint64_t arg2)
             reinterpret_cast<DispatchInterface_2f*>(value181)->Invoke();
         }
     }
-    const uint64_t callResult561 = NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), arg2);
+    const uint64_t callResult561 = NiTimeController_SetTarget(reinterpret_cast<uintptr_t>(typed1), pkTarget);
     const uint64_t value611 = typed1->field38;
     if (value611 == 0) {
         return callResult561;

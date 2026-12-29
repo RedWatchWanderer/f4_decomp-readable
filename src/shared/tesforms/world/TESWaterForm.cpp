@@ -483,11 +483,11 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     {
         apThis->pPlaceableAutoWater->vf0(1);
     }
-    Object6* value8 = apThis->pPlaceableLODWater;
+    Object6* pPlaceableLODWater2 = apThis->pPlaceableLODWater;
     apThis->pPlaceableAutoWater = 0;
-    if (value8 != 0)
+    if (pPlaceableLODWater2 != 0)
     {
-        value8->vf0(1);
+        pPlaceableLODWater2->vf0(1);
     }
     Object4* value10 = apThis->m1e0;
     apThis->pPlaceableLODWater = 0;
@@ -967,23 +967,23 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char SpellItem_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void TESWaterForm_InitSpellItem(uint64_t arg1, uint64_t arg2)
+void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apSpell);
     outputValue1 = value1;
     if (value1 == 0) {
         return;
     }
-    if (arg1 == 0) {
+    if (self == 0) {
         return;
     }
-    const uint64_t callResult1 = TESForm_GetFile(arg1, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+    const uint64_t callResult1 = TESForm_GetFile(self, (static_cast<uint32_t>(apSpell) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
     const uint32_t value5 = outputValue1;
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg2) = callResult4;
+    *reinterpret_cast<uint64_t*>(apSpell) = callResult4;
     return;
 }
 }   // namespace ns_TESWaterForm_InitSpellItem

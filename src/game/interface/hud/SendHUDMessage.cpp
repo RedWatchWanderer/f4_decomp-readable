@@ -496,10 +496,10 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent;
 
-extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* a1, void* a2)
+extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* arMarkerData, void* arXPChangeData)
 {
     uint8_t buf[0x40];
-    void* result = HUDNotificationEvent_ctor_MapMarkerData(buf, a1, a2);
+    void* result = HUDNotificationEvent_ctor_MapMarkerData(buf, arMarkerData, arXPChangeData);
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x3C) == 0) {
         void* global = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (global == nullptr) {
@@ -694,16 +694,16 @@ struct LocalS {
     uint32_t m_o190;
 };
 
-void HUDMenuUtils_CacheWorldToScreenMatrix(LocalS* a1) {
-    if (!a1) {
+void HUDMenuUtils_CacheWorldToScreenMatrix(LocalS* apCamera) {
+    if (!apCamera) {
         return;
     }
     HUDMenuUtils_slHUDCameraLock.Lock(0);
-    memcpy_s(HUDMenuUtils_CameraWorldToCam, 0x40, a1->m_o120, 0x40);
-    HUDMenuUtils_CameraPort = a1->m_o184;
-    HUDMenuUtils_CameraPort_m_right = a1->m_o188;
-    HUDMenuUtils_CameraPort_m_top = a1->m_o18c;
-    HUDMenuUtils_CameraPort_m_bottom = a1->m_o190;
+    memcpy_s(HUDMenuUtils_CameraWorldToCam, 0x40, apCamera->m_o120, 0x40);
+    HUDMenuUtils_CameraPort = apCamera->m_o184;
+    HUDMenuUtils_CameraPort_m_right = apCamera->m_o188;
+    HUDMenuUtils_CameraPort_m_top = apCamera->m_o18c;
+    HUDMenuUtils_CameraPort_m_bottom = apCamera->m_o190;
     HUDMenuUtils_bHaveCameraData = 1;
     HUDMenuUtils_slHUDCameraLock.Unlock();
 }
@@ -719,12 +719,12 @@ extern float real_3727c5ac;
 
 void NiCamera_WorldPtToScreenPt3_NiRect(void* arg1, void* arg2, void* arg3, float* arg4, float* arg5, float* arg6, float arg7);
 
-void HUDMenuUtils_WorldPtToScreenPt3(void* arg1, float* arg2)
+void HUDMenuUtils_WorldPtToScreenPt3(void* arWorldPt, float* arScreenPt)
 {
     if (HUDMenuUtils_bHaveCameraData)
     {
         HUDMenuUtils_slHUDCameraLock.Lock(nullptr);
-        NiCamera_WorldPtToScreenPt3_NiRect(&HUDMenuUtils_CameraWorldToCam, &HUDMenuUtils_CameraPort, arg1, arg2, arg2 + 1, arg2 + 2, real_3727c5ac);
+        NiCamera_WorldPtToScreenPt3_NiRect(&HUDMenuUtils_CameraWorldToCam, &HUDMenuUtils_CameraPort, arWorldPt, arScreenPt, arScreenPt + 1, arScreenPt + 2, real_3727c5ac);
         HUDMenuUtils_slHUDCameraLock.Unlock();
     }
 }

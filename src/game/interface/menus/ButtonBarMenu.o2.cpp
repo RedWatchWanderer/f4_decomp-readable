@@ -18,22 +18,22 @@ extern uint8_t BSTFunction_ButtonHintDataWithClone_vftable[];
 void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t *
-BSTFunction_ButtonHintDataWithClone_ctor(uint64_t *argument1,int64_t argument2,uint64_t *argument3,uint64_t argument4,
-             uint64_t argument5)
+BSTFunction_ButtonHintDataWithClone_ctor(uint64_t *self,int64_t arParentObject,uint64_t *apMemberFunc,uint64_t arFuncName,
+             uint64_t arFlashTarget)
 
 {
   int64_t value1;
 
-  value1 = argument2;
-  if (argument2 != 0) {
-    value1 = argument2 + 0x20;
+  value1 = arParentObject;
+  if (arParentObject != 0) {
+    value1 = arParentObject + 0x20;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(argument4),(uint64_t)(argument5));
-  *argument1 = (uint64_t)BSTFunction_ButtonHintDataWithClone_vftable;
-  argument1[4] = *argument3;
-  argument1[5] = argument3[1];
-  argument1[6] = argument2;
-  return argument1;
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  *self = (uint64_t)BSTFunction_ButtonHintDataWithClone_vftable;
+  self[4] = *apMemberFunc;
+  self[5] = apMemberFunc[1];
+  self[6] = arParentObject;
+  return self;
 }
 }   // namespace ns_BSTFunction_ButtonHintDataWithClone_ctor
 
@@ -335,9 +335,9 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void ButtonHintData_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_dtor_ButtonHintDataWithClone(char* arg0)
+void std_unique_ptr_dtor_ButtonHintDataWithClone(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
         ButtonHintData_dtor((value1 + 0x98));
         ButtonHintData_dtor(value1);
@@ -379,28 +379,28 @@ uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t BSTArray_dtor_BSGFxFunctionBase(uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
-void ButtonHintDataVector_dtor(uint64_t arg1)
+void ButtonHintDataVector_dtor(uint64_t self)
 {
-    BSTArray_Clear_ButtonHintDataWithClone((arg1 + 0x58), 1);
-    BSTArrayBase_dtor(arg1 + 0x68);
-    BSTArrayHeapAllocator_dtor(arg1 + 0x58);
-    const uint32_t value471 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
+    BSTArray_Clear_ButtonHintDataWithClone((self + 0x58), 1);
+    BSTArrayBase_dtor(self + 0x68);
+    BSTArrayHeapAllocator_dtor(self + 0x58);
+    const uint32_t value471 = *reinterpret_cast<const uint32_t*>(self + 0x40);
     if (!((static_cast<uint8_t>((value471 >> 6)) & 1) == 0)) {
-        const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value631, arg1 + 0x38, value591);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x38) = static_cast<uint64_t>(0);
+        const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value631, self + 0x38, value591);
+        *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x40) = 0;
-    BSTArray_dtor_BSGFxFunctionBase(arg1 + 0x20);
-    const uint32_t value921 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x40) = 0;
+    BSTArray_dtor_BSGFxFunctionBase(self + 0x20);
+    const uint32_t value921 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!((static_cast<uint8_t>((value921 >> 6)) & 1) == 0)) {
-        const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(arg1);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value1061, arg1, value1021);
-        *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
+        const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(self);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value1061, self, value1021);
+        *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
 }
 }   // namespace ns_ButtonHintDataVector_dtor
 
@@ -457,31 +457,31 @@ void BSFixedStringCS_operator_assign();
 void BSFixedString_operator_assign(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTOptional_SaveLoadMessageStringData_operator_assign(char* arg0, char* arg1)
+char* BSTOptional_SaveLoadMessageStringData_operator_assign(char* self, char* arRHS)
 {
-    if (arg1 != arg0) {
-        uint8_t value1 = *reinterpret_cast<uint8_t*>((arg1 + 0x10));
+    if (arRHS != self) {
+        uint8_t value1 = *reinterpret_cast<uint8_t*>((arRHS + 0x10));
         if (value1 != 0) {
-            uint8_t value5 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+            uint8_t value5 = *reinterpret_cast<uint8_t*>((self + 0x10));
             if (value5 != 0) {
                 BSFixedStringCS_operator_assign();
-                BSFixedString_operator_assign((arg0 + 0x8), (arg1 + 0x8));
-                return arg0;
+                BSFixedString_operator_assign((self + 0x8), (arRHS + 0x8));
+                return self;
             }
             BSFixedStringCS_ctor_2();
-            BSFixedString_ctor_2((arg0 + 0x8), (arg1 + 0x8));
-            *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 1;
-            return arg0;
+            BSFixedString_ctor_2((self + 0x8), (arRHS + 0x8));
+            *reinterpret_cast<uint8_t*>((self + 0x10)) = 1;
+            return self;
         }
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+        uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0x10));
         if (value2 != 0) {
-            BSFixedString_dtor((arg0 + 0x8));
-            BSFixedStringCS_dtor(arg0);
-            *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+            BSFixedString_dtor((self + 0x8));
+            BSFixedStringCS_dtor(self);
+            *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
         }
-        return arg0;
+        return self;
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_BSTOptional_SaveLoadMessageStringData_operator_assign
 
@@ -490,14 +490,14 @@ namespace ns_std_unique_ptr_operator_assign_ButtonHintDataVector {
 void std_unique_ptr_reset_ButtonHintDataVector(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* std_unique_ptr_operator_assign_ButtonHintDataVector(char* arg0, char* arg1)
+char* std_unique_ptr_operator_assign_ButtonHintDataVector(char* self, char* _Right)
 {
-    if (arg0 != arg1) {
-        char* value1 = *reinterpret_cast<char**>(arg1);
-        *reinterpret_cast<char**>(arg1) = 0;
-        std_unique_ptr_reset_ButtonHintDataVector(arg0, value1);
+    if (self != _Right) {
+        char* value1 = *reinterpret_cast<char**>(_Right);
+        *reinterpret_cast<char**>(_Right) = 0;
+        std_unique_ptr_reset_ButtonHintDataVector(self, value1);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_std_unique_ptr_operator_assign_ButtonHintDataVector
 
@@ -537,16 +537,16 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void ButtonHintData_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_default_delete_ButtonHintDataWithClone_operator_call(char* arg0, char* arg1)
+void std_default_delete_ButtonHintDataWithClone_operator_call(char* self, char* _Ptr)
 {
-    if (arg1 != 0) {
-        ButtonHintData_dtor((arg1 + 0x98));
-        ButtonHintData_dtor(arg1);
+    if (_Ptr != 0) {
+        ButtonHintData_dtor((_Ptr + 0x98));
+        ButtonHintData_dtor(_Ptr);
         int value3 = MemoryManager_Instance_uiinitFence;
         if (value3 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(arg1, false);
+        MemoryManager_Instance_cbuffer.Deallocate(_Ptr, false);
     }
 }
 }   // namespace ns_std_default_delete_ButtonHintDataWithClone_operator_call
@@ -936,17 +936,17 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_ButtonHintDataWithClone(int64_t *argument1,char argument2)
+void BSTArray_Clear_ButtonHintDataWithClone(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
   int64_t *value3;
 
-  value3 = (int64_t *)*argument1;
+  value3 = (int64_t *)*self;
   if (value3 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *value3;
         if (value1 != 0) {
@@ -961,10 +961,10 @@ void BSTArray_Clear_ButtonHintDataWithClone(int64_t *argument1,char argument2)
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -1877,9 +1877,9 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void ButtonHintData_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_Delete_ButtonHintDataWithClone(char* arg0)
+void std_unique_ptr_Delete_ButtonHintDataWithClone(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
         ButtonHintData_dtor((value1 + 0x98));
         ButtonHintData_dtor(value1);
@@ -1905,10 +1905,10 @@ struct std_unique_ptr_reset_ButtonHintDataVector_Struct
     void* unk00;
 };
 
-extern "C" void std_unique_ptr_reset_ButtonHintDataVector(std_unique_ptr_reset_ButtonHintDataVector_Struct* self, void* param_rdx)
+extern "C" void std_unique_ptr_reset_ButtonHintDataVector(std_unique_ptr_reset_ButtonHintDataVector_Struct* self, void* _Ptr)
 {
     void* rbx = self->unk00;
-    if (param_rdx == rbx) {
+    if (_Ptr == rbx) {
         return;
     }
     if (rbx != nullptr) {
@@ -1918,7 +1918,7 @@ extern "C" void std_unique_ptr_reset_ButtonHintDataVector(std_unique_ptr_reset_B
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
     }
-    self->unk00 = param_rdx;
+    self->unk00 = _Ptr;
 }
 }   // namespace ns_std_unique_ptr_reset_ButtonHintDataVector
 

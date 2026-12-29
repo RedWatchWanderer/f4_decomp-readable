@@ -20,6 +20,7 @@
 #include "shared/ScrapBuffer.h"
 #include "BSFixedString.h"
 #include "shared/TESDataHandler.h"
+#include "fields/BGSBodyPartData.h"
 
 // @f4 0x14055ef40
 namespace ns_BGSBodyPartData_lambda_3917b636_operator_call {
@@ -73,22 +74,22 @@ void TESModel_ctor(uint64_t);
 void BSFixedString_ctor(uint64_t);
 void memset_2(uint64_t, uint64_t, uint64_t);
 
-uint64_t * BGSBodyPartData_ctor(uint64_t *argument1)
+uint64_t * BGSBodyPartData_ctor(uint64_t *self)
 
 {
   TESForm_ctor();
-  TESModel_ctor((uint64_t)(argument1 + 4));
-  *argument1 = (uint64_t)BGSBodyPartData_vftable_TESForm;
-  argument1[4] = (uint64_t)BGSBodyPartData_vftable_TESModel;
-  argument1[10] = (uint64_t)BGSBodyPartData_vftable_BGSPreloadable;
-  BSFixedString_ctor((uint64_t)(argument1 + 0x25));
-  BSFixedString_ctor((uint64_t)(argument1 + 0x26));
-  BSFixedString_ctor((uint64_t)(argument1 + 0x27));
-  BSFixedString_ctor((uint64_t)(argument1 + 0x28));
-  BSFixedString_ctor((uint64_t)(argument1 + 0x29));
-  *(uint8_t *)((int64_t)argument1 + 0x1a) = 0x60;
-  memset_2((uint64_t)(argument1 + 0xb),(uint64_t)(0),(uint64_t)(0xd0));
-  return argument1;
+  TESModel_ctor((uint64_t)(self + 4));
+  *self = (uint64_t)BGSBodyPartData_vftable_TESForm;
+  self[4] = (uint64_t)BGSBodyPartData_vftable_TESModel;
+  self[10] = (uint64_t)BGSBodyPartData_vftable_BGSPreloadable;
+  BSFixedString_ctor((uint64_t)(self + 0x25));
+  BSFixedString_ctor((uint64_t)(self + 0x26));
+  BSFixedString_ctor((uint64_t)(self + 0x27));
+  BSFixedString_ctor((uint64_t)(self + 0x28));
+  BSFixedString_ctor((uint64_t)(self + 0x29));
+  ((fields::BGSBodyPartData *)self)->cFormType = 0x60;
+  memset_2((uint64_t)(self + 0xb),(uint64_t)(0),(uint64_t)(0xd0));
+  return self;
 }
 }   // namespace ns_BGSBodyPartData_ctor
 
@@ -452,25 +453,25 @@ namespace ns_BGSBodyPartData_InitItemImpl {
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t BGSBodyPart_InitItem(uint64_t, uint64_t);
 
-void BGSBodyPartData_InitItemImpl(uint64_t arg1)
+void BGSBodyPartData_InitItemImpl(uint64_t self)
 {
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if ((static_cast<uint8_t>((value61 >> 3)) & 1) != 0) {
         return;
     } else {
-        uint64_t loopValue1 = arg1 + 0x58;
+        uint64_t loopValue1 = self + 0x58;
         uint64_t loopValue2 = static_cast<uint64_t>(0x1a);
         for (;;) {
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1);
             if (!(value381 == 0)) {
-                BGSBodyPart_InitItem(value381, arg1);
+                BGSBodyPart_InitItem(value381, self);
             }
             loopValue1 = (loopValue1 + 8);
             loopValue2 = (loopValue2 - 1);
             if (loopValue2 != 0) {
                 continue;
             } else {
-                TESForm_SetInitialized(arg1, 1);
+                TESForm_SetInitialized(self, 1);
                 return;
             }
         }
@@ -515,10 +516,10 @@ void Owner::BGSBodyPartData_ClearParts()
 
 // @f4 0x14055f600
 namespace ns_BGSBodyPartData_GetBodyPart_BGSBodyPartDefs {
-uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t arg1, uint64_t arg2)
+uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t self, uint64_t aType)
 {
-    if (!(static_cast<uint32_t>(arg2) > 0x19)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 8) + 0x58);
+    if (!(static_cast<uint32_t>(aType) > 0x19)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aType)))) * 8) + 0x58);
         return value1;
     }
     return static_cast<uint64_t>(0);
@@ -683,9 +684,9 @@ void BGSBodyPartData_AddBodyPart(FormDataRegistry* registry, FormData* data)
 namespace ns_BGSBodyPartData_TestHavokLayer {
 uint64_t BGSBodyPart_TestHavokLayer(uint64_t);
 
-void BGSBodyPartData_TestHavokLayer(uint64_t arg1)
+void BGSBodyPartData_TestHavokLayer(uint64_t self)
 {
-    uint64_t loopValue1 = arg1 + 0x58;
+    uint64_t loopValue1 = self + 0x58;
     uint64_t loopValue2 = static_cast<uint64_t>(0x1a);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);

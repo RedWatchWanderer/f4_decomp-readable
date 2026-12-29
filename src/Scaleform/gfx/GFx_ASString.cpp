@@ -647,12 +647,11 @@ __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(__int64 obj, __int64 obj
             goto again;
             done:
             result = value2;
-            goto done3;
+            return result;
         }
     }
     done2:
     result = ptr3 | -1;
-    done3:
     return result;
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_ASStringKey
@@ -1708,11 +1707,11 @@ extern uint64_t Scaleform_GFx_ASStringManager_CreateConstStringNode(uint64_t, ui
 
 int64_t * Scaleform_GFx_ASStringManager_CreateConstString(uint64_t argument1,int64_t *argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5)
 {
-  int64_t value1;
+  int64_t createConstStringNode;
 
-  value1 = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint64_t)(argument1), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5));
-  *argument2 = value1;
-  *(int *)(value1 + 0x18) = *(int *)(value1 + 0x18) + 1;
+  createConstStringNode = Scaleform_GFx_ASStringManager_CreateConstStringNode((uint64_t)(argument1), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5));
+  *argument2 = createConstStringNode;
+  *(int *)(createConstStringNode + 0x18) = *(int *)(createConstStringNode + 0x18) + 1;
   return argument2;
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_CreateConstString_uint64
@@ -3146,22 +3145,22 @@ unsigned long ASConstString::GetFirstCharAt(uint64_t index, const char** offset)
 namespace ns_Scaleform_GFx_ASConstString_GetLength {
 extern uint64_t Scaleform_UTF8Util_GetLength(uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_ASConstString_GetLength(int64_t *argument1)
+uint64_t Scaleform_GFx_ASConstString_GetLength(int64_t *self)
 {
   uint32_t value1;
   uint64_t *value2;
-  uint64_t value3;
+  uint64_t length;
 
-  value2 = (uint64_t *)*argument1;
+  value2 = (uint64_t *)*self;
   value1 = *(uint32_t *)(value2 + 4);
   if ((*(uint32_t *)((int64_t)value2 + 0x1c) & 0x8000000) != 0) {
     return (uint64_t)value1;
   }
-  value3 = Scaleform_UTF8Util_GetLength((uint64_t)(*value2), (uint64_t)((uint64_t)value1));
-  if ((uint32_t)value3 == value1) {
-    *(uint32_t *)(*argument1 + 0x1c) = *(uint32_t *)(*argument1 + 0x1c) | 0x8000000;
+  length = Scaleform_UTF8Util_GetLength((uint64_t)(*value2), (uint64_t)((uint64_t)value1));
+  if ((uint32_t)length == value1) {
+    *(uint32_t *)(*self + 0x1c) = *(uint32_t *)(*self + 0x1c) | 0x8000000;
   }
-  return value3;
+  return length;
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_GetLength
 

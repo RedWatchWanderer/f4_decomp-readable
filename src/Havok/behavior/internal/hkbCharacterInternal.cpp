@@ -200,13 +200,13 @@ extern uint64_t hkbLuaBase_getFileInfoFromFunction(uint64_t, uint64_t, uint64_t)
 
 uint64_t hkbCharacter_getFilenameFromFunction(int64_t argument1,uint64_t argument2,uint64_t *argument3)
 {
-  int value1;
+  int fileInfoFromFunction;
   uint8_t buffer18 [16];
 
   if (*(int64_t *)(argument1 + 0xc0) != 0) {
     hkStringPtr_ctor((uint64_t)(buffer18));
-    value1 = (int)hkbLuaBase_getFileInfoFromFunction((uint64_t)(*(uint64_t *)(argument1 + 0xc0)), (uint64_t)(*argument3 & 0xfffffffffffffffe), (uint64_t)(buffer18));
-    if (value1 != 0) {
+    fileInfoFromFunction = (int)hkbLuaBase_getFileInfoFromFunction((uint64_t)(*(uint64_t *)(argument1 + 0xc0)), (uint64_t)(*argument3 & 0xfffffffffffffffe), (uint64_t)(buffer18));
+    if (fileInfoFromFunction != 0) {
       hkStringPtr_ctor_2((uint64_t)(argument2), (uint64_t)(buffer18));
       hkStringPtr_dtor((uint64_t)(buffer18));
       return argument2;
@@ -455,10 +455,10 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 uint64_t hkStringMap_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t value1;
+  uint64_t findKey;
 
-  value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1));
+  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
 }   // namespace ns_hkStringMap_hasKey

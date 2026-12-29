@@ -379,9 +379,9 @@ virtual void unknown800();
     uint64_t unk0b0;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    uint64_t pLoadedData;
-    uint64_t pInventoryList;
-    uint64_t spExtraList_pPtr;
+    uint64_t unk0f0;
+    uint64_t unk0f8;
+    uint64_t unk100;
     uint64_t unk108;
 };
 
@@ -465,7 +465,7 @@ public:
     AIProcess* pCurrentProcess;
     ActorMover* pActorMover;
     BGSKeyword* pSpeakingAnimArchType;
-    uint64_t spMovementController_pPtr;
+    uint64_t unk318;
     TESPackage* pInitialPackage;
     CombatController* pCombatController;
 };
@@ -571,14 +571,14 @@ virtual bool unknown258(TESObjectREFR* apReference, Actor* apActor, bool abArg, 
     bool GetOncePerDay();
     bool GetIsCreated();
 
-    uint64_t SourceFiles_pArray;
+    uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
     uint16_t unk020;
     uint8_t unknown022;
     uint8_t unknown023;
     signed char unknown024;
-    uint8_t PackData_cInterruptOverrideType;
+    uint8_t unk025;
     uint16_t unk026;
     uint64_t unk028;
     uint64_t unk030;

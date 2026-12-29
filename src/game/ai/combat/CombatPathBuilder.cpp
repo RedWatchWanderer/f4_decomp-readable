@@ -2138,15 +2138,15 @@ void CombatPathBuilder::RetryPathSearch(unsigned int auiStage)
 namespace ns_CombatPathBuilder_GetTargetRadius {
 extern float real_41200000;
 
-float CombatPathBuilder_GetTargetRadius(uint64_t arg1)
+float CombatPathBuilder_GetTargetRadius(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xad);
     if (!(value2 == 0)) {
         const float value3 = real_41200000;
         return value3;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const float value4 = *reinterpret_cast<const float*>(value3 + 0x8c);
     return value4;
 }
@@ -2184,18 +2184,18 @@ float CombatPathBuilder_GetTargetHeight(const ValueQuery* query)
 
 // @f4 0x1411e5140
 namespace ns_CombatPathBuilder_AdvanceStage {
-uint32_t CombatPathBuilder_AdvanceStage(uint64_t arg1)
+uint32_t CombatPathBuilder_AdvanceStage(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x48);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x48);
     if (!(value1 <= 1)) {
         if (!(value1 != 2)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x48) = 0;
+            *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
             return value1;
         }
         return value1;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x4c) + 1);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x48) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x4c) = (*reinterpret_cast<const uint32_t*>(self + 0x4c) + 1);
+    *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
     return value1;
 }
 }   // namespace ns_CombatPathBuilder_AdvanceStage
@@ -3678,11 +3678,11 @@ void CombatNavmeshSearch::AddNeighbour::CombatPathBuilder_lambda_4ec4e170_operat
 namespace ns_CombatPathBuilder_lambda_d0701c5c_operator_call {
 uint64_t SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(uint64_t);
 
-uint32_t CombatPathBuilder_lambda_d0701c5c_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t CombatPathBuilder_lambda_d0701c5c_operator_call(uint64_t self, uint64_t it, uint64_t abRemove)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult1 = SortedFind_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(value1);
-    *reinterpret_cast<uint8_t*>(arg3) = static_cast<uint8_t>(static_cast<uint32_t>(callResult1) == 0xffffffffu);
+    *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(static_cast<uint32_t>(callResult1) == 0xffffffffu);
     return 1;
 }
 }   // namespace ns_CombatPathBuilder_lambda_d0701c5c_operator_call
@@ -4632,10 +4632,10 @@ struct Cls {
     void* unk10;
 };
 
-extern "C" void BSTBTreePolicy_ClearEachImpl_BSNavmeshInfo(Cls* self, void* a2, uint8_t a3)
+extern "C" void BSTBTreePolicy_ClearEachImpl_BSNavmeshInfo(Cls* self, void* arFunctor, uint8_t abFreeMemory)
 {
-    BSTBTreePolicy_ClearNode_BSNavmeshInfo(self, &self->unk08, a2, a3);
-    if (a3 != 0) {
+    BSTBTreePolicy_ClearNode_BSNavmeshInfo(self, &self->unk08, arFunctor, abFreeMemory);
+    if (abFreeMemory != 0) {
         void* node = self->unk10;
         if (node != nullptr) {
             do {
@@ -7490,7 +7490,7 @@ namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilde
 void BSPathingNode_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(int64_t argument1,char argument2)
+void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(int64_t self,char abFreeMemory)
 
 {
 
@@ -7498,13 +7498,13 @@ void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(int64_
 
   uint64_t value2;
 
-  value1 = *(int64_t *)(argument1 + 8);
+  value1 = *(int64_t *)(self + 8);
 
   if (value1 != 0) {
 
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
 
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
 
       do {
 
@@ -7518,13 +7518,13 @@ void BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_CombatPathBuilder(int64_
 
     }
 
-    if (argument2 != '\0') {
+    if (abFreeMemory != '\0') {
 
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
 
     }
 
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
 
   }
 
@@ -8477,14 +8477,14 @@ void BSTArray_MoveItems_BSNavmesh(ScrapArrayParts* array, uint32_t destIndex, ui
 namespace ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage {
 uint64_t CombatEventSource_NotifyInternal_CombatPathTeleportEvent(uint64_t, uint64_t);
 
-void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t arg1, uint64_t arg2)
+void CombatPathMovementMessageEvent_CombatPathTeleportEvent_ProcessMessage(uint64_t self, uint64_t apActor)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x328);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apActor + 0x328);
     if (value1 == 0) {
         return;
     }
-    outputValue1 = arg2;
+    outputValue1 = apActor;
     CombatEventSource_NotifyInternal_CombatPathTeleportEvent(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return;
 }

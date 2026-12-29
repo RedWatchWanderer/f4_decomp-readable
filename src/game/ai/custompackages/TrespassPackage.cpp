@@ -15,6 +15,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "fields/TrespassPackage.h"
 
 // @f4 0x140f5bb50
 namespace ns_TrespassPackage_lambda_3917b636_operator_call {
@@ -132,33 +133,33 @@ void PackageTarget_dtor(uint64_t);
 void PackageLocation_dtor(uint64_t);
 
 uint64_t *
-TrespassPackage_ctor_Actor(uint64_t *argument1,uint64_t argument2,uint64_t argument3,uint32_t argument4)
+TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,uint32_t aiwarninglevel)
 
 {
   uint8_t value1 [24];
   uint8_t value2 [40];
 
   TESPackage_ctor();
-  argument1[0x19] = 0;
-  *argument1 = (uint64_t)TrespassPackage_vftable;
-  argument1[0x1a] = argument3;
-  TESPackage_SetPackType((uint64_t)(argument1),(uint64_t)(0x17));
-  *(uint32_t *)(argument1 + 4) = *(uint32_t *)(argument1 + 4) | 6;
+  self[0x19] = 0;
+  *self = (uint64_t)TrespassPackage_vftable;
+  self[0x1a] = apOwner;
+  TESPackage_SetPackType((uint64_t)(self),(uint64_t)(0x17));
+  *(uint32_t *)(self + 4) = *(uint32_t *)(self + 4) | 6;
   PackageLocation_ctor((uint64_t)(value2));
-  PackageLocation_SetLocReference((uint64_t)(value2),(uint64_t)(argument2));
-  TESPackage_SetPackageLocation((uint64_t)(argument1),(uint64_t)(value2));
+  PackageLocation_SetLocReference((uint64_t)(value2),(uint64_t)(apCriminal));
+  TESPackage_SetPackageLocation((uint64_t)(self),(uint64_t)(value2));
   PackageTarget_ctor((uint64_t)(value1));
-  TESPackage_SetPackageTarget((uint64_t)(argument1),(uint64_t)(value1));
-  *(uint32_t *)(argument1 + 0x18) = 0x12;
-  PackageTarget_SetTargType((uint64_t)(argument1[8]),(uint64_t)(0));
-  PackageTarget_SetTargReference((uint64_t)(argument1[8]),(uint64_t)(argument2));
-  PackageTarget_SetTargValue((uint64_t)(argument1[8]),(uint32_t)(400));
-  *(uint32_t *)(argument1 + 0x1b) = 0xffffffff;
-  *(uint32_t *)((int64_t)argument1 + 0xdc) = argument4;
-  *(uint32_t *)(argument1 + 0x1c) = 0;
+  TESPackage_SetPackageTarget((uint64_t)(self),(uint64_t)(value1));
+  *(uint32_t *)(self + 0x18) = 0x12;
+  PackageTarget_SetTargType((uint64_t)(self[8]),(uint64_t)(0));
+  PackageTarget_SetTargReference((uint64_t)(self[8]),(uint64_t)(apCriminal));
+  PackageTarget_SetTargValue((uint64_t)(self[8]),(uint32_t)(400));
+  *(uint32_t *)(self + 0x1b) = 0xffffffff;
+  *(uint32_t *)&((fields::TrespassPackage *)self)->iwarninglevel = aiwarninglevel;
+  *(uint32_t *)(self + 0x1c) = 0;
   PackageTarget_dtor((uint64_t)(value1));
   PackageLocation_dtor((uint64_t)(value2));
-  return argument1;
+  return self;
 }
 }   // namespace ns_TrespassPackage_ctor_Actor
 
@@ -278,36 +279,36 @@ extern "C" void TrespassPackage_SaveGame(Src* src, Dst* dst)
     *reinterpret_cast<float*>(dst->data + dst->size) = f;
     dst->size = idx;
 
-    uint32_t v1 = src->u_cc;
+    uint32_t u_cc2 = src->u_cc;
     idx += 4;
     if (idx > dst->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v1;
+    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u_cc2;
     dst->size = idx;
 
-    uint32_t v2 = src->u_d8;
+    uint32_t u_d82 = src->u_d8;
     idx += 4;
     if (idx > dst->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v2;
+    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u_d82;
     dst->size = idx;
 
-    uint32_t v3 = src->u_dc;
+    uint32_t u_dc2 = src->u_dc;
     idx += 4;
     if (idx > dst->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v3;
+    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u_dc2;
     dst->size = idx;
 
-    uint32_t v4 = src->u_e0;
+    uint32_t u_e02 = src->u_e0;
     idx += 4;
     if (idx > dst->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v4;
+    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u_e02;
     dst->size = idx;
 
     BGSSaveGameBuffer_SaveFormID_TESForm(dst, src->p_d0, 0);

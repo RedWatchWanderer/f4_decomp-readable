@@ -516,12 +516,12 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_Mov
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2);
-    *reinterpret_cast<uint8_t*>((arg1 + 8) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
-    BSFixedString_ctor_2((arg1 + 8), arg3);
-    return arg1;
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(aKey);
+    *reinterpret_cast<uint8_t*>((self + 8) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
+    BSFixedString_ctor_2((self + 8), aValue);
+    return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor
 

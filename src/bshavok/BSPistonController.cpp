@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiAVObject.h"
+#include "fields/BSPistonController.h"
 
 // @f4 0x141dce330
 namespace ns_BSPistonController_CreateClone {
@@ -289,7 +290,7 @@ namespace ns_BSPistonController_QEnabled {
 
 unsigned char BSPistonController_QEnabled(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x30);
+    return *(unsigned char *)&((fields::BSPistonController *)self)->bEnabled;
 }
 }   // namespace ns_BSPistonController_QEnabled
 
@@ -299,7 +300,7 @@ namespace ns_BSPistonController_QPistonLength {
 
 float BSPistonController_QPistonLength(void* self, void* a2)
 {
-    return *(float*)((char*)self + 0x2c);
+    return ((fields::BSPistonController *)self)->fPistonLength;
 }
 }   // namespace ns_BSPistonController_QPistonLength
 
@@ -309,7 +310,7 @@ namespace ns_BSPistonController_QShaftLength {
 
 float BSPistonController_QShaftLength(void* self, void* a2)
 {
-    return *(float*)((char*)self + 0x28);
+    return ((fields::BSPistonController *)self)->fShaftLength;
 }
 }   // namespace ns_BSPistonController_QShaftLength
 

@@ -112,9 +112,9 @@ extern "C" Result* ProcessObjectsCheck_ctor(Result* self)
 // @f4 0x140d698c0
 namespace ns_ProcessObjectsCheck_dtor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ProcessObjectsCheck_dtor(char* arg0)
+void ProcessObjectsCheck_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
         (*reinterpret_cast<void (***)(char*, uint32_t)>((value1 + 0x8)))[0]((value1 + 0x8), 1);
@@ -184,10 +184,10 @@ bool ProcessObjectsCheck::CheckFinished() {
 // @f4 0x140d69920
 namespace ns_ProcessObjectsCheck_Run {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ProcessObjectsCheck_Run(char* arg0)
+void ProcessObjectsCheck_Run(char* self)
 {
-    *reinterpret_cast<uint8_t*>((arg0 + 0x8)) = 0x1;
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    *reinterpret_cast<uint8_t*>((self + 0x8)) = 0x1;
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
     (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
 }
@@ -1601,19 +1601,19 @@ extern char ProcessObjectsLocal_vftable_TextureUpdateStage[];
 extern char ProcessObjectsLocal_vftable_BSShaderProperty[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ProcessObjectsLocal_ctor(char* arg0, char* arg1, uint8_t arg2, uint8_t arg3)
+char* ProcessObjectsLocal_ctor(char* self, char* apRoot, uint8_t aUndo, uint8_t aWait)
 {
-    *reinterpret_cast<char**>((arg0 + 0x24)) = reinterpret_cast<char*>(0x1000000);
-    *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x18)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x20)) = 0;
-    *reinterpret_cast<char**>(((arg0 + 0x38) - 0x38)) = ProcessObjectsLocal_vftable_TextureUpdateStage;
-    *reinterpret_cast<char**>(((arg0 + 0x38) - 0x30)) = ProcessObjectsLocal_vftable_BSShaderProperty;
-    BSTextureStreamer_TextureModifyBatch_ctor((arg0 + 0x38));
-    *reinterpret_cast<uint8_t*>((arg0 + 0x50)) = arg2;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x51)) = arg3;
-    *reinterpret_cast<char**>((arg0 + 0x30)) = arg1;
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x24)) = reinterpret_cast<char*>(0x1000000);
+    *reinterpret_cast<char**>((self + 0x10)) = 0;
+    *reinterpret_cast<char**>((self + 0x18)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x20)) = 0;
+    *reinterpret_cast<char**>(((self + 0x38) - 0x38)) = ProcessObjectsLocal_vftable_TextureUpdateStage;
+    *reinterpret_cast<char**>(((self + 0x38) - 0x30)) = ProcessObjectsLocal_vftable_BSShaderProperty;
+    BSTextureStreamer_TextureModifyBatch_ctor((self + 0x38));
+    *reinterpret_cast<uint8_t*>((self + 0x50)) = aUndo;
+    *reinterpret_cast<uint8_t*>((self + 0x51)) = aWait;
+    *reinterpret_cast<char**>((self + 0x30)) = apRoot;
+    return self;
 }
 }   // namespace ns_ProcessObjectsLocal_ctor
 
@@ -1635,8 +1635,8 @@ void BSTEventSource_BSResource_CacheEvent_UnregisterSink(unsigned __int64, Objec
 void ArchiveCacheEvent_dtor(Object* apThis)
 {
 	apThis->pVtable = ArchiveCacheEvent_vftable;
-	unsigned __int64 r0 = BSResource_QCacheEventSource();
-	BSTEventSource_BSResource_CacheEvent_UnregisterSink(r0, apThis);
+	unsigned __int64 cacheEventSource = BSResource_QCacheEventSource();
+	BSTEventSource_BSResource_CacheEvent_UnregisterSink(cacheEventSource, apThis);
 	BSTSingletonSDMBase_pinstanceS_ArchiveCacheEvent = 0;
 	apThis->pVtable = BSTEventSink_BSResource_CacheEvent_vftable;
 }
@@ -1649,11 +1649,11 @@ extern char BSShaderProperty_ForEachVisitor_vftable[];
 extern char ProcessObjects_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ProcessObjectsLocal_dtor(char* arg0)
+void ProcessObjectsLocal_dtor(char* self)
 {
-    BSTextureStreamer_TextureModifyBatch_dtor((arg0 + 0x38));
-    *reinterpret_cast<char**>(arg0) = ProcessObjects_vftable;
-    *reinterpret_cast<char**>((arg0 + 0x8)) = BSShaderProperty_ForEachVisitor_vftable;
+    BSTextureStreamer_TextureModifyBatch_dtor((self + 0x38));
+    *reinterpret_cast<char**>(self) = ProcessObjects_vftable;
+    *reinterpret_cast<char**>((self + 0x8)) = BSShaderProperty_ForEachVisitor_vftable;
 }
 }   // namespace ns_ProcessObjectsLocal_dtor
 
@@ -3069,7 +3069,7 @@ uint64_t ProcessObjects_UpdateRec(uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSShaderManager_St;
 
-uint64_t ProcessObjects2_Run(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t ProcessObjects2_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = BSShaderManager_St;
     if (!(value1 == 0)) {
@@ -3077,7 +3077,7 @@ uint64_t ProcessObjects2_Run(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64
         if (!(value2 <= 8)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x40);
-            return ProcessObjects_UpdateRec(arg1, value4, arg3, arg4);
+            return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }
         return static_cast<uint64_t>(0);
     }
@@ -3091,7 +3091,7 @@ uint64_t ProcessObjects_UpdateRec(uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t BSShaderManager_St;
 
-uint64_t ProcessObjects3_Run(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t ProcessObjects3_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = BSShaderManager_St;
     if (!(value1 == 0)) {
@@ -3099,7 +3099,7 @@ uint64_t ProcessObjects3_Run(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64
         if (!(value2 <= 9)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x48);
-            return ProcessObjects_UpdateRec(arg1, value4, arg3, arg4);
+            return ProcessObjects_UpdateRec(self, value4, arg3, arg4);
         }
         return static_cast<uint64_t>(0);
     }

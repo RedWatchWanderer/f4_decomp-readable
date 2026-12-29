@@ -4545,40 +4545,40 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 
 // @f4 0x141f346f0
 namespace ns_hkArray_swap_uint {
-void hkArray_swap_uint(uint64_t *argument1,uint64_t *argument2)
+void hkArray_swap_uint(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_swap_uint
 
 // @f4 0x141f34720
 namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap {
-void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_swap

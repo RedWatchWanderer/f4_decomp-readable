@@ -2452,14 +2452,14 @@ public:
     BSFixedString& operator=(const char* rhs);
 };
 
-void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(void* a1, BSFixedString* a2)
+void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(void* self, BSFixedString* arsError)
 {
     char serror[1024];
     char serrorWithStack[1024];
 
-    FormatTextBuffer(serror, 0x400, str_Array_size_of_d_is_too_large_must_be_u_o, *(int*)((char*)a1 + 8), 128);
-    BSScript_FormatError_Stack(*(void**)((char*)*(void**)a1 + 16), serror, 2, serrorWithStack, 0x400);
-    *a2 = serrorWithStack;
+    FormatTextBuffer(serror, 0x400, str_Array_size_of_d_is_too_large_must_be_u_o, *(int*)((char*)self + 8), 128);
+    BSScript_FormatError_Stack(*(void**)((char*)*(void**)self + 16), serror, 2, serrorWithStack, 0x400);
+    *arsError = serrorWithStack;
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_38168a79_operator_call
 
@@ -2993,7 +2993,7 @@ bool CompareBSScriptVariables(const BSScriptVariable* arVar, BSScriptVariable* a
         _InterlockedIncrement(&pPtr->uiRefCount);
     }
     if (pPtr == nullptr)
-        goto notFound;
+        return false;
 
     pPtr->StructLock.Lock();
 
@@ -3023,7 +3023,6 @@ bool CompareBSScriptVariables(const BSScriptVariable* arVar, BSScriptVariable* a
     }
     return equal;
 
-notFound:
     return false;
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_14bc8f35_operator_call
@@ -3610,22 +3609,22 @@ void BSScriptInternalCodeTasklet_lambda_d2f89bfd_operator_call(void* closure, vo
     Struct* value6 = result->ptr;
     if (result->ptr != 0)
     {
-        Struct* value2 = result->ptr;
+        Struct* ptr2 = result->ptr;
         _InterlockedIncrement(&result->ptr->refCount);
-        if (value2 != 0)
+        if (ptr2 != 0)
         {
-            value2->lock.Unlock();
-            if (_InterlockedDecrement(&value2->refCount) == 0)
+            ptr2->lock.Unlock();
+            if (_InterlockedDecrement(&ptr2->refCount) == 0)
             {
-                BSScript_Struct_dtor(value2);
+                BSScript_Struct_dtor(ptr2);
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr2, 0);
             }
         }
-        value6 = value2;
+        value6 = ptr2;
     }
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_d2f89bfd_operator_call
@@ -3850,10 +3849,10 @@ uint64_t BSFixedString_QString(uint64_t);
 void BSScript_FormatError_Stack(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 void BSScript_TypeAsString(uint64_t, uint64_t);
 
-void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(int64_t *arg1, uint64_t arg2)
+void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(int64_t *self, uint64_t arsError)
 {
-    uint64_t value1;
-    uint64_t value2;
+    uint64_t string;
+    uint64_t string2;
     uint8_t value3 [8];
     uint8_t value4 [8];
     uint8_t value5 [1024];
@@ -3861,13 +3860,13 @@ void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(int64_t *arg1, ui
 
     BSFixedString_ctor((uint64_t)(value4));
     BSFixedString_ctor((uint64_t)(value3));
-    BSScript_TypeAsString((uint64_t)(arg1 + 1), (uint64_t)(value4));
-    BSScript_TypeAsString((uint64_t)(arg1 + 3), (uint64_t)(value3));
-    value1 = BSFixedString_QString((uint64_t)(value3));
-    value2 = BSFixedString_QString((uint64_t)(value4));
-    BSsprintf_char_uint64((uint64_t)(value5), (uint64_t)(0x400), (uint64_t)(str_Cannot_cast_from_s_to_s), (uint64_t)(value2), (uint64_t)(value1));
-    BSScript_FormatError_Stack((uint64_t)(*(uint64_t *)(*arg1 + 0x10)), (uint64_t)(value5), (uint64_t)(2), (uint64_t)(value6), (uint32_t)(0x400));
-    BSFixedString_operator_shl((uint64_t)(arg2), (uint64_t)(value6));
+    BSScript_TypeAsString((uint64_t)(self + 1), (uint64_t)(value4));
+    BSScript_TypeAsString((uint64_t)(self + 3), (uint64_t)(value3));
+    string = BSFixedString_QString((uint64_t)(value3));
+    string2 = BSFixedString_QString((uint64_t)(value4));
+    BSsprintf_char_uint64((uint64_t)(value5), (uint64_t)(0x400), (uint64_t)(str_Cannot_cast_from_s_to_s), (uint64_t)(string2), (uint64_t)(string));
+    BSScript_FormatError_Stack((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value5), (uint64_t)(2), (uint64_t)(value6), (uint32_t)(0x400));
+    BSFixedString_operator_shl((uint64_t)(arsError), (uint64_t)(value6));
     BSFixedString_dtor((uint64_t)(value3));
     BSFixedString_dtor((uint64_t)(value4));
     return;
@@ -6139,11 +6138,11 @@ void ThreadScrapFunction_16114c1d_ResetAlloc(ScriptArrayCallbackFunction* functi
 namespace ns_BSAutoLock_BSScript_Struct_BSAutoLockDefaultPolicy_ctor {
 uint64_t BSSpinLock_Lock(uint64_t, uint32_t);
 
-uint64_t BSAutoLock_BSScript_Struct_BSAutoLockDefaultPolicy_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t BSAutoLock_BSScript_Struct_BSAutoLockDefaultPolicy_ctor(uint64_t self, uint64_t arLock)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    BSSpinLock_Lock(arg2 + 0x4, 0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = arLock;
+    BSSpinLock_Lock(arLock + 0x4, 0);
+    return self;
 }
 }   // namespace ns_BSAutoLock_BSScript_Struct_BSAutoLockDefaultPolicy_ctor
 

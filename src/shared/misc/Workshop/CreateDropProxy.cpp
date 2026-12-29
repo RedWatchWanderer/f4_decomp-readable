@@ -77,8 +77,8 @@ public:
 class hknpShape : public hkReferencedObject
 {
 public:
-    virtual void getType() const;
-    virtual void calcSize() const;
+    virtual void vf20() const;
+    virtual void vf28() const;
     virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;   // 0x30
 
     hkUint16 m_flags;

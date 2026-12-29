@@ -310,15 +310,15 @@ extern char MessageBoxMenu_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void MessageBoxMenu_dtor(char* p0)
+void MessageBoxMenu_dtor(char* self)
 {
-    *reinterpret_cast<char**>(p0) = MessageBoxMenu_vftable_SWFToCodeFunctionHandler;
-    *reinterpret_cast<char**>((p0 + 0x10)) = MessageBoxMenu_vftable_BSInputEventUser;
-    *reinterpret_cast<char**>((p0 + 0xE0)) = MessageBoxMenu_vftable;
+    *reinterpret_cast<char**>(self) = MessageBoxMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((self + 0x10)) = MessageBoxMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>((self + 0xE0)) = MessageBoxMenu_vftable;
     char* v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-    BSTEventSource_MenuModeChangeEvent_UnregisterSink((v1 + 0x70), (p0 + 0xE0));
-    *reinterpret_cast<char**>((p0 + 0xE0)) = BSTEventSink_MenuModeChangeEvent_vftable;
-    GameMenuBase_dtor(p0);
+    BSTEventSource_MenuModeChangeEvent_UnregisterSink((v1 + 0x70), (self + 0xE0));
+    *reinterpret_cast<char**>((self + 0xE0)) = BSTEventSink_MenuModeChangeEvent_vftable;
+    GameMenuBase_dtor(self);
 }
 }   // namespace ns_MessageBoxMenu_dtor
 
@@ -1043,14 +1043,14 @@ struct RefPtr
 };
 
 // src: reasoned name — creates the object and stores it in the pointer.
-void BSGFxObject_make_unique_ptr_MessageBoxMenu(RefPtr* self, void* arg2)
+void BSGFxObject_make_unique_ptr_MessageBoxMenu(RefPtr* self, void* arParam1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     RefObject* object = (RefObject*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x210, 0, false);
     if (object)
-        object = (RefObject*)MessageBoxMenu_FXMessageBoxMenu_ctor(object, arg2);
+        object = (RefObject*)MessageBoxMenu_FXMessageBoxMenu_ctor(object, arParam1);
     else
         object = NULL;
 

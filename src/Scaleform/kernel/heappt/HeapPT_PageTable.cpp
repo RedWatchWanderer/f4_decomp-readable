@@ -312,15 +312,15 @@ void Scaleform_HeapPT_HeapHeader_Scaleform_HeapPT_HeapHeader1_256_Release(RefHol
 namespace ns_Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable {
 extern void Scaleform_HeapPT_Starter_Free(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable(uint64_t *argument1,uint64_t argument2)
+void Scaleform_HeapPT_HeapHeader_Release_HeapPT_PageTable(uint64_t *self,uint64_t starter)
 {
   int64_t *value1;
 
-  value1 = (int64_t *)(argument1 + 1);
+  value1 = (int64_t *)(self + 1);
   *value1 = *value1 + -1;
   if (*value1 == 0) {
-    Scaleform_HeapPT_Starter_Free((uint64_t)(argument2), (uint64_t)(*argument1), (uint64_t)(0x1000), (uint64_t)(0x800));
-    *argument1 = 0;
+    Scaleform_HeapPT_Starter_Free((uint64_t)(starter), (uint64_t)(*self), (uint64_t)(0x1000), (uint64_t)(0x800));
+    *self = 0;
   }
   return;
 }

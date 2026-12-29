@@ -77,9 +77,9 @@ namespace ns_BSCubeMapCamera_Click {
 void BSCubeMapCamera_ClickCubeMap(void* a_1, void* a_2, void* a_3, void* a_4, bool a_5);
 
 // Forwards all five arguments to BSCubeMapCamera_ClickCubeMap.
-void BSCubeMapCamera_Click(void* a_1, void* a_2, void* a_3, void* a_4, bool a_5)
+void BSCubeMapCamera_Click(void* self, void* aeFaceEnableFlags, void* abSilhouette, void* abClearScene, bool abLODOnly)
 {
-	BSCubeMapCamera_ClickCubeMap(a_1, a_2, a_3, a_4, a_5);
+	BSCubeMapCamera_ClickCubeMap(self, aeFaceEnableFlags, abSilhouette, abClearScene, abLODOnly);
 }
 }   // namespace ns_BSCubeMapCamera_Click
 

@@ -108,9 +108,9 @@ struct EquippedWeapon : EquippedItem {};
 
 void __fastcall BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* a1, const EquippedWeapon* a2);
 
-__int64 __fastcall BGSAnimationSystemUtils_lambda_ed62f482_operator_call(const EquippedWeapon* a1, const EquippedWeapon* a2)
+__int64 __fastcall BGSAnimationSystemUtils_lambda_ed62f482_operator_call(const EquippedWeapon* self, const EquippedWeapon* arEquippedWeapon)
 {
-	BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(a1->Item.pObject, a2);
+	BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(self->Item.pObject, arEquippedWeapon);
 	return 1;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_ed62f482_operator_call
@@ -727,8 +727,8 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(voi
 void BSTObjectArena_CopyTo_BSTTuple(ChunkQueue* q, void* p) throw();
 void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaScrapAlloc(ChunkQueue* q, void* p) throw();
 
-bool BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(Owner* self, void* p1, void* target, unsigned int* v1,
-                   Context* p2, unsigned int* v2, void* p3, void* p4, void* extra)
+bool BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(Owner* self, void* arRaceC, void* target, unsigned int* areRole,
+                   Context* arTargetA, unsigned int* arePriorityC, void* arSubGraphHandleA, void* arSubGraphIDA, void* extra)
 {
     Frame fr;
     ChunkQueue& queue = fr.queue;
@@ -739,20 +739,20 @@ bool BGSAnimationSystemUtils_RequestAnimationSubGraph_TESRace(Owner* self, void*
     fr.pend.self = &fr.pend.a;
     fr.pend.a = 0;
     ctx.queue = &queue;
-    ctx.p1 = p1;
+    ctx.p1 = arRaceC;
     fr.pend.c = 0;
-    ctx.v1 = *v1;
+    ctx.v1 = *areRole;
     fr.pend.e = 0;
-    ctx.p2 = p2;
+    ctx.p2 = arTargetA;
     fr.pend.f = 0;
-    ctx.v2 = *v2;
-    ctx.p3 = p3;
-    ctx.p4 = p4;
+    ctx.v2 = *arePriorityC;
+    ctx.p3 = arSubGraphHandleA;
+    ctx.p4 = arSubGraphIDA;
     ctx.owner = self;
     ctx.flag = true;
     ctx.result = false;
-    p2 = &ctx;
-    BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(target, &p2);
+    arTargetA = &ctx;
+    BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(target, &arTargetA);
     bool ok = ctx.result;
     if (ok) {
         if (extra)
@@ -2038,8 +2038,8 @@ unsigned char BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(void*);
 
 unsigned int BGSAnimationSystemUtils_lambda_b74c0df3_operator_call(Object* apThis, Arg1* apArg1)
 {
-	unsigned char r0 = BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(&apArg1->k1c8);
-	apThis->p0->u0 = (unsigned char)r0;
+	unsigned char k1c82 = BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(&apArg1->k1c8);
+	apThis->p0->u0 = (unsigned char)k1c82;
 	return 1;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_b74c0df3_operator_call
@@ -2475,20 +2475,20 @@ uint32_t BGSAnimationSystemUtils_lambda_3d08b840_operator_call(Functor* self, Fo
 namespace ns_BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaHeapAlloc {
 extern void AIProcess_AddSubGraphIdleManagerRoot(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaHeapAlloc(uint64_t *argument1,uint64_t argument2)
+void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaHeapAlloc(uint64_t *arIdleManagerRoots,uint64_t arMiddleHighProcess)
 {
   uint64_t value1;
   uint64_t value2;
   int value3;
   uint64_t value4;
 
-  value2 = *argument1;
-  value3 = (int)argument1[6];
+  value2 = *arIdleManagerRoots;
+  value3 = (int)arIdleManagerRoots[6];
   value1 = value2 + 0x300;
-  value4 = argument1[5];
+  value4 = arIdleManagerRoots[5];
   while (value3 != 0) {
     value3 = value3 + -1;
-    AIProcess_AddSubGraphIdleManagerRoot((uint64_t)(argument2), (uint64_t)(value4), (uint64_t)(*(uint8_t *)(value4 + 8)), (uint64_t)(value4 + 0x10));
+    AIProcess_AddSubGraphIdleManagerRoot((uint64_t)(arMiddleHighProcess), (uint64_t)(value4), (uint64_t)(*(uint8_t *)(value4 + 8)), (uint64_t)(value4 + 0x10));
     value4 = value4 + 0x18;
     if ((value4 >= value1) && (value2 = *(uint64_t *)(value2 + 0x300), value2 != 0)) {
       value4 = value2;
@@ -2853,20 +2853,20 @@ int Find_BGSBehaviorRootData_lambda_ed189eb0_BSScrapArrayAllocator_bool(SearchOb
 namespace ns_BSTObjectArena_ForEach_lambda_34fecfe6 {
 extern void AIProcess_AddSubGraphIdleManagerRoot(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSTObjectArena_ForEach_SubgraphIdentifier(int64_t argument1,uint64_t *argument2)
+uint64_t BSTObjectArena_ForEach_SubgraphIdentifier(int64_t self,uint64_t *aFunctor)
 {
   uint64_t value1;
   uint64_t value2;
   int value3;
   uint64_t value4;
 
-  value2 = *(uint64_t *)(argument1 + 8);
-  value3 = *(int *)(argument1 + 0x38);
-  value4 = *(uint64_t *)(argument1 + 0x30);
+  value2 = *(uint64_t *)(self + 8);
+  value3 = *(int *)(self + 0x38);
+  value4 = *(uint64_t *)(self + 0x30);
   value1 = value2 + 0x300;
   while (value3 != 0) {
     value3 = value3 + -1;
-    AIProcess_AddSubGraphIdleManagerRoot((uint64_t)(*argument2), (uint64_t)(value4), (uint64_t)(*(uint8_t *)(value4 + 8)), (uint64_t)(value4 + 0x10));
+    AIProcess_AddSubGraphIdleManagerRoot((uint64_t)(*aFunctor), (uint64_t)(value4), (uint64_t)(*(uint8_t *)(value4 + 8)), (uint64_t)(value4 + 0x10));
     value4 = value4 + 0x18;
     if ((value4 >= value1) && (value2 = *(uint64_t *)(value2 + 0x300), value2 != 0)) {
       value4 = value2;
@@ -3855,12 +3855,12 @@ TargetObject* BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils(TargetObj
 namespace ns_BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2 {
 uint64_t BSFixedString_ctor_2();
 
-uint64_t BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2(uint64_t arg1, uint64_t arg2)
+uint64_t BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2(uint64_t self, uint64_t arOtherPair)
 {
     BSFixedString_ctor_2();
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
-    return arg1;
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arOtherPair + 0x8);
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+    return self;
 }
 }   // namespace ns_BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_2
 
@@ -3887,12 +3887,12 @@ BSFixedString* BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_3(BSFixe
 namespace ns_BSAnimationGraphEvent_ctor_BGSAnimationSystemUtils {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSAnimationGraphEvent_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSAnimationGraphEvent_ctor(uint64_t self, uint64_t arTagC, uint64_t arPayloadC, uint64_t auiHolderIDC)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg4;
-    BSFixedString_ctor_2((arg1 + 8), arg2);
-    BSFixedString_ctor_2(arg1 + 0x10, arg3);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = auiHolderIDC;
+    BSFixedString_ctor_2((self + 8), arTagC);
+    BSFixedString_ctor_2(self + 0x10, arPayloadC);
+    return self;
 }
 }   // namespace ns_BSAnimationGraphEvent_ctor_BGSAnimationSystemUtils
 
@@ -4646,11 +4646,11 @@ uint64_t BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(u
 
 extern unsigned char str_empty[];
 
-uint64_t BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils(uint64_t arg1, uint64_t arg2)
+uint64_t BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils(uint64_t self, uint64_t arString)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x108);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arg1, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty));
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arString + 0x108);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty));
+    return self;
 }
 }   // namespace ns_BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils
 
@@ -5028,19 +5028,19 @@ namespace ns_BSTObjectArena_Add_BSFixedString_bool_SubgraphIdentifier {
 uint64_t BSTObjectArena_Reserve_BSTTuple_BSFixedString_bool_SubgraphIdentifier();
 uint64_t BSFixedString_ctor_3(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString_bool_SubgraphIdentifier(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString_bool_SubgraphIdentifier(uint64_t self, uint64_t amValue)
 {
     const uint64_t callResult1 = BSTObjectArena_Reserve_BSTTuple_BSFixedString_bool_SubgraphIdentifier();
     if (!(callResult1 == 0)) {
-        BSFixedString_ctor_3(callResult1, arg2);
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
+        BSFixedString_ctor_3(callResult1, amValue);
+        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(amValue + 0x8);
         *reinterpret_cast<uint8_t*>(callResult1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(amValue + 0x10);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = value5;
-        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         return (value7 - 1);
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     return (value2 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_BSFixedString_bool_SubgraphIdentifier
@@ -5748,10 +5748,10 @@ short BSRagdollDriverInterface::GetRagdollBoneIndexImpl(const hkbContext& arCont
 namespace ns_BSTScatterTableDefaultHashPolicy_short_Hash {
 uint64_t BSCRC32_GenerateCRC_2(uint64_t, uint32_t, uint32_t);
 
-uint32_t BSTScatterTableDefaultHashPolicy_short_Hash(uint64_t arg1, uint64_t arg2)
+uint32_t BSTScatterTableDefaultHashPolicy_short_Hash(uint64_t self, uint64_t aKey)
 {
     uint32_t outputValue1;
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg2);
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(aKey);
     BSCRC32_GenerateCRC_2(reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value1), 0);
     const uint32_t value3 = outputValue1;
     return value3;

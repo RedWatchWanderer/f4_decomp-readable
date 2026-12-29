@@ -189,9 +189,9 @@ namespace ns_BGSSaveFormBuffer_GetOverhead {
 uint64_t GetSizeTypeForSize(uint32_t);
 uint64_t GetSizeTypeSize(uint32_t);
 
-uint64_t BGSSaveFormBuffer_GetOverhead(uint64_t arg1)
+uint64_t BGSSaveFormBuffer_GetOverhead(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x14);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x14);
     const uint64_t callResult1 = GetSizeTypeForSize(value1);
     const uint64_t callResult2 = GetSizeTypeSize(static_cast<uint32_t>(callResult1));
     return (static_cast<uint64_t>((static_cast<uint32_t>(callResult2) + static_cast<uint32_t>(callResult2))) + 9);

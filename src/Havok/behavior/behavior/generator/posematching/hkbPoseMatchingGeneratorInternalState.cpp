@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <cstdint>
 #include "havok_base.h"
+#include "fields/hkbPoseMatchingGenerator.h"
 
 // @f4 0x1419bd960
 namespace ns_hkbPoseMatchingGenerator_createInternalState {
@@ -46,26 +47,26 @@ void* hkbPoseMatchingGenerator_createInternalState()
 
 // @f4 0x1419bd9b0
 namespace ns_hkbPoseMatchingGenerator_getInternalState {
-void hkbPoseMatchingGenerator_getInternalState(int64_t argument1,int64_t argument2)
+void hkbPoseMatchingGenerator_getInternalState(int64_t self,int64_t internalStateOut)
 {
-  *(uint32_t *)(argument2 + 0x10) = *(uint32_t *)(argument1 + 0x114);
-  *(uint32_t *)(argument2 + 0x14) = *(uint32_t *)(argument1 + 0x118);
-  *(uint32_t *)(argument2 + 0x18) = *(uint32_t *)(argument1 + 0x11c);
-  *(uint32_t *)(argument2 + 0x1c) = *(uint32_t *)(argument1 + 0x120);
-  *(uint8_t *)(argument2 + 0x20) = *(uint8_t *)(argument1 + 0x124);
+  *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_currentMatch;
+  *(uint32_t *)(internalStateOut + 0x14) = *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_bestMatch;
+  *(uint32_t *)(internalStateOut + 0x18) = *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_timeSinceBetterMatch;
+  *(uint32_t *)(internalStateOut + 0x1c) = *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_error;
+  *(uint8_t *)(internalStateOut + 0x20) = *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_resetCurrentMatchLocalTime_m_bool;
   return;
 }
 }   // namespace ns_hkbPoseMatchingGenerator_getInternalState
 
 // @f4 0x1419bd9f0
 namespace ns_hkbPoseMatchingGenerator_setInternalState {
-void hkbPoseMatchingGenerator_setInternalState(int64_t argument1,int64_t argument2)
+void hkbPoseMatchingGenerator_setInternalState(int64_t self,int64_t internalStateIn)
 {
-  *(uint32_t *)(argument1 + 0x114) = *(uint32_t *)(argument2 + 0x10);
-  *(uint32_t *)(argument1 + 0x118) = *(uint32_t *)(argument2 + 0x14);
-  *(uint32_t *)(argument1 + 0x11c) = *(uint32_t *)(argument2 + 0x18);
-  *(uint32_t *)(argument1 + 0x120) = *(uint32_t *)(argument2 + 0x1c);
-  *(uint8_t *)(argument1 + 0x124) = *(uint8_t *)(argument2 + 0x20);
+  *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_currentMatch = *(uint32_t *)(internalStateIn + 0x10);
+  *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_bestMatch = *(uint32_t *)(internalStateIn + 0x14);
+  *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_timeSinceBetterMatch = *(uint32_t *)(internalStateIn + 0x18);
+  *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_error = *(uint32_t *)(internalStateIn + 0x1c);
+  *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_resetCurrentMatchLocalTime_m_bool = *(uint8_t *)(internalStateIn + 0x20);
   return;
 }
 }   // namespace ns_hkbPoseMatchingGenerator_setInternalState

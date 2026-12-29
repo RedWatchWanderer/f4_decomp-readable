@@ -1070,12 +1070,12 @@ void Explosion_AttachDistant(Object* apThis)
 	unsigned __int64 r0 = apThis->V140();
 	if (r0)
 	{
-	unsigned __int64 r1 = TES_GetWorldSpace(tes_2);
-	if (r1)
+	unsigned __int64 worldSpace = TES_GetWorldSpace(tes_2);
+	if (worldSpace)
 	{
-	unsigned __int64 r2 = TES_GetWorldSpace(tes_2);
-	unsigned __int64 r3 = TESWorldSpace_GetTerrainManager(r2, 0);
-	if (r3)
+	unsigned __int64 worldSpace2 = TES_GetWorldSpace(tes_2);
+	unsigned __int64 terrainManager = TESWorldSpace_GetTerrainManager(worldSpace2, 0);
+	if (terrainManager)
 	{
 	Type* v0 = BGSTerrainManager_spLODRoot;
 	if (v0)
@@ -1714,12 +1714,12 @@ void Explosion_PushActor(Object* apThis, Arg1* apArg1, float afArg2)
 {
 	if (apArg1)
 	{
-	unsigned __int64 v0 = apArg1->u300;
-	if (v0)
+	unsigned __int64 u3002 = apArg1->u300;
+	if (u3002)
 	{
 	if (afArg2 > 0.15f)
 	{
-	AIProcess_KnockExplosion(v0, apArg1, &apThis->kd0, 0.0f);
+	AIProcess_KnockExplosion(u3002, apArg1, &apThis->kd0, 0.0f);
 	return;
 	}
 	}
@@ -3065,7 +3065,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_Explosion(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -3090,7 +3090,7 @@ void hknpClosestPointFuncs_externMeshVsShape_Explosion(Walker* walker, const Que
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_Explosion
@@ -3920,8 +3920,8 @@ extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(void** self, void* a
     uint64_t v = BSSoundHandle_GetDuration(arg);
     uint64_t* p = static_cast<uint64_t*>(*self);
     if (v > *p) {
-        uint64_t v2 = BSSoundHandle_GetDuration(arg);
-        *static_cast<uint64_t*>(*self) = v2;
+        uint64_t duration = BSSoundHandle_GetDuration(arg);
+        *static_cast<uint64_t*>(*self) = duration;
     }
     return 1;
 }

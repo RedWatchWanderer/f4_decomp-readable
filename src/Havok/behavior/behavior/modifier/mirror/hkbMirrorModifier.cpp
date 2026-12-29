@@ -79,7 +79,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbMirrorModifier_ctor_2(uint64_t, uint64_t);
 
-void hkbMirrorModifier_cloneNode(uint64_t argument1)
+void hkbMirrorModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -88,7 +88,7 @@ void hkbMirrorModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbMirrorModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkbMirrorModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbMirrorModifier_cloneNode
@@ -100,16 +100,16 @@ namespace ns_hkbMirrorModifier_modify {
 uint8_t* hkbCharacterSetup_getMirroredSkeleton(uint8_t*);
 void hkbMirrorModifierUtils_modifyInternal(uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint8_t*);
 
-void hkbMirrorModifier_modify(uint8_t* self, uint8_t* a1, uint8_t* a2)
+void hkbMirrorModifier_modify(uint8_t* self, uint8_t* context, uint8_t* inOut)
 {
     uint64_t t0;
     uint64_t t1;
-    uint8_t* r2;
-    t0 = *(uint64_t*)(a1);
+    uint8_t* mirroredSkeleton;
+    t0 = *(uint64_t*)(context);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x78);
-    r2 = hkbCharacterSetup_getMirroredSkeleton((uint8_t*)t1);
-    if (((uint64_t)r2 != (uint64_t)0)) {
-        hkbMirrorModifierUtils_modifyInternal(self, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20), r2, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20) + 0x38), (uint8_t*)((uint64_t)(int64_t)*(int16_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x30)) + 0x14) + *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x30))), (uint8_t*)a2);
+    mirroredSkeleton = hkbCharacterSetup_getMirroredSkeleton((uint8_t*)t1);
+    if (((uint64_t)mirroredSkeleton != (uint64_t)0)) {
+        hkbMirrorModifierUtils_modifyInternal(self, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20), mirroredSkeleton, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20) + 0x38), (uint8_t*)((uint64_t)(int64_t)*(int16_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30)) + 0x14) + *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30))), (uint8_t*)inOut);
     }
 }
 }   // namespace ns_hkbMirrorModifier_modify
@@ -168,14 +168,14 @@ namespace ns_hkbMirrorModifier_modifyPartitionInfo {
 extern void hkbGeneratorPartitionInfo_mirror(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbCharacterSetup_getMirroredSkeleton(void);
 
-void hkbMirrorModifier_modifyPartitionInfo(uint64_t argument1,int64_t *argument2,uint64_t argument3)
+void hkbMirrorModifier_modifyPartitionInfo(uint64_t self,int64_t *context,uint64_t partitionInfo)
 {
   uint64_t value1;
-  uint64_t value2;
+  uint64_t mirroredSkeleton;
 
-  value1 = *(uint64_t *)(*(int64_t *)(*argument2 + 0x78) + 0x20);
-  value2 = hkbCharacterSetup_getMirroredSkeleton();
-  hkbGeneratorPartitionInfo_mirror((uint64_t)(argument3), (uint64_t)(value1), (uint64_t)(value2));
+  value1 = *(uint64_t *)(*(int64_t *)(*context + 0x78) + 0x20);
+  mirroredSkeleton = hkbCharacterSetup_getMirroredSkeleton();
+  hkbGeneratorPartitionInfo_mirror((uint64_t)(partitionInfo), (uint64_t)(value1), (uint64_t)(mirroredSkeleton));
   return;
 }
 }   // namespace ns_hkbMirrorModifier_modifyPartitionInfo

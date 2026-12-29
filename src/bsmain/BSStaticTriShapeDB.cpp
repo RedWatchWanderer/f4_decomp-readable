@@ -484,9 +484,9 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSStaticTriShapeDB_Que
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSStaticTriShapeDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-BSStaticTriShapeDB_QueuedHandles* ConstructBSStaticTriShapeDB_QueuedHandles(BSStaticTriShapeDB_QueuedHandles* handles, void* arg1, void* arg2)
+BSStaticTriShapeDB_QueuedHandles* ConstructBSStaticTriShapeDB_QueuedHandles(BSStaticTriShapeDB_QueuedHandles* handles, void* aePriority, void* apParent)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, arg1, arg2, false);
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BSStaticTriShapeDB_QueuedFile;
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSStaticTriShapeDB_IEntryDB;
     handles->queueState = 0x80000000;
@@ -2755,14 +2755,14 @@ struct Source {
     uint64_t unk08;
 };
 
-extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_3a6af36d(void* param_rcx, Target** param_rdx, Source* param_r8)
+extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_3a6af36d(void* self, Target** arHandle, Source* arCreate)
 {
-    Target* target = *param_rdx;
+    Target* target = *arHandle;
     if (target != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(target) == 1) {
         uint64_t result;
-        BSStaticTriShapeDB_DBTraits_Create((uint8_t*)(*(uint64_t*)param_r8) + 0x50, nullptr, *(void**)((uint8_t*)param_r8 + 8), &result);
-        (*param_rdx)->unk20 = result;
-        BSResource_EntryDBBaseUtil_PostDemandEntryAction(*param_rdx);
+        BSStaticTriShapeDB_DBTraits_Create((uint8_t*)(*(uint64_t*)arCreate) + 0x50, nullptr, *(void**)((uint8_t*)arCreate + 8), &result);
+        (*arHandle)->unk20 = result;
+        BSResource_EntryDBBaseUtil_PostDemandEntryAction(*arHandle);
         return true;
     }
     return false;
@@ -2879,14 +2879,14 @@ struct Source {
     uint64_t unk08;
 };
 
-extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_d71cde2b(void* param_rcx, Target** param_rdx, Source* param_r8)
+extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_d71cde2b(void* self, Target** arHandle, Source* arCreate)
 {
-    Target* target = *param_rdx;
+    Target* target = *arHandle;
     if (target != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(target) == 1) {
         uint64_t result;
-        BSStaticTriShapeDB_DBTraits_Create((uint8_t*)(*(uint64_t*)param_r8) + 0x50, nullptr, *(void**)((uint8_t*)param_r8 + 8), &result);
-        (*param_rdx)->unk20 = result;
-        BSResource_EntryDBBaseUtil_PostDemandEntryAction(*param_rdx);
+        BSStaticTriShapeDB_DBTraits_Create((uint8_t*)(*(uint64_t*)arCreate) + 0x50, nullptr, *(void**)((uint8_t*)arCreate + 8), &result);
+        (*arHandle)->unk20 = result;
+        BSResource_EntryDBBaseUtil_PostDemandEntryAction(*arHandle);
         return true;
     }
     return false;
@@ -3759,17 +3759,17 @@ PoolOwner::PoolOwner()
 namespace ns_BSTBTreePolicy_ctor_BSSHA1 {
 uint64_t BSTObjectArenaHeapAlloc_Allocate(uint64_t, uint32_t);
 
-uint64_t BSTBTreePolicy_ctor_BSSHA1(uint64_t arg1)
+uint64_t BSTBTreePolicy_ctor_BSSHA1(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(arg1) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0x14;
-    const uint64_t callResult1 = BSTObjectArenaHeapAlloc_Allocate(arg1, 0x400);
+    *reinterpret_cast<uint32_t*>(self) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x4) = 0x14;
+    const uint64_t callResult1 = BSTObjectArenaHeapAlloc_Allocate(self, 0x400);
     *reinterpret_cast<uint32_t*>(callResult1 + 0x3c8) = 0;
     *reinterpret_cast<uint64_t*>(callResult1 + 0x320) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
+    return self;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_BSSHA1
 
@@ -4422,7 +4422,7 @@ struct Destination {
     uint32_t unk24;
 };
 
-Destination* BSStaticTriShapeDB_Index_Entry_ctor_BSResource(Destination* self, Source* source, uint32_t value, RefPtr* refPtr, uint64_t arg5, uint32_t arg6, uint32_t arg7)
+Destination* BSStaticTriShapeDB_Index_Entry_ctor_BSResource(Destination* self, Source* source, uint32_t value, RefPtr* refPtr, uint64_t aVertexDesc, uint32_t aVertexCount, uint32_t aIndexCount)
 {
     self->unk00 = source->unk00;
     self->unk04 = source->unk04;
@@ -4444,9 +4444,9 @@ Destination* BSStaticTriShapeDB_Index_Entry_ctor_BSResource(Destination* self, S
         } while (current != expected);
     }
 
-    self->unk18 = arg5;
-    self->unk20 = arg6;
-    self->unk24 = arg7;
+    self->unk18 = aVertexDesc;
+    self->unk20 = aVertexCount;
+    self->unk24 = aIndexCount;
     return self;
 }
 }   // namespace ns_BSStaticTriShapeDB_Index_Entry_ctor_BSResource
@@ -4589,7 +4589,7 @@ struct SpinLockStandIn
     };
 };
 
-__int64 BSStaticTriShapeDB_Manager_ctor(__int64 a0)
+__int64 BSStaticTriShapeDB_Manager_ctor(__int64 self)
 {
     __int64 v1003;
     __int64 v1004;
@@ -4609,9 +4609,9 @@ __int64 BSStaticTriShapeDB_Manager_ctor(__int64 a0)
     __int64 v1110;
     __int64 v1125;
     v1003 = (__int64)((__int64)BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable);
-    v1004 = (__int64)((__int64)(a0));
-    *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1003);
-    v1005 = (__int64)((__int64)(a0) + (__int64)8);
+    v1004 = (__int64)((__int64)(self));
+    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1003);
+    v1005 = (__int64)((__int64)(self) + (__int64)8);
     if (v1005 != (__int64)0) {
         v1006 = (__int64)(v1005 + (__int64)(-8));
         *(__int64*)BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager = (__int64)(v1006);
@@ -4619,7 +4619,7 @@ __int64 BSStaticTriShapeDB_Manager_ctor(__int64 a0)
         *(__int64*)BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager = (__int64)((__int64)0);
     }
     v1007 = (__int64)((__int64)BSStaticTriShapeDB_Manager_vftable);
-    v1008 = (__int64)((__int64)(a0) + (__int64)12);
+    v1008 = (__int64)((__int64)(self) + (__int64)12);
     v1009 = (unsigned int)((unsigned int)0);
     *(__int64*)((char*)(v1008) - 12) = (__int64)(v1007);
     v1010 = (unsigned int)((int)4096);
@@ -4798,16 +4798,16 @@ extern "C" {
     void* imp_memcpy_s[];
 }
 
-void* BSSHA1_Value_ctor_BSStaticTriShapeDB(void* param_rcx, void* param_rdx) {
-    void* dest = param_rcx;
-    void* src = param_rdx;
+void* BSSHA1_Value_ctor_BSStaticTriShapeDB(void* self, void* aRhs) {
+    void* dest = self;
+    void* src = aRhs;
     uint32_t count = 0x14;
     uint32_t destSize = 0x14;
 
     auto memcpy_s_ptr = reinterpret_cast<size_t (*)(void*, size_t, const void*, size_t)>(imp_memcpy_s[0]);
     memcpy_s_ptr(dest, destSize, src, count);
 
-    return param_rcx;
+    return self;
 }
 }   // namespace ns_BSSHA1_Value_ctor_BSStaticTriShapeDB
 
@@ -8229,12 +8229,12 @@ BSResource::ErrorCode CsgStream::DoPrefetchAt(unsigned __int64 aBytes, unsigned 
 namespace ns_BSStaticTriShapeDB_CsgStream_DoRead {
 uint64_t BSStaticTriShapeDB_CsgStream_DoReadAt(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSStaticTriShapeDB_CsgStream_DoRead(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSStaticTriShapeDB_CsgStream_DoRead(uint64_t self, uint64_t apBuffer, uint64_t aBytes, uint64_t arRead)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
-    const uint64_t callResult1 = BSStaticTriShapeDB_CsgStream_DoReadAt(arg1, arg2, arg3, value1, arg4);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x98) + value3);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    const uint64_t callResult1 = BSStaticTriShapeDB_CsgStream_DoReadAt(self, apBuffer, aBytes, value1, arRead);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arRead);
+    *reinterpret_cast<uint64_t*>(self + 0x98) = (*reinterpret_cast<const uint64_t*>(self + 0x98) + value3);
     return callResult1;
 }
 }   // namespace ns_BSStaticTriShapeDB_CsgStream_DoRead
@@ -8895,15 +8895,15 @@ void BSTEventSinkBSStaticTriShapeDB_PSGRegisteredEventPtrArray::MoveItems(uint32
 
 // @f4 0x141c8af60
 namespace ns_BSTBTreePolicy_MoveToNode_BSSHA1 {
-void BSTBTreePolicy_MoveToNode_BSSHA1(int64_t argument1,uint32_t argument2,int64_t argument3,uint64_t argument4,uint32_t argument5)
+void BSTBTreePolicy_MoveToNode_BSSHA1(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
 
 {
 
-  if (argument5 != 0) {
+  if (auiCount != 0) {
 
-    memcpy_s((void*)(argument1 + (uint64_t)argument2 * 0x28), (size_t)((uint64_t)argument5 * 0x28), (const void*)(argument3 + (argument4 & 0xffffffff) * 0x28), (size_t)((uint64_t)argument5 * 0x28));
+    memcpy_s((void*)(apDestNode + (uint64_t)auiDestIndex * 0x28), (size_t)((uint64_t)auiCount * 0x28), (const void*)(apSourceNode + (auiSourceIndex & 0xffffffff) * 0x28), (size_t)((uint64_t)auiCount * 0x28));
 
-    memcpy_s((void*)(argument1 + ((uint64_t)argument2 + 0x65) * 8), (size_t)((uint64_t)argument5 * 8), (const void*)(argument3 + ((argument4 & 0xffffffff) + 0x65) * 8), (size_t)((uint64_t)argument5 * 8));
+    memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 0x65) * 8), (size_t)((uint64_t)auiCount * 8), (const void*)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 0x65) * 8), (size_t)((uint64_t)auiCount * 8));
 
   }
 
@@ -8948,14 +8948,14 @@ void *PoolStub::PopFreeNode()
 namespace ns_BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB {
 uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
 
-uint64_t BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB(uint64_t arg1, uint64_t arg2)
+uint64_t BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB(uint64_t self, uint64_t arResult)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
     const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value4 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arg2) = value4;
+    *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;
 }
 }   // namespace ns_BSBTreeFile_BPTree_NewPage_BSStaticTriShapeDB
@@ -9015,8 +9015,8 @@ void BSBTreeFile_BPTree_NewRoot_BSStaticTriShapeDB(Object* apThis, Arg1* apArg1,
 	unsigned __int64 v0 = apThis->u0;
 	kLocal20.u0 = 0;
 	kLocal8.u0 = 0;
-	unsigned char r0 = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &kLocal20);
-	if ((unsigned char)r0)
+	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &kLocal20);
+	if ((unsigned char)allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x1000, apThis->p8, 0x1000);
 	Type4_8* v1 = apThis->p8;
@@ -10908,25 +10908,25 @@ bool BSTBTreePolicy_SetAtImpl_BSSHA1_Value_BSStaticTriShapeDB_BSStaticTriShapeDB
 
 // @f4 0x141c8d010
 namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSSHA1 {
-void BSTBTreePolicy_Node_SetFromAccum_BSSHA1(int64_t argument1,uint32_t argument2,int64_t argument3)
+void BSTBTreePolicy_Node_SetFromAccum_BSSHA1(int64_t self,uint32_t auiIndex,int64_t arAccum)
 
 {
 
   int64_t value1;
 
-  value1 = argument1 + (uint64_t)argument2 * 0x28;
+  value1 = self + (uint64_t)auiIndex * 0x28;
 
   if (value1 != 0) {
 
-    memcpy_s((void*)(value1), (size_t)(0x14), (const void*)(argument3), (size_t)(0x14));
+    memcpy_s((void*)(value1), (size_t)(0x14), (const void*)(arAccum), (size_t)(0x14));
 
-    *(uint64_t *)(value1 + 0x18) = *(uint64_t *)(argument3 + 0x18);
+    *(uint64_t *)(value1 + 0x18) = *(uint64_t *)(arAccum + 0x18);
 
-    *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(argument3 + 0x20);
+    *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(arAccum + 0x20);
 
   }
 
-  *(uint64_t *)(argument1 + 800 + (uint64_t)(argument2 + 1) * 8) = *(uint64_t *)(argument3 + 0x28);
+  *(uint64_t *)(self + 800 + (uint64_t)(auiIndex + 1) * 8) = *(uint64_t *)(arAccum + 0x28);
 
   return;
 

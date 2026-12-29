@@ -26,6 +26,7 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
+#include "fields/BGSProcedureHoldPositionExecState.h"
 
 // @f4 0x1406e3dd0
 namespace ns_BGSProcedureHoldPosition_lambda_3763db3e_ctor {
@@ -341,7 +342,7 @@ typedef void (*StoredCallback6)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 
-void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t argument1)
+void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t self)
 
 {
 
@@ -349,69 +350,69 @@ void BGSProcedureHoldPositionExecState_RecycleChildren(int64_t argument1)
 
   uint64_t value2;
 
-  uint64_t value3;
+  uint64_t iAIWorldLocation;
 
-  int64_t *value4;
+  int64_t *iAIWorldLocation2;
 
-  value1 = *(int64_t **)(argument1 + 8);
+  value1 = *(int64_t * *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldLocation;
 
   if (value1 != (int64_t *)0x0) {
 
     value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
 
-    value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
 
-    if (value4 != (int64_t *)0x0) {
+    if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
 
     }
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x10);
+  value1 = *(int64_t * *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldPreferredLocation;
 
   if (value1 != (int64_t *)0x0) {
 
     value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0xb8)))((uint64_t)(value1));
 
-    value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
 
-    if (value4 != (int64_t *)0x0) {
+    if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback4*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      (*reinterpret_cast<const StoredCallback4*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
 
     }
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x18);
+  value1 = *(int64_t * *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldUntilEngagedLocation;
 
   if (value1 != (int64_t *)0x0) {
 
     value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0xb8)))((uint64_t)(value1));
 
-    value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
 
-    if (value4 != (int64_t *)0x0) {
+    if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback6*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      (*reinterpret_cast<const StoredCallback6*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
 
     }
 
   }
 
-  *(uint64_t *)(argument1 + 8) = 0;
+  *(uint64_t *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldLocation = 0;
 
-  *(uint64_t *)(argument1 + 0x10) = 0;
+  *(uint64_t *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldPreferredLocation = 0;
 
-  *(uint64_t *)(argument1 + 0x18) = 0;
+  *(uint64_t *)&((fields::BGSProcedureHoldPositionExecState *)self)->pHoldUntilEngagedLocation = 0;
 
   return;
 

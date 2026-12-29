@@ -849,14 +849,14 @@ unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, A
 	v1 = (unsigned __int64)apArg1->p0;
 	if (apArg1->p0->p0->u300)
 	{
-	unsigned int r0 = Actor_GetProcessLevel(v0);
-	if ((unsigned int)r0)
+	unsigned int processLevel = Actor_GetProcessLevel(v0);
+	if ((unsigned int)processLevel)
 	{
-	if ((unsigned int)r0 != 1)
+	if ((unsigned int)processLevel != 1)
 	{
-	if (((unsigned int)r0 + 0xfffffffe) > 1)
+	if (((unsigned int)processLevel + 0xfffffffe) > 1)
 	{
-	return (unsigned int)r0 + 0xfffffffe;
+	return (unsigned int)processLevel + 0xfffffffe;
 	}
 	return BGSProcedureTravelExecState_ProcessLow(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
 
@@ -864,8 +864,8 @@ unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, A
 	return BGSProcedureTravelExecState_ProcessMiddleHigh(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
 
 	}
-	unsigned __int64 r3 = BGSProcedureTravelExecState_ProcessHigh(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
-	v1 = r3;
+	unsigned __int64 processHigh = BGSProcedureTravelExecState_ProcessHigh(auiArg0, apArg1, (unsigned char)((unsigned char)auiArg2));
+	v1 = processHigh;
 	}
 	return v1;
 }

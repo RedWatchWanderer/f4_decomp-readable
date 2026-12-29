@@ -158,10 +158,10 @@ void MovementHandlerAgentDirectControl_Init(Object* apThis)
 {
 	apThis->p10->V9(&apThis->k20);
 	float r1 = apThis->p10->V5();
-	float r2 = IMovementState_NormalizeSpeed(apThis->p10, r1);
-	Type1_10* v0 = apThis->p10;
-	apThis->f2c = r2;
-	v0->V8(&apThis->k30);
+	float normalizeSpeed = IMovementState_NormalizeSpeed(apThis->p10, r1);
+	Type1_10* p102 = apThis->p10;
+	apThis->f2c = normalizeSpeed;
+	p102->V8(&apThis->k30);
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_Init
 

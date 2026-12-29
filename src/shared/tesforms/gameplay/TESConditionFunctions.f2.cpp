@@ -3930,19 +3930,19 @@ namespace ns_TESConditionFunctions_lambda_b0a38f99_operator_call {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern float real_3f800000;
 
-uint64_t TESConditionFunctions_lambda_b0a38f99_operator_call(uint64_t *argument1,int64_t *argument2)
+uint64_t TESConditionFunctions_lambda_b0a38f99_operator_call(uint64_t *self,int64_t *arItem)
 {
   char value1;
   int64_t *value2;
 
-  if (*(char *)(*argument2 + 0x1a) == '\x1d') {
-    value2 = (int64_t *)(*argument2 + 0x1e0);
-    value1 = (char)(((Callback2R)(*(uint64_t *)(*value2 + 0x38)))((uint64_t)(value2), (uint64_t)(*(uint32_t *)*argument1)));
+  if (*(char *)(*arItem + 0x1a) == '\x1d') {
+    value2 = (int64_t *)(*arItem + 0x1e0);
+    value1 = (char)(((Callback2R)(*(uint64_t *)(*value2 + 0x38)))((uint64_t)(value2), (uint64_t)(*(uint32_t *)*self)));
     if (value1 != '\0') {
-      *(uint32_t *)argument1[1] = 0x3f800000;
+      *(uint32_t *)self[1] = 0x3f800000;
     }
   }
-  if (real_3f800000 == *(float *)argument1[1]) {
+  if (real_3f800000 == *(float *)self[1]) {
     return 0;
   }
   return 1;
@@ -4041,7 +4041,7 @@ namespace ns_TESConditionFunctions_lambda_b85d3c7a_operator_call {
 extern float real_3f800000;
 int32_t BGSListForm_GetItemIndex(uint8_t*, uint8_t*);
 
-uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(uint8_t* a0, uint8_t* a1)
+uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(uint8_t* self, uint8_t* arEquippedItem)
 {
     float v0;
     uint64_t t0;
@@ -4049,15 +4049,15 @@ uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(uint8_t* a0, uint8_
     uint64_t t2;
     uint64_t t3;
     uint64_t t4;
-    int32_t r5;
-    t0 = *(uint64_t*)(a1);
-    if ((*(uint8_t*)((uint8_t*)(uint8_t*)t0 + 0x1a) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0)))) {
-        t1 = *(uint64_t*)(a0 + 0x8);
+    int32_t itemIndex;
+    t0 = *(uint64_t*)(arEquippedItem);
+    if ((*(uint8_t*)((uint8_t*)(uint8_t*)t0 + 0x1a) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self)))) {
+        t1 = *(uint64_t*)(self + 0x8);
         t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1);
         t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        r5 = BGSListForm_GetItemIndex((uint8_t*)t4, (uint8_t*)t0);
-        if (((int32_t)r5 >= 0)) {
+        itemIndex = BGSListForm_GetItemIndex((uint8_t*)t4, (uint8_t*)t0);
+        if (((int32_t)itemIndex >= 0)) {
             v0 = real_3f800000;
         } else {
             v0 = 0.0f;

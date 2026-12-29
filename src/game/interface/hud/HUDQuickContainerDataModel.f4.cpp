@@ -557,10 +557,10 @@ struct LocalS {
 void HUDQuickContainerDataModel_ResetQuickContainerModelData(void*);
 void BSTValueEventSource_QuickContainerStateEvent_ClearValue(void*);
 
-uint32_t HUDQuickContainerDataModel_ProcessEvent_ClearQuickContainerEvent(LocalS* a1) {
-    LockGuard guard(&a1->m_od8);
-    HUDQuickContainerDataModel_ResetQuickContainerModelData(reinterpret_cast<char*>(a1) - 0x30);
-    BSTValueEventSource_QuickContainerStateEvent_ClearValue(&a1->m_o10);
+uint32_t HUDQuickContainerDataModel_ProcessEvent_ClearQuickContainerEvent(LocalS* self) {
+    LockGuard guard(&self->m_od8);
+    HUDQuickContainerDataModel_ResetQuickContainerModelData(reinterpret_cast<char*>(self) - 0x30);
+    BSTValueEventSource_QuickContainerStateEvent_ClearValue(&self->m_o10);
     return 0;
 }
 }   // namespace ns_HUDQuickContainerDataModel_ProcessEvent_ClearQuickContainerEvent

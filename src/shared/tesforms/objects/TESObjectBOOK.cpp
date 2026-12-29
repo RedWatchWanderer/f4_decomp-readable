@@ -132,27 +132,27 @@ extern "C" void OBJ_BOOK_LoadFrom(Cls* self, Reader* reader)
         uint8_t* r = reader->pos;
         self->unk10[0] = *r;
         ++reader->pos;
-        uint8_t* r1 = reader->pos;
-        self->unk10[1] = *r1;
+        uint8_t* pos2 = reader->pos;
+        self->unk10[1] = *pos2;
         ++reader->pos;
-        uint8_t* r2 = reader->pos;
-        self->unk10[2] = *r2;
+        uint8_t* pos3 = reader->pos;
+        self->unk10[2] = *pos3;
         ++reader->pos;
-        uint8_t* r3 = reader->pos;
-        self->unk10[3] = *r3;
+        uint8_t* pos4 = reader->pos;
+        self->unk10[3] = *pos4;
         ++reader->pos;
-        uint8_t* r4 = reader->pos;
+        uint8_t* pos5 = reader->pos;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        self->unk10[4] = *r4;
+        self->unk10[4] = *pos5;
         ++reader->pos;
-        uint8_t* r5 = reader->pos;
-        self->unk10[5] = *r5;
+        uint8_t* pos6 = reader->pos;
+        self->unk10[5] = *pos6;
         ++reader->pos;
-        uint8_t* r6 = reader->pos;
-        self->unk10[6] = *r6;
+        uint8_t* pos7 = reader->pos;
+        self->unk10[6] = *pos7;
         ++reader->pos;
-        uint8_t* r7 = reader->pos;
-        self->unk10[7] = *r7;
+        uint8_t* pos8 = reader->pos;
+        self->unk10[7] = *pos8;
         ++reader->pos;
     }
 
@@ -1586,24 +1586,24 @@ uint64_t TESForm_SaveGame();
 uint64_t TESValueForm_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t TESObjectBOOK_SaveGame(uint64_t arg1, uint64_t arg2)
+uint64_t TESObjectBOOK_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     TESForm_SaveGame();
-    const uint64_t callResult311 = TESValueForm_SaveGame(arg1 + 0xc8, arg2);
-    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1b);
+    const uint64_t callResult311 = TESValueForm_SaveGame(self + 0xc8, apSaveGameBuffer);
+    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(apSaveGameBuffer + 0x1b);
     if ((value361 & 0x60) == 0) {
         return callResult311;
     } else {
-        const uint8_t value471 = *reinterpret_cast<const uint8_t*>(arg1 + 0x170);
-        const uint32_t value541 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-        const uint32_t value591 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+        const uint8_t value471 = *reinterpret_cast<const uint8_t*>(self + 0x170);
+        const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+        const uint32_t value591 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
         if (!((value541 + 1) <= value591)) {
-            BGSSaveGameBuffer_ExpandBuffer(arg2, (value541 + 1));
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value541 + 1));
         }
-        const uint32_t value741 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-        const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+        const uint32_t value741 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+        const uint64_t value771 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
         *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value741) + value771) = static_cast<uint8_t>(static_cast<uint32_t>(value471));
-        *reinterpret_cast<uint32_t*>(arg2 + 0x14) = (value541 + 1);
+        *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value541 + 1);
         return value771;
     }
 }

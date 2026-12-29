@@ -1216,27 +1216,27 @@ extern uint8_t BGSPackageDataLocationWrapper_vftable_IPackageData[];
 uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 
-void BGSPackageDataLocationWrapper_dtor(uint64_t *argument1)
+void BGSPackageDataLocationWrapper_dtor(uint64_t *self)
 
 {
   int64_t *value1;
   uint64_t value2;
-  uint64_t value3;
-  int64_t *value4;
+  uint64_t iAIWorldLocation;
+  int64_t *iAIWorldLocation2;
 
-  value1 = (int64_t *)argument1[2];
-  *argument1 = (uint64_t)BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle;
-  argument1[1] = (uint64_t)BGSPackageDataLocationWrapper_vftable_IPackageData;
+  value1 = (int64_t *)self[2];
+  *self = (uint64_t)BGSPackageDataLocationWrapper_vftable_IAIWorldLocationHandle;
+  self[1] = (uint64_t)BGSPackageDataLocationWrapper_vftable_IPackageData;
   if (value1 != (int64_t *)0x0) {
     value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
-    value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
-    if (value4 != (int64_t *)0x0) {
-      (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+    iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
+    if (iAIWorldLocation2 != (int64_t *)0x0) {
+      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
     }
   }
-  argument1[1] = (uint64_t)IPackageData_vftable;
-  *argument1 = (uint64_t)IAIWorldLocationHandle_vftable;
+  self[1] = (uint64_t)IPackageData_vftable;
+  *self = (uint64_t)IAIWorldLocationHandle_vftable;
   return;
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_dtor
@@ -1442,8 +1442,8 @@ unsigned __int64 BGSAIWorldLocation_LoadLocation(unsigned __int64);
 
 void BGSPackageDataLocationWrapper_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = BGSAIWorldLocation_LoadLocation(auiArg1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 loadLocation = BGSAIWorldLocation_LoadLocation(auiArg1);
+	unsigned __int64 v0 = loadLocation;
 	apThis->u8 = v0;
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_LoadGame
@@ -2475,15 +2475,15 @@ uint64_t BSFixedString_ctor(uint64_t);
 
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 
-uint64_t BGSNamedPackageData_IPackageData_ctor(uint64_t arg1)
+uint64_t BGSNamedPackageData_IPackageData_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
-    *reinterpret_cast<uint64_t*>((arg1 + 8)) = 1;
-    if ((arg1 + 8) == 0) {
-        return arg1;
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
+    *reinterpret_cast<uint64_t*>((self + 8)) = 1;
+    if ((self + 8) == 0) {
+        return self;
     }
-    BSFixedString_ctor((arg1 + 8));
-    return arg1;
+    BSFixedString_ctor((self + 8));
+    return self;
 }
 }   // namespace ns_BGSNamedPackageData_IPackageData_ctor
 
@@ -2551,19 +2551,19 @@ uint64_t BSFixedString_ctor(uint64_t);
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 extern unsigned char BGSPackageDataBasicTemplate_vftable_float[];
 
-uint64_t BGSPackageDataBasicTemplate_ctor(uint64_t arg1)
+uint64_t BGSPackageDataBasicTemplate_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
-    *reinterpret_cast<uint64_t*>((arg1 + 8)) = 1;
-    if ((arg1 + 8) == 0) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_vftable_float);
-        return arg1;
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
+    *reinterpret_cast<uint64_t*>((self + 8)) = 1;
+    if ((self + 8) == 0) {
+        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_vftable_float);
+        return self;
     }
-    BSFixedString_ctor((arg1 + 8));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_vftable_float);
-    return arg1;
+    BSFixedString_ctor((self + 8));
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_vftable_float);
+    return self;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_ctor_float
 
@@ -2677,19 +2677,19 @@ uint64_t BSFixedString_ctor(uint64_t);
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 extern unsigned char BGSPackageDataSaveableTemplate_vftable[];
 
-uint64_t BGSPackageDataSaveableTemplate_ctor(uint64_t arg1)
+uint64_t BGSPackageDataSaveableTemplate_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
-    *reinterpret_cast<uint64_t*>((arg1 + 8)) = 1;
-    if ((arg1 + 8) == 0) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataSaveableTemplate_vftable);
-        return arg1;
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
+    *reinterpret_cast<uint64_t*>((self + 8)) = 1;
+    if ((self + 8) == 0) {
+        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataSaveableTemplate_vftable);
+        return self;
     }
-    BSFixedString_ctor((arg1 + 8));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataSaveableTemplate_vftable);
-    return arg1;
+    BSFixedString_ctor((self + 8));
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataSaveableTemplate_vftable);
+    return self;
 }
 }   // namespace ns_BGSPackageDataSaveableTemplate_ctor_float
 
@@ -2753,19 +2753,19 @@ uint64_t BSFixedString_ctor(uint64_t);
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 extern unsigned char BGSPackageDataFloat_vftable[];
 
-uint64_t BGSPackageDataFloat_ctor(uint64_t arg1)
+uint64_t BGSPackageDataFloat_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
-    *reinterpret_cast<uint64_t*>((arg1 + 8)) = 1;
-    if ((arg1 + 8) == 0) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataFloat_vftable);
-        return arg1;
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
+    *reinterpret_cast<uint64_t*>((self + 8)) = 1;
+    if ((self + 8) == 0) {
+        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataFloat_vftable);
+        return self;
     }
-    BSFixedString_ctor((arg1 + 8));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataFloat_vftable);
-    return arg1;
+    BSFixedString_ctor((self + 8));
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataFloat_vftable);
+    return self;
 }
 }   // namespace ns_BGSPackageDataFloat_ctor
 
@@ -2776,19 +2776,19 @@ uint64_t BSFixedString_ctor(uint64_t);
 extern unsigned char BGSNamedPackageData_IPackageData_vftable[];
 extern unsigned char BGSPackageDataInt_vftable[];
 
-uint64_t BGSPackageDataInt_ctor(uint64_t arg1)
+uint64_t BGSPackageDataInt_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
-    *reinterpret_cast<uint64_t*>((arg1 + 8)) = 1;
-    if ((arg1 + 8) == 0) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataInt_vftable);
-        return arg1;
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageData_vftable);
+    *reinterpret_cast<uint64_t*>((self + 8)) = 1;
+    if ((self + 8) == 0) {
+        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataInt_vftable);
+        return self;
     }
-    BSFixedString_ctor((arg1 + 8));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataInt_vftable);
-    return arg1;
+    BSFixedString_ctor((self + 8));
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataInt_vftable);
+    return self;
 }
 }   // namespace ns_BGSPackageDataInt_ctor
 
@@ -3018,13 +3018,13 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-void BGSPackageDataPointerTemplate_dtor_IPackageData(uint64_t *argument1)
+void BGSPackageDataPointerTemplate_dtor_IPackageData(uint64_t *self)
 
 {
   int64_t value1;
 
-  value1 = argument1[2];
-  *argument1 = (uint64_t)BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName;
+  value1 = self[2];
+  *self = (uint64_t)BGSPackageDataPointerTemplate_vftable_kPackageDataTargetSelectorTypeName;
   if (value1 != 0) {
     PackageTarget_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3032,10 +3032,10 @@ void BGSPackageDataPointerTemplate_dtor_IPackageData(uint64_t *argument1)
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
-  argument1[1] = argument1[1] & 0xfffffffffffffffc;
-  *argument1 = (uint64_t)BGSNamedPackageData_IPackageData_vftable;
-  BSFixedString_dtor((uint64_t)(argument1 + 1));
-  *argument1 = (uint64_t)IPackageData_vftable;
+  self[1] = self[1] & 0xfffffffffffffffc;
+  *self = (uint64_t)BGSNamedPackageData_IPackageData_vftable;
+  BSFixedString_dtor((uint64_t)(self + 1));
+  *self = (uint64_t)IPackageData_vftable;
   return;
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageData
@@ -3056,27 +3056,27 @@ extern unsigned char BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftab
 extern unsigned char IPackageData_vftable[];
 extern unsigned char IAIWorldLocationHandle_vftable[];
 
-uint64_t BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(uint64_t arg1)
+uint64_t BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSPackageDataPointerTemplate_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSPackageDataPointerTemplate_vftable_2);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSPackageDataPointerTemplate_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BGSPackageDataPointerTemplate_vftable_2);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value3 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x10) & 0xfffffffffffffffcULL);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData);
-        const uint64_t callResult1 = BSFixedString_dtor(arg1 + 0x10);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(IPackageData_vftable);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) & 0xfffffffffffffffcULL);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData);
+        const uint64_t callResult1 = BSFixedString_dtor(self + 0x10);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(IPackageData_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
         return reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2f*>(value3)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x10) & 0xfffffffffffffffcULL);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData);
-    BSFixedString_dtor(arg1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(IPackageData_vftable);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) & 0xfffffffffffffffcULL);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData);
+    BSFixedString_dtor(self + 0x10);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(IPackageData_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
     return reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_dtor_IPackageDataAIWorldLocationHandle
@@ -5192,14 +5192,14 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSPackageDataBasicTemplate_IAITarget[];
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
-void BGSPackageDataBasicTemplate_Copy_IAITarget(uint64_t arg1, uint64_t arg2)
+void BGSPackageDataBasicTemplate_Copy_IAITarget(uint64_t self, uint64_t apSource)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_IAITarget), 0);
+    const uint64_t callResult1 = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_IAITarget), 0);
     if (callResult1 == 0) {
         return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
     return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_IAITarget
@@ -5211,14 +5211,14 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSPackageDataBasicTemplate_int[];
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
-void BGSPackageDataBasicTemplate_Copy_int(uint64_t arg1, uint64_t arg2)
+void BGSPackageDataBasicTemplate_Copy_int(uint64_t self, uint64_t apSource)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_int), 0);
+    const uint64_t callResult1 = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_int), 0);
     if (callResult1 == 0) {
         return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
     return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_int
@@ -5230,14 +5230,14 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSPackageDataBasicTemplate_float[];
 extern unsigned char IPackageData_RTTI_Type_Descriptor[];
 
-void BGSPackageDataBasicTemplate_Copy_float(uint64_t arg1, uint64_t arg2)
+void BGSPackageDataBasicTemplate_Copy_float(uint64_t self, uint64_t apSource)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_float), 0);
+    const uint64_t callResult1 = RTDynamicCast(apSource, 0, reinterpret_cast<uintptr_t>(IPackageData_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPackageDataBasicTemplate_float), 0);
     if (callResult1 == 0) {
         return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
     return;
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Copy_float
@@ -6222,11 +6222,11 @@ struct TargetObject {
     const void* vtable;
 };
 
-void BGSPackageDataBasicTemplate_Load_IAITarget(void* param_rcx, void* param_rdx) {
-    BGSNamedPackageData_IAITarget_Load(param_rcx);
+void BGSPackageDataBasicTemplate_Load_IAITarget(void* self, void* apFile) {
+    BGSNamedPackageData_IAITarget_Load(self);
 
-    void* rbx = param_rcx;
-    void* rdi = param_rdx;
+    void* rbx = self;
+    void* rdi = apFile;
 
     void* vtable_ptr_addr = (uint8_t*)rbx - 8;
     void* vtable_ptr = *(void**)vtable_ptr_addr;
@@ -6248,17 +6248,17 @@ struct TargetObject {
     const void* vtable;
 };
 
-void BGSPackageDataBasicTemplate_Load_int(void* param_rcx, void* param_rdx) {
-    BGSNamedPackageData_IPackageData_Load(param_rcx);
+void BGSPackageDataBasicTemplate_Load_int(void* self, void* apFile) {
+    BGSNamedPackageData_IPackageData_Load(self);
 
-    const void* vtable = *(const void**)((uint8_t*)param_rcx);
-    void* param_rbx = param_rdx;
+    const void* vtable = *(const void**)((uint8_t*)self);
+    void* param_rbx = apFile;
 
     typedef void (*VirtualFuncPtr)(void*, void*);
     const void** vtable_ptr = (const void**)vtable;
     VirtualFuncPtr func = reinterpret_cast<VirtualFuncPtr>(vtable_ptr[0x68 / sizeof(void*)]);
 
-    func(param_rcx, param_rbx);
+    func(self, param_rbx);
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Load_int
 
@@ -6272,17 +6272,17 @@ struct TargetObject {
     const void* vtable;
 };
 
-void BGSPackageDataBasicTemplate_Load_float(void* param_rcx, void* param_rdx) {
-    BGSNamedPackageData_IPackageData_Load(param_rcx);
+void BGSPackageDataBasicTemplate_Load_float(void* self, void* apFile) {
+    BGSNamedPackageData_IPackageData_Load(self);
 
-    const void* vtable = *(const void**)((uint8_t*)param_rcx);
-    void* param_rbx = param_rdx;
+    const void* vtable = *(const void**)((uint8_t*)self);
+    void* param_rbx = apFile;
 
     typedef void (*VirtualFuncPtr)(void*, void*);
     const void** vtable_ptr = (const void**)vtable;
     VirtualFuncPtr func = reinterpret_cast<VirtualFuncPtr>(vtable_ptr[0x68 / sizeof(void*)]);
 
-    func(param_rcx, param_rbx);
+    func(self, param_rbx);
 }
 }   // namespace ns_BGSPackageDataBasicTemplate_Load_float
 
@@ -6296,17 +6296,17 @@ struct TargetObject {
     const void* vtable;
 };
 
-void BGSPackageDataPointerTemplate_Load_IPackageData(void* param_rcx, void* param_rdx) {
-    BGSNamedPackageData_IPackageData_Load(param_rcx);
+void BGSPackageDataPointerTemplate_Load_IPackageData(void* self, void* apFile) {
+    BGSNamedPackageData_IPackageData_Load(self);
 
-    const void* vtable = *(const void**)((uint8_t*)param_rcx);
-    void* param_rbx = param_rdx;
+    const void* vtable = *(const void**)((uint8_t*)self);
+    void* param_rbx = apFile;
 
     typedef void (*VirtualFuncPtr)(void*, void*);
     const void** vtable_ptr = (const void**)vtable;
     VirtualFuncPtr func = reinterpret_cast<VirtualFuncPtr>(vtable_ptr[0x68 / sizeof(void*)]);
 
-    func(param_rcx, param_rbx);
+    func(self, param_rbx);
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_Load_IPackageData
 

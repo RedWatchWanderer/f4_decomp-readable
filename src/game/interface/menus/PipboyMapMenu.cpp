@@ -218,19 +218,19 @@ void PipboySubMenu_ctor();
 void BSScaleformExternalTexture_ctor(uint64_t);
 void nsPipboy_LocalMap_CreateRenderer();
 
-uint64_t * PipboyMapMenu_ctor(uint64_t *argument1)
+uint64_t * PipboyMapMenu_ctor(uint64_t *self)
 
 {
   PipboySubMenu_ctor();
-  *argument1 = (uint64_t)PipboyMapMenu_vftable;
-  BSScaleformExternalTexture_ctor((uint64_t)(argument1 + 3));
-  argument1[6] = 0;
-  *(uint32_t *)(argument1 + 7) = 0;
-  argument1[10] = 0;
-  *(uint32_t *)(argument1 + 0xb) = 0xffffffff;
-  *(uint16_t *)((int64_t)argument1 + 0x5c) = 0;
+  *self = (uint64_t)PipboyMapMenu_vftable;
+  BSScaleformExternalTexture_ctor((uint64_t)(self + 3));
+  self[6] = 0;
+  *(uint32_t *)(self + 7) = 0;
+  self[10] = 0;
+  *(uint32_t *)(self + 0xb) = 0xffffffff;
+  *(uint16_t *)((int64_t)self + 0x5c) = 0;
   nsPipboy_LocalMap_CreateRenderer();
-  return argument1;
+  return self;
 }
 }   // namespace ns_PipboyMapMenu_ctor
 
@@ -715,16 +715,16 @@ struct Ctx {
 int PipboyMapMenu_lambda_8c8900bb_operator_call(Ctx* ctx, Entry* entry);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* target, Result* res, void* extra);
 
-void PipboyMapMenu_UpdateDoorMarkers(void* arg1, void* arg2, void* arg3)
+void PipboyMapMenu_UpdateDoorMarkers(void* self, void* arMarkerArray, void* apMovie)
 {
     Result res;
     Ctx ctx;
     res.target = 0;
     res.flags = 0;
 
-    ctx.pArg3 = &arg3;
+    ctx.pArg3 = &apMovie;
     ctx.pRes = &res;
-    ctx.arg2 = arg2;
+    ctx.arg2 = arMarkerArray;
 
     for (Entry* entry : BSTSingletonSDMBase_pinstanceS_PipboyDataManager->entries) {
         if (PipboyMapMenu_lambda_8c8900bb_operator_call(&ctx, entry) != 1)
@@ -977,11 +977,11 @@ int PipboyMapMenu_lambda_e8367ac4_operator_call(void* self, Owner6* obj)
 // @f4 0x140b88510
 namespace ns_PipboyMapMenu_lambda_e8367ac4_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyMapMenu_lambda_e8367ac4_helper_func_cdecl(char* arg0)
+uint32_t PipboyMapMenu_lambda_e8367ac4_helper_func_cdecl(char* apAlias)
 {
-    if (arg0 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[6](arg0);
+    if (apAlias != 0) {
+        char* value1 = *reinterpret_cast<char**>(apAlias);
+        (*reinterpret_cast<void (***)(char*)>(apAlias))[6](apAlias);
     }
     return 1;
 }

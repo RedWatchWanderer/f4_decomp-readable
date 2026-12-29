@@ -314,10 +314,10 @@ struct vc0 {
 };
 
 
-void NonActorMagicCaster_GetCasterObjectReference(__int64 a0)
+void NonActorMagicCaster_GetCasterObjectReference(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s12();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s12();
     return;
 }
 }   // namespace ns_NonActorMagicCaster_GetCasterObjectReference
@@ -398,18 +398,18 @@ extern char TESObjectREFR_RTTI_Type_Descriptor[];
 extern char* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void NonActorMagicCaster_LoadGame(char* arg0, char* arg1)
+void NonActorMagicCaster_LoadGame(char* self, char* apLoadGameBuffer)
 {
     uint32_t out1;
     MagicCaster_LoadGame();
     out1 = 0x0;
-    BGSLoadGameBuffer_LoadFormID(arg1, &out1);
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &out1);
     uint32_t value3 = out1;
     char* result4 = TESForm_GetFormByNumericID(value3);
     char* result5 = RTDynamicCast(result4, 0, TESForm_RTTI_Type_Descriptor, TESObjectREFR_RTTI_Type_Descriptor, 0x0);
-    *reinterpret_cast<char**>((arg0 + 0x48)) = result5;
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(arg1, (arg0 + 0x50));
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x28));
+    *reinterpret_cast<char**>((self + 0x48)) = result5;
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, (self + 0x50));
+    char* value7 = *reinterpret_cast<char**>((self + 0x28));
     if (value7 != 0) {
         char* value8 = *reinterpret_cast<char**>(value7);
         uint32_t result9 = (*reinterpret_cast<uint32_t (***)(char*)>(value7))[107](value7);
@@ -417,12 +417,12 @@ void NonActorMagicCaster_LoadGame(char* arg0, char* arg1)
             char* value10 = *reinterpret_cast<char**>(value7);
             uint32_t result11 = (*reinterpret_cast<uint32_t (***)(char*)>(value7))[105](value7);
             if (result11 == 2) {
-                char* value12 = *reinterpret_cast<char**>(arg0);
-                char* result13 = (*reinterpret_cast<char* (***)(char*)>(arg0))[12](arg0);
+                char* value12 = *reinterpret_cast<char**>(self);
+                char* result13 = (*reinterpret_cast<char* (***)(char*)>(self))[12](self);
                 if (result13 != 0) {
-                    char* value14 = *reinterpret_cast<char**>(arg0);
+                    char* value14 = *reinterpret_cast<char**>(self);
                     char* value15 = BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
-                    char* result16 = (*reinterpret_cast<char* (***)(char*)>(arg0))[12](arg0);
+                    char* result16 = (*reinterpret_cast<char* (***)(char*)>(self))[12](self);
                     NonActorMagicCaster_Manager_Add(value15, result16);
                 }
             }
@@ -571,11 +571,11 @@ void NonActorMagicCaster_Manager_Remove(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void NonActorMagicCaster_FinishCastImpl(char* arg0)
+void NonActorMagicCaster_FinishCastImpl(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster;
-    char* result3 = (*reinterpret_cast<char* (***)(char*)>(arg0))[12](arg0);
+    char* result3 = (*reinterpret_cast<char* (***)(char*)>(self))[12](self);
     NonActorMagicCaster_Manager_Remove(value2, result3);
 }
 }   // namespace ns_NonActorMagicCaster_FinishCastImpl

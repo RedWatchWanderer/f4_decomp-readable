@@ -32,9 +32,9 @@ public:
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void write();
+    virtual void unk38();
     virtual void unk40();
-    virtual void seek();
+    virtual void unk48();
     virtual void unk50();
     virtual void unk58();
     virtual void unk60();
@@ -80,9 +80,9 @@ public:
     virtual void unk20();
     virtual void unk28();
     virtual bool read(char* apBuffer, unsigned int auiSize, int aiExact);
-    virtual void write();
+    virtual void unk38();
     virtual void unk40();
-    virtual void seek();
+    virtual void unk48();
     virtual void close();
 
     std::string m_fileName;     // 08

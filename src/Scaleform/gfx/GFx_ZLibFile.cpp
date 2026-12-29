@@ -20,7 +20,7 @@ struct Vol_0_uint64_t
     uint64_t volatile f;
 };
 
-uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* a0, uint8_t* a1)
+uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* self, uint8_t* psourceFile)
 {
     uint32_t h8;
     uint8_t* v0;
@@ -37,35 +37,35 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* a0, uint8_t* a1)
     uint64_t r4;
     uint8_t* t5;
     uint8_t* r6;
-    ((Vol_0_uint64_t*)(a0))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    *(uint32_t*)(a0 + 0x8) = 1;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)0;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_GFx_ZLibFile_vftable;
-    if (((uint64_t)a1 != (uint64_t)0)) {
-        t0 = *(uint64_t*)(a1);
-        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x10))(a1);
+    ((Vol_0_uint64_t*)(self))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    *(uint32_t*)(self + 0x8) = 1;
+    *(uint64_t*)(self + 0x10) = (uint64_t)0;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ZLibFile_vftable;
+    if (((uint64_t)psourceFile != (uint64_t)0)) {
+        t0 = *(uint64_t*)(psourceFile);
+        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x10))(psourceFile);
         if (((uint8_t)r1 != (uint8_t)0x0)) {
             t2 = Scaleform_Memory_pGlobalHeap;
             h8 = 2;
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-            r4 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70))(t2, a0, 0x2080, (uint8_t*)&h8);
+            r4 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70))(t2, self, 0x2080, (uint8_t*)&h8);
             t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x70);
             if ((r4 != (uint64_t)0)) {
-                r6 = Scaleform_GFx_ZLibFileImpl_ctor((uint8_t*)r4, a1);
+                r6 = Scaleform_GFx_ZLibFileImpl_ctor((uint8_t*)r4, psourceFile);
                 v0 = r6;
                 v1 = r6;
             } else {
                 v0 = 0;
                 v1 = 0;
             }
-            *(uint64_t*)(a0 + 0x10) = (uint64_t)v0;
+            *(uint64_t*)(self + 0x10) = (uint64_t)v0;
             v2 = v0;
             v3 = v1;
         } else {
             v2 = 0;
             v3 = 0;
         }
-        v4 = a1;
+        v4 = psourceFile;
         v5 = v2;
         v6 = v3;
     } else {
@@ -73,7 +73,7 @@ uint64_t Scaleform_GFx_ZLibFile_ctor(uint8_t* a0, uint8_t* a1)
         v5 = 0;
         v6 = Scaleform_GFx_ZLibFile_vftable;
     }
-    return (uint64_t)a0;
+    return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_GFx_ZLibFile_ctor
 
@@ -835,25 +835,25 @@ public:
     virtual uint64_t Invoke(uint32_t, uint32_t) = 0;
 };
 
-uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t arg1)
+uint64_t Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>((arg1 + 8) + 0x64) = 0;
-    *reinterpret_cast<uint8_t*>((arg1 + 8) + 0x60) = static_cast<uint8_t>(0);
-    const uint64_t callResult1 = inflateReset_2((arg1 + 8));
+    *reinterpret_cast<uint32_t*>((self + 8) + 0x64) = 0;
+    *reinterpret_cast<uint8_t*>((self + 8) + 0x60) = static_cast<uint8_t>(0);
+    const uint64_t callResult1 = inflateReset_2((self + 8));
     if (!(static_cast<uint32_t>(callResult1) == 0)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x6c) = 1;
+        *reinterpret_cast<uint32_t*>(self + 0x6c) = 1;
         return callResult1;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x60);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x60);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_59*>(value4)->Invoke(value5, 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x64) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x74) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x70) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x64) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x74) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x70) = 0;
     return callResult2;
 }
 }   // namespace ns_Scaleform_GFx_ZLibFileImpl_Reset
@@ -1066,13 +1066,13 @@ struct Scaleform_GFx_ZLibFile_ZLib_InitStream_Struct {
     uint32_t unk54;
 };
 
-extern "C" void Scaleform_GFx_ZLibFile_ZLib_InitStream(Scaleform_GFx_ZLibFile_ZLib_InitStream_Struct* self, uint64_t a2, uint64_t a3, uint32_t a4)
+extern "C" void Scaleform_GFx_ZLibFile_ZLib_InitStream(Scaleform_GFx_ZLibFile_ZLib_InitStream_Struct* self, uint64_t pallocowner, uint64_t pbuffer, uint32_t bufferSize)
 {
-    self->unk40 = a2;
-    self->unk10 = a3;
+    self->unk40 = pallocowner;
+    self->unk10 = pbuffer;
     self->unk30 = reinterpret_cast<uint64_t>(&Scaleform_GFx_ZLibAllocFunc);
     self->unk38 = reinterpret_cast<uint64_t>(&Scaleform_GFx_ZLibFreeFunc);
-    self->unk18 = a4;
+    self->unk18 = bufferSize;
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk48 = 0;

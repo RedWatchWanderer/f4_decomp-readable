@@ -503,8 +503,8 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(unsi
 
 unsigned __int64 hkStringMap_hkDataClassDict_hkContainerHeapAllocator_hasKey(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 r0 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(auiArg0, auiArg2);
-	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(auiArg0, auiArg1, r0);
+	unsigned __int64 findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(auiArg0, auiArg2);
+	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(auiArg0, auiArg1, findKey);
 	return auiArg1;
 }
 }   // namespace ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_hasKey
@@ -2392,10 +2392,10 @@ void hkDataWorldDict_ObjectTracker_replaceClassNameInInternHandle(Object* apThis
 	Local10 kLocal10;
 	if (auiArg1 != auiArg2)
 	{
-	Result0* r0 = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apThis->k90, auiArg1, 0);
+	Result0* hkContainerHeapAllocator = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apThis->k90, auiArg1, 0);
 	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(&apThis->k90, &kLocal10, auiArg1);
-	r0->u10 = auiArg2;
-	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apThis->k90, auiArg2, r0);
+	hkContainerHeapAllocator->u10 = auiArg2;
+	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&apThis->k90, auiArg2, hkContainerHeapAllocator);
 	}
 }
 }   // namespace ns_hkDataWorldDict_ObjectTracker_replaceClassNameInInternHandle
@@ -3459,7 +3459,7 @@ void hkDataClassDict_selfDestruct(Object* apArg1)
     }
     apArg1->m40 = 0;
     apArg1->m4c = 0x80000000;
-    int value13 = 0;
+    int index = 0;
     if (apArg1->m38 > 0)
     {
         __int64 cur = 0;
@@ -3478,8 +3478,8 @@ void hkDataClassDict_selfDestruct(Object* apArg1)
             Object5* result3 = (Object5*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             result3->m58->vf2(sub, 0x18);
             cur = cur + 8;
-            value13 = value13 + 1;
-        } while (value13 < apArg1->m38);
+            index = index + 1;
+        } while (index < apArg1->m38);
     }
     int value14 = apArg1->m3c;
     apArg1->m38 = 0;
@@ -5213,18 +5213,18 @@ public:
     virtual uint64_t Invoke(uint64_t, int64_t) = 0;
 };
 
-uint64_t VariableIntArrayImplementation_setInt(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x18);
     if (!(value1 != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-        *reinterpret_cast<uint32_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 4)) = static_cast<uint32_t>(arg3);
-        *reinterpret_cast<uint8_t*>(arg1 + 0x40) = 1;
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+        *reinterpret_cast<uint32_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) * 4)) = static_cast<uint32_t>(val);
+        *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
         return value2;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(arg1)->Invoke(arg2, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3))));
-    *reinterpret_cast<uint8_t*>(arg1 + 0x40) = 1;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(self)->Invoke(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
+    *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
     return callResult1;
 }
 }   // namespace ns_VariableIntArrayImplementation_setInt

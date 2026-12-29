@@ -2326,7 +2326,7 @@ public:
     void QueueHavokConstrainObjectsAndAdd(int32_t a, TESObjectREFR* r1, TESObjectREFR* r2, NiAVObject* o1, NiAVObject* o2, const NiPoint3& p1, const NiPoint3& p2, uint32_t u, float f, bool b);
 };
 
-void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int32_t a, TESObjectREFR* r1, TESObjectREFR* r2, NiAVObject* o1, NiAVObject* o2, const NiPoint3& p1, const NiPoint3& p2, uint32_t u, float f, bool b) {
+void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int32_t a, TESObjectREFR* r1, TESObjectREFR* r2, NiAVObject* o1, NiAVObject* o2, const NiPoint3& apAttachObjectB, const NiPoint3& arLocalOffsetA, uint32_t u, float f, bool b) {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x47;
@@ -2335,12 +2335,12 @@ void TaskQueueInterface::QueueHavokConstrainObjectsAndAdd(int32_t a, TESObjectRE
     task.ref2 = r2;
     task.obj1 = o1;
     task.obj2 = o2;
-    task.p1x = p1.x;
-    task.p1y = p1.y;
-    task.p1z = p1.z;
-    task.p2x = p2.x;
-    task.p2y = p2.y;
-    task.p2z = p2.z;
+    task.p1x = apAttachObjectB.x;
+    task.p1y = apAttachObjectB.y;
+    task.p1z = apAttachObjectB.z;
+    task.p2x = arLocalOffsetA.x;
+    task.p2y = arLocalOffsetA.y;
+    task.p2z = arLocalOffsetA.z;
     task.u60 = u;
     task.f68 = f;
     task.b70 = b;
@@ -3179,7 +3179,7 @@ struct TaskQueueInterface {
 };
 
 // src: PC_PDB_2019 0x140d5b990
-void TaskQueueInterface::QueueActorSetPosition(Actor* actor, void* p60, const NiPoint3& pos, float f48, bool b50, bool b58) {
+void TaskQueueInterface::QueueActorSetPosition(Actor* actor, void* apActor, const NiPoint3& pos, float f48, bool b50, bool b58) {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x1D;
@@ -3190,7 +3190,7 @@ void TaskQueueInterface::QueueActorSetPosition(Actor* actor, void* p60, const Ni
     task.f48 = f48;
     task.b50 = b50;
     task.b58 = b58;
-    task.p60 = p60;
+    task.p60 = apActor;
     if (actor) {
         _InterlockedIncrement(&actor->refCount28);
     }
@@ -3813,13 +3813,13 @@ extern BSSpinLock ActiveQueueLock;
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(LocalMessage*);
 
-void TaskQueueInterface_QueueMenuTextureDegrade(Owner* owner, uint32_t arg0, uint32_t arg1)
+void TaskQueueInterface_QueueMenuTextureDegrade(Owner* owner, uint32_t auiMaxPriority, uint32_t auiAmountToFree)
 {
     Message msg;
     memset(&msg, 0, 0x80);
     msg.type = 0x41;
-    msg.arg0 = arg0;
-    msg.arg1 = arg1;
+    msg.arg0 = auiMaxPriority;
+    msg.arg1 = auiAmountToFree;
 
     if (TaskQueueInterface_bActive != 0)
     {
@@ -5093,15 +5093,15 @@ struct TaskQueueInterface {
 };
 
 // src: PC_PDB_2019 0x140d5f310
-void TaskQueueInterface::QueueProcessWorkshopSwitchEvent(TESObjectREFR* a1, TESObjectREFR* a2, bool flag) {
-    if (!Workshop::IsWorkshopActi(*a1) || !Workshop::IsWorkshopItem(*a2)) {
+void TaskQueueInterface::QueueProcessWorkshopSwitchEvent(TESObjectREFR* self, TESObjectREFR* arWorkshop, bool flag) {
+    if (!Workshop::IsWorkshopActi(*self) || !Workshop::IsWorkshopItem(*arWorkshop)) {
         return;
     }
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x7F;
-    task.h1 = a1->GetHandle();
-    task.h2 = a2->GetHandle();
+    task.h1 = self->GetHandle();
+    task.h2 = arWorkshop->GetHandle();
     task.flag = flag;
     if (TaskQueueInterface_bActive) {
         unsigned long tid = TaskQueueInterface_ThreadID;
@@ -5375,16 +5375,16 @@ struct TaskQueueInterface {
 };
 
 // src: PC_PDB_2019 0x140d5f700
-void TaskQueueInterface::QueueAttackedBy(Actor* a1, Actor* a2, Arg3Obj* a3, void* a4) {
+void TaskQueueInterface::QueueAttackedBy(Actor* self, Actor* arAttacked, Arg3Obj* arAttacker, void* apWeapon) {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x78;
-    task.h1 = a1->GetActorHandle();
-    task.h2 = a2->GetActorHandle();
-    task.p1 = a3;
-    task.p2 = a4;
-    if (a3 && a3->inner) {
-        _InterlockedIncrement(&a3->inner->refCount);
+    task.h1 = self->GetActorHandle();
+    task.h2 = arAttacked->GetActorHandle();
+    task.p1 = arAttacker;
+    task.p2 = apWeapon;
+    if (arAttacker && arAttacker->inner) {
+        _InterlockedIncrement(&arAttacker->inner->refCount);
     }
     if (TaskQueueInterface_bActive) {
         unsigned long tid = TaskQueueInterface_ThreadID;
@@ -6239,12 +6239,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t TaskQueueInterface_lambda_20997ad3_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TaskQueueInterface_lambda_20997ad3_operator_call(uint64_t self, uint64_t pobj)
 {
     uint64_t outputValue1;
-    outputValue1 = arg2;
-    if (!(arg2 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2)->value);
+    outputValue1 = pobj;
+    if (!(pobj == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value);
     }
     NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value281 = outputValue1;
@@ -6272,12 +6272,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t TaskQueueInterface_lambda_20997ad3_helper_func_cdecl(uint64_t arg1)
+uint32_t TaskQueueInterface_lambda_20997ad3_helper_func_cdecl(uint64_t pobj)
 {
     uint64_t outputValue1;
-    outputValue1 = arg1;
-    if (!(arg1 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg1)->value);
+    outputValue1 = pobj;
+    if (!(pobj == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value);
     }
     NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value281 = outputValue1;
@@ -6383,13 +6383,13 @@ int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(Object* self)
 // @f4 0x140d63ac0
 namespace ns_TaskQueueInterface_lambda_93b8699e_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* arg0, char* arg1)
+uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* self, char* apObj)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg1))[20](arg1);
+    char* value1 = *reinterpret_cast<char**>(apObj);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(apObj))[20](apObj);
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(arg1);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(arg1))[45](arg1, 0);
+        char* value3 = *reinterpret_cast<char**>(apObj);
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(apObj))[45](apObj, 0);
     }
     return 0;
 }
@@ -6398,13 +6398,13 @@ uint32_t TaskQueueInterface_lambda_93b8699e_operator_call(char* arg0, char* arg1
 // @f4 0x140d63b00
 namespace ns_TaskQueueInterface_lambda_93b8699e_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t TaskQueueInterface_lambda_93b8699e_helper_func_cdecl(char* arg0)
+uint32_t TaskQueueInterface_lambda_93b8699e_helper_func_cdecl(char* apObj)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[20](arg0);
+    char* value1 = *reinterpret_cast<char**>(apObj);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(apObj))[20](apObj);
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(arg0))[45](arg0, 0);
+        char* value3 = *reinterpret_cast<char**>(apObj);
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(apObj))[45](apObj, 0);
     }
     return 0;
 }
@@ -6417,11 +6417,11 @@ void BSClothExtraData_ScaleSkinBones(char*, char*);
 extern char BSClothExtraData_ExtraDataStr[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t TaskQueueInterface_lambda_046e47ec_operator_call(char* arg0, char* arg1)
+uint32_t TaskQueueInterface_lambda_046e47ec_operator_call(char* self, char* apObj)
 {
-    char* result1 = NiObjectNET_GetExtraData(arg1, BSClothExtraData_ExtraDataStr);
+    char* result1 = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
+        char* value2 = *reinterpret_cast<char**>(self);
         BSClothExtraData_ScaleSkinBones(result1, value2);
     }
     return 0;
@@ -7281,11 +7281,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNod
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(void* table);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 4);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(table);
     }
 }
@@ -7350,19 +7350,19 @@ namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_20997ad3 {
 
 bool NiObjectGarbage_Add(uint8_t*);
 
-uint32_t BSVisit_TraverseScenegraphAVObjects_lambda_20997ad3(uint8_t* a0, uint64_t u1)
+uint32_t BSVisit_TraverseScenegraphAVObjects_lambda_20997ad3(uint8_t* apAVObject, uint64_t u1)
 {
     uint64_t h18;
     uint64_t t0;
-    int32_t r1;
-    if (((uint64_t)a0 != (uint64_t)0)) {
-        h18 = (uint64_t)a0;
-        _InterlockedIncrement((long*)(a0 + 0x8));
+    int32_t interlockedDecrement;
+    if (((uint64_t)apAVObject != (uint64_t)0)) {
+        h18 = (uint64_t)apAVObject;
+        _InterlockedIncrement((long*)(apAVObject + 0x8));
         NiObjectGarbage_Add((uint8_t*)&h18);
         t0 = h18;
         if ((t0 != (uint64_t)0)) {
-            r1 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((r1 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
             }
         }
@@ -7927,11 +7927,11 @@ namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call
 void CELLJobs_QueuePostRenderUpdate(char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call(char* arg0, char* arg1)
+uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call(char* self, char* akKey)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
-    char* value3 = *reinterpret_cast<char**>(arg1);
+    char* value3 = *reinterpret_cast<char**>(akKey);
     CELLJobs_QueuePostRenderUpdate(value3, value2);
     return 1;
 }
@@ -8509,17 +8509,17 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNod
 extern uint32_t BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t, uint64_t);
 extern void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(uint64_t);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(int64_t argument1,uint64_t *argument2,uint64_t argument3)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(int64_t self,uint64_t *aKey,uint64_t aValue)
 {
   uint64_t value1;
-  char value2;
+  char taskQueueInterface;
   uint8_t buffer8 [8];
 
-  value1 = *argument2;
-  value2 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint32_t)(value1 >> 4 & 0xffffffff), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(buffer8));
-  while (value2 == '\0') {
-    BSTScatterTableBase_Rehash_NiNodeSetHashPolicy((uint64_t)(argument1));
-    value2 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint32_t)(value1 >> 4 & 0xffffffff), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(buffer8));
+  value1 = *aKey;
+  taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint32_t)(value1 >> 4 & 0xffffffff), (uint64_t)(aKey), (uint64_t)(aValue), (uint64_t)(buffer8));
+  while (taskQueueInterface == '\0') {
+    BSTScatterTableBase_Rehash_NiNodeSetHashPolicy((uint64_t)(self));
+    taskQueueInterface = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint32_t)(value1 >> 4 & 0xffffffff), (uint64_t)(aKey), (uint64_t)(aValue), (uint64_t)(buffer8));
   }
   return;
 }
@@ -8530,14 +8530,14 @@ namespace ns_FilterBipedPartOnAdd_ShouldAddToWorld {
 char* bhkNPCollisionObject_GetCollisionFilterInfo(char*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FilterBipedPartOnAdd_ShouldAddToWorld(char* arg0, char* arg1)
+bool FilterBipedPartOnAdd_ShouldAddToWorld(char* self, char* apColObj)
 {
     uint64_t out1;
-    char* result1 = bhkNPCollisionObject_GetCollisionFilterInfo(arg1, &out1);
+    char* result1 = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &out1);
     uint32_t value2 = *reinterpret_cast<uint32_t*>(result1);
     uint32_t value3 = value2 >> 8;
     uint32_t value4 = value3 & 0x1f;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x8));
     bool value6 = value4 != value5;
     return value6;
 }

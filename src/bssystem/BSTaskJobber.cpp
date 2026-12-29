@@ -791,18 +791,18 @@ extern "C" bool BSTaskJobber_GetJobListAvailable(Cls* self)
 namespace ns_BSTaskJobber_SubmitCurrentJobListAndSwap {
 uint64_t BSJobs_JobList_Submit(uint64_t, uint32_t, uint32_t);
 
-void BSTaskJobber_SubmitCurrentJobListAndSwap(uint64_t arg1)
+void BSTaskJobber_SubmitCurrentJobListAndSwap(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x3c);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + (static_cast<uint64_t>(value1) * 4) + 0x40);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x3c);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + (static_cast<uint64_t>(value1) * 4) + 0x40);
     if (value2 == 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + (static_cast<uint64_t>(value1) * 8) + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + (static_cast<uint64_t>(value1) * 8) + 0x8);
     BSJobs_JobList_Submit(value3, 0, 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x3c) ^ 1);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x3c);
-    *reinterpret_cast<uint32_t*>(arg1 + (static_cast<uint64_t>(value6) * 4) + 0x40) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = (*reinterpret_cast<const uint32_t*>(self + 0x3c) ^ 1);
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x3c);
+    *reinterpret_cast<uint32_t*>(self + (static_cast<uint64_t>(value6) * 4) + 0x40) = 0;
     return;
 }
 }   // namespace ns_BSTaskJobber_SubmitCurrentJobListAndSwap

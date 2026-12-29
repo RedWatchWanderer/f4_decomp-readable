@@ -28,7 +28,7 @@ struct hkbGeneratorOutput::Tracks
     int m_numTracks;                   // 0x04  three or more tracks: the output has an LOD
     unsigned int unk08;                // 0x08
     unsigned int unk0C;                // 0x0C
-    unsigned short m_retargetingSkeletonMappers_m_data;              // 0x10  one 0x10-byte entry per track type; SetNumData resets the first m_numTracks
+    unsigned short unk10;              // 0x10  one 0x10-byte entry per track type; SetNumData resets the first m_numTracks
     short unk12;                       // 0x12
     unsigned int unk14;                // 0x14
     unsigned int unk18;                // 0x18
@@ -64,7 +64,7 @@ const size_t kTrackDataSize = 48;
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
-    void* m_retargetingSkeletonMappers_m_data;                        // 0x10
+    void* unk10;                        // 0x10
     void* unk18;                        // 0x18
     hkaSkeleton* m_skeleton;            // 0x20
 };

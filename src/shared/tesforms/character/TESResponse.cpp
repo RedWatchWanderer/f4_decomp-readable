@@ -35,6 +35,7 @@
 #include "MemoryManager.h"
 #include "shared/MapEntry.h"
 #include "Setting.h"
+#include "fields/TESResponse.h"
 
 // @f4 0x140611a00
 namespace ns_TESResponse_lambda_3917b636_operator_call {
@@ -386,33 +387,33 @@ extern uint64_t TESResponse_GetStopOnSceneEnd(uint64_t);
 extern void TESResponse_SetStopOnSceneEnd(uint64_t, uint64_t);
 extern void BSFixedStringCS_operator_assign(uint64_t, uint64_t);
 
-void TESResponse_Copy(int64_t argument1,int64_t argument2)
+void TESResponse_Copy(int64_t self,int64_t apCopy)
 {
-  uint8_t value1;
-  uint16_t value2;
+  uint8_t stopOnSceneEnd;
+  uint16_t indexForTypedKeyword;
   uint32_t value3;
   uint64_t value4;
 
-  memcpy_s((void *)(argument1 + 0x10), (size_t)(4), (const void *)(argument2 + 0x10), (size_t)(4));
-  BSFixedStringCS_operator_assign((uint64_t)(argument1), (uint64_t)(argument2));
-  value4 = TESResponse_GetSpeakerIdle((uint64_t)(argument2));
-  TESResponse_SetSpeakerIdle((uint64_t)(argument1), (uint64_t)(value4));
-  value4 = TESResponse_GetListenerIdle((uint64_t)(argument2));
-  TESResponse_SetListenerIdle((uint64_t)(argument1), (uint64_t)(value4));
-  *(uint16_t *)(argument1 + 0x10) = *(uint16_t *)(argument2 + 0x10);
-  value4 = TESResponse_GetCameraPath((uint64_t)(argument2));
-  TESResponse_SetCameraPath((uint64_t)(argument1), (uint64_t)(value4));
-  value3 = (uint32_t)TESResponse_GetCameraTargetAlias((uint64_t)(argument2));
-  TESResponse_SetCameraTargetAlias((uint64_t)(argument1), (uint64_t)(value3));
-  value3 = (uint32_t)TESResponse_GetCameraLocationAlias((uint64_t)(argument2));
-  TESResponse_SetCameraLocationAlias((uint64_t)(argument1), (uint64_t)(value3));
-  value1 = (uint8_t)TESResponse_GetStopOnSceneEnd((uint64_t)(argument2));
-  TESResponse_SetStopOnSceneEnd((uint64_t)(argument1), (uint64_t)(value1));
-  value4 = TESResponse_GetVoiceSound((uint64_t)(argument2));
-  TESResponse_SetVoiceSound((uint64_t)(argument1), (uint64_t)(value4));
-  value4 = BGSKeyword_GetTypedKeywordByIndex((uint64_t)(0xf), (uint64_t)(*(uint16_t *)(argument2 + 0x14)));
-  value2 = (uint16_t)BGSKeyword_GetIndexForTypedKeyword((uint64_t)(value4), (uint64_t)(0xf));
-  *(uint16_t *)(argument1 + 0x14) = value2;
+  memcpy_s((void *)(self + 0x10), (size_t)(4), (const void *)(apCopy + 0x10), (size_t)(4));
+  BSFixedStringCS_operator_assign((uint64_t)(self), (uint64_t)(apCopy));
+  value4 = TESResponse_GetSpeakerIdle((uint64_t)(apCopy));
+  TESResponse_SetSpeakerIdle((uint64_t)(self), (uint64_t)(value4));
+  value4 = TESResponse_GetListenerIdle((uint64_t)(apCopy));
+  TESResponse_SetListenerIdle((uint64_t)(self), (uint64_t)(value4));
+  ((fields::TESResponse *)self)->Data_uiPercent = ((fields::TESResponse *)apCopy)->Data_uiPercent;
+  value4 = TESResponse_GetCameraPath((uint64_t)(apCopy));
+  TESResponse_SetCameraPath((uint64_t)(self), (uint64_t)(value4));
+  value3 = (uint32_t)TESResponse_GetCameraTargetAlias((uint64_t)(apCopy));
+  TESResponse_SetCameraTargetAlias((uint64_t)(self), (uint64_t)(value3));
+  value3 = (uint32_t)TESResponse_GetCameraLocationAlias((uint64_t)(apCopy));
+  TESResponse_SetCameraLocationAlias((uint64_t)(self), (uint64_t)(value3));
+  stopOnSceneEnd = (uint8_t)TESResponse_GetStopOnSceneEnd((uint64_t)(apCopy));
+  TESResponse_SetStopOnSceneEnd((uint64_t)(self), (uint64_t)(stopOnSceneEnd));
+  value4 = TESResponse_GetVoiceSound((uint64_t)(apCopy));
+  TESResponse_SetVoiceSound((uint64_t)(self), (uint64_t)(value4));
+  value4 = BGSKeyword_GetTypedKeywordByIndex((uint64_t)(0xf), (uint64_t)(((fields::TESResponse *)apCopy)->FaceArchetype_KeywordIndex));
+  indexForTypedKeyword = (uint16_t)BGSKeyword_GetIndexForTypedKeyword((uint64_t)(value4), (uint64_t)(0xf));
+  ((fields::TESResponse *)self)->FaceArchetype_KeywordIndex = indexForTypedKeyword;
   return;
 }
 }   // namespace ns_TESResponse_Copy
@@ -939,8 +940,8 @@ unsigned short BGSKeyword_GetIndexForTypedKeyword(unsigned __int64, unsigned int
 
 void TESResponse_SetAnimFaceArchType(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned short r0 = BGSKeyword_GetIndexForTypedKeyword(auiArg1, 0xf);
-	unsigned __int64 v0 = r0;
+	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(auiArg1, 0xf);
+	unsigned __int64 v0 = indexForTypedKeyword;
 	apThis->u14 = (unsigned short)v0;
 }
 }   // namespace ns_TESResponse_SetAnimFaceArchType
@@ -6789,8 +6790,8 @@ unsigned short BGSKeyword_GetIndexForTypedKeyword(unsigned __int64, unsigned int
 
 void BGSTypedKeywordValue_15_SetKeyword(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned short r0 = BGSKeyword_GetIndexForTypedKeyword(auiArg1, 0xf);
-	unsigned __int64 v0 = r0;
+	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(auiArg1, 0xf);
+	unsigned __int64 v0 = indexForTypedKeyword;
 	apThis->u0 = (unsigned short)v0;
 }
 }   // namespace ns_BGSTypedKeywordValue_15_SetKeyword

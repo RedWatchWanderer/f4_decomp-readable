@@ -1212,9 +1212,9 @@ uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void AIPerkData_dtor(uint64_t arg1)
+void AIPerkData_dtor(uint64_t self)
 {
-    uint64_t loopValue1 = arg1 + 0xed0;
+    uint64_t loopValue1 = self + 0xed0;
     uint32_t loopValue2 = 0x9d;
     for (;;) {
         loopValue1 = (loopValue1 - 0x18);
@@ -2111,9 +2111,9 @@ struct Elem2_0
 
 unsigned int BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

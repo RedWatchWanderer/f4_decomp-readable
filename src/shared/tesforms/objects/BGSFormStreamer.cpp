@@ -434,10 +434,10 @@ extern "C" {
     void BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(void* param_rcx, void* param_rdx);
 }
 
-int32_t BGSFormStreamer_lambda_401be432_operator_call(void* param_rcx, void* param_rdx)
+int32_t BGSFormStreamer_lambda_401be432_operator_call(void* self, void* apFile)
 {
-    void* param_rcx_deref = *(void**)param_rcx;
-    void* param_rdx_adj = (void*)((uint8_t*)param_rdx + 0x70);
+    void* param_rcx_deref = *(void**)self;
+    void* param_rdx_adj = (void*)((uint8_t*)apFile + 0x70);
 
     BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(param_rcx_deref, param_rdx_adj);
 
@@ -451,10 +451,10 @@ extern "C" {
     void BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(void* param_rcx, void* param_rdx);
 }
 
-int32_t BGSFormStreamer_lambda_c2f858c9_operator_call(void* param_rcx, void* param_rdx)
+int32_t BGSFormStreamer_lambda_c2f858c9_operator_call(void* self, void* apFile)
 {
-    void* param_rcx_deref = *(void**)param_rcx;
-    void* param_rdx_adj = (void*)((uint8_t*)param_rdx + 0x70);
+    void* param_rcx_deref = *(void**)self;
+    void* param_rdx_adj = (void*)((uint8_t*)apFile + 0x70);
 
     BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shl_char(param_rcx_deref, param_rdx_adj);
 
@@ -692,21 +692,21 @@ struct Cls {
 
 extern "C" Cls* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_shr_char(Cls* self, char* dest)
 {
-    const char* r8 = self->cursor;
+    const char* cursor2 = self->cursor;
     char buf[4];
-    buf[0] = *r8;
-    ++r8;
-    self->cursor = r8;
-    ++r8;
-    buf[1] = *(r8 - 1);
-    self->cursor = r8;
-    ++r8;
-    buf[2] = *(r8 - 1);
-    self->cursor = r8;
-    buf[3] = *r8;
-    ++r8;
+    buf[0] = *cursor2;
+    ++cursor2;
+    self->cursor = cursor2;
+    ++cursor2;
+    buf[1] = *(cursor2 - 1);
+    self->cursor = cursor2;
+    ++cursor2;
+    buf[2] = *(cursor2 - 1);
+    self->cursor = cursor2;
+    buf[3] = *cursor2;
+    ++cursor2;
     uint32_t len = *reinterpret_cast<uint32_t*>(buf);
-    self->cursor = r8;
+    self->cursor = cursor2;
     if (len != 0) {
         strcpy_s(dest, len, self->cursor);
         self->cursor += len;

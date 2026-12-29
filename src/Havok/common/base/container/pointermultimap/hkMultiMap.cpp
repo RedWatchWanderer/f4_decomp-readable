@@ -85,18 +85,18 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkMultiMap_clear_hkMultiMapOperations(uint64_t);
 
-int64_t * hkMultiMap_ctor_uint64_hkMultiMapOperations(int64_t *argument1)
+int64_t * hkMultiMap_ctor_uint64_hkMultiMapOperations(int64_t *self)
 {
   int64_t value1;
 
   value1 = ((Callback2R)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 8)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(0x100));
-  *(uint32_t *)(argument1 + 1) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0xc) = 0xf;
-  *argument1 = value1;
+  *(uint32_t *)(self + 1) = 0;
+  *(uint32_t *)((int64_t)self + 0xc) = 0xf;
+  *self = value1;
   if (value1 != 0) {
-    hkMultiMap_clear_hkMultiMapOperations((uint64_t)(argument1));
+    hkMultiMap_clear_hkMultiMapOperations((uint64_t)(self));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkMultiMap_ctor_uint64_hkMultiMapOperations
 
@@ -142,18 +142,18 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkMultiMap_clear_hkMultiMapIntegralOperations(uint64_t);
 
-int64_t * hkMultiMap_ctor_hkMultiMapIntegralOperations(int64_t *argument1)
+int64_t * hkMultiMap_ctor_hkMultiMapIntegralOperations(int64_t *self)
 {
   int64_t value1;
 
   value1 = ((Callback2R)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 8)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(0x100));
-  *(uint32_t *)(argument1 + 1) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0xc) = 0xf;
-  *argument1 = value1;
+  *(uint32_t *)(self + 1) = 0;
+  *(uint32_t *)((int64_t)self + 0xc) = 0xf;
+  *self = value1;
   if (value1 != 0) {
-    hkMultiMap_clear_hkMultiMapIntegralOperations((uint64_t)(argument1));
+    hkMultiMap_clear_hkMultiMapIntegralOperations((uint64_t)(self));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkMultiMap_ctor_uint64_hkMultiMapIntegralOperations
 
@@ -176,12 +176,12 @@ struct Array {
     uint32_t count;
 };
 
-void hkMultiMap_dtor_hkMultiMapOperations(Array* a1)
+void hkMultiMap_dtor_hkMultiMapOperations(Array* self)
 {
-    if ((a1->flags & 0x80000000u) != 0)
+    if ((self->flags & 0x80000000u) != 0)
         return;
     Allocator* alloc = &hkContainerHeapAllocator_s_alloc;
-    alloc->blockFree(a1->data, (a1->count + 1) * 16);
+    alloc->blockFree(self->data, (self->count + 1) * 16);
 }
 }   // namespace ns_hkMultiMap_dtor_hkMultiMapOperations
 
@@ -204,12 +204,12 @@ struct Array {
     uint32_t count;
 };
 
-void hkMultiMap_dtor_hkMultiMapIntegralOperations(Array* a1)
+void hkMultiMap_dtor_hkMultiMapIntegralOperations(Array* self)
 {
-    if ((a1->flags & 0x80000000u) != 0)
+    if ((self->flags & 0x80000000u) != 0)
         return;
     Allocator* alloc = &hkContainerHeapAllocator_s_alloc;
-    alloc->blockFree(a1->data, (a1->count + 1) * 16);
+    alloc->blockFree(self->data, (self->count + 1) * 16);
 }
 }   // namespace ns_hkMultiMap_dtor_hkMultiMapIntegralOperations
 
@@ -351,46 +351,46 @@ void hkMultiMap_operator_delete_hkMultiMapIntegralOperations(void* p, uint64_t _
 
 // @f4 0x1419ea5c0
 namespace ns_hkMultiMap_clear_hkMultiMapOperations {
-void hkMultiMap_clear_hkMultiMapOperations(int64_t *argument1)
+void hkMultiMap_clear_hkMultiMapOperations(int64_t *self)
 {
   int value1;
-  int64_t value2;
+  int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)argument1 + 0xc) + 1;
+  value1 = *(int *)((int64_t)self + 0xc) + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
-    value2 = 0;
+    index = 0;
     do {
-      *(uint64_t *)(value2 + *argument1) = 0xffffffffffffffff;
+      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
       value3 = value3 + -1;
-      value2 = value2 + 0x10;
+      index = index + 0x10;
     } while (value3 != 0);
   }
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
+  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
 }   // namespace ns_hkMultiMap_clear_hkMultiMapOperations
 
 // @f4 0x1419ea5f0
 namespace ns_hkMultiMap_clear_hkMultiMapIntegralOperations {
-void hkMultiMap_clear_hkMultiMapIntegralOperations(int64_t *argument1)
+void hkMultiMap_clear_hkMultiMapIntegralOperations(int64_t *self)
 {
   int value1;
-  int64_t value2;
+  int64_t index;
   int64_t value3;
 
-  value1 = *(int *)((int64_t)argument1 + 0xc) + 1;
+  value1 = *(int *)((int64_t)self + 0xc) + 1;
   value3 = (int64_t)value1;
   if (0 < value1) {
-    value2 = 0;
+    index = 0;
     do {
-      *(uint64_t *)(value2 + *argument1) = 0xffffffffffffffff;
+      *(uint64_t *)(index + *self) = 0xffffffffffffffff;
       value3 = value3 + -1;
-      value2 = value2 + 0x10;
+      index = index + 0x10;
     } while (value3 != 0);
   }
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
+  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
   return;
 }
 }   // namespace ns_hkMultiMap_clear_hkMultiMapIntegralOperations
@@ -450,22 +450,22 @@ Dummy* Map::hkMultiMap_findKey_hkMultiMapOperations(unsigned __int64 key) const
 
 // @f4 0x1419ea680
 namespace ns_hkMultiMap_findKey_hkMultiMapIntegralOperations {
-uint64_t hkMultiMap_findKey_hkMultiMapIntegralOperations(int64_t *argument1,int64_t argument2)
+uint64_t hkMultiMap_findKey_hkMultiMapIntegralOperations(int64_t *self,int64_t key)
 {
   uint32_t value1;
   int64_t value2;
   uint32_t value3;
 
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  value3 = (int)argument2 * -0x61c8864f & value1;
-  value2 = *(int64_t *)(*argument1 + (uint64_t)value3 * 0x10);
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  value3 = (int)key * -0x61c8864f & value1;
+  value2 = *(int64_t *)(*self + (uint64_t)value3 * 0x10);
   while( true ) {
     if (value2 == -1) {
       return (int64_t)(int)(value1 + 1);
     }
-    if (value2 == argument2) break;
+    if (value2 == key) break;
     value3 = value3 + 1 & value1;
-    value2 = *(int64_t *)(*argument1 + (uint64_t)value3 * 0x10);
+    value2 = *(int64_t *)(*self + (uint64_t)value3 * 0x10);
   }
   return (uint64_t)value3;
 }
@@ -1766,7 +1766,7 @@ template void hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralO
 namespace ns_hkMultiMap_removeAll_hkMultiMapOperations {
 void hkMultiMap_remove_uint64_Dummy(__int64, int, __int64);
 
-int hkMultiMap_removeAll(__int64 a0, __int64 a1)
+int hkMultiMap_removeAll(__int64 self, __int64 key)
 {
     __int64 v1005;
     __int64 v1006;
@@ -1787,14 +1787,14 @@ int hkMultiMap_removeAll(__int64 a0, __int64 a1)
     __int64 v1034;
     __int64 v1035;
     unsigned int v1039;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-    v1006 = (__int64)((__int64)(a1));
-    v1007 = (__int64)((__int64)(a0));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1006 = (__int64)((__int64)(key));
+    v1007 = (__int64)((__int64)(self));
     v1008 = (__int64)((unsigned __int64)(v1006) >> (unsigned char)4);
     v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (__int64)((__int64)(a1));
+    v1010 = (__int64)((__int64)(key));
     v1011 = (unsigned int)((unsigned int)(v1008) * (unsigned int)(-1640531535));
-    v1012 = (unsigned int)(v1011 & (unsigned int)*(int*)((char*)((__int64)(a0)) + 12));
+    v1012 = (unsigned int)(v1011 & (unsigned int)*(int*)((char*)((__int64)(self)) + 12));
     v1013 = (unsigned int)(v1012);
     v1014 = (unsigned int)(v1013);
     v1015 = (unsigned int)(v1012);

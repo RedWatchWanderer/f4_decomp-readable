@@ -116,8 +116,8 @@ void Scaleform_Render_TextLayout_dtor(Object* apThis)
 {
 	apThis->p0 = Scaleform_Render_TextLayout_vftable;
 	Scaleform_Render_TextLayout_Clear();
-	unsigned __int64 v0 = apThis->u70;
-	Scaleform_Memory_pGlobalHeap->V12(v0);
+	unsigned __int64 u702 = apThis->u70;
+	Scaleform_Memory_pGlobalHeap->V12(u702);
 	Scaleform_RefCountImplCore_dtor(apThis);
 }
 }   // namespace ns_Scaleform_Render_TextLayout_dtor

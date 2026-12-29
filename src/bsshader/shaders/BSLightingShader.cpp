@@ -15,6 +15,7 @@
 #include "shared/NiColorA.h"
 #include "NiExtraData.h"
 #include "NiPointer.h"
+#include "fields/BSLightingShader.h"
 
 // @f4 0x14289ccf0
 namespace ns_BSLightingShader_ctor {
@@ -49,17 +50,17 @@ __int64 BSLightingShader_ctor(__int64 obj)
         value += value;
         if (value < 256) goto again;
     }
-    *(int*)((char*)obj + 0x12c) = value;
-    *(int*)((char*)obj + 0x130) = value;
-    *(__int64*)((char*)obj + 0x138) = (__int64)BSTScatterTableKernel_deadbeef;
-    *(int*)((char*)obj + 0x134) = value;
+    *(int *)&((fields::BSLightingShader *)obj)->PixelShaderPackageMap_uiSize = value;
+    *(int *)&((fields::BSLightingShader *)obj)->PixelShaderPackageMap_uiFree = value;
+    *(__int64 *)&((fields::BSLightingShader *)obj)->PixelShaderPackageMap_pTerminator = (__int64)BSTScatterTableKernel_deadbeef;
+    *(int *)&((fields::BSLightingShader *)obj)->PixelShaderPackageMap_uiLastFree = value;
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
     }
     ptr = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, (__int64)value << 4, 0, 0);
-    *(__int64*)((char*)obj + 0x148) = ptr;
+    *(__int64 *)&((fields::BSLightingShader *)obj)->PixelShaderPackageMap_pTable = ptr;
     if (ptr != 0) {
-        count2 = *(int*)((char*)obj + 0x12c);
+        count2 = *(int *)&((fields::BSLightingShader *)obj)->PixelShaderPackageMap_uiSize;
         if (count2 != 0) {
             cursor = ptr + 8;
             do {
@@ -69,8 +70,8 @@ __int64 BSLightingShader_ctor(__int64 obj)
             } while (count2 != 0);
         }
     }
-    *(int*)((char*)obj + 0x18) = 8;
-    *(int*)((char*)obj + 0x150) = 0;
+    ((fields::BSLightingShader *)obj)->iShaderType = 8;
+    *(int *)&((fields::BSLightingShader *)obj)->uiFrameID = 0;
     BSLightingShader_pInstance = obj;
     return obj;
 }
@@ -936,7 +937,7 @@ namespace ns_BSLightingShader_IncrementFrameID {
 
 void BSLightingShader_IncrementFrameID(void* self, void* a2)
 {
-    ++(*(int*)((char*)self + 0x150));
+    ++(*(int *)&((fields::BSLightingShader *)self)->uiFrameID);
 }
 }   // namespace ns_BSLightingShader_IncrementFrameID
 

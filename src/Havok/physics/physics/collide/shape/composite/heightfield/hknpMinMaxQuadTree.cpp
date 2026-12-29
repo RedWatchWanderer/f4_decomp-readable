@@ -98,15 +98,15 @@ public:
 };
 
 // src: PC_PDB_2019 0x1417c3040
-void hknpMinMaxQuadTree::updateRegion(int x0, int z0, int x1, int z1,
+void hknpMinMaxQuadTree::updateRegion(int self, int z0, int x1, int z1,
                                       float *newMinOut, float *newMaxOut) {
   for (int level = 1; level < m_coarseTreeData.getSize(); ++level) {
     MinMaxLevel &dst = m_coarseTreeData[level];
-    x0 /= 2;
+    self /= 2;
     x1 /= 2;
     z0 /= 2;
     z1 /= 2;
-    for (int x = x0; x <= x1; ++x) {
+    for (int x = self; x <= x1; ++x) {
       int cx = 2 * x;
       for (int z = z0; z <= z1; ++z) {
 

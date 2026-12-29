@@ -202,17 +202,16 @@ float AiFormulas::GetBarterValue(float afBaseValue, float afCharisma, bool abSel
     {
         fLimit = fBarterSellMax_uValue_str;
         if (!(fRatio > fLimit))
-            goto done;
+            return fResult;
     }
     else
     {
         fLimit = fBarterBuyMax_uValue_str;
         if (fRatio >= fLimit)
-            goto done;
+            return fResult;
     }
     fResult = fLimit * afBaseValue;
     fNewPrice = fResult;
-done:
     return fResult;
 }
 }   // namespace ns_AiFormulas_GetBarterValue

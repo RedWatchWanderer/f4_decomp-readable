@@ -27,16 +27,16 @@ extern unsigned char SettingT_INISettingCollection_vftable[];
 extern uint64_t SettingT_INISettingCollection_pCollection;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 
-uint64_t bhkMultithreadedSystem_dtor(uint64_t arg1)
+uint64_t bhkMultithreadedSystem_dtor(uint64_t self)
 {
     bhkMultithreadedSystem_QuitMTSystem();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     static_cast<uint32_t>(CloseHandle(reinterpret_cast<void*>(value2)));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(SettingT_INISettingCollection_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(SettingT_INISettingCollection_vftable);
     SettingT_INISettingCollection_InitCollection();
     const uint64_t value6 = SettingT_INISettingCollection_pCollection;
-    reinterpret_cast<DispatchInterface_36*>(value6)->Invoke(arg1 + 0x8);
-    const uint64_t callResult5 = Setting_dtor(arg1 + 0x8);
+    reinterpret_cast<DispatchInterface_36*>(value6)->Invoke(self + 0x8);
+    const uint64_t callResult5 = Setting_dtor(self + 0x8);
     BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem = 0;
     return callResult5;
 }
@@ -544,7 +544,7 @@ void BSJobs_JobList_Submit(__int64, int, int);
 void BSJobs_JobList_Wait(__int64);
 __int64 BSJobs_JobList_IsSubmitted(__int64);
 
-struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while (_InterlockedCompareExchange(&l, 1, 0) != 0) { if (n < 10000) { ++n; imp_Sleep(0); } else { imp_Sleep(1); } } _mm_mfence(); } void Unlock() throw() { _mm_mfence(); _InterlockedExchange(&l, 0); } }; void bhkThreadPool_processTaskQueue(__int64 a0, __int64 a1, int a2)
+struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while (_InterlockedCompareExchange(&l, 1, 0) != 0) { if (n < 10000) { ++n; imp_Sleep(0); } else { imp_Sleep(1); } } _mm_mfence(); } void Unlock() throw() { _mm_mfence(); _InterlockedExchange(&l, 0); } }; void bhkThreadPool_processTaskQueue(__int64 self, __int64 apTaskQueue, int aeWaitingMode)
 {
     unsigned int v1008;
     unsigned int v1009;
@@ -557,7 +557,7 @@ struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while
     ;
     ;
     __int64 v1031;
-    __int64 v1036;
+    __int64 submitted;
     __int64 v1045;
     struct { unsigned int rz_v; } v1058;
     __int64 v1059;
@@ -567,16 +567,16 @@ struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while
     __int64 v1076;
     unsigned int v1077;
     unsigned int v1078;
-    int v1092;
+    int interlockedExchange;
     ;
     ;
     ;
     __int64 t26;
     v1008 = (unsigned int)((unsigned int)0);
-    v1009 = (unsigned int)((unsigned int)(a2));
-    v1010 = (__int64)((__int64)(a1));
-    v1011 = (__int64)((__int64)(a0));
-    v1012.rz_v = (__int64)((__int64)(a0) + (__int64)48);
+    v1009 = (unsigned int)((unsigned int)(aeWaitingMode));
+    v1010 = (__int64)((__int64)(apTaskQueue));
+    v1011 = (__int64)((__int64)(self));
+    v1012.rz_v = (__int64)((__int64)(self) + (__int64)48);
     v1013 = (unsigned int)((unsigned int)0);
 
     v1015 = (unsigned int)((int)1);
@@ -584,8 +584,8 @@ struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while
     ((SpLk46*)(v1012.rz_v))->Lock();
 
     v1031 = (__int64)(*(__int64*)((char*)(v1011) + 32));
-    v1036 = (__int64)BSJobs_JobList_IsSubmitted((__int64)(v1031));
-    if ((unsigned char)(v1036) != (unsigned char)0) {
+    submitted = (__int64)BSJobs_JobList_IsSubmitted((__int64)(v1031));
+    if ((unsigned char)(submitted) != (unsigned char)0) {
         v1045 = (__int64)(*(__int64*)((char*)(v1011) + 32));
         BSJobs_JobList_Wait((__int64)(v1045));
     }
@@ -609,7 +609,7 @@ struct SpLk46 { volatile long l; void Lock() throw() { unsigned int n = 0; while
     if (v1012.rz_v != (__int64)0) {
         _mm_mfence();
         t26 = (__int64)((__int64)&*(int*)((char*)(v1012.rz_v)));
-        v1092 = (int)_InterlockedExchange((long*)(t26), (long)((int)(v1008)));
+        interlockedExchange = (int)_InterlockedExchange((long*)(t26), (long)((int)(v1008)));
     }
     return;
 }

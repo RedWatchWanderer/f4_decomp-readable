@@ -27,10 +27,10 @@ void ImageSpaceModifierInstanceForm_Apply(Object* apThis)
 {
 	if (apThis->f10 > 0.0f || 0.0f < apThis->f38)
 	{
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	TESImageSpaceModifier_Apply(v0, apThis->f20, apThis->f10, apThis->u18);
+	TESImageSpaceModifier_Apply(u282, apThis->f20, apThis->f10, apThis->u18);
 	return;
 	}
 	}

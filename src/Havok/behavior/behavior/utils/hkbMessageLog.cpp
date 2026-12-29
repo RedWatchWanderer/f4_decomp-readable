@@ -50,12 +50,12 @@ Result* hkbMessageLog_ctor(Result* result)
 namespace ns_hkbMessageLog_dtor {
 extern void hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor(uint64_t, uint64_t);
 
-void hkbMessageLog_dtor(int64_t *argument1)
+void hkbMessageLog_dtor(int64_t *self)
 {
-  if (*argument1 == 0) {
+  if (*self == 0) {
     return;
   }
-  hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor((uint64_t)(*argument1), (uint64_t)(1));
+  hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor((uint64_t)(*self), (uint64_t)(1));
   return;
 }
 }   // namespace ns_hkbMessageLog_dtor
@@ -80,9 +80,9 @@ unsigned int hkbMessageLog_getNumMessages(const Record* record)
 
 // @f4 0x141f2b0d0
 namespace ns_hkbMessageLog_getMessage {
-uint64_t hkbMessageLog_getMessage(uint64_t *argument1,int argument2)
+uint64_t hkbMessageLog_getMessage(uint64_t *self,int i)
 {
-  return *(uint64_t *)(*(int64_t *)*argument1 + (int64_t)argument2 * 8) & 0xfffffffffffffffe;
+  return *(uint64_t *)(*(int64_t *)*self + (int64_t)i * 8) & 0xfffffffffffffffe;
 }
 }   // namespace ns_hkbMessageLog_getMessage
 

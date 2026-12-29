@@ -445,33 +445,33 @@ void WorldCameraMode_DoCameraMoveTransition()
 	}
 	LocalType* v0 = tes_2;
 	BSSegmentedTriShape_bDisableSegmentedTriShapes = 1;
-	Type4_98* v1 = v0->p98;
-	if (v1)
+	Type4_98* p982 = v0->p98;
+	if (p982)
 	{
 	WorldCameraMode_pPreviousRegion = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48;
-	Sky_StoreCloudTextures(v1);
-	Sky_PerformWeatherStateOp(v1, 0);
-	Sky_SetMode(v1, 3);
-	Result4* r4 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-	unsigned __int64 v2 = r4->u738;
-	if (v2)
+	Sky_StoreCloudTextures(p982);
+	Sky_PerformWeatherStateOp(p982, 0);
+	Sky_SetMode(p982, 3);
+	Result4* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+	unsigned __int64 u7382 = instance->u738;
+	if (u7382)
 	{
-	Sky_ForceWeather(v1, v2, 1);
+	Sky_ForceWeather(p982, u7382, 1);
 	}
-	Result6* r6 = TESWaterSystem_FindWaterReflectionCubeMap(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, 0);
-	if (r6)
+	Result6* waterReflectionCubeMap = TESWaterSystem_FindWaterReflectionCubeMap(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, 0);
+	if (waterReflectionCubeMap)
 	{
-	r6->u10 = r6->u10 | 0x1000;
+	waterReflectionCubeMap->u10 = waterReflectionCubeMap->u10 | 0x1000;
 	}
-	WorldCameraMode_pPreviousLightingTemplate = v1->u28;
-	v1->u28 = 0;
-	Sky_Update(v1, 0.0f);
+	WorldCameraMode_pPreviousLightingTemplate = p982->u28;
+	p982->u28 = 0;
+	Sky_Update(p982, 0.0f);
 	ImageSpaceManager_SetOverrideBaseData(ImageSpaceManager_pInstance, TESWeather_kImageSpaceBaseData);
 	ImageSpaceManager_ResetToBaseData(ImageSpaceManager_pInstance);
 	ImageSpaceManager_FinishApplyModifiers(ImageSpaceManager_pInstance);
 	ImageSpaceManager_SetLUTData(ImageSpaceManager_pInstance, TESWeather_kImageSpaceLUTData);
-	v1->p80->p10->V45(1);
-	v1->p80->p18->V45(1);
+	p982->p80->p10->V45(1);
+	p982->p80->p18->V45(1);
 	}
 	AppResourceCaching_Resume();
 }

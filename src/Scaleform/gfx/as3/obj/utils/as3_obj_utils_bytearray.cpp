@@ -4512,12 +4512,12 @@ namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_ctor {
 extern uint8_t Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_vftable[];
 extern void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor();
-  argument1[0xe] = argument1[0xe] | 1;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_vftable);
-  return argument1;
+  self[0xe] = self[0xe] | 1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_vftable);
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_ByteArray_ctor
 
@@ -4644,13 +4644,13 @@ namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_ctor {
 extern uint8_t Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_vftable[];
 extern void Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_InstanceTraits_fl_Object_ctor();
-  argument1[0xe] = argument1[0xe] | 1;
-  *(uint32_t *)(argument1 + 0xf) = 10;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_vftable);
-  return argument1;
+  self[0xe] = self[0xe] | 1;
+  *(uint32_t *)(self + 0xf) = 10;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_vftable);
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_utils_Dictionary_ctor
 
@@ -4705,13 +4705,13 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable);
-  argument1[10] = (uint64_t)"bigEndian";
-  argument1[0xb] = (uint64_t)"littleEndian";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_utils_Endian_vftable);
+  self[10] = (uint64_t)"bigEndian";
+  self[0xb] = (uint64_t)"littleEndian";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_utils_Endian_ctor
 
@@ -6567,12 +6567,12 @@ void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_scalar_deleting_dtor(Object* ap
 namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor {
 extern uint64_t Scaleform_GFx_AS3_Value_Convert2Boolean(uint64_t);
 
-void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor(int64_t argument1,int argument2,uint64_t argument3)
+void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_AS3Constructor(int64_t self,int argc,uint64_t argv)
 {
   char value1;
 
-  if ((argument2 != 0) && (value1 = (char)Scaleform_GFx_AS3_Value_Convert2Boolean((uint64_t)(argument3)), value1 != '\0')) {
-    *(uint8_t *)(argument1 + 0x40) = 1;
+  if ((argc != 0) && (value1 = (char)Scaleform_GFx_AS3_Value_Convert2Boolean((uint64_t)(argv)), value1 != '\0')) {
+    *(uint8_t *)(self + 0x40) = 1;
   }
   return;
 }
@@ -8812,12 +8812,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void* object, void* arg);
 void Scaleform_GFx_AS3_Value_Pick_Object(void* target, void* object);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeObject(void* target, void* arg, void* arg3)
+void Scaleform_GFx_AS3_InstanceTraits_fl_utils_Timer_MakeObject(void* target, void* arg, void* t)
 {
-    void* object = Scaleform_GFx_AS3_Traits_Alloc(arg3);
+    void* object = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (object != 0)
     {
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(object, arg3);
+        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(object, t);
         *(void**)object = &Scaleform_GFx_AS3_Instances_fl_utils_Timer_vftable;
         *(void**)((char*)object + 0x58) = 0;
         *(void**)((char*)object + 0x60) = 0;

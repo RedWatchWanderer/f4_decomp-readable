@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/generator/blender/hkbBlenderGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "fields/hkbBlenderGenerator.h"
 
 // @f4 0x1418cba00
 namespace ns_hkbBlenderGenerator_update {
@@ -165,9 +166,9 @@ bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& er
 
 // @f4 0x1418cbf40
 namespace ns_hkbBlenderGenerator_canRecycleOutput {
-uint8_t hkbBlenderGenerator_canRecycleOutput(int64_t argument1)
+uint8_t hkbBlenderGenerator_canRecycleOutput(int64_t self)
 {
-  if ((*(int *)(argument1 + 0xd4) == 1) && (*(float *)(argument1 + 0x88) == 0.0)) {
+  if ((((fields::hkbBlenderGenerator *)self)->m_numActiveChildren == 1) && (((fields::hkbBlenderGenerator *)self)->m_referencePoseWeightThreshold == 0.0)) {
     return 1;
   }
   return 0;

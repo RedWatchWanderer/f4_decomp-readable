@@ -1340,10 +1340,8 @@ extern "C" hknpBSWorld* bhkNPCollisionObject_AccessWorld(void* obj);
 // src: PC_PDB_2019 0x141dca7d0
 void bhkCharRigidBodyController::Init(bhkCharRigidBodyControllerCinfo& arInfo)
 {
-#ifdef __clang__
-    static_assert(__builtin_offsetof(bhkCharRigidBodyController, m_v1d0) == 0x1d0, "controller vector");
-    static_assert(__builtin_offsetof(bhkCharRigidBodyController, body) == 0x460, "rigid body");
-#endif
+    static_assert(offsetof(bhkCharRigidBodyController, m_v1d0) == 0x1d0, "controller vector");
+    static_assert(offsetof(bhkCharRigidBodyController, body) == 0x460, "rigid body");
     bhkCharacterRigidBodyCinfo& info = arInfo.RBInfo;
     info.m_v70 = m_v1d0;
     info.m_f58 = 4.0f;
@@ -1474,9 +1472,9 @@ void hknpBSCharacterRigidBody_setWorld(Type2_470*, unsigned __int64);
 void bhkCharRigidBodyController_SyncCharRB(Object* apThis)
 {
 	Local8 kLocal8;
-	Type2_470* v0 = apThis->p470;
-	unsigned __int64 r0 = bhkNPCollisionObject_AccessWorld();
-	hknpBSCharacterRigidBody_setWorld(v0, r0);
+	Type2_470* p4702 = apThis->p470;
+	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld();
+	hknpBSCharacterRigidBody_setWorld(p4702, accessWorld);
 	apThis->V65(&kLocal8);
 	unsigned int v1 = kLocal8.u0;
 	apThis->p470->u10 = v1;
@@ -1795,20 +1793,20 @@ typedef uint64_t (*MemberCallback_11)(uint64_t, uint64_t);
 typedef uint64_t (*MemberCallback_27)(uint64_t);
 uint64_t bhkNPCollisionObject_IsPendingAddToWorld(uint64_t, uint32_t);
 
-uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t arg1)
+uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
 {
     uint32_t outputValue1;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1);
-    (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x208))(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
+    (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x208))(self, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value231 = outputValue1;
     if (!(value231 == 0x7fffffff)) {
-        const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value331 + 0x210))(arg1);
+        const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value331 + 0x210))(self);
         const uint32_t value451 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x6c);
         if (!((value451 + 1) != 0)) {
-            const uint64_t callResult551 = bhkNPCollisionObject_IsPendingAddToWorld(arg1, (value451 + 1));
+            const uint64_t callResult551 = bhkNPCollisionObject_IsPendingAddToWorld(self, (value451 + 1));
             if (!(static_cast<uint8_t>(callResult551) == 0)) {
-                const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg1 + 0x470);
+                const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
                 if (!(value711 == 0)) {
                     const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
@@ -1820,7 +1818,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t arg1)
                 return static_cast<uint64_t>(0);
             }
         } else {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg1 + 0x470);
+            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
             if (!(value711 == 0)) {
                 const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
@@ -4195,17 +4193,17 @@ uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_AddUninitialized_bhkCharRigidBodyManager(char* arg0)
+uint32_t BSTArray_AddUninitialized_bhkCharRigidBodyManager(char* self)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((arg0 + 0x10), &out1, value1, 0x30);
+    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x30);
     return result2;
 }
 }   // namespace ns_BSTArray_AddUninitialized_bhkCharRigidBodyManager_HandleBumpedCharacterCmd

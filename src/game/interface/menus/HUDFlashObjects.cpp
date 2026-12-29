@@ -90,14 +90,14 @@ extern char FlashStealth_vftable_BSGFxDisplayObject[];
 extern char FlashStealth_vftable_BSTEventSink[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* FlashStealth_ctor(char* arg0, char* arg1, char* arg2)
+char* FlashStealth_ctor(char* self, char* arFlashObject, char* apMemberName)
 {
     char* result1 = nsHUDModes_QStealthMeterModesA();
-    HUDComponentBase_ctor(arg0, arg1, arg2, result1);
-    *reinterpret_cast<char**>(arg0) = FlashStealth_vftable_BSGFxDisplayObject;
-    *reinterpret_cast<char**>((arg0 + 0x50)) = FlashStealth_vftable_BSTEventSink;
-    HUDComponentBase_DisableWidgetDisplay(arg0);
-    return arg0;
+    HUDComponentBase_ctor(self, arFlashObject, apMemberName, result1);
+    *reinterpret_cast<char**>(self) = FlashStealth_vftable_BSGFxDisplayObject;
+    *reinterpret_cast<char**>((self + 0x50)) = FlashStealth_vftable_BSTEventSink;
+    HUDComponentBase_DisableWidgetDisplay(self);
+    return self;
 }
 }   // namespace ns_FlashStealth_ctor
 
@@ -176,16 +176,16 @@ uint64_t HUDComponentBase_EnableWidgetDisplay(uint64_t);
 extern uint32_t uLocationTextDisplayTime_uValue_str;
 extern float real_3a83126f;
 
-uint32_t FlashLocationText_ShowLocationText(uint64_t arg1, uint64_t arg2)
+uint32_t FlashLocationText_ShowLocationText(uint64_t self, uint64_t apLocationText)
 {
-    BSFixedString_operator_shl((arg1 + 0x108));
-    BSGFxDisplayObject_SetText(arg1, arg2);
-    HUDComponentBase_EnableWidgetDisplay(arg1);
+    BSFixedString_operator_shl((self + 0x108));
+    BSGFxDisplayObject_SetText(self, apLocationText);
+    HUDComponentBase_EnableWidgetDisplay(self);
     const uint32_t value4 = uLocationTextDisplayTime_uValue_str;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x100) = 1;
+    *reinterpret_cast<uint8_t*>(self + 0x100) = 1;
     const float value6 = real_3a83126f;
-    *reinterpret_cast<float*>(arg1 + 0xf8) = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
-    *reinterpret_cast<float*>(arg1 + 0xfc) = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
+    *reinterpret_cast<float*>(self + 0xf8) = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
+    *reinterpret_cast<float*>(self + 0xfc) = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
     return value4;
 }
 }   // namespace ns_FlashLocationText_ShowLocationText
@@ -203,7 +203,7 @@ extern unsigned char FlashVaultBoyCondition_vftable_BSGFxDisplayObject[];
 extern unsigned char FlashVaultBoyCondition_vftable_BSTEventSink[];
 extern unsigned char str_ConditionBoy_mc[];
 
-uint64_t FlashVaultBoyCondition_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t FlashVaultBoyCondition_ctor(uint64_t self, uint64_t arFlashObject, uint64_t apMemberName)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -212,21 +212,21 @@ uint64_t FlashVaultBoyCondition_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3
     };
     LocalHelperState1 localState1;
     const uint64_t callResult1 = nsHUDModes_QVaultBoyConditionImageModesA();
-    HUDComponentBase_ctor(arg1, arg2, arg3, callResult1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSGFxDisplayObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSTEventSink);
-    const uint64_t callResult3 = BSGFxObject_GetMember(arg1 + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_ConditionBoy_mc));
-    BSGFxDisplayObject_ctor_Scaleform_Value(arg1 + 0xf8, callResult3);
-    const uint32_t value7 = localState1.value2;
-    if ((static_cast<uint8_t>((value7 >> 6)) & 1) == 0) {
-        const uint64_t callResult5 = BSTValueEventSink_ConditionBoyEvent_ctor(arg1 + 0x148);
-        return arg1;
+    HUDComponentBase_ctor(self, arFlashObject, apMemberName, callResult1);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSGFxDisplayObject);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSTEventSink);
+    const uint64_t callResult3 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_ConditionBoy_mc));
+    BSGFxDisplayObject_ctor_Scaleform_Value(self + 0xf8, callResult3);
+    const uint32_t value22 = localState1.value2;
+    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
+        const uint64_t callResult5 = BSTValueEventSink_ConditionBoyEvent_ctor(self + 0x148);
+        return self;
     }
-    const uint64_t value8 = localState1.value3;
-    const uint64_t value9 = localState1.value1;
-    const uint64_t callResult5 = Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value9, reinterpret_cast<uintptr_t>(&localState1), value8);
-    BSTValueEventSink_ConditionBoyEvent_ctor(arg1 + 0x148);
-    return arg1;
+    const uint64_t value32 = localState1.value3;
+    const uint64_t value12 = localState1.value1;
+    const uint64_t callResult5 = Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&localState1), value32);
+    BSTValueEventSink_ConditionBoyEvent_ctor(self + 0x148);
+    return self;
 }
 }   // namespace ns_FlashVaultBoyCondition_ctor
 
@@ -488,7 +488,7 @@ extern unsigned char FlashDirectionalHitIndicators_SingleDirectionalHitIndicator
 extern unsigned char FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSTEventSink[];
 extern unsigned char str_Arc_mc[];
 
-uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64_t arg1)
+uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -497,18 +497,18 @@ uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64
     };
     LocalHelperState1 localState1;
     BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSGFxDisplayObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSTEventSink);
-    const uint64_t callResult2 = BSGFxObject_GetMember(arg1 + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_Arc_mc));
-    BSGFxDisplayObject_ctor_Scaleform_Value(arg1 + 0xb0, callResult2);
-    const uint32_t value6 = localState1.value2;
-    if ((static_cast<uint8_t>((value6 >> 6)) & 1) == 0) {
-        return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSGFxDisplayObject);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSTEventSink);
+    const uint64_t callResult2 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>(str_Arc_mc));
+    BSGFxDisplayObject_ctor_Scaleform_Value(self + 0xb0, callResult2);
+    const uint32_t value22 = localState1.value2;
+    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
+        return self;
     }
-    const uint64_t value7 = localState1.value3;
-    const uint64_t value8 = localState1.value1;
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value8, reinterpret_cast<uintptr_t>(&localState1), value7);
-    return arg1;
+    const uint64_t value32 = localState1.value3;
+    const uint64_t value12 = localState1.value1;
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&localState1), value32);
+    return self;
 }
 }   // namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor
 
@@ -942,22 +942,22 @@ extern uint8_t BSTFunction_FlashHitIndicator_vftable[];
 void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t *
-BSTFunction_FlashHitIndicator_ctor(uint64_t *argument1,int64_t argument2,uint64_t *argument3,uint64_t argument4,
-             uint64_t argument5)
+BSTFunction_FlashHitIndicator_ctor(uint64_t *self,int64_t arParentObject,uint64_t *apMemberFunc,uint64_t arFuncName,
+             uint64_t arFlashTarget)
 
 {
   int64_t value1;
 
-  value1 = argument2;
-  if (argument2 != 0) {
-    value1 = argument2 + 0x28;
+  value1 = arParentObject;
+  if (arParentObject != 0) {
+    value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(argument4),(uint64_t)(argument5));
-  *argument1 = (uint64_t)BSTFunction_FlashHitIndicator_vftable;
-  argument1[4] = *argument3;
-  argument1[5] = argument3[1];
-  argument1[6] = argument2;
-  return argument1;
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  *self = (uint64_t)BSTFunction_FlashHitIndicator_vftable;
+  self[4] = *apMemberFunc;
+  self[5] = apMemberFunc[1];
+  self[6] = arParentObject;
+  return self;
 }
 }   // namespace ns_BSTFunction_FlashHitIndicator_ctor
 
@@ -1221,10 +1221,10 @@ namespace ns_FlashLocationText_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t HUDComponentBase_dtor(uint64_t);
 
-uint64_t FlashLocationText_dtor(uint64_t arg1)
+uint64_t FlashLocationText_dtor(uint64_t self)
 {
-    BSFixedString_dtor((arg1 + 0x108));
-    return HUDComponentBase_dtor(arg1);
+    BSFixedString_dtor((self + 0x108));
+    return HUDComponentBase_dtor(self);
 }
 }   // namespace ns_FlashLocationText_dtor
 

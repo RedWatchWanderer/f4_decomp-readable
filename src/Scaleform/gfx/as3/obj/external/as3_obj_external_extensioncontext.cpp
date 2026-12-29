@@ -2030,9 +2030,9 @@ void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsG
 {
 	Local8 kLocal8;
 	apArg1->u0 = 0;
-	Result0* r0 = Scaleform_GFx_StateBag_GetLogState(&apThis->p28->p80->p2d0->p10->k10, &kLocal8);
+	Result0* logState = Scaleform_GFx_StateBag_GetLogState(&apThis->p28->p80->p2d0->p10->k10, &kLocal8);
 	unsigned __int64 v0 = kLocal8.u0;
-	Type8_0* v1 = r0->p0;
+	Type8_0* v1 = logState->p0;
 	if (v0)
 	{
 	Scaleform_RefCountImpl_Release(v0);
@@ -2119,9 +2119,9 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(void*, void*);
 void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsSet(Object* apThis)
 {
 	Local8 kLocal8;
-	Result0* r0 = Scaleform_GFx_StateBag_GetLogState(&apThis->p28->p80->p2d0->p10->k10, &kLocal8);
+	Result0* logState = Scaleform_GFx_StateBag_GetLogState(&apThis->p28->p80->p2d0->p10->k10, &kLocal8);
 	unsigned __int64 v0 = kLocal8.u0;
-	Type7_0* v1 = r0->p0;
+	Type7_0* v1 = logState->p0;
 	if (v0)
 	{
 	Scaleform_RefCountImpl_Release(v0);

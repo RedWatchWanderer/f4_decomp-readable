@@ -679,8 +679,8 @@ unsigned char TargetIsPlayer(Object* apThis)
 	unsigned __int64 v0 = apThis->u0;
 	if (v0)
 	{
-	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(v0);
-	if (r0)
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
+	if (targetAsActor)
 	{
 	unsigned __int64 r1 = MagicTarget_GetTargetAsActor(apThis->u0);
 	unsigned __int64 v1 = r1;

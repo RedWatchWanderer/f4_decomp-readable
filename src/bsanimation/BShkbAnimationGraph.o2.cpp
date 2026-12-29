@@ -6043,7 +6043,7 @@ extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 extern void LoadedBehavior_ctor_BSLoadedBehavior_2(void*, const void*);
 
-uint32_t BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Add(Obj* pThis, const void* arg2) {
+uint32_t BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Add(Obj* pThis, const void* aValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
     functor.m_o8 = pThis;
@@ -6053,7 +6053,7 @@ uint32_t BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Add(Obj* pThis, co
         void** arr = (pThis->m_o0 & 0x80000000) ? (void**)&pThis->m_o8 : (void**)pThis->m_o8;
         void* slot = &arr[idx];
         if (slot) {
-            LoadedBehavior_ctor_BSLoadedBehavior_2(slot, arg2);
+            LoadedBehavior_ctor_BSLoadedBehavior_2(slot, aValue);
         }
     }
     return idx;
@@ -6072,20 +6072,20 @@ struct Functor {
     void* allocator;
 };
 
-uint32_t __fastcall BSTArray_Add_PushedSpeedContourInfo(char* a1, char* a2) {
+uint32_t __fastcall BSTArray_Add_PushedSpeedContourInfo(char* self, char* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
-    functor.allocator = a1;
-    uint32_t cap = *reinterpret_cast<uint32_t*>(a1) & 0x7FFFFFFF;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a1 + 0x20, &functor, cap, 0x18);
+    functor.allocator = self;
+    uint32_t cap = *reinterpret_cast<uint32_t*>(self) & 0x7FFFFFFF;
+    uint32_t idx = BSTArrayBase_AddUninitialized(self + 0x20, &functor, cap, 0x18);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFF) {
-        char* base = (*reinterpret_cast<uint32_t*>(a1) & 0x80000000) ? (a1 + 8) : *reinterpret_cast<char**>(a1 + 8);
+        char* base = (*reinterpret_cast<uint32_t*>(self) & 0x80000000) ? (self + 8) : *reinterpret_cast<char**>(self + 8);
         char* elem = base + static_cast<size_t>(idx) * 0x18;
         if (elem) {
-            *reinterpret_cast<uint64_t*>(elem) = *reinterpret_cast<uint64_t*>(a2);
-            BSFixedString_ctor_2(elem + 8, a2 + 8);
-            *reinterpret_cast<uint8_t*>(elem + 0x10) = *reinterpret_cast<uint8_t*>(a2 + 0x10);
+            *reinterpret_cast<uint64_t*>(elem) = *reinterpret_cast<uint64_t*>(aValue);
+            BSFixedString_ctor_2(elem + 8, aValue + 8);
+            *reinterpret_cast<uint8_t*>(elem + 0x10) = *reinterpret_cast<uint8_t*>(aValue + 0x10);
         }
     }
     return idx;
@@ -6144,13 +6144,13 @@ namespace ns_BSTArray_Add_SavedLookAtModifierBoneData {
 class BSScrapArrayAllocator;
 uint64_t BSTArray_ConstructItems_SavedLookAtModifierBoneData(uint64_t, uint32_t, uint32_t, uint64_t);
 
-uint32_t BSTArray_Add_SavedLookAtModifierBoneData(uint64_t arg1, uint64_t arg2)
+uint32_t BSTArray_Add_SavedLookAtModifierBoneData(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(arg1));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((arg1 + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xfc));
+    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
+    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0xfc));
     if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_SavedLookAtModifierBoneData(arg1, callResult571, 1, arg2);
+        BSTArray_ConstructItems_SavedLookAtModifierBoneData(self, callResult571, 1, aValue);
     }
     return callResult571;
 }
@@ -7667,16 +7667,16 @@ namespace ns_BSTArray_Clear_SavedActiveTransitionInfo {
 void BSFixedString_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_SavedActiveTransitionInfo(int64_t argument1,char argument2)
+void BSTArray_Clear_SavedActiveTransitionInfo(int64_t self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  if (*(int64_t *)(argument1 + 8) != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value1 = *(int64_t *)(argument1 + 8) + 0x28;
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+  if (*(int64_t *)(self + 8) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value1 = *(int64_t *)(self + 8) + 0x28;
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -7686,10 +7686,10 @@ void BSTArray_Clear_SavedActiveTransitionInfo(int64_t argument1,char argument2)
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
   }
   return;
 }
@@ -7700,16 +7700,16 @@ namespace ns_BSTArray_Clear_SavedIntervalTransitionInfo {
 void BSFixedString_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_SavedIntervalTransitionInfo(int64_t argument1,char argument2)
+void BSTArray_Clear_SavedIntervalTransitionInfo(int64_t self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(argument1 + 8);
+  value1 = *(int64_t *)(self + 8);
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -7717,10 +7717,10 @@ void BSTArray_Clear_SavedIntervalTransitionInfo(int64_t argument1,char argument2
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
   }
   return;
 }
@@ -9478,20 +9478,20 @@ namespace ns_BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScra
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(uint64_t, uint32_t);
 
-void BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(uint64_t arg1, uint8_t arg2)
+void BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(uint64_t self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     BSFixedString_dtor(value1 + 0x8);
     BSFixedString_dtor(value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x30) + 16);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 16);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value6 < (value4 + 0x200))) {
-        BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg2))));
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+        BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
     return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSTTuple_BSFixedString_BSTObjectArenaScrapAlloc_BShkbAnimationGraph
@@ -9593,22 +9593,22 @@ namespace ns_BSTObjectArena_ClearFront_SavedActiveTransitionInfo {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo(uint64_t, uint32_t);
 
-void BSTObjectArena_ClearFront_SavedActiveTransitionInfo(uint64_t arg1, uint8_t arg2)
+void BSTObjectArena_ClearFront_SavedActiveTransitionInfo(uint64_t self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     BSFixedString_dtor(value1 + 0x30);
     BSFixedString_dtor(value1 + 0x28);
     BSFixedString_dtor(value1 + 0x18);
     BSFixedString_dtor(value1 + 0x8);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x30) + 0x48);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = (*reinterpret_cast<const uint64_t*>(self + 0x30) + 0x48);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value8 < (value6 + 0x900))) {
-        BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo(arg1, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg2))));
-        *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+        BSTObjectArena_RemoveHeadPage_SavedActiveTransitionInfo(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x38) - 1);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = (*reinterpret_cast<const uint32_t*>(self + 0x38) - 1);
     return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_SavedActiveTransitionInfo
@@ -9846,14 +9846,14 @@ struct BSFixedString {
     void* unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator(BSFixedString* self, void* a2, const void* a3, uint32_t* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator(BSFixedString* self, void* apNext, const void* aKey, uint32_t* aValue)
 {
     if (self == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(self, a3);
-    uint32_t value = *a4;
-    self->unk10 = a2;
+    BSFixedString_ctor_2(self, aKey);
+    uint32_t value = *aValue;
+    self->unk10 = apNext;
     self->unk08 = value;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_float_BSTScatterTableScrapAllocator
@@ -9899,11 +9899,11 @@ void Kernel::BSTScatterTableKernel_ConstructEntry_ClipGeneratorSaveData(BSTScatt
 namespace ns_BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData {
 uint64_t BSTScatterTableDefaultKVStorage_ctor_SavedDirectAtModifierData(uint64_t, uint64_t, uint64_t);
 
-void BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(arg1 == 0)) {
-        BSTScatterTableDefaultKVStorage_ctor_SavedDirectAtModifierData(arg1, arg3, arg4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x90) = arg2;
+    if (!(apEntry == 0)) {
+        BSTScatterTableDefaultKVStorage_ctor_SavedDirectAtModifierData(apEntry, aKey, aValue);
+        *reinterpret_cast<uint64_t*>(apEntry + 0x90) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_SavedDirectAtModifierData
@@ -10007,11 +10007,11 @@ void BSTScatterTableKernel_ConstructEntry_SavedSyncClipGenData(ConfiguredObject*
 namespace ns_BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData {
 uint64_t BSTScatterTableDefaultKVStorage_ctor_SavedTweenerModifierData(uint64_t, uint64_t, uint64_t);
 
-void BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(arg1 == 0)) {
-        BSTScatterTableDefaultKVStorage_ctor_SavedTweenerModifierData(arg1, arg3, arg4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x70) = arg2;
+    if (!(apEntry == 0)) {
+        BSTScatterTableDefaultKVStorage_ctor_SavedTweenerModifierData(apEntry, aKey, aValue);
+        *reinterpret_cast<uint64_t*>(apEntry + 0x70) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_SavedTweenerModifierData
@@ -10106,11 +10106,11 @@ void BSTScatterTableKernel_DestructEntry_SavedManualSelectorGeneratorData(Object
 namespace ns_BSTScatterTableKernel_DestructEntry_SavedStateMachineData {
 uint64_t BSFixedString_dtor(uint64_t);
 
-uint64_t BSTScatterTableKernel_DestructEntry_SavedStateMachineData(uint64_t arg1)
+uint64_t BSTScatterTableKernel_DestructEntry_SavedStateMachineData(uint64_t apEntry)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = 0;
-    BSFixedString_dtor((arg1 + 8));
-    return BSFixedString_dtor(arg1);
+    *reinterpret_cast<uint64_t*>(apEntry + 0x28) = 0;
+    BSFixedString_dtor((apEntry + 8));
+    return BSFixedString_dtor(apEntry);
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_SavedStateMachineData
 

@@ -198,9 +198,9 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 value, __int64 value2, __int64
     unsigned int value3;
     unsigned char flag;
     __int64 value4;
-    __int64 value5;
-    __int64 value6;
-    __int64 value7;
+    __int64 third2;
+    __int64 sixth2;
+    __int64 fifth2;
     value3 = 0;
     flag = 1;
     locals.first = value3;
@@ -213,17 +213,17 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 value, __int64 value2, __int64
             }
         }
         value4 = (__int64)&locals;
-        value5 = (__int64)&locals.third;
+        third2 = (__int64)&locals.third;
         flag = 0;
         locals.sixth = value2;
         locals.seventh = obj;
         locals.eighth = value4;
-        BSScript_ICachedErrorMessage_ctor(value5);
-        value6 = (__int64)&locals.sixth;
-        value7 = (__int64)&locals.fifth;
-        locals.fourth = value6;
+        BSScript_ICachedErrorMessage_ctor(third2);
+        sixth2 = (__int64)&locals.sixth;
+        fifth2 = (__int64)&locals.fifth;
+        locals.fourth = sixth2;
         locals.third = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_vftable;
-        BSFixedString_ctor(value7);
+        BSFixedString_ctor(fifth2);
         ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x1e8))(obj2, (__int64)&locals.third, 2);
         BSFixedString_dtor((__int64)&locals.fifth);
         BSScript_ICachedErrorMessage_dtor((__int64)&locals.third);

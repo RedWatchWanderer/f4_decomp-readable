@@ -336,22 +336,22 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t PathingRequestClosePoint_Write(uint64_t arg1, uint64_t arg2)
+uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
-    const float value3 = *reinterpret_cast<const float*>(arg1 + 0x178);
-    reinterpret_cast<DispatchInterface_23*>(arg2)->Invoke(value3);
-    const float value6 = *reinterpret_cast<const float*>(arg1 + 0x17c);
-    reinterpret_cast<DispatchInterface_34*>(arg2)->Invoke(value6);
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(arg1 + 0x180);
-    reinterpret_cast<DispatchInterface_44*>(arg2)->Invoke(static_cast<uint32_t>(value9));
-    const uint8_t value12 = *reinterpret_cast<const uint8_t*>(arg1 + 0x181);
-    reinterpret_cast<DispatchInterface_54*>(arg2)->Invoke(static_cast<uint32_t>(value12));
-    BSPathingLocation_Write(arg1 + 0x148, arg2);
-    const uint8_t value16 = *reinterpret_cast<const uint8_t*>(arg1 + 0x182);
-    reinterpret_cast<DispatchInterface_73*>(arg2)->Invoke(static_cast<uint32_t>(value16));
-    const uint8_t value19 = *reinterpret_cast<const uint8_t*>(arg1 + 0x183);
-    return reinterpret_cast<DispatchInterface_8d*>(arg2)->Invoke(static_cast<uint32_t>(value19));
+    const float value3 = *reinterpret_cast<const float*>(self + 0x178);
+    reinterpret_cast<DispatchInterface_23*>(arStream)->Invoke(value3);
+    const float value6 = *reinterpret_cast<const float*>(self + 0x17c);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->Invoke(value6);
+    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(self + 0x180);
+    reinterpret_cast<DispatchInterface_44*>(arStream)->Invoke(static_cast<uint32_t>(value9));
+    const uint8_t value12 = *reinterpret_cast<const uint8_t*>(self + 0x181);
+    reinterpret_cast<DispatchInterface_54*>(arStream)->Invoke(static_cast<uint32_t>(value12));
+    BSPathingLocation_Write(self + 0x148, arStream);
+    const uint8_t value16 = *reinterpret_cast<const uint8_t*>(self + 0x182);
+    reinterpret_cast<DispatchInterface_73*>(arStream)->Invoke(static_cast<uint32_t>(value16));
+    const uint8_t value19 = *reinterpret_cast<const uint8_t*>(self + 0x183);
+    return reinterpret_cast<DispatchInterface_8d*>(arStream)->Invoke(static_cast<uint32_t>(value19));
 }
 }   // namespace ns_PathingRequestClosePoint_Write
 
@@ -440,13 +440,13 @@ void BSPathingLocation_Read(void*, Arg1*);
 void PathingRequestClosePoint_Read(Object* apThis, Arg1* apArg1)
 {
 	PathingRequest_Read();
-	Type2_140* v0 = apThis->p140;
-	if (v0)
+	Type2_140* p1402 = apThis->p140;
+	if (p1402)
 	{
 	apThis->p140 = 0;
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p1402->u8))
 	{
-	v0->V0(1);
+	p1402->V0(1);
 	}
 	}
 	apArg1->V1(&apThis->k178);

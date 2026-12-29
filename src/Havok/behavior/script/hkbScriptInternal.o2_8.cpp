@@ -8,23 +8,23 @@ namespace ns_hkbInternal_hks_HashTable_growArray {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t hkbInternal_hks_getMemoryNoHeader(uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HashTable_growArray(int64_t argument1,int64_t argument2,uint32_t argument3)
+void hkbInternal_hks_HashTable_growArray(int64_t self,int64_t s,uint32_t arraySize)
 {
   uint32_t value1;
   uint64_t value2;
-  uint64_t value3;
+  uint64_t memoryNoHeader;
   int64_t value4;
 
-  value1 = *(uint32_t *)(argument1 + 0x30);
-  value2 = *(uint64_t *)(argument1 + 0x28);
-  value3 = hkbInternal_hks_getMemoryNoHeader((uint64_t)(argument2), (uint64_t)((uint64_t)argument3 << 4), (uint64_t)(2));
-  *(uint64_t *)(argument1 + 0x28) = value3;
-  *(uint32_t *)(argument1 + 0x30) = argument3;
-  memset((void *)(value3), (int)(0), (size_t)((uint64_t)argument3 << 4));
+  value1 = *(uint32_t *)(self + 0x30);
+  value2 = *(uint64_t *)(self + 0x28);
+  memoryNoHeader = hkbInternal_hks_getMemoryNoHeader((uint64_t)(s), (uint64_t)((uint64_t)arraySize << 4), (uint64_t)(2));
+  *(uint64_t *)(self + 0x28) = memoryNoHeader;
+  *(uint32_t *)(self + 0x30) = arraySize;
+  memset((void *)(memoryNoHeader), (int)(0), (size_t)((uint64_t)arraySize << 4));
   value4 = (uint64_t)value1 << 4;
-  memcpy((void *)(*(uint64_t *)(argument1 + 0x28)), (const void *)(value2), (size_t)(value4));
+  memcpy((void *)(*(uint64_t *)(self + 0x28)), (const void *)(value2), (size_t)(value4));
   if (value1 != 0) {
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(argument2 + 0x10)), (uint64_t)(value2), (uint64_t)(value4), (uint64_t)(2));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(s + 0x10)), (uint64_t)(value2), (uint64_t)(value4), (uint64_t)(2));
   }
   return;
 }
@@ -207,7 +207,7 @@ namespace hkbInternal {
         HksObject HashTable::searchTableForNext(Node* startNode, HksObject* key) const
         {
             Node* hashPart = m_hashPart;
-            if (!hashPart || !startNode) goto nil;
+            if (!hashPart || !startNode) return hkbInternal_hks_NilValue;
             Node* node = startNode;
             while (node) {
                 __m128i vx; memcpy(&vx, &node->m_value, 16);
@@ -220,7 +220,6 @@ namespace hkbInternal {
                 unsigned int maskPlusOne = m_mask + 1;
                 node = *(Node**)((char*)hashPart - (index + maskPlusOne) * sizeof(Node*) - sizeof(Node*));
             }
-        nil:
             return hkbInternal_hks_NilValue;
         }
     }
@@ -502,10 +501,10 @@ void* Obj::hkbInternal_hks_BytecodeWriter_getGcPrev()
 namespace ns_hkbInternal_hks_BytecodeWriter_dumpChar {
 extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_BytecodeWriter_dumpChar(uint64_t argument1,uint8_t argument2)
+void hkbInternal_hks_BytecodeWriter_dumpChar(uint64_t self,uint8_t x)
 {
 
-  hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(argument1), (uint64_t)(&argument2), (uint64_t)(1));
+  hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(self), (uint64_t)(&x), (uint64_t)(1));
   return;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpChar
@@ -800,14 +799,14 @@ namespace ns_hkbInternal_hks_BytecodeWriter_dumpInstructions {
 extern void hkbInternal_hks_BytecodeWriter_dumpSize(uint64_t, uint64_t);
 extern void hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_BytecodeWriter_dumpInstructions(int64_t *argument1,int64_t argument2)
+void hkbInternal_hks_BytecodeWriter_dumpInstructions(int64_t *self,int64_t fun)
 {
-  if (*(int *)(*(int64_t *)(*argument1 + 0x10) + 0x1c0) == 0) {
-    hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument2 + 0x20)), (uint64_t)(*(uint32_t *)(argument2 + 0x18)), (uint64_t)(1));
+  if (*(int *)(*(int64_t *)(*self + 0x10) + 0x1c0) == 0) {
+    hkbInternal_hks_BytecodeWriter_dumpVector_hkbInternal_hksInstruction((uint64_t)(self), (uint64_t)(*(uint64_t *)(fun + 0x20)), (uint64_t)(*(uint32_t *)(fun + 0x18)), (uint64_t)(1));
     return;
   }
-  hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(argument1), (uint64_t)(*(uint32_t *)(argument2 + 0x18)));
-  hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument2 + 0x20)));
+  hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(self), (uint64_t)(*(uint32_t *)(fun + 0x18)));
+  hkbInternal_hks_BytecodeWriter_dumpSize((uint64_t)(self), (uint64_t)(*(uint64_t *)(fun + 0x20)));
   return;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpInstructions
@@ -1047,12 +1046,12 @@ struct State {
     uint64_t total;
 };
 
-void hkbInternal_hks_BytecodeWriter_dumpBlock(State* state, void* a2, int64_t a3)
+void hkbInternal_hks_BytecodeWriter_dumpBlock(State* state, void* block, int64_t size)
 {
     if (state->status == 0)
     {
-        int64_t result = ((int64_t (*)(void*, void*, int64_t, void*))state->callback)(state->unk00, a2, a3, state->unk10);
-        state->total += a3;
+        int64_t result = ((int64_t (*)(void*, void*, int64_t, void*))state->callback)(state->unk00, block, size, state->unk10);
+        state->total += size;
         state->status = (uint32_t)result;
     }
 }
@@ -1126,10 +1125,10 @@ void hkbInternal::hks::BytecodeWriter::dumpMethod(hkbInternal::hks::Method const
 namespace ns_hkbInternal_hks_BytecodeWriter_writeAlignmentBytes {
 extern void hkbInternal_hks_BytecodeWriter_dumpBlock(uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_BytecodeWriter_writeAlignmentBytes(int64_t argument1)
+void hkbInternal_hks_BytecodeWriter_writeAlignmentBytes(int64_t self)
 {
-  hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(argument1), (uint64_t)("_______"), (uint64_t)((*(int64_t *)(argument1 + 0x40) + 3U & 0xfffffffffffffffc) -
-                *(int64_t *)(argument1 + 0x40)));
+  hkbInternal_hks_BytecodeWriter_dumpBlock((uint64_t)(self), (uint64_t)("_______"), (uint64_t)((*(int64_t *)(self + 0x40) + 3U & 0xfffffffffffffffc) -
+                *(int64_t *)(self + 0x40)));
   return;
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_writeAlignmentBytes

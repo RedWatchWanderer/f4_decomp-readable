@@ -28,6 +28,7 @@
 #include "shared/NiTMallocInterface.h"
 #include "NiPointer.h"
 #include "shared/NiTMapItem.h"
+#include "fields/NiStream.h"
 
 // @f4 0x141bb94c0
 namespace ns_NiStream_RemoveAllObjects {
@@ -673,13 +674,13 @@ extern __declspec(thread) Type* pLinkIDAS;
 void NiStream_ReadLinkID(Object* apThis)
 {
 	Local8 kLocal8;
-	Type1_398* v0 = (Type1_398*)apThis->p398;
-	unsigned __int64 r0 = v0->V5(&kLocal8, 4);
-	v0->u8 = v0->u8 + r0;
+	Type1_398* p3982 = (Type1_398*)apThis->p398;
+	unsigned __int64 r0 = p3982->V5(&kLocal8, 4);
+	p3982->u8 = p3982->u8 + r0;
 	Type* v1 = (Type*)pLinkIDAS;
-	unsigned int v2 = v1->k0.capacity;
+	unsigned int capacity2 = v1->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&v1->k0);
-	unsigned int r1 = v1->k18.AddUninitialized(kLocalm18, v2, 4);
+	unsigned int r1 = v1->k18.AddUninitialized(kLocalm18, capacity2, 4);
 	if ((unsigned int)r1 != 0xffffffff)
 	{
 	Elem4_8* v3 = (Elem4_8*)&((Elem4_8*)v1->k0.data)[(unsigned __int64)((unsigned int)r1)];
@@ -699,7 +700,7 @@ extern __declspec(thread) unsigned char pLinkIDBlocksAS[];
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 void NiStream_ReadLinkID(__int64);
 
-int NiStream_ReadMultipleLinkIDs(__int64 a0)
+int NiStream_ReadMultipleLinkIDs(__int64 self)
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1003;
@@ -716,7 +717,7 @@ int NiStream_ReadMultipleLinkIDs(__int64 a0)
     __int64 v1029;
     unsigned int v1030;
     __int64 v1031;
-    unsigned int v1036;
+    unsigned int addUninitialized;
     __int64 v1045;
     __int64 v1046;
     __int64 v1047;
@@ -726,8 +727,8 @@ int NiStream_ReadMultipleLinkIDs(__int64 a0)
     unsigned int v1050;
     __int64 v1051;
     __int64 t9;
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 920));
-    v1004 = (__int64)((__int64)(a0));
+    v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 920));
+    v1004 = (__int64)((__int64)(self));
     v1005 = (__int64)((__int64)&v_lh0);
     v1006 = (__int64)(*(__int64*)((char*)(v1003)));
     v1007 = (unsigned int)((int)4);
@@ -743,9 +744,9 @@ int NiStream_ReadMultipleLinkIDs(__int64 a0)
     v1031 = (__int64)(v1028 + (__int64)24);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1029);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1028);
-    v1036 = (int)BSTArrayBase_AddUninitialized((__int64)(v1031), (__int64)(v1027), (int)((int)(v1030)), (int)((int)(v1023)));
-    if (v1036 != (unsigned int)(-1)) {
-        v1045 = (unsigned int)(v1036);
+    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1031), (__int64)(v1027), (int)((int)(v1030)), (int)((int)(v1023)));
+    if (addUninitialized != (unsigned int)(-1)) {
+        v1045 = (unsigned int)(addUninitialized);
         v1046 = (__int64)(*(__int64*)((char*)(v1028) + 8));
         t9 = (__int64)(v1045 << (int)2);
         v1047 = (__int64)(v1046 + t9);
@@ -780,17 +781,17 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiStream_ResolveLinkID(uint64_t arg1)
+uint64_t NiStream_ResolveLinkID(uint64_t self)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x398);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x398);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_25*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     const uint32_t value5 = outputValue1;
     if (!(value5 != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x320);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x320);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + (static_cast<uint64_t>(value5) * 8));
     return value7;
 }
@@ -1200,11 +1201,11 @@ void FileSettings::NiStream_SetFilePath(const char* sourcePath)
 namespace ns_NiStream_GetNextSearchPath {
 extern uint8_t NiStream_bUseDefaultPath;
 
-uint8_t NiStream_GetNextSearchPath(uint64_t arg1, uint64_t arg2)
+uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath)
 {
     const uint8_t value1 = NiStream_bUseDefaultPath;
     if (!(value1 == 0)) {
-        static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(arg2), static_cast<size_t>(0x104), reinterpret_cast<const char*>(arg1 + 0x5f0), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x104) - 0x1))));
+        static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(pcPath), static_cast<size_t>(0x104), reinterpret_cast<const char*>(self + 0x5f0), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x104) - 0x1))));
         NiStream_bUseDefaultPath = 0;
         return 1;
     }
@@ -2322,18 +2323,18 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint32_t NiStream_LoadRTTIString(uint64_t arg1, uint64_t arg2)
+uint32_t NiStream_LoadRTTIString(uint64_t self, uint64_t pcString)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x398);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x398);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2d*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x398);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x398);
     const uint32_t value6 = outputValue1;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->Invoke(arg2, value6);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_49*>(value5)->Invoke(pcString, value6);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
     const uint32_t value10 = outputValue1;
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + arg2) = 0;
+    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + pcString) = 0;
     return value10;
 }
 }   // namespace ns_NiStream_LoadRTTIString
@@ -2358,28 +2359,28 @@ void NiStream_RTTIError(ErrorReporter* reporter, const char* name)
 namespace ns_NiStream_GetStringID {
 extern uint64_t BSFixedString_QString(uint64_t);
 
-uint32_t NiStream_GetStringID(int64_t argument1,int64_t *argument2)
+uint32_t NiStream_GetStringID(int64_t self,int64_t *kString)
 {
-  uint32_t value1;
-  int64_t value2;
+  uint32_t index;
+  int64_t string;
   int64_t *value3;
   uint32_t stringCount;
   int64_t stringHandle;
 
-  value2 = BSFixedString_QString((uint64_t)(argument2));
-  if (value2 != 0) {
-    stringCount = *(uint32_t *)(argument1 + 0x38c);
-    value1 = 0;
+  string = BSFixedString_QString((uint64_t)(kString));
+  if (string != 0) {
+    stringCount = ((fields::NiStream *)self)->m_kFixedStrings_m_uiSize;
+    index = 0;
     if (stringCount != 0) {
-      stringHandle = *argument2;
-      value3 = *(int64_t **)(argument1 + 0x380);
+      stringHandle = *kString;
+      value3 = *(int64_t * *)&((fields::NiStream *)self)->m_kFixedStrings_m_pBase;
       do {
         if (stringHandle == *value3) {
-          return value1;
+          return index;
         }
-        value1 = value1 + 1;
+        index = index + 1;
         value3 = value3 + 1;
-      } while (value1 < stringCount);
+      } while (index < stringCount);
     }
   }
   return 0xffffffff;
@@ -2815,19 +2816,19 @@ uint64_t NiMalloc_uint64(uint64_t);
 
 extern unsigned char NiTArray_vftable_NiStream[];
 
-uint64_t NiTArray_ctor_NiStream(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiTArray_ctor_NiStream(uint64_t self, uint64_t uiMaxSize, uint64_t uiGrowBy)
 {
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = static_cast<uint16_t>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiStream);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x16) = static_cast<uint16_t>(arg3);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x12) = 0;
-    if (!(static_cast<uint16_t>(arg2) == 0)) {
-        const uint64_t callResult1 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(arg2))) << 3));
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
-        return arg1;
+    *reinterpret_cast<uint16_t*>(self + 0x10) = static_cast<uint16_t>(uiMaxSize);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiStream);
+    *reinterpret_cast<uint16_t*>(self + 0x16) = static_cast<uint16_t>(uiGrowBy);
+    *reinterpret_cast<uint32_t*>(self + 0x12) = 0;
+    if (!(static_cast<uint16_t>(uiMaxSize) == 0)) {
+        const uint64_t callResult1 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(uiMaxSize))) << 3));
+        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
+        return self;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    return self;
 }
 }   // namespace ns_NiTArray_ctor_NiStream
 
@@ -2837,19 +2838,19 @@ uint64_t NiMalloc_uint64(uint64_t);
 
 extern unsigned char NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable[];
 
-uint64_t NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_ctor(uint64_t self, uint64_t uiMaxSize, uint64_t uiGrowBy)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = static_cast<uint32_t>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x14) = static_cast<uint64_t>(0);
-    if (!(static_cast<uint32_t>(arg2) == 0)) {
-        const uint64_t callResult1 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) << 2));
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
-        return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(uiMaxSize);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(uiGrowBy);
+    *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
+    if (!(static_cast<uint32_t>(uiMaxSize) == 0)) {
+        const uint64_t callResult1 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(uiMaxSize)) << 2));
+        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
+        return self;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    return self;
 }
 }   // namespace ns_NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_ctor
 
@@ -2859,19 +2860,19 @@ uint64_t NiTNewInterface_NiPointer_NiObject_Allocate(uint32_t);
 
 extern unsigned char NiTLargeArray_vftable[];
 
-uint64_t NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_ctor(uint64_t self, uint64_t uiMaxSize, uint64_t uiGrowBy)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTLargeArray_vftable);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = static_cast<uint32_t>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x14) = static_cast<uint64_t>(0);
-    if (!(static_cast<uint32_t>(arg2) == 0)) {
-        const uint64_t callResult1 = NiTNewInterface_NiPointer_NiObject_Allocate(static_cast<uint32_t>(arg2));
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult1;
-        return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(uiMaxSize);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargeArray_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(uiGrowBy);
+    *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
+    if (!(static_cast<uint32_t>(uiMaxSize) == 0)) {
+        const uint64_t callResult1 = NiTNewInterface_NiPointer_NiObject_Allocate(static_cast<uint32_t>(uiMaxSize));
+        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
+        return self;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    return self;
 }
 }   // namespace ns_NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_ctor
 
@@ -2982,20 +2983,20 @@ uint64_t NiMalloc_uint64(uint64_t);
 extern unsigned char NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable[];
 extern unsigned char NiTLargePrimitiveArray_unsigned_int_vftable[];
 
-uint64_t NiTLargePrimitiveArray_unsigned_int_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiTLargePrimitiveArray_unsigned_int_ctor(uint64_t self, uint64_t uiMaxSize, uint64_t uiGrowBy)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = static_cast<uint32_t>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x14) = static_cast<uint64_t>(0);
-    if (!(static_cast<uint32_t>(arg2) == 0)) {
-        const uint64_t callResult421 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) << 2));
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult421;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(uiMaxSize);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(uiGrowBy);
+    *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
+    if (!(static_cast<uint32_t>(uiMaxSize) == 0)) {
+        const uint64_t callResult421 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(uiMaxSize)) << 2));
+        *reinterpret_cast<uint64_t*>(self + 0x8) = callResult421;
     } else {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     }
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTLargePrimitiveArray_unsigned_int_vftable);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargePrimitiveArray_unsigned_int_vftable);
+    return self;
 }
 }   // namespace ns_NiTLargePrimitiveArray_unsigned_int_ctor
 
@@ -3556,11 +3557,11 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiTMapBase_vftable_ushort[];
 
-uint64_t NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_dtor(uint64_t arg1)
+uint64_t NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_ushort);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_ushort);
     NiTMapBase_RemoveAll_ushort();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     return NiFree_NiMemoryDefines(value3);
 }
 }   // namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_dtor
@@ -3572,11 +3573,11 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiTMapBase_vftable_char_NiObject[];
 
-uint64_t NiTMapBase_dtor_NiObject(uint64_t arg1)
+uint64_t NiTMapBase_dtor_NiObject(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_char_NiObject);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_char_NiObject);
     NiTMapBase_RemoveAll_char_NiObject();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     return NiFree_NiMemoryDefines(value3);
 }
 }   // namespace ns_NiTMapBase_dtor_NiObject
@@ -3588,11 +3589,11 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiTMapBase_vftable_NiObject_uint[];
 
-uint64_t NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_dtor(uint64_t arg1)
+uint64_t NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiObject_uint);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiObject_uint);
     NiTMapBase_RemoveAll_NiObject_uint();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     return NiFree_NiMemoryDefines(value3);
 }
 }   // namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_dtor
@@ -4537,13 +4538,13 @@ void NiTLargeArray_SetAt(Object*, unsigned int, unsigned __int64);
 
 unsigned int NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_Add(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned int v0 = apThis->u14;
-	if (v0 >= apThis->u10)
+	unsigned int u142 = apThis->u14;
+	if (u142 >= apThis->u10)
 	{
-	NiTLargeArray_SetSize(apThis, apThis->u1c + v0);
+	NiTLargeArray_SetSize(apThis, apThis->u1c + u142);
 	}
-	NiTLargeArray_SetAt(apThis, v0, auiArg1);
-	return v0;
+	NiTLargeArray_SetAt(apThis, u142, auiArg1);
+	return u142;
 }
 }   // namespace ns_NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_Add
 

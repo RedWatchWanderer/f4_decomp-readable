@@ -10,17 +10,18 @@
 #include <emmintrin.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hkpSolverResults.h"
+#include "fields/hknpCsJacRange.h"
 
 // @f4 0x1417a0db0
 namespace ns_hknpConstraintAtomSolver_setupConstraints {
 extern void hknpConstraintAtomSolverSetup_buildJacobiansSt(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, uint64_t, uint64_t);
 
-void hknpConstraintAtomSolver_setupConstraints(uint64_t argument1,int64_t *argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5)
+void hknpConstraintAtomSolver_setupConstraints(uint64_t self,int64_t *tl,uint64_t schemaWriter,uint64_t solverTempsWriter, uint64_t activePairWriter)
 {
   int64_t value1;
 
-  value1 = *argument2;
-  hknpConstraintAtomSolverSetup_buildJacobiansSt((uint64_t)(value1), (uint64_t)(value1 + 0x330), (uint64_t)(*(uint64_t *)(value1 + 0x128)), (uint32_t)(*(int *)(value1 + 0x148) + 1), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5));
+  value1 = *tl;
+  hknpConstraintAtomSolverSetup_buildJacobiansSt((uint64_t)(value1), (uint64_t)(value1 + 0x330), (uint64_t)(*(uint64_t *)(value1 + 0x128)), (uint32_t)(*(int *)(value1 + 0x148) + 1), (uint64_t)(schemaWriter), (uint64_t)(solverTempsWriter), (uint64_t)(activePairWriter));
   return;
 }
 }   // namespace ns_hknpConstraintAtomSolver_setupConstraints
@@ -279,9 +280,9 @@ void hknpAtomSolverFunctions::computeInverseVirtualMass3D(const hkQuaternionf& r
 namespace ns_hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians {
 extern void hknpConstraintAtomSolver_solveJacobiansImpl(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians(uint64_t argument1,int64_t argument2,uint64_t argument3,int64_t argument4, uint64_t argument5,uint64_t argument6,int *argument7,int *argument8)
+void hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians(uint64_t threadContext,int64_t solverStepInfo,uint64_t solverStepRef,int64_t jacobianRange, uint64_t solverVelocityA,uint64_t solverVelocityB,int *motionIdxRangeA,int *motionIdxRangeB)
 {
-  hknpConstraintAtomSolver_solveJacobiansImpl((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument2 + 0x28)), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument4 + 0x30), (uint64_t)((int64_t)*argument7 * 0x20 + *(int64_t *)(argument2 + 0x88)), (uint64_t)(argument5), (uint64_t)((int64_t)*argument8 * 0x20 + *(int64_t *)(argument2 + 0x88)), (uint64_t)(argument6));
+  hknpConstraintAtomSolver_solveJacobiansImpl((uint64_t)(threadContext), (uint64_t)(*(uint64_t *)(solverStepInfo + 0x28)), (uint64_t)(solverStepRef), (uint64_t)(jacobianRange), (uint64_t)(jacobianRange + 0x30), (uint64_t)((int64_t)*motionIdxRangeA * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), (uint64_t)(solverVelocityA), (uint64_t)((int64_t)*motionIdxRangeB * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), (uint64_t)(solverVelocityB));
   return;
 }
 }   // namespace ns_hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians
@@ -774,18 +775,18 @@ namespace hkSolver
 namespace ns_hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange {
 typedef uint64_t vfunc_t(...);
 
-uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange(vfunc_t *a1,uint8_t *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uint8_t *a6, uint8_t *a7,uint8_t *a8,uint8_t *a9)
+uint8_t * hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange(vfunc_t *impl,uint8_t *tl,uint8_t *stepInfo, uint8_t *solverStep,uint8_t *jacRange_,uint8_t *solverVelA, uint8_t *solverVelB,uint8_t *motionEntryA,uint8_t *motionEntryB)
 {
     uint8_t v1;
 
-    v1 = a5[0x20];
+    v1 = jacRange_[0x20];
     do {
-        if (a1 != (vfunc_t *)0x0) {
-            (*(vfunc_t *)(a1))(a2,a3,a4,(uint8_t *)a5,a6,a7,a8, a9);
+        if (impl != (vfunc_t *)0x0) {
+            (*(vfunc_t *)(impl))(tl,stepInfo,solverStep,(uint8_t *)jacRange_,solverVelA,solverVelB,motionEntryA, motionEntryB);
         }
-        a5 = *(uint8_t **)(a5 + 0x10);
-    } while ((a5 != (uint8_t *)0x0) && (a5[0x20] == v1));
-    return a5;
+        jacRange_ = *(uint8_t * *)&((fields::hknpCsJacRange *)jacRange_)->m_next;
+    } while ((jacRange_ != (uint8_t *)0x0) && (jacRange_[0x20] == v1));
+    return jacRange_;
 }
 }   // namespace ns_hknpConstraintSolver_iterateSolveJacobians_hknpCsAtomJacRange
 
@@ -2138,13 +2139,13 @@ namespace ns_hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub {
 extern void hknpAtomSolverFunctions_getFuturePositions(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpAtomSolverFunctions_solveDeformableAngConstraint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub(uint64_t argument1,uint64_t argument2,int64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6)
+void hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub(uint64_t solverInfo,uint64_t temp,int64_t schema,uint64_t mA, uint64_t mB,uint64_t temps)
 {
   uint8_t buffer48 [32];
   uint8_t buffer28 [32];
 
-  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(argument1), (uint64_t)(argument4), (uint64_t)(argument3 + 0x80), (uint64_t)(argument3 + 0xa0), (uint64_t)(argument5), (uint64_t)(argument3 + 0x90), (uint64_t)(argument3 + 0xb0), (uint64_t)(buffer28), (uint64_t)(buffer48));
-  hknpAtomSolverFunctions_solveDeformableAngConstraint((uint64_t)(buffer28), (uint64_t)(buffer48), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6));
+  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(solverInfo), (uint64_t)(mA), (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), (uint64_t)(mB), (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(buffer28), (uint64_t)(buffer48));
+  hknpAtomSolverFunctions_solveDeformableAngConstraint((uint64_t)(buffer28), (uint64_t)(buffer48), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
   return;
 }
 }   // namespace ns_hknpAtomSolverFunctions_solveDeformableAngConstraintNpStub
@@ -2358,13 +2359,13 @@ namespace ns_hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub {
 extern void hknpAtomSolverFunctions_getFuturePositions(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hknpAtomSolverFunctions_solveDeformableLinConstraint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub(uint64_t argument1,uint64_t argument2,int64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6)
+void hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub(uint64_t solverInfo,uint64_t temp,int64_t schema,uint64_t mA, uint64_t mB,uint64_t temps)
 {
   uint8_t buffer48 [32];
   uint8_t buffer28 [32];
 
-  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(argument1), (uint64_t)(argument4), (uint64_t)(argument3 + 0x80), (uint64_t)(argument3 + 0xa0), (uint64_t)(argument5), (uint64_t)(argument3 + 0x90), (uint64_t)(argument3 + 0xb0), (uint64_t)(buffer28), (uint64_t)(buffer48));
-  hknpAtomSolverFunctions_solveDeformableLinConstraint((uint64_t)(buffer28), (uint64_t)(buffer48), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6));
+  hknpAtomSolverFunctions_getFuturePositions((uint64_t)(solverInfo), (uint64_t)(mA), (uint64_t)(schema + 0x80), (uint64_t)(schema + 0xa0), (uint64_t)(mB), (uint64_t)(schema + 0x90), (uint64_t)(schema + 0xb0), (uint64_t)(buffer28), (uint64_t)(buffer48));
+  hknpAtomSolverFunctions_solveDeformableLinConstraint((uint64_t)(buffer28), (uint64_t)(buffer48), (uint64_t)(schema), (uint64_t)(mA), (uint64_t)(mB), (uint64_t)(temps));
   return;
 }
 }   // namespace ns_hknpAtomSolverFunctions_solveDeformableLinConstraintNpStub
@@ -2720,11 +2721,11 @@ void hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(Vec4* fi
 
 // Solve the stable angular 3D constraint atom.
 // src: PC_PDB_2019 0x1417a73b0
-void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* context, void* argument2, Node* node, void* argument4, void* argument5, void* argument6)
+void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* context, void* temp, Node* node, void* mA, void* mB, void* temps)
 {
     Future out1;
     Future out2;
-    hknpAtomSolverFunctions_getFuturePositions(context, argument4, &node->unk30, &node->unk50, argument5, &node->unk40, &node->unk60, &out1, &out2);
+    hknpAtomSolverFunctions_getFuturePositions(context, mA, &node->unk30, &node->unk50, mB, &node->unk40, &node->unk60, &out1, &out2);
 
     Vec4 saved1 = out1.v0;
     Vec4 saved2 = out2.v0;
@@ -2739,7 +2740,7 @@ void hknpAtomSolverFunctions_solveStableAngularConstraint3d(void* context, void*
     _mm_store_ps(&out2.v0.x, mixed);
     _mm_store_ps(&out1.v0.x, yBroadcast);
 
-    hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(&out1.v0, &out2.v0, &node->unk10, &node->unk20, &saved1, &saved2, argument4, argument5, argument6, &packed);
+    hknpAtomSolverFunctions_solveQuatAngular3D_hknpVelocityAccumulator(&out1.v0, &out2.v0, &node->unk10, &node->unk20, &saved1, &saved2, mA, mB, temps, &packed);
 }
 }   // namespace ns_hknpAtomSolverFunctions_solveStableAngularConstraint3d
 

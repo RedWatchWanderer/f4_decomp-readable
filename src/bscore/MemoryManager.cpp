@@ -522,26 +522,26 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint8_t MemoryManager_GetHeapStats(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t abFullBlockInfo, uint64_t apStats)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg1 + 0x2);
-    if (!(static_cast<uint32_t>(arg2) >= static_cast<uint32_t>(value1))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x2);
+    if (!(static_cast<uint32_t>(auiIndex) >= static_cast<uint32_t>(value1))) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
         if (!(value3 == 0)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value3)->Invoke(arg4);
+            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value3)->Invoke(apStats);
             return 1;
         }
         return 0;
     }
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(arg1 + 0x4);
-    if (!((static_cast<uint32_t>(arg2) - static_cast<uint32_t>(value1)) >= static_cast<uint32_t>(value2))) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x418);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(arg2) - static_cast<uint32_t>(value1))) * 8));
+    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0x4);
+    if (!((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(value1)) >= static_cast<uint32_t>(value2))) {
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x418);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(value1))) * 8));
         if (!(value4 == 0)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value4)->Invoke(arg4);
+            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value4)->Invoke(apStats);
             return 1;
         }
         return 0;
@@ -622,26 +622,26 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint8_t MemoryManager_GetDefaultHeapStats(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeapIndex, uint64_t abFullBlockInfo, uint64_t apStats)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg1 + 0x2);
-    if (!(static_cast<uint32_t>(arg2) >= static_cast<uint32_t>(value1))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x2);
+    if (!(static_cast<uint32_t>(auiDefaultHeapIndex) >= static_cast<uint32_t>(value1))) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
         if (!(value3 == 0)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value3)->Invoke(arg4);
+            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value3)->Invoke(apStats);
             return 1;
         }
         return 0;
     }
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(arg1 + 0x4);
-    if (!((static_cast<uint32_t>(arg2) - static_cast<uint32_t>(value1)) >= static_cast<uint32_t>(value2))) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x418);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(arg2) - static_cast<uint32_t>(value1))) * 8));
+    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0x4);
+    if (!((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(value1)) >= static_cast<uint32_t>(value2))) {
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x418);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(value1))) * 8));
         if (!(value4 == 0)) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
-            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value4)->Invoke(arg4);
+            const uint64_t callResult1 = reinterpret_cast<DispatchInterface_34*>(value4)->Invoke(apStats);
             return 1;
         }
         return 0;
@@ -832,10 +832,10 @@ namespace ns_MemoryManager_SetReallocOnCrossPageBoundary {
 extern __declspec(thread) uint8_t ThreadLocalSettings_bReallocOnCrossPageBoundaryST;
 extern __declspec(thread) uint32_t ThreadLocalSettings_uiReallocOnCrossPageBoundaryPaddingST;
 
-void MemoryManager_SetReallocOnCrossPageBoundary(uint64_t arg1, uint64_t arg2)
+void MemoryManager_SetReallocOnCrossPageBoundary(uint64_t abReallocOnCrossPageBoundary, uint64_t auiReallocOnCrossPageBoundaryPadding)
 {
-    ThreadLocalSettings_bReallocOnCrossPageBoundaryST = static_cast<uint8_t>(arg1);
-    ThreadLocalSettings_uiReallocOnCrossPageBoundaryPaddingST = static_cast<uint32_t>(arg2);
+    ThreadLocalSettings_bReallocOnCrossPageBoundaryST = static_cast<uint8_t>(abReallocOnCrossPageBoundary);
+    ThreadLocalSettings_uiReallocOnCrossPageBoundaryPaddingST = static_cast<uint32_t>(auiReallocOnCrossPageBoundaryPadding);
 }
 }   // namespace ns_MemoryManager_SetReallocOnCrossPageBoundary
 

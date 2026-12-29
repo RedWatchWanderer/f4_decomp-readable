@@ -268,65 +268,65 @@ BSLegalDocument& BSLegalDocument::operator=(const BSLegalDocument& rhs)
 
 // @f4 0x14256c5a0
 namespace ns_BSPlatform_BSLegalDocument_ctor_3 {
-uint32_t * BSPlatform_BSLegalDocument_ctor_3(uint32_t *argument1,uint32_t *argument2)
+uint32_t * BSPlatform_BSLegalDocument_ctor_3(uint32_t *self,uint32_t *rhs)
 
 {
 
   uint64_t value1;
 
-  *argument1 = *argument2;
+  *self = *rhs;
 
-  argument1[1] = argument2[1];
+  self[1] = rhs[1];
 
-  *(uint64_t *)(argument1 + 2) = 0;
+  *(uint64_t *)(self + 2) = 0;
 
-  *(uint16_t *)(argument1 + 4) = *(uint16_t *)(argument2 + 4);
+  *(uint16_t *)(self + 4) = *(uint16_t *)(rhs + 4);
 
-  *(uint16_t *)((int64_t)argument1 + 0x12) = *(uint16_t *)((int64_t)argument2 + 0x12);
+  *(uint16_t *)((int64_t)self + 0x12) = *(uint16_t *)((int64_t)rhs + 0x12);
 
-  value1 = *(uint64_t *)(argument2 + 2);
+  value1 = *(uint64_t *)(rhs + 2);
 
-  *(uint64_t *)(argument2 + 2) = 0;
+  *(uint64_t *)(rhs + 2) = 0;
 
-  *(uint64_t *)(argument1 + 2) = value1;
+  *(uint64_t *)(self + 2) = value1;
 
-  argument2[4] = 0;
+  rhs[4] = 0;
 
-  *(uint64_t *)(argument1 + 6) = 0;
+  *(uint64_t *)(self + 6) = 0;
 
-  *(uint16_t *)(argument1 + 8) = *(uint16_t *)(argument2 + 8);
+  *(uint16_t *)(self + 8) = *(uint16_t *)(rhs + 8);
 
-  *(uint16_t *)((int64_t)argument1 + 0x22) = *(uint16_t *)((int64_t)argument2 + 0x22);
+  *(uint16_t *)((int64_t)self + 0x22) = *(uint16_t *)((int64_t)rhs + 0x22);
 
-  value1 = *(uint64_t *)(argument2 + 6);
+  value1 = *(uint64_t *)(rhs + 6);
 
-  *(uint64_t *)(argument2 + 6) = 0;
+  *(uint64_t *)(rhs + 6) = 0;
 
-  *(uint64_t *)(argument1 + 6) = value1;
+  *(uint64_t *)(self + 6) = value1;
 
-  argument2[8] = 0;
+  rhs[8] = 0;
 
-  *(uint64_t *)(argument1 + 10) = 0;
+  *(uint64_t *)(self + 10) = 0;
 
-  *(uint16_t *)(argument1 + 0xc) = *(uint16_t *)(argument2 + 0xc);
+  *(uint16_t *)(self + 0xc) = *(uint16_t *)(rhs + 0xc);
 
-  *(uint16_t *)((int64_t)argument1 + 0x32) = *(uint16_t *)((int64_t)argument2 + 0x32);
+  *(uint16_t *)((int64_t)self + 0x32) = *(uint16_t *)((int64_t)rhs + 0x32);
 
-  value1 = *(uint64_t *)(argument2 + 10);
+  value1 = *(uint64_t *)(rhs + 10);
 
-  *(uint64_t *)(argument2 + 10) = 0;
+  *(uint64_t *)(rhs + 10) = 0;
 
-  *(uint64_t *)(argument1 + 10) = value1;
+  *(uint64_t *)(self + 10) = value1;
 
-  argument2[0xc] = 0;
+  rhs[0xc] = 0;
 
-  value1 = *(uint64_t *)(argument2 + 0xe);
+  value1 = *(uint64_t *)(rhs + 0xe);
 
-  *(uint64_t *)(argument2 + 0xe) = 0;
+  *(uint64_t *)(rhs + 0xe) = 0;
 
-  *(uint64_t *)(argument1 + 0xe) = value1;
+  *(uint64_t *)(self + 0xe) = value1;
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_ctor_3

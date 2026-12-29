@@ -26,6 +26,7 @@
 #include "BSTSingletonSDM.h"
 #include "shared/BSStorage.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "fields/GameVM.h"
 
 // @f4 0x141370d60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2290,7 +2291,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void GameVM_SaveGame(uint8_t *self,uint8_t *a1)
+void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
 {
     int64_t *v2;
     int64_t v3;
@@ -2304,14 +2305,14 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *a1)
     MemoryContextScope ctx0(0x12);
     v4 = ((GameVM *)(self))->IsCompletelyFrozen();
     if (v4) {
-        if (*(int64_t *)(self + 0xb8) != 0) {
+        if (*(int64_t *)&((fields::GameVM *)self)->pSaveLoadInterface != 0) {
             v4 = *(bool *)(pSaveLoadManager + 0x3c);
-            v5 = ((GameVM *)(self))->SaveGameImpl(*(BSStorage *)(a1), v4);
+            v5 = ((GameVM *)(self))->SaveGameImpl(*(BSStorage *)(arStorage), v4);
             if (!v5) {
                 BSScript_ErrorLogger_PostError_char_56_BGSGameVM ((uint8_t *)(self + 0x130), "Errors occurred while saving the Papyrus save game data",2);
             }
             if (v4 == false) {
-                (*(void (**)(int64_t *))(**(int64_t **)(self + 0xb8) + 0x28))(*(int64_t **)(self + 0xb8));
+                (*(void (**)(int64_t *))(**(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface + 0x28))(*(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface);
                 return;
             }
         }
@@ -2324,14 +2325,14 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *a1)
         BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t *)(self + 0x130),(uint8_t *)&m_s38.f0,2);
         BSFixedString_dtor(s28);
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s38.f0);
-        v2 = *(int64_t **)(self + 0xb8);
+        v2 = *(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface;
         if (v2 != (int64_t *)0x0) {
-            (*(void (**)(int64_t *, uint8_t *))(*v2 + 0x18))(v2,a1);
+            (*(void (**)(int64_t *, uint8_t *))(*v2 + 0x18))(v2,arStorage);
             home_18 = 0xffff;
-            if (!((a1[0x18] == (uint8_t)0x0) || (*(int64_t *)(a1 + 0x10) == 0))) {
-                EVar6 = ((uint32_t)(((BSStorage *)(a1))->PrepareStreamBuffer(2)));
+            if (!((arStorage[0x18] == (uint8_t)0x0) || (*(int64_t *)(arStorage + 0x10) == 0))) {
+                EVar6 = ((uint32_t)(((BSStorage *)(arStorage))->PrepareStreamBuffer(2)));
                 if (EVar6 == 0) {
-                    v3 = *(int64_t *)(a1 + 0x10);
+                    v3 = *(int64_t *)(arStorage + 0x10);
                     **(uint16_t **)(v3 + 0x10) = home_18;
                     v2 = (int64_t *)(v3 + 0x10);
                     *v2 = *v2 + 2;
@@ -2339,7 +2340,7 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *a1)
                 }
             }
             else {
-                (*(void (**)(uint8_t *, uint64_t, uint16_t *))(*(int64_t *)a1 + 0x28))(a1,2,&home_18);
+                (*(void (**)(uint8_t *, uint64_t, uint16_t *))(*(int64_t *)arStorage + 0x28))(arStorage,2,&home_18);
             }
         }
     }
@@ -3964,14 +3965,14 @@ struct Self {
 
 extern void GameScript_ObjectBindPolicy_InitScripts(void* dst, void* val);
 
-int TESObjectCELL_ForEachReference_lambda_d9281a0a(Self* self, uint8_t** arg2) {
+int TESObjectCELL_ForEachReference_lambda_d9281a0a(Self* self, uint8_t** aFunc) {
     LockGuard guard(&self->lock);
     for (int64_t i = static_cast<int32_t>(self->count) - 1; i >= 0; --i) {
         void* item = self->data[i];
         if (item) {
-            VObj* v = reinterpret_cast<VObj*>(*arg2 + 0x1e0);
+            VObj* v = reinterpret_cast<VObj*>(*aFunc + 0x1e0);
             void* r = v->vf38(0x40, item);
-            GameScript_ObjectBindPolicy_InitScripts(*arg2 + 0x288, r);
+            GameScript_ObjectBindPolicy_InitScripts(*aFunc + 0x288, r);
         }
     }
     return 1;

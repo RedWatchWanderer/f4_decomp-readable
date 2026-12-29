@@ -40,10 +40,10 @@ public:
 
 extern unsigned char BSAttachTechniques_AttachTechniqueInput_vftable[];
 
-void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t arg1)
+void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSAttachTechniques_AttachTechniqueInput_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAttachTechniques_AttachTechniqueInput_vftable);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value231 == 0)) {
         const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue321 != 0)) {
@@ -51,7 +51,7 @@ void BSAttachTechniques_AttachTechniqueInput_dtor(uint64_t arg1)
             reinterpret_cast<DispatchInterface_29*>(value231)->Invoke();
         }
     }
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value441 == 0)) {
         const uint32_t atomicValue531 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value441)->value));
         if (!(atomicValue531 != 0)) {
@@ -79,27 +79,27 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BSAttachTechniques_AttachTechniqueInput_Clear(uint64_t arg1)
+void BSAttachTechniques_AttachTechniqueInput_Clear(uint64_t self)
 {
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value181 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value181)->value));
         if (!(atomicValue331 != 0)) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value181);
             reinterpret_cast<DispatchInterface_2a*>(value181)->Invoke();
         }
     }
-    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value451 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
         const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value451)->value));
         if (!(atomicValue581 != 0)) {
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value451);
             reinterpret_cast<DispatchInterface_43*>(value451)->Invoke();
         }
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
 }
 }   // namespace ns_BSAttachTechniques_AttachTechniqueInput_Clear
 

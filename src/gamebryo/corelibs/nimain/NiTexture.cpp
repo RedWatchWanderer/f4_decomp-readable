@@ -633,21 +633,21 @@ extern unsigned char NiTexture_ms_kTextureListCriticalSection[];
 extern uint64_t NiTexture_ms_pkHead;
 extern uint64_t NiTexture_ms_pkTail;
 
-void NiTexture_AddTextureToList(uint64_t arg1)
+void NiTexture_AddTextureToList(uint64_t self)
 {
     EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
     const uint64_t value221 = NiTexture_ms_pkHead;
-    NiTexture_ms_pkHead = (value221 == 0) ? arg1 : value221;
+    NiTexture_ms_pkHead = (value221 == 0) ? self : value221;
     const uint64_t value451 = NiTexture_ms_pkTail;
     if (!(value451 == 0)) {
-        *reinterpret_cast<uint64_t*>(value451 + 0x28) = arg1;
+        *reinterpret_cast<uint64_t*>(value451 + 0x28) = self;
         const uint64_t value611 = NiTexture_ms_pkTail;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value611;
+        *reinterpret_cast<uint64_t*>(self + 0x20) = value611;
     } else {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
     }
-    NiTexture_ms_pkTail = arg1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
+    NiTexture_ms_pkTail = self;
+    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     LeaveCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
 }
 }   // namespace ns_NiTexture_AddTextureToList

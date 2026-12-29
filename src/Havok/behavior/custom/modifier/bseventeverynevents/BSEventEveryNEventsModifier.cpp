@@ -7,6 +7,7 @@
 #include <atomic>
 #include <type_traits>
 #include "shared/RefCounted.h"
+#include "fields/BSEventEveryNEventsModifier.h"
 
 // @f4 0x141f66970
 namespace ns_BSEventEveryNEventsModifier_ctor {
@@ -305,7 +306,7 @@ struct ContextNode
     uint64_t* getContextData() const { return *(uint64_t * *)((uint8_t*)this + 0xb8); }
 };
 
-void BSEventEveryNEventsModifier_ChooseNewRandomNumber(uint64_t a1, uint64_t * a2)
+void BSEventEveryNEventsModifier_ChooseNewRandomNumber(uint64_t self, uint64_t * arContext)
 {
   uint64_t* context;
   uint64_t* data;
@@ -313,22 +314,22 @@ void BSEventEveryNEventsModifier_ChooseNewRandomNumber(uint64_t a1, uint64_t * a
   uint32_t span;
   uint64_t scratch;
 
-  context = a2[1] ? (uint64_t*)a2[1] : *(uint64_t * *)((uint8_t*)*a2 + 0x80);
+  context = arContext[1] ? (uint64_t*)arContext[1] : *(uint64_t * *)((uint8_t*)*arContext + 0x80);
   data = context ? ((ContextNode*)context)->getContextData() : 0;
 
-  if ((data != 0) && (count = *(char *)(a1 + 120), '\0' < count)) {
-    scratch = (uint64_t)(*(uint8_t *)(a1 + 0x79));
-    if (('\0' < (char)(*(uint8_t *)(a1 + 0x79))) && ((char)(*(uint8_t *)(0x79 + a1)) <= count)) {
+  if ((data != 0) && (count = *(char *)&((fields::BSEventEveryNEventsModifier *)self)->m_numberOfEventsBeforeSend, '\0' < count)) {
+    scratch = (uint64_t)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend);
+    if (('\0' < (char)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend)) && ((char)(*(uint8_t *)(0x79 + self)) <= count)) {
       uint32_t seed;
-      span = ((int32_t)count - (int)(char)(*(uint8_t *)(a1 + 121))) + 1;
+      span = ((int32_t)count - (int)(char)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend)) + 1;
       seed = (uint32_t)(*(int *)((uint8_t*)data + 4) * 0x19660d + 0x3c6ef35f);
       *(uint32_t *)((uint8_t*)data + 4) = seed;
       seed = (uint32_t)(seed >> 0xd);
-      *(char *)((uint8_t*)a1 + 0x80) = (char)(seed % span) + *(int8_t *)((uint8_t*)a1 + 0x79);
+      *(char *)&((fields::BSEventEveryNEventsModifier *)self)->m_calculatedNumberOfEventsBeforeSend = (char)(seed % span) + *(int8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend;
       return;
     }
   }
-  *(uint8_t *)((uint8_t*)a1 + 0x80) = 1;
+  *(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_calculatedNumberOfEventsBeforeSend = 1;
 }
 }   // namespace ns_BSEventEveryNEventsModifier_ChooseNewRandomNumber
 

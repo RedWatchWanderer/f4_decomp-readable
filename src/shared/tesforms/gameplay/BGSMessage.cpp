@@ -667,7 +667,7 @@ void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 void BSFixedStringCS_dtor(__int64);
 
-void BGSMessage_RemoveButton(__int64 a0, __int64 a1)
+void BGSMessage_RemoveButton(__int64 self, __int64 apItem)
 {
     __int64 v1002;
     __int64 v1003;
@@ -681,9 +681,9 @@ void BGSMessage_RemoveButton(__int64 a0, __int64 a1)
     __int64 v1063;
     unsigned int v1064;
     __int64 v1065;
-    v1002 = (__int64)((__int64)(a1));
-    v1003 = (__int64)((__int64)&a1);
-    v1004 = (__int64)((__int64)(a0) + (__int64)88);
+    v1002 = (__int64)((__int64)(apItem));
+    v1003 = (__int64)((__int64)&apItem);
+    v1004 = (__int64)((__int64)(self) + (__int64)88);
     v1005 = (unsigned int)((unsigned int)0);
     v1006 = (unsigned int)((unsigned int)0);
     BSSimpleList_MESSAGEBOX_BUTTON_Remove((__int64)(v1004), (void*)((__int64)(v1003)), (int)((int)(v1006)), (int)((int)(v1005)));

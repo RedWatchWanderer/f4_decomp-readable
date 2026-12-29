@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "MemoryManager.h"
+#include "fields/HorseCameraState.h"
 
 // @f4 0x141247560
 namespace ns_HorseCameraState_lambda_3917b636_operator_call {
@@ -757,7 +758,7 @@ namespace ns_HorseCameraState_SetMount {
 // src: reasoned - copy int from arg2 into 0x138
 void HorseCameraState_SetMount(void* self, void* other)
 {
-    *(int*)((char*)self + 0x138) = *(int*)other;
+    *(int *)&((fields::HorseCameraState *)self)->hMount_iBits = *(int*)other;
 }
 }   // namespace ns_HorseCameraState_SetMount
 

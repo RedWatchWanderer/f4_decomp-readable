@@ -15,6 +15,7 @@
 #include "shared/DispatchObject.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "fields/BSMultiStreamInstanceTriShape.h"
 
 // @f4 0x141cc2f80
 namespace ns_BSMultiStreamInstanceTriShape_CopyMembers {
@@ -94,7 +95,7 @@ BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape() :
 
 // @f4 0x141cc3380
 namespace ns_BSMultiStreamInstanceTriShape_GetRenderableTris {
-int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t argument1)
+int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t self)
 
 {
 
@@ -106,13 +107,13 @@ int BSMultiStreamInstanceTriShape_GetRenderableTris(int64_t argument1)
 
   uint64_t value4;
 
-  value4 = (uint64_t)*(uint32_t *)(argument1 + 0x180);
+  value4 = (uint64_t)((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_iSize;
 
   value2 = 0;
 
-  if (*(uint32_t *)(argument1 + 0x180) != 0) {
+  if (((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_iSize != 0) {
 
-    value3 = *(int64_t **)(argument1 + 0x170);
+    value3 = *(int64_t * *)&((fields::BSMultiStreamInstanceTriShape *)self)->GroupsA_pBuffer;
 
     do {
 
@@ -689,9 +690,9 @@ struct Elem1_0
 
 unsigned int BSTArray_Add_BSMultiStreamInstanceTriShape(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

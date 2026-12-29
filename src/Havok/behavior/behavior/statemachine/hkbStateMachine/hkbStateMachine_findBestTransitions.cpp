@@ -2,17 +2,25 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbContext.h"
-#include "shared/hkbVariableBindingSet.h"
-#include "shared/hkbEventBase.h"
-#include "shared/hkbEvent.h"
 
 class hkbCustomIdSelector;
 class hkbEventPayload;
 class hkbNode;
 class hkbStateListener;
 class hkbStateMachine;
+class hkbVariableBindingSet;
 
+// Event: id, payload and the node that sent it.
+struct hkbEventBase
+{
+    int m_id;
+    hkRefPtr<hkbEventPayload> m_payload;
+};
 
+struct hkbEvent : public hkbEventBase
+{
+    hkbNode* m_sender;
+};
 
 class hkbCondition : public hkReferencedObject
 {
@@ -46,7 +54,7 @@ public:
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
 
     void* unk30;
-    void* m_name_m_stringAndFlag;
+    void* unk38;
     void* unk40;
     void* unk48;
     void* unk50;
@@ -73,40 +81,40 @@ class hkbBehaviorGraph : public hkbGenerator
 {
 public:
     void* unk88;
-    void* m_uniqueIdPool_m_data;
+    void* unk90;
     void* unk98;
-    void* m_idToStateMachineTemplateMap;
-    void* m_mirroredExternalIdMap_m_data;
+    void* unka0;
+    void* unka8;
     void* unkb0;
-    void* m_pseudoRandomGenerator;
-    void* m_rootGenerator_m_pntr;
-    void* m_data_m_pntr;
-    void* m_template_m_pntr;
-    void* m_rootGeneratorClone;
-    void* m_activeNodes;
+    void* unkb8;
+    void* unkc0;
+    void* unkc8;
+    void* unkd0;
+    void* unkd8;
+    void* unke0;
     hkRefPtr<hkbBehaviorGraphGlobalTransitionData> m_globalTransitionData;
-    void* m_eventIdMap_m_pntr;
-    void* m_attributeIdMap_m_pntr;
-    void* m_variableIdMap_m_pntr;
-    void* m_characterPropertyIdMap_m_pntr;
-    void* m_variableValueSet;
-    void* m_nodeTemplateToCloneMap;
-    void* m_stateListenerTemplateToCloneMap;
-    void* m_recentlyCreatedClones_m_data;
+    void* unkf0;
+    void* unkf8;
+    void* unk100;
+    void* unk108;
+    void* unk110;
+    void* unk118;
+    void* unk120;
+    void* unk128;
     void* unk130;
-    void* m_nodePartitionInfo;
+    void* unk138;
     void* unk140;
-    void* m_intermediateOutputSizes_m_data;
+    void* unk148;
     void* unk150;
-    void* m_jobs_m_data;
+    void* unk158;
     void* unk160;
-    void* m_allPartitionMemory_m_data;
+    void* unk168;
     void* unk170;
-    void* m_internalToRootVariableIdMap_m_data;
+    void* unk178;
     void* unk180;
-    void* m_internalToCharacterCharacterPropertyIdMap_m_data;
+    void* unk188;
     void* unk190;
-    void* m_internalToRootAttributeIdMap_m_data;
+    void* unk198;
     void* unk1a0;
     int unk1a8;
     hkInt16 unk1ac;
@@ -117,12 +125,12 @@ public:
 class hkbCharacter : public hkReferencedObject
 {
 public:
-    void* m_nearbyCharacters_m_data;
+    void* unk10;
     void* unk18;
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_name_m_stringAndFlag;
+    void* unk38;
     void* unk40;
     void* unk48;
     void* unk50;

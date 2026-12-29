@@ -90,11 +90,11 @@ uint64_t AnimationSpeedContour_dtor(uint64_t);
 
 extern unsigned char IndividualClipAnimationSpeedContour_vftable[];
 
-uint64_t IndividualClipAnimationSpeedContour_dtor(uint64_t arg1)
+uint64_t IndividualClipAnimationSpeedContour_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x68) - 0x68) = reinterpret_cast<uintptr_t>(IndividualClipAnimationSpeedContour_vftable);
-    BSFixedString_dtor((arg1 + 0x68));
-    return AnimationSpeedContour_dtor(arg1);
+    *reinterpret_cast<uint64_t*>((self + 0x68) - 0x68) = reinterpret_cast<uintptr_t>(IndividualClipAnimationSpeedContour_vftable);
+    BSFixedString_dtor((self + 0x68));
+    return AnimationSpeedContour_dtor(self);
 }
 }   // namespace ns_IndividualClipAnimationSpeedContour_dtor
 
@@ -2567,16 +2567,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_Clear_BSSpeedSampleStateData(int64_t *argument1,char argument2)
+void BSTArray_Clear_BSSpeedSampleStateData(int64_t *self,char abFreeMemory)
 
 {
   int64_t *value1;
   uint64_t value2;
 
-  value1 = (int64_t *)*argument1;
+  value1 = (int64_t *)*self;
   if (value1 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         if (*value1 != 0) {
           BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -2588,10 +2588,10 @@ void BSTArray_Clear_BSSpeedSampleStateData(int64_t *argument1,char argument2)
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -2958,20 +2958,20 @@ __int64 BSTArray_NiPoint2_BSTArrayHeapAllocator_GetFirst(const __int64* value)
 
 // @f4 0x1416f2ad0
 namespace ns_BSTArray_GetLast_float {
-uint64_t BSTArray_GetLast_float(uint64_t arg1)
+uint64_t BSTArray_GetLast_float(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
 }
 }   // namespace ns_BSTArray_GetLast_float
 
 // @f4 0x1416f2ae0
 namespace ns_BSTArray_GetLast_BSTSmartPointer {
-uint64_t BSTArray_GetLast_BSTSmartPointer(uint64_t arg1)
+uint64_t BSTArray_GetLast_BSTSmartPointer(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
 }
 }   // namespace ns_BSTArray_GetLast_BSTSmartPointer
@@ -3068,18 +3068,18 @@ uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-uint64_t BSTArray_InsertUninitialized_AnimationSpeedInformationTypes(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_InsertUninitialized_AnimationSpeedInformationTypes(uint64_t self, uint64_t aiIndex)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(arg2), 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
     return callResult1;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_AnimationSpeedInformationTypes
@@ -3214,13 +3214,13 @@ struct Object {
     void* list;
 };
 
-void BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(Object* self, void** arg2, void* arg3)
+void BSTScatterTableBase_SetAtImpl_AnimationSpeedContour_32(Object* self, void** aKey, void* aValue)
 {
     uint32_t scratch;
-    BSCRC32_GenerateCRC_uint64(&scratch, *arg2, false);
+    BSCRC32_GenerateCRC_uint64(&scratch, *aKey, false);
     uint32_t value = scratch;
     uint8_t out;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->list, value, arg2, arg3, &out))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcreteC(self, self->list, value, aKey, aValue, &out))
         BSTScatterTableBase_Rehash_AnimationSpeedContour_32(self);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformationConcret_2

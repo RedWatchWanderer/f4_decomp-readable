@@ -20,13 +20,13 @@ struct TlsState {
 };
 
 // Runs the reset under a temporary thread-local state.  src: reasoned name
-int BGSFootstepManager_ProcessEvent(void* self, uint32_t* a2)
+int BGSFootstepManager_ProcessEvent(void* self, uint32_t* arEvent)
 {
     TlsState state;
     state.m_uSaved = etMemContextS;
     etMemContextS = 0x2e;
 
-    if (*a2 == 2)
+    if (*arEvent == 2)
         InitCachedFormData();
 
     etMemContextS = state.m_uSaved;
@@ -62,13 +62,13 @@ uint64_t BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTSca
 
 extern unsigned char ValidFootstepTags_at_8[];
 
-uint32_t BGSFootstepManager_lambda_c1bcd173_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSFootstepManager_lambda_c1bcd173_operator_call(uint64_t self, uint64_t apForm)
 {
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
     if (!((static_cast<uint8_t>((value41 >> 5)) & 1) != 0)) {
-        const uint64_t callResult261 = BSFixedString_QLength(arg2 + 0x20);
+        const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
         if (!(static_cast<uint32_t>(callResult261) == 0)) {
-            BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), arg2 + 0x20, arg2 + 0x20);
+            BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), apForm + 0x20, apForm + 0x20);
         }
     }
     return 1;
@@ -82,13 +82,13 @@ uint64_t BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTSca
 
 extern unsigned char ValidFootstepTags_at_8[];
 
-uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t arg1)
+uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t apForm)
 {
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
     if (!((static_cast<uint8_t>((value41 >> 5)) & 1) != 0)) {
-        const uint64_t callResult261 = BSFixedString_QLength(arg1 + 0x20);
+        const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
         if (!(static_cast<uint32_t>(callResult261) == 0)) {
-            BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), arg1 + 0x20, arg1 + 0x20);
+            BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), apForm + 0x20, apForm + 0x20);
         }
     }
     return 1;

@@ -30,6 +30,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "shared/TargetStruct.h"
+#include "fields/PlayerCamera.h"
 
 // @f4 0x1404da680
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
@@ -635,11 +636,11 @@ static __forceinline int Body(__int64 a0, __int64 a1)
     return (int)v1008;
 }
 
-int TESConditionFunctions_lambda_e89c6a3b_operator_call(__int64 a0, __int64 a1)
+int TESConditionFunctions_lambda_e89c6a3b_operator_call(__int64 self, __int64 apContObj)
 {
     int ret_p2;
-    if ((__int64)(a1) != (__int64)0) {
-        ret_p2 = Body(a0, a1);
+    if ((__int64)(apContObj) != (__int64)0) {
+        ret_p2 = Body(self, apContObj);
     } else {
         ret_p2 = 1;
     }
@@ -662,11 +663,11 @@ struct Self
     Inner* m_p0;
 };
 
-int TESConditionFunctions_lambda_b1f4adc9_operator_call(Self* self, void** a2)
+int TESConditionFunctions_lambda_b1f4adc9_operator_call(Self* self, void** arEquippedItem)
 {
     Inner* p = self->m_p0;
     void* key = *(void**)p->m_pKey;
-    int r = BGSListForm_GetItemIndex(key, *a2);
+    int r = BGSListForm_GetItemIndex(key, *arEquippedItem);
     float v = (r >= 0) ? 1.0f : 0.0f;
     *p->m_pValue = v;
     return !(v > 0.0f);
@@ -1302,9 +1303,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_4e813d3c(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_4e813d3c(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -2315,8 +2316,8 @@ unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, Arg1* ap
 	unsigned char r0 = apArg1->V46();
 	if ((unsigned char)r0)
 	{
-	unsigned char r1 = TESObjectREFR_WearingObject(apThis->u8, apArg1, 0);
-	unsigned __int64 v0 = r1;
+	unsigned char wearingObject = TESObjectREFR_WearingObject(apThis->u8, apArg1, 0);
+	unsigned __int64 v0 = wearingObject;
 	if ((unsigned char)v0)
 	{
 	apThis->u0 = 0x3f800000;
@@ -3045,12 +3046,12 @@ bool TypeTraits<bool>::ExtractFromVariable(Variable& var, IVirtualMachine& vm)
 namespace ns_AIProcess_GetEquippedItems_uchar {
 uint64_t AIProcess_ForEachEquippedItem_lambda_82386431(uint64_t, uint64_t, uint64_t);
 
-uint32_t AIProcess_GetEquippedItems_uchar(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t AIProcess_GetEquippedItems_uchar(uint64_t self, uint64_t aeFormType, uint64_t arEquippedItemArray)
 {
     uint64_t outputValue1;
-    outputValue1 = arg3;
-    AIProcess_ForEachEquippedItem_lambda_82386431(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg3 + 0x18);
+    outputValue1 = arEquippedItemArray;
+    AIProcess_ForEachEquippedItem_lambda_82386431(self, aeFormType, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEquippedItemArray + 0x18);
     return value3;
 }
 }   // namespace ns_AIProcess_GetEquippedItems_uchar
@@ -3118,7 +3119,7 @@ static __forceinline bool Cond_2(unsigned int v1007)
     return v1007 > (unsigned int)6u;
 }
 
-unsigned int BSScript_TypeInfo_GetRawType(__int64 a0)
+unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
 {
     unsigned int v1003;
     __int64 v1004;
@@ -3134,24 +3135,24 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 a0)
     unsigned int v1028;
     unsigned char t6;
     unsigned int v1029;
-    unsigned int v1002 = (int)(*(int*)((char*)((__int64)(a0))));
+    unsigned int v1002 = (int)(*(int*)((char*)((__int64)(self))));
     unsigned char t3;
     if (v1002 >= (unsigned int)18) {
         unsigned int v1027;
         v1003 = (unsigned int)(v1002 + (int)(-11));
         if (Cond_1(v1003)) {
-            v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+            v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
             t3 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
                 v1005 = (__int64)(v1004);
                 goto LocalL;
             }
         }
-        v1004 = (*(__int64*)((char*)((__int64)(a0))));
+        v1004 = (*(__int64*)((char*)((__int64)(self))));
         v1006 = (__int64)(v1004);
         v1005 = (__int64)(v1006 & (__int64)(-2));
         LocalL:;
-        v1007 = (unsigned int)(*(int*)((char*)((__int64)(a0))) + (int)(-11));
+        v1007 = (unsigned int)(*(int*)((char*)((__int64)(self))) + (int)(-11));
         if (Cond_2(v1007)) {
             t6 = (unsigned char)((unsigned char)(v1004) & (bool)1u);
             if (t6 == (unsigned char)0) {
@@ -3216,7 +3217,7 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
     if (PlayerCamera_QCameraEquals(self, 2) != 0)
     {
         void* state = PlayerCamera_QCameraState(self, 0);
-        uint32_t count = *(uint32_t*)((uint8_t*)self + 0xd8);
+        uint32_t count = ((fields::PlayerCamera *)self)->TempReturnStatesA_iSize;
         int32_t found = -1;
         uint32_t index = 0;
         if (count != 0)
@@ -5040,14 +5041,14 @@ void BSTSmartPointerIntrusiveRefCount_BSScript_Object_Release(void* object)
 
 // @f4 0x1404debf0
 namespace ns_PlayerCharacter_ResetLastPlayingTimeUpdate {
-void PlayerCharacter_ResetLastPlayingTimeUpdate(uint64_t arg1)
+void PlayerCharacter_ResetLastPlayingTimeUpdate(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0xe02);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if ((value1 & 0x20) != 0) {
         return;
     }
     const uint64_t callResult1 = GetTickCount64();
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc08) = callResult1;
+    *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult1;
     return;
 }
 }   // namespace ns_PlayerCharacter_ResetLastPlayingTimeUpdate

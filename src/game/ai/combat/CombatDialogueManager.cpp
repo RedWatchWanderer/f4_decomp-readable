@@ -737,13 +737,13 @@ struct GameObject
     uint32_t flags;
 };
 
-bool CombatDialogueManager_CheckCanSpeak(void* self, GameObject* target, bool arg3)
+bool CombatDialogueManager_CheckCanSpeak(void* self, GameObject* target, bool abInterrupt)
 {
     return bDisableCombatDialogue_uValue_str == 0
         && target != 0
         && (((uint8_t)(target->flags >> 13) & 1) != 0)
         && Actor_GetProcessLevel(target) == 0
-        && (arg3 || !target->unk270());
+        && (abInterrupt || !target->unk270());
 }
 }   // namespace ns_CombatDialogueManager_CheckCanSpeak
 

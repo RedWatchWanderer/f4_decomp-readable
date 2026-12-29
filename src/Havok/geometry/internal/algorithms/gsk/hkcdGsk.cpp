@@ -431,16 +431,16 @@ extern uint8_t hkcdGskBase_ShapeInterface_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-uint64_t * hkcdGskBase_RayCastShapeInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
+uint64_t * hkcdGskBase_RayCastShapeInterface_scalar_deleting_dtor(uint64_t *self,uint64_t argument2)
 {
   int64_t value1;
 
-  *argument1 = reinterpret_cast<uint64_t>(hkcdGskBase_ShapeInterface_vftable);
+  *self = reinterpret_cast<uint64_t>(hkcdGskBase_ShapeInterface_vftable);
   if ((argument2 & 1) != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(self), (uint64_t)(0x10));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkcdGskBase_RayCastShapeInterface_scalar_deleting_dtor
 
@@ -707,7 +707,7 @@ __forceinline void Help_2(__int64& v1005, __int64& v1003, __int64& v1015, __int6
     }
 }
 
-__int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 a0, __int64 a1, __int64 a2)
+__int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction, __int64 vertexOut)
 {
     __m128 v1001;
     __int64 v1002;
@@ -738,10 +738,10 @@ __int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 a0, __int64 a1, __int64
     {
       float t5001;
       __m128 v1028;
-      v1004 = (__m128)(*(__m128*)((char*)((__int64)(a1))));
+      v1004 = (__m128)(*(__m128*)((char*)((__int64)(direction))));
       v1001 = (__m128)(v1004);
-      v1002 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-      v1003 = (__int64)(*(int*)((char*)((__int64)(a0)) + 8));
+      v1002 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+      v1003 = (__int64)(*(int*)((char*)((__int64)(self)) + 8));
       v1005 = (unsigned int)((int)1);
       v1006 = (unsigned int)((unsigned int)0);
       v1007 = _mm_mul_ps(v1004, *(__m128*)((char*)(v1002)));
@@ -757,7 +757,7 @@ __int64 hkcdGsk_Vector4Shape_getSupportingVertex(__int64 a0, __int64 a1, __int64
       v1026 = (__int64)((int)(v1006));
       v1027 = (__int64)(v1026 + v1026);
       v1028 = (__m128)(*(__m128*)((char*)(v1002) + (v1027)*8));
-      *(__m128*)((char*)((__int64)(a2))) = (__m128)(v1028);
+      *(__m128*)((char*)((__int64)(vertexOut))) = (__m128)(v1028);
     }
     return (__int64)(v1027);
 }
@@ -1038,15 +1038,15 @@ void hkcdSupportingVertexPoints2(
 
 // @f4 0x14151c870
 namespace ns_hkcdGsk_Cache_pack {
-void hkcdGsk_Cache_pack(uint8_t *argument1,int argument2,uint8_t argument3,uint8_t argument4,int64_t argument5, int64_t argument6)
+void hkcdGsk_Cache_pack(uint8_t *self,int dimA,uint8_t dimB,uint8_t status,int64_t verticesOfAinA, int64_t verticesOfBinA)
 {
-  argument1[argument2 - 2U & 3] = *(uint8_t *)(argument6 + 0x2c);
-  *argument1 = *(uint8_t *)(argument5 + 0xc);
-  argument1[1] = *(uint8_t *)(argument5 + 0x1c);
-  argument1[2] = *(uint8_t *)(argument5 + 0x2c);
-  argument1[argument2] = *(uint8_t *)(argument6 + 0xc);
-  argument1[(int64_t)argument2 + 1] = *(uint8_t *)(argument6 + 0x1c);
-  argument1[4] = ((((char)argument2 << 4) | argument4) << 2) | argument3;
+  self[dimA - 2U & 3] = *(uint8_t *)(verticesOfBinA + 0x2c);
+  *self = *(uint8_t *)(verticesOfAinA + 0xc);
+  self[1] = *(uint8_t *)(verticesOfAinA + 0x1c);
+  self[2] = *(uint8_t *)(verticesOfAinA + 0x2c);
+  self[dimA] = *(uint8_t *)(verticesOfBinA + 0xc);
+  self[(int64_t)dimA + 1] = *(uint8_t *)(verticesOfBinA + 0x1c);
+  self[4] = ((((char)dimA << 4) | status) << 2) | dimB;
   return;
 }
 }   // namespace ns_hkcdGsk_Cache_pack

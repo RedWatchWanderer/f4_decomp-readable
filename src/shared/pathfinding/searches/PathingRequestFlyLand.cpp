@@ -17,6 +17,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
+#include "fields/PathingRequestFlyLand.h"
 
 // @f4 0x140794f40
 namespace ns_PathingRequestFlyLand_ctor {
@@ -26,19 +27,19 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern void PathingRequestFly_ctor(void);
 
-uint64_t * PathingRequestFlyLand_ctor(uint64_t *argument1)
+uint64_t * PathingRequestFlyLand_ctor(uint64_t *self)
 {
   PathingRequestFly_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(PathingRequestFlyLand_vftable);
-  *(uint32_t *)(argument1 + 0x2c) = 0;
-  *(float *)((int64_t)argument1 + 0x164) = NiPoint3_ZERO;
-  *(float *)(argument1 + 0x2d) = NiPoint3_ZERO_y;
-  *(float *)((int64_t)argument1 + 0x16c) = NiPoint3_ZERO_z;
-  argument1[0x2e] = 0;
-  *(uint32_t *)(argument1 + 0x2f) = 0;
-  *(uint16_t *)((int64_t)argument1 + 0x17c) = 1;
-  *(uint8_t *)((int64_t)argument1 + 0x17e) = 0;
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(PathingRequestFlyLand_vftable);
+  *(uint32_t *)(self + 0x2c) = 0;
+  ((fields::PathingRequestFlyLand *)self)->GroundLocation_x = NiPoint3_ZERO;
+  *(float *)(self + 0x2d) = NiPoint3_ZERO_y;
+  ((fields::PathingRequestFlyLand *)self)->GroundLocation_z = NiPoint3_ZERO_z;
+  self[0x2e] = 0;
+  *(uint32_t *)(self + 0x2f) = 0;
+  ((fields::PathingRequestFlyLand *)self)->MaxSearchAttempts = 1;
+  *(uint8_t *)&((fields::PathingRequestFlyLand *)self)->bSearchOverrideGoalAngle = 0;
+  return self;
 }
 }   // namespace ns_PathingRequestFlyLand_ctor
 
@@ -727,10 +728,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_unsigned_short_Read(__int64 a0)
+void BSPathingStream_Trait_unsigned_short_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s6();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s6();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Read
@@ -748,10 +749,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_unsigned_short_Write(__int64 a0)
+void BSPathingStream_Trait_unsigned_short_Write(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s6();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s6();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Write

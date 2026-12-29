@@ -211,31 +211,31 @@ uint32_t BSBTreeFile_PageInfoTable_QRequiredTableSize(uint32_t count)
 
 // @f4 0x141b595c0
 namespace ns_BSBTreeFile_PageInfoTable_ctor {
-uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4,uint32_t argument5)
+uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint32_t auiTableSize,uint64_t apInfoA,uint32_t auiPageCount)
 {
   uint64_t *value1;
   uint64_t value2;
-  int64_t value3;
+  int64_t index;
 
-  value3 = 0;
-  argument1[2] = argument2;
-  argument1[3] = argument4;
-  *(uint32_t *)(argument1 + 4) = argument3;
-  *argument1 = 0;
-  argument1[1] = 0;
-  *(uint64_t *)((int64_t)argument1 + 0x24) = 0;
-  if (argument5 != 0) {
-    value2 = (uint64_t)argument5;
+  index = 0;
+  self[2] = appTable;
+  self[3] = apInfoA;
+  *(uint32_t *)(self + 4) = auiTableSize;
+  *self = 0;
+  self[1] = 0;
+  *(uint64_t *)((int64_t)self + 0x24) = 0;
+  if (auiPageCount != 0) {
+    value2 = (uint64_t)auiPageCount;
     do {
-      value1 = (uint64_t *)(argument1[3] + value3);
-      value3 = value3 + 0x18;
-      *value1 = *argument1;
-      *argument1 = (uint64_t)value1;
+      value1 = (uint64_t *)(self[3] + index);
+      index = index + 0x18;
+      *value1 = *self;
+      *self = (uint64_t)value1;
       value2 = value2 - 1;
     } while (value2 != 0);
-    memset((void *)(argument1[2]), (int)(0), (size_t)((uint64_t)argument3 << 3));
+    memset((void *)(self[2]), (int)(0), (size_t)((uint64_t)auiTableSize << 3));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_BSBTreeFile_PageInfoTable_ctor
 

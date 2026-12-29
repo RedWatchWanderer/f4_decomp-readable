@@ -15,9 +15,9 @@ struct NiPoint3 {
   float SquaredLength() const { return x*x + y*y + z*z; }
 };
 
-bool CombatUtilities_CheckDistanceCloser_NiPoint3_NiPoint3_NiPoint3(NiPoint3 *argument1,NiPoint3 *argument2,NiPoint3 *argument3)
+bool CombatUtilities_CheckDistanceCloser_NiPoint3_NiPoint3_NiPoint3(NiPoint3 *arArg1,NiPoint3 *arArg2,NiPoint3 *arArg3)
 {
-  return (*argument1 - *argument3).SquaredLength() <
-         (*argument2 - *argument3).SquaredLength();
+  return (*arArg1 - *arArg3).SquaredLength() <
+         (*arArg2 - *arArg3).SquaredLength();
 }
 }   // namespace ns_CombatUtilities_CheckDistanceCloser_NiPoint3_NiPoint3_NiPoint3

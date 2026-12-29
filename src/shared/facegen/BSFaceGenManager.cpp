@@ -35,6 +35,7 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/TargetHandle.h"
 #include "shared/NiColorA.h"
+#include "fields/TESNPC.h"
 
 // @f4 0x1406784e0
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
@@ -779,41 +780,41 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 
-uint64_t BSFaceGenManager_PendingCustomizationData_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t BSFaceGenManager_PendingCustomizationData_ctor(uint64_t self, uint64_t arRhs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value61;
-    const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arRhs);
+    *reinterpret_cast<uint64_t*>(self) = value1;
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value61;
+    const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
     if (!(value141 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value141)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value141;
-    const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value311;
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value141;
+    const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value311;
+    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
     if (!(value391 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At30*>(value391)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value391;
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value561;
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value641;
-    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value721));
-    const uint8_t value791 = *reinterpret_cast<const uint8_t*>(arg2 + 0x29);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value791));
-    const uint8_t value861 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2a);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(value861));
-    const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value931;
-    const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value391;
+    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arRhs + 0x18);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value561;
+    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arRhs + 0x20);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = value641;
+    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(arRhs + 0x28);
+    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value721));
+    const uint8_t value791 = *reinterpret_cast<const uint8_t*>(arRhs + 0x29);
+    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value791));
+    const uint8_t value861 = *reinterpret_cast<const uint8_t*>(arRhs + 0x2a);
+    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(value861));
+    const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = value931;
+    const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
     if (!(value1011 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value1011)->value);
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_BSFaceGenManager_PendingCustomizationData_ctor
 
@@ -958,10 +959,10 @@ void* BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData
                     void* arg7, void* arg8);
 
 // Forwards every argument, with a null sixth argument inserted.
-void* BSFaceGenManager_QueueCustomizationTexturesForNPC_2(void* target, void* arg1, void* arg2, void* arg3, bool flag, void* arg5, void* arg6, void* arg7,
-                    void* arg8)
+void* BSFaceGenManager_QueueCustomizationTexturesForNPC_2(void* target, void* apNPC, void* ap3D, void* abUpdateBodyTint, bool flag, void* apOnQueued, void* apOnFinish, void* apData,
+                    void* aspFaceGenData)
 {
-    return BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(target, arg1, arg2, arg3, flag, 0, arg5, arg6, arg7, arg8);
+    return BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(target, apNPC, ap3D, abUpdateBodyTint, flag, 0, apOnQueued, apOnFinish, apData, aspFaceGenData);
 }
 }   // namespace ns_BSFaceGenManager_QueueCustomizationTexturesForNPC_2
 
@@ -1751,7 +1752,7 @@ bool BSFaceGenUtils_BuildHeadNodeForNPC(NativeObject* object, RefPtr* slot, void
 void NiObjectGarbage_Add(RefObject** object);
 void BSFaceGenUtils_CreateHeadForNPC(NativeObject* object, RefPtr* slot, uint8_t flag1, uint8_t flag2, void* arg);
 
-void CreateHeadHelper(NativeObject* self, RefPtr* slot, void* arg3, uint8_t arg4, uint8_t arg5, void* arg6)
+void CreateHeadHelper(NativeObject* self, RefPtr* slot, void* arOutHandle, uint8_t abChargen, uint8_t abPrepareForShaders, void* apPendingHeadData)
 {
     Settings* settings = self->settings;
     uint32_t flags = settings->flags;
@@ -1766,7 +1767,7 @@ void CreateHeadHelper(NativeObject* self, RefPtr* slot, void* arg3, uint8_t arg4
     {
         if (BSFaceGenManager_CheckNPCUsesPreCalcFace(object) && state == 0)
         {
-            if (BSFaceGenUtils_BuildHeadNodeForNPC(object, slot, arg3))
+            if (BSFaceGenUtils_BuildHeadNodeForNPC(object, slot, arOutHandle))
                 return;
         }
         if (BSFaceGenManager_CheckNPCUsesPreCalcFace(object) && state == 0)
@@ -1786,7 +1787,7 @@ void CreateHeadHelper(NativeObject* self, RefPtr* slot, void* arg3, uint8_t arg4
             return;
         }
     }
-    BSFaceGenUtils_CreateHeadForNPC(object, slot, arg4, arg5, arg6);
+    BSFaceGenUtils_CreateHeadForNPC(object, slot, abChargen, abPrepareForShaders, apPendingHeadData);
 }
 }   // namespace ns_CreateHeadHelper
 
@@ -2112,25 +2113,25 @@ uint64_t TESNPC_GetAlternateHeadPartList(uint64_t);
 uint64_t TESNPC_GetAlternateHeadPartListSize(uint64_t);
 void BSFaceGenManager_ApplyCharGenMorphToHeadPart(uint64_t, uint64_t, uint64_t, uint64_t, float);
 
-void TESNPC_ForEachHeadPart_ApplyCharGenMorphFunctor(int64_t arg1,uint64_t *arg2)
+void TESNPC_ForEachHeadPart_ApplyCharGenMorphFunctor(int64_t self,uint64_t *t)
 {
-  uint32_t value1;
-  uint64_t value2;
+  uint32_t alternateHeadPartListSize;
+  uint64_t usingAlternateHeadPartList;
   int64_t *value3;
   uint64_t value4;
 
-  value3 = *(int64_t **)(arg1 + 0x2d0);
-  value4 = (uint64_t)*(uint8_t *)(arg1 + 0x2e8);
-  value2 = TESNPC_QUsingAlternateHeadPartList((uint64_t)(arg1));
-  if ((char)value2 != 0) {
-    value3 = (int64_t *)TESNPC_GetAlternateHeadPartList((uint64_t)(arg1));
-    value1 = (uint32_t)(TESNPC_GetAlternateHeadPartListSize((uint64_t)(arg1)));
-    value4 = (uint64_t)value1;
+  value3 = *(int64_t * *)&((fields::TESNPC *)self)->pHeadPartsA;
+  value4 = (uint64_t)((fields::TESNPC *)self)->uiNumHeadParts;
+  usingAlternateHeadPartList = TESNPC_QUsingAlternateHeadPartList((uint64_t)(self));
+  if ((char)usingAlternateHeadPartList != 0) {
+    value3 = (int64_t *)TESNPC_GetAlternateHeadPartList((uint64_t)(self));
+    alternateHeadPartListSize = (uint32_t)(TESNPC_GetAlternateHeadPartListSize((uint64_t)(self)));
+    value4 = (uint64_t)alternateHeadPartListSize;
   }
   if ((int)value4 != 0) {
     do {
       if (*value3 != 0) {
-        BSFaceGenManager_ApplyCharGenMorphToHeadPart((uint64_t)(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager), (uint64_t)(*arg2), (uint64_t)(*value3), (uint64_t)(arg2[2]), *(float *)(arg2 + 3));
+        BSFaceGenManager_ApplyCharGenMorphToHeadPart((uint64_t)(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager), (uint64_t)(*t), (uint64_t)(*value3), (uint64_t)(t[2]), *(float *)(t + 3));
       }
       value3 = value3 + 1;
       value4 = value4 - 1;
@@ -2630,9 +2631,9 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSFaceGenDB_TRI_Queued
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSFaceGenDB::TRI::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-BSFaceGenDB_TRI_QueuedHandles* ConstructBSFaceGenDB_TRI_QueuedHandles(BSFaceGenDB_TRI_QueuedHandles* handles, void* arg1, void* arg2)
+BSFaceGenDB_TRI_QueuedHandles* ConstructBSFaceGenDB_TRI_QueuedHandles(BSFaceGenDB_TRI_QueuedHandles* handles, void* aePriority, void* apParent)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, arg1, arg2, true);
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, true);
     handles->vtable = BSQueuedResourceCollection_vftable_BSFaceGenDB_TRI_QueuedFile;
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSFaceGenDB_TRI_IEntryDB;
     handles->queueState = 0x80000000;
@@ -4346,12 +4347,12 @@ void* Object::TESRace_GetWrinkleMapPath(int index)
 
 // @f4 0x14067e180
 namespace ns_BSGeometry_HasVertexAttribute {
-bool BSGeometry_HasVertexAttribute(uint64_t param_rcx, uint32_t param_edx)
+bool BSGeometry_HasVertexAttribute(uint64_t auiVertexDesc, uint32_t param_edx)
 {
     uint64_t mask = 0x40100000000000ULL;
     uint64_t shifted_mask = mask << param_edx;
 
-    return (param_rcx & shifted_mask) != 0;
+    return (auiVertexDesc & shifted_mask) != 0;
 }
 }   // namespace ns_BSGeometry_HasVertexAttribute
 

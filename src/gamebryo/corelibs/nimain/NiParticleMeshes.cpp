@@ -536,11 +536,11 @@ void BSGeometry_SetSelectiveUpdateFlags(Object*, unsigned __int64, unsigned char
 void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 auiArg1, void*, Arg3* apArg3)
 {
 	BSGeometry_SetSelectiveUpdateFlags(apThis, auiArg1, 1);
-	Type2_90* v0 = apThis->p160->p90;
-	unsigned __int64 r1 = v0->V47(auiArg1, 1, apArg3);
+	Type2_90* p902 = apThis->p160->p90;
+	unsigned __int64 r1 = p902->V47(auiArg1, 1, apArg3);
 	unsigned __int64 v1 = r1;
 	apArg3->u0 = 0;
-	v0->u108 = v0->u108 & 0xffffffffffffffef;
+	p902->u108 = p902->u108 & 0xffffffffffffffef;
 }
 }   // namespace ns_NiParticleMeshes_SetSelectiveUpdateFlags
 

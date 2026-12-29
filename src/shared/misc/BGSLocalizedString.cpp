@@ -753,13 +753,13 @@ extern "C" __declspec(dllimport) int __cdecl strcpy_s(char*, size_t, const char*
 
 Object* ErrorScrapString(Object* apThis)
 {
-	unsigned int r0 = BSFixedStringCS_QLength(ErrorStringC);
-	unsigned int v0 = (unsigned int)r0 + 1;
-	unsigned __int64 r1 = BSFixedStringCS_QString(ErrorStringC);
+	unsigned int length = BSFixedStringCS_QLength(ErrorStringC);
+	unsigned int v0 = (unsigned int)length + 1;
+	unsigned __int64 string = BSFixedStringCS_QString(ErrorStringC);
 	MemoryManager_AutoScrapBuffer_ctor_uint64(apThis, v0, 8);
 	unsigned __int64 v1 = apThis->u0;
 	apThis->u8 = 0;
-	strcpy_s((char*)v1, v0, (const char*)r1);
+	strcpy_s((char*)v1, v0, (const char*)string);
 	return apThis;
 }
 }   // namespace ns_ErrorScrapString
@@ -2459,15 +2459,15 @@ void* BSFixedStringAnonymous_namespace_StringFileInfoEntryAllocator::BSTScatterT
 namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS {
 extern "C" void BSFixedStringCS_ctor_2(void* self, void* src);
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS(void* self, void* a2, uint32_t* a3, void* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS(void* self, void* apNext, uint32_t* aKey, void* aValue)
 {
     if (self == nullptr) {
         return;
     }
-    uint32_t value = *a3;
+    uint32_t value = *aKey;
     *(uint32_t*)self = value;
-    BSFixedStringCS_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, a4);
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = a2;
+    BSFixedStringCS_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, aValue);
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSFixedStringCS
 
@@ -3287,7 +3287,7 @@ void BSFixedStringCS_ctor_char(__int64, __int64);
 void BSFixedStringCS_operator_assign(__int64, __int64);
 void atexit_atonexit(__int64);
 
-void PersistentStringInfo_ResolveID(__int64 a0, int a1, __int64 a2)
+void PersistentStringInfo_ResolveID(__int64 self, int auiID, __int64 arString)
 {
     __int64 v1002;
     unsigned int v1003;
@@ -3299,12 +3299,12 @@ void PersistentStringInfo_ResolveID(__int64 a0, int a1, __int64 a2)
     __int64 v1035;
     __int64 v1037;
     __int64 v1038;
-    unsigned char v1043;
+    unsigned char bSFixedStringCS;
     __int64 v1052;
     __int64 v1053;
     unsigned char t2;
-    v1002 = (__int64)((__int64)(a2));
-    if ((unsigned int)(a1) == (unsigned int)0) {
+    v1002 = (__int64)((__int64)(arString));
+    if ((unsigned int)(auiID) == (unsigned int)0) {
         v1003 = (unsigned int)((int)(*(int*)BSFixedStringCS_QEmptyString_local_static_guard));
         t2 = (unsigned char)((unsigned char)(v1003) & (unsigned char)1);
         if (t2 == (unsigned char)0) {
@@ -3321,10 +3321,10 @@ void PersistentStringInfo_ResolveID(__int64 a0, int a1, __int64 a2)
         BSFixedStringCS_operator_assign((__int64)(v1035), (__int64)(v1034));
         return;
     }
-    v1037 = (__int64)((__int64)&a1);
-    v1038 = (__int64)((__int64)(a0) + (__int64)8);
-    v1043 = (unsigned char)BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS((__int64)(v1038), (void*)((__int64)(v1037)));
-    if (v1043 == (unsigned char)0) {
+    v1037 = (__int64)((__int64)&auiID);
+    v1038 = (__int64)((__int64)(self) + (__int64)8);
+    bSFixedStringCS = (unsigned char)BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS((__int64)(v1038), (void*)((__int64)(v1037)));
+    if (bSFixedStringCS == (unsigned char)0) {
         v1052 = (__int64)((__int64)ErrorStringC);
         v1053 = (__int64)(v1002);
         BSFixedStringCS_operator_assign((__int64)(v1053), (__int64)(v1052));

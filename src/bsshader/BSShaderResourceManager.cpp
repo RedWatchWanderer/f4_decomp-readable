@@ -53,9 +53,9 @@ void* BSGraphics_Utility_CreateTriShape(uint32_t a, void* b, uint32_t c, void* p
 
 // src: RTTI (slot 1 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
 // arguments to BSGraphics_Utility_CreateTriShape unchanged.
-void* BSShaderResourceManager_CreateTriShape_uchar(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15, bool p16)
+void* BSShaderResourceManager_CreateTriShape_uchar(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* apPositions, void* apTexCoords0, void* apTexCoords1, void* apNormals, void* apBinormals, void* apTangents, void* apColors, void* apSkinBoneWeights, void* apSkinBoneIndices, void* apLandscapeData1, void* apLandscapeData2, void* apEyeData, bool aGeneratePositionData)
 {
-    return BSGraphics_Utility_CreateTriShape(a, b, c, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16);
+    return BSGraphics_Utility_CreateTriShape(a, b, c, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, aGeneratePositionData);
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShape_uchar
 
@@ -126,14 +126,14 @@ void BSGraphics_Utility_CreateDynamicTriShape(uint32_t a1, uint32_t a2, void* a3
                    uint64_t a13, uint64_t a14, uint64_t a15, uint64_t a16);
 
 // Forwards the operation's arguments to the worker.
-void BSShaderResourceManager_CreateDynamicTriShape_uchar(uint32_t a1, uint32_t a2, uint32_t a3, void* a4,
-                   uint32_t a5,
-                   uint64_t a6, uint64_t a7, uint64_t a8, uint64_t a9,
-                   uint64_t a10, uint64_t a11, uint64_t a12, uint64_t a13,
-                   uint64_t a14, uint64_t a15, uint64_t a16, uint64_t a17)
+void BSShaderResourceManager_CreateDynamicTriShape_uchar(uint32_t self, uint32_t auiDynamicFlags, uint32_t auiNumTriangles, void* apIndices,
+                   uint32_t auiNumVertices,
+                   uint64_t apPositions, uint64_t apTexCoords0, uint64_t apTexCoords1, uint64_t apNormals,
+                   uint64_t apBinormals, uint64_t apTangents, uint64_t apColors, uint64_t apSkinBoneWeights,
+                   uint64_t apSkinBoneIndices, uint64_t apLandscapeData1, uint64_t apLandscapeData2, uint64_t apEyeData)
 {
-    BSGraphics_Utility_CreateDynamicTriShape(a2, a3, a4, a5,
-                  a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
+    BSGraphics_Utility_CreateDynamicTriShape(auiDynamicFlags, auiNumTriangles, apIndices, auiNumVertices,
+                  apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData);
 }
 }   // namespace ns_BSShaderResourceManager_CreateDynamicTriShape_uchar
 
@@ -287,9 +287,9 @@ void* BSGraphics_Utility_CreateLineShape(uint32_t a, void* b, uint32_t c, void* 
 
 // src: RTTI (slot 18 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
 // arguments to BSGraphics_Utility_CreateLineShape unchanged.
-void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15)
+void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* apPositions, void* apTexCoords0, void* apTexCoords1, void* apNormals, void* apBinormals, void* apTangents, void* apColors, void* apSkinBoneWeights, void* apSkinBoneIndices, void* apLandscapeData1, void* apLandscapeData2, void* apEyeData)
 {
-    return BSGraphics_Utility_CreateLineShape(a, b, c, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15);
+    return BSGraphics_Utility_CreateLineShape(a, b, c, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData);
 }
 }   // namespace ns_BSShaderResourceManager_CreateLineShape
 
@@ -302,14 +302,14 @@ void BSGraphics_Utility_CreateDynamicLineShape(uint32_t a1, uint32_t a2, void* a
                    uint64_t a13, uint64_t a14, uint64_t a15, uint64_t a16);
 
 // Forwards the operation's arguments to the worker.
-void BSShaderResourceManager_CreateDynamicLineShape_uchar(uint32_t a1, uint32_t a2, uint32_t a3, void* a4,
-                   uint32_t a5,
-                   uint64_t a6, uint64_t a7, uint64_t a8, uint64_t a9,
-                   uint64_t a10, uint64_t a11, uint64_t a12, uint64_t a13,
-                   uint64_t a14, uint64_t a15, uint64_t a16, uint64_t a17)
+void BSShaderResourceManager_CreateDynamicLineShape_uchar(uint32_t self, uint32_t auiDynamicFlags, uint32_t auiNumLines, void* apIndices,
+                   uint32_t auiNumVertices,
+                   uint64_t apPositions, uint64_t apTexCoords0, uint64_t apTexCoords1, uint64_t apNormals,
+                   uint64_t apBinormals, uint64_t apTangents, uint64_t apColors, uint64_t apSkinBoneWeights,
+                   uint64_t apSkinBoneIndices, uint64_t apLandscapeData1, uint64_t apLandscapeData2, uint64_t apEyeData)
 {
-    BSGraphics_Utility_CreateDynamicLineShape(a2, a3, a4, a5,
-                  a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17);
+    BSGraphics_Utility_CreateDynamicLineShape(auiDynamicFlags, auiNumLines, apIndices, auiNumVertices,
+                  apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData);
 }
 }   // namespace ns_BSShaderResourceManager_CreateDynamicLineShape_uchar
 
@@ -915,15 +915,15 @@ uint64_t BSGraphics_Renderer_FinishStreamingTextureUpgrade(uint64_t, uint64_t);
 
 extern unsigned char BSGraphics_gRenderer[];
 
-void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t arg1, uint64_t arg2)
+void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t self, uint64_t apTexture)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apTexture + 0x38);
     if (value1 == 0) {
-        *reinterpret_cast<uint32_t*>(arg2 + 0x18) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x18) & 0xffffffefu);
+        *reinterpret_cast<uint32_t*>(apTexture + 0x18) = (*reinterpret_cast<const uint32_t*>(apTexture + 0x18) & 0xffffffefu);
         return;
     }
     BSGraphics_Renderer_FinishStreamingTextureUpgrade(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), value1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x18) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x18) & 0xffffffefu);
+    *reinterpret_cast<uint32_t*>(apTexture + 0x18) = (*reinterpret_cast<const uint32_t*>(apTexture + 0x18) & 0xffffffefu);
     return;
 }
 }   // namespace ns_BSShaderResourceManager_FinishStreamingTextureUpgade

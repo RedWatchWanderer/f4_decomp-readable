@@ -55,21 +55,21 @@ uint64_t ActiveEffect_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern unsigned char ValueModifierEffect_vftable[];
 
-uint64_t ValueModifierEffect_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t ValueModifierEffect_ctor(uint64_t self, uint64_t apCaster, uint64_t apSpell, uint64_t apEffect)
 {
-    ActiveEffect_ctor(arg1, arg2, arg3, arg4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg4 + 0x10);
+    ActiveEffect_ctor(self, apCaster, apSpell, apEffect);
+    *reinterpret_cast<uint32_t*>(self + 0xa0) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apEffect + 0x10);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0xd8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg4 + 0x10);
+    *reinterpret_cast<uint64_t*>(self + 0x98) = value5;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apEffect + 0x10);
     const uint32_t value8 = *reinterpret_cast<const uint32_t*>(value7 + 0x70);
     if ((static_cast<uint8_t>((value8 >> 10)) & 1) == 0) {
-        return arg1;
+        return self;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x80) = 0x3f800000;
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x80) = 0x3f800000;
+    return self;
 }
 }   // namespace ns_ValueModifierEffect_ctor
 
@@ -79,19 +79,19 @@ uint64_t ActiveEffect_ctor();
 
 extern unsigned char ValueModifierEffect_vftable[];
 
-uint64_t ValueModifierEffect_ctor_ActorValueInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t ValueModifierEffect_ctor_ActorValueInfo(uint64_t self, uint64_t apCaster, uint64_t apSpell, uint64_t apEffect, uint64_t arActorValue)
 {
     ActiveEffect_ctor();
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = arg5;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg4 + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0xa0) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x98) = arActorValue;
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apEffect + 0x10);
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x70);
     if ((static_cast<uint8_t>((value6 >> 10)) & 1) == 0) {
-        return arg1;
+        return self;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x80) = 0x3f800000;
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x80) = 0x3f800000;
+    return self;
 }
 }   // namespace ns_ValueModifierEffect_ctor_ActorValueInfo
 
@@ -541,13 +541,13 @@ void ActiveEffect_OnAdd(Object*, unsigned __int64);
 
 void ValueModifierEffect_OnAdd(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u98;
-	unsigned __int64 r0 = ActiveEffect_QEffectSetting();
-	unsigned char r1 = EffectSetting_ShouldNegateMagnitude(r0, v0);
-	if ((unsigned char)r1)
+	unsigned __int64 u982 = apThis->u98;
+	unsigned __int64 effectSetting = ActiveEffect_QEffectSetting();
+	unsigned char shouldNegateMagnitude = EffectSetting_ShouldNegateMagnitude(effectSetting, u982);
+	if ((unsigned char)shouldNegateMagnitude)
 	{
-	float r2 = ActiveEffect_GetMagnitude(apThis);
-	apThis->f80 = -r2;
+	float magnitude = ActiveEffect_GetMagnitude(apThis);
+	apThis->f80 = -magnitude;
 	}
 	ActiveEffect_OnAdd(apThis, auiArg1);
 }

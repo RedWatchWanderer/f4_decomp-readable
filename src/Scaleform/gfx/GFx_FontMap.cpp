@@ -118,12 +118,12 @@ namespace ns_Scaleform_HashSetBase_Add_FontMap {
 extern uint64_t Scaleform_String_BernsteinHashFunctionCIS(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HashSetBase_add_FontMap(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_HashSetBase_Add_FontMap(uint64_t argument1,uint64_t argument2,uint64_t *argument3)
+void Scaleform_HashSetBase_Add_FontMap(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t value1;
+  uint64_t bernsteinHashFunctionCIS;
 
-  value1 = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*argument3 & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*argument3 & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_FontMap((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(value1));
+  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_FontMap((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
   return;
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_FontMap
@@ -1464,15 +1464,15 @@ Scaleform::StringLH_HashNode<Scaleform::GFx::FontMap::MapEntry, Scaleform::Strin
 namespace ns_Scaleform_StringLH_HashNode_operator_assign_GFx_FontMap_MapEntry_NodeRef {
 extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 
-void Scaleform_StringLH_HashNode_operator_assign_FontMap(int64_t argument1,uint64_t *argument2)
+void Scaleform_StringLH_HashNode_operator_assign_FontMap(int64_t self,uint64_t *src)
 {
   int64_t value1;
 
-  Scaleform_String_operator_assign_SF_String((uint64_t)(argument1), (uint64_t)(*argument2));
-  value1 = argument2[1];
-  Scaleform_String_operator_assign_SF_String((uint64_t)(argument1 + 8), (uint64_t)(value1));
-  *(uint32_t *)(argument1 + 0x10) = *(uint32_t *)(value1 + 8);
-  *(uint32_t *)(argument1 + 0x14) = *(uint32_t *)(value1 + 0xc);
+  Scaleform_String_operator_assign_SF_String((uint64_t)(self), (uint64_t)(*src));
+  value1 = src[1];
+  Scaleform_String_operator_assign_SF_String((uint64_t)(self + 8), (uint64_t)(value1));
+  *(uint32_t *)(self + 0x10) = *(uint32_t *)(value1 + 8);
+  *(uint32_t *)(self + 0x14) = *(uint32_t *)(value1 + 0xc);
   return;
 }
 }   // namespace ns_Scaleform_StringLH_HashNode_operator_assign_GFx_FontMap_MapEntry_NodeRef

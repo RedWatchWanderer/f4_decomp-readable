@@ -2413,53 +2413,53 @@ extern uint8_t * Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_Render_TextureImage_ctor(uint8_t *, uint32_t, uint8_t *, uint32_t, uint8_t *, uint8_t *);
 uint8_t * Scaleform_Render_RawImage_Create(uint32_t, uint32_t, uint8_t *, uint32_t, uint8_t *, uint8_t *);
 
-uint8_t * Scaleform_Render_Image_Create(uint32_t a1,uint32_t a2,uint8_t *a3,uint32_t a4, uint8_t *a5,uint8_t *a6,uint8_t *a7)
+uint8_t * Scaleform_Render_Image_Create(uint32_t format,uint32_t mipLevels,uint8_t *size,uint32_t use, uint8_t *pheap,uint8_t *pmanager,uint8_t *pupdateSync)
 {
     char v1;
     uint32_t v2;
     uint8_t *self;
-    uint8_t *v3;
+    uint8_t *create;
     int64_t v4;
 
-    if (a5 == (uint8_t *)0x0) {
-        a5 = Scaleform_Memory_pGlobalHeap;
+    if (pheap == (uint8_t *)0x0) {
+        pheap = Scaleform_Memory_pGlobalHeap;
     }
-    if (a7 == (uint8_t *)0x0) {
-        if (a6 != (uint8_t *)0x0) {
-            a7 = (uint8_t *)(a6 + 0x10);
+    if (pupdateSync == (uint8_t *)0x0) {
+        if (pmanager != (uint8_t *)0x0) {
+            pupdateSync = (uint8_t *)(pmanager + 0x10);
         }
         else {
-            a7 = (uint8_t *)0x0;
+            pupdateSync = (uint8_t *)0x0;
         }
     }
-    if (((a4 & 2) != 0) && (a2 != 1)) {
+    if (((use & 2) != 0) && (mipLevels != 1)) {
         return (uint8_t *)0x0;
     }
-    if (a6 != (uint8_t *)0x0) {
-        v1 = (*(char (**)(uint8_t *))(*(int64_t *)a6 + 0x38))(a6);
+    if (pmanager != (uint8_t *)0x0) {
+        v1 = (*(char (**)(uint8_t *))(*(int64_t *)pmanager + 0x38))(pmanager);
         if (v1 == '\0') {
-            a6 = (uint8_t *)0x0;
+            pmanager = (uint8_t *)0x0;
         }
         else {
-            v2 = (*(uint32_t (**)(uint8_t *, uint32_t))(*(int64_t *)a6 + 0x18))(a6,a1);
-            if (((((v2 >> 8 & 1) != 0) && (((v2 ^ a4) & 0xc0) == 0)) && (self = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint64_t, uint32_t))(*(int64_t *)a5 + 0x50))(a5,0x38,0), self != (uint8_t *)0x0)) && (v3 = (uint8_t *)Scaleform_Render_TextureImage_ctor(self,a1,a3,a4,(uint8_t *)0x0,a7), v3 != (uint8_t *)0x0)) goto LAB;
+            v2 = (*(uint32_t (**)(uint8_t *, uint32_t))(*(int64_t *)pmanager + 0x18))(pmanager,format);
+            if (((((v2 >> 8 & 1) != 0) && (((v2 ^ use) & 0xc0) == 0)) && (self = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint64_t, uint32_t))(*(int64_t *)pheap + 0x50))(pheap,0x38,0), self != (uint8_t *)0x0)) && (create = (uint8_t *)Scaleform_Render_TextureImage_ctor(self,format,size,use,(uint8_t *)0x0,pupdateSync), create != (uint8_t *)0x0)) goto LAB;
         }
     }
-    v3 = Scaleform_Render_RawImage_Create(a1,a2,a3,a4,a5,a7);
-    if (v3 == (uint8_t *)0x0) {
+    create = Scaleform_Render_RawImage_Create(format,mipLevels,size,use,pheap,pupdateSync);
+    if (create == (uint8_t *)0x0) {
         return (uint8_t *)0x0;
     }
 LAB:
-    if (a6 == (uint8_t *)0x0) {
-        return (uint8_t *)v3;
+    if (pmanager == (uint8_t *)0x0) {
+        return (uint8_t *)create;
     }
-    v4 = (*(int64_t (**)(uint8_t *, uint32_t, uint32_t, uint8_t *, uint32_t, uint8_t *, uint64_t))(*(int64_t *)a6 + 8))(a6,a1,a2,a3,a4,v3,0);
+    v4 = (*(int64_t (**)(uint8_t *, uint32_t, uint32_t, uint8_t *, uint32_t, uint8_t *, uint64_t))(*(int64_t *)pmanager + 8))(pmanager,format,mipLevels,size,use,create,0);
     if (v4 == 0) {
-        (*(void (**)(uint8_t *))(*(int64_t *)v3 + 0x10))(v3);
+        (*(void (**)(uint8_t *))(*(int64_t *)create + 0x10))(create);
         return (uint8_t *)0x0;
     }
-    *(int64_t *)(v3 + 0x10) = v4;
-    return (uint8_t *)v3;
+    *(int64_t *)(create + 0x10) = v4;
+    return (uint8_t *)create;
 }
 }   // namespace ns_Scaleform_Render_Image_Create
 
@@ -3289,11 +3289,11 @@ unsigned int LocalFn(int fmt) {
 namespace ns_Scaleform_Render_ImageBase_GetFormatNoConv {
 typedef uint64_t (*Callback0R)(void);
 
-uint32_t Scaleform_Render_ImageBase_GetFormatNoConv(int64_t *argument1)
+uint32_t Scaleform_Render_ImageBase_GetFormatNoConv(int64_t *self)
 {
   uint32_t value1;
 
-  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*argument1 + 0x20)))());
+  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*self + 0x20)))());
   return value1 & 0xffefffff;
 }
 }   // namespace ns_Scaleform_Render_ImageBase_GetFormatNoConv
@@ -4656,10 +4656,10 @@ const uint8_t* ImageData::GetScanline(unsigned y) const
 
 // @f4 0x14213adf0
 namespace ns_Scaleform_Render_ImageData_GetScanline_2 {
-int64_t Scaleform_Render_ImageData_GetScanline(int64_t argument1,uint32_t argument2)
+int64_t Scaleform_Render_ImageData_GetScanline(int64_t self,uint32_t y)
 {
-  return *(int64_t *)(*(int64_t *)(argument1 + 0x10) + 8) * (uint64_t)argument2 +
-         *(int64_t *)(*(int64_t *)(argument1 + 0x10) + 0x18);
+  return *(int64_t *)(*(int64_t *)(self + 0x10) + 8) * (uint64_t)y +
+         *(int64_t *)(*(int64_t *)(self + 0x10) + 0x18);
 }
 }   // namespace ns_Scaleform_Render_ImageData_GetScanline_2
 
@@ -6007,14 +6007,14 @@ void Scaleform_Render_TextureImage_Map(Object* apArg1)
 
 // @f4 0x14213b9c0
 namespace ns_Scaleform_Render_ImagePlane_MatchSizes {
-uint8_t Scaleform_Render_ImagePlane_MatchSizes(uint32_t *argument1,uint32_t *argument2)
+uint8_t Scaleform_Render_ImagePlane_MatchSizes(uint32_t *self,uint32_t *other)
 {
   uint64_t value1;
 
-  value1 = (uint64_t)*argument2;
-  if ((((*argument1 == *argument2) && (value1 = (uint64_t)argument2[1], argument1[1] == argument2[1])) &&
-      (value1 = *(uint64_t *)(argument2 + 2), *(uint64_t *)(argument1 + 2) == value1)) &&
-     (value1 = *(uint64_t *)(argument2 + 4), *(uint64_t *)(argument1 + 4) == value1)) {
+  value1 = (uint64_t)*other;
+  if ((((*self == *other) && (value1 = (uint64_t)other[1], self[1] == other[1])) &&
+      (value1 = *(uint64_t *)(other + 2), *(uint64_t *)(self + 2) == value1)) &&
+     (value1 = *(uint64_t *)(other + 4), *(uint64_t *)(self + 4) == value1)) {
     return (1);
   }
   return (uint8_t)(value1 & 0xffffffffffffff00);
@@ -6063,10 +6063,10 @@ int Scaleform_File_PRead16(Object* apArg1)
 namespace ns_Scaleform_File_PWrite16 {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_File_PWrite16(int64_t *argument1,uint16_t argument2)
+void Scaleform_File_PWrite16(int64_t *self,uint16_t v)
 {
 
-  ((Callback3V)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(&argument2), (uint64_t)(2));
+  ((Callback3V)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(&v), (uint64_t)(2));
   return;
 }
 }   // namespace ns_Scaleform_File_PWrite16
@@ -6075,10 +6075,10 @@ void Scaleform_File_PWrite16(int64_t *argument1,uint16_t argument2)
 namespace ns_Scaleform_File_PWrite8 {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_File_PWrite8(int64_t *argument1,uint8_t argument2)
+void Scaleform_File_PWrite8(int64_t *self,uint8_t v)
 {
 
-  ((Callback3V)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(&argument2), (uint64_t)(1));
+  ((Callback3V)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self), (uint64_t)(&v), (uint64_t)(1));
   return;
 }
 }   // namespace ns_Scaleform_File_PWrite8
@@ -6793,12 +6793,12 @@ void Scaleform_Render_Texture_ReleaseHWTextures(Holder* self) {
 
 // @f4 0x14213c180
 namespace ns_Scaleform_ListNode_Scaleform_Render_Texture_RemoveNode {
-void Scaleform_ListNode_Scaleform_Render_Texture_RemoveNode(int64_t *argument1)
+void Scaleform_ListNode_Scaleform_Render_Texture_RemoveNode(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 0x18) = argument1[1];
-  *(int64_t *)(argument1[1] + 0x10) = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 0x18) = self[1];
+  *(int64_t *)(self[1] + 0x10) = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_Scaleform_Render_Texture_RemoveNode
@@ -7308,18 +7308,18 @@ void Scaleform_Render_ImageSwizzler_SetPixelInScanline_Color(Object* apArg1, voi
 
 // @f4 0x14213c880
 namespace ns_Scaleform_Render_ImageData_SetPlane {
-void Scaleform_Render_ImageData_SetPlane(int64_t argument1,uint32_t argument2,uint32_t *argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6)
+void Scaleform_Render_ImageData_SetPlane(int64_t self,uint32_t plane,uint32_t *sz,uint64_t pitch, uint64_t dataSize,uint64_t pdata)
 {
   uint32_t value1;
   uint32_t *value2;
 
-  value2 = (uint32_t *)((uint64_t)argument2 * 0x20 + *(int64_t *)(argument1 + 0x10));
-  *value2 = *argument3;
-  value1 = argument3[1];
-  *(uint64_t *)(value2 + 2) = argument4;
+  value2 = (uint32_t *)((uint64_t)plane * 0x20 + *(int64_t *)(self + 0x10));
+  *value2 = *sz;
+  value1 = sz[1];
+  *(uint64_t *)(value2 + 2) = pitch;
   value2[1] = value1;
-  *(uint64_t *)(value2 + 4) = argument5;
-  *(uint64_t *)(value2 + 6) = argument6;
+  *(uint64_t *)(value2 + 4) = dataSize;
+  *(uint64_t *)(value2 + 6) = pdata;
   return;
 }
 }   // namespace ns_Scaleform_Render_ImageData_SetPlane

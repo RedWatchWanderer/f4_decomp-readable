@@ -224,13 +224,13 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
 {
 public:
     void* unk060;   // 0x60
-    void* pSinksA_pBuffer;   // 0x68
+    void* unk068;   // 0x68
     void* unk070;   // 0x70
     void* unk078;   // 0x78
-    void* pPendingRegistersA_pBuffer;   // 0x80
+    void* unk080;   // 0x80
     void* unk088;   // 0x88
     void* unk090;   // 0x90
-    void* pPendingUnregistersA_pBuffer;   // 0x98
+    void* unk098;   // 0x98
     void* unk0a0;   // 0xa0
     void* unk0a8;   // 0xa8
     void* unk0b0;   // 0xb0

@@ -767,15 +767,15 @@ void Actor_SetCurrentWeaponEnchantment(Object* apThis, unsigned __int64 auiArg1)
 	Localm18 kLocalm18;
 	if (apThis->uf8)
 	{
-	Result0* r0 = Actor_GetCurrentWeapon(apThis, &kLocalm18);
-	unsigned __int64 r1 = BGSInventoryList_EnchantObject(apThis->uf8, r0->u0, auiArg1);
+	Result0* currentWeapon = Actor_GetCurrentWeapon(apThis, &kLocalm18);
+	unsigned __int64 enchantObject = BGSInventoryList_EnchantObject(apThis->uf8, currentWeapon->u0, auiArg1);
 	Type3_8* v0 = kLocalm18.p8;
 	unsigned __int64 v2;
-	v2 = r1;
+	v2 = enchantObject;
 	if (v0)
 	{
 	unsigned __int64 v1;
-	v1 = r1;
+	v1 = enchantObject;
 	if (!_InterlockedDecrement(&v0->u8))
 	{
 	unsigned __int64 r2 = v0->V0(1);
@@ -2317,8 +2317,8 @@ unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned
 	unsigned __int64 v0;
 	if (auiArg2)
 	{
-	unsigned __int64 r0 = ExtraDataList_GetInstanceData(auiArg2);
-	v0 = r0;
+	unsigned __int64 instanceData = ExtraDataList_GetInstanceData(auiArg2);
+	v0 = instanceData;
 	}
 	else
 	{
@@ -4111,9 +4111,9 @@ struct HasSpellVisitor
 };
 
 // src: reasoned name
-bool Actor_HasSpell(void* self, void* arg2)
+bool Actor_HasSpell(void* self, void* apSpell)
 {
-    HasSpellVisitor visitor(arg2);
+    HasSpellVisitor visitor(apSpell);
     Actor_ForEachSpell(self, &visitor);
     return visitor.m_bResult;
 }
@@ -5268,8 +5268,8 @@ void Actor_DispelAlteredStates(Object* apThis, unsigned int auiArg1)
 	MagicTarget_Dispel_EffectArchetypes(&apThis->k110, 0xb, 0);
 	}
 	}
-	unsigned char r1 = Actor_GetGhost(apThis);
-	if ((unsigned char)r1)
+	unsigned char ghost = Actor_GetGhost(apThis);
+	if ((unsigned char)ghost)
 	{
 	if ((unsigned int)auiArg1 != 0x29)
 	{
@@ -6298,17 +6298,17 @@ char* SoulsTrapped_QEventSource();
 void BSTEventSource_SoulsTrapped_Event_Notify(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void SoulsTrapped_NotifyOfSoulTrapped(char* arg0, char* arg1)
+void SoulsTrapped_NotifyOfSoulTrapped(char* apCaster, char* apVictim)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    if (arg0 != 0) {
-        if (arg1 != 0) {
-            out1.f0 = arg0;
-            out1.f8 = arg1;
+    if (apCaster != 0) {
+        if (apVictim != 0) {
+            out1.f0 = apCaster;
+            out1.f8 = apVictim;
             char* result1 = SoulsTrapped_QEventSource();
             BSTEventSource_SoulsTrapped_Event_Notify(result1, &out1);
         }
@@ -6383,23 +6383,23 @@ typedef uint64_t (*MemberCallback_1b)(uint64_t);
 typedef uint64_t (*MemberCallback_2b)(uint64_t);
 uint64_t Actor_CanCastWornEnchantment(uint64_t, uint64_t);
 
-uint64_t Actor_Magic_lambda_e732fd04_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t Actor_Magic_lambda_e732fd04_operator_call(uint64_t self, uint64_t apEnch)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult271 = (*reinterpret_cast<const MemberCallback_1b*>(value211 + 0x348))(arg2);
+    if (!(apEnch == 0)) {
+        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(apEnch);
+        const uint64_t callResult271 = (*reinterpret_cast<const MemberCallback_1b*>(value211 + 0x348))(apEnch);
         if (!(static_cast<uint32_t>(callResult271) != 0)) {
-            const uint64_t value371 = *reinterpret_cast<const uint64_t*>(arg2);
-            const uint64_t callResult431 = (*reinterpret_cast<const MemberCallback_2b*>(value371 + 0x358))(arg2);
+            const uint64_t value371 = *reinterpret_cast<const uint64_t*>(apEnch);
+            const uint64_t callResult431 = (*reinterpret_cast<const MemberCallback_2b*>(value371 + 0x358))(apEnch);
             if (!(static_cast<uint32_t>(callResult431) != 0)) {
-                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-                const uint64_t callResult601 = Actor_CanCastWornEnchantment(value531, arg2);
-                const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                const uint64_t callResult601 = Actor_CanCastWornEnchantment(value531, apEnch);
+                const uint64_t value651 = *reinterpret_cast<const uint64_t*>(self);
                 *reinterpret_cast<uint8_t*>(value651) = static_cast<uint8_t>(callResult601);
             }
         }
     }
-    const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value801 = *reinterpret_cast<const uint8_t*>(value701);
     return static_cast<uint8_t>(value801 != static_cast<uint8_t>(0));
 }
@@ -6687,21 +6687,21 @@ namespace ns_Actor_Magic_lambda_0143ac9f_operator_call {
 uint64_t Actor_CanCastWornEnchantment(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t MagicCaster_CastWornEnchantment(uint64_t, uint64_t, uint64_t, uint8_t);
 
-uint32_t Actor_Magic_lambda_0143ac9f_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint32_t Actor_Magic_lambda_0143ac9f_operator_call(uint64_t self, uint64_t apEnch, uint64_t arg3, uint64_t arg4)
 {
-    if (arg2 == 0) {
+    if (apEnch == 0) {
         return 1;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult1 = Actor_CanCastWornEnchantment(value1, arg2, arg3, arg4);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t callResult1 = Actor_CanCastWornEnchantment(value1, apEnch, arg3, arg4);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return 1;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
-    MagicCaster_CastWornEnchantment(value6, arg2, value5, 1);
+    MagicCaster_CastWornEnchantment(value6, apEnch, value5, 1);
     return 1;
 }
 }   // namespace ns_Actor_Magic_lambda_0143ac9f_operator_call
@@ -7509,11 +7509,11 @@ namespace ns_Actor_Magic_lambda_97a22e13_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void*, void*, uint32_t);
 
-bool Actor_Magic_lambda_97a22e13_operator_call(uint32_t* p1, void** p2)
+bool Actor_Magic_lambda_97a22e13_operator_call(uint32_t* self, void** aHandle)
 {
-    void* v = *p2;
+    void* v = *aHandle;
     if (v != 0) {
-        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, v, *p1);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, v, *self);
     }
     return false;
 }
@@ -7675,15 +7675,15 @@ namespace ns_Actor_Magic_lambda_b12e2cbe_operator_call {
 uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(uint64_t, uint64_t);
 
-uint32_t Actor_Magic_lambda_b12e2cbe_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t Actor_Magic_lambda_b12e2cbe_operator_call(uint64_t self, uint64_t arItem)
 {
-    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arg2, 0);
+    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arItem);
         if (!(value4 != value3)) {
-            BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(arg2, value2);
+            BGSInventoryItem_ForEachStack_FindEquippedWeaponMagicItemFunctor(arItem, value2);
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
             return static_cast<uint32_t>(value6 == static_cast<uint64_t>(0));
         }
@@ -7779,9 +7779,9 @@ BSContainer::ForEachResult ContainerObjectLambda::Actor_Magic_lambda_8b17b3ff_op
 namespace ns_Actor_Magic_lambda_a16fca6a_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int DispelWornItemEnchantsVisitor_operator_call(void*, void*);
-int Actor_Magic_lambda_a16fca6a_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return DispelWornItemEnchantsVisitor_operator_call(*self, arg2);
+int Actor_Magic_lambda_a16fca6a_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return DispelWornItemEnchantsVisitor_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -10313,28 +10313,28 @@ extern uint64_t ExtraDataList_GetInstanceData(uint64_t);
 extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_656e4340(uint64_t, uint64_t);
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(uint64_t argument1,int64_t argument2,int64_t *argument3,uint64_t argument4)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(uint64_t apForm,int64_t apExtra,int64_t *apData,uint64_t arFunc)
 {
   int value1;
-  int64_t value2;
+  int64_t rTDynamicCast;
   int64_t value3;
   int64_t *value4;
 
-  value2 = (int64_t)__RTDynamicCast((void *)(argument1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
-  if (value2 == 0) {
+  rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  if (rTDynamicCast == 0) {
     return;
   }
-  if (((argument3 != (int64_t *)0x0) ||
-      ((argument2 != 0 && (argument3 = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(argument2)), argument3 != (int64_t *)0x0)))
-      ) && (value3 = ((Callback1R)(*(uint64_t *)(*argument3 + 0x38)))((uint64_t)(argument3)), value3 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_656e4340((uint64_t)(value3), (uint64_t)(argument4));
+  if (((apData != (int64_t *)0x0) ||
+      ((apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != (int64_t *)0x0)))
+      ) && (value3 = ((Callback1R)(*(uint64_t *)(*apData + 0x38)))((uint64_t)(apData)), value3 != 0)) {
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_656e4340((uint64_t)(value3), (uint64_t)(arFunc));
   }
-  value4 = *(int64_t **)(value2 + 8);
+  value4 = *(int64_t **)(rTDynamicCast + 8);
   if (value4 == (int64_t *)0x0) {
-    if (argument2 == 0) {
+    if (apExtra == 0) {
       return;
     }
-    value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(argument2));
+    value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(apExtra));
     if (value4 == (int64_t *)0x0) {
       return;
     }
@@ -10356,35 +10356,35 @@ extern uint64_t ExtraDataList_GetInstanceData(uint64_t);
 extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568(uint64_t, uint64_t);
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(uint64_t argument1,int64_t argument2,int64_t *argument3,uint64_t *argument4)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(uint64_t apForm,int64_t apExtra,int64_t *apData,uint64_t *arFunc)
 {
   int value1;
-  int64_t value2;
+  int64_t rTDynamicCast;
   int64_t value3;
   int64_t *value4;
 
-  value2 = (int64_t)__RTDynamicCast((void *)(argument1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
-  if (value2 == 0) {
+  rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  if (rTDynamicCast == 0) {
     return;
   }
-  if (((argument3 != (int64_t *)0x0) ||
-      ((argument2 != 0 && (argument3 = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(argument2)), argument3 != (int64_t *)0x0)))
-      ) && (value3 = ((Callback1R)(*(uint64_t *)(*argument3 + 0x38)))((uint64_t)(argument3)), value3 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568((uint64_t)(value3), (uint64_t)(argument4));
+  if (((apData != (int64_t *)0x0) ||
+      ((apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != (int64_t *)0x0)))
+      ) && (value3 = ((Callback1R)(*(uint64_t *)(*apData + 0x38)))((uint64_t)(apData)), value3 != 0)) {
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568((uint64_t)(value3), (uint64_t)(arFunc));
   }
-  value4 = *(int64_t **)(value2 + 8);
+  value4 = *(int64_t **)(rTDynamicCast + 8);
   if (value4 == (int64_t *)0x0) {
-    if (argument2 == 0) {
+    if (apExtra == 0) {
       return;
     }
-    value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(argument2));
+    value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(apExtra));
     if (value4 == (int64_t *)0x0) {
       return;
     }
   }
   value1 = (int32_t)(((Callback1R)(*(uint64_t *)(*value4 + 0x348)))((uint64_t)(value4)));
   if ((value1 == 0) && (value1 = (int32_t)(((Callback1R)(*(uint64_t *)(*value4 + 0x358))))((uint64_t)(value4)), value1 == 0)) {
-    *(uint8_t *)*argument4 = 1;
+    *(uint8_t *)*arFunc = 1;
   }
   return;
 }
@@ -10400,28 +10400,28 @@ extern uint64_t ExtraDataList_GetInstanceData(uint64_t);
 extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_d7f70a92(uint64_t, uint64_t);
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(uint64_t argument1,int64_t argument2,int64_t *argument3,uint64_t argument4)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(uint64_t apForm,int64_t apExtra,int64_t *apData,uint64_t arFunc)
 {
   int value1;
-  int64_t value2;
+  int64_t rTDynamicCast;
   int64_t value3;
   int64_t *value4;
 
-  value2 = (int64_t)__RTDynamicCast((void *)(argument1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
-  if (value2 == 0) {
+  rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  if (rTDynamicCast == 0) {
     return;
   }
-  if (((argument3 != (int64_t *)0x0) ||
-      ((argument2 != 0 && (argument3 = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(argument2)), argument3 != (int64_t *)0x0)))
-      ) && (value3 = ((Callback1R)(*(uint64_t *)(*argument3 + 0x38)))((uint64_t)(argument3)), value3 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_d7f70a92((uint64_t)(value3), (uint64_t)(argument4));
+  if (((apData != (int64_t *)0x0) ||
+      ((apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != (int64_t *)0x0)))
+      ) && (value3 = ((Callback1R)(*(uint64_t *)(*apData + 0x38)))((uint64_t)(apData)), value3 != 0)) {
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_d7f70a92((uint64_t)(value3), (uint64_t)(arFunc));
   }
-  value4 = *(int64_t **)(value2 + 8);
+  value4 = *(int64_t **)(rTDynamicCast + 8);
   if (value4 == (int64_t *)0x0) {
-    if (argument2 == 0) {
+    if (apExtra == 0) {
       return;
     }
-    value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(argument2));
+    value4 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(apExtra));
     if (value4 == (int64_t *)0x0) {
       return;
     }
@@ -10448,33 +10448,33 @@ extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
 extern void MagicCaster_CastWornEnchantment(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_c33335fe(uint64_t, uint64_t);
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(uint64_t argument1,int64_t argument2,int64_t *argument3,uint64_t *argument4)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(uint64_t apForm,int64_t apExtra,int64_t *apData,uint64_t *arFunc)
 {
   int64_t value1;
   int64_t value2;
   uint64_t value3;
 
-  value1 = (int64_t)__RTDynamicCast((void *)(argument1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  value1 = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
   if (value1 == 0) {
     return;
   }
-  if (((argument3 != (int64_t *)0x0) ||
-      ((argument2 != 0 && (argument3 = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(argument2)), argument3 != (int64_t *)0x0)))
-      ) && (value2 = ((Callback1R)(*(uint64_t *)(*argument3 + 0x38)))((uint64_t)(argument3)), value2 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_c33335fe((uint64_t)(value2), (uint64_t)(argument4));
+  if (((apData != (int64_t *)0x0) ||
+      ((apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != (int64_t *)0x0)))
+      ) && (value2 = ((Callback1R)(*(uint64_t *)(*apData + 0x38)))((uint64_t)(apData)), value2 != 0)) {
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_c33335fe((uint64_t)(value2), (uint64_t)(arFunc));
   }
   value1 = *(int64_t *)(value1 + 8);
   if (value1 == 0) {
-    if (argument2 == 0) {
+    if (apExtra == 0) {
       return;
     }
-    value1 = ExtraDataList_GetEnchantment((uint64_t)(argument2));
+    value1 = ExtraDataList_GetEnchantment((uint64_t)(apExtra));
     if (value1 == 0) {
       return;
     }
   }
-  value3 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*argument4 + 0x3e0)))((uint64_t)((int64_t *)*argument4), (uint64_t)(3));
-  MagicCaster_CastWornEnchantment((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(*(uint64_t *)argument4[1]), (uint64_t)(0));
+  value3 = ((Callback2R)(*(uint64_t *)(*(int64_t *)*arFunc + 0x3e0)))((uint64_t)((int64_t *)*arFunc), (uint64_t)(3));
+  MagicCaster_CastWornEnchantment((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(*(uint64_t *)arFunc[1]), (uint64_t)(0));
   return;
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe
@@ -10489,37 +10489,37 @@ extern uint64_t ExtraDataList_GetEnchantment(uint64_t);
 extern uint64_t Actor_CanCastWornEnchantment(uint64_t, uint64_t);
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e732fd04(uint64_t, uint64_t);
 
-void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(uint64_t argument1,int64_t argument2,int64_t *argument3,uint64_t *argument4)
+void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(uint64_t apForm,int64_t apExtra,int64_t *apData,uint64_t *arFunc)
 {
   uint8_t value1;
   int value2;
-  int64_t value3;
+  int64_t rTDynamicCast;
   int64_t value4;
   int64_t *value5;
 
-  value3 = (int64_t)__RTDynamicCast((void *)(argument1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
-  if (value3 == 0) {
+  rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  if (rTDynamicCast == 0) {
     return;
   }
-  if (((argument3 != (int64_t *)0x0) ||
-      ((argument2 != 0 && (argument3 = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(argument2)), argument3 != (int64_t *)0x0)))
-      ) && (value4 = ((Callback1R)(*(uint64_t *)(*argument3 + 0x38)))((uint64_t)(argument3)), value4 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e732fd04((uint64_t)(value4), (uint64_t)(argument4));
+  if (((apData != (int64_t *)0x0) ||
+      ((apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != (int64_t *)0x0)))
+      ) && (value4 = ((Callback1R)(*(uint64_t *)(*apData + 0x38)))((uint64_t)(apData)), value4 != 0)) {
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_e732fd04((uint64_t)(value4), (uint64_t)(arFunc));
   }
-  value5 = *(int64_t **)(value3 + 8);
+  value5 = *(int64_t **)(rTDynamicCast + 8);
   if (value5 == (int64_t *)0x0) {
-    if (argument2 == 0) {
+    if (apExtra == 0) {
       return;
     }
-    value5 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(argument2));
+    value5 = (int64_t *)ExtraDataList_GetEnchantment((uint64_t)(apExtra));
     if (value5 == (int64_t *)0x0) {
       return;
     }
   }
   value2 = (int32_t)(((Callback1R)(*(uint64_t *)(*value5 + 0x348)))((uint64_t)(value5)));
   if ((value2 == 0) && (value2 = (int32_t)(((Callback1R)(*(uint64_t *)(*value5 + 0x358))))((uint64_t)(value5)), value2 == 0)) {
-    value1 = (uint8_t)Actor_CanCastWornEnchantment((uint64_t)(argument4[1]), (uint64_t)(value5));
-    *(uint8_t *)*argument4 = value1;
+    value1 = (uint8_t)Actor_CanCastWornEnchantment((uint64_t)(arFunc[1]), (uint64_t)(value5));
+    *(uint8_t *)*arFunc = value1;
   }
   return;
 }
@@ -11243,10 +11243,10 @@ struct Owner
 };
 
 // Initialises the object.  src: reasoned name
-Owner* FindEquippedExtraFunctor_ctor(Owner* self, void* a2, IntRef a3)
+Owner* FindEquippedExtraFunctor_ctor(Owner* self, void* arObject, IntRef aSlotIndex)
 {
-    BGSObjectInstance_ctor(self, a2);
-    self->m_i10 = a3.m_iValue;
+    BGSObjectInstance_ctor(self, arObject);
+    self->m_i10 = aSlotIndex.m_iValue;
     self->m_p18 = NULL;
     return self;
 }
@@ -12813,14 +12813,14 @@ int32_t CastPowerItem_GetCount_Node::CastPowerItem_GetCount() const
 
 // @f4 0x140e1a3b0
 namespace ns_TESSpellList_GetSpellItem {
-uint64_t TESSpellList_GetSpellItem(uint64_t arg1, uint64_t arg2)
+uint64_t TESSpellList_GetSpellItem(uint64_t self, uint64_t auiIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
-        if (!(static_cast<uint32_t>(arg2) >= value2)) {
+        if (!(static_cast<uint32_t>(auiIndex) >= value2)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
             return value4;
         }
         return static_cast<uint64_t>(0);

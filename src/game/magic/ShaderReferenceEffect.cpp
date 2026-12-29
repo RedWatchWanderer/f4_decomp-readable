@@ -23,6 +23,7 @@
 #include "NiAVObject.h"
 #include "shared/ReferenceEffectController.h"
 #include "NiPointer.h"
+#include "fields/ShaderReferenceEffect.h"
 
 // @f4 0x140c7ff10
 namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
@@ -995,13 +996,13 @@ namespace ns_ShaderReferenceEffect_QueuedClear {
 void ShaderReferenceEffect_ClearEffectShaderData(uint32_t*, char*, char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ShaderReferenceEffect_QueuedClear(char* arg0)
+void ShaderReferenceEffect_QueuedClear(char* arTask)
 {
     uint32_t out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x20));
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x18));
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0x10));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((arTask + 0x8));
+    char* value2 = *reinterpret_cast<char**>((arTask + 0x20));
+    char* value3 = *reinterpret_cast<char**>((arTask + 0x18));
+    char* value4 = *reinterpret_cast<char**>((arTask + 0x10));
     out1 = value1;
     ShaderReferenceEffect_ClearEffectShaderData(&out1, value4, value3, value2);
 }
@@ -1126,11 +1127,11 @@ void TESEffectShader_StartEffectShader(unsigned __int64, unsigned __int64, unsig
 
 void ShaderReferenceEffect_Pop(Object* apThis)
 {
-	unsigned int v0 = apThis->u11c;
-	if (v0)
+	unsigned int u11c2 = apThis->u11c;
+	if (u11c2)
 	{
-	apThis->u11c = v0 - 1;
-	if (!(v0 - 1))
+	apThis->u11c = u11c2 - 1;
+	if (!(u11c2 - 1))
 	{
 	if (apThis->uf8)
 	{
@@ -1139,12 +1140,12 @@ void ShaderReferenceEffect_Pop(Object* apThis)
 	{
 	if (!((unsigned char)(apThis->u118 >> 5) & 1))
 	{
-	unsigned __int64 v2 = apThis->ud0;
-	unsigned __int64 v1 = apThis->ue0;
-	unsigned __int64 v3 = apThis->ud8;
+	unsigned __int64 ud02 = apThis->ud0;
+	unsigned __int64 ue02 = apThis->ue0;
+	unsigned __int64 ud82 = apThis->ud8;
 	apThis->u114 = 0;
 	unsigned __int64 r1 = apThis->V65();
-	TESEffectShader_ResetEffectShaderData(apThis->uf0, apThis->uf8, r1, v2, v3, v1);
+	TESEffectShader_ResetEffectShaderData(apThis->uf0, apThis->uf8, r1, ud02, ud82, ue02);
 	unsigned __int64 r3 = apThis->V65();
 	TESEffectShader_StartEffectShader(apThis->uf0, r3, apThis->uf8, 0);
 	}
@@ -1531,7 +1532,7 @@ extern void BSTArray_ConditionalRemove_BSResource(void* arg1, uint32_t** arg2, u
 
 bool ShaderReferenceEffect_CheckTextures(void* self)
 {
-    uint32_t flags = *(uint32_t*)((uint8_t*)self + 0x118);
+    uint32_t flags = ((fields::ShaderReferenceEffect *)self)->uiFlags;
     uint32_t shifted = flags >> 3;
     uint32_t* pShifted = &shifted;
     if ((*pShifted & 1) != 0 && BSMagicShaderParticles_QReady((uint8_t*)self + 0x48)) {
@@ -1540,7 +1541,7 @@ bool ShaderReferenceEffect_CheckTextures(void* self)
             goto done;
         }
         {
-            uint32_t flags2 = *(uint32_t*)((uint8_t*)self + 0x118);
+            uint32_t flags2 = ((fields::ShaderReferenceEffect *)self)->uiFlags;
             uint32_t shifted2 = flags2 >> 4;
             uint32_t* pShifted2 = &shifted2;
             if ((*pShifted2 & 1) != 0) {
@@ -1549,27 +1550,27 @@ bool ShaderReferenceEffect_CheckTextures(void* self)
         }
         ShaderReferenceEffect_StartParticleShaders(self);
         ShaderReferenceEffect_ClearTextureRequests(self);
-        *(uint32_t*)((uint8_t*)self + 0x118) |= 0x10;
+        ((fields::ShaderReferenceEffect *)self)->uiFlags |= 0x10;
         {
-            uint32_t outFlags = *(uint32_t*)((uint8_t*)self + 0x118);
+            uint32_t outFlags = ((fields::ShaderReferenceEffect *)self)->uiFlags;
             uint8_t b = (uint8_t)(outFlags >> 4);
             b &= 1;
             return b ? true : false;
         }
     }
 
-    if (*(uint32_t*)((uint8_t*)self + 0x78) != 0) {
+    if (((fields::ShaderReferenceEffect *)self)->TextureRequestA_iSize != 0) {
         uint32_t counter = 0;
         uint32_t* counterPtr = &counter;
         BSTArray_ConditionalRemove_BSResource((uint8_t*)self + 0x68, &counterPtr, 0);
-        if (counter == *(uint32_t*)((uint8_t*)self + 0x78)) {
-            *(uint32_t*)((uint8_t*)self + 0x118) |= 8;
+        if (counter == ((fields::ShaderReferenceEffect *)self)->TextureRequestA_iSize) {
+            ((fields::ShaderReferenceEffect *)self)->uiFlags |= 8;
         }
     }
 
 done:
     {
-        uint32_t outFlags = *(uint32_t*)((uint8_t*)self + 0x118);
+        uint32_t outFlags = ((fields::ShaderReferenceEffect *)self)->uiFlags;
         uint8_t b = (uint8_t)(outFlags >> 4);
         b &= 1;
         return b ? true : false;
@@ -2890,17 +2891,17 @@ public:
 
 extern void BSTArray_DestructItems_RHandleType(Array*, int, int);
 
-void Array::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2(int a2, int a3)
+void Array::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2(int self, int aiIndex)
 {
     uint32_t t = base.size;
-    uint32_t n = (uint32_t)a3;
-    t = t - (uint32_t)a2 - (uint32_t)a3;
-    if (t < (uint32_t)a3) {
+    uint32_t n = (uint32_t)aiIndex;
+    t = t - (uint32_t)self - (uint32_t)aiIndex;
+    if (t < (uint32_t)aiIndex) {
         n = t;
     }
-    BSTArray_DestructItems_RHandleType(this, a2, a3);
-    base.MoveItems(items, a2, base.size - n, n, 0x10);
-    base.size -= a3;
+    BSTArray_DestructItems_RHandleType(this, self, aiIndex);
+    base.MoveItems(items, self, base.size - n, n, 0x10);
+    base.size -= aiIndex;
 }
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2
 

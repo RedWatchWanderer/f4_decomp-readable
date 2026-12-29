@@ -90,40 +90,40 @@ extern unsigned char TESObjectCONT_vftable_BGSForcedLocRefType[];
 extern unsigned char TESObjectCONT_vftable_BGSPropertySheet[];
 extern unsigned char TESObjectCONT_vftable_BGSNativeTerminalForm[];
 
-uint64_t TESObjectCONT_ctor(uint64_t arg1)
+uint64_t TESObjectCONT_ctor(uint64_t self)
 {
     TESBoundAnimObject_ctor();
-    TESContainer_ctor(arg1 + 0x68);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
-    BGSLocalizedString_ctor(arg1 + 0x88);
-    BGSModelMaterialSwap_ctor(arg1 + 0x90);
-    TESWeightForm_ctor(arg1 + 0xd0);
-    BGSDestructibleObjectForm_ctor(arg1 + 0xe0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(BGSOpenCloseForm_vftable);
-    BGSKeywordForm_ctor(arg1 + 0xf8);
-    BGSForcedLocRefType_ctor(arg1 + 0x118);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = reinterpret_cast<uintptr_t>(BGSPropertySheet_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x130) = 0;
-    BGSNativeTerminalForm_ctor(arg1 + 0x138);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x1f;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x149) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESBoundAnimObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESContainer);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESFullName);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x90) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSModelMaterialSwap);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd0) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESWeightForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xe0) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSDestructibleObjectForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSOpenCloseForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf8) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BaseFormComponent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x100) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_IKeywordFormBase);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x118) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSForcedLocRefType);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSPropertySheet);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x138) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSNativeTerminalForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x150) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x158) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x160) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x168) = static_cast<uint64_t>(0);
-    return arg1;
+    TESContainer_ctor(self + 0x68);
+    *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
+    BGSLocalizedString_ctor(self + 0x88);
+    BGSModelMaterialSwap_ctor(self + 0x90);
+    TESWeightForm_ctor(self + 0xd0);
+    BGSDestructibleObjectForm_ctor(self + 0xe0);
+    *reinterpret_cast<uint64_t*>(self + 0xf0) = reinterpret_cast<uintptr_t>(BGSOpenCloseForm_vftable);
+    BGSKeywordForm_ctor(self + 0xf8);
+    BGSForcedLocRefType_ctor(self + 0x118);
+    *reinterpret_cast<uint64_t*>(self + 0x128) = reinterpret_cast<uintptr_t>(BGSPropertySheet_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x130) = 0;
+    BGSNativeTerminalForm_ctor(self + 0x138);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x1f;
+    *reinterpret_cast<uint8_t*>(self + 0x149) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESBoundAnimObject);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESContainer);
+    *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESFullName);
+    *reinterpret_cast<uint64_t*>(self + 0x90) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSModelMaterialSwap);
+    *reinterpret_cast<uint64_t*>(self + 0xd0) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESWeightForm);
+    *reinterpret_cast<uint64_t*>(self + 0xe0) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSDestructibleObjectForm);
+    *reinterpret_cast<uint64_t*>(self + 0xf0) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSOpenCloseForm);
+    *reinterpret_cast<uint64_t*>(self + 0xf8) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>(self + 0x100) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(self + 0x118) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSForcedLocRefType);
+    *reinterpret_cast<uint64_t*>(self + 0x128) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSPropertySheet);
+    *reinterpret_cast<uint64_t*>(self + 0x138) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSNativeTerminalForm);
+    *reinterpret_cast<uint64_t*>(self + 0x150) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x158) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x160) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x168) = static_cast<uint64_t>(0);
+    return self;
 }
 }   // namespace ns_TESObjectCONT_ctor
 
@@ -793,19 +793,19 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
 namespace ns_TESObjectCONT_HandleOpenStart {
 uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t TESObjectCONT_HandleOpenStart(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t TESObjectCONT_HandleOpenStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
-    if (!(static_cast<uint8_t>(arg4) != 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+    if (!(static_cast<uint8_t>(abSnap) != 0)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
         if (!(value1 == 0)) {
-            if (!(arg2 == 0)) {
-                return TESObjectREFR_PlayOneShotSoundAtRef(arg2, value1, arg3, arg4);
+            if (!(apItemActivated == 0)) {
+                return TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);
             }
-            return arg2;
+            return apItemActivated;
         }
-        return arg2;
+        return apItemActivated;
     }
-    return arg2;
+    return apItemActivated;
 }
 }   // namespace ns_TESObjectCONT_HandleOpenStart
 
@@ -813,19 +813,19 @@ uint64_t TESObjectCONT_HandleOpenStart(uint64_t arg1, uint64_t arg2, uint64_t ar
 namespace ns_TESObjectCONT_HandleCloseStart {
 uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t TESObjectCONT_HandleCloseStart(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t TESObjectCONT_HandleCloseStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
-    if (!(static_cast<uint8_t>(arg4) != 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+    if (!(static_cast<uint8_t>(abSnap) != 0)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
         if (!(value1 == 0)) {
-            if (!(arg2 == 0)) {
-                return TESObjectREFR_PlayOneShotSoundAtRef(arg2, value1, arg3, arg4);
+            if (!(apItemActivated == 0)) {
+                return TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);
             }
-            return arg2;
+            return apItemActivated;
         }
-        return arg2;
+        return apItemActivated;
     }
-    return arg2;
+    return apItemActivated;
 }
 }   // namespace ns_TESObjectCONT_HandleCloseStart
 

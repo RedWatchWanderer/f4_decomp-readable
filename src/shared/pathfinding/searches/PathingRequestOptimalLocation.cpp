@@ -213,17 +213,17 @@ public:
     virtual uint64_t Invoke(float) = 0;
 };
 
-uint64_t PathingRequestOptimalLocation_Write(uint64_t arg1, uint64_t arg2)
+uint64_t PathingRequestOptimalLocation_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
-    const float value3 = *reinterpret_cast<const float*>(arg1 + 0x140);
-    reinterpret_cast<DispatchInterface_23*>(arg2)->Invoke(value3);
-    const float value6 = *reinterpret_cast<const float*>(arg1 + 0x144);
-    reinterpret_cast<DispatchInterface_34*>(arg2)->Invoke(value6);
-    const float value9 = *reinterpret_cast<const float*>(arg1 + 0x148);
-    reinterpret_cast<DispatchInterface_45*>(arg2)->Invoke(value9);
-    const float value12 = *reinterpret_cast<const float*>(arg1 + 0x14c);
-    return reinterpret_cast<DispatchInterface_60*>(arg2)->Invoke(value12);
+    const float value3 = *reinterpret_cast<const float*>(self + 0x140);
+    reinterpret_cast<DispatchInterface_23*>(arStream)->Invoke(value3);
+    const float value6 = *reinterpret_cast<const float*>(self + 0x144);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->Invoke(value6);
+    const float value9 = *reinterpret_cast<const float*>(self + 0x148);
+    reinterpret_cast<DispatchInterface_45*>(arStream)->Invoke(value9);
+    const float value12 = *reinterpret_cast<const float*>(self + 0x14c);
+    return reinterpret_cast<DispatchInterface_60*>(arStream)->Invoke(value12);
 }
 }   // namespace ns_PathingRequestOptimalLocation_Write
 
@@ -251,13 +251,13 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t PathingRequestOptimalLocation_Read(uint64_t arg1, uint64_t arg2)
+uint64_t PathingRequestOptimalLocation_Read(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Read();
-    reinterpret_cast<DispatchInterface_22*>(arg2)->Invoke(arg1 + 0x140);
-    reinterpret_cast<DispatchInterface_32*>(arg2)->Invoke(arg1 + 0x144);
-    reinterpret_cast<DispatchInterface_42*>(arg2)->Invoke(arg1 + 0x148);
-    return reinterpret_cast<DispatchInterface_5c*>(arg2)->Invoke(arg1 + 0x14c);
+    reinterpret_cast<DispatchInterface_22*>(arStream)->Invoke(self + 0x140);
+    reinterpret_cast<DispatchInterface_32*>(arStream)->Invoke(self + 0x144);
+    reinterpret_cast<DispatchInterface_42*>(arStream)->Invoke(self + 0x148);
+    return reinterpret_cast<DispatchInterface_5c*>(arStream)->Invoke(self + 0x14c);
 }
 }   // namespace ns_PathingRequestOptimalLocation_Read
 

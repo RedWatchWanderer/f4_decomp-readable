@@ -58,7 +58,7 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t m_pkParent;
+    uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -195,7 +195,7 @@ class TESRace
 public:
     bool IsChild() const { return ((uiRaceFlags >> 7) & 1) != 0; }
     uint64_t unk000;
-    uint64_t SourceFiles_pArray;
+    uint64_t unk008;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -319,23 +319,23 @@ public:
     uint64_t unk2D8;
     uint64_t unk2E0;
     uint64_t unk2E8;
-    uint64_t pEditorLocForm;
-    uint64_t pEditorLocation;
-    uint64_t pCurrentProcess;
-    uint64_t pActorMover;
-    uint64_t pSpeakingAnimArchType;
-    uint64_t spMovementController_pPtr;
-    uint64_t pInitialPackage;
-    uint64_t pCombatController;
-    uint64_t pVendorFaction;
-    uint64_t AVStorage_BaseValuesA_pBuffer;
+    uint64_t unk2F0;
+    uint64_t unk2F8;
+    uint64_t unk300;
+    uint64_t unk308;
+    uint64_t unk310;
+    uint64_t unk318;
+    uint64_t unk320;
+    uint64_t unk328;
+    uint64_t unk330;
+    uint64_t unk338;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t AVStorage_ModifiersA_pBuffer;
+    uint64_t unk350;
     uint64_t unk358;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t pExclusiveBranch;
+    uint64_t unk370;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -354,8 +354,8 @@ public:
     uint64_t unk3F0;
     uint64_t unk3F8;
     uint64_t unk400;
-    uint64_t pCastPowerItems;
-    uint64_t pSelectedPower;
+    uint64_t unk408;
+    uint64_t unk410;
     TESRace* pRace;
 };
 

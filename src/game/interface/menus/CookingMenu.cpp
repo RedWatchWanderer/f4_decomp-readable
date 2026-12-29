@@ -362,10 +362,10 @@ namespace ns_CookingMenu_SwitchMod {
 void ExamineMenu_SwitchMod(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void CookingMenu_SwitchMod(char* p0)
+void CookingMenu_SwitchMod(char* self)
 {
-    *reinterpret_cast<uint8_t*>((p0 + 0x829)) = 0x1;
-    ExamineMenu_SwitchMod(p0);
+    *reinterpret_cast<uint8_t*>((self + 0x829)) = 0x1;
+    ExamineMenu_SwitchMod(self);
 }
 }   // namespace ns_CookingMenu_SwitchMod
 
@@ -703,11 +703,11 @@ char* BGSKeyword_GetDisplayName(char*);
 extern void* imp_stricmp;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CookingMenu_lambda_49c371bf_operator_call(char* arg0, char* arg1, char* arg2)
+void CookingMenu_lambda_49c371bf_operator_call(char* self, char* arObj1, char* arObj2)
 {
-    char* value1 = *reinterpret_cast<char**>((arg2 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((arObj2 + 0x8));
     char* result2 = BGSKeyword_GetDisplayName(value1);
-    char* value3 = *reinterpret_cast<char**>((arg1 + 0x8));
+    char* value3 = *reinterpret_cast<char**>((arObj1 + 0x8));
     char* result4 = BGSKeyword_GetDisplayName(value3);
     reinterpret_cast<void (*)(char*, char*)>(imp_stricmp)(result4, result2);
 }
@@ -719,11 +719,11 @@ char* BGSKeyword_GetDisplayName(char*);
 extern void* imp_stricmp;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CookingMenu_lambda_49c371bf_helper_func_cdecl(char* arg0, char* arg1)
+void CookingMenu_lambda_49c371bf_helper_func_cdecl(char* arObj1, char* arObj2)
 {
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((arObj2 + 0x8));
     char* result2 = BGSKeyword_GetDisplayName(value1);
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value3 = *reinterpret_cast<char**>((arObj1 + 0x8));
     char* result4 = BGSKeyword_GetDisplayName(value3);
     reinterpret_cast<void (*)(char*, char*)>(imp_stricmp)(result4, result2);
 }
@@ -789,15 +789,15 @@ namespace ns_CookingMenu_lambda_c5bc5cb9_operator_call {
 void AddUnique_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t CookingMenu_lambda_c5bc5cb9_operator_call(char* arg0, char* arg1)
+uint32_t CookingMenu_lambda_c5bc5cb9_operator_call(char* self, char* apKeyword)
 {
     struct Local20 {
         uint64_t f0;
         char* f8;
     };
     Local20 out1;
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    out1.f8 = arg1;
+    char* value1 = *reinterpret_cast<char**>(self);
+    out1.f8 = apKeyword;
     char* value2 = *reinterpret_cast<char**>(value1);
     out1.f0 = 0x0;
     AddUnique_BSTTuple_NiAVObject_BGSKeyword_BSTArrayHeapAllocator((value2 + 0x440), &out1);
@@ -1994,11 +1994,11 @@ namespace ns_TutorialEvent_ctor {
 void BSFixedString_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* TutorialEvent_ctor(char* p0, void* p1, char* p2)
+char* TutorialEvent_ctor(char* self, void* arName, char* apAssocMsg)
 {
-    BSFixedString_ctor_2(p0);
-    *reinterpret_cast<char**>((p0 + 0x8)) = p2;
-    return p0;
+    BSFixedString_ctor_2(self);
+    *reinterpret_cast<char**>((self + 0x8)) = apAssocMsg;
+    return self;
 }
 }   // namespace ns_TutorialEvent_ctor
 
@@ -2681,11 +2681,11 @@ struct Container
     void* m_pData;   // 0x00
 };
 
-void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Swap(Container* self, uint32_t a2, uint32_t a3)
+void BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Swap(Container* self, uint32_t aiIndex1, uint32_t aiIndex2)
 {
     char* base = (char*)self->m_pData;
     uint8_t buffer[0x38];
-    BSTArrayInternal_SwapElements(base + 0x38 * (int64_t)a2, base + 0x38 * (int64_t)a3, buffer, 0x38);
+    BSTArrayInternal_SwapElements(base + 0x38 * (int64_t)aiIndex1, base + 0x38 * (int64_t)aiIndex2, buffer, 0x38);
 }
 }   // namespace ns_BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_Swap
 

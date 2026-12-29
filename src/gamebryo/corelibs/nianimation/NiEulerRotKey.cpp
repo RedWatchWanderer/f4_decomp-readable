@@ -696,7 +696,7 @@ namespace ns_NiEulerRotKey_FillDerivedVals {
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 extern uint8_t NiAnimationKey_ms_fillderived[];
 
-void NiEulerRotKey_FillDerivedVals(int64_t argument1)
+void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
 
 {
 
@@ -704,15 +704,15 @@ void NiEulerRotKey_FillDerivedVals(int64_t argument1)
 
   int64_t value2;
 
-  int64_t value3;
+  int64_t index;
 
   uint32_t *value4;
 
-  value3 = 0;
+  index = 0;
 
-  value4 = (uint32_t *)(argument1 + 0x14);
+  value4 = (uint32_t *)(pkKeys + 0x14);
 
-  value1 = (int64_t *)(argument1 + 0x30);
+  value1 = (int64_t *)(pkKeys + 0x30);
 
   value2 = 3;
 
@@ -720,11 +720,11 @@ void NiEulerRotKey_FillDerivedVals(int64_t argument1)
 
     if (*value1 != 0) {
 
-      (*reinterpret_cast<const StoredCallback1*>(((int64_t)(int)value4[3] * 8 + reinterpret_cast<uintptr_t>(NiAnimationKey_ms_fillderived))))((uint64_t)(*value1), (uint64_t)(*value4), (uint64_t)(*(uint8_t *)(value3 + 0x2c + argument1)));
+      (*reinterpret_cast<const StoredCallback1*>(((int64_t)(int)value4[3] * 8 + reinterpret_cast<uintptr_t>(NiAnimationKey_ms_fillderived))))((uint64_t)(*value1), (uint64_t)(*value4), (uint64_t)(*(uint8_t *)(index + 0x2c + pkKeys)));
 
     }
 
-    value3 = value3 + 1;
+    index = index + 1;
 
     value1 = value1 + 1;
 

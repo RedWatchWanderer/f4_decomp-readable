@@ -64,24 +64,24 @@ extern uint32_t iPathRequestsAllowedPerFrame_uValue_str;
 extern uint32_t iEnumRefsAllowedPerFrame_uValue_str;
 extern uint32_t iUpdateDetectionsAllowedPerFrame_uValue_str;
 
-uint64_t BGSAIOperationsMeter_ctor(uint64_t arg1)
+uint64_t BGSAIOperationsMeter_ctor(uint64_t self)
 {
-    BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter = arg1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0;
+    BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter = self;
+    *reinterpret_cast<uint32_t*>(self + 0x4) = 0;
     const uint32_t value3 = iPathRequestsAllowedPerFrame_uValue_str;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x14) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value3;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value3;
+    *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = 0;
     const uint32_t value8 = iEnumRefsAllowedPerFrame_uValue_str;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x24) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value8;
+    *reinterpret_cast<uint64_t*>(self + 0x24) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value8;
     const uint32_t value11 = iUpdateDetectionsAllowedPerFrame_uValue_str;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = value11;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x34) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x3c) = static_cast<uint64_t>(0);
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x2c) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x30) = value11;
+    *reinterpret_cast<uint64_t*>(self + 0x34) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x3c) = static_cast<uint64_t>(0);
+    return self;
 }
 }   // namespace ns_BGSAIOperationsMeter_ctor
 

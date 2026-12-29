@@ -202,7 +202,7 @@ void BSTArrayBase_InitialReserve(__int64, __int64, int, int);
 void BSTArrayBase_dtor(__int64);
 void BSScrapArrayAllocator_Deallocate(__int64);
 
-void MovementAvoidanceManager_Update(__int64 a0)
+void MovementAvoidanceManager_Update(__int64 self)
 {
     struct { __int64 q[6]; } lframe;
     __int64 v1005;
@@ -246,7 +246,7 @@ void MovementAvoidanceManager_Update(__int64 a0)
     int t25;
     v1005 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists));
     v1006 = (unsigned int)((unsigned int)0);
-    v1007 = (__int64)((__int64)(a0));
+    v1007 = (__int64)((__int64)(self));
     v1008 = (unsigned int)(*(int*)((char*)(v1005) + 32));
     v1009 = (__int64)((__int64)&lframe + (__int64)40);
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1006);
@@ -728,7 +728,7 @@ struct OutPair {
     uint32_t b;
 };
 
-extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(void* self, void* obj, uint32_t arg3, float arg4, float arg5, OutPair* out)
+extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(void* self, void* obj, uint32_t aFormIDC, float aHeightC, float aSpeedC, OutPair* out)
 {
     void** vtbl = *reinterpret_cast<void***>(obj);
     bool r = reinterpret_cast<bool(*)(void*, uint32_t)>(vtbl[0xc0])(obj, 0);
@@ -738,13 +738,13 @@ extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(void* self, 
             if (*reinterpret_cast<void**>(p) != nullptr) {
                 void* q = Actor_QMovementControllerNPC(obj);
                 if (MovementControllerNPC_GetAIDriven(*reinterpret_cast<void**>(q))) {
-                    void* r2 = Actor_QMovementControllerNPC(obj);
-                    uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(r2)) + 0x128;
+                    void* movementControllerNPC = Actor_QMovementControllerNPC(obj);
+                    uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(movementControllerNPC)) + 0x128;
                     void** vtbl2 = *reinterpret_cast<void***>(base);
                     bool r3 = reinterpret_cast<bool(*)(uint8_t*)>(vtbl2[4])(base);
-                    if (r3 && arg5 >= real_40a00000) {
-                        out->a = static_cast<uint32_t>(static_cast<int64_t>(arg4));
-                        out->b = arg3;
+                    if (r3 && aSpeedC >= real_40a00000) {
+                        out->a = static_cast<uint32_t>(static_cast<int64_t>(aHeightC));
+                        out->b = aFormIDC;
                         return;
                     }
                     out->a = MovementAvoidancePriority_MaxPrioritySC;

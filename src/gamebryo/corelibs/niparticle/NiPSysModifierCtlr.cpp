@@ -190,20 +190,20 @@ public:
 
 extern unsigned char NiPSysModifierCtlr_vftable[];
 
-uint64_t NiPSysModifierCtlr_dtor(uint64_t arg1)
+uint64_t NiPSysModifierCtlr_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x50) - 0x50) = reinterpret_cast<uintptr_t>(NiPSysModifierCtlr_vftable);
-    BSFixedString_dtor((arg1 + 0x50));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+    *reinterpret_cast<uint64_t*>((self + 0x50) - 0x50) = reinterpret_cast<uintptr_t>(NiPSysModifierCtlr_vftable);
+    BSFixedString_dtor((self + 0x50));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (value3 == 0) {
-        return NiTimeController_dtor(arg1);
+        return NiTimeController_dtor(self);
     }
     const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue4 != 0) {
-        return NiTimeController_dtor(arg1);
+        return NiTimeController_dtor(self);
     }
     reinterpret_cast<DispatchInterface141c64950_2f*>(value3)->Invoke();
-    return NiTimeController_dtor(arg1);
+    return NiTimeController_dtor(self);
 }
 }   // namespace ns_NiPSysModifierCtlr_dtor
 

@@ -172,13 +172,13 @@ uint64_t NiBlendInterpolator_ctor_bool();
 extern unsigned char NiBlendFloatInterpolator_vftable[];
 extern float NiInterpolator_INVALID_FLOAT;
 
-uint64_t NiBlendFloatInterpolator_ctor_bool(uint64_t arg1)
+uint64_t NiBlendFloatInterpolator_ctor_bool(uint64_t self)
 {
     NiBlendInterpolator_ctor_bool();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiBlendFloatInterpolator_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiBlendFloatInterpolator_vftable);
     const float value3 = NiInterpolator_INVALID_FLOAT;
-    *reinterpret_cast<float*>(arg1 + 0x48) = value3;
-    return arg1;
+    *reinterpret_cast<float*>(self + 0x48) = value3;
+    return self;
 }
 }   // namespace ns_NiBlendFloatInterpolator_ctor_bool
 
@@ -234,13 +234,13 @@ uint64_t NiBlendInterpolator_ctor();
 extern unsigned char NiBlendFloatInterpolator_vftable[];
 extern float NiInterpolator_INVALID_FLOAT;
 
-uint64_t NiBlendFloatInterpolator_ctor(uint64_t arg1)
+uint64_t NiBlendFloatInterpolator_ctor(uint64_t self)
 {
     NiBlendInterpolator_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiBlendFloatInterpolator_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiBlendFloatInterpolator_vftable);
     const float value3 = NiInterpolator_INVALID_FLOAT;
-    *reinterpret_cast<float*>(arg1 + 0x48) = value3;
-    return arg1;
+    *reinterpret_cast<float*>(self + 0x48) = value3;
+    return self;
 }
 }   // namespace ns_NiBlendFloatInterpolator_ctor
 

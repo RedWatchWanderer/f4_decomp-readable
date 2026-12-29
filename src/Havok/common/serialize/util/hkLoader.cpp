@@ -178,10 +178,10 @@ struct Caller
 
 extern Service* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-void* hkLoader_load_hkStreamReader_hkClass(Caller* caller, void* arg1, void* arg2)
+void* hkLoader_load_hkStreamReader_hkClass(Caller* caller, void* reader, void* expectedTopLevelClass)
 {
     void* value = hkSingleton_hkBuiltinTypeRegistry_s_instance->vtbl->get(hkSingleton_hkBuiltinTypeRegistry_s_instance);
-    return caller->vtbl->dispatch(caller, arg1, arg2, value);
+    return caller->vtbl->dispatch(caller, reader, expectedTopLevelClass, value);
 }
 }   // namespace ns_hkLoader_load_hkStreamReader_hkClass
 

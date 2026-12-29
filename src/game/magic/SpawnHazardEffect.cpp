@@ -310,19 +310,19 @@ void ActiveEffect_dtor(char*);
 extern char SpawnHazardEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void SpawnHazardEffect_dtor(char* arg0)
+void SpawnHazardEffect_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = SpawnHazardEffect_vftable;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x98));
+    *reinterpret_cast<char**>(self) = SpawnHazardEffect_vftable;
+    char* value1 = *reinterpret_cast<char**>((self + 0x98));
     if (value1 != 0) {
-        *reinterpret_cast<char**>((arg0 + 0x98)) = 0;
+        *reinterpret_cast<char**>((self + 0x98)) = 0;
         ActorCause_DecRefCount(value1);
     }
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0x98));
+    char* value4 = *reinterpret_cast<char**>((self + 0x98));
     if (value4 != 0) {
         ActorCause_DecRefCount(value4);
     }
-    ActiveEffect_dtor(arg0);
+    ActiveEffect_dtor(self);
 }
 }   // namespace ns_SpawnHazardEffect_dtor
 
@@ -779,8 +779,8 @@ void SpawnHazardEffect_Start(Object* apThis)
 {
 	unsigned __int64 r0 = apThis->p58->V2();
 	unsigned __int64 v0 = r0;
-	Result1* r1 = ActiveEffect_QEffectSetting(apThis);
-	if (r1->u78)
+	Result1* effectSetting = ActiveEffect_QEffectSetting(apThis);
+	if (effectSetting->u78)
 	{
 	if (v0)
 	{

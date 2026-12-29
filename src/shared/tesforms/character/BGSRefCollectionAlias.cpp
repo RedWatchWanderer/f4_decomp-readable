@@ -628,10 +628,10 @@ void BSTArray_ForEach_lambda_1a7bc838(unsigned __int64, unsigned __int64);
 
 void TESQuest_ForEachRefInCollection_lambda_1a7bc838(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	unsigned int r0 = TESQuest_GetAliasIndex_uint(apThis, (unsigned int)auiArg2);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int uint = TESQuest_GetAliasIndex_uint(apThis, (unsigned int)auiArg2);
+	if ((unsigned int)uint != 0xffffffff)
 	{
-	unsigned int v0 = (unsigned int)r0;
+	unsigned int v0 = (unsigned int)uint;
 	Elem2_0* v1 = apThis->p70->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
@@ -686,10 +686,10 @@ void BSTArray_ForEach_lambda_d437f942(unsigned __int64, unsigned __int64);
 
 void TESQuest_ForEachRefInCollection_lambda_d437f942(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	unsigned int r0 = TESQuest_GetAliasIndex_uint(apThis, (unsigned int)auiArg2);
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int uint = TESQuest_GetAliasIndex_uint(apThis, (unsigned int)auiArg2);
+	if ((unsigned int)uint != 0xffffffff)
 	{
-	unsigned int v0 = (unsigned int)r0;
+	unsigned int v0 = (unsigned int)uint;
 	Elem2_0* v1 = apThis->p70->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{

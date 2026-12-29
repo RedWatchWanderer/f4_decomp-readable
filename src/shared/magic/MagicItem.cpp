@@ -20,6 +20,9 @@
 #include "shared/TESModel.h"
 #include "Actor.h"
 #include "BSTArray_inst.h"
+#include "fields/MagicItem.h"
+#include "fields/EffectItem.h"
+#include "fields/FindNonExcludedDeliveryFunctor.h"
 
 // @f4 0x1400775e0
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -71,23 +74,23 @@ extern unsigned char MagicItem_vftable_TESFullName[];
 extern unsigned char MagicItem_vftable_BaseFormComponent[];
 extern unsigned char MagicItem_vftable_IKeywordFormBase[];
 
-uint64_t MagicItem_ctor(uint64_t arg1)
+uint64_t MagicItem_ctor(uint64_t self)
 {
     TESBoundObject_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
-    BGSLocalizedString_ctor(arg1 + 0x70);
-    BGSKeywordForm_ctor(arg1 + 0x78);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MagicItem_vftable_TESBoundObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(MagicItem_vftable_TESFullName);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(MagicItem_vftable_BaseFormComponent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(MagicItem_vftable_IKeywordFormBase);
-    BSTArrayHeapAllocator_ctor(arg1 + 0x98);
-    BSTArrayBase_ctor(arg1 + 0xa8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = static_cast<uint64_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
+    BGSLocalizedString_ctor(self + 0x70);
+    BGSKeywordForm_ctor(self + 0x78);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MagicItem_vftable_TESBoundObject);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(MagicItem_vftable_TESFullName);
+    *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(MagicItem_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(MagicItem_vftable_IKeywordFormBase);
+    BSTArrayHeapAllocator_ctor(self + 0x98);
+    BSTArrayBase_ctor(self + 0xa8);
+    *reinterpret_cast<uint32_t*>(self + 0xb0) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0xb8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0xc0) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0xc8) = static_cast<uint64_t>(0);
+    return self;
 }
 }   // namespace ns_MagicItem_ctor
 
@@ -1369,7 +1372,7 @@ void MagicItem::Preload()
 // @f4 0x140078300
 namespace ns_MagicItem_IsLoaded {
 uint8_t MagicItem_IsLoaded(void* self) {
-    void* p = *(void**)((char*)self + 0xc8);
+    void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     if (p) return *(int*)((char*)p + 0x34) == 5;
     return 0;
 }
@@ -1378,7 +1381,7 @@ uint8_t MagicItem_IsLoaded(void* self) {
 // @f4 0x140078320
 namespace ns_MagicItem_IsLoading {
 bool MagicItem_IsLoading(void* self) {
-    void* p = *(void**)((char*)self + 0xc8);
+    void* p = *(void* *)&((fields::MagicItem *)self)->spPreloadedItem_pPtr;
     return p == nullptr ? false : *(int*)((char*)p + 0x34) != 5;
 }
 }   // namespace ns_MagicItem_IsLoading
@@ -1653,9 +1656,9 @@ void OwnerObj::MagicItem_AddEffect(void* item) {
 // @f4 0x140078870
 namespace ns_MagicItem_IsDisabled {
 bool MagicItem_IsDisabled(void* self) {
-    uint32_t n = *(uint32_t*)((char*)self + 0xa8);
+    uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
-        void* e = (*(void***)((char*)self + 0x98))[i];
+        void* e = (*(void** *)&((fields::MagicItem *)self)->listOfEffects_pBuffer)[i];
         if (e) {
             void* obj = *(void**)((char*)e + 0x10);
             if (*(uint8_t*)((char*)obj + 0x73) & 1) return true;
@@ -1786,14 +1789,14 @@ public:
     bool MagicItem_HasEffect_EffectSetting(Obj* a2);
 };
 
-bool Owner::MagicItem_HasEffect_EffectSetting(Obj* a2) {
+bool Owner::MagicItem_HasEffect_EffectSetting(Obj* self) {
     bool found = false;
     uint32_t n = count;
     for (uint32_t i = 0; i < n && !found; ++i) {
         Entry* e = entries[i];
         if (e) {
             Obj* o = e->obj;
-            if (o == a2 && !(o->flags & 1))
+            if (o == self && !(o->flags & 1))
                 found = true;
         }
     }
@@ -1804,9 +1807,9 @@ bool Owner::MagicItem_HasEffect_EffectSetting(Obj* a2) {
 // @f4 0x1400789e0
 namespace ns_MagicItem_HasEffect_EffectFlag {
 bool MagicItem_HasEffect_EffectFlag(void* self, uint32_t mask) {
-    uint32_t n = *(uint32_t*)((char*)self + 0xa8);
+    uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
-        void* e = (*(void***)((char*)self + 0x98))[i];
+        void* e = (*(void** *)&((fields::MagicItem *)self)->listOfEffects_pBuffer)[i];
         if (e) {
             void* obj = *(void**)((char*)e + 0x10);
             uint32_t flags = *(uint32_t*)((char*)obj + 0x70);
@@ -1821,9 +1824,9 @@ bool MagicItem_HasEffect_EffectFlag(void* self, uint32_t mask) {
 // @f4 0x140078a30
 namespace ns_MagicItem_HasEffect_EffectArchetypes {
 bool MagicItem_HasEffect_EffectArchetypes(void* self, int id) {
-    uint32_t n = *(uint32_t*)((char*)self + 0xa8);
+    uint32_t n = ((fields::MagicItem *)self)->listOfEffects_iSize;
     for (uint32_t i = 0; i < n; i++) {
-        void* e = (*(void***)((char*)self + 0x98))[i];
+        void* e = (*(void** *)&((fields::MagicItem *)self)->listOfEffects_pBuffer)[i];
         if (e) {
             void* obj = *(void**)((char*)e + 0x10);
             if (*(int*)((char*)obj + 0xd0) == id) return true;
@@ -3261,9 +3264,9 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(TESModelDB_TESQueuedHa
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of TESModelDB::TESQueuedHandles (BSQueuedResourceCollection constructor inlined)
-TESModelDB_TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESModelDB_TESQueuedHandles* handles, void* arg1, void* arg2)
+TESModelDB_TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESModelDB_TESQueuedHandles* handles, void* aePriority, void* apParent)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, arg1, arg2, true);
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, true);
     handles->vtable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     handles->queueState = 0x80000000;
@@ -4502,11 +4505,11 @@ bool FindEqualsFunctor::MatchCondition(__int64 value)
 namespace ns_FindNonExcludedDeliveryFunctor_MatchCondition {
 bool FindNonExcludedDeliveryFunctor_MatchCondition(void* self, void* other) {
     if (!other) goto false_ret;
-    void* p = *(void**)((char*)other + 0x10);
+    void* p = *(void* *)&((fields::EffectItem *)other)->pEffectSetting;
     int v;
     if (p) v = *(int*)((char*)p + 0xf4);
     else v = 5;
-    if (v == *(int*)((char*)self + 0x18)) goto false_ret;
+    if (v == ((fields::FindNonExcludedDeliveryFunctor *)self)->eExcludedDelivery) goto false_ret;
     return true;
 false_ret:
     return false;

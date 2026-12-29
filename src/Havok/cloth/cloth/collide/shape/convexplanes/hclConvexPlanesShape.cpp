@@ -171,9 +171,9 @@ struct Node
 void hkString_memCpy(Node* self, void* arg, uint32_t size);
 void hkTransformf_setInverse(void* target, const void* source);
 
-Node* hclConvexPlanesShape_createTransformedShape(void* arg1, const Transform* source, Node* node)
+Node* hclConvexPlanesShape_createTransformedShape(void* self, const Transform* source, Node* node)
 {
-    hkString_memCpy(node, arg1, 0xe0);
+    hkString_memCpy(node, self, 0xe0);
     __m128* dst = (__m128*)&node->unk70;
     const __m128* src = (const __m128*)source;
     dst[0] = src[0];

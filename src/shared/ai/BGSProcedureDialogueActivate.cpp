@@ -28,6 +28,7 @@
 #include "shared/BGSPackageDataList.h"
 #include "shared/BSPathingRequest.h"
 #include "MemoryManager.h"
+#include "fields/BGSProcedureDialogueActivateExecState.h"
 
 // @f4 0x1406c9460
 namespace ns_BGSProcedureDialogueActivate_lambda_3763db3e_ctor {
@@ -519,20 +520,20 @@ namespace ns_BGSProcedureDialogueActivateExecState_ctor {
 extern uint8_t BGSProcedureDialogueActivateExecState_vftable[];
 void BGSTopicSubtypeUnion_ctor(uint64_t);
 
-uint64_t * BGSProcedureDialogueActivateExecState_ctor(uint64_t *argument1)
+uint64_t * BGSProcedureDialogueActivateExecState_ctor(uint64_t *self)
 
 {
-  *argument1 = (uint64_t)BGSProcedureDialogueActivateExecState_vftable;
-  argument1[1] = 0;
-  argument1[2] = 0;
-  argument1[3] = 0;
-  *(uint32_t *)(argument1 + 4) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x24) = 0xbf800000;
-  BGSTopicSubtypeUnion_ctor((uint64_t)(argument1 + 5));
-  argument1[6] = 0;
-  *(uint16_t *)(argument1 + 7) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x3a) = 0;
-  return argument1;
+  *self = (uint64_t)BGSProcedureDialogueActivateExecState_vftable;
+  self[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  *(uint32_t *)(self + 4) = 0;
+  *(uint32_t *)&((fields::BGSProcedureDialogueActivateExecState *)self)->fEventWaitTimer = 0xbf800000;
+  BGSTopicSubtypeUnion_ctor((uint64_t)(self + 5));
+  self[6] = 0;
+  *(uint16_t *)(self + 7) = 0;
+  *(uint8_t *)&((fields::BGSProcedureDialogueActivateExecState *)self)->bScenePlaying = 0;
+  return self;
 }
 }   // namespace ns_BGSProcedureDialogueActivateExecState_ctor
 
@@ -549,23 +550,23 @@ public:
 extern unsigned char BGSProcedureDialogueActivateExecState_vftable[];
 extern unsigned char IProcedureTreeExecState_vftable[];
 
-uint64_t BGSProcedureDialogueActivateExecState_dtor(uint64_t arg1)
+uint64_t BGSProcedureDialogueActivateExecState_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSProcedureDialogueActivateExecState_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureDialogueActivateExecState_vftable);
     BGSProcedureDialogueActivateExecState_RecycleChildren();
-    BGSTopicSubtypeUnion_dtor(arg1 + 0x28);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    BGSTopicSubtypeUnion_dtor(self + 0x28);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value4 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
     const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue5 != 0) {
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     }
     reinterpret_cast<DispatchInterface_38*>(value4)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
 }
 }   // namespace ns_BGSProcedureDialogueActivateExecState_dtor

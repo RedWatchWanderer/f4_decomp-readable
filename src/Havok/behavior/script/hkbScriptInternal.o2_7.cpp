@@ -75,11 +75,11 @@ void endianSwap(Object* x, void* size)
 namespace ns_hkbInternal_hks_endianSwap_int {
 extern void hkbInternal_hks_endianSwap(uint64_t, uint64_t);
 
-uint32_t hkbInternal_hks_endianSwap_int(uint32_t argument1)
+uint32_t hkbInternal_hks_endianSwap_int(uint32_t x)
 {
 
-  hkbInternal_hks_endianSwap((uint64_t)(&argument1), (uint64_t)(4));
-  return argument1;
+  hkbInternal_hks_endianSwap((uint64_t)(&x), (uint64_t)(4));
+  return x;
 }
 }   // namespace ns_hkbInternal_hks_endianSwap_int
 
@@ -87,11 +87,11 @@ uint32_t hkbInternal_hks_endianSwap_int(uint32_t argument1)
 namespace ns_hkbInternal_hks_endianSwap_unsigned_int64 {
 extern void hkbInternal_hks_endianSwap(uint64_t, uint64_t);
 
-uint64_t hkbInternal_hks_endianSwap_unsigned_int64(uint64_t argument1)
+uint64_t hkbInternal_hks_endianSwap_unsigned_int64(uint64_t x)
 {
 
-  hkbInternal_hks_endianSwap((uint64_t)(&argument1), (uint64_t)(8));
-  return argument1;
+  hkbInternal_hks_endianSwap((uint64_t)(&x), (uint64_t)(8));
+  return x;
 }
 }   // namespace ns_hkbInternal_hks_endianSwap_unsigned_int64
 
@@ -1408,29 +1408,29 @@ namespace ns_hkbInternal_hks_CompilerLexer_ctor {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void hkbInternal_hks_HksCharacterBuffer_ctor(uint64_t, uint64_t, uint64_t);
 
-uint64_t * hkbInternal_hks_CompilerLexer_ctor(uint64_t *argument1,uint64_t argument2,uint64_t *argument3,uint64_t argument4, int64_t *argument5)
+uint64_t * hkbInternal_hks_CompilerLexer_ctor(uint64_t *self,uint64_t s,uint64_t *reader,uint64_t sourceName, int64_t *stateInterface)
 {
   uint64_t value1;
 
-  *argument1 = argument2;
-  hkbInternal_hks_HksCharacterBuffer_ctor((uint64_t)(argument1 + 1), (uint64_t)(argument2), (uint64_t)(0x400));
-  argument1[5] = *argument3;
-  argument1[6] = argument3[1];
-  argument1[7] = argument3[2];
-  argument1[8] = argument3[3];
-  argument1[9] = argument3[4];
-  value1 = argument3[5];
-  *(uint32_t *)(argument1 + 0xb) = 1;
-  argument1[10] = value1;
-  *(uint32_t *)((int64_t)argument1 + 0x5c) = 1;
-  *(uint32_t *)(argument1 + 0xc) = 0x400024;
-  *(uint32_t *)(argument1 + 0xe) = 0x400024;
-  argument1[0x10] = argument4;
-  argument1[0x11] = (uint64_t)argument5;
-  *(uint8_t *)(argument1 + 0x12) = 0x2e;
-  *(uint32_t *)((int64_t)argument1 + 0x94) = 0;
-  ((Callback2V)(*(uint64_t *)(*argument5 + 0x30)))((uint64_t)(argument5), (uint64_t)(argument1));
-  return argument1;
+  *self = s;
+  hkbInternal_hks_HksCharacterBuffer_ctor((uint64_t)(self + 1), (uint64_t)(s), (uint64_t)(0x400));
+  self[5] = *reader;
+  self[6] = reader[1];
+  self[7] = reader[2];
+  self[8] = reader[3];
+  self[9] = reader[4];
+  value1 = reader[5];
+  *(uint32_t *)(self + 0xb) = 1;
+  self[10] = value1;
+  *(uint32_t *)((int64_t)self + 0x5c) = 1;
+  *(uint32_t *)(self + 0xc) = 0x400024;
+  *(uint32_t *)(self + 0xe) = 0x400024;
+  self[0x10] = sourceName;
+  self[0x11] = (uint64_t)stateInterface;
+  *(uint8_t *)(self + 0x12) = 0x2e;
+  *(uint32_t *)((int64_t)self + 0x94) = 0;
+  ((Callback2V)(*(uint64_t *)(*stateInterface + 0x30)))((uint64_t)(stateInterface), (uint64_t)(self));
+  return self;
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_ctor
 

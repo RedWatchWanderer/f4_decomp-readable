@@ -65,16 +65,16 @@ uint64_t BGSInventoryInterface_IncRefCount(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-uint64_t InventoryInterface_Handle_ctor_BGSInventoryInterface(uint64_t arg1, uint64_t arg2)
+uint64_t InventoryInterface_Handle_ctor_BGSInventoryInterface(uint64_t self, uint64_t arhCopy)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arhCopy);
+    *reinterpret_cast<uint32_t*>(self) = value1;
     if (value1 == 0xffffffffu) {
-        return arg1;
+        return self;
     }
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    BGSInventoryInterface_IncRefCount(value3, arg1);
-    return arg1;
+    BGSInventoryInterface_IncRefCount(value3, self);
+    return self;
 }
 }   // namespace ns_InventoryInterface_Handle_ctor_BGSInventoryInterface
 
@@ -172,9 +172,9 @@ extern "C" {
     void BGSInventoryItem_GetInstanceData(void* param1, uint32_t param2);
 }
 
-void BGSInventoryInterface_GetInstanceData(void* param1, void* param2, uint32_t param3) {
-    uint32_t arg_ebx = param3;
-    void* arg_rax = BGSInventoryInterface_RequestInventoryItem(param1, param2, arg_ebx);
+void BGSInventoryInterface_GetInstanceData(void* self, void* arHandleID, uint32_t auiStackID) {
+    uint32_t arg_ebx = auiStackID;
+    void* arg_rax = BGSInventoryInterface_RequestInventoryItem(self, arHandleID, arg_ebx);
 
     if (arg_rax != nullptr) {
         BGSInventoryItem_GetInstanceData(arg_rax, arg_ebx);
@@ -189,9 +189,9 @@ extern "C" {
     void BGSInventoryItem_GetDisplayFullName_uint(void* param1, uint32_t param2);
 }
 
-void BGSInventoryInterface_GetDisplayFullName(void* param1, void* param2, uint32_t param3) {
-    uint32_t arg_ebx = param3;
-    void* arg_rax = BGSInventoryInterface_RequestInventoryItem(param1, param2, arg_ebx);
+void BGSInventoryInterface_GetDisplayFullName(void* self, void* arHandleID, uint32_t auiStackID) {
+    uint32_t arg_ebx = auiStackID;
+    void* arg_rax = BGSInventoryInterface_RequestInventoryItem(self, arHandleID, arg_ebx);
 
     if (arg_rax != nullptr) {
         BGSInventoryItem_GetDisplayFullName_uint(arg_rax, arg_ebx);
@@ -219,11 +219,11 @@ namespace ns_BGSInventoryInterface_GetItemHasExtra {
 extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
 extern "C" bool BGSInventoryItem_HasExtra_uint(void* self, uint32_t arg1, uint32_t arg2);
 
-extern "C" bool BGSInventoryInterface_GetItemHasExtra(void* self, uint32_t arg2, uint32_t arg3, uint32_t arg4)
+extern "C" bool BGSInventoryInterface_GetItemHasExtra(void* self, uint32_t arHandleID, uint32_t auiStackID, uint32_t aeExtra)
 {
     void* result = BGSInventoryInterface_RequestInventoryItem(self);
     if (result != nullptr) {
-        if (BGSInventoryItem_HasExtra_uint(result, arg3, arg4)) {
+        if (BGSInventoryItem_HasExtra_uint(result, auiStackID, aeExtra)) {
             return true;
         }
     }
@@ -252,10 +252,10 @@ namespace ns_BGSInventoryInterface_IsItemQuestObject {
 extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
 extern "C" bool BGSInventoryItem_IsQuestObject(void* self, uint32_t value);
 
-extern "C" bool BGSInventoryInterface_IsItemQuestObject(void* self, uint32_t a2, uint32_t a3)
+extern "C" bool BGSInventoryInterface_IsItemQuestObject(void* self, uint32_t arHandleID, uint32_t auiStackID)
 {
     void* result = BGSInventoryInterface_RequestInventoryItem(self);
-    if (result != nullptr && BGSInventoryItem_IsQuestObject(result, a3)) {
+    if (result != nullptr && BGSInventoryItem_IsQuestObject(result, auiStackID)) {
         return true;
     }
     return false;
@@ -328,8 +328,8 @@ unsigned char BGSInventoryItem_GetQuickkeyIndex(unsigned __int64, unsigned int);
 
 unsigned char BGSInventoryInterface_GetQuickkeyIndex(void*, void*, unsigned int auiArg2)
 {
-	unsigned __int64 r0 = BGSInventoryInterface_RequestInventoryItem();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 requestInventoryItem = BGSInventoryInterface_RequestInventoryItem();
+	unsigned __int64 v0 = requestInventoryItem;
 	if (v0)
 	{
 	return BGSInventoryItem_GetQuickkeyIndex(v0, (unsigned int)auiArg2);
@@ -344,11 +344,11 @@ namespace ns_BGSInventoryInterface_IsFavorite {
 extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
 extern "C" uint8_t BGSInventoryItem_GetQuickkeyIndex(void* self, uint32_t index);
 
-extern "C" bool BGSInventoryInterface_IsFavorite(void* self, uint32_t a2, uint32_t a3)
+extern "C" bool BGSInventoryInterface_IsFavorite(void* self, uint32_t arHandleID, uint32_t auiStackID)
 {
     void* p = BGSInventoryInterface_RequestInventoryItem(self);
     if (p != nullptr) {
-        if (BGSInventoryItem_GetQuickkeyIndex(p, a3) != 0xFE) {
+        if (BGSInventoryItem_GetQuickkeyIndex(p, auiStackID) != 0xFE) {
             return true;
         }
     }

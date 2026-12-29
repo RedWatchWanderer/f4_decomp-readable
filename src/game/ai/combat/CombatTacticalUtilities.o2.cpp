@@ -46,15 +46,15 @@ uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t
 uint64_t CombatFlagsT_int_LoadGame(uint64_t, uint64_t);
 uint64_t AITimer_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t CombatSuppressiveFireBehavior_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatSharedObject();
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(arg2, arg1 + 0x1c);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(arg2, arg1 + 0x20);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x2c, 4, 4);
-    CombatFlagsT_int_LoadGame(arg1 + 0x30, arg2);
-    return AITimer_LoadGame(arg1 + 0x24, arg2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x1c);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x20);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x2c, 4, 4);
+    CombatFlagsT_int_LoadGame(self + 0x30, apLoadGameBuffer);
+    return AITimer_LoadGame(self + 0x24, apLoadGameBuffer);
 }
 }   // namespace ns_CombatSuppressiveFireBehavior_LoadGame
 
@@ -405,14 +405,14 @@ void BSReadWriteLock_LockForRead(ScratchManager* manager, void* arg2, void* arg3
 void BSTScatterTableBase_ForEachImpl_lambda_cb2e72ea(void* worker, ScratchContext** context);
 void BSReadWriteLock_UnlockRead(ScratchManager* manager);
 
-void* CombatTacticalUtilities_FindAlternateTarget(void* arg1, void* arg2, void* arg3)
+void* CombatTacticalUtilities_FindAlternateTarget(void* arActor, void* arTarget, void* arRange)
 {
     ScratchManager* manager = &pLoadedReferenceCollection->scratch;
     float zero = 0.0f;
     void* result = 0;
-    ScratchContext context = { arg1, arg2, arg3, &zero, &result };
+    ScratchContext context = { arActor, arTarget, arRange, &zero, &result };
 
-    BSReadWriteLock_LockForRead(manager, arg2, arg3);
+    BSReadWriteLock_LockForRead(manager, arTarget, arRange);
 
     ScratchContext* contextPtr = &context;
     BSTScatterTableBase_ForEachImpl_lambda_cb2e72ea(&manager->unk10, &contextPtr);

@@ -495,15 +495,15 @@ char* InterfaceStrings_QConsoleNativeUIMenu();
 void CreationClub_HandleStorePurchasesComplete(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t CreationClubMenu_ProcessEvent(char* arg0, char* arg1)
+uint32_t CreationClubMenu_ProcessEvent(char* self, char* arEvent)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 - 0xA0));
+    char* value1 = *reinterpret_cast<char**>((self - 0xA0));
     if (value1 != 0) {
         char* result2 = InterfaceStrings_QConsoleNativeUIMenu();
         char* value3 = *reinterpret_cast<char**>(result2);
-        char* value4 = *reinterpret_cast<char**>(arg1);
+        char* value4 = *reinterpret_cast<char**>(arEvent);
         if (value4 == value3) {
-            uint8_t value5 = *reinterpret_cast<uint8_t*>((arg1 + 0x8));
+            uint8_t value5 = *reinterpret_cast<uint8_t*>((arEvent + 0x8));
             if (value5 == 0) {
                 CreationClub_HandleStorePurchasesComplete(value3);
             }
@@ -3072,13 +3072,13 @@ void BSReadWriteLock_UnlockRead(char*);
 extern char CreationClub_AsyncLogLock[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CreationClub_BnetInt32CallbackFn(uint32_t arg0, char* arg1, uint32_t arg2)
+void CreationClub_BnetInt32CallbackFn(uint32_t aeResult, char* aRequestID, uint32_t aiInt32)
 {
     BSReadWriteLock_LockForRead(CreationClub_AsyncLogLock);
-    char* result2 = CreationClub_GetAsyncRequestByID(arg1);
+    char* result2 = CreationClub_GetAsyncRequestByID(aRequestID);
     if (result2 != 0) {
-        *reinterpret_cast<uint32_t*>((result2 + 0x14)) = arg0;
-        *reinterpret_cast<uint32_t*>((result2 + 0x20)) = arg2;
+        *reinterpret_cast<uint32_t*>((result2 + 0x14)) = aeResult;
+        *reinterpret_cast<uint32_t*>((result2 + 0x20)) = aiInt32;
     }
     BSReadWriteLock_UnlockRead(CreationClub_AsyncLogLock);
 }
@@ -3090,12 +3090,12 @@ char* CreationClub_GetAsyncRequestByID(char*);
 void BSPlatform_BSCreation_operator_assign(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CreationClub_BnetCreationCallbackFn(uint32_t arg0, char* arg1, char* arg2)
+void CreationClub_BnetCreationCallbackFn(uint32_t aeResult, char* aRequestID, char* arCreation)
 {
-    char* result1 = CreationClub_GetAsyncRequestByID(arg1);
+    char* result1 = CreationClub_GetAsyncRequestByID(aRequestID);
     if (result1 != 0) {
-        *reinterpret_cast<uint32_t*>((result1 + 0x14)) = arg0;
-        BSPlatform_BSCreation_operator_assign((result1 + 0x30), arg2);
+        *reinterpret_cast<uint32_t*>((result1 + 0x14)) = aeResult;
+        BSPlatform_BSCreation_operator_assign((result1 + 0x30), arCreation);
     }
 }
 }   // namespace ns_CreationClub_BnetCreationCallbackFn
@@ -3109,13 +3109,13 @@ void BSReadWriteLock_UnlockRead(char*);
 extern char CreationClub_AsyncLogLock[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CreationClub_BnetCreationListCallbackFn(uint32_t arg0, char* arg1, char* arg2)
+void CreationClub_BnetCreationListCallbackFn(uint32_t aeResult, char* aRequestID, char* arCreations)
 {
     BSReadWriteLock_LockForRead(CreationClub_AsyncLogLock);
-    char* result2 = CreationClub_GetAsyncRequestByID(arg1);
+    char* result2 = CreationClub_GetAsyncRequestByID(aRequestID);
     if (result2 != 0) {
-        BSTArray_CopyTo_BSCreation(arg2, (result2 + 0x20));
-        *reinterpret_cast<uint32_t*>((result2 + 0x14)) = arg0;
+        BSTArray_CopyTo_BSCreation(arCreations, (result2 + 0x20));
+        *reinterpret_cast<uint32_t*>((result2 + 0x14)) = aeResult;
     }
     BSReadWriteLock_UnlockRead(CreationClub_AsyncLogLock);
 }
@@ -6120,8 +6120,8 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned
 
 void CreationClub_VirtualKeyboardDone(void*, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = BSStringT_char_1_DynamicMemoryManagementPol_Set(CreationClub_strEnteredText, auiArg1, 0);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(CreationClub_strEnteredText, auiArg1, 0);
+	unsigned __int64 v0 = set;
 	CreationClub_QueuedActions = CreationClub_QueuedActions | 8;
 }
 }   // namespace ns_CreationClub_VirtualKeyboardDone
@@ -7467,14 +7467,14 @@ void MemoryManager_UpdateInitState(void* heap, unsigned int* state);
 GfxTarget* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int align, unsigned int flags);
 GfxTarget* BSGFxShaderFXTarget_ctor_Value_char(GfxTarget* raw, void* a2, const char* a3);
 
-void BSGFxObject_make_unique_ptr_Value_11(GfxTarget** out, void* a2, const char* a3)
+void BSGFxObject_make_unique_ptr_Value_11(GfxTarget** out, void* arParam1, const char* arParam2)
 {
     GfxTarget* src;
     GfxTarget** staging = &src;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     GfxTarget* raw = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
-    src = raw ? BSGFxShaderFXTarget_ctor_Value_char(raw, a2, a3) : NULL;
+    src = raw ? BSGFxShaderFXTarget_ctor_Value_char(raw, arParam1, arParam2) : NULL;
     if (out != staging)
     {
         GfxTarget* old = *out;
@@ -8129,17 +8129,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_dtor_CreationClubMenu(uint64_t *argument1)
+void BSTArray_dtor_CreationClubMenu(uint64_t *self)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)*argument1;
+  destination2 = (int64_t *)*self;
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value3 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -8153,11 +8153,11 @@ void BSTArray_dtor_CreationClubMenu(uint64_t *argument1)
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_dtor_CreationClubMenu
@@ -8172,17 +8172,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor(uint64_t *argument1)
+void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor(uint64_t *self)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)*argument1;
+  destination2 = (int64_t *)*self;
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value3 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -8196,11 +8196,11 @@ void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor(uint64_t *argument
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_dtor
@@ -8892,40 +8892,40 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSPlatform_BSLegalDocument_dtor(char* arg0)
+void BSPlatform_BSLegalDocument_dtor(char* self)
 {
     int value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x38));
+    char* value2 = *reinterpret_cast<char**>((self + 0x38));
     if (value1 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(value2, false);
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x28));
+    char* value5 = *reinterpret_cast<char**>((self + 0x28));
     if (value5 != 0) {
         int value6 = MemoryManager_Instance_uiinitFence;
         if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>((arg0 + 0x28)) = 0;
+        *reinterpret_cast<char**>((self + 0x28)) = 0;
     }
-    char* value11 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value11 = *reinterpret_cast<char**>((self + 0x18));
     if (value11 != 0) {
         int value12 = MemoryManager_Instance_uiinitFence;
         if (value12 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value11, false);
-        *reinterpret_cast<char**>((arg0 + 0x18)) = 0;
+        *reinterpret_cast<char**>((self + 0x18)) = 0;
     }
-    char* value17 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value17 = *reinterpret_cast<char**>((self + 0x8));
     if (value17 != 0) {
         int value18 = MemoryManager_Instance_uiinitFence;
         if (value18 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value17, false);
-        *reinterpret_cast<char**>((arg0 + 0x8)) = 0;
+        *reinterpret_cast<char**>((self + 0x8)) = 0;
     }
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_dtor
@@ -9114,23 +9114,23 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void CreationClub_DownloadImageRequest_dtor(uint64_t *argument1)
+void CreationClub_DownloadImageRequest_dtor(uint64_t *self)
 
 {
   int64_t value1;
 
-  *argument1 = (uint64_t)CreationClub_DownloadImageRequest_vftable;
-  value1 = argument1[4];
+  *self = (uint64_t)CreationClub_DownloadImageRequest_vftable;
+  value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    argument1[4] = 0;
-    *argument1 = (uint64_t)CreationClub_AsyncModRequest_vftable;
+    self[4] = 0;
+    *self = (uint64_t)CreationClub_AsyncModRequest_vftable;
     return;
   }
-  *argument1 = (uint64_t)CreationClub_AsyncModRequest_vftable;
+  *self = (uint64_t)CreationClub_AsyncModRequest_vftable;
   return;
 }
 }   // namespace ns_CreationClub_DownloadImageRequest_dtor
@@ -9164,14 +9164,14 @@ void CreationClub_GetCreationRequest_dtor(Object* apThis)
 {
 	apThis->pVtable = CreationClub_GetCreationRequest_vftable;
 	BSPlatform_BSCreation_dtor(&apThis->k30);
-	unsigned __int64 v0 = apThis->u20;
-	if (v0)
+	unsigned __int64 u202 = apThis->u20;
+	if (u202)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u202, false);
 	apThis->u20 = 0;
 	}
 	apThis->pVtable = CreationClub_AsyncModRequest_vftable;
@@ -9187,29 +9187,29 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void CreationClub_StringStringRequest_dtor(uint64_t *argument1)
+void CreationClub_StringStringRequest_dtor(uint64_t *self)
 
 {
   int64_t value1;
 
-  *argument1 = (uint64_t)CreationClub_StringStringRequest_vftable;
-  value1 = argument1[6];
+  *self = (uint64_t)CreationClub_StringStringRequest_vftable;
+  value1 = self[6];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    argument1[6] = 0;
+    self[6] = 0;
   }
-  value1 = argument1[4];
+  value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    argument1[4] = 0;
+    self[4] = 0;
   }
-  *argument1 = (uint64_t)CreationClub_AsyncModRequest_vftable;
+  *self = (uint64_t)CreationClub_AsyncModRequest_vftable;
   return;
 }
 }   // namespace ns_CreationClub_StringStringRequest_dtor
@@ -10860,17 +10860,17 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_CreationClubMenu(uint64_t *argument1,char argument2)
+void BSTArray_Clear_CreationClubMenu(uint64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)*argument1;
+  destination2 = (int64_t *)*self;
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value3 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -10884,10 +10884,10 @@ void BSTArray_Clear_CreationClubMenu(uint64_t *argument1,char argument2)
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -10901,17 +10901,17 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Clear(uint64_t *argument1,char argument2)
+void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Clear(uint64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   int64_t *destination2;
   uint64_t value3;
 
-  destination2 = (int64_t *)*argument1;
+  destination2 = (int64_t *)*self;
   if (destination2 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value3 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *destination2;
         if (value1 != 0) {
@@ -10925,10 +10925,10 @@ void BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Clear(uint64_t *argumen
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -11525,21 +11525,21 @@ namespace ns_BSTArray_RemoveFirst_CreationClub {
 void BSTArrayBase_MoveItems(char*, char*, uint32_t, uint32_t, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTArray_RemoveFirst_CreationClub(char* arg0)
+void BSTArray_RemoveFirst_CreationClub(char* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
     if (value1 == 1) {
-        char* value5 = *reinterpret_cast<char**>(arg0);
+        char* value5 = *reinterpret_cast<char**>(self);
         if (value5 != 0) {
-            *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = 0;
+            *reinterpret_cast<uint32_t*>((self + 0x10)) = 0;
             return;
         }
         return;
     }
-    char* value2 = *reinterpret_cast<char**>(arg0);
+    char* value2 = *reinterpret_cast<char**>(self);
     uint32_t value3 = value1 - 1;
-    BSTArrayBase_MoveItems((arg0 + 0x10), value2, 0, 1, value3, 0x8);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) -= 1;
+    BSTArrayBase_MoveItems((self + 0x10), value2, 0, 1, value3, 0x8);
+    *reinterpret_cast<uint32_t*>((self + 0x10)) -= 1;
 }
 }   // namespace ns_BSTArray_RemoveFirst_CreationClub
 
@@ -11585,18 +11585,18 @@ void Array::BSTArray_BSPlatform_BSLegalDocument_BSTArrayHeapAllocator_SetAllocSi
 namespace ns_Scaleform_GFx_Value_SetNull {
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_Value_SetNull(uint64_t arg1)
+void Scaleform_GFx_Value_SetNull(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!((static_cast<uint8_t>((value1 >> 6)) & 1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, arg1, value2);
-        *reinterpret_cast<uint64_t*>(arg1) = 0;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 1;
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value3, self, value2);
+        *reinterpret_cast<uint64_t*>(self) = 0;
+        *reinterpret_cast<uint32_t*>(self + 0x8) = 1;
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 1;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 1;
     return;
 }
 }   // namespace ns_Scaleform_GFx_Value_SetNull

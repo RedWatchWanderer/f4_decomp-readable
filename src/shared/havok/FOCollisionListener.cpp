@@ -187,10 +187,10 @@ unsigned __int64 BSTArray_dtor_FOCollisionListener(void*);
 void FOCollisionListener_dtor(Object* apThis)
 {
 	apThis->pVtable = FOCollisionListener_vftable;
-	unsigned __int64 r0 = FOCollisionListener_ClearDamageImpacts();
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSTArray_dtor_FOCollisionListener(&apThis->k10);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 clearDamageImpacts = FOCollisionListener_ClearDamageImpacts();
+	unsigned __int64 v0 = clearDamageImpacts;
+	unsigned __int64 k102 = BSTArray_dtor_FOCollisionListener(&apThis->k10);
+	unsigned __int64 v1 = k102;
 	BSTSingletonSDMBase_pinstanceS_FOCollisionListener = 0;
 }
 }   // namespace ns_FOCollisionListener_dtor
@@ -736,11 +736,11 @@ public:
 };
 uint64_t ActorCause_DecRefCount(uint64_t);
 
-void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t arg1)
+void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (value1 == 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         if (value2 == 0) {
             return;
         }
@@ -753,7 +753,7 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t arg1)
         return;
     }
     ActorCause_DecRefCount(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (value3 == 0) {
         return;
     }
@@ -1210,16 +1210,16 @@ namespace ns_hknpContactSolverEvent_getShapeKeyA {
 uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
-uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t arg1)
+uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x19);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
     if (!(value1 != 1)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x10);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
     const uint64_t callResult2 = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(callResult2);
@@ -1232,16 +1232,16 @@ namespace ns_hknpContactSolverEvent_getShapeKeyB {
 uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
-uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t arg1)
+uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x19);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
     if (!(value1 != 1)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x14);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
     const uint64_t callResult2 = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(callResult2 + 0x4);

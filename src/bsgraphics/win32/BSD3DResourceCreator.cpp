@@ -21,6 +21,7 @@
 #include "shared/SettingLifetime.h"
 #include "BSNonReentrantSpinLock.h"
 #include "shared/BSTAtomicValue.h"
+#include "fields/BSD3DResourceCreator.h"
 
 // @f4 0x141d48dd0
 namespace ns_BSD3DResourceCreator_dtor {
@@ -1200,8 +1201,8 @@ void* BSTLocklessQueue_PtrMultiProdCons_Next_Request(char* pool);
 // message for it and signals the event.
 int BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* arg)
 {
-    if (GetCurrentThreadId() != *(uint32_t*)(self + 0x40)) {
-        WaitForSingleObject(*(void**)(self + 0x99148), 0xffffffff);
+    if (GetCurrentThreadId() != ((fields::BSD3DResourceCreator *)self)->m_ThreadID) {
+        WaitForSingleObject(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAvailable_hSemaphore, 0xffffffff);
 
         uint32_t* message = (uint32_t*)BSTLocklessQueue_PtrMultiProdCons_Next_Request(self + 0x48300);
         message[0] = 0xb;
@@ -1210,7 +1211,7 @@ int BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* arg)
 
         BSTLocklessQueue_PtrMultiProdCons_Add_Request(self + 0x38100, message);
 
-        return SetEvent(*(void**)(self + 0x99150));
+        return SetEvent(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAdded_hEvent);
     }
 
     return BSD3DResourceCreator_ReleaseStructuredBufferRequested(self, arg);
@@ -1332,11 +1333,11 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 void BSD3DResourceCreator_AddSRVToRelease_Buffer(Object* apThis, unsigned __int64 auiArg1)
 {
 	WaitForSingleObject((void*)apThis->u99148, (unsigned int)auiArg1 | 0xffffffff);
-	Result1* r1 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->k48300);
-	r1->u0 = 0xe;
-	r1->u8 = 0;
-	r1->u18 = auiArg1;
-	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->k38100, r1);
+	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->k48300);
+	k483002->u0 = 0xe;
+	k483002->u8 = 0;
+	k483002->u18 = auiArg1;
+	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->k38100, k483002);
 	SetEvent((void*)apThis->u99150);
 }
 }   // namespace ns_BSD3DResourceCreator_AddSRVToRelease_Buffer
@@ -1470,12 +1471,12 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 void BSD3DResourceCreator_AddUAVToRelease_Texture(Object* apThis, unsigned __int64 auiArg1)
 {
 	WaitForSingleObject((void*)apThis->u99148, (unsigned int)auiArg1 | 0xffffffff);
-	Result1* r1 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->k48300);
-	r1->u0 = 0x11;
-	r1->u8 = 0;
-	r1->u18 = auiArg1;
+	Result1* k483002 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apThis->k48300);
+	k483002->u0 = 0x11;
+	k483002->u8 = 0;
+	k483002->u18 = auiArg1;
 	BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, auiArg1);
-	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->k38100, r1);
+	BSTLocklessQueue_PtrMultiProdCons_Add_Request(&apThis->k38100, k483002);
 	SetEvent((void*)apThis->u99150);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToRelease_Texture
@@ -1776,11 +1777,11 @@ unsigned BSD3DResourceCreator::ThreadProc() {
 namespace ns_BSD3DResourceCreator_GetRequest {
 uint64_t BSTLocklessQueue_PtrMultiProdCons_Next_Request(uint64_t);
 
-uint64_t BSD3DResourceCreator_GetRequest(uint64_t arg1, uint64_t arg2)
+uint64_t BSD3DResourceCreator_GetRequest(uint64_t self, uint64_t arg2)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x99148);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x99148);
     static_cast<uint32_t>(WaitForSingleObject(reinterpret_cast<void*>(value1), static_cast<DWORD>((static_cast<uint32_t>(arg2) | 0xffffffffu))));
-    return BSTLocklessQueue_PtrMultiProdCons_Next_Request(arg1 + 0x48300);
+    return BSTLocklessQueue_PtrMultiProdCons_Next_Request(self + 0x48300);
 }
 }   // namespace ns_BSD3DResourceCreator_GetRequest
 
@@ -1965,10 +1966,10 @@ void BSD3DResourceCreator::ConsumeRequestQueue(DeferredRequestQueue& apDeferredR
 namespace ns_BSD3DResourceCreator_AddRequestToQueue {
 uint64_t BSTLocklessQueue_PtrMultiProdCons_Add_Request(uint64_t);
 
-uint32_t BSD3DResourceCreator_AddRequestToQueue(uint64_t arg1)
+uint32_t BSD3DResourceCreator_AddRequestToQueue(uint64_t self)
 {
-    BSTLocklessQueue_PtrMultiProdCons_Add_Request((arg1 + 0x38100));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x99150);
+    BSTLocklessQueue_PtrMultiProdCons_Add_Request((self + 0x38100));
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x99150);
     return static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value2)));
 }
 }   // namespace ns_BSD3DResourceCreator_AddRequestToQueue

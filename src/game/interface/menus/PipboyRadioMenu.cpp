@@ -48,12 +48,12 @@ void PipboySubMenu_ctor(char*);
 extern char PipboyRadioMenu_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyRadioMenu_ctor(char* arg0)
+char* PipboyRadioMenu_ctor(char* self)
 {
-    PipboySubMenu_ctor(arg0);
-    *reinterpret_cast<char**>(arg0) = PipboyRadioMenu_vftable;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = 0x0;
-    return arg0;
+    PipboySubMenu_ctor(self);
+    *reinterpret_cast<char**>(self) = PipboyRadioMenu_vftable;
+    *reinterpret_cast<uint8_t*>((self + 0x18)) = 0x0;
+    return self;
 }
 }   // namespace ns_PipboyRadioMenu_ctor
 

@@ -43,22 +43,22 @@ extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 extern void BSNavmeshInfoMap_dtor(uint64_t);
 
-void NavMeshInfoMap_dtor(uint64_t *argument1)
+void NavMeshInfoMap_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(NavMeshInfoMap_vftable_TESForm);
-  argument1[4] = reinterpret_cast<uint64_t>(NavMeshInfoMap_vftable_BSNavmeshInfoMap);
+  *self = reinterpret_cast<uint64_t>(NavMeshInfoMap_vftable_TESForm);
+  self[4] = reinterpret_cast<uint64_t>(NavMeshInfoMap_vftable_BSNavmeshInfoMap);
   NavMeshInfoMap_Clear();
-  BSTScatterTableBase_dtor_uint64_BSNavmeshInfo((uint64_t)(argument1 + 0x1a));
-  BSTScatterTableBase_dtor_NavMeshInfo((uint64_t)(argument1 + 0x14));
-  if (argument1[0x10] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0x10));
-    *(uint32_t *)(argument1 + 0x12) = 0;
+  BSTScatterTableBase_dtor_uint64_BSNavmeshInfo((uint64_t)(self + 0x1a));
+  BSTScatterTableBase_dtor_NavMeshInfo((uint64_t)(self + 0x14));
+  if (self[0x10] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x10));
+    *(uint32_t *)(self + 0x12) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x12));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0x10));
-  PrecomputedNavmeshInfoPathMap_dtor((uint64_t)(argument1 + 6));
-  BSNavmeshInfoMap_dtor((uint64_t)(argument1 + 4));
-  TESForm_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 0x12));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x10));
+  PrecomputedNavmeshInfoPathMap_dtor((uint64_t)(self + 6));
+  BSNavmeshInfoMap_dtor((uint64_t)(self + 4));
+  TESForm_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_NavMeshInfoMap_dtor
@@ -597,11 +597,11 @@ public:
 
 extern unsigned char ClearPrecomputedPathFlag_vftable[];
 
-uint64_t NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t arg1)
+uint64_t NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 {
     uint64_t outputValue1;
     outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>((arg1 + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_NavMeshInfoMap_ClearAllPrecomputedPathFlags
@@ -3059,15 +3059,15 @@ bool BSTScatterTableBase_GetAtImpl_BSTArray_BSNavmeshInfo(HashTable *table, cons
 namespace ns_GetKeyForNavMeshInfo {
 uint64_t PathingCell_GetInteriorCell(uint64_t);
 
-uint32_t GetKeyForNavMeshInfo(uint64_t arg1)
+uint32_t GetKeyForNavMeshInfo(uint64_t apNavMeshInfo)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apNavMeshInfo + 0x50);
     const uint64_t callResult1 = PathingCell_GetInteriorCell(value1);
     if (callResult1 != 0) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x14);
         return value3;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apNavMeshInfo + 0x50);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
     return value4;
 }

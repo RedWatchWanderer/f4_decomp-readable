@@ -50,19 +50,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiFloatController_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiFloatController_CopyMembers(uint64_t self, uint64_t pDest, uint64_t kCloning)
 {
     const uint64_t callResult241 = NiTimeController_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (!(value291 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->Invoke(arg3);
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg2 + 0x50);
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->Invoke(kCloning);
+        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(pDest + 0x50);
         if (!(value501 == callResult441)) {
             if (!(callResult441 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg2 + 0x50) = callResult441;
+            *reinterpret_cast<uint64_t*>(pDest + 0x50) = callResult441;
             if (!(value501 == 0)) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
@@ -370,22 +370,22 @@ void* NiFloatController::NiFloatController_dtor()
 
 // @f4 0x141c568f0
 namespace ns_NiFloatController_GetAnim {
-uint64_t NiFloatController_GetAnim(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (!(value1 == 0)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
-        *reinterpret_cast<uint32_t*>(arg2) = value2;
+        *reinterpret_cast<uint32_t*>(uiNumKeys) = value2;
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        *reinterpret_cast<uint32_t*>(arg3) = value4;
+        *reinterpret_cast<uint32_t*>(eType) = value4;
         const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
-        *reinterpret_cast<uint8_t*>(arg4) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
         return value8;
     }
-    *reinterpret_cast<uint32_t*>(arg2) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint32_t*>(arg3) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint8_t*>(arg4) = static_cast<uint8_t>(value1);
+    *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
+    *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);
+    *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(value1);
     return value1;
 }
 }   // namespace ns_NiFloatController_GetAnim

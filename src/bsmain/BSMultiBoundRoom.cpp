@@ -270,20 +270,20 @@ void BSMultiBoundRoom_OnVisible(Object* apThis, Arg1* apArg1)
 {
 	if (apThis->u134 || apThis->u160)
 	{
-	unsigned __int64 v0 = apArg1->u150;
-	unsigned __int64 v1 = apArg1->u188;
+	unsigned __int64 u1502 = apArg1->u150;
+	unsigned __int64 u1882 = apArg1->u188;
 	unsigned __int64 v2;
 	v2 = 0;
-	if (v0)
+	if (u1502)
 	{
-	unsigned __int64 r0 = BSPortalGraphEntry_GetVisibilityFromMap(v0, apThis);
-	v2 = r0;
+	unsigned __int64 visibilityFromMap = BSPortalGraphEntry_GetVisibilityFromMap(u1502, apThis);
+	v2 = visibilityFromMap;
 	}
-	unsigned int v3 = apArg1->u158;
-	if (v2 || !((v3 - 1) & 0xfffffffd))
+	unsigned int u1582 = apArg1->u158;
+	if (v2 || !((u1582 - 1) & 0xfffffffd))
 	{
-	unsigned int v4 = apThis->u148;
-	if (((v4 - 1) & 0xfffffffd))
+	unsigned int u1482 = apThis->u148;
+	if (((u1482 - 1) & 0xfffffffd))
 	{
 	if (v2)
 	{
@@ -291,28 +291,28 @@ void BSMultiBoundRoom_OnVisible(Object* apThis, Arg1* apArg1)
 	}
 	apArg1->u188 = v2;
 	}
-	if (v3 != 3)
+	if (u1582 != 3)
 	{
-	apArg1->u158 = v4;
+	apArg1->u158 = u1482;
 	}
 	if (0 < apThis->u132)
 	{
-	unsigned int v5;
-	v5 = 0;
+	unsigned int index;
+	index = 0;
 	do
 	{
-	unsigned __int64 v6 = apThis->p128->a0[(unsigned __int64)v5];
+	unsigned __int64 v6 = apThis->p128->a0[(unsigned __int64)index];
 	if (v6)
 	{
 	NiAVObject_Cull(v6, apArg1);
 	}
-	v5 = v5 + 1;
-	} while ((v5) < apThis->u132);
+	index = index + 1;
+	} while ((index) < apThis->u132);
 	}
-	apArg1->u158 = v3;
-	if (((v3 - 1) & 0xfffffffd))
+	apArg1->u158 = u1582;
+	if (((u1582 - 1) & 0xfffffffd))
 	{
-	apArg1->u188 = v1;
+	apArg1->u188 = u1882;
 	}
 	}
 	}
@@ -333,22 +333,22 @@ BSMultiBoundRoom* BSMultiBoundRoom_GetMultiBoundRoom(BSMultiBoundRoom* self)
 namespace ns_BSMultiBoundRoom_AddOccluder {
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
-void BSMultiBoundRoom_AddOccluder(uint64_t arg1, uint64_t arg2)
+void BSMultiBoundRoom_AddOccluder(uint64_t self, uint64_t apOccluder)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t callResult331 = BSPointerAllocator_Allocate((arg1 + 0x178));
-        *reinterpret_cast<uint64_t*>(callResult331 + 0x10) = arg2;
+    if (!(apOccluder == 0)) {
+        const uint64_t callResult331 = BSPointerAllocator_Allocate((self + 0x178));
+        *reinterpret_cast<uint64_t*>(callResult331 + 0x10) = apOccluder;
         *reinterpret_cast<uint64_t*>(callResult331) = 0;
-        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
+        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x170);
         *reinterpret_cast<uint64_t*>(callResult331 + 0x8) = value491;
-        const uint64_t value601 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
+        const uint64_t value601 = *reinterpret_cast<const uint64_t*>(self + 0x170);
         if (!(value601 == 0)) {
             *reinterpret_cast<uint64_t*>(value601) = callResult331;
         } else {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x168) = callResult331;
+            *reinterpret_cast<uint64_t*>(self + 0x168) = callResult331;
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x178) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x178) + 1);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x170) = callResult331;
+        *reinterpret_cast<uint32_t*>(self + 0x178) = (*reinterpret_cast<const uint32_t*>(self + 0x178) + 1);
+        *reinterpret_cast<uint64_t*>(self + 0x170) = callResult331;
     }
 }
 }   // namespace ns_BSMultiBoundRoom_AddOccluder

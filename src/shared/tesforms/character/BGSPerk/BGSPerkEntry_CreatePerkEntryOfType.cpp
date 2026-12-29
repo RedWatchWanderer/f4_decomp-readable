@@ -21,7 +21,7 @@ class BGSPerkEntry
 public:
     BGSPerkEntry() : unk08(0) {}
 
-    virtual void CheckConditionFilters() {}
+    virtual void Unk_00() {}
     virtual void Unk_01() {}
     virtual void Unk_02() {}
     virtual void Unk_03() {}
@@ -29,7 +29,7 @@ public:
     virtual void Unk_05() {}
     virtual void Unk_06() {}
     virtual void Unk_07() {}
-    virtual void GetFunction() {}
+    virtual void Unk_08() {}
     virtual void Initialize(void* a_arg) {}
     virtual ~BGSPerkEntry() {}
 

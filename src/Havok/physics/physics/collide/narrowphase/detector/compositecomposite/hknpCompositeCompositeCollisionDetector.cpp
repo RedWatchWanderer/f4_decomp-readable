@@ -181,19 +181,19 @@ void hknpGskCollisionCache::_destructCollisionCacheImpl(const hknpSimulationThre
 namespace ns_hkBlockStreamBase_RandomAccessConsumer_consume {
 extern void hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock(void);
 
-void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t argument1,int64_t argument2,uint32_t argument3)
+void hkBlockStreamBase_RandomAccessConsumer_consume(int64_t self,int64_t block,uint32_t offset)
 {
-  if (argument2 == *(int64_t *)(argument1 + 0x18)) {
-    *(int *)(argument1 + 0x20) = *(int *)(argument1 + 0x20) + 1;
-    *(uint32_t *)(argument1 + 8) = argument3;
+  if (block == *(int64_t *)(self + 0x18)) {
+    *(int *)(self + 0x20) = *(int *)(self + 0x20) + 1;
+    *(uint32_t *)(self + 8) = offset;
     return;
   }
-  if (*(int64_t *)(argument1 + 0x18) != 0) {
+  if (*(int64_t *)(self + 0x18) != 0) {
     hkBlockStreamBase_RandomAccessConsumer_consumeCurrentBlock();
   }
-  *(int64_t *)(argument1 + 0x18) = argument2;
-  *(uint32_t *)(argument1 + 0x20) = 1;
-  *(uint32_t *)(argument1 + 8) = argument3;
+  *(int64_t *)(self + 0x18) = block;
+  *(uint32_t *)(self + 0x20) = 1;
+  *(uint32_t *)(self + 8) = offset;
   return;
 }
 }   // namespace ns_hkBlockStreamBase_RandomAccessConsumer_consume

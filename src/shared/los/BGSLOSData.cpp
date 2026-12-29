@@ -7,6 +7,7 @@
 #include <atomic>
 #include <stdint.h>
 #include <string.h>
+#include "fields/BGSLOSData.h"
 
 // @f4 0x1407fd5c0
 namespace ns_BGSLOSData_dtor {
@@ -198,12 +199,12 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSLOSData_SetLOSData(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned short auiArg3)
 {
-	unsigned __int64 v0 = apThis->u10;
+	unsigned __int64 u102 = apThis->u10;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
 	apThis->u10 = auiArg1;
 	apThis->u20 = (unsigned int)auiArg2;
 	apThis->u24 = (unsigned short)((unsigned short)auiArg3);
@@ -223,12 +224,12 @@ void __fastcall MemoryManager_Deallocate(unsigned char *a1, void *a2, int a3); /
 // Sets the quad grid offset array, deallocating the previous one.
 void __fastcall BGSLOSData_SetQuadGridOffsetArray(void *a_this, unsigned short *apOffsetArray)
 {
-    unsigned short *pQuadGridOffsetArray = *(unsigned short **)((char *)a_this + 0x18);
+    unsigned short *pQuadGridOffsetArray = *(unsigned short * *)&((fields::BGSLOSData *)a_this)->pQuadGridOffsetArray;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((char *)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pQuadGridOffsetArray, 0);
-    *(unsigned short **)((char *)a_this + 0x18) = apOffsetArray;
+    *(unsigned short * *)&((fields::BGSLOSData *)a_this)->pQuadGridOffsetArray = apOffsetArray;
 }
 }   // namespace ns_BGSLOSData_SetQuadGridOffsetArray
 

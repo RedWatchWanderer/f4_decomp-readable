@@ -101,7 +101,7 @@ void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 
-void TESDescription_GetDescriptionFormatted(__int64 a0, __int64 a1, __int64 a2, __int64 a3, __int64 a4)
+void TESDescription_GetDescriptionFormatted(__int64 self, __int64 arBuffer, __int64 apBeginAngleBracketTag, __int64 apEndAngleBracketTag, __int64 apForm)
 {
     struct { __int64 q[4]; } lframe;
     __int64 v1003;
@@ -125,16 +125,16 @@ void TESDescription_GetDescriptionFormatted(__int64 a0, __int64 a1, __int64 a2, 
     unsigned int v1072;
     __int64 v1073;
     v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_TESDataHandler));
-    v1004 = (__int64)((__int64)(a0));
+    v1004 = (__int64)((__int64)(self));
     v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(a1));
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)((__int64)(a2));
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)((__int64)(a3));
+    v1006 = (__int64)((__int64)(arBuffer));
+    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)((__int64)(apBeginAngleBracketTag));
+    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)((__int64)(apEndAngleBracketTag));
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *(int*)((char*)((__int64)&lframe) + 8) = (int)((unsigned int)(v1005));
     if ((unsigned char)*(unsigned char*)((char*)(v1003) + 4112) == (unsigned char)(v1005)) {
-        v1007 = (__int64)((__int64)(a4));
+        v1007 = (__int64)((__int64)(apForm));
         if (v1007 == (__int64)0) {
             v1008 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
             v1009 = (__int64)((__int64)TESDescription_RTTI_Type_Descriptor);

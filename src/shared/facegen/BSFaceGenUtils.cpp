@@ -195,13 +195,13 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BSFaceGenUtils_FaceGenData_Reset(uint64_t arg1)
+void BSFaceGenUtils_FaceGenData_Reset(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x234) = 0;
-    const uint64_t callResult411 = memset_2((arg1 + 0x34), 0, 0x200);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x234) = 0;
+    const uint64_t callResult411 = memset_2((self + 0x34), 0, 0x200);
     uint64_t loopValue1 = callResult411;
-    uint64_t loopValue2 = (arg1 + 8);
+    uint64_t loopValue2 = (self + 8);
     uint64_t loopValue3 = static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x4));
     for (;;) {
         const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue2);
@@ -1321,20 +1321,20 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" bool BSFaceGenUtils_PrepareHeadGeometry(void* self, void* a, void* b);
 
 
-extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* self, void* arg2, void* arg3)
+extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* self, void* apFaceNode, void* apHeadPart)
 {
     bool result = false;
-    if (arg3 != nullptr) {
-        if (BSFixedString_QLength(reinterpret_cast<uint8_t*>(arg3) + 0x38)) {
-            void** vtbl = *reinterpret_cast<void***>(arg3);
-            const char* name = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(arg3);
+    if (apHeadPart != nullptr) {
+        if (BSFixedString_QLength(reinterpret_cast<uint8_t*>(apHeadPart) + 0x38)) {
+            void** vtbl = *reinterpret_cast<void***>(apHeadPart);
+            const char* name = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(apHeadPart);
             BSFixedString str;
             BSFixedString_ctor_char(&str, name);
-            if (arg2 != nullptr) {
-                void** vtbl2 = *reinterpret_cast<void***>(arg2);
-                void* found = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[0x2e])(arg2, &str);
+            if (apFaceNode != nullptr) {
+                void** vtbl2 = *reinterpret_cast<void***>(apFaceNode);
+                void* found = reinterpret_cast<void*(*)(void*, void*)>(vtbl2[0x2e])(apFaceNode, &str);
                 if (found != nullptr) {
-                    BSFaceGenUtils_PrepareHeadGeometry(self, found, arg3);
+                    BSFaceGenUtils_PrepareHeadGeometry(self, found, apHeadPart);
                     result = true;
                 }
             }
@@ -1735,15 +1735,15 @@ struct FaceFunctor {
   bool flag2;
 };
 
-void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor(int64_t *argument1)
+void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor(int64_t *apActor)
 {
   uint64_t value1;
   FaceFunctor frame;
 
-  frame.npc = Actor_GetNPC(argument1);
+  frame.npc = Actor_GetNPC(apActor);
   frame.flag1 = false;
   frame.flag2 = false;
-  value1 = ((Callback1R)(*(uint64_t *)(*argument1 + 0x460)))((uint64_t)(argument1));
+  value1 = ((Callback1R)(*(uint64_t *)(*apActor + 0x460)))((uint64_t)(apActor));
   BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor((uint64_t)(value1), (uint64_t)(&frame));
   return;
 }
@@ -2059,16 +2059,16 @@ struct Args {
     void* unk10;
 };
 
-extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Cls* self, void* a2)
+extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Cls* self, void* apHeadPartToRemove)
 {
     void* rdi = Actor_GetNPC(self);
-    void** r8 = self->vtable;
-    void* rax = reinterpret_cast<void*(*)(void*)>(r8[0x81])(self);
+    void** vtable2 = self->vtable;
+    void* rax = reinterpret_cast<void*(*)(void*)>(vtable2[0x81])(self);
     if (rdi != nullptr && rax != nullptr) {
         Args args;
         args.unk00 = rdi;
         args.unk08 = rax;
-        args.unk10 = a2;
+        args.unk10 = apHeadPartToRemove;
         BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(rax, &args);
     }
 }
@@ -2502,14 +2502,14 @@ uint64_t NiObjectNET_RemoveExtraData(uint64_t, uint64_t);
 
 extern unsigned char bted[];
 
-void BSFaceGenUtils_RemoveHairHighlight_BSTriShape(uint64_t arg1)
+void BSFaceGenUtils_RemoveHairHighlight_BSTriShape(uint64_t apHair)
 {
-    if (!(arg1 == 0)) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
+    if (!(apHair == 0)) {
+        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apHair + 0x138);
         if (!(value141 == 0)) {
             const uint8_t value261 = *reinterpret_cast<const uint8_t*>(value141 + 0x30);
             if (!((value261 & 2) <= 0)) {
-                NiObjectNET_RemoveExtraData(arg1, reinterpret_cast<uintptr_t>(bted));
+                NiObjectNET_RemoveExtraData(apHair, reinterpret_cast<uintptr_t>(bted));
                 *reinterpret_cast<uint32_t*>(value141 + 0x2c) = 0x7fffffff;
             }
         }
@@ -3444,34 +3444,34 @@ void BSTextureDB_NameContext_dtor(__int64);
 unsigned char BSTextureDB_ExistsIn(__int64);
 unsigned char BSTextureSet_GetTextureFileID(__int64, int, __int64);
 
-int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
+int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 self, __int64 apGroup)
 {
     struct { __int64 q[38]; } lframe;
     __int64 v1008;
     __int64 v1009;
     unsigned int v1010;
     __int64 v1011;
-    __int64 v1016;
+    __int64 morphPreset;
     __int64 v1025;
     __int64 v1026;
     unsigned int v1027;
     __int64 v1028;
-    __int64 v1033;
+    __int64 tintingTemplateEntryByID;
     __int64 v1042;
     unsigned int v1043;
-    unsigned int v1048;
+    unsigned int entryType;
     __int64 v1057;
-    __int64 v1062;
+    __int64 asShaderTextureSet;
     __int64 v1071;
     __int64 v1072;
     __int64 v1086;
     __int64 v1087;
-    __int64 v1092;
+    __int64 string;
     __int64 v1101;
     __int64 v1102;
     __int64 v1116;
     __int64 v1117;
-    __int64 v1122;
+    __int64 bSResourceID;
     unsigned int v1131;
     __int64 v1132;
     __int64 v1133;
@@ -3480,7 +3480,7 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
     __int64 v1136;
     __int64 v1137;
     __int64 v1151;
-    unsigned char v1156;
+    unsigned char existsIn;
     __int64 v1166;
     unsigned int v1167;
     __int64 v1168;
@@ -3494,7 +3494,7 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
     __int64 v1176;
     unsigned int v1177;
     __int64 v1178;
-    float v1186;
+    float morphSliderValue;
     __int64 v1192;
     __int64 v1193;
     __int64 v1194;
@@ -3502,9 +3502,9 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
     __int64 v1196;
     unsigned int v1197;
     __int64 v1198;
-    unsigned char v1203;
+    unsigned char textureFileID;
     __int64 v1212;
-    unsigned char v1217;
+    unsigned char existsIn2;
     __int64 v1226;
     __int64 v1227;
     __int64 v1228;
@@ -3523,9 +3523,9 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
     __int64 v1241;
     unsigned int v1242;
     __int64 v1243;
-    unsigned char v1248;
+    unsigned char textureFileID2;
     __int64 v1257;
-    unsigned char v1262;
+    unsigned char existsIn3;
     __int64 v1271;
     __int64 v1272;
     __int64 v1273;
@@ -3540,9 +3540,9 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
     __int64 v1282;
     unsigned int v1283;
     __int64 v1284;
-    unsigned char v1289;
+    unsigned char textureFileID3;
     __int64 v1298;
-    unsigned char v1303;
+    unsigned char existsIn4;
     __int64 v1312;
     __int64 v1313;
     __int64 v1314;
@@ -3557,48 +3557,48 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
     __int64 v1323;
     __int64 v1337;
     unsigned int v1339;
-    v1008 = (__int64)((__int64)(a0));
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    v1008 = (__int64)((__int64)(self));
+    v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     v1010 = (unsigned int)((unsigned int)0);
-    v1011 = (__int64)((__int64)(a1));
-    v1016 = (__int64)TESNPC_GetMorphPreset((__int64)(v1009), (__int64)((__int64)(a1)), (int)((int)(v1010)));
-    v1025 = (__int64)(v1016);
-    if (v1016 == (__int64)0) goto LCopy;
+    v1011 = (__int64)((__int64)(apGroup));
+    morphPreset = (__int64)TESNPC_GetMorphPreset((__int64)(v1009), (__int64)((__int64)(apGroup)), (int)((int)(v1010)));
+    v1025 = (__int64)(morphPreset);
+    if (morphPreset == (__int64)0) goto LCopy;
     v1026 = (__int64)(*(__int64*)((char*)(v1008)));
     v1027 = (unsigned int)(*(unsigned short*)((char*)(v1011) + 56));
     v1028 = (__int64)(*(__int64*)((char*)(v1026) + 440));
-    v1033 = (__int64)TESRace_GetTintingTemplateEntryByID((__int64)(v1028), (int)((int)(v1027)), (__int64)(v1026));
-    v1042 = (__int64)(v1033);
-    if (v1033 == (__int64)0) goto LCopy;
-    v1043 = (unsigned int)(*(int*)((char*)(v1033) + 24));
-    v1048 = (int)BGSCharacterTint_GetEntryType((int)((int)(v1043)));
-    if (v1048 != (unsigned int)0) goto LCopy;
+    tintingTemplateEntryByID = (__int64)TESRace_GetTintingTemplateEntryByID((__int64)(v1028), (int)((int)(v1027)), (__int64)(v1026));
+    v1042 = (__int64)(tintingTemplateEntryByID);
+    if (tintingTemplateEntryByID == (__int64)0) goto LCopy;
+    v1043 = (unsigned int)(*(int*)((char*)(tintingTemplateEntryByID) + 24));
+    entryType = (int)BGSCharacterTint_GetEntryType((int)((int)(v1043)));
+    if (entryType != (unsigned int)0) goto LCopy;
     v1057 = (__int64)(*(__int64*)((char*)(v1025) + 16));
     if (v1057 == (__int64)0) goto LCopy;
-    v1062 = (__int64)BGSTextureSet_GetAsShaderTextureSet((__int64)(v1057));
-    v1071 = (__int64)(v1062);
-    if (v1062 != (__int64)0) {
+    asShaderTextureSet = (__int64)BGSTextureSet_GetAsShaderTextureSet((__int64)(v1057));
+    v1071 = (__int64)(asShaderTextureSet);
+    if (asShaderTextureSet != (__int64)0) {
         v1072 = (__int64)(*(__int64*)((char*)(v1008) + 8));
         BSFaceGenUtils_lambda_e6112ed1_operator_call((__int64)(v1072));
         v1086 = (unsigned int)((unsigned int)0);
         v1087 = (__int64)(v1042 + (__int64)32);
         *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1086);
         *(int*)((char*)((__int64)&lframe) + 8) = (int)((unsigned int)(v1086));
-        v1092 = (__int64)BSFixedString_QString((__int64)(v1087));
-        if ((unsigned char)*(unsigned char*)((char*)(v1092)) == (unsigned char)(v1086)) {
+        string = (__int64)BSFixedString_QString((__int64)(v1087));
+        if ((unsigned char)*(unsigned char*)((char*)(string)) == (unsigned char)(v1086)) {
             *(__int64*)((char*)((__int64)&lframe) + 4) = (__int64)(v1086);
             *(int*)((char*)((__int64)&lframe)) = (int)((unsigned int)(v1086));
         } else {
             v1101 = (__int64)((__int64)&lframe + (__int64)32);
-            v1102 = (__int64)(v1092);
+            v1102 = (__int64)(string);
             BSTextureDB_NameContext_ctor((__int64)(v1101), (__int64)(v1102));
             v1116 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 296));
             v1117 = (__int64)((__int64)&lframe + (__int64)16);
-            v1122 = (__int64)BSResource_ID_ctor_char_BSResourceID((__int64)(v1117), (__int64)(v1116));
-            v1131 = (unsigned int)(*(int*)((char*)(v1122) + 8));
+            bSResourceID = (__int64)BSResource_ID_ctor_char_BSResourceID((__int64)(v1117), (__int64)(v1116));
+            v1131 = (unsigned int)(*(int*)((char*)(bSResourceID) + 8));
             *(int*)((char*)((__int64)&lframe) + 8) = (int)(v1131);
-            v1132 = (unsigned int)(*(int*)((char*)(v1122) + 4));
-            v1133 = (unsigned int)(*(int*)((char*)(v1122)));
+            v1132 = (unsigned int)(*(int*)((char*)(bSResourceID) + 4));
+            v1133 = (unsigned int)(*(int*)((char*)(bSResourceID)));
             v1134 = (__int64)(v1132 << (unsigned char)32);
             v1135 = (__int64)(v1134 | v1133);
             *(int*)((char*)((__int64)&lframe)) = (int)((unsigned int)(v1135));
@@ -3608,8 +3608,8 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
             BSTextureDB_NameContext_dtor((__int64)(v1137));
         }
         v1151 = (__int64)((__int64)&lframe);
-        v1156 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1151));
-        if (v1156 != (unsigned char)0) {
+        existsIn = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1151));
+        if (existsIn != (unsigned char)0) {
             v1166 = (__int64)(*(__int64*)((char*)(v1008) + 24));
             v1167 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 8));
             *(int*)((char*)(v1166) + 8) = (int)(v1167);
@@ -3627,20 +3627,20 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
             *(int*)((char*)(v1176) + (v1174)*4) |= (int)1;
             v1177 = (unsigned int)(*(int*)((char*)(v1025) + 28));
             v1178 = (__int64)(*(__int64*)((char*)(v1008)));
-            v1186 = (float)TESNPC_GetMorphSliderValue((__int64)(v1178), (int)((int)(v1177)));
+            morphSliderValue = (float)TESNPC_GetMorphSliderValue((__int64)(v1178), (int)((int)(v1177)));
             v1192 = (__int64)(*(__int64*)((char*)(v1008) + 40));
             v1193 = (__int64)((__int64)&lframe);
             v1194 = (unsigned int)(*(int*)((char*)(v1192)));
             v1195 = (__int64)(*(__int64*)((char*)(v1008) + 48));
             v1196 = (__int64)(*(__int64*)((char*)(v1195)));
-            *(float*)((char*)(v1196) + (v1194)*4) = (float)(v1186);
+            *(float*)((char*)(v1196) + (v1194)*4) = (float)(morphSliderValue);
             v1197 = (unsigned int)((unsigned int)0);
             v1198 = (__int64)(v1071);
-            v1203 = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1198), (int)((int)(v1197)), (__int64)(v1193));
-            if (v1203 != (unsigned char)0) {
+            textureFileID = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1198), (int)((int)(v1197)), (__int64)(v1193));
+            if (textureFileID != (unsigned char)0) {
                 v1212 = (__int64)((__int64)&lframe);
-                v1217 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1212));
-                if (v1217 != (unsigned char)0) {
+                existsIn2 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1212));
+                if (existsIn2 != (unsigned char)0) {
                     v1226 = (__int64)(*(__int64*)((char*)(v1008) + 40));
                     v1227 = (unsigned int)(*(int*)((char*)(v1226)));
                     v1228 = (__int64)(*(__int64*)((char*)(v1008) + 32));
@@ -3666,11 +3666,11 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
             v1241 = (__int64)((__int64)&lframe);
             v1242 = (unsigned int)((int)1);
             v1243 = (__int64)(v1071);
-            v1248 = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1243), (int)((int)(v1242)), (__int64)(v1241));
-            if (v1248 != (unsigned char)0) {
+            textureFileID2 = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1243), (int)((int)(v1242)), (__int64)(v1241));
+            if (textureFileID2 != (unsigned char)0) {
                 v1257 = (__int64)((__int64)&lframe);
-                v1262 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1257));
-                if (v1262 != (unsigned char)0) {
+                existsIn3 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1257));
+                if (existsIn3 != (unsigned char)0) {
                     v1271 = (__int64)(*(__int64*)((char*)(v1008) + 40));
                     v1272 = (unsigned int)(*(int*)((char*)(v1271)));
                     v1273 = (__int64)(*(__int64*)((char*)(v1008) + 32));
@@ -3691,11 +3691,11 @@ int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
             v1282 = (__int64)((__int64)&lframe);
             v1283 = (unsigned int)((int)7);
             v1284 = (__int64)(v1071);
-            v1289 = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1284), (int)((int)(v1283)), (__int64)(v1282));
-            if (v1289 != (unsigned char)0) {
+            textureFileID3 = (unsigned char)BSTextureSet_GetTextureFileID((__int64)(v1284), (int)((int)(v1283)), (__int64)(v1282));
+            if (textureFileID3 != (unsigned char)0) {
                 v1298 = (__int64)((__int64)&lframe);
-                v1303 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1298));
-                if (v1303 != (unsigned char)0) {
+                existsIn4 = (unsigned char)BSTextureDB_ExistsIn((__int64)(v1298));
+                if (existsIn4 != (unsigned char)0) {
                     v1312 = (__int64)(*(__int64*)((char*)(v1008) + 40));
                     v1313 = (unsigned int)(*(int*)((char*)(v1312)));
                     v1314 = (__int64)(*(__int64*)((char*)(v1008) + 32));
@@ -3838,14 +3838,14 @@ uint32_t SkinNameVisitor::BSFaceGenUtils_lambda_801245ce_operator_call(SceneObje
 namespace ns_BSFaceGenUtils_lambda_0b47755c_operator_call {
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t, uint32_t, uint64_t);
 
-uint32_t BSFaceGenUtils_lambda_0b47755c_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSFaceGenUtils_lambda_0b47755c_operator_call(uint64_t self, uint64_t apN)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     *reinterpret_cast<uint32_t*>(value1) = static_cast<uint32_t>(static_cast<uint64_t>(value3) + 0x1);
-    BSFixedString_operator_assign(value4 + (static_cast<uint64_t>(value3) * 8), (arg2 + 16), value3, value1);
+    BSFixedString_operator_assign(value4 + (static_cast<uint64_t>(value3) * 8), (apN + 16), value3, value1);
     return 0;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_0b47755c_operator_call
@@ -3883,9 +3883,9 @@ uint64_t NiObjectNET_RemoveExtraData(uint64_t, uint64_t);
 
 extern unsigned char bted[];
 
-uint32_t BSFaceGenUtils_lambda_3c0bff4e_helper_func_cdecl(uint64_t arg1)
+uint32_t BSFaceGenUtils_lambda_3c0bff4e_helper_func_cdecl(uint64_t apGeometry)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apGeometry + 0x138);
     if (value1 == 0) {
         return 0;
     }
@@ -3893,7 +3893,7 @@ uint32_t BSFaceGenUtils_lambda_3c0bff4e_helper_func_cdecl(uint64_t arg1)
     if ((value2 & 2) <= 0) {
         return 0;
     }
-    NiObjectNET_RemoveExtraData(arg1, reinterpret_cast<uintptr_t>(bted));
+    NiObjectNET_RemoveExtraData(apGeometry, reinterpret_cast<uintptr_t>(bted));
     *reinterpret_cast<uint32_t*>(value1 + 0x2c) = 0x7fffffff;
     return 0;
 }
@@ -7935,18 +7935,18 @@ RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCel
 namespace ns_FR2MatrixVTC_float_operator_eq {
 uint64_t memcmp_2(uint64_t, uint64_t, uint64_t, uint32_t);
 
-bool FR2MatrixVTC_float_operator_eq(uint64_t arg1, uint64_t arg2)
+bool FR2MatrixVTC_float_operator_eq(uint64_t self, uint64_t m)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x18);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(m + 0x18);
     if (!(value2 != value1)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x1c);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x1c);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(m + 0x1c);
         if (!(value4 != value3)) {
             if (!(value1 == 0)) {
                 if (!(value3 == 0)) {
-                    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
-                    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
+                    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(m);
+                    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
                     const uint64_t callResult1 = memcmp_2(value6, value5, ((static_cast<uint64_t>(value3) * static_cast<uint64_t>(value1)) << 2), value1);
                     return static_cast<uint32_t>(callResult1) == 0;
                 }
@@ -8539,10 +8539,10 @@ namespace ns_NiObjectNET_GetExtraDataSize {
 uint64_t BSReadWriteLock_LockForRead(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 
-uint32_t NiObjectNET_GetExtraDataSize(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint32_t NiObjectNET_GetExtraDataSize(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     uint32_t result;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (!(value61 == 0)) {
         BSReadWriteLock_LockForRead(value61 + 0x18, arg2, arg3, arg4);
         const uint32_t value321 = *reinterpret_cast<const uint32_t*>(value61 + 0x10);

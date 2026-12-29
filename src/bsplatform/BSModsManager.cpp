@@ -5383,7 +5383,7 @@ class Memory
 {
 public:
     template <class T, class A1>
-    static __forceinline T* New(A1 a1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(a1); }
+    static __forceinline T* New(A1 arg1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(arg1); }
 };
 
 class UniquePtrFactory
@@ -9959,15 +9959,15 @@ namespace ns_std_vector_assign_Platform {
 uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t std_vector_Insert_Platform(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
 
-uint64_t std_vector_assign_Platform(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t std_vector_assign_Platform(uint64_t self, uint64_t _First, uint64_t _Last)
 {
     uint8_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(arg1, reinterpret_cast<uintptr_t>(&outputValue1), value2, value1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(self, reinterpret_cast<uintptr_t>(&outputValue1), value2, value1);
     const uint8_t value4 = outputValue1;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult2 = std_vector_Insert_Platform(arg1, value5, arg2, arg3, static_cast<uint8_t>(static_cast<uint32_t>(value4)));
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t callResult2 = std_vector_Insert_Platform(self, value5, _First, _Last, static_cast<uint8_t>(static_cast<uint32_t>(value4)));
     return callResult2;
 }
 }   // namespace ns_std_vector_assign_Platform
@@ -13044,14 +13044,14 @@ template class FixedString<char, 128, 1, 1, StdAllocator<char> >;
 namespace ns_bnet_impl_ScopedMutex_bnet_impl_SharedMutex_ctor {
 uint64_t bnet_impl_Mutex_lock(uint64_t);
 
-uint64_t bnet_impl_ScopedMutex_bnet_impl_SharedMutex_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t bnet_impl_ScopedMutex_bnet_impl_SharedMutex_ctor(uint64_t self, uint64_t mutex)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    if (arg2 == 0) {
-        return arg1;
+    *reinterpret_cast<uint64_t*>(self) = mutex;
+    if (mutex == 0) {
+        return self;
     }
-    bnet_impl_Mutex_lock(arg2 + 0x10);
-    return arg1;
+    bnet_impl_Mutex_lock(mutex + 0x10);
+    return self;
 }
 }   // namespace ns_bnet_impl_ScopedMutex_bnet_impl_SharedMutex_ctor
 

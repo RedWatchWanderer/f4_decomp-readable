@@ -448,12 +448,11 @@ bool PipboyPlayerInfoData::UpdateHPGain()
 
     const float oldGain = gainMember->value;
     if (gain == oldGain || gain != gain || oldGain != oldGain)
-        goto checkMagnitude;
+        return (gain >= 0.0f ? gain : -gain) > real_38d1b717;
 
     gainMember->value = gain;
     gainMember->OnValueChanged();
 
-checkMagnitude:
     return (gain >= 0.0f ? gain : -gain) > real_38d1b717;
 }
 }   // namespace ns_PipboyPlayerInfoData_UpdateHPGain

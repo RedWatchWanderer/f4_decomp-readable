@@ -337,11 +337,11 @@ struct Out {
     uint32_t unk08;
 };
 
-extern "C" bool BSTextureSet_GetTextureFileID(Cls* self, void* a2, Out* out)
+extern "C" bool BSTextureSet_GetTextureFileID(Cls* self, void* aiType, Out* out)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
     typedef void* (*Fn_148)(Cls*, void*);
-    void* rax = reinterpret_cast<Fn_148>(vtbl[0x148 / 8])(self, a2);
+    void* rax = reinterpret_cast<Fn_148>(vtbl[0x148 / 8])(self, aiType);
     bool bl = rax != nullptr;
     if (bl) {
         uint8_t buf[0x120];

@@ -62,15 +62,15 @@ extern uint8_t hkDebugDisplayProcess_vftable_hkDebugDisplayHandler[];
 extern uint64_t hkSingleton_hkDebugDisplay_s_instance;
 extern void hkDebugDisplay_removeDebugDisplayHandler(uint64_t, uint64_t);
 
-void hkDebugDisplayProcess_dtor(uint64_t *argument1)
+void hkDebugDisplayProcess_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(hkDebugDisplayProcess_vftable_hkReferencedObject);
-  argument1[2] = reinterpret_cast<uint64_t>(hkDebugDisplayProcess_vftable_hkProcess);
-  argument1[8] = reinterpret_cast<uint64_t>(hkDebugDisplayProcess_vftable_hkDebugDisplayHandler);
-  hkDebugDisplay_removeDebugDisplayHandler((uint64_t)(hkSingleton_hkDebugDisplay_s_instance), (uint64_t)(argument1 + 8));
-  argument1[8] = reinterpret_cast<uint64_t>(hkDebugDisplayHandler_vftable);
-  argument1[2] = reinterpret_cast<uint64_t>(hkProcess_vftable);
-  *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
+  *self = reinterpret_cast<uint64_t>(hkDebugDisplayProcess_vftable_hkReferencedObject);
+  self[2] = reinterpret_cast<uint64_t>(hkDebugDisplayProcess_vftable_hkProcess);
+  self[8] = reinterpret_cast<uint64_t>(hkDebugDisplayProcess_vftable_hkDebugDisplayHandler);
+  hkDebugDisplay_removeDebugDisplayHandler((uint64_t)(hkSingleton_hkDebugDisplay_s_instance), (uint64_t)(self + 8));
+  self[8] = reinterpret_cast<uint64_t>(hkDebugDisplayHandler_vftable);
+  self[2] = reinterpret_cast<uint64_t>(hkProcess_vftable);
+  *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   return;
 }
 }   // namespace ns_hkDebugDisplayProcess_dtor

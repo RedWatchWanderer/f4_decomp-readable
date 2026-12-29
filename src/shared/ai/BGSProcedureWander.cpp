@@ -25,6 +25,7 @@
 #include "shared/IBSTCreator.h"
 #include "Actor.h"
 #include "shared/Form.h"
+#include "fields/PathingRequestClosePoint.h"
 
 // @f4 0x140714c10
 namespace ns_BGSProcedureWander_lambda_3763db3e_ctor {
@@ -579,20 +580,20 @@ namespace ns_BGSProcedureWanderExecState_Process {
 uint64_t BGSProcedureWanderExecState_ProcessHigh(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BGSProcedureWanderExecState_ProcessLow(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BGSProcedureWanderExecState_Process(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BGSProcedureWanderExecState_Process(uint64_t self, uint64_t arContext, uint64_t abRideHorse)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x300);
     if (!(value3 == 0)) {
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x2c);
         if (!(value4 == 0)) {
             if (!((value4 - 1) > 2)) {
-                return BGSProcedureWanderExecState_ProcessLow(arg1, arg2, arg3, value1);
+                return BGSProcedureWanderExecState_ProcessLow(self, arContext, abRideHorse, value1);
             }
             return static_cast<uint64_t>((value4 - 1));
         }
-        return BGSProcedureWanderExecState_ProcessHigh(arg1, arg2, arg3, value1);
+        return BGSProcedureWanderExecState_ProcessHigh(self, arContext, abRideHorse, value1);
     }
     return value2;
 }
@@ -1186,9 +1187,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BGSProcedureWanderExecState_InitLoadGame(uint64_t arg1)
+void BGSProcedureWanderExecState_InitLoadGame(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
         const uint64_t value91 = *reinterpret_cast<const uint64_t*>(value1);
         reinterpret_cast<DispatchInterface_c*>(value1)->Invoke();
@@ -2163,7 +2164,7 @@ namespace ns_PathingRequestClosePoint_QSucceeded {
 // Returns the byte stored at offset 0x183 in the object pointed to by its argument.
 uint8_t PathingRequestClosePoint_QSucceeded(void* a)
 {
-    return *(uint8_t*)((char*)a + 0x183);
+    return *(uint8_t *)&((fields::PathingRequestClosePoint *)a)->bSucceeded;
 }
 }   // namespace ns_PathingRequestClosePoint_QSucceeded
 

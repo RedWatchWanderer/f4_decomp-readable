@@ -64,6 +64,9 @@
 #include "BaseFormComponent.h"
 #include "shared/Less.h"
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
+#include "fields/CombatAcquireObject.h"
+#include "fields/CombatBehaviorThread.h"
+#include "fields/CombatBehaviorTreeNode.h"
 
 // @f4 0x1410cc4e0
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -176,20 +179,20 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t CombatBehaviorContextAcquireObject_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorContextAcquireObject_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject();
-    CombatAcquireObject_LoadGame(arg1, arg2);
-    CombatAcquireObject_LoadGame(arg1 + 0x30, arg2);
-    const uint64_t callResult471 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg2);
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+    CombatAcquireObject_LoadGame(self, apLoadGameBuffer);
+    CombatAcquireObject_LoadGame(self + 0x30, apLoadGameBuffer);
+    const uint64_t callResult471 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     if (value521 == callResult471) {
         return callResult471;
     } else {
         if (!(callResult471 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult471)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x60) = callResult471;
+        *reinterpret_cast<uint64_t*>(self + 0x60) = callResult471;
         if (value521 == 0) {
             return callResult471;
         } else {
@@ -239,9 +242,9 @@ void CombatBehaviorFindObject::SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) co
     uint32_t v2;
     uint8_t *this_00;
     uint64_t v3;
-    int64_t v4;
+    int64_t index;
 
-    v4 = 0;
+    index = 0;
     if (self != (uint8_t *)0x0) {
         v2 = *(uint32_t *)(self + 0x10);
     }
@@ -252,7 +255,7 @@ void CombatBehaviorFindObject::SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) co
     if (v2 != 0) {
         v3 = (uint64_t)v2;
         do {
-            this_00 = (uint8_t *)(*(int64_t *)self + v4);
+            this_00 = (uint8_t *)(*(int64_t *)self + index);
             ((CombatAcquireObject *)(this_00))->SaveGame((BGSSaveGameBuffer *)((uint8_t *)a1));
             ((CombatAcquireObject *)(this_00 + 0x30))->SaveGame((BGSSaveGameBuffer *)((uint8_t *)a1));
             v1 = *(float *)(this_00 + 0x60);
@@ -260,7 +263,7 @@ void CombatBehaviorFindObject::SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) co
             if (v2 > *(uint32_t *)(a1 + 0x10)) {
                 ((BGSSaveGameBuffer *)((uint8_t *)a1))->ExpandBuffer(v2);
             }
-            v4 = v4 + 0x68;
+            index = index + 0x68;
             *(float *)((uint64_t)*(uint32_t *)(a1 + 0x14) + *(int64_t *)(a1 + 8)) = v1;
             *(uint32_t *)(a1 + 0x14) = v2;
             v3 = v3 - 1;
@@ -4158,11 +4161,11 @@ extern const void* const CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_floa
 void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
-CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float(CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float* object, const float& arg1)
+CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float(CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);
     object->vtable = CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float_vftable;
-    object->arg1 = arg1;
+    object->arg1 = arData1;
     return object;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float_ctor
@@ -4471,20 +4474,20 @@ Item* CombatAcquireObject_ctor_CombatBehaviorAcquire(Item* self, const Item* oth
 namespace ns_CombatAcquireObject_ctor_BSPointerHandle {
 uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 
-uint64_t CombatAcquireObject_ctor_BSPointerHandle(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4, uint64_t arg5, float arg6)
+uint64_t CombatAcquireObject_ctor_BSPointerHandle(uint64_t self, uint64_t ahRef, uint64_t arObject, float afRadius, uint64_t arLocation, float afAngle)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>((arg1 + 8) - 0x8) = value1;
-    BGSObjectInstance_ctor((arg1 + 8), arg3);
-    *reinterpret_cast<float*>(arg1 + 0x18) = arg4;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg5);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg5 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg5 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value9;
-    *reinterpret_cast<float*>(arg1 + 0x28) = arg6;
-    return arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
+    *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = value1;
+    BGSObjectInstance_ctor((self + 8), arObject);
+    *reinterpret_cast<float*>(self + 0x18) = afRadius;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arLocation);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arLocation + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value7;
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arLocation + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value9;
+    *reinterpret_cast<float*>(self + 0x28) = afAngle;
+    return self;
 }
 }   // namespace ns_CombatAcquireObject_ctor_BSPointerHandle
 
@@ -7198,21 +7201,21 @@ void CombatAcquireObject_Clear(uint8_t* self)
 {
     uint64_t l18[2];
     uint64_t t0;
-    int32_t r1;
+    int32_t interlockedDecrement;
     *(uint32_t*)(self) = BSUntypedPointerHandle_21_5_hNull;
     BGSObjectInstance_ctor_TESForm(((uint8_t*)l18), 0, 0);
     BGSObjectInstance_operator_assign((self + 0x8), ((uint8_t*)l18));
     t0 = *(uint64_t*)((uint8_t*)l18 + 0x8);
     if ((t0 != (uint64_t)0)) {
-        r1 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-        if ((r1 == 0)) {
+        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+        if ((interlockedDecrement == 0)) {
             ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0)))(t0, 1);
         }
     }
-    *(uint32_t*)(self + 0x18) = 0xbf800000u;
-    *(float*)(self + 0x1c) = NiPoint3_ZERO;
-    *(float*)(self + 0x20) = NiPoint3_ZERO_y;
-    *(float*)(self + 0x24) = NiPoint3_ZERO_z;
+    *(uint32_t *)&((fields::CombatAcquireObject *)self)->fRadius = 0xbf800000u;
+    ((fields::CombatAcquireObject *)self)->Location_x = NiPoint3_ZERO;
+    ((fields::CombatAcquireObject *)self)->Location_y = NiPoint3_ZERO_y;
+    ((fields::CombatAcquireObject *)self)->Location_z = NiPoint3_ZERO_z;
     ((uint32_t*)(self + 0x28))[0] = 0xff7fffffu;
 }
 }   // namespace ns_CombatAcquireObject_Clear
@@ -7361,7 +7364,7 @@ extern __declspec(thread) uint8_t CombatBehaviorController_pCurrentThread;
 void CombatBehaviorThread_Ascend(int64_t a1);
 void CombatBehaviorThread_Descend_uint(int64_t a1,uint32_t a2);
 
-void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextAcquireObject(int64_t a1,int64_t a2)
+void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextAcquireObject(int64_t self,int64_t apThread)
 {
   int64_t l1;
   int64_t *pl2;
@@ -7374,15 +7377,15 @@ void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextAcquireObject(
   if ((*(uint32_t *)(pl2 + 2) & 0x80000000) == 0) {
     pl4 = (int64_t *)(*(int64_t **)(l1 + 0x128))[3];
   }
-  c3 = (char)((**(code_t **)(a1 + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
+  c3 = (char)((**(code_t **)(self + 0x28)) ((uint64_t)*(uint32_t *)(pl4 + (uint64_t)*(uint32_t *)(l1 + 0x130) * 2 + 1) + *(*(int64_t **)(l1 + 0x128))));
   if (c3 != '\0') {
-    CombatBehaviorThread_Descend_uint(a2,0);
+    CombatBehaviorThread_Descend_uint(apThread,0);
     return;
   }
-  if (*(char *)(a1 + 0x30) != '\0') {
-    *(uint32_t *)(a2 + 0x148) = 1;
+  if (*(char *)(self + 0x30) != '\0') {
+    *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 1;
   }
-  CombatBehaviorThread_Ascend(a2);
+  CombatBehaviorThread_Ascend(apThread);
   return;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextAcquireObject
@@ -8811,18 +8814,18 @@ struct Context {
     void CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject(void* arg2);
 };
 
-void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject(void* arg2)
+void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject(void* self)
 {
     void* arg1 = this;
     uint64_t local;
     ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextAcquireObject(arg1);
-    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
+    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(self);
     if (num == 0) return;
 
     uint64_t count = num;
     do {
         BSFixedString_ctor(&local);
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(arg2, &local);
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(self, &local);
 
         uint32_t n = list->count;
         uint32_t index = 0xffffffff;
@@ -8837,16 +8840,16 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextAcquireObject
         else
             item = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
-        uint32_t oldVal = ((ShapeOwner*)arg2)->value;
+        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(self);
+        uint32_t oldVal = ((ShapeOwner*)self)->value;
         if (item) {
             void** vt = *(void***)item;
             uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, arg2, off);
+            ((void(*)(void*, void*, uintptr_t))vt[7])(item, self, off);
         }
         uint32_t total = oldVal + newVal;
-        if (((ShapeOwner*)arg2)->value < total)
-            ((ShapeOwner*)arg2)->value = total;
+        if (((ShapeOwner*)self)->value < total)
+            ((ShapeOwner*)self)->value = total;
 
         BSFixedString_dtor(&local);
     } while (--count != 0);
@@ -8972,14 +8975,14 @@ struct Cls {
     uint32_t offset120;
 };
 
-extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextAcquireObject(void* self, Cls* arg2, void* arg3)
+extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextAcquireObject(void* self, Cls* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = arg2->ptr00 + arg2->offset120;
-    CombatStaticBlackboard_SaveGame_CombatBehaviorContextAcquireObject(base, arg3);
-    CombatAcquireObject_SaveGame(base, arg3);
-    CombatAcquireObject_SaveGame(base + 0x30, arg3);
+    uint8_t* base = apThread->ptr00 + apThread->offset120;
+    CombatStaticBlackboard_SaveGame_CombatBehaviorContextAcquireObject(base, apSaveGameBuffer);
+    CombatAcquireObject_SaveGame(base, apSaveGameBuffer);
+    CombatAcquireObject_SaveGame(base + 0x30, apSaveGameBuffer);
     void* v = *reinterpret_cast<void**>(base + 0x60);
-    CombatObjectT_Save_CombatObject(arg3, v);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, v);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextAcquireObject
 
@@ -8988,13 +8991,13 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_Sav
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 uint64_t CombatAcquireObject_SaveGame(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame(uint64_t self, uint64_t apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x120);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apThread + 0x120);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apThread);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
-    CombatObjectT_Save_CombatObject(arg3, value3);
-    return CombatAcquireObject_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x10, arg3);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value3);
+    return CombatAcquireObject_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireFurniture_SaveGame
 
@@ -9210,8 +9213,8 @@ void CombatBehaviorContextAcquireObject_SetObject(Object* apThis, Arg1* apArg1)
 	apThis->u1c = apArg1->u1c;
 	apThis->u20 = apArg1->u20;
 	apThis->u24 = apArg1->u24;
-	unsigned int v0 = apArg1->u28;
-	apThis->u28 = v0;
+	unsigned int u282 = apArg1->u28;
+	apThis->u28 = u282;
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_SetObject
 
@@ -9265,8 +9268,8 @@ void CombatBehaviorContextAcquireObject_SetSecondaryObject(Object* apThis, Arg1*
 	apThis->u4c = apArg1->u1c;
 	apThis->u50 = apArg1->u20;
 	apThis->u54 = apArg1->u24;
-	unsigned int v0 = apArg1->u28;
-	apThis->u58 = v0;
+	unsigned int u282 = apArg1->u28;
+	apThis->u58 = u282;
 }
 }   // namespace ns_CombatBehaviorContextAcquireObject_SetSecondaryObject
 
@@ -9421,21 +9424,21 @@ void CombatBehaviorTreeCreateContextNode_UpdateContext_CombatBehaviorContextAcqu
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_AIProcess {
 // CombatBehaviorTreeConditionalNode_Validate_AIProcess: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_AIProcess(void* self, void* other) { return *(int*)((char*)other + 0x20) == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_AIProcess(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_AIProcess
 
 // @f4 0x1410d9520
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject(void* self, void* other) { return *(int*)((char*)other + 0x20) == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d9530
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject {
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject(void* self, void* other) { return *(int*)((char*)other + 0x20) == 1; }
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d9540

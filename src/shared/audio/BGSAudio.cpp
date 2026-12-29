@@ -1833,9 +1833,9 @@ uint64_t KeywordStringSearchTree_Insert(uint64_t);
 
 extern unsigned char SKMSearchTree[];
 
-uint32_t BGSAudio_lambda_58e8db15_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSAudio_lambda_58e8db15_operator_call(uint64_t self, uint64_t apForm)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
     if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
         return 1;
     }
@@ -2780,26 +2780,26 @@ bool FormToSoundDescriptor_BSISoundDescriptor(FormHeader* form, FormInterface** 
 namespace ns_FormToSoundDescriptor_BGSSoundDescriptorForm {
 uint64_t TESForm_InitItem();
 
-bool FormToSoundDescriptor_BGSSoundDescriptorForm(uint64_t arg1, uint64_t arg2)
+bool FormToSoundDescriptor_BGSSoundDescriptorForm(uint64_t apForm, uint64_t arpDescriptor)
 {
     bool result;
-    *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(0);
-    if (!(arg1 == 0)) {
-        const uint8_t value311 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
+    *reinterpret_cast<uint64_t*>(arpDescriptor) = static_cast<uint64_t>(0);
+    if (!(apForm == 0)) {
+        const uint8_t value311 = *reinterpret_cast<const uint8_t*>(apForm + 0x1a);
         if (!(static_cast<uint8_t>(static_cast<uint32_t>(value311)) != 0x12)) {
-            const uint32_t value391 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+            const uint32_t value391 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
             if (!((static_cast<uint8_t>((value391 >> 3)) & 1) != 0)) {
                 TESForm_InitItem();
             }
-            const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-            *reinterpret_cast<uint64_t*>(arg2) = value541;
+            const uint64_t value541 = *reinterpret_cast<const uint64_t*>(apForm + 0x68);
+            *reinterpret_cast<uint64_t*>(arpDescriptor) = value541;
         } else {
             if (!(static_cast<uint8_t>(static_cast<uint32_t>(value311)) != 0x84)) {
-                *reinterpret_cast<uint64_t*>(arg2) = arg1;
+                *reinterpret_cast<uint64_t*>(arpDescriptor) = apForm;
             }
         }
     }
-    const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arpDescriptor);
     result = value701 != static_cast<uint64_t>(0);
     return result;
 }

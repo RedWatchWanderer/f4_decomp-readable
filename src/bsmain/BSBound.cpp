@@ -53,8 +53,8 @@ void BSBound_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u20 = apThis->u20;
 	apArg1->u24 = apThis->u24;
 	apArg1->u28 = apThis->u28;
-	unsigned int v0 = apThis->u2c;
-	apArg1->u2c = v0;
+	unsigned int u2c2 = apThis->u2c;
+	apArg1->u2c = u2c2;
 }
 }   // namespace ns_BSBound_CopyMembers
 
@@ -132,11 +132,11 @@ namespace ns_BSBound_SaveBinary {
 uint64_t NiExtraData_SaveBinary();
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 
-uint64_t BSBound_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSBound_SaveBinary(uint64_t self, uint64_t arStream)
 {
     NiExtraData_SaveBinary();
-    NiPoint3_SaveBinary(arg1 + 0x18, arg2);
-    return NiPoint3_SaveBinary(arg1 + 0x24, arg2);
+    NiPoint3_SaveBinary(self + 0x18, arStream);
+    return NiPoint3_SaveBinary(self + 0x24, arStream);
 }
 }   // namespace ns_BSBound_SaveBinary
 

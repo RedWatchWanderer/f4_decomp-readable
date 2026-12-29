@@ -90,8 +90,8 @@ void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	BSMultiBoundShape_CopyMembers();
 	apArg1->V48(&apThis->k18);
-	unsigned int v0 = apThis->u24;
-	apArg1->u24 = v0;
+	unsigned int u242 = apThis->u24;
+	apArg1->u24 = u242;
 }
 }   // namespace ns_BSMultiBoundSphere_CopyMembers
 

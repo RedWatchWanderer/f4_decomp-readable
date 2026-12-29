@@ -58,12 +58,12 @@ namespace ns_hkStructureLayout_computeMemberOffsetsInplace {
 uint8_t* hkMapBase_findKey_uint64(uint8_t*, uint64_t);
 void retargetClassInplace(uint8_t*, uint8_t*, uint8_t*, uint32_t);
 
-void hkStructureLayout_computeMemberOffsetsInplace(uint8_t* self, uint8_t* a1, uint8_t* a2, uint32_t a3)
+void hkStructureLayout_computeMemberOffsetsInplace(uint8_t* self, uint8_t* klass, uint8_t* classesDone, uint32_t recurse)
 {
-    uint8_t* r0;
-    r0 = hkMapBase_findKey_uint64(a2, (uint64_t)a1);
-    if (((int32_t)r0 > (int32_t)*(uint32_t*)(a2 + 0xc))) {
-        retargetClassInplace(a1, self, a2, a3);
+    uint8_t* uint;
+    uint = hkMapBase_findKey_uint64(classesDone, (uint64_t)klass);
+    if (((int32_t)uint > (int32_t)*(uint32_t*)(classesDone + 0xc))) {
+        retargetClassInplace(klass, self, classesDone, recurse);
     }
 }
 }   // namespace ns_hkStructureLayout_computeMemberOffsetsInplace

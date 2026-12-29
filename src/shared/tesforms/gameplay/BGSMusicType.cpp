@@ -824,9 +824,9 @@ extern "C" {
     extern void* str_empty;
 }
 
-void* BGSMusicType_GetFormEditorID(void* param_rcx)
+void* BGSMusicType_GetFormEditorID(void* self)
 {
-    void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x70);
+    void* param_rcx_adj = (void*)((uint8_t*)self + 0x70);
     void* param_rax = BSFixedString_QString(param_rcx_adj);
 
     void* result = &str_empty;

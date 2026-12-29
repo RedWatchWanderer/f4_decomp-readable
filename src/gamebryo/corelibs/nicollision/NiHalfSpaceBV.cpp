@@ -37,8 +37,8 @@ Result2* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
 	Result2* v0;
 	if (r1)
 	{
-	Result2* r2 = NiHalfSpaceBV_ctor_NiPoint3(r1, NiPoint3_ZERO, NiPoint3_UNIT_Y);
-	v0 = r2;
+	Result2* niPoint = NiHalfSpaceBV_ctor_NiPoint3(r1, NiPoint3_ZERO, NiPoint3_UNIT_Y);
+	v0 = niPoint;
 	}
 	else
 	{

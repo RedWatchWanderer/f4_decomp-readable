@@ -279,16 +279,16 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* a1)
     uint64_t v2;
     uint64_t v3;
     uint64_t t0;
-    uint8_t* r1;
+    uint8_t* makeCopy;
     uint64_t t2;
     uint64_t t3;
-    int32_t r4;
+    int32_t interlockedDecrement;
     uint64_t t5;
     uint64_t t6;
-    int32_t r7;
+    int32_t interlockedDecrement2;
     uint64_t t8;
     uint64_t t9;
-    int32_t r10;
+    int32_t interlockedDecrement3;
     uint64_t t11;
     t0 = *(uint64_t*)(a1 + 0x10);
     if ((*(uint64_t*)(self + 0x10) != (uint64_t)0)) {
@@ -296,8 +296,8 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* a1)
         *(uint64_t*)(self + 0x10) = (uint64_t)0;
     }
     if ((t0 != (uint64_t)0)) {
-        r1 = BGSObjectInstanceExtra_MakeCopy((uint8_t*)t0);
-        *(uint64_t*)(self + 0x10) = (uint64_t)r1;
+        makeCopy = BGSObjectInstanceExtra_MakeCopy((uint8_t*)t0);
+        *(uint64_t*)(self + 0x10) = (uint64_t)makeCopy;
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
@@ -317,8 +317,8 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x30) = v1;
         if ((t2 != (uint64_t)0)) {
-            r4 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((r4 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
             }
         }
@@ -334,8 +334,8 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x40) = v2;
         if ((t6 != (uint64_t)0)) {
-            r7 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t6 + 0x10));
-            if ((r7 == 0)) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t6 + 0x10));
+            if ((interlockedDecrement2 == 0)) {
                 ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t6)))(t6, 1);
             }
         }
@@ -351,8 +351,8 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x48) = v3;
         if ((t8 != (uint64_t)0)) {
-            r10 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t8 + 0x8));
-            if ((r10 == 0)) {
+            interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t8 + 0x8));
+            if ((interlockedDecrement3 == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t8) + 0x8))();
             }
         }
@@ -2013,7 +2013,7 @@ typedef uint64_t (*StoredCallback1)();
 typedef uint64_t (*StoredCallback2)(uint64_t);
 extern uint8_t BSLightingShaderProperty_ms_RTTI[];
 
-int64_t * BipedAnim_GetLightingProperty(int64_t *argument1)
+int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
 
 {
 
@@ -2023,13 +2023,13 @@ int64_t * BipedAnim_GetLightingProperty(int64_t *argument1)
 
   int64_t *value3;
 
-  if (argument1 != (int64_t *)0x0) {
+  if (apObj != (int64_t *)0x0) {
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x40)))();
+    value2 = (*reinterpret_cast<const StoredCallback1*>((*apObj + 0x40)))();
 
     if (value2 != 0) {
 
-      value1 = (int64_t *)argument1[0x27];
+      value1 = (int64_t *)apObj[0x27];
 
       value3 = (int64_t *)0x0;
 
@@ -2584,16 +2584,16 @@ void ScaleSkinBones(void* a, void* b, void* c)
 namespace ns_BipedAnim_lambda_08be9c43_operator_call {
 uint64_t TESNPC_ScaleSkinBones_BSSkin(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t self, uint64_t apGeom)
 {
-    if (arg2 == 0) {
+    if (apGeom == 0) {
         return 0;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x140);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apGeom + 0x140);
     if (value1 == 0) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     TESNPC_ScaleSkinBones_BSSkin(value1, value2, 0, 0);
     return 0;
 }
@@ -2736,23 +2736,23 @@ public:
 extern uint64_t TESObjectREFR_pPlayerRefr;
 extern uint64_t pPlayer_2;
 
-uint32_t BipedAnim_lambda_bb9b499b_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BipedAnim_lambda_bb9b499b_operator_call(uint64_t self, uint64_t apObj)
 {
     uint64_t outputValue1;
-    if (!(arg2 == 0)) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult251 = reinterpret_cast<DispatchInterface_19*>(arg2)->Invoke();
+    if (!(apObj == 0)) {
+        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apObj);
+        const uint64_t callResult251 = reinterpret_cast<DispatchInterface_19*>(apObj)->Invoke();
         if (!(callResult251 == 0)) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg1);
+            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t value451 = *reinterpret_cast<const uint64_t*>(value391);
             ShadowSceneNode_RemoveLight_NiLight(value451, callResult251);
-            const uint64_t value531 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t value571 = TESObjectREFR_pPlayerRefr;
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value531);
             if (!(value641 != value571)) {
                 outputValue1 = callResult251;
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult251)->value);
-                const uint64_t value781 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+                const uint64_t value781 = *reinterpret_cast<const uint64_t*>(self + 0x10);
                 const uint64_t value821 = pPlayer_2;
                 const uint8_t value941 = *reinterpret_cast<const uint8_t*>(value781);
                 PlayerCharacter_RemovePlayerLight(value821, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value941));
@@ -3432,12 +3432,12 @@ struct Outer {
     Owner* owner;
 };
 
-int BipedAnim_lambda_e8e6ca59_operator_call(Outer* a0, Item* a1, Stack* a2)
+int BipedAnim_lambda_e8e6ca59_operator_call(Outer* self, Item* arMod, Stack* arData)
 {
-    if (!a2->b6) {
-        if (!*a0->enabled || !a1->IsFlag7()) {
-            Owner* o = a0->owner;
-            o->root->Visit(a1, a2->b4, &o->list, o->extra);
+    if (!arData->b6) {
+        if (!*self->enabled || !arMod->IsFlag7()) {
+            Owner* o = self->owner;
+            o->root->Visit(arMod, arData->b4, &o->list, o->extra);
         }
     }
     return 1;
@@ -6425,28 +6425,28 @@ TypedObject* TypedObject::NiObject_DynamicCast_BipedAnim(const TypeInfo* wanted)
 namespace ns_NiObject_DynamicCast_BipedAnim_2 {
 typedef uint64_t (*StoredCallback1)(uint64_t);
 
-int64_t * NiObject_DynamicCast_BipedAnim_2(int64_t argument1,int64_t *argument2)
+int64_t * NiObject_DynamicCast_BipedAnim_2(int64_t pkRTTI,int64_t *pkObject)
 
 {
   bool value1;
   int64_t value2;
   int64_t *value3;
 
-  if (argument2 == (int64_t *)0x0) {
+  if (pkObject == (int64_t *)0x0) {
     return (int64_t *)0x0;
   }
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x10)))((uint64_t)(argument2));
+  value2 = (*reinterpret_cast<const StoredCallback1*>((*pkObject + 0x10)))((uint64_t)(pkObject));
   do {
     if (value2 == 0) {
       value1 = false;
 finish:
       value3 = (int64_t *)0x0;
       if (value1) {
-        value3 = argument2;
+        value3 = pkObject;
       }
       return value3;
     }
-    if (value2 == argument1) {
+    if (value2 == pkRTTI) {
       value1 = true;
       goto finish;
     }
@@ -6482,9 +6482,9 @@ extern "C" {
     int32_t BSFixedString_QLength(void* param_rcx);
 }
 
-extern "C" bool BGSTextureSet_QHasMaterial(void* param_rcx)
+extern "C" bool BGSTextureSet_QHasMaterial(void* self)
 {
-    void* target = (void*)((uintptr_t)param_rcx + 0x78);
+    void* target = (void*)((uintptr_t)self + 0x78);
     int32_t result = BSFixedString_QLength(target);
 
     return (result != 0);

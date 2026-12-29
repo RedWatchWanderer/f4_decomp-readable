@@ -1135,7 +1135,7 @@ bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
         result = index;
         found = true;
         // Cache-hit path at 0x141b5d8a0+0x00c3 jumps directly to the shared return block at +0x0200.
-        goto done;
+        return found;
       }
       return false;
     }
@@ -1173,7 +1173,6 @@ bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
       }
     }
   }
-done:
   return found;
 }
 

@@ -589,7 +589,7 @@ struct Manager {
     void bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int32_t arg2, TaskArray* arr, void* arg4);
 };
 
-void Manager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int32_t arg2, TaskArray* arr, void* arg4)
+void Manager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int32_t self, TaskArray* arr, void* apTaskGraphOut)
 {
     TlsProfile* prof = (TlsProfile*)TlsGetValue(hkMonitorStream_m_instance);
     if (prof->cur < prof->end) {
@@ -599,14 +599,14 @@ void Manager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGrap
         prof->cur = cur + 1;
     }
 
-    BSTArray_SetSize_bhkCharRigidBodyManager(&this->field58, arg2 + 1);
+    BSTArray_SetSize_bhkCharRigidBodyManager(&this->field58, self + 1);
 
     for (uint32_t i = 0; i < this->count; ++i) {
         Item* item = this->items[i];
         if (item->subObj->flag != 0) {
             TlsAlloc* tlsAlloc = (TlsAlloc*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = tlsAlloc->alloc->Allocate(0x30);
-            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(item, arg4, &this->field58, this->field8);
+            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(item, apTaskGraphOut, &this->field58, this->field8);
 
             if (arr->size == (arr->capacityAndFlags & 0x3fffffff)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x10);

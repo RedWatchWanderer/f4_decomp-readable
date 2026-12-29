@@ -960,25 +960,25 @@ namespace ns_BGSGameBindings_lambda_0f6520bf_operator_call {
 extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 
-uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(uint64_t a0, uint8_t* a1)
+uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(uint64_t self, uint8_t* apForm)
 {
     uint64_t l18[2];
     uint64_t t0;
     uint64_t r1;
     uint64_t t2;
     uint32_t t3;
-    uint32_t r4;
-    if (((uint64_t)a1 != (uint64_t)0)) {
-        t0 = *(uint64_t*)(a1);
-        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x170))(a1);
+    uint32_t addUninitialized;
+    if (((uint64_t)apForm != (uint64_t)0)) {
+        t0 = *(uint64_t*)(apForm);
+        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x170))(apForm);
         if (((uint8_t)r1 != (uint8_t)0x0)) {
-            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
+            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
             t3 = *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x10);
             *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = t2;
-            r4 = BSTArrayBase_AddUninitialized((uint8_t*)(t2 + (uint64_t)0x18), ((uint8_t*)l18), t3, 8);
-            if (((*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) + ((uint64_t)r4 * (uint64_t)8)) != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) + ((uint64_t)r4 * (uint64_t)8))) = (uint64_t)a1;
+            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t2 + (uint64_t)0x18), ((uint8_t*)l18), t3, 8);
+            if (((*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)apForm;
                 return 1;
             } else {
                 return 1;
@@ -1485,20 +1485,15 @@ unsigned int TESForm_GetFormByNumericID(unsigned int);
 unsigned int GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned int auiArg3, unsigned __int64 auiArg4)
 #endif
 {
-	unsigned __int64 r0 = BSFixedString_QString(auiArg4);
-	unsigned __int64 r1 = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, r0);
-	if (r1)
+	unsigned __int64 string = BSFixedString_QString(auiArg4);
+	unsigned __int64 listFile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, string);
+	if (listFile)
 	{
-	unsigned char r2 = TESFile_IsCompiledFile(r1);
-	if ((unsigned char)r2)
+	unsigned char compiledFile = TESFile_IsCompiledFile(listFile);
+	if ((unsigned char)compiledFile)
 	{
-	TESFile_AdjustFormIDFileIndex(r1, &auiArg3);
-#ifdef __clang__
+	TESFile_AdjustFormIDFileIndex(listFile, &auiArg3);
 	return TESForm_GetFormByNumericID(auiArg3);
-#else
-	unsigned int r4 = TESForm_GetFormByNumericID(auiArg3);
-	return (unsigned int)r4;
-#endif
 	}
 	}
 	return 0;
@@ -2352,7 +2347,7 @@ bool PlayerCharacter_CanFastTravel(char*, uint32_t, void*);
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool GameScript_st_Game_IsFastTravelEnabled(char* arg0, uint32_t arg1)
+bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
 {
     struct Local20 {
         char* f0;
@@ -2360,7 +2355,7 @@ bool GameScript_st_Game_IsFastTravelEnabled(char* arg0, uint32_t arg1)
     };
     Local20 out1;
     char* value1 = pPlayer_2;
-    uint32_t value2 = arg1 | 0xffffffff;
+    uint32_t value2 = auiStackID | 0xffffffff;
     out1.f0 = 0;
     out1.f8 = 0;
     bool result3 = PlayerCharacter_CanFastTravel(value1, value2, &out1);
@@ -5681,14 +5676,14 @@ void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 // @f4 0x1413c74c0
 namespace ns_BSStorage_Read_bool {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSStorage_Read_bool(char* arg0, char* arg1)
+uint32_t BSStorage_Read_bool(char* self, char* arkValue)
 {
     uint8_t out1;
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(arg0))[4](arg0, 1, &out1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
     if (result2 == 0) {
         uint8_t value3 = out1;
-        *reinterpret_cast<uint8_t*>(arg1) = value3;
+        *reinterpret_cast<uint8_t*>(arkValue) = value3;
     }
     return result2;
 }
@@ -7271,18 +7266,18 @@ void BSFixedString_dtor(char*);
 void GameScript_DelayFunctor_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_PlayBinkFunctor_dtor(char* arg0)
+void GameScript_PlayBinkFunctor_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x28));
+    char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
-    BSFixedString_dtor((arg0 + 0x10));
-    GameScript_DelayFunctor_dtor(arg0);
+    BSFixedString_dtor((self + 0x10));
+    GameScript_DelayFunctor_dtor(self);
 }
 }   // namespace ns_GameScript_PlayBinkFunctor_dtor
 
@@ -8295,9 +8290,9 @@ struct SwapNode { Count count; void* link; };
 typedef int (*SwapCallback)(void* a, int b, void* c, void* d);
 int BSScript_TypeInfo_GetRawType(SwapNode* n);
 void BSScript_Variable_Cleanup(SwapNode* n);
-bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixedString(void* unused, SwapCallback cb, void* arg3, void* arg4, int arg5, SwapNode* head)
+bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_int_BSFixedString(void* unused, SwapCallback cb, void* p1, void* apVM, int auiStackID, SwapNode* head)
 {
-    int r = cb(arg4, arg5, nullptr, arg3);
+    int r = cb(apVM, auiStackID, nullptr, p1);
     Count tmp = {};
     tmp.value = 3;
     SwapNode scratch;
@@ -8323,24 +8318,24 @@ typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_Actor_1(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_Actor_1(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(arg2)(arg3, static_cast<uint32_t>(arg4), 0);
-    BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(reinterpret_cast<uintptr_t>(&localState1), callResult1, arg3);
-    const uint64_t value3 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg5);
-    *reinterpret_cast<uint64_t*>(arg5) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg5 + 0x8);
+    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
+    BSScript_Internal_CreateVarFromValue_Actor_BGSGameBindings(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
+    const uint64_t value12 = localState1.value1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
+    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
     localState1.value1 = value4;
-    const uint64_t value8 = localState1.value2;
+    const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arg5 + 0x8) = value8;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arg5);
+    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_Actor_1
@@ -8389,20 +8384,20 @@ void BSScript_Variable_Cleanup(SwapPair* self);
 
 typedef uint64_t (*CallFn)(void*, int32_t, int32_t, int32_t);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_TESForm_int(void* a1, CallFn a2, int32_t a3, void* a4, int32_t a5, SwapPair* a6)
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESForm_int(void* a1, CallFn apStub, int32_t p1, void* apVM, int32_t auiStackID, SwapPair* arRetValue)
 {
-    uint64_t result = a2(a4, a5, 0, a3);
+    uint64_t result = apStub(apVM, auiStackID, 0, p1);
     SwapPair local;
-    BSScript_Internal_CreateVarFromValue_TESForm_BGSGameBindings(&local, (void*)result, a4);
+    BSScript_Internal_CreateVarFromValue_TESForm_BGSGameBindings(&local, (void*)result, apVM);
 
     uint64_t t1 = local.first;
-    uint64_t t2 = a6->first;
-    a6->first = t1;
-    uint64_t t3 = a6->second;
+    uint64_t t2 = arRetValue->first;
+    arRetValue->first = t1;
+    uint64_t t3 = arRetValue->second;
     local.first = t2;
     uint64_t t4 = local.second;
     local.second = t3;
-    a6->second = t4;
+    arRetValue->second = t4;
 
     BSScript_Variable_Cleanup(&local);
     return true;
@@ -8447,24 +8442,24 @@ typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESObjectREFR_1(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESObjectREFR_1(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(arg2)(arg3, static_cast<uint32_t>(arg4), 0);
-    BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(reinterpret_cast<uintptr_t>(&localState1), callResult1, arg3);
-    const uint64_t value3 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg5);
-    *reinterpret_cast<uint64_t*>(arg5) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg5 + 0x8);
+    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
+    BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
+    const uint64_t value12 = localState1.value1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
+    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
     localState1.value1 = value4;
-    const uint64_t value8 = localState1.value2;
+    const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arg5 + 0x8) = value8;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arg5);
+    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_TESObjectREFR_1
@@ -8631,24 +8626,24 @@ typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
 
-uint8_t BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint8_t BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo(uint64_t arg1, uint64_t apStub, uint64_t apVM, uint64_t auiStackID, uint64_t arRetValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(arg2)(arg3, static_cast<uint32_t>(arg4), 0);
-    BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(reinterpret_cast<uintptr_t>(&localState1), callResult1, arg3);
-    const uint64_t value3 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg5);
-    *reinterpret_cast<uint64_t*>(arg5) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg5 + 0x8);
+    const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
+    BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
+    const uint64_t value12 = localState1.value1;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
+    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arRetValue + 0x8);
     localState1.value1 = value4;
-    const uint64_t value8 = localState1.value2;
+    const uint64_t value22 = localState1.value2;
     localState1.value2 = value6;
-    *reinterpret_cast<uint64_t*>(arg5 + 0x8) = value8;
-    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arg5);
+    *reinterpret_cast<uint64_t*>(arRetValue + 0x8) = value22;
+    BSScript_Variable_Cleanup(reinterpret_cast<uintptr_t>(&localState1), arRetValue);
     return 1;
 }
 }   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_ActorValueInfo
@@ -9930,7 +9925,7 @@ extern char* BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_GetErrorMsg(char* arg0, char* arg1)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_GetErrorMsg(char* self, char* arMessage)
 {
     uint32_t value1 = BSFixedString_QEmptyString_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -9940,13 +9935,13 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_GetErrorMsg(char* 
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     char* value6 = BSFixedString_QEmptyString_empty;
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value7 = *reinterpret_cast<char**>((self + 0x10));
     if (value7 == value6) {
-        char* value8 = *reinterpret_cast<char**>((arg0 + 0x8));
+        char* value8 = *reinterpret_cast<char**>((self + 0x8));
         char* value9 = *reinterpret_cast<char**>(value8);
-        BSFixedString_operator_assign((arg0 + 0x10), value9);
+        BSFixedString_operator_assign((self + 0x10), value9);
     }
-    BSFixedString_operator_assign(arg1, (arg0 + 0x10));
+    BSFixedString_operator_assign(arMessage, (self + 0x10));
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5d7495b6_GetErrorMsg
 

@@ -14,12 +14,12 @@ void BSSystemFile_ctor_char(char*, char*, uint32_t, uint32_t, uint8_t, uint64_t,
 extern char MemoryManagerFile_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* MemoryManagerFile_ctor(char* arg0, char* arg1)
+char* MemoryManagerFile_ctor(char* self, char* apFileName)
 {
-    *reinterpret_cast<char**>(arg0) = MemoryManagerFile_vftable;
+    *reinterpret_cast<char**>(self) = MemoryManagerFile_vftable;
     uint32_t value1 = 2 - 1;
-    BSSystemFile_ctor_char((arg0 + 0x8), arg1, value1, 2, 0x0, 0x0, 0x0);
-    return arg0;
+    BSSystemFile_ctor_char((self + 0x8), apFileName, value1, 2, 0x0, 0x0, 0x0);
+    return self;
 }
 }   // namespace ns_MemoryManagerFile_ctor
 
@@ -52,12 +52,12 @@ namespace ns_MemoryManagerFile_Read {
 uint32_t BSSystemFile_DoRead(char*, char*, char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t MemoryManagerFile_Read(char* arg0, char* arg1, char* arg2)
+uint32_t MemoryManagerFile_Read(char* self, char* apData, char* aSize)
 {
     uint32_t out1;
-    uint32_t result1 = BSSystemFile_DoRead((arg0 + 0x8), arg1, arg2, &out1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) &= 0x80000000;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) |= result1;
+    uint32_t result1 = BSSystemFile_DoRead((self + 0x8), apData, aSize, &out1);
+    *reinterpret_cast<uint32_t*>((self + 0x8)) &= 0x80000000;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) |= result1;
     uint32_t value2 = out1;
     return value2;
 }
@@ -68,12 +68,12 @@ namespace ns_MemoryManagerFile_Write {
 uint32_t BSSystemFile_DoWrite(char*, char*, char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t MemoryManagerFile_Write(char* arg0, char* arg1, char* arg2)
+uint32_t MemoryManagerFile_Write(char* self, char* apData, char* aSize)
 {
     uint32_t out1;
-    uint32_t result1 = BSSystemFile_DoWrite((arg0 + 0x8), arg1, arg2, &out1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) &= 0x80000000;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) |= result1;
+    uint32_t result1 = BSSystemFile_DoWrite((self + 0x8), apData, aSize, &out1);
+    *reinterpret_cast<uint32_t*>((self + 0x8)) &= 0x80000000;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) |= result1;
     uint32_t value2 = out1;
     return value2;
 }
@@ -84,12 +84,12 @@ namespace ns_MemoryManagerFile_Size {
 uint32_t BSSystemFile_DoGetSize(char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t MemoryManagerFile_Size(char* arg0)
+uint32_t MemoryManagerFile_Size(char* self)
 {
     uint32_t out1;
-    uint32_t result1 = BSSystemFile_DoGetSize((arg0 + 0x8), &out1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) &= 0x80000000;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) |= result1;
+    uint32_t result1 = BSSystemFile_DoGetSize((self + 0x8), &out1);
+    *reinterpret_cast<uint32_t*>((self + 0x8)) &= 0x80000000;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) |= result1;
     uint32_t value2 = out1;
     return value2;
 }

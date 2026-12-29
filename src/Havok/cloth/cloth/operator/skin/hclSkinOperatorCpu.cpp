@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "shared/hclOperator.h"
+#include "fields/hclSkinOperator.h"
 
 // @f4 0x141e36a60
 namespace ns_hclSkinOperator_ctor_hclSkinOperatorCpu {
@@ -19,30 +20,30 @@ extern uint8_t str_Skin_Operator[];
 uint8_t* hkStringPtr_ctor_char(uint8_t*, uint8_t*);
 uint8_t* hkStringPtr_operator_assign_char(uint8_t*, uint8_t*);
 
-uint64_t hclSkinOperator_ctor(uint8_t* a0)
+uint64_t hclSkinOperator_ctor(uint8_t* self)
 {
-    *(uint32_t*)(a0 + 0x8) = 0xffff0001u;
-    *(uint64_t*)(a0) = (uint64_t)hclOperator_vftable;
-    hkStringPtr_ctor_char((a0 + 0x10), 0);
-    *(uint32_t*)(a0 + 0x18) = 8;
-    *(uint64_t*)(a0) = (uint64_t)hclSkinOperator_vftable;
-    ((uint16_t*)((uint8_t*)(a0 + 0x2c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(a0 + 0x2c))[0] = (uint16_t)0x0;
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x28) = 0;
-    *(uint64_t*)(a0 + 0x30) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x38) = 0;
-    ((uint16_t*)((uint8_t*)(a0 + 0x3c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(a0 + 0x3c))[0] = (uint16_t)0x0;
-    *(uint64_t*)(a0 + 0x40) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x48) = 0;
-    *(uint32_t*)(a0 + 0x4c) = 0x80000000u;
-    *(uint64_t*)(a0 + 0x50) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x58) = 0;
-    ((uint16_t*)(a0 + 0x5c))[0] = (uint16_t)0x0; ((uint16_t*)((uint8_t*)(a0 + 0x5c) + 2))[0] = (uint16_t)0x8000;
-    *(uint64_t*)(a0 + 0x64) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x6c) = 0;
-    hkStringPtr_operator_assign_char((a0 + 0x10), str_Skin_Operator);
-    *(uint32_t*)(a0 + 0x60) = 0x1010101;
-    return (uint64_t)a0;
+    ((fields::hclSkinOperator *)self)->m_memSizeAndRefCount = 0xffff0001u;
+    *(uint64_t*)(self) = (uint64_t)hclOperator_vftable;
+    hkStringPtr_ctor_char((self + 0x10), 0);
+    ((fields::hclSkinOperator *)self)->m_type_m_storage = 8;
+    *(uint64_t*)(self) = (uint64_t)hclSkinOperator_vftable;
+    ((uint16_t*)((uint8_t*)(self + 0x2c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(self + 0x2c))[0] = (uint16_t)0x0;
+    *(uint64_t *)&((fields::hclSkinOperator *)self)->m_boneInfluences_m_data = (uint64_t)0;
+    *(uint32_t *)&((fields::hclSkinOperator *)self)->m_boneInfluences_m_size = 0;
+    *(uint64_t *)&((fields::hclSkinOperator *)self)->m_boneInfluenceStartPerVertex_m_data = (uint64_t)0;
+    *(uint32_t *)&((fields::hclSkinOperator *)self)->m_boneInfluenceStartPerVertex_m_size = 0;
+    ((uint16_t*)((uint8_t*)(self + 0x3c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(self + 0x3c))[0] = (uint16_t)0x0;
+    *(uint64_t *)&((fields::hclSkinOperator *)self)->m_boneFromSkinMeshTransforms_m_data = (uint64_t)0;
+    *(uint32_t *)&((fields::hclSkinOperator *)self)->m_boneFromSkinMeshTransforms_m_size = 0;
+    *(uint32_t *)&((fields::hclSkinOperator *)self)->m_boneFromSkinMeshTransforms_m_capacityAndFlags = 0x80000000u;
+    *(uint64_t *)&((fields::hclSkinOperator *)self)->m_usedBoneGroupIds_m_data = (uint64_t)0;
+    *(uint32_t *)&((fields::hclSkinOperator *)self)->m_usedBoneGroupIds_m_size = 0;
+    ((uint16_t*)(self + 0x5c))[0] = (uint16_t)0x0; ((uint16_t*)((uint8_t*)(self + 0x5c) + 2))[0] = (uint16_t)0x8000;
+    *(uint64_t*)(self + 0x64) = (uint64_t)0;
+    ((fields::hclSkinOperator *)self)->m_transformSetIndex = 0;
+    hkStringPtr_operator_assign_char((self + 0x10), str_Skin_Operator);
+    *(uint32_t*)(self + 0x60) = 0x1010101;
+    return (uint64_t)self;
 }
 }   // namespace ns_hclSkinOperator_ctor_hclSkinOperatorCpu
 

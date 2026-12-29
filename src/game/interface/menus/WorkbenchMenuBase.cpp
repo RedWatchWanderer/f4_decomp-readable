@@ -60,16 +60,16 @@ extern uint64_t pPlayer_2;
 void TESObjectREFR_GetHandle(uint64_t, uint64_t);
 void InventoryInterface_Handle_ctor_uint(uint64_t, uint64_t);
 
-uint32_t * WorkbenchMenuBase_InitParams_ctor(uint32_t *argument1)
+uint32_t * WorkbenchMenuBase_InitParams_ctor(uint32_t *self)
 
 {
-  *argument1 = BSUntypedPointerHandle_21_5_hNull;
-  TESObjectREFR_GetHandle((uint64_t)(pPlayer_2),(uint64_t)(argument1 + 1));
-  InventoryInterface_Handle_ctor_uint((uint64_t)(argument1 + 2),(uint64_t)(InventoryInterface_Handle_INVALID_HANDLE));
-  *(uint64_t *)(argument1 + 4) = 0;
-  argument1[6] = 0;
-  argument1[7] = 0x1000000;
-  return argument1;
+  *self = BSUntypedPointerHandle_21_5_hNull;
+  TESObjectREFR_GetHandle((uint64_t)(pPlayer_2),(uint64_t)(self + 1));
+  InventoryInterface_Handle_ctor_uint((uint64_t)(self + 2),(uint64_t)(InventoryInterface_Handle_INVALID_HANDLE));
+  *(uint64_t *)(self + 4) = 0;
+  self[6] = 0;
+  self[7] = 0x1000000;
+  return self;
 }
 }   // namespace ns_WorkbenchMenuBase_InitParams_ctor
 
@@ -1174,12 +1174,12 @@ bool WorkbenchMenuBase_GetWorkbenchHasInventory(const CookingMenu*)
 
 // @f4 0x140bec310
 namespace ns_WorkbenchMenuBase_QCurrentModChoiceData {
-uint64_t WorkbenchMenuBase_QCurrentModChoiceData(uint64_t arg1)
+uint64_t WorkbenchMenuBase_QCurrentModChoiceData(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x2e8);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x2e0);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x2e8);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2e0);
     if (!(value1 >= value2)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2d0);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x2d0);
         return ((static_cast<uint64_t>(value1) * 0x38) + value3);
     }
     return static_cast<uint64_t>(0);
@@ -1368,13 +1368,13 @@ namespace ns_WorkbenchMenuBase_lambda_7a9d09f8_operator_call {
 void BGSInventoryList_AddItem_ExtraDataList(char*, char*, uint16_t, char*, uint16_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t WorkbenchMenuBase_lambda_7a9d09f8_operator_call(char* arg0, char* arg1)
+uint32_t WorkbenchMenuBase_lambda_7a9d09f8_operator_call(char* self, char* arItemPair)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    uint16_t value2 = *reinterpret_cast<uint16_t*>((arg1 + 0x8));
-    char* value3 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    uint16_t value2 = *reinterpret_cast<uint16_t*>((arItemPair + 0x8));
+    char* value3 = *reinterpret_cast<char**>(arItemPair);
     char* value4 = *reinterpret_cast<char**>((value1 + 0x300));
-    char* value5 = *reinterpret_cast<char**>(arg0);
+    char* value5 = *reinterpret_cast<char**>(self);
     BGSInventoryList_AddItem_ExtraDataList(value5, value3, value2, value4, 0);
     return 1;
 }
@@ -2264,17 +2264,17 @@ uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_AddUninitialized_BGSPerk(char* arg0)
+uint32_t BSTArray_AddUninitialized_BGSPerk(char* self)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((arg0 + 0x10), &out1, value1, 0x10);
+    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x10);
     return result2;
 }
 }   // namespace ns_BSTArray_AddUninitialized_BGSPerk

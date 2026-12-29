@@ -187,7 +187,7 @@ uint64_t UIUtils_ArraysEqual_InventoryItemDisplayData();
 uint8_t QuickContainerStateData_operator_eq(int64_t argument1,int64_t argument2)
 
 {
-  char value1;
+  char inventoryItemDisplayData;
 
   if (((((*(int *)(argument1 + 0x88) == *(int *)(argument2 + 0x88)) &&
         (*(int *)(argument1 + 0x8c) == *(int *)(argument2 + 0x8c))) &&
@@ -204,8 +204,8 @@ uint8_t QuickContainerStateData_operator_eq(int64_t argument1,int64_t argument2)
         ((*(char *)(argument1 + 0xb5) == *(char *)(argument2 + 0xb5) &&
          (*(char *)(argument1 + 0xb6) == *(char *)(argument2 + 0xb6))))) &&
        (*(char *)(argument1 + 0xb7) == *(char *)(argument2 + 0xb7))))))) {
-    value1 = (char)(UIUtils_ArraysEqual_InventoryItemDisplayData());
-    if (value1 != '\0') {
+    inventoryItemDisplayData = (char)(UIUtils_ArraysEqual_InventoryItemDisplayData());
+    if (inventoryItemDisplayData != '\0') {
       return static_cast<uint8_t>(1);
     }
   }
@@ -1362,21 +1362,21 @@ unsigned __int64 OpenContainer(Object* apThis)
 	v2 = (unsigned __int64)apThis->pe0;
 	if (apThis->pe0->u1a == 0x1f)
 	{
-	unsigned int r0 = BGSOpenCloseForm_GetOpenState();
-	unsigned int v0 = (unsigned int)r0 - 3;
+	unsigned int openState = BGSOpenCloseForm_GetOpenState();
+	unsigned int v0 = (unsigned int)openState - 3;
 	if ((v0))
 	{
 	if ((v0 - 1))
 	{
 	return v0 - 1;
 	}
-	unsigned __int64 v1 = apThis->u100;
-	unsigned __int64 r1 = TESObjectREFR_GetHandle(apThis, &kLocal8);
-	unsigned __int64 r2 = ExtraDataList_SetOpenCloseActivateRef(v1, r1);
-	return r2;
+	unsigned __int64 u1002 = apThis->u100;
+	unsigned __int64 handle = TESObjectREFR_GetHandle(apThis, &kLocal8);
+	unsigned __int64 setOpenCloseActivateRef = ExtraDataList_SetOpenCloseActivateRef(u1002, handle);
+	return setOpenCloseActivateRef;
 	}
-	unsigned __int64 r3 = BGSOpenCloseForm_SetOpenState(apThis, 1, 0);
-	v2 = r3;
+	unsigned __int64 setOpenState = BGSOpenCloseForm_SetOpenState(apThis, 1, 0);
+	v2 = setOpenState;
 	}
 	return v2;
 }
@@ -2108,8 +2108,8 @@ unsigned char HUDQuickContainerDataModel_lambda_0bc2ddee_operator_call(Object* a
 	if (v0->u0)
 	{
 	Result1* r1 = BSTCachedCalculation_lambda_b5a70c2f_operator_call(apThis->u8);
-	unsigned int r2 = BSFixedStringCS_QLength(&r1->ka0);
-	if ((unsigned int)r2)
+	unsigned int ka02 = BSFixedStringCS_QLength(&r1->ka0);
+	if ((unsigned int)ka02)
 	{
 	return 1;
 	}
@@ -2719,9 +2719,9 @@ inline bool AddDroppedItems(Ref* a_ref)
     return added;
 }
 
-bool HUDQuickContainerDataModel_lambda_9be08046_operator_call(Owner* a0)
+bool HUDQuickContainerDataModel_lambda_9be08046_operator_call(Owner* self)
 {
-    return AddDroppedItems(BSTCachedCalculation_lambda_170b21ea_operator_call(a0->lazyRef)->ref);
+    return AddDroppedItems(BSTCachedCalculation_lambda_170b21ea_operator_call(self->lazyRef)->ref);
 }
 }   // namespace ns_HUDQuickContainerDataModel_lambda_9be08046_operator_call
 
@@ -3457,22 +3457,22 @@ extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 bool BGSInventoryInterface_IsValidHandle(uint8_t*);
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 
-uint32_t HUDQuickContainerDataModel_lambda_9bc426d7_operator_call(uint64_t a0, uint64_t a1)
+uint32_t HUDQuickContainerDataModel_lambda_9bc426d7_operator_call(uint64_t self, uint64_t arEntry)
 {
     uint64_t l18[2];
-    bool r0;
+    bool validHandle;
     uint64_t t1;
     uint32_t t2;
-    uint32_t r3;
-    r0 = BGSInventoryInterface_IsValidHandle((uint8_t*)a1);
-    if (((uint8_t)r0 != (uint8_t)0x0)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
+    uint32_t addUninitialized;
+    validHandle = BGSInventoryInterface_IsValidHandle((uint8_t*)arEntry);
+    if (((uint8_t)validHandle != (uint8_t)0x0)) {
+        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
         t2 = *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x10);
         *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         *(uint64_t*)((uint8_t*)l18 + 0x8) = t1;
-        r3 = BSTArrayBase_AddUninitialized((uint8_t*)(t1 + (uint64_t)0x18), ((uint8_t*)l18), t2, 8);
-        if (((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)r3 * (uint64_t)8)) != (uint64_t)0)) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)r3 * (uint64_t)8))) = a1;
+        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t1 + (uint64_t)0x18), ((uint8_t*)l18), t2, 8);
+        if (((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = arEntry;
             return 1;
         } else {
             return 1;
@@ -3524,13 +3524,13 @@ void BGSInventoryItem_dtor(void*);
 unsigned int HUDQuickContainerDataModel_lambda_bba0e22e_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Localm18 kLocalm18;
-	unsigned char r0 = ExtraDataList_GetIsPlayableDroppedWeapon(apArg1);
-	if ((unsigned char)r0)
+	unsigned char isPlayableDroppedWeapon = ExtraDataList_GetIsPlayableDroppedWeapon(apArg1);
+	if ((unsigned char)isPlayableDroppedWeapon)
 	{
-	unsigned int v0 = apArg1->u10;
-	if (!((unsigned char)(v0 >> 0xb) & 1))
+	unsigned int u102 = apArg1->u10;
+	if (!((unsigned char)(u102 >> 0xb) & 1))
 	{
-	if (!((unsigned char)(v0 >> 5) & 1))
+	if (!((unsigned char)(u102 >> 5) & 1))
 	{
 	BGSInventoryItem_ctor_ExtraDataList(&kLocalm18, apArg1->ue0, apArg1->u100, 1);
 	TESObjectREFR_AddTemporaryInventoryItem(apThis->u0, &kLocalm18);
@@ -3604,8 +3604,8 @@ unsigned char PlayerCharacter_CloseEnoughForPlayerToActivate(unsigned __int64, u
 
 unsigned char HUDQuickContainerDataModel_lambda_f3285d06_operator_call(Object* apThis)
 {
-	unsigned __int64 r0 = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
-	if (r0)
+	unsigned __int64 actorDoingPlayerCommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+	if (actorDoingPlayerCommand)
 	{
 	Result1* r1 = BSTCachedCalculation_lambda_511d3e05_operator_call(apThis->u0);
 	unsigned char r2 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer_2, r1->u0);
@@ -3728,12 +3728,12 @@ unsigned char TESFurniture_IsWorkbench(Type3_e0*, unsigned int);
 unsigned char HUDQuickContainerDataModel_lambda_ea1c383d_operator_call(Object* apThis)
 {
 	Result0* r0 = BSTCachedCalculation_lambda_511d3e05_operator_call(apThis->u0);
-	Type3_e0* v0 = r0->p0->pe0;
-	unsigned char r1 = TESFurniture_IsWorkbench(v0, 0);
-	unsigned __int64 v1 = r1;
+	Type3_e0* pe02 = r0->p0->pe0;
+	unsigned char workbench = TESFurniture_IsWorkbench(pe02, 0);
+	unsigned __int64 v1 = workbench;
 	if ((unsigned char)v1)
 	{
-	if (v0->u178 == 8)
+	if (pe02->u178 == 8)
 	{
 	return 1;
 	}
@@ -3748,7 +3748,7 @@ uint64_t BSTCachedCalculation_lambda_511d3e05_operator_call(uint64_t);
 uint64_t TESObjectREFR_IsFurniture(uint64_t);
 uint64_t TESFurniture_IsWorkbench(uint64_t, uint64_t);
 
-uint8_t HUDQuickContainerDataModel_lambda_d6589927_operator_call(uint64_t *argument1)
+uint8_t HUDQuickContainerDataModel_lambda_d6589927_operator_call(uint64_t *self)
 
 {
   char *destination1;
@@ -3757,7 +3757,7 @@ uint8_t HUDQuickContainerDataModel_lambda_d6589927_operator_call(uint64_t *argum
   int64_t *value4;
   char value5;
 
-  destination1 = (char *)*argument1;
+  destination1 = (char *)*self;
   if (destination1[1] == '\0') {
     value3 = (uint64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call((uint64_t)(*(uint64_t *)(destination1 + 8)));
     value5 = (char)(TESObjectREFR_IsFurniture((uint64_t)(*value3)));
@@ -3767,7 +3767,7 @@ uint8_t HUDQuickContainerDataModel_lambda_d6589927_operator_call(uint64_t *argum
     }
   }
   if (*destination1 != '\0') {
-    value4 = (int64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call((uint64_t)(*(uint64_t *)argument1[1]));
+    value4 = (int64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call((uint64_t)(*(uint64_t *)self[1]));
     value2 = *(int64_t *)(*value4 + 0xe0);
     value5 = (char)(TESFurniture_IsWorkbench((uint64_t)(value2),(uint64_t)(0)));
     if ((value5 != '\0') && (*(char *)(value2 + 0x178) == '\b')) {
@@ -8227,10 +8227,10 @@ unsigned __int64 InventoryUserUIInterface_AddEntries_lambda_c8b619b8(Object*, un
 
 void InventoryUserUIInterface_UpdateInventory_Full_lambda_c8b619b8(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 r0 = InventoryUserUIInterface_ClearEntries();
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = InventoryUserUIInterface_AddEntries_lambda_c8b619b8(apThis, auiArg1, auiArg2);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 clearEntries = InventoryUserUIInterface_ClearEntries();
+	unsigned __int64 v0 = clearEntries;
+	unsigned __int64 c8b619b = InventoryUserUIInterface_AddEntries_lambda_c8b619b8(apThis, auiArg1, auiArg2);
+	unsigned __int64 v1 = c8b619b;
 	apThis->u78 = 0;
 }
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full_lambda_c8b619b8
@@ -9521,28 +9521,28 @@ struct InterlockedWord4At8 {
 
 extern unsigned char str_empty[];
 
-uint64_t MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel(uint64_t arg1, uint64_t arg2)
+uint64_t MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel(uint64_t self, uint64_t arg2)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(str_empty), 0);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value5;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value5;
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
     if (value7 == 0) {
         const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value8;
+        *reinterpret_cast<uint32_t*>(self + 0x18) = value8;
         const uint8_t value10 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1c);
-        *reinterpret_cast<uint8_t*>(arg1 + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
-        return arg1;
+        *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value10));
+        return self;
     }
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value7)->value);
     const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value9;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value9;
     const uint8_t value11 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value11));
+    return self;
 }
 }   // namespace ns_MultiActivateManager_ButtonInfo_ctor_HUDQuickContainerDataModel
 
@@ -11752,24 +11752,24 @@ Object* InventoryItemDisplayData_operator_assign(Object* apThis, Arg1* apArg1)
 namespace ns_BSTCachedCalculation_lambda_0aa34b34_operator_call {
 uint64_t BSTCachedCalculation_lambda_511d3e05_operator_call(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSTCachedCalculation_lambda_0aa34b34_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSTCachedCalculation_lambda_0aa34b34_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x4);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
     if (!(value1 != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t callResult1 = BSTCachedCalculation_lambda_511d3e05_operator_call(value2, arg2, arg3, arg4);
-        const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x4);
+        const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x4);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(callResult1);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0xe0);
         const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6 + 0x1a);
-        *reinterpret_cast<uint32_t*>(arg1) = static_cast<uint32_t>(value7);
+        *reinterpret_cast<uint32_t*>(self) = static_cast<uint32_t>(value7);
         if (!(value4 != 0)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x4) = 1;
-            return arg1;
+            *reinterpret_cast<uint8_t*>(self + 0x4) = 1;
+            return self;
         }
-        return arg1;
+        return self;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_0aa34b34_operator_call
 
@@ -12116,20 +12116,20 @@ uint64_t UI_GetMenuOpen_BSFixedString(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(uint64_t arg1)
+uint64_t BSTCachedCalculation_lambda_1f69866f_operator_call(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
+    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (!(value61 != 0)) {
         const uint64_t value201 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint64_t callResult271 = InterfaceStrings_QSitWaitMenu();
         const uint64_t callResult381 = UI_GetMenuOpen_BSFixedString(value201, callResult271);
-        const uint8_t value431 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
-        *reinterpret_cast<uint8_t*>(arg1) = static_cast<uint8_t>(callResult381);
+        const uint8_t value431 = *reinterpret_cast<const uint8_t*>(self + 0x1);
+        *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult381);
         if (!(value431 != 0)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x1) = 1;
+            *reinterpret_cast<uint8_t*>(self + 0x1) = 1;
         }
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_1f69866f_operator_call
 
@@ -13621,18 +13621,18 @@ Object* BSTCachedCalculation_lambda_db61711d_operator_call(Object* apThis)
 	Local8 kLocal8;
 	if (!apThis->u8)
 	{
-	Type1_10* v0 = apThis->p10;
-	if (!v0->u4)
+	Type1_10* p102 = apThis->p10;
+	if (!p102->u4)
 	{
-	Result0* r0 = BSTCachedCalculation_lambda_170b21ea_operator_call(v0->u10);
-	unsigned int r1 = HUDQuickContainerDataModel_CalculateMode(v0->u8, r0->u0);
-	v0->u0 = (unsigned int)r1;
-	if (!v0->u4)
+	Result0* u102 = BSTCachedCalculation_lambda_170b21ea_operator_call(p102->u10);
+	unsigned int r1 = HUDQuickContainerDataModel_CalculateMode(p102->u8, u102->u0);
+	p102->u0 = (unsigned int)r1;
+	if (!p102->u4)
 	{
-	v0->u4 = 1;
+	p102->u4 = 1;
 	}
 	}
-	unsigned __int64 r2 = GetAButtonText(v0->u0);
+	unsigned __int64 r2 = GetAButtonText(p102->u0);
 	BSFixedStringCS_ctor_2(&kLocal8, r2);
 	if (apThis->u8)
 	{
@@ -15628,7 +15628,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_Add(void* pThis, void* a2) {
+uint32_t __fastcall BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_Add(void* pThis, void* amValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
     functor.m_o8 = pThis;
@@ -15640,7 +15640,7 @@ uint32_t __fastcall BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator
         : *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pThis) + 8);
     uint8_t* elem = base + static_cast<uint64_t>(idx) * 0x18;
     if (elem) {
-        InventoryItemDisplayData_ctor_InventoryUserUIInterface_2(elem, a2);
+        InventoryItemDisplayData_ctor_InventoryUserUIInterface_2(elem, amValue);
     }
     return idx;
 }

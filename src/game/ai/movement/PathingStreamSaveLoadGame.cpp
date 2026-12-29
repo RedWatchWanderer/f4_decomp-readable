@@ -282,11 +282,11 @@ bool PathingStreamLoadGame_DoReadNumericID_PathingStreamSaveLoadGame(PathingStre
 namespace ns_PathingStreamLoadGame_DoReadNumericID_bool {
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t);
 
-uint8_t PathingStreamLoadGame_DoReadNumericID_bool(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint8_t PathingStreamLoadGame_DoReadNumericID_bool(uint64_t self, uint64_t arRetID, uint64_t arbSavedNonNull)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t callResult1 = BGSLoadGameBuffer_LoadFormID(value1);
-    *reinterpret_cast<uint8_t*>(arg3) = static_cast<uint8_t>(callResult1);
+    *reinterpret_cast<uint8_t*>(arbSavedNonNull) = static_cast<uint8_t>(callResult1);
     return 1;
 }
 }   // namespace ns_PathingStreamLoadGame_DoReadNumericID_bool
@@ -769,10 +769,10 @@ namespace ns_PathingStreamSaveGame_DoWriteNumericID {
 void BGSSaveGameBuffer_SaveFormID(char*, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint8_t PathingStreamSaveGame_DoWriteNumericID(char* p0, void* p1)
+uint8_t PathingStreamSaveGame_DoWriteNumericID(char* self, void* arRetID)
 {
-    char* v1 = *reinterpret_cast<char**>((p0 + 0x8));
-    BGSSaveGameBuffer_SaveFormID(v1, p1, 0);
+    char* v1 = *reinterpret_cast<char**>((self + 0x8));
+    BGSSaveGameBuffer_SaveFormID(v1, arRetID, 0);
     return 1;
 }
 }   // namespace ns_PathingStreamSaveGame_DoWriteNumericID
@@ -782,10 +782,10 @@ namespace ns_PathingStreamSaveGame_DoWrite_BSFixedString {
 uint64_t BSFixedString_QString(uint64_t);
 uint64_t BGSSaveGameBuffer_SaveString(uint64_t, uint64_t, uint32_t);
 
-uint8_t PathingStreamSaveGame_DoWrite_BSFixedString(uint64_t arg1, uint64_t arg2)
+uint8_t PathingStreamSaveGame_DoWrite_BSFixedString(uint64_t self, uint64_t arText)
 {
-    const uint64_t callResult1 = BSFixedString_QString(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t callResult1 = BSFixedString_QString(arText);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     BGSSaveGameBuffer_SaveString(value2, callResult1, 0);
     return 1;
 }
@@ -1187,18 +1187,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t self, uint64_t arFirst, uint64_t arSecond)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arFirst);
+    *reinterpret_cast<uint64_t*>(self) = value1;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arSecond);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arSecond);
     if (value5 == 0) {
-        return arg1;
+        return self;
     }
     reinterpret_cast<DispatchInterface_21*>(value5)->Invoke();
-    return arg1;
+    return self;
 }
 }   // namespace ns_BSTTuple_ctor_IMovementPlayIdleResult
 

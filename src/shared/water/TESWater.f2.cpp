@@ -226,7 +226,7 @@ struct vc1 {
 
 void BSVisit_TraverseScenegraphGeometries_DoFadeWaterRipples(__int64, __int64);
 
-void TESWaterSystem_ToggleWaterRipples(__int64 a0, unsigned char a1, float a2)
+void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, float afFadeAmount)
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1009;
@@ -260,24 +260,24 @@ void TESWaterSystem_ToggleWaterRipples(__int64 a0, unsigned char a1, float a2)
     __int64 t21;
     int t23;
     v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (unsigned int)((unsigned char)(a1));
+    v1010 = (unsigned int)((unsigned char)(abEnable));
     v1011 = (unsigned int)((unsigned int)(v1009));
-    v1012 = (float)((float)(a2));
-    v1013 = (__int64)((__int64)(a0));
+    v1012 = (float)((float)(afFadeAmount));
+    v1013 = (__int64)((__int64)(self));
     v1014 = (float)((float)0);
     v_lh1 = (float)0;
-    if ((unsigned char)(a1) != (unsigned char)0) {
+    if ((unsigned char)(abEnable) != (unsigned char)0) {
         if (!(v1012 <= v1014)) {
-            *(unsigned char*)((char*)((__int64)(a0)) + 191) = (unsigned char)((unsigned char)1);
+            *(unsigned char*)((char*)((__int64)(self)) + 191) = (unsigned char)((unsigned char)1);
             goto LocalL;
         }
     }
-    if ((unsigned char)*(unsigned char*)((char*)((__int64)(a0)) + 191) == (unsigned char)(v1011)) goto LCopy;
-    *(unsigned char*)((char*)((__int64)(a0)) + 191) = (unsigned char)((unsigned char)(v1011));
+    if ((unsigned char)*(unsigned char*)((char*)((__int64)(self)) + 191) == (unsigned char)(v1011)) goto LCopy;
+    *(unsigned char*)((char*)((__int64)(self)) + 191) = (unsigned char)((unsigned char)(v1011));
     v1012 = (float)(v1014);
     LocalL:;
     v1015 = (unsigned int)((unsigned int)(v1009));
-    if ((unsigned int)*(int*)((char*)((__int64)(a0)) + 40) > v1011) {
+    if ((unsigned int)*(int*)((char*)((__int64)(self)) + 40) > v1011) {
         do {
             v1016 = (__int64)(*(__int64*)((char*)(v1013) + 24));
             v1017 = (unsigned int)(v1015);

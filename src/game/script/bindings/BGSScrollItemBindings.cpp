@@ -91,29 +91,29 @@ unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 
 unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __int64 auiArg1)
 {
-	Type1_10* v0 = apThis->p10;
-	unsigned int v1;
-	v1 = 0;
-	if (v0)
+	Type1_10* p102 = apThis->p10;
+	unsigned int u142;
+	u142 = 0;
+	if (p102)
 	{
-	v1 = v0->u14;
+	u142 = p102->u14;
 	}
-	unsigned char r0 = GameScript_WriteFormIDToSave(auiArg1, v1);
+	unsigned char writeFormIDToSave = GameScript_WriteFormIDToSave(auiArg1, u142);
 	unsigned __int64 v3;
-	v3 = r0;
-	if ((unsigned char)r0)
+	v3 = writeFormIDToSave;
+	if ((unsigned char)writeFormIDToSave)
 	{
-	unsigned char r1 = GameScript_SaveObjectReferenceHandle(auiArg1, &apThis->k18);
+	unsigned char k182 = GameScript_SaveObjectReferenceHandle(auiArg1, &apThis->k18);
 	unsigned __int64 v2;
-	v2 = r1;
-	if ((unsigned char)r1)
+	v2 = k182;
+	if ((unsigned char)k182)
 	{
-	unsigned char r2 = GameScript_SaveObjectReferenceHandle(auiArg1, &apThis->k1c);
-	if ((unsigned char)r2)
+	unsigned char k1c2 = GameScript_SaveObjectReferenceHandle(auiArg1, &apThis->k1c);
+	if ((unsigned char)k1c2)
 	{
 	return 1;
 	}
-	v2 = r2;
+	v2 = k1c2;
 	}
 	v3 = v2;
 	}

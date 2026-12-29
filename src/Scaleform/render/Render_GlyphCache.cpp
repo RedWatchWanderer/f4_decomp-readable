@@ -1819,8 +1819,8 @@ void Scaleform_RefCountNTSImplCore_dtor(Object*);
 
 void Scaleform_Render_GlyphRaster_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u10;
-	Scaleform_Memory_pGlobalHeap->V12(v0);
+	unsigned __int64 u102 = apThis->u10;
+	Scaleform_Memory_pGlobalHeap->V12(u102);
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 }
 }   // namespace ns_Scaleform_Render_GlyphRaster_dtor
@@ -1874,8 +1874,8 @@ void Scaleform_RefCountImplCore_dtor(Object*);
 
 void Scaleform_Render_GlyphShape_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u60;
-	Scaleform_Memory_pGlobalHeap->V12(v0);
+	unsigned __int64 u602 = apThis->u60;
+	Scaleform_Memory_pGlobalHeap->V12(u602);
 	Scaleform_ArrayDataBase_dtor_Render_StrokeStyleType(&apThis->k48);
 	Scaleform_ArrayDataBase_dtor_Render_FillStyleType(&apThis->k30);
 	Scaleform_RefCountImplCore_dtor(apThis);
@@ -1995,15 +1995,15 @@ void Scaleform_Render_VectorGlyphShape_dtor(Object* apThis)
 {
 	apThis->p0 = Scaleform_Render_VectorGlyphShape_vftable_RefCountBase;
 	apThis->p10 = Scaleform_Render_VectorGlyphShape_vftable_MeshProvider;
-	unsigned __int64 v0 = apThis->u50;
-	if (v0)
+	unsigned __int64 u502 = apThis->u50;
+	if (u502)
 	{
-	Scaleform_RefCountNTSImpl_Release(v0);
+	Scaleform_RefCountNTSImpl_Release(u502);
 	}
-	unsigned __int64 v1 = apThis->u48;
-	if (v1)
+	unsigned __int64 u482 = apThis->u48;
+	if (u482)
 	{
-	Scaleform_RefCountImpl_Release(v1);
+	Scaleform_RefCountImpl_Release(u482);
 	}
 	apThis->p0 = Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase;
 	apThis->p10 = Scaleform_Render_MeshProvider_KeySupport_vftable;
@@ -2854,28 +2854,28 @@ struct Cls {
     uint32_t unk10;
 };
 
-extern "C" bool Scaleform_Render_TextureUpdatePacker_Allocate(Cls* self, uint32_t a2, uint32_t a3, uint32_t* a4, uint32_t* a5)
+extern "C" bool Scaleform_Render_TextureUpdatePacker_Allocate(Cls* self, uint32_t w, uint32_t h, uint32_t* x, uint32_t* y)
 {
     uint32_t ecx = self->unk08;
-    if (ecx + a2 <= self->unk00) {
-        uint32_t r10d = self->unk0c + a3;
+    if (ecx + w <= self->unk00) {
+        uint32_t r10d = self->unk0c + h;
         if (r10d <= self->unk04) {
-            *a4 = ecx;
-            *a5 = self->unk0c;
-            self->unk08 += a2;
-            if (a3 > self->unk10) {
-                self->unk10 = a3;
+            *x = ecx;
+            *y = self->unk0c;
+            self->unk08 += w;
+            if (h > self->unk10) {
+                self->unk10 = h;
             }
             return true;
         }
     }
     self->unk0c += self->unk10;
     uint32_t eax = self->unk0c;
-    if (eax + a3 <= self->unk04) {
-        *a4 = 0;
-        *a5 = self->unk0c;
-        self->unk08 = a2;
-        self->unk10 = a3;
+    if (eax + h <= self->unk04) {
+        *x = 0;
+        *y = self->unk0c;
+        self->unk08 = w;
+        self->unk10 = h;
         return true;
     }
     return false;
@@ -3781,19 +3781,19 @@ void Scaleform_Render_GlyphCache_EvictText(void*, void* value)
 
 // @f4 0x142434ad0
 namespace ns_Scaleform_Render_GlyphScanlineFilter_Filter {
-uint32_t Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t Scaleform_Render_GlyphScanlineFilter_Filter(uint64_t self, uint64_t src, uint64_t dst)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1) + 0x200);
-    *reinterpret_cast<uint8_t*>(arg3) = (*reinterpret_cast<const uint8_t*>(arg3) + static_cast<uint8_t>(static_cast<uint32_t>(value2)));
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1) + 0x100);
-    *reinterpret_cast<uint8_t*>(arg3 + 0x1) = (*reinterpret_cast<const uint8_t*>(arg3 + 0x1) + static_cast<uint8_t>(static_cast<uint32_t>(value4)));
-    const uint8_t value6 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1));
-    *reinterpret_cast<uint8_t*>(arg3 + 0x2) = (*reinterpret_cast<const uint8_t*>(arg3 + 0x2) + static_cast<uint8_t>(static_cast<uint32_t>(value6)));
-    const uint8_t value8 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1) + 0x100);
-    *reinterpret_cast<uint8_t*>(arg3 + 0x3) = (*reinterpret_cast<const uint8_t*>(arg3 + 0x3) + static_cast<uint8_t>(static_cast<uint32_t>(value8)));
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + arg1) + 0x200);
-    *reinterpret_cast<uint8_t*>(arg3 + 0x4) = (*reinterpret_cast<const uint8_t*>(arg3 + 0x4) + static_cast<uint8_t>(static_cast<uint32_t>(value10)));
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(src + 0x2);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + self) + 0x200);
+    *reinterpret_cast<uint8_t*>(dst) = (*reinterpret_cast<const uint8_t*>(dst) + static_cast<uint8_t>(static_cast<uint32_t>(value2)));
+    const uint8_t value4 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + self) + 0x100);
+    *reinterpret_cast<uint8_t*>(dst + 0x1) = (*reinterpret_cast<const uint8_t*>(dst + 0x1) + static_cast<uint8_t>(static_cast<uint32_t>(value4)));
+    const uint8_t value6 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + self));
+    *reinterpret_cast<uint8_t*>(dst + 0x2) = (*reinterpret_cast<const uint8_t*>(dst + 0x2) + static_cast<uint8_t>(static_cast<uint32_t>(value6)));
+    const uint8_t value8 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + self) + 0x100);
+    *reinterpret_cast<uint8_t*>(dst + 0x3) = (*reinterpret_cast<const uint8_t*>(dst + 0x3) + static_cast<uint8_t>(static_cast<uint32_t>(value8)));
+    const uint8_t value10 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + self) + 0x200);
+    *reinterpret_cast<uint8_t*>(dst + 0x4) = (*reinterpret_cast<const uint8_t*>(dst + 0x4) + static_cast<uint8_t>(static_cast<uint32_t>(value10)));
     return static_cast<uint32_t>(value10);
 }
 }   // namespace ns_Scaleform_Render_GlyphScanlineFilter_Filter
@@ -3827,13 +3827,13 @@ void Scaleform_Render_TextMeshProvider_AddNotifier(unsigned __int64, unsigned __
 
 unsigned __int64 Scaleform_Render_GlyphCache_FindGlyph(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 r0 = Scaleform_Render_GlyphQueue_FindGlyph(&apThis->k1098, auiArg2);
-	if (r0)
+	unsigned __int64 glyph = Scaleform_Render_GlyphQueue_FindGlyph(&apThis->k1098, auiArg2);
+	if (glyph)
 	{
-	unsigned __int64 r1 = Scaleform_Render_GlyphQueue_CreateNotifier(&apThis->k1098, r0, auiArg1);
-	Scaleform_Render_TextMeshProvider_AddNotifier(auiArg1, r1);
+	unsigned __int64 createNotifier = Scaleform_Render_GlyphQueue_CreateNotifier(&apThis->k1098, glyph, auiArg1);
+	Scaleform_Render_TextMeshProvider_AddNotifier(auiArg1, createNotifier);
 	}
-	return r0;
+	return glyph;
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_FindGlyph
 
@@ -4866,15 +4866,15 @@ public:
 };
 uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
-uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t self, uint64_t ren, uint64_t fillMan)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = arg3;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface1424352d0_17*>(arg2)->Invoke();
+    *reinterpret_cast<uint64_t*>(self + 0x60) = ren;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = fillMan;
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface1424352d0_17*>(ren)->Invoke();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
     }
-    return Scaleform_Render_GlyphCache_initialize(arg1);
+    return Scaleform_Render_GlyphCache_initialize(self);
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_Initialize
 
@@ -5032,9 +5032,9 @@ extern "C" {
     int32_t Scaleform_Render_TextMeshProvider_GetMeshUseStatus(void* param_rcx);
 }
 
-bool Scaleform_Render_TextMeshProvider_IsInUse(void* param_rcx)
+bool Scaleform_Render_TextMeshProvider_IsInUse(void* self)
 {
-    int32_t result = Scaleform_Render_TextMeshProvider_GetMeshUseStatus(param_rcx);
+    int32_t result = Scaleform_Render_TextMeshProvider_GetMeshUseStatus(self);
 
     return (result >= 4);
 }
@@ -7587,37 +7587,37 @@ public:
 };
 uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
-uint8_t Scaleform_Render_GlyphCache_SetParams(uint64_t arg1, uint64_t arg2)
+uint8_t Scaleform_Render_GlyphCache_SetParams(uint64_t self, uint64_t params)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x14) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x34) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0x34);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = value27;
-    const uint64_t value29 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(params);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(params + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0xc) = value3;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(params + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(params + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x14) = value7;
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(params + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value9;
+    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(params + 0x14);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value11;
+    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(params + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value13;
+    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(params + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value15;
+    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(params + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = value17;
+    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(params + 0x24);
+    *reinterpret_cast<uint32_t*>(self + 0x2c) = value19;
+    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(params + 0x28);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = value21;
+    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(params + 0x2c);
+    *reinterpret_cast<uint32_t*>(self + 0x34) = value23;
+    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(params + 0x30);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = value25;
+    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(params + 0x34);
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = value27;
+    const uint64_t value29 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (value29 == 0) {
         return 1;
     }
@@ -7625,7 +7625,7 @@ uint8_t Scaleform_Render_GlyphCache_SetParams(uint64_t arg1, uint64_t arg2)
     if (static_cast<uint8_t>(callResult1) == 0) {
         return 1;
     }
-    Scaleform_Render_GlyphCache_initialize(arg1 - 0x18);
+    Scaleform_Render_GlyphCache_initialize(self - 0x18);
     return 1;
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_SetParams
@@ -8735,13 +8735,13 @@ void Scaleform_Render_TextMeshProvider_AddNotifier(unsigned __int64, unsigned __
 
 unsigned __int64 Scaleform_Render_GlyphCache_allocateGlyph(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
-	unsigned __int64 r0 = Scaleform_Render_GlyphQueue_AllocateGlyph(&apThis->k1098, auiArg2, (unsigned int)auiArg3, (unsigned int)auiArg4);
-	if (r0)
+	unsigned __int64 allocateGlyph = Scaleform_Render_GlyphQueue_AllocateGlyph(&apThis->k1098, auiArg2, (unsigned int)auiArg3, (unsigned int)auiArg4);
+	if (allocateGlyph)
 	{
-	unsigned __int64 r1 = Scaleform_Render_GlyphQueue_CreateNotifier(&apThis->k1098, r0, auiArg1);
-	Scaleform_Render_TextMeshProvider_AddNotifier(auiArg1, r1);
+	unsigned __int64 createNotifier = Scaleform_Render_GlyphQueue_CreateNotifier(&apThis->k1098, allocateGlyph, auiArg1);
+	Scaleform_Render_TextMeshProvider_AddNotifier(auiArg1, createNotifier);
 	}
-	return r0;
+	return allocateGlyph;
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_allocateGlyph
 
@@ -8826,14 +8826,14 @@ uint64_t Scaleform_Render_GlyphCache_LogWarning(uint64_t, uint64_t);
 
 extern unsigned char str_Warning_Increase_raster_glyph_cache_capa[];
 
-void Scaleform_Render_GlyphCache_cacheFullWarning(uint64_t arg1)
+void Scaleform_Render_GlyphCache_cacheFullWarning(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1c94);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1c94);
     if (value1 == 0) {
         return;
     }
-    Scaleform_Render_GlyphCache_LogWarning(arg1, reinterpret_cast<uintptr_t>(str_Warning_Increase_raster_glyph_cache_capa));
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1c94) = 0;
+    Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>(str_Warning_Increase_raster_glyph_cache_capa));
+    *reinterpret_cast<uint8_t*>(self + 0x1c94) = 0;
     return;
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_cacheFullWarning
@@ -8877,20 +8877,20 @@ bool LazyResource::Scaleform_Render_GlyphCache_checkInitialization() {
 namespace ns_Scaleform_Render_GlyphCache_copyImageData {
 void memcpy_2(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Render_GlyphCache_copyImageData(uint64_t argument1,int64_t argument2,int64_t argument3,uint32_t argument4,uint32_t argument5,
-                  int argument6,uint32_t argument7,uint32_t argument8)
+void Scaleform_Render_GlyphCache_copyImageData(uint64_t self,int64_t pl,int64_t data,uint32_t pitch,uint32_t dstX,
+                  int dstY,uint32_t w,uint32_t h)
 
 {
-  uint32_t value1;
+  uint32_t index;
 
-  value1 = 0;
-  if (argument8 != 0) {
+  index = 0;
+  if (h != 0) {
     do {
-      memcpy_2((uint64_t)((uint64_t)(value1 + argument6) * *(int64_t *)(argument2 + 8) +
-                          (uint64_t)argument5 + *(int64_t *)(argument2 + 0x18)),(uint64_t)(argument3),(uint64_t)(argument7));
-      value1 = value1 + 1;
-      argument3 = argument3 + (uint64_t)argument4;
-    } while (value1 < argument8);
+      memcpy_2((uint64_t)((uint64_t)(index + dstY) * *(int64_t *)(pl + 8) +
+                          (uint64_t)dstX + *(int64_t *)(pl + 0x18)),(uint64_t)(data),(uint64_t)(w));
+      index = index + 1;
+      data = data + (uint64_t)pitch;
+    } while (index < h);
   }
   return;
 }
@@ -9472,14 +9472,14 @@ uint64_t Scaleform_Render_GlyphCache_LogWarning(uint64_t, uint64_t);
 
 extern unsigned char str_Warning_Raster_glyph_is_too_big_increase[];
 
-void Scaleform_Render_GlyphCache_rasterTooBigWarning(uint64_t arg1)
+void Scaleform_Render_GlyphCache_rasterTooBigWarning(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1c95);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1c95);
     if (value1 == 0) {
         return;
     }
-    Scaleform_Render_GlyphCache_LogWarning(arg1, reinterpret_cast<uintptr_t>(str_Warning_Raster_glyph_is_too_big_increase));
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1c95) = 0;
+    Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>(str_Warning_Raster_glyph_is_too_big_increase));
+    *reinterpret_cast<uint8_t*>(self + 0x1c95) = 0;
     return;
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_rasterTooBigWarning

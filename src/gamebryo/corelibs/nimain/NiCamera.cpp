@@ -18,6 +18,7 @@
 #include "shared/NiRect.h"
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
+#include "fields/NiCamera.h"
 
 // @f4 0x141babc40
 namespace ns_NiCamera_CopyMembers {
@@ -86,7 +87,7 @@ void NiAVObject_LoadBinary();
 void NiStream_ReadLinkID(uint64_t);
 void NiStream_ReadMultipleLinkIDs(uint64_t);
 
-void NiCamera_LoadBinary(int64_t argument1,int64_t argument2)
+void NiCamera_LoadBinary(int64_t self,int64_t kStream)
 
 {
 
@@ -100,91 +101,91 @@ void NiCamera_LoadBinary(int64_t argument1,int64_t argument2)
 
   NiAVObject_LoadBinary();
 
-  value1 = *(int64_t **)(argument2 + 0x398);
+  value1 = *(int64_t **)(kStream + 0x398);
 
   value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(auStackX_10), (uint64_t)(2));
 
   value1[1] = value1[1] + value2;
 
-  value1 = *(int64_t **)(argument2 + 0x398);
+  value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x160), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
-  value1 = *(int64_t **)(argument2 + 0x398);
-
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x164), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x160), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
-  value1 = *(int64_t **)(argument2 + 0x398);
+  value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x168), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
-  value1 = *(int64_t **)(argument2 + 0x398);
-
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x16c), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x164), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
-  value1 = *(int64_t **)(argument2 + 0x398);
+  value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback6*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x170), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
-  value1 = *(int64_t **)(argument2 + 0x398);
-
-  value2 = (*reinterpret_cast<const StoredCallback7*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x174), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x168), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
-  value1 = *(int64_t **)(argument2 + 0x398);
+  value1 = *(int64_t **)(kStream + 0x398);
+
+  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x16c), (uint64_t)(4));
+
+  value1[1] = value1[1] + value2;
+
+  value1 = *(int64_t **)(kStream + 0x398);
+
+  value2 = (*reinterpret_cast<const StoredCallback6*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x170), (uint64_t)(4));
+
+  value1[1] = value1[1] + value2;
+
+  value1 = *(int64_t **)(kStream + 0x398);
+
+  value2 = (*reinterpret_cast<const StoredCallback7*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x174), (uint64_t)(4));
+
+  value1[1] = value1[1] + value2;
+
+  value1 = *(int64_t **)(kStream + 0x398);
 
   value2 = (*reinterpret_cast<const StoredCallback8*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(acStackX_8), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 
-  *(bool *)(argument1 + 0x178) = acStackX_8[0] != '\0';
+  ((fields::NiCamera *)self)->m_kViewFrustum_m_bOrtho = acStackX_8[0] != '\0';
 
-  value1 = *(int64_t **)(argument2 + 0x398);
+  value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback9*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x184), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
-  value1 = *(int64_t **)(argument2 + 0x398);
-
-  value2 = (*reinterpret_cast<const StoredCallback10*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x188), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback9*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x184), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
-  value1 = *(int64_t **)(argument2 + 0x398);
+  value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback11*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x18c), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
-  value1 = *(int64_t **)(argument2 + 0x398);
-
-  value2 = (*reinterpret_cast<const StoredCallback12*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 400), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback10*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x188), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
-  value1 = *(int64_t **)(argument2 + 0x398);
+  value1 = *(int64_t **)(kStream + 0x398);
 
-  value2 = (*reinterpret_cast<const StoredCallback13*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x194), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback11*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x18c), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
-  NiStream_ReadLinkID((uint64_t)(argument2));
+  value1 = *(int64_t **)(kStream + 0x398);
 
-  NiStream_ReadMultipleLinkIDs((uint64_t)(argument2));
+  value2 = (*reinterpret_cast<const StoredCallback12*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 400), (uint64_t)(4));
 
-  NiStream_ReadMultipleLinkIDs((uint64_t)(argument2));
+  value1[1] = value1[1] + value2;
+
+  value1 = *(int64_t **)(kStream + 0x398);
+
+  value2 = (*reinterpret_cast<const StoredCallback13*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x194), (uint64_t)(4));
+
+  value1[1] = value1[1] + value2;
+
+  NiStream_ReadLinkID((uint64_t)(kStream));
+
+  NiStream_ReadMultipleLinkIDs((uint64_t)(kStream));
+
+  NiStream_ReadMultipleLinkIDs((uint64_t)(kStream));
 
   return;
 
@@ -463,32 +464,32 @@ void NiCamera_dtor(DispatchObject* self)
 
 // @f4 0x141bac520
 namespace ns_NiCamera_SetViewFrustum {
-uint32_t NiCamera_SetViewFrustum(uint64_t arg1, uint64_t arg2)
+uint32_t NiCamera_SetViewFrustum(uint64_t self, uint64_t kFrustum)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg2 + 0x10);
-    *reinterpret_cast<float*>(arg1 + 0x170) = value1;
-    const float value131 = *reinterpret_cast<const float*>(arg2 + 0x14);
-    const float value181 = *reinterpret_cast<const float*>(arg1 + 0x180);
+    const float value1 = *reinterpret_cast<const float*>(kFrustum + 0x10);
+    *reinterpret_cast<float*>(self + 0x170) = value1;
+    const float value131 = *reinterpret_cast<const float*>(kFrustum + 0x14);
+    const float value181 = *reinterpret_cast<const float*>(self + 0x180);
     if (!(value1 >= (value131 / value181))) {
-        *reinterpret_cast<float*>(arg1 + 0x170) = (value131 / value181);
+        *reinterpret_cast<float*>(self + 0x170) = (value131 / value181);
     }
-    const float value391 = *reinterpret_cast<const float*>(arg1 + 0x17c);
-    const float value471 = *reinterpret_cast<const float*>(arg1 + 0x170);
+    const float value391 = *reinterpret_cast<const float*>(self + 0x17c);
+    const float value471 = *reinterpret_cast<const float*>(self + 0x170);
     if (!(!(value391 > value471))) {
-        *reinterpret_cast<float*>(arg1 + 0x170) = value391;
+        *reinterpret_cast<float*>(self + 0x170) = value391;
     }
-    const uint32_t value641 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x160) = value641;
-    const uint32_t value721 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x164) = value721;
-    const uint32_t value811 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x168) = value811;
-    const uint32_t value901 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x16c) = value901;
-    const uint32_t value991 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x174) = value991;
-    const uint8_t value1081 = *reinterpret_cast<const uint8_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x178) = static_cast<uint8_t>(static_cast<uint32_t>(value1081));
+    const uint32_t value641 = *reinterpret_cast<const uint32_t*>(kFrustum);
+    *reinterpret_cast<uint32_t*>(self + 0x160) = value641;
+    const uint32_t value721 = *reinterpret_cast<const uint32_t*>(kFrustum + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x164) = value721;
+    const uint32_t value811 = *reinterpret_cast<const uint32_t*>(kFrustum + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x168) = value811;
+    const uint32_t value901 = *reinterpret_cast<const uint32_t*>(kFrustum + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x16c) = value901;
+    const uint32_t value991 = *reinterpret_cast<const uint32_t*>(kFrustum + 0x14);
+    *reinterpret_cast<uint32_t*>(self + 0x174) = value991;
+    const uint8_t value1081 = *reinterpret_cast<const uint8_t*>(kFrustum + 0x18);
+    *reinterpret_cast<uint8_t*>(self + 0x178) = static_cast<uint8_t>(static_cast<uint32_t>(value1081));
     return static_cast<uint32_t>(value1081);
 }
 }   // namespace ns_NiCamera_SetViewFrustum
@@ -1066,21 +1067,21 @@ bool NiCamera::WorldPtToScreenPt(NiPoint3 const & kPt, float & fBx, float & fBy,
 
 // @f4 0x141bad940
 namespace ns_NiCamera_WorldPtToScreenPtNoClip {
-void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *a1,float *a2,float *a3,float a4)
+void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *kPt,float *fBx,float *fBy,float fZeroTolerance)
 {
     float v1;
 
-    v1 = *(float *)a1 * *(float *)(self + 0x150) + *(float *)(a1 + 4) * *(float *)(self + 0x154) + *(float *)(a1 + 8) * *(float *)(self + 0x158) + *(float *)(self + 0x15c);
-    if (a4 < v1) {
+    v1 = *(float *)kPt * *(float *)(self + 0x150) + *(float *)(kPt + 4) * *(float *)(self + 0x154) + *(float *)(kPt + 8) * *(float *)(self + 0x158) + *(float *)(self + 0x15c);
+    if (fZeroTolerance < v1) {
         v1 = 1.0f / v1;
-        *a2 = *(float *)a1 * *(float *)(self + 0x120) + *(float *)(a1 + 4) * *(float *)(self + 0x124) + *(float *)(a1 + 8) * *(float *)(self + 0x128) + *(float *)(self + 300);
-        *a3 = *(float *)(self + 0x134) * *(float *)(a1 + 4) + *(float *)(self + 0x130) * *(float *)a1 + *(float *)(self + 0x138) * *(float *)(a1 + 8) + *(float *)(self + 0x13c);
-        *a2 = v1 * *a2;
-        *a3 = v1 * *a3;
-        *a2 = (*(float *)(self + 0x188) - *(float *)(self + 0x184)) * 0.5f * *a2;
-        *a3 = (*(float *)(self + 0x18c) - *(float *)(self + 400)) * 0.5f * *a3;
-        *a2 = (*(float *)(self + 0x184) + *(float *)(self + 0x188)) * 0.5f + *a2;
-        *a3 = (*(float *)(self + 400) + *(float *)(self + 0x18c)) * 0.5f + *a3;
+        *fBx = *(float *)kPt * *(float *)(self + 0x120) + *(float *)(kPt + 4) * *(float *)(self + 0x124) + *(float *)(kPt + 8) * *(float *)(self + 0x128) + *(float *)(self + 300);
+        *fBy = *(float *)(self + 0x134) * *(float *)(kPt + 4) + *(float *)(self + 0x130) * *(float *)kPt + *(float *)(self + 0x138) * *(float *)(kPt + 8) + *(float *)(self + 0x13c);
+        *fBx = v1 * *fBx;
+        *fBy = v1 * *fBy;
+        *fBx = (((fields::NiCamera *)self)->m_kPort_m_right - ((fields::NiCamera *)self)->m_kPort_m_left) * 0.5f * *fBx;
+        *fBy = (((fields::NiCamera *)self)->m_kPort_m_top - ((fields::NiCamera *)self)->m_kPort_m_bottom) * 0.5f * *fBy;
+        *fBx = (((fields::NiCamera *)self)->m_kPort_m_left + ((fields::NiCamera *)self)->m_kPort_m_right) * 0.5f + *fBx;
+        *fBy = (((fields::NiCamera *)self)->m_kPort_m_bottom + ((fields::NiCamera *)self)->m_kPort_m_top) * 0.5f + *fBy;
     }
     return;
 }
@@ -1090,11 +1091,11 @@ void NiCamera_WorldPtToScreenPtNoClip(uint8_t *self,uint8_t *a1,float *a2,float 
 namespace ns_NiCamera_WorldPtToScreenPt3 {
 extern "C" void NiCamera_WorldPtToScreenPt3_NiRect(void* a, void* b, void* c, void* d, void* e, void* f, float g);
 
-extern "C" void NiCamera_WorldPtToScreenPt3(void* self, void* a2, void* a3, void* a4, void* a5, float a6)
+extern "C" void NiCamera_WorldPtToScreenPt3(void* self, void* kPt, void* fBx, void* fBy, void* fBz, float fZeroTolerance)
 {
     NiCamera_WorldPtToScreenPt3_NiRect(reinterpret_cast<uint8_t*>(self) + 0x120,
                   reinterpret_cast<uint8_t*>(self) + 0x184,
-                  a2, a3, a4, a5, a6);
+                  kPt, fBx, fBy, fBz, fZeroTolerance);
 }
 }   // namespace ns_NiCamera_WorldPtToScreenPt3
 

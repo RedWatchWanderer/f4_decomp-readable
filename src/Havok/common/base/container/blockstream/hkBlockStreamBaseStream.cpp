@@ -49,16 +49,16 @@ namespace ns_hkBlockStreamBase_Stream_reset {
 extern void hkBlockStreamBase_Stream_clear(void);
 extern void hkBlockStreamBase_Stream_blockAlloc(uint64_t, uint64_t);
 
-void hkBlockStreamBase_Stream_reset(int64_t argument1,uint64_t argument2)
+void hkBlockStreamBase_Stream_reset(int64_t self,uint64_t tlAllocator)
 {
-  if (*(int *)(argument1 + 0x28) != 0) {
-    if (((*(int *)(argument1 + 8) == 0) && (*(int *)(argument1 + 0x28) == 1)) &&
-       (*(char *)(argument1 + 0x18) == '\0')) {
+  if (*(int *)(self + 0x28) != 0) {
+    if (((*(int *)(self + 8) == 0) && (*(int *)(self + 0x28) == 1)) &&
+       (*(char *)(self + 0x18) == '\0')) {
       return;
     }
     hkBlockStreamBase_Stream_clear();
   }
-  hkBlockStreamBase_Stream_blockAlloc((uint64_t)(argument1), (uint64_t)(argument2));
+  hkBlockStreamBase_Stream_blockAlloc((uint64_t)(self), (uint64_t)(tlAllocator));
   return;
 }
 }   // namespace ns_hkBlockStreamBase_Stream_reset
@@ -184,7 +184,7 @@ void Stream::append(void* __restrict tlAllocator, Stream* inStream)
 namespace ns_hkBlockStreamBase_Stream_fixupConsumedBlocks {
 __declspec(noalias) void hkBlockStreamBase_Stream_blockAlloc(__int64, __int64, __int64, __int64);
 
-void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 a0, __int64 a1)
+void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 self, __int64 tlAllocator)
 {
     __int64 v1004;
     __int64 v1005;
@@ -201,11 +201,11 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(__int64 a0, __int64 a1)
     __int64 v1017;
     __int64 v1018;
     __int64 v1019;
-    v1004 = (__int64)((__int64)(a1));
-    v1005 = (__int64)((__int64)(a0));
-    if ((unsigned char)*(unsigned char*)((char*)((__int64)(a0)) + 24) != (unsigned char)0) {
-        v1006 = (unsigned int)(*(int*)((char*)((__int64)(a0)) + 40));
-        v1007 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 32));
+    v1004 = (__int64)((__int64)(tlAllocator));
+    v1005 = (__int64)((__int64)(self));
+    if ((unsigned char)*(unsigned char*)((char*)((__int64)(self)) + 24) != (unsigned char)0) {
+        v1006 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 40));
+        v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
         std::atomic_signal_fence(std::memory_order_seq_cst); v1008 = (unsigned int)((unsigned int)0);
         v1009 = (unsigned int)((unsigned int)0);
         v1010 = (unsigned int)((unsigned int)0);
@@ -358,17 +358,17 @@ hkBlockStreamBase::Block* hkBlockStreamBase::Stream::blockAlloc(hkThreadLocalBlo
 namespace ns_hkBlockStreamBase_Stream_popBack {
 extern void hkThreadLocalBlockStreamAllocator_blockFree(uint64_t, uint64_t);
 
-int64_t hkBlockStreamBase_Stream_popBack(int64_t argument1,uint64_t argument2)
+int64_t hkBlockStreamBase_Stream_popBack(int64_t self,uint64_t tlAllocator)
 {
   int64_t value1;
 
   value1 = *(int64_t *)
-           (*(int64_t *)(argument1 + 0x20) + -0x10 + (int64_t)*(int *)(argument1 + 0x28) * 8);
-  hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(argument2), (uint64_t)(*(uint64_t *)
-                         (*(int64_t *)(argument1 + 0x20) + -8 +
-                         (int64_t)*(int *)(argument1 + 0x28) * 8)));
+           (*(int64_t *)(self + 0x20) + -0x10 + (int64_t)*(int *)(self + 0x28) * 8);
+  hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(*(uint64_t *)
+                         (*(int64_t *)(self + 0x20) + -8 +
+                         (int64_t)*(int *)(self + 0x28) * 8)));
   *(uint64_t *)(value1 + 8) = 0;
-  *(int *)(argument1 + 0x28) = *(int *)(argument1 + 0x28) + -1;
+  *(int *)(self + 0x28) = *(int *)(self + 0x28) + -1;
   return value1;
 }
 }   // namespace ns_hkBlockStreamBase_Stream_popBack
@@ -377,11 +377,11 @@ int64_t hkBlockStreamBase_Stream_popBack(int64_t argument1,uint64_t argument2)
 namespace ns_hkBlockStreamBase_Stream_freeBlockWithIndex {
 extern void hkThreadLocalBlockStreamAllocator_blockFree(uint64_t, uint64_t);
 
-void hkBlockStreamBase_Stream_freeBlockWithIndex(int64_t argument1,uint64_t argument2,uint64_t argument3,int argument4)
+void hkBlockStreamBase_Stream_freeBlockWithIndex(int64_t self,uint64_t tlAllocator,uint64_t blockPpu,int index)
 {
-  *(uint64_t *)(*(int64_t *)(argument1 + 0x20) + (int64_t)argument4 * 8) = 0;
-  *(uint8_t *)(argument1 + 0x18) = 1;
-  hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(argument2), (uint64_t)(argument3));
+  *(uint64_t *)(*(int64_t *)(self + 0x20) + (int64_t)index * 8) = 0;
+  *(uint8_t *)(self + 0x18) = 1;
+  hkThreadLocalBlockStreamAllocator_blockFree((uint64_t)(tlAllocator), (uint64_t)(blockPpu));
   return;
 }
 }   // namespace ns_hkBlockStreamBase_Stream_freeBlockWithIndex
@@ -414,16 +414,16 @@ template void hkArrayUtil::construct<hkBlockStreamBase::Block*>(hkBlockStreamBas
 
 // @f4 0x14175e0d0
 namespace ns_hkArrayUtil_constructWithArray_hkBlockStreamBase_Block {
-void hkArrayUtil_constructWithArray_hkBlockStreamBase_Block(uint64_t *argument1,int argument2,int64_t argument3)
+void hkArrayUtil_constructWithArray_hkBlockStreamBase_Block(uint64_t *t,int n,int64_t tcopy)
 {
   uint64_t *value1;
   int64_t value2;
 
-  value2 = (int64_t)argument2;
-  if (0 < argument2) {
-    value1 = argument1;
+  value2 = (int64_t)n;
+  if (0 < n) {
+    value1 = t;
     do {
-      *value1 = *(uint64_t *)((argument3 - (int64_t)argument1) + (int64_t)value1);
+      *value1 = *(uint64_t *)((tcopy - (int64_t)t) + (int64_t)value1);
       value2 = value2 + -1;
       value1 = value1 + 1;
     } while (value2 != 0);

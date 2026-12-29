@@ -77,13 +77,13 @@ Object* BSPlatform_BSUploadRequest_ctor_BSAsyncRequest(Object* apThis, Arg1* apA
 {
 	BSPlatform_BSAsyncRequest_ctor();
 	apThis->pVtable = BSPlatform_BSUploadRequest_vftable;
-	unsigned __int64 v0 = apArg1->u60;
+	unsigned __int64 u602 = apArg1->u60;
 	apArg1->u60 = 0;
-	apThis->u60 = v0;
+	apThis->u60 = u602;
 	apThis->u68 = apArg1->u68;
-	unsigned __int64 v1 = apArg1->u70;
+	unsigned __int64 u702 = apArg1->u70;
 	apArg1->u70 = 0;
-	apThis->u70 = v1;
+	apThis->u70 = u702;
 	apThis->u78 = apArg1->u78;
 	apThis->u80 = apArg1->u80;
 	apThis->u88 = apArg1->u88;

@@ -12,12 +12,12 @@
 namespace ns_BSSaveDataSystemUtility_dtor {
 extern uint8_t BSSaveDataSystemUtility_vftable[];
 
-void BSSaveDataSystemUtility_dtor(uint64_t *argument1)
+void BSSaveDataSystemUtility_dtor(uint64_t *self)
 
 {
-  *argument1 = (uint64_t)BSSaveDataSystemUtility_vftable;
-  if (argument1[0x48] != 0) {
-    argument1[0x48] = 0;
+  *self = (uint64_t)BSSaveDataSystemUtility_vftable;
+  if (self[0x48] != 0) {
+    self[0x48] = 0;
   }
   return;
 }
@@ -32,10 +32,10 @@ struct vc0 {
 };
 
 
-void BSSaveDataSystemUtility_Initialize(__int64 a0)
+void BSSaveDataSystemUtility_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s2();
     return;
 }
 }   // namespace ns_BSSaveDataSystemUtility_Initialize

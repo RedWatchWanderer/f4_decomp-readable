@@ -205,7 +205,7 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(Object* apArg1, void* apAr
 {
     if (apArg1->mb8 != 0)
     {
-        int value6 = 0;
+        int index = 0;
         if (apArg1->m28 > 0)
         {
             __int64 cur = 0;
@@ -219,8 +219,8 @@ void hclUpdateSomeVertexFramesOperator_getBufferUsage(Object* apArg1, void* apAr
                     cur3 = cur3 + 1;
                 } while (cur3 < 3);
                 cur = cur + 6;
-                value6 = value6 + 1;
-            } while (value6 < apArg1->m28);
+                index = index + 1;
+            } while (index < apArg1->m28);
         }
     }
     int value18 = 0;

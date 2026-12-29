@@ -66,18 +66,18 @@ extern unsigned char BGSArtObject_vftable_BaseFormComponent[];
 extern unsigned char BGSArtObject_vftable_IKeywordFormBase[];
 extern unsigned char BGSArtObject_vftable_BGSModelMaterialSwap[];
 
-uint64_t BGSArtObject_ctor(uint64_t arg1)
+uint64_t BGSArtObject_ctor(uint64_t self)
 {
     TESBoundObject_ctor();
-    BGSKeywordForm_ctor(arg1 + 0x68);
-    BGSModelMaterialSwap_ctor(arg1 + 0x88);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_TESBoundObject);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x81;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BaseFormComponent);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc8) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x70) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_IKeywordFormBase);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BGSModelMaterialSwap);
-    return arg1;
+    BGSKeywordForm_ctor(self + 0x68);
+    BGSModelMaterialSwap_ctor(self + 0x88);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_TESBoundObject);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x81;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BaseFormComponent);
+    *reinterpret_cast<uint32_t*>(self + 0xc8) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x70) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(self + 0x88) = reinterpret_cast<uintptr_t>(BGSArtObject_vftable_BGSModelMaterialSwap);
+    return self;
 }
 }   // namespace ns_BGSArtObject_ctor
 

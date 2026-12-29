@@ -2148,30 +2148,30 @@ uint64_t BSFixedString_dtor(uint64_t);
 uint64_t ShowRolloverParameters_ctor_HUDRollover();
 uint64_t ShowRolloverParameters_operator_assign();
 
-uint64_t BSTOptional_ShowRolloverParameters_operator_assign(uint64_t arg1, uint64_t arg2)
+uint64_t BSTOptional_ShowRolloverParameters_operator_assign(uint64_t self, uint64_t arRHS)
 {
     uint64_t result;
-    if (!(arg2 == arg1)) {
-        const uint8_t value141 = *reinterpret_cast<const uint8_t*>(arg2 + 0x28);
+    if (!(arRHS == self)) {
+        const uint8_t value141 = *reinterpret_cast<const uint8_t*>(arRHS + 0x28);
         if (!(value141 == 0)) {
-            const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arg1 + 0x28);
+            const uint8_t value201 = *reinterpret_cast<const uint8_t*>(self + 0x28);
             if (!(value201 == 0)) {
                 ShowRolloverParameters_operator_assign();
             } else {
                 ShowRolloverParameters_ctor_HUDRollover();
-                *reinterpret_cast<uint8_t*>(arg1 + 0x28) = 1;
+                *reinterpret_cast<uint8_t*>(self + 0x28) = 1;
             }
         } else {
-            const uint8_t value581 = *reinterpret_cast<const uint8_t*>(arg1 + 0x28);
+            const uint8_t value581 = *reinterpret_cast<const uint8_t*>(self + 0x28);
             if (!(value581 == 0)) {
-                BSFixedString_dtor((arg1 + 16));
-                BSFixedString_dtor(arg1 + 0x8);
-                BSFixedString_dtor(arg1);
-                *reinterpret_cast<uint8_t*>(arg1 + 0x28) = 0;
+                BSFixedString_dtor((self + 16));
+                BSFixedString_dtor(self + 0x8);
+                BSFixedString_dtor(self);
+                *reinterpret_cast<uint8_t*>(self + 0x28) = 0;
             }
         }
     }
-    result = arg1;
+    result = self;
     return result;
 }
 }   // namespace ns_BSTOptional_ShowRolloverParameters_operator_assign

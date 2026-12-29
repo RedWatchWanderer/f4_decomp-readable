@@ -911,39 +911,39 @@ uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyHigherIsBad
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex {
 extern uint8_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName[];
 
-uint32_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex(uint64_t argument1,int64_t argument2)
+uint32_t BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
 
 {
 
-  int value1;
+  int stricmp;
 
-  uint32_t value2;
+  uint32_t index;
 
   int64_t *value3;
 
-  value2 = 0;
+  index = 0;
 
   value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_PropertyA_0_pName);
 
   do {
 
-    if ((*value3 != 0) && (argument2 != 0)) {
+    if ((*value3 != 0) && (apProperty != 0)) {
 
-      value1 = _stricmp((const char*)(*value3), (const char*)(argument2));
+      stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
 
-      if (value1 == 0) {
+      if (stricmp == 0) {
 
-        return value2;
+        return index;
 
       }
 
     }
 
-    value2 = value2 + 1;
+    index = index + 1;
 
     value3 = value3 + 6;
 
-  } while (value2 < 0x5f);
+  } while (index < 0x5f);
 
   return 0xffffffff;
 
@@ -1055,16 +1055,16 @@ float TESObjectWEAP_GetReloadSeconds(Object* apThis, Arg1* apArg1)
 {
 	if (apArg1)
 	{
-	Type1_98* v0 = apArg1->p98;
-	if (v0)
+	Type1_98* p982 = apArg1->p98;
+	if (p982)
 	{
-	return v0->f18;
+	return p982->f18;
 	}
 	}
-	Type3_230* v1 = apThis->p230;
-	if (v1)
+	Type3_230* p2302 = apThis->p230;
+	if (p2302)
 	{
-	return v1->f18;
+	return p2302->f18;
 	}
 	return 0.0f;
 }

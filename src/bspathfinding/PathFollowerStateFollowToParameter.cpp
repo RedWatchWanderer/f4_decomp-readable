@@ -13,6 +13,7 @@
 #include "shared/IPathFollowerState.h"
 #include "shared/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
+#include "fields/PathFollowerStateFollowPathToParameter.h"
 
 // @f4 0x1425680a0
 namespace ns_PathFollowerStateFollowPathToParameter_ctor {
@@ -22,19 +23,19 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern void IPathFollowerState_ctor(void);
 
-uint64_t * PathFollowerStateFollowPathToParameter_ctor(uint64_t *argument1)
+uint64_t * PathFollowerStateFollowPathToParameter_ctor(uint64_t *self)
 {
   IPathFollowerState_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(PathFollowerStateFollowPathToParameter_vftable);
-  *(float *)(argument1 + 2) = NiPoint3_ZERO;
-  *(float *)((int64_t)argument1 + 0x14) = NiPoint3_ZERO_y;
-  *(float *)(argument1 + 3) = NiPoint3_ZERO_z;
-  argument1[4] = 0;
-  argument1[5] = 0;
-  argument1[6] = 0;
-  *(uint16_t *)(argument1 + 7) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x3a) = 0;
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(PathFollowerStateFollowPathToParameter_vftable);
+  *(float *)(self + 2) = NiPoint3_ZERO;
+  ((fields::PathFollowerStateFollowPathToParameter *)self)->GoalPosition_y = NiPoint3_ZERO_y;
+  *(float *)(self + 3) = NiPoint3_ZERO_z;
+  self[4] = 0;
+  self[5] = 0;
+  self[6] = 0;
+  *(uint16_t *)(self + 7) = 0;
+  *(uint8_t *)&((fields::PathFollowerStateFollowPathToParameter *)self)->bNextNodeSpeedNormalized = 0;
+  return self;
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ctor
 
@@ -100,20 +101,20 @@ struct Ctx {
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(TargetData*);
 bool BSPathingSolution_ComputeLocationFromParameter(void* first, float value, void* data);
 
-void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(Obj* obj, Ctx* context, float arg3, uint8_t arg4, float arg5, uint64_t arg6, bool arg7)
+void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(Obj* obj, Ctx* context, float afNextNodeSpeed, uint8_t abNormalizedSpeed, float afNextNodeParameter, uint64_t arCheckEndReachedFunctorC, bool abPassedParameterIsGoalC)
 {
     void* old = obj->unk28;
     int found = 0;
-    uint8_t flags = arg4;
+    uint8_t flags = abNormalizedSpeed;
 
     if (old) {
         obj->unk28 = 0;
         BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(reinterpret_cast<TargetData*>(old));
     }
-    obj->unk30 = arg3;
-    obj->unk20 = arg6;
-    obj->unk34 = arg5;
-    found = arg7 && BSPathingSolution_ComputeLocationFromParameter(context->unk28, arg5, obj->unk10);
+    obj->unk30 = afNextNodeSpeed;
+    obj->unk20 = arCheckEndReachedFunctorC;
+    obj->unk34 = afNextNodeParameter;
+    found = abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(context->unk28, afNextNodeParameter, obj->unk10);
     obj->unk3a = flags;
     obj->unk39 = found;
     obj->unk38 = 0;
@@ -150,9 +151,9 @@ extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(R* old);
 extern char BSPathingSolution_ComputeLocationFromParameter(void* a, float f, unsigned char* out);
 
 // src: reasoned name (config constructor with refcounted source assign)
-void PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(S* self, A* a2, R** a3, float f, bool b1, float f2, void* p, bool b2)
+void PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(S* self, A* arDataC, R** aspAnimationAtEndParameterC, float f, bool b1, float f2, void* p, bool b2)
 {
-    R* n = *a3;
+    R* n = *aspAnimationAtEndParameterC;
     R* o = self->field28;
     if (n != o) {
         if (n)
@@ -163,7 +164,7 @@ void PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(S* self, A* a2,
     self->field20 = p;
     self->f30 = f;
     self->f34 = f2;
-    int r = (b2 && BSPathingSolution_ComputeLocationFromParameter(a2->field28, f2, self->out) != 0);
+    int r = (b2 && BSPathingSolution_ComputeLocationFromParameter(arDataC->field28, f2, self->out) != 0);
     self->field39 = (unsigned char)r;
     self->field3a = b1;
     self->field38 = 0;

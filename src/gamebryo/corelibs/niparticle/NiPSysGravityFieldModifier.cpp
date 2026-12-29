@@ -215,10 +215,10 @@ extern "C" void NiPSysFieldModifier_ctor_char(void* self, void* arg2, void* arg3
 extern "C" void NiPSysGravityFieldModifier_SetDirection(void* self, void* vector);
 
 // Initializes the field modifier: base state, virtual table, then the gravity direction.  src: RTTI (class key)
-void* NiPSysGravityFieldModifier_Init(void* self, void* arg2, void* arg3, void* arg4, float value5, uint8_t flag6,
+void* NiPSysGravityFieldModifier_Init(void* self, void* pcName, void* pkFieldObj, void* fMagnitude, float value5, uint8_t flag6,
                                       float value7, void* vector)
 {
-    NiPSysFieldModifier_ctor_char(self, arg2, arg3, arg4, value5, flag6, value7);
+    NiPSysFieldModifier_ctor_char(self, pcName, pkFieldObj, fMagnitude, value5, flag6, value7);
     *(void**)self = NiPSysGravityFieldModifier_vftable;
     NiPSysGravityFieldModifier_SetDirection(self, vector);
     return self;

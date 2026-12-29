@@ -21,6 +21,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/BGSLoadFormData.h"
+#include "fields/TESGlobal.h"
 
 // @f4 0x1405746c0
 namespace ns_BGSQuestInstanceText_lambda_3917b636_operator_call {
@@ -497,7 +498,7 @@ bool BGSQuestInstanceText_UpdateValueForGlobal(Table* table, void* key)
     Entry* end = table->count == 0 ? nullptr : table->entries + table->count;
     while (it != end) {
         if (it->key == key) {
-            it->value = *(uint32_t*)((char*)key + 0x30);
+            it->value = *(uint32_t *)&((fields::TESGlobal *)key)->fValue;
             found = true;
             break;
         }
@@ -1153,29 +1154,29 @@ Obj* BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_ctor(Obj* se
 namespace ns_InstanceDataParserFunc_ctor {
 uint64_t TESQuest_GetInstanceData_2(uint64_t, uint64_t);
 
-int64_t * InstanceDataParserFunc_ctor(int64_t *argument1,int64_t argument2,uint32_t argument3)
+int64_t * InstanceDataParserFunc_ctor(int64_t *self,int64_t apQuest,uint32_t auiInstanceID)
 
 {
 
-  int64_t value1;
+  int64_t instanceData;
 
-  *argument1 = argument2;
+  *self = apQuest;
 
-  argument1[1] = 0;
+  self[1] = 0;
 
-  argument1[2] = 0;
+  self[2] = 0;
 
-  *(uint32_t *)(argument1 + 3) = 0;
+  *(uint32_t *)(self + 3) = 0;
 
-  if (*argument1 != 0) {
+  if (*self != 0) {
 
-    value1 = TESQuest_GetInstanceData_2((uint64_t)(*argument1),(uint64_t)(argument3));
+    instanceData = TESQuest_GetInstanceData_2((uint64_t)(*self),(uint64_t)(auiInstanceID));
 
-    argument1[1] = value1;
+    self[1] = instanceData;
 
   }
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_InstanceDataParserFunc_ctor

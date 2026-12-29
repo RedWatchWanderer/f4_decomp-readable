@@ -24,6 +24,7 @@
 #include "BSReadWriteLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "MemoryManager.h"
+#include "fields/hknpWorld.h"
 
 // @f4 0x140056dc0
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
@@ -603,14 +604,14 @@ namespace ns_BGSConveyorBelt_lambda_1365669b_operator_call {
 uint64_t bhkNPCollisionObject_AccessWorld(uint64_t);
 uint64_t BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint32_t BGSConveyorBelt_lambda_1365669b_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSConveyorBelt_lambda_1365669b_operator_call(uint64_t self, uint64_t apColObj)
 {
-    const uint64_t callResult1 = bhkNPCollisionObject_AccessWorld(arg2);
+    const uint64_t callResult1 = bhkNPCollisionObject_AccessWorld(apColObj);
     if (callResult1 == 0) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(value2, callResult1, arg2, 0);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(value2, callResult1, apColObj, 0);
     return 0;
 }
 }   // namespace ns_BGSConveyorBelt_lambda_1365669b_operator_call
@@ -806,15 +807,15 @@ struct Owner {
     void* array;
 };
 
-bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt(Owner* self, uint32_t* name, void* a3, void* a4)
+bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BGSConveyorBelt(Owner* self, uint32_t* name, void* aValue, void* arPreviousValue)
 {
     int value;
     BSCRC32_GenerateCRC_2(&value, *name, 0);
     int parsed = value;
-    bool found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, name, a3, a4);
+    bool found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, name, aValue, arPreviousValue);
     while (!found) {
         BSTScatterTableBase_Rehash_InitActionI(self);
-        found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, name, a3, a4);
+        found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_BGSConveyorBelt(self, self->array, parsed, name, aValue, arPreviousValue);
     }
     return found;
 }
@@ -1212,24 +1213,24 @@ uint64_t hknpBSWorld_markForRead(uint64_t);
 
 extern __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
 
-uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(uint64_t self, uint64_t apWorld, uint64_t aeMark)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = static_cast<uint32_t>(arg3);
+    *reinterpret_cast<uint64_t*>(self) = apWorld;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = static_cast<uint32_t>(aeMark);
     const uint8_t value411 = bhkAutoWorldMark_UseEmptyMarks;
     if (!(value411 != 0)) {
-        if (!(arg2 == 0)) {
-            if (!(static_cast<uint32_t>(arg3) != 0)) {
-                hknpBSWorld_markForRead(arg2);
+        if (!(apWorld == 0)) {
+            if (!(static_cast<uint32_t>(aeMark) != 0)) {
+                hknpBSWorld_markForRead(apWorld);
             } else {
-                hknpBSWorld_markForWrite(arg2);
+                hknpBSWorld_markForWrite(apWorld);
             }
         }
     } else {
-        *reinterpret_cast<uint64_t*>(arg1) = 0;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 2;
+        *reinterpret_cast<uint64_t*>(self) = 0;
+        *reinterpret_cast<uint32_t*>(self + 0x8) = 2;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_bhkAutoWorldMark_ctor_hknpBSWorld
 
@@ -2971,10 +2972,10 @@ struct ReadAccessGuard {
   }
 };
 
-uint64_t hknpWorld_getMaterialLibrary(int64_t argument1)
+uint64_t hknpWorld_getMaterialLibrary(int64_t self)
 {
-  ReadAccessGuard guard((hknpThreadSafetyCheck*)(argument1 + 0x690));
-  return *(uint64_t*)(argument1 + 0x5c8);
+  ReadAccessGuard guard((hknpThreadSafetyCheck*)(self + 0x690));
+  return *(uint64_t *)&((fields::hknpWorld *)self)->m_materialLibrary_m_pntr;
 }
 }   // namespace ns_hknpWorld_getMaterialLibrary
 

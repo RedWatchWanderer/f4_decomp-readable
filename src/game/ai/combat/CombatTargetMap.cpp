@@ -262,12 +262,12 @@ extern "C" void CombatTargetLocationAngle_SaveGame(Src* src, Dst* dst)
 namespace ns_CombatTargetLocationAngle_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint64_t CombatTargetLocationAngle_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t CombatTargetLocationAngle_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x4, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x8, 4, 4);
-    return BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0xc, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x8, 4, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc, 4, 4);
 }
 }   // namespace ns_CombatTargetLocationAngle_LoadGame
 
@@ -303,14 +303,14 @@ uint64_t CombatTargetMap_ReserveTarget_CombatTargetLocation(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 
-uint64_t CombatTargetLocation_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t CombatTargetLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(arg2, arg1 + 0x10);
-    BGSLoadGameBuffer_LoadFormID(arg2, arg1 + 0x14);
-    CombatTargetLocationAngle_LoadGame(arg1 + 0x18, arg2);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x28, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x10);
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, self + 0x14);
+    CombatTargetLocationAngle_LoadGame(self + 0x18, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x28, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
-    return CombatTargetMap_ReserveTarget_CombatTargetLocation(value5, arg1);
+    return CombatTargetMap_ReserveTarget_CombatTargetLocation(value5, self);
 }
 }   // namespace ns_CombatTargetLocation_LoadGame
 
@@ -1531,16 +1531,16 @@ unsigned char CombatTargetLocationSearch_FindGoal(unsigned __int64, Arg1*, unsig
 
 unsigned char CombatPathingGoalPolicyFindTargetLocation_IsGoal(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	return CombatTargetLocationSearch_FindGoal(v0, apArg1, apThis->u0);
+	return CombatTargetLocationSearch_FindGoal(u282, apArg1, apThis->u0);
 
 	}
 	if (apArg1->u0 == apThis->u8)
 	{
-	unsigned short v1 = apThis->u10;
-	if (apArg1->u8 == (unsigned short)v1)
+	unsigned short u102 = apThis->u10;
+	if (apArg1->u8 == (unsigned short)u102)
 	{
 	return 1;
 	}
@@ -1551,26 +1551,26 @@ unsigned char CombatPathingGoalPolicyFindTargetLocation_IsGoal(Object* apThis, A
 
 // @f4 0x1410962c0
 namespace ns_CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation {
-uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(uint64_t arg1, uint64_t arg2)
+uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(uint64_t self, uint64_t arGoalLocation)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value1 == 0)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x6c);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x30);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x14);
-        *reinterpret_cast<uint32_t*>(arg2) = value4;
+        *reinterpret_cast<uint32_t*>(arGoalLocation) = value4;
         const uint32_t value6 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x18);
-        *reinterpret_cast<uint32_t*>(arg2 + 0x4) = value6;
+        *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = value6;
         const uint32_t value8 = *reinterpret_cast<const uint32_t*>((static_cast<uint64_t>(value2) << 5) + value3 + 0x1c);
-        *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value8;
+        *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value8;
         return 1;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg2) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x4) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value6;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x18);
+    *reinterpret_cast<uint32_t*>(arGoalLocation) = value2;
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x1c);
+    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = value4;
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x20);
+    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value6;
     return 1;
 }
 }   // namespace ns_CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation
@@ -1599,17 +1599,17 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t CombatPathingGoalPolicyFindTargetLocation_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t CombatPathingGoalPolicyFindTargetLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    const uint64_t callResult121 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg2);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t callResult121 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
+    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value171 == callResult121) {
         return callResult121;
     } else {
         if (!(callResult121 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult121)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = callResult121;
+        *reinterpret_cast<uint64_t*>(self + 0x28) = callResult121;
         if (value171 == 0) {
             return callResult121;
         } else {
@@ -1946,13 +1946,13 @@ namespace ns_BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Add_float_
 class BSScrapArrayAllocator;
 uint64_t BSTArray_ConstructItems_CombatTargetLocationAngle(uint64_t, uint32_t, uint32_t, float, float);
 
-uint32_t BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Add_float_float(uint64_t arg1, float arg2, float arg3)
+uint32_t BSTArray_CombatTargetLocationAngle_BSScrapArrayAllocator_Add_float_float(uint64_t self, float aP0, float aP1)
 {
-    const uint32_t value251 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(arg1));
-    const uint32_t callResult651 = reinterpret_cast<BSTArrayBase*>((arg1 + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value251), static_cast<uint32_t>(16));
+    const uint32_t value251 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
+    const uint32_t callResult651 = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value251), static_cast<uint32_t>(16));
     if (!(callResult651 == 0xffffffffu)) {
-        BSTArray_ConstructItems_CombatTargetLocationAngle(arg1, callResult651, 1, arg2, arg3);
+        BSTArray_ConstructItems_CombatTargetLocationAngle(self, callResult651, 1, aP0, aP1);
     }
     return callResult651;
 }
@@ -3329,8 +3329,8 @@ unsigned __int64 CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
 
 void CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult(void*, Arg1* apArg1)
 {
-	unsigned __int64 r0 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
+	unsigned __int64 v0 = combatObjectSaveLoadManager;
 	apArg1->u0 = v0;
 }
 }   // namespace ns_CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult
@@ -3983,12 +3983,12 @@ public:
     void* vtbl;              // +0x00
 };
 
-void* AutoRegisterCreator_ctor_CombatPathDestinationActor(Class* self, void* a2)
+void* AutoRegisterCreator_ctor_CombatPathDestinationActor(Class* self, void* arIdentifier)
 {
     self->vtbl = &AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_8;
     Class* tmp = self;
-    void* r = BSTSingletonImplicit_QInstance_CombatObjectBase(self, a2);
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((char*)r + 8, a2, &tmp);
+    void* r = BSTSingletonImplicit_QInstance_CombatObjectBase(self, arIdentifier);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((char*)r + 8, arIdentifier, &tmp);
     self->vtbl = &AutoRegisterCreator_vftable_CombatPathDestinationActor;
     return self;
 }
@@ -5659,25 +5659,25 @@ struct Param3 {
     uint64_t unk10;
 };
 
-extern "C" Cls* CombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation(Cls* self, Param2* a2, Param3* a3)
+extern "C" Cls* CombatPathingRequestGeneric_ctor_CombatPathingGoalPolicyFindTargetLocation(Cls* self, Param2* arGoalPolicy, Param3* arSearchPolicy)
 {
     CombatPathingRequest_ctor(self);
     *reinterpret_cast<void**>(self) = &CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindTargetLocation;
-    self->unk168 = a2->unk00;
-    self->unk170 = a2->unk08;
-    self->unk178 = a2->unk10;
-    self->unk180 = a2->unk18;
-    self->unk184 = a2->unk1c;
-    self->unk188 = a2->unk20;
-    self->unk190 = a2->unk28;
-    void* rax = a2->unk28;
+    self->unk168 = arGoalPolicy->unk00;
+    self->unk170 = arGoalPolicy->unk08;
+    self->unk178 = arGoalPolicy->unk10;
+    self->unk180 = arGoalPolicy->unk18;
+    self->unk184 = arGoalPolicy->unk1c;
+    self->unk188 = arGoalPolicy->unk20;
+    self->unk190 = arGoalPolicy->unk28;
+    void* rax = arGoalPolicy->unk28;
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
     self->unk190 = rax;
-    self->unk198 = a3->unk00;
-    self->unk1a0 = a3->unk08;
-    self->unk1a8 = a3->unk10;
+    self->unk198 = arSearchPolicy->unk00;
+    self->unk1a0 = arSearchPolicy->unk08;
+    self->unk1a8 = arSearchPolicy->unk10;
     return self;
 }
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatTargetMap
@@ -9465,9 +9465,9 @@ struct Elem2_8
 
 unsigned int BSTArray_CombatTargetArc_BSScrapArrayAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
@@ -11599,7 +11599,7 @@ extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatTargetMap(void* self, int auiType)
 {
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
@@ -11608,9 +11608,9 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatT
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
-    if (CombatPathDestinationActor_GetClassType_uiclassType == a2 && a1 != nullptr)
+    if (CombatPathDestinationActor_GetClassType_uiclassType == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0xd0;
+        return static_cast<char*>(self) + 0xd0;
     }
     return nullptr;
 }
@@ -11622,7 +11622,7 @@ extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatTargetMap(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatTargetMap(void* self, int auiType)
 {
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
@@ -11631,9 +11631,9 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatTargetMa
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
-    if (CombatPathDestinationActor_GetClassType_uiclassType == a2 && a1 != nullptr)
+    if (CombatPathDestinationActor_GetClassType_uiclassType == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x98;
+        return static_cast<char*>(self) + 0x98;
     }
     return nullptr;
 }
@@ -11645,7 +11645,7 @@ extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(void* self, int auiType)
 {
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
@@ -11654,9 +11654,9 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
-    if (CombatPathDestinationActor_GetClassType_uiclassType == a2 && a1 != nullptr)
+    if (CombatPathDestinationActor_GetClassType_uiclassType == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x78;
+        return static_cast<char*>(self) + 0x78;
     }
     return nullptr;
 }
@@ -11668,7 +11668,7 @@ extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindTargetLocation(void* self, int auiType)
 {
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
@@ -11677,9 +11677,9 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatP
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
-    if (CombatPathDestinationActor_GetClassType_uiclassType == a2 && a1 != nullptr)
+    if (CombatPathDestinationActor_GetClassType_uiclassType == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x40;
+        return static_cast<char*>(self) + 0x40;
     }
     return nullptr;
 }
@@ -12232,18 +12232,18 @@ uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_CombatTargetMap(char* arg0, uint32_t arg1)
+uint32_t BSTArray_InsertUninitialized_CombatTargetMap(char* self, uint32_t aiIndex)
 {
     struct Local30 {
         char* f0;
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x8);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x8);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_CombatTargetMap
@@ -13407,8 +13407,8 @@ struct SmartPtr {
 };
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern "C" bool CombatPathManager_QueuePath(void*, void*, const SmartPtr& p);
-bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation(Ref** self, void* arg2) {
-    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, SmartPtr(*self));
+bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation(Ref** self, void* apPath) {
+    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, SmartPtr(*self));
 }
 }   // namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindTargetLocation
 

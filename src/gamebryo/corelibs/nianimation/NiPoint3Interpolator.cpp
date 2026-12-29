@@ -71,19 +71,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiPoint3Interpolator_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiPoint3Interpolator_LoadBinary(uint64_t self, uint64_t kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
-    NiPoint3_LoadBinary(arg1 + 0x18, arg2);
-    const uint64_t callResult361 = NiStream_ResolveLinkID(arg2);
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    NiPoint3_LoadBinary(self + 0x18, kStream);
+    const uint64_t callResult361 = NiStream_ResolveLinkID(kStream);
+    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value411 == callResult361) {
         return callResult361;
     } else {
         if (!(callResult361 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = callResult361;
+        *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
         if (value411 == 0) {
             return callResult361;
         } else {
@@ -162,15 +162,15 @@ unsigned char NiKeyBasedInterpolator_RegisterStreamables();
 
 unsigned char NiPoint3Interpolator_RegisterStreamables(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned char r0 = NiKeyBasedInterpolator_RegisterStreamables();
-	if (!(unsigned char)r0)
+	unsigned char registerStreamables = NiKeyBasedInterpolator_RegisterStreamables();
+	if (!(unsigned char)registerStreamables)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)registerStreamables;
 	}
-	Type1_28* v0 = apThis->p28;
-	if (v0)
+	Type1_28* p282 = apThis->p28;
+	if (p282)
 	{
-	v0->V29(auiArg1);
+	p282->V29(auiArg1);
 	}
 	return 1;
 }
@@ -345,24 +345,24 @@ extern float NiInterpolator_INVALID_POINT3;
 extern float NiInterpolator_INVALID_POINT3_y;
 extern float NiInterpolator_INVALID_POINT3_z;
 
-uint64_t NiPoint3Interpolator_ctor_NiPosData(uint64_t arg1, uint64_t arg2)
+uint64_t NiPoint3Interpolator_ctor_NiPosData(uint64_t self, uint64_t pkPoint3Data)
 {
     NiKeyBasedInterpolator_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiPoint3Interpolator_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPoint3Interpolator_vftable);
     const float value3 = NiInterpolator_INVALID_POINT3;
-    *reinterpret_cast<float*>(arg1 + 0x18) = value3;
+    *reinterpret_cast<float*>(self + 0x18) = value3;
     const float value5 = NiInterpolator_INVALID_POINT3_y;
-    *reinterpret_cast<float*>(arg1 + 0x1c) = value5;
+    *reinterpret_cast<float*>(self + 0x1c) = value5;
     const float value7 = NiInterpolator_INVALID_POINT3_z;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = arg2;
-    *reinterpret_cast<float*>(arg1 + 0x20) = value7;
-    if (arg2 == 0) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 0;
-        return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x28) = pkPoint3Data;
+    *reinterpret_cast<float*>(self + 0x20) = value7;
+    if (pkPoint3Data == 0) {
+        *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+        return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2)->value);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 0;
-    return arg1;
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pkPoint3Data)->value);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    return self;
 }
 }   // namespace ns_NiPoint3Interpolator_ctor_NiPosData
 
@@ -429,23 +429,23 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t NiPoint3Interpolator_SetPoseValue(uint64_t arg1, uint64_t arg2)
+uint32_t NiPoint3Interpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value131 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue331 != 0)) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_2a*>(value131)->Invoke();
         }
     }
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value451;
-    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value501;
-    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value561;
+    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
+    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
+    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
     return value561;
 }
 }   // namespace ns_NiPoint3Interpolator_SetPoseValue

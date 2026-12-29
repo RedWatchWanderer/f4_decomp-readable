@@ -16,6 +16,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/OwnerStandIn.h"
 #include "BSFixedString.h"
+#include "fields/BGSBodyPart.h"
 
 // @f4 0x14055b7d0
 namespace ns_BGSBodyPart_lambda_3763db3e_ctor {
@@ -647,11 +648,11 @@ public:
 
 uint8_t * BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(uint8_t *);
 
-void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *a1,uint32_t a2,uint8_t *a3)
+void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *arQueued,uint32_t aePriority,uint8_t *apParent)
 {
     int64_t v1;
     uint32_t v2;
-    uint8_t *v3;
+    uint8_t *animationSystemUtils;
     int64_t *v4;
     struct { uint32_t f0; uint32_t f4; uint8_t f1; } m_s18;
 
@@ -660,32 +661,32 @@ void BGSBodyPart_QueueModels(uint8_t *self, uint8_t *a1,uint32_t a2,uint8_t *a3)
         m_s18.f0 = 1;
         m_s18.f4 = 0;
         m_s18.f1 = m_s18.f1 & 0xed | 0x2d;
-        v3 = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(a1);
-        ((TESModelDB::TESQueuedHandles *)(*(uint8_t **)v3))->AddRequest((TESModel *)((uint8_t *)(self + 0x50)), *(BSModelDB::DBTraits::ArgsType const *)((uint8_t *)&m_s18.f0));
+        animationSystemUtils = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(arQueued);
+        ((TESModelDB::TESQueuedHandles *)(*(uint8_t **)animationSystemUtils))->AddRequest((TESModel *)((uint8_t *)(self + 0x50)), *(BSModelDB::DBTraits::ArgsType const *)((uint8_t *)&m_s18.f0));
     }
-    v1 = *(int64_t *)(self + 0x88);
+    v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosionGenericDebris;
     if (v1 != 0) {
-        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),a1,a2,a3,0);
+        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),arQueued,aePriority,apParent,0);
     }
-    if (*(int64_t *)(self + 0x90) != 0) {
-        v4 = (int64_t *)(*(int64_t *)(self + 0x90) + 0xc0);
-        (*(vcall_t **)(*v4 + 0x38))((uint8_t *)(v4),a1,a2,a3,0);
+    if (*(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosion != 0) {
+        v4 = (int64_t *)(*(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosion + 0xc0);
+        (*(vcall_t **)(*v4 + 0x38))((uint8_t *)(v4),arQueued,aePriority,apParent,0);
     }
-    v1 = *(int64_t *)(self + 0xa0);
+    v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pDismemberGenericDebris;
     if (v1 != 0) {
-        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),a1,a2,a3,0);
+        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),arQueued,aePriority,apParent,0);
     }
-    if (*(int64_t *)(self + 0xa8) != 0) {
-        v4 = (int64_t *)(*(int64_t *)(self + 0xa8) + 0xc0);
-        (*(vcall_t **)(*v4 + 0x38))((uint8_t *)(v4),a1,a2,a3,0);
+    if (*(int64_t *)&((fields::BGSBodyPart *)self)->Data_pDismemberExplosion != 0) {
+        v4 = (int64_t *)(*(int64_t *)&((fields::BGSBodyPart *)self)->Data_pDismemberExplosion + 0xc0);
+        (*(vcall_t **)(*v4 + 0x38))((uint8_t *)(v4),arQueued,aePriority,apParent,0);
     }
-    v1 = *(int64_t *)(self + 0xe8);
+    v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pDismemberImpactDataSet;
     if (v1 != 0) {
-        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),a1,a2,a3,0);
+        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),arQueued,aePriority,apParent,0);
     }
-    v1 = *(int64_t *)(self + 0xf0);
+    v1 = *(int64_t *)&((fields::BGSBodyPart *)self)->Data_pExplosionImpactDataSet;
     if (v1 != 0) {
-        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),a1,a2,a3,0);
+        (*(vcall_t **)(*(int64_t *)(v1 + 0x20) + 0x38))((uint8_t *)(v1 + 0x20),arQueued,aePriority,apParent,0);
     }
     return;
 }
@@ -756,10 +757,10 @@ typedef uint64_t code_t(...);
 uint32_t BSGeometrySegmentData_GetNumSegments(int64_t a1);
 void BSGeometrySegmentData_DisableSegment(int64_t a1, uint32_t a2, uint32_t a3, char a4);
 
-int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* a1, int64_t* a2)
+int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* self, int64_t* apGeometry)
 {
     uint32_t subCount;
-    int64_t geometry = (**(code_t **)(*a2 + 0x1d8))(a2);
+    int64_t geometry = (**(code_t **)(*apGeometry + 0x1d8))(apGeometry);
     if (geometry != 0)
     {
         uint32_t index = 0;
@@ -768,9 +769,9 @@ int64_t BGSBodyPart_lambda_692286e6_operator_call(uint64_t* a1, int64_t* a2)
             return 0;
         do
         {
-            if (*(uint8_t*)*a1 == index)
+            if (*(uint8_t*)*self == index)
             {
-                BSGeometrySegmentData_DisableSegment(geometry, *(uint8_t*)*a1, 0xff, 1);
+                BSGeometrySegmentData_DisableSegment(geometry, *(uint8_t*)*self, 0xff, 1);
             }
             ++index;
             subCount = BSGeometrySegmentData_GetNumSegments(geometry);
@@ -788,7 +789,7 @@ void BSGeometrySegmentData_DisableSegment(__int64, int, int, int);
 int BSGeometrySegmentData_GetSubSegmentCount(__int64, int);
 int BSGeometrySegmentData_GetUserIndex(__int64, int, int);
 
-__int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 a0, __int64 a1)
+__int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 self, __int64 apGeometry)
 {
     __int64 v1006;
     __int64 v1007;
@@ -797,34 +798,34 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 a0, __int64 a1)
     __int64 v1022;
     __int64 v1023;
     unsigned int v1024;
-    unsigned int v1029;
+    unsigned int numSegments;
     __int64 v1038;
     unsigned int v1039;
     __int64 v1040;
-    unsigned int v1045;
+    unsigned int subSegmentCount;
     unsigned int v1054;
     unsigned int v1055;
     unsigned int v1063;
     __int64 v1089;
-    unsigned int v1094;
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
-    v1007 = (__int64)((__int64)(a0));
-    v1008 = (__int64)((__int64)(a1));
+    unsigned int numSegments2;
+    v1006 = (__int64)(*(__int64*)((char*)((__int64)(apGeometry))));
+    v1007 = (__int64)((__int64)(self));
+    v1008 = (__int64)((__int64)(apGeometry));
     v1013 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1006) + 472)))((__int64)(v1008));
     v1022 = (__int64)(v1013);
     if (v1013 != (__int64)0) {
         v1023 = (__int64)(v1013);
         v1024 = (unsigned int)((unsigned int)0);
-        v1029 = (int)BSGeometrySegmentData_GetNumSegments((__int64)(v1023));
-        if (v1029 != (unsigned int)0) {
+        numSegments = (int)BSGeometrySegmentData_GetNumSegments((__int64)(v1023));
+        if (numSegments != (unsigned int)0) {
             do {
                 v1038 = (__int64)(*(__int64*)((char*)(v1007)));
                 if ((int)*(int*)((char*)(v1038)) == (int)(v1024)) {
                     v1039 = (unsigned int)(v1024);
                     v1040 = (__int64)(v1022);
-                    v1045 = (int)BSGeometrySegmentData_GetSubSegmentCount((__int64)(v1040), (int)((int)(v1039)));
-                    v1054 = (unsigned int)(v1045);
-                    if (v1045 != (unsigned int)0) {
+                    subSegmentCount = (int)BSGeometrySegmentData_GetSubSegmentCount((__int64)(v1040), (int)((int)(v1039)));
+                    v1054 = (unsigned int)(subSegmentCount);
+                    if (subSegmentCount != (unsigned int)0) {
                         for (v1055 = (unsigned int)0; v1055 < v1054; v1055 = (unsigned int)(v1055 + (unsigned int)1)) {
                             v1063 = (int)BSGeometrySegmentData_GetUserIndex((__int64)(v1022), (int)((int)(v1024)), (int)((int)(v1055)));
                             if (v1063 == (unsigned int)102) {
@@ -835,8 +836,8 @@ __int64 BGSBodyPart_lambda_85893f47_operator_call(__int64 a0, __int64 a1)
                 }
                 v1089 = (__int64)(v1022);
                 v1024 = (unsigned int)(v1024 + (unsigned int)1);
-                v1094 = (int)BSGeometrySegmentData_GetNumSegments((__int64)(v1089));
-            } while (v1024 < v1094);
+                numSegments2 = (int)BSGeometrySegmentData_GetNumSegments((__int64)(v1089));
+            } while (v1024 < numSegments2);
             return (__int64)((int)(unsigned int)0);
         }
         return (__int64)((int)(unsigned int)0);
@@ -1588,21 +1589,21 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
-void BSScrapList_ModelReferenceEffect_dtor(int64_t *argument1)
+void BSScrapList_ModelReferenceEffect_dtor(int64_t *self)
 
 {
   int64_t value1;
-  uint64_t value2;
+  uint64_t threadScrapHeap;
 
   BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear();
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
-    value2 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(value2),(uint64_t)(value1));
-    *argument1 = 0;
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
+    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value1));
+    *self = 0;
   }
   return;
 }
@@ -1658,13 +1659,13 @@ void Buffer::BSTList_ModelReferenceEffect_BSTListScrapAllocator_dtor()
 namespace ns_BGSBodyPartDefs_HitReactionData_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 
-uint64_t BGSBodyPartDefs_HitReactionData_dtor(uint64_t arg1)
+uint64_t BGSBodyPartDefs_HitReactionData_dtor(uint64_t self)
 {
-    BSFixedString_dtor((arg1 + 0x20));
-    BSFixedString_dtor(arg1 + 0x18);
-    BSFixedString_dtor(arg1 + 0x10);
-    BSFixedString_dtor(arg1 + 0x8);
-    return BSFixedString_dtor(arg1);
+    BSFixedString_dtor((self + 0x20));
+    BSFixedString_dtor(self + 0x18);
+    BSFixedString_dtor(self + 0x10);
+    BSFixedString_dtor(self + 0x8);
+    return BSFixedString_dtor(self);
 }
 }   // namespace ns_BGSBodyPartDefs_HitReactionData_dtor
 

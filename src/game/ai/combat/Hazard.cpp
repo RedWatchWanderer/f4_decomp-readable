@@ -23,6 +23,7 @@
 #include "Actor.h"
 #include "NiAVObject.h"
 #include "BSTArray_inst.h"
+#include "fields/Hazard.h"
 
 // @f4 0x140fba9c0
 namespace ns_Hazard_lambda_3917b636_operator_call {
@@ -698,15 +699,15 @@ uint64_t TaskQueueInterface_QueueKillHazard(uint64_t, uint64_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-void Hazard_Kill(uint64_t arg1)
+void Hazard_Kill(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x148);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x148);
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x148) = (value1 | 8);
+    *reinterpret_cast<uint32_t*>(self + 0x148) = (value1 | 8);
     const uint64_t value3 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueKillHazard(value3, arg1);
+    TaskQueueInterface_QueueKillHazard(value3, self);
     return;
 }
 }   // namespace ns_Hazard_Kill
@@ -1010,17 +1011,17 @@ extern unsigned char BGSHazard_RTTI_Type_Descriptor[];
 extern unsigned char TESBoundObject_RTTI_Type_Descriptor[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Hazard;
 
-uint64_t Hazard_InitItemImpl(uint64_t arg1)
+uint64_t Hazard_InitItemImpl(uint64_t self)
 {
     TESObjectREFR_InitItemImpl();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint64_t callResult2 = RTDynamicCast(value2, 0, reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSHazard_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x120) = 0xbf800000u;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x130) = callResult2;
+    *reinterpret_cast<uint32_t*>(self + 0x120) = 0xbf800000u;
+    *reinterpret_cast<uint64_t*>(self + 0x130) = callResult2;
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult2 + 0xc4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x128) = value6;
+    *reinterpret_cast<uint32_t*>(self + 0x128) = value6;
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_Hazard;
-    return Hazard_Manager_Add(value8, arg1);
+    return Hazard_Manager_Add(value8, self);
 }
 }   // namespace ns_Hazard_InitItemImpl
 
@@ -1367,10 +1368,10 @@ void Hazard_StartSounds(Object*);
 void Hazard_FinishLoadGame(Object* apThis)
 {
 	Hazard_Manager_Add(BSTSingletonSDMBase_pinstanceS_Hazard, apThis);
-	unsigned int v0 = apThis->u10;
-	if (!((unsigned char)(v0 >> 0xb) & 1))
+	unsigned int u102 = apThis->u10;
+	if (!((unsigned char)(u102 >> 0xb) & 1))
 	{
-	if (!((unsigned char)(v0 >> 5) & 1))
+	if (!((unsigned char)(u102 >> 5) & 1))
 	{
 	TaskQueueInterface_QueueAttachHazardLight(TaskQueueInterface_pInstance, apThis);
 	Hazard_StartSounds(apThis);
@@ -1821,7 +1822,7 @@ bool TESDataHandler_IsFormIDCreated(void* registry, int index);
 
 bool Hazard_IsEditorCreated(void* object)
 {
-    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int*)((uint8_t*)object + 0x14));
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Hazard *)object)->iFormID);
 }
 }   // namespace ns_Hazard_IsEditorCreated
 
@@ -1833,7 +1834,7 @@ bool TESDataHandler_IsFormIDCreated(void* registry, int index);
 
 bool Hazard_IsPermanent(void* object)
 {
-    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int*)((uint8_t*)object + 0x14));
+    return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Hazard *)object)->iFormID);
 }
 }   // namespace ns_Hazard_IsPermanent
 
@@ -2554,9 +2555,9 @@ extern float fLastSpawnTime;
 float SetLastSpawnTime(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    const float value2 = ProcessLists_GetSystemTimeClock(value1, arg2, arg3, arg4);
-    fLastSpawnTime = value2;
-    return value2;
+    const float systemTimeClock = ProcessLists_GetSystemTimeClock(value1, arg2, arg3, arg4);
+    fLastSpawnTime = systemTimeClock;
+    return systemTimeClock;
 }
 }   // namespace ns_SetLastSpawnTime
 

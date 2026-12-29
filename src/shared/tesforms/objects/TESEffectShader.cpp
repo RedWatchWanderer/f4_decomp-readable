@@ -293,18 +293,18 @@ uint64_t TESTexture_ctor(uint64_t);
 extern unsigned char TESEffectShader_vftable_TESForm[];
 extern unsigned char TESEffectShader_vftable_TESModel[];
 
-uint64_t TESEffectShader_ctor(uint64_t arg1)
+uint64_t TESEffectShader_ctor(uint64_t self)
 {
     TESForm_ctor();
-    TESModel_ctor(arg1 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESEffectShader_vftable_TESForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESEffectShader_vftable_TESModel);
-    TESTexture_ctor(arg1 + 0xf8);
-    TESTexture_ctor(arg1 + 0x108);
-    TESTexture_ctor(arg1 + 0x118);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = 0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x58;
-    return arg1;
+    TESModel_ctor(self + 0x20);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESEffectShader_vftable_TESForm);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(TESEffectShader_vftable_TESModel);
+    TESTexture_ctor(self + 0xf8);
+    TESTexture_ctor(self + 0x108);
+    TESTexture_ctor(self + 0x118);
+    *reinterpret_cast<uint64_t*>(self + 0x128) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x58;
+    return self;
 }
 }   // namespace ns_TESEffectShader_ctor
 
@@ -682,22 +682,22 @@ uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t BGSAudio_GetSoundDescriptor_uint(uint32_t);
 
-void TESEffectShader_InitItemImpl(uint64_t arg1, uint64_t arg2)
+void TESEffectShader_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
-        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc0);
+        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
         outputValue1 = value191;
         if (!(value191 == 0)) {
             outputValue1 = value191;
-            const uint64_t callResult401 = TESForm_GetFile(arg1, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+            const uint64_t callResult401 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult401);
             const uint32_t value581 = outputValue1;
             const uint64_t callResult621 = BGSAudio_GetSoundDescriptor_uint(value581);
-            *reinterpret_cast<uint64_t*>(arg1 + 0xc0) = callResult621;
+            *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult621;
         }
-        TESForm_SetInitialized(arg1, 1);
+        TESForm_SetInitialized(self, 1);
     }
 }
 }   // namespace ns_TESEffectShader_InitItemImpl

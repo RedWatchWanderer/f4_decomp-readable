@@ -237,9 +237,9 @@ Object* BSInterpValueModifier_ctor_2(Object* apThis, Arg1* apArg1)
 	apThis->u5c = apArg1->u5c;
 	apThis->u60 = apArg1->u60;
 	apThis->u64 = apArg1->u64;
-	unsigned int v0 = apArg1->u68;
+	unsigned int u682 = apArg1->u68;
 	apThis->u30 = apThis->u30 | 2;
-	apThis->u68 = v0;
+	apThis->u68 = u682;
 	return apThis;
 }
 }   // namespace ns_BSInterpValueModifier_ctor_2

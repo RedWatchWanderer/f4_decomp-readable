@@ -1629,25 +1629,25 @@ public:
 
 void BGSProcedureGuardExecState_InitLoadGame(Object* apThis, unsigned __int64 auiArg1)
 {
-	Type1_10* v0 = apThis->p10;
-	if (v0)
+	Type1_10* p102 = apThis->p10;
+	if (p102)
 	{
-	v0->V26();
+	p102->V26();
 	}
-	Type2_20* v1 = apThis->p20;
-	if (v1)
+	Type2_20* p202 = apThis->p20;
+	if (p202)
 	{
-	v1->V26(auiArg1);
+	p202->V26(auiArg1);
 	}
 	Type3_8* v2 = apThis->p8;
 	if (v2)
 	{
 	v2->V26(auiArg1);
 	}
-	Type4_18* v3 = apThis->p18;
-	if (v3)
+	Type4_18* p182 = apThis->p18;
+	if (p182)
 	{
-	v3->V26(auiArg1);
+	p182->V26(auiArg1);
 	}
 }
 }   // namespace ns_BGSProcedureGuardExecState_InitLoadGame
@@ -2204,13 +2204,13 @@ struct A2
 
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* c, uint32_t index, void* fallback, void* a4);
 
-void* BGSProcedureBase_GetParam_BGSPackageDataTargetSelector_PackageTarget(void* a1, A2* a2, uint32_t a3, void* a4)
+void* BGSProcedureBase_GetParam_BGSPackageDataTargetSelector_PackageTarget(void* self, A2* arContext, uint32_t auiParamIndex, void* aDefault)
 {
-    void* fb = a2->m_pObj->m_pField10;
-    void* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)a1 + 8, a3, fb, a4);
+    void* fb = arContext->m_pObj->m_pField10;
+    void* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, auiParamIndex, fb, aDefault);
     if (r)
         return *(void**)((char*)r + 0x10);
-    return a4;
+    return aDefault;
 }
 }   // namespace ns_BGSProcedureBase_GetParam_BGSPackageDataTargetSelector_PackageTarget
 

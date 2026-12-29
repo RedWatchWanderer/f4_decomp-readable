@@ -250,19 +250,19 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiColorA_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiColorA_SaveBinary(uint64_t self, uint64_t stream)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141ba9c70_2b*>(value1)->Invoke(arg1, 4);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141ba9c70_2b*>(value1)->Invoke(self, 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba9c70_49*>(value5)->Invoke(arg1 + 0x4, 4);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba9c70_49*>(value5)->Invoke(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141ba9c70_67*>(value9)->Invoke(arg1 + 0x8, 4);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141ba9c70_67*>(value9)->Invoke(self + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141ba9c70_85*>(value13)->Invoke(arg1 + 0xc, 4);
+    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface141ba9c70_85*>(value13)->Invoke(self + 0xc, 4);
     *reinterpret_cast<uint64_t*>(value13 + 0x8) = (*reinterpret_cast<const uint64_t*>(value13 + 0x8) + callResult4);
     return callResult4;
 }
@@ -308,10 +308,10 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiColorA_SaveBinary_uint(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiColorA_SaveBinary_uint(uint64_t stream, uint64_t pkValues, uint64_t uiNumValues)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141ba9d60_17*>(value1)->Invoke(arg2, (static_cast<uint32_t>(arg3) << 4));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141ba9d60_17*>(value1)->Invoke(pkValues, (static_cast<uint32_t>(uiNumValues) << 4));
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }

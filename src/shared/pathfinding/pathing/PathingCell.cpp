@@ -272,9 +272,9 @@ uint64_t Pathing_GetFormByNumericID(uint64_t, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
-uint64_t PathingCell_GetWorldSpace(uint64_t arg1)
+uint64_t PathingCell_GetWorldSpace(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_Pathing;
     const uint64_t callResult1 = Pathing_GetFormByNumericID(value2, value1);
     if (!(callResult1 == 0)) {
@@ -494,8 +494,8 @@ Result0* PathingCell_GetCell();
 
 unsigned char PathingCell_QAttached()
 {
-	Result0* r0 = PathingCell_GetCell();
-	Result0* v0 = r0;
+	Result0* cell = PathingCell_GetCell();
+	Result0* v0 = cell;
 	if (v0)
 	{
 	if (v0->u44 == 8)

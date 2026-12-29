@@ -262,14 +262,14 @@ void BSThreadStagesManager_SetThreadStage(int auiStage)
 namespace ns_BSThreadStagesManager_TestThreadStage {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 
-bool BSThreadStagesManager_TestThreadStage(uint64_t arg1, uint64_t arg2)
+bool BSThreadStagesManager_TestThreadStage(uint64_t auiIndex, uint64_t auiStage)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(arg1)) * 8));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
     if (!(value3 == 0)) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(static_cast<uint32_t>(auiStage)) * 8));
         const uint32_t callResult1 = static_cast<uint32_t>(WaitForSingleObject(reinterpret_cast<void*>(value5), static_cast<DWORD>(0)));
         return callResult1 == 0;
     }
@@ -328,14 +328,14 @@ unsigned int BSThreadStagesManager_QLocalStageIndex()
 namespace ns_BSThreadStagesManager_Kill {
 void BSThreadStagesManager_ForEach_lambda_89f1a5d9(__int64, __int64);
 
-void BSThreadStagesManager_Kill(__int64 a0)
+void BSThreadStagesManager_Kill(__int64 self)
 {
     __int64 v1001;
     {
       __int64 v_lh1;
       v1001 = (__int64)((__int64)&v_lh1);
     }
-    BSThreadStagesManager_ForEach_lambda_89f1a5d9((__int64)((__int64)(a0)), (__int64)(v1001));
+    BSThreadStagesManager_ForEach_lambda_89f1a5d9((__int64)((__int64)(self)), (__int64)(v1001));
     return;
 }
 }   // namespace ns_BSThreadStagesManager_Kill

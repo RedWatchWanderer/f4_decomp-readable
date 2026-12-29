@@ -31,6 +31,7 @@
 #include "SEX.h"
 #include "NiPoint3A.h"
 #include "shared/FixedString.h"
+#include "fields/TESFurniture.h"
 
 // @f4 0x140198cb0
 namespace ns_BGSInteractionUtils_lambda_3917b636_operator_call {
@@ -133,17 +134,17 @@ namespace ns_InteractionUtils_InteractionData_ctor {
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t InteractionUtils_InteractionData_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t InteractionUtils_InteractionData_ctor(uint64_t self, uint64_t arIdleToPlayC, uint64_t arDynamicAnimationFilenameC, uint64_t arIdentifierC)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x18) - 0x8) = 0;
-    BSTArrayBase_ctor((arg1 + 0x18));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value5;
-    BSFixedString_ctor_2(arg1 + 0x28, arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = arg2;
-    return arg1;
+    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
+    BSTArrayBase_ctor((self + 0x18));
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arIdentifierC);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = value5;
+    BSFixedString_ctor_2(self + 0x28, arDynamicAnimationFilenameC);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = arIdleToPlayC;
+    return self;
 }
 }   // namespace ns_InteractionUtils_InteractionData_ctor
 
@@ -255,14 +256,14 @@ struct Context {
     uint32_t id;
 };
 
-bool InteractionUtils_CollectCombatData_IKeywordFormBase(Context* ctx, uint32_t arg2, void* arg3, void* arg4, BSScrapArray<OutEntry>* outArray)
+bool InteractionUtils_CollectCombatData_IKeywordFormBase(Context* ctx, uint32_t aeSex, void* apActor, void* arWeaponA, BSScrapArray<OutEntry>* outArray)
 {
     bool result = false;
     BSScrapArray<void*> arr1(0x10);
     BSScrapArray<Entry> arr2(0x10);
 
-    CollectQualifyingSubgraphsForRaceHelper(ctx->id, 1, 0, arg3, arg4, &arr1);
-    if (CreateIdleRootArray(ctx, arg2, &arr1, &arr2)) {
+    CollectQualifyingSubgraphsForRaceHelper(ctx->id, 1, 0, apActor, arWeaponA, &arr1);
+    if (CreateIdleRootArray(ctx, aeSex, &arr1, &arr2)) {
         outArray->Reserve(outArray->size + 0x20);
         for (uint32_t i = 0; i < arr2.size; ++i) {
             Entry& entry = static_cast<Entry*>(arr2.data)[i];
@@ -1130,7 +1131,7 @@ void BSTArrayBase_dtor(__int64);
 void BSScrapArrayAllocator_Deallocate(__int64);
 void BSFixedString_dtor(__int64);
 
-int GetIdlesAndCreateInteractionData(__int64 a0, int a1, int a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7)
+int GetIdlesAndCreateInteractionData(__int64 arRace, int aeSex, int auiAction, __int64 apActionRefr, __int64 apInteractionRefr, __int64 apFilter, __int64 arSubGraphIDA, __int64 arEntryDataA)
 {
     struct { __int64 q[11]; } lframe;
     __int64 v1010;
@@ -1168,7 +1169,7 @@ int GetIdlesAndCreateInteractionData(__int64 a0, int a1, int a2, __int64 a3, __i
     unsigned char v1110;
     __int64 v1119;
     __int64 v1120;
-    bool v1125;
+    bool collectQualifyingIdlesHelperData;
     __int64 v1134;
     unsigned int v1135;
     __int64 v1136;
@@ -1191,11 +1192,11 @@ int GetIdlesAndCreateInteractionData(__int64 a0, int a1, int a2, __int64 a3, __i
     __int64 v_l40;
     __int64 v_w_rsp;
     v1010 = (unsigned int)((unsigned int)0);
-    v1011 = (__int64)((__int64)(a0));
+    v1011 = (__int64)((__int64)(arRace));
     v1012 = (__int64)((__int64)&lframe + (__int64)80);
-    v1013 = (__int64)((__int64)(a3));
-    v1014 = (unsigned int)((unsigned int)(a2));
-    v1015 = (unsigned int)((unsigned int)(a1));
+    v1013 = (__int64)((__int64)(apActionRefr));
+    v1014 = (unsigned int)((unsigned int)(auiAction));
+    v1015 = (unsigned int)((unsigned int)(aeSex));
     v1016 = false;
     *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1010);
     *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(v1010);
@@ -1223,7 +1224,7 @@ int GetIdlesAndCreateInteractionData(__int64 a0, int a1, int a2, __int64 a3, __i
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1063);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1031);
     BSTArrayBase_InitialReserve((__int64)(v1066), (__int64)(v1065), (int)((int)(v1067)), (int)((int)(v1064)));
-    v1081 = (__int64)((__int64)(a6));
+    v1081 = (__int64)((__int64)(arSubGraphIDA));
     v1082 = (__int64)((__int64)&lframe + (__int64)56);
     v1083 = (unsigned int)(v1015);
     v1084 = (__int64)(v1011);
@@ -1235,15 +1236,15 @@ int GetIdlesAndCreateInteractionData(__int64 a0, int a1, int a2, __int64 a3, __i
         *(int*)((char*)((__int64)&lframe)) = (int)(v1098);
         v1101 = (__int64)((__int64)&lframe + (__int64)24);
         v1102 = (__int64)(v1013);
-        v1103 = (__int64)((__int64)(a5));
-        v1104 = (__int64)((__int64)(a4));
+        v1103 = (__int64)((__int64)(apFilter));
+        v1104 = (__int64)((__int64)(apInteractionRefr));
         v1105 = (unsigned int)(v1014);
         v1110 = (unsigned char)CollectQualifyingIdlesForBehaviors((__int64)(v1100), (__int64)(v1099), (int)((int)(v1105)), (__int64)(v1102), (__int64)(v1104), (__int64)(v1103), (unsigned char)(false), (__int64)(v1101));
         if (v1110 != (unsigned char)0) {
-            v1119 = (__int64)((__int64)(a7));
+            v1119 = (__int64)((__int64)(arEntryDataA));
             v1120 = (__int64)((__int64)&lframe + (__int64)24);
-            v1125 = CreateInteractionDataForIdles_BSScrapArray_CollectQualifyingIdlesHelperData((__int64)(v1120), (__int64)(v1119));
-            v1016 = v1125;
+            collectQualifyingIdlesHelperData = CreateInteractionDataForIdles_BSScrapArray_CollectQualifyingIdlesHelperData((__int64)(v1120), (__int64)(v1119));
+            v1016 = collectQualifyingIdlesHelperData;
         }
     }
     v1134 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 32));
@@ -1705,7 +1706,7 @@ struct Array {
     uint8_t m_o18[8];
 };
 
-uint32_t BSTArray_Add_InteractionData(Array* pThis, uint64_t arg2, const void* arg3, const uint64_t* arg4) {
+uint32_t BSTArray_Add_InteractionData(Array* pThis, uint64_t aP0, const void* aP1, const uint64_t* aP2) {
     BSTArrayAllocatorFunctor_Scrap functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_o08 = pThis;
@@ -1718,9 +1719,9 @@ uint32_t BSTArray_Add_InteractionData(Array* pThis, uint64_t arg2, const void* a
             pElem->m_o08 = 0;
             pElem->m_o10 = 0;
             BSTArrayBase_ctor(&pElem->m_o18);
-            pElem->m_o20 = *arg4;
-            BSFixedString_ctor_2(&pElem->m_o28, arg3);
-            pElem->m_o30 = arg2;
+            pElem->m_o20 = *aP2;
+            BSFixedString_ctor_2(&pElem->m_o28, aP1);
+            pElem->m_o30 = aP0;
         }
     }
     return idx;
@@ -1755,7 +1756,7 @@ struct Array {
 extern uint32_t BSTArrayBase_AddUninitialized(void* pBase, BSTArrayAllocatorFunctor* pFunctor, uint32_t uSize, uint32_t uElemSize);
 extern void BSFixedString_ctor_2(void* pDst, const void* pSrc);
 
-uint32_t BSTArray_Add_CollectQualifyingIdlesHelperData(Array* pThis, uint64_t a2, const void* a3, const void* a4, const uint64_t* a5) {
+uint32_t BSTArray_Add_CollectQualifyingIdlesHelperData(Array* pThis, uint64_t aP0, const void* aP1, const void* aP2, const uint64_t* aP3) {
     BSTArrayAllocatorFunctor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_o8 = pThis;
@@ -1764,10 +1765,10 @@ uint32_t BSTArray_Add_CollectQualifyingIdlesHelperData(Array* pThis, uint64_t a2
     if (idx != 0xFFFFFFFF) {
         Elem* pDst = &pThis->m_o8[idx];
         if (pDst) {
-            pDst->m_o0 = *a5;
-            BSFixedString_ctor_2(&pDst->m_o8, a3);
-            BSFixedString_ctor_2(&pDst->m_o10, a4);
-            pDst->m_o18 = a2;
+            pDst->m_o0 = *aP3;
+            BSFixedString_ctor_2(&pDst->m_o8, aP1);
+            BSFixedString_ctor_2(&pDst->m_o10, aP2);
+            pDst->m_o18 = aP0;
         }
     }
     return idx;
@@ -2139,13 +2140,13 @@ struct Owner
     Item* items;
 };
 
-void BSTArray_ConstructItems_BGSInteractionUtils(Owner* owner, uint32_t index, uint32_t count, void* a4, void* a5, void* a6, uint8_t flag)
+void BSTArray_ConstructItems_BGSInteractionUtils(Owner* owner, uint32_t index, uint32_t count, void* aP0, void* aP1, void* aP2, uint8_t flag)
 {
     Item* item = &owner->items[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (item != 0)
-            BGSBehaviorRootData_ctor_BSFixedString(item, a4, a5, a6, flag);
+            BGSBehaviorRootData_ctor_BSFixedString(item, aP0, aP1, aP2, flag);
         ++item;
     }
 }
@@ -2169,13 +2170,13 @@ struct Owner
     Item* items;
 };
 
-void BSTArray_ConstructItems_BGSInteractionUtils_2(Owner* owner, uint32_t index, uint32_t count, void* a4, void* a5, void* a6, uint8_t flag)
+void BSTArray_ConstructItems_BGSInteractionUtils_2(Owner* owner, uint32_t index, uint32_t count, void* aP0, void* aP1, void* aP2, uint8_t flag)
 {
     Item* item = &owner->items[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (item != 0)
-            BGSBehaviorRootData_ctor_BSFixedString(item, a4, a5, a6, flag);
+            BGSBehaviorRootData_ctor_BSFixedString(item, aP0, aP1, aP2, flag);
         ++item;
     }
 }
@@ -2609,22 +2610,22 @@ namespace ns_TESFurniture_ForEachEnabledMarker_CollectMarkerDataFunctor {
 extern uint32_t CollectMarkerDataFunctor_operator_call(uint64_t, uint32_t, uint64_t);
 extern uint32_t TESFurniture_GetMarkerEnabled(uint64_t, uint32_t);
 
-void TESFurniture_ForEachEnabledMarker_CollectMarkerDataFunctor(int64_t argument1,uint64_t argument2)
+void TESFurniture_ForEachEnabledMarker_CollectMarkerDataFunctor(int64_t self,uint64_t arFunc)
 {
-  char value1;
-  uint32_t value2 = 1;
-  uint32_t value3 = 0;
+  char markerEnabled;
+  uint32_t markersArray_pBuffer = 1;
+  uint32_t index = 0;
 
   do {
-    if (value3 >= *(uint32_t *)(argument1 + 0x198)) {
+    if (index >= ((fields::TESFurniture *)self)->MarkersArray_iSize) {
       return;
     }
-    value1 = TESFurniture_GetMarkerEnabled((uint64_t)(argument1), (uint32_t)(value3));
-    if (value1 != '\0') {
-      value2 = CollectMarkerDataFunctor_operator_call((uint64_t)(argument2), (uint32_t)(value3), (uint64_t)((uint64_t)value3 * 0x20 + *(int64_t *)(argument1 + 0x188)));
+    markerEnabled = TESFurniture_GetMarkerEnabled((uint64_t)(self), (uint32_t)(index));
+    if (markerEnabled != '\0') {
+      markersArray_pBuffer = CollectMarkerDataFunctor_operator_call((uint64_t)(arFunc), (uint32_t)(index), (uint64_t)((uint64_t)index * 0x20 + *(int64_t *)&((fields::TESFurniture *)self)->MarkersArray_pBuffer));
     }
-    value3 = value3 + 1;
-  } while (value2 == 1);
+    index = index + 1;
+  } while (markersArray_pBuffer == 1);
   return;
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarker_CollectMarkerDataFunctor
@@ -3700,15 +3701,15 @@ void BSTArrayBase_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor(int64_t arg1)
+void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor(int64_t self)
 {
   int64_t value1;
   uint64_t value2;
 
-  if (*(int64_t *)(arg1 + 8) != 0) {
-    if (*(uint32_t *)(arg1 + 0x18) != 0) {
-      value1 = *(int64_t *)(arg1 + 8) + 8;
-      value2 = (uint64_t)*(uint32_t *)(arg1 + 0x18);
+  if (*(int64_t *)(self + 8) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value1 = *(int64_t *)(self + 8) + 8;
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -3716,10 +3717,10 @@ void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor(int64_
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSScrapArrayAllocator_Deallocate((uint64_t)(arg1));
-    *(uint32_t *)(arg1 + 0x18) = 0;
+    BSScrapArrayAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 0x18) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(arg1 + 0x18));
+  BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
 }   // namespace ns_BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_dtor
@@ -3729,15 +3730,15 @@ namespace ns_BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(int64_t argument1)
+void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(int64_t self)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(argument1 + 8);
+  value1 = *(int64_t *)(self + 8);
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         if (*(int64_t *)(value1 + 8) != 0) {
           BSScrapArrayAllocator_Deallocate((uint64_t)(value1));
@@ -3748,10 +3749,10 @@ void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(in
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    BSScrapArrayAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 0x18) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x18));
+  BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
 }   // namespace ns_BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor
@@ -3799,15 +3800,15 @@ namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor {
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor(int64_t argument1)
+void BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor(int64_t self)
 {
   uint32_t *value1;
   uint64_t value2;
 
-  if (*(int64_t *)(argument1 + 8) != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value1 = (uint32_t *)(*(int64_t *)(argument1 + 8) + 0x20);
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+  if (*(int64_t *)(self + 8) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value1 = (uint32_t *)(*(int64_t *)(self + 8) + 0x20);
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         if (*(int64_t *)(value1 + -4) != 0) {
           BSScrapArrayAllocator_Deallocate((uint64_t)(value1 + -6));
@@ -3818,10 +3819,10 @@ void BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor(int64_t arg
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    BSScrapArrayAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 0x18) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x18));
+  BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
 }   // namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_dtor
@@ -5037,16 +5038,16 @@ namespace ns_BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_Cle
 void BSFixedString_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_Clear(int64_t argument1,char argument2)
+void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_Clear(int64_t self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  if (*(int64_t *)(argument1 + 8) != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value1 = *(int64_t *)(argument1 + 8) + 8;
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+  if (*(int64_t *)(self + 8) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value1 = *(int64_t *)(self + 8) + 8;
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -5054,10 +5055,10 @@ void BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_Clear(int64
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
   }
   return;
 }
@@ -5068,16 +5069,16 @@ namespace ns_BSTArray_Clear_CollectQualifyingSubgraphsHelperData {
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 
-void BSTArray_Clear_CollectQualifyingSubgraphsHelperData(int64_t argument1,char argument2)
+void BSTArray_Clear_CollectQualifyingSubgraphsHelperData(int64_t self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(argument1 + 8);
+  value1 = *(int64_t *)(self + 8);
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         if (*(int64_t *)(value1 + 8) != 0) {
           BSScrapArrayAllocator_Deallocate((uint64_t)(value1));
@@ -5088,10 +5089,10 @@ void BSTArray_Clear_CollectQualifyingSubgraphsHelperData(int64_t argument1,char 
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
   }
   return;
 }
@@ -5130,7 +5131,7 @@ void AnimationSystemUtils_UtilsClipData_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 
-void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64_t argument1,char argument2)
+void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64_t self,char abFreeMemory)
 
 {
   int64_t value1;
@@ -5138,10 +5139,10 @@ void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64
   uint64_t value3;
   int64_t value4;
 
-  value4 = *(int64_t *)(argument1 + 8);
+  value4 = *(int64_t *)(self + 8);
   if (value4 != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value4 + 0x28));
         value1 = *(int64_t *)(value4 + 8);
@@ -5162,10 +5163,10 @@ void BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear(int64
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
   }
   return;
 }
@@ -6349,12 +6350,12 @@ LocalHkVector4Comparison LocalHkVector4::hkSimdFloat32_greater(const LocalHkVect
 
 // @f4 0x1401a3100
 namespace ns_hknpConvexShape_init {
-uint32_t hknpConvexShape_init(uint64_t arg1, uint64_t arg2, float arg3, uint64_t arg4)
+uint32_t hknpConvexShape_init(uint64_t self, uint64_t numVertices, float radius, uint64_t sizeOfBaseClass)
 {
-    *reinterpret_cast<uint16_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x10) | 1);
-    *reinterpret_cast<float*>(arg1 + 0x14) = arg3;
-    *reinterpret_cast<uint16_t*>(arg1 + 0x30) = static_cast<uint16_t>(arg2);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x32) = (((static_cast<uint16_t>(arg4) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
+    *reinterpret_cast<uint16_t*>(self + 0x10) = (*reinterpret_cast<const uint16_t*>(self + 0x10) | 1);
+    *reinterpret_cast<float*>(self + 0x14) = radius;
+    *reinterpret_cast<uint16_t*>(self + 0x30) = static_cast<uint16_t>(numVertices);
+    *reinterpret_cast<uint16_t*>(self + 0x32) = (((static_cast<uint16_t>(sizeOfBaseClass) + 15) & static_cast<uint16_t>(0xfff0)) - 0x30);
     return 0xfff0;
 }
 }   // namespace ns_hknpConvexShape_init
@@ -6504,29 +6505,29 @@ struct hkMxRealf_4_setSelect_Struct {
     __m128 unk30;
 };
 
-extern "C" void hkMxRealf_4_setSelect(hkMxRealf_4_setSelect_Struct* self, const hkMxRealf_4_setSelect_Struct* a2, const hkMxRealf_4_setSelect_Struct* a3, const hkMxRealf_4_setSelect_Struct* a4)
+extern "C" void hkMxRealf_4_setSelect(hkMxRealf_4_setSelect_Struct* self, const hkMxRealf_4_setSelect_Struct* mask, const hkMxRealf_4_setSelect_Struct* trueValue, const hkMxRealf_4_setSelect_Struct* falseValue)
 {
-    __m128 v0 = a2->unk00;
-    __m128 v1 = _mm_and_ps(a3->unk00, v0);
-    __m128 v2 = _mm_andnot_ps(v0, a4->unk00);
+    __m128 v0 = mask->unk00;
+    __m128 v1 = _mm_and_ps(trueValue->unk00, v0);
+    __m128 v2 = _mm_andnot_ps(v0, falseValue->unk00);
     v1 = _mm_or_ps(v1, v2);
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v1);
 
-    __m128 v3 = a2->unk10;
-    __m128 v4 = _mm_and_ps(a3->unk10, v3);
-    v3 = _mm_andnot_ps(v3, a4->unk10);
+    __m128 v3 = mask->unk10;
+    __m128 v4 = _mm_and_ps(trueValue->unk10, v3);
+    v3 = _mm_andnot_ps(v3, falseValue->unk10);
     v3 = _mm_or_ps(v3, v4);
     _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v3);
 
-    __m128 v5 = a2->unk20;
-    __m128 v6 = _mm_and_ps(a3->unk20, v5);
-    v5 = _mm_andnot_ps(v5, a4->unk20);
+    __m128 v5 = mask->unk20;
+    __m128 v6 = _mm_and_ps(trueValue->unk20, v5);
+    v5 = _mm_andnot_ps(v5, falseValue->unk20);
     v5 = _mm_or_ps(v5, v6);
     _mm_store_ps(reinterpret_cast<float*>(&self->unk20), v5);
 
-    __m128 v7 = a2->unk30;
-    __m128 v8 = _mm_and_ps(a3->unk30, v7);
-    v7 = _mm_andnot_ps(v7, a4->unk30);
+    __m128 v7 = mask->unk30;
+    __m128 v8 = _mm_and_ps(trueValue->unk30, v7);
+    v7 = _mm_andnot_ps(v7, falseValue->unk30);
     v7 = _mm_or_ps(v7, v8);
     _mm_store_ps(reinterpret_cast<float*>(&self->unk30), v7);
 }
@@ -6541,29 +6542,29 @@ struct hkMxRealf_4_setSelect_Struct {
     __m128 unk30;
 };
 
-extern "C" void hkMxVectorf_4_setSelect(hkMxRealf_4_setSelect_Struct* self, const hkMxRealf_4_setSelect_Struct* a2, const hkMxRealf_4_setSelect_Struct* a3, const hkMxRealf_4_setSelect_Struct* a4)
+extern "C" void hkMxVectorf_4_setSelect(hkMxRealf_4_setSelect_Struct* self, const hkMxRealf_4_setSelect_Struct* mask, const hkMxRealf_4_setSelect_Struct* trueValue, const hkMxRealf_4_setSelect_Struct* falseValue)
 {
-    __m128 v0 = a2->unk00;
-    __m128 v1 = _mm_and_ps(a3->unk00, v0);
-    __m128 v2 = _mm_andnot_ps(v0, a4->unk00);
+    __m128 v0 = mask->unk00;
+    __m128 v1 = _mm_and_ps(trueValue->unk00, v0);
+    __m128 v2 = _mm_andnot_ps(v0, falseValue->unk00);
     v1 = _mm_or_ps(v1, v2);
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v1);
 
-    __m128 v3 = a2->unk10;
-    __m128 v4 = _mm_and_ps(a3->unk10, v3);
-    v3 = _mm_andnot_ps(v3, a4->unk10);
+    __m128 v3 = mask->unk10;
+    __m128 v4 = _mm_and_ps(trueValue->unk10, v3);
+    v3 = _mm_andnot_ps(v3, falseValue->unk10);
     v3 = _mm_or_ps(v3, v4);
     _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v3);
 
-    __m128 v5 = a2->unk20;
-    __m128 v6 = _mm_and_ps(a3->unk20, v5);
-    v5 = _mm_andnot_ps(v5, a4->unk20);
+    __m128 v5 = mask->unk20;
+    __m128 v6 = _mm_and_ps(trueValue->unk20, v5);
+    v5 = _mm_andnot_ps(v5, falseValue->unk20);
     v5 = _mm_or_ps(v5, v6);
     _mm_store_ps(reinterpret_cast<float*>(&self->unk20), v5);
 
-    __m128 v7 = a2->unk30;
-    __m128 v8 = _mm_and_ps(a3->unk30, v7);
-    v7 = _mm_andnot_ps(v7, a4->unk30);
+    __m128 v7 = mask->unk30;
+    __m128 v8 = _mm_and_ps(trueValue->unk30, v7);
+    v7 = _mm_andnot_ps(v7, falseValue->unk30);
     v7 = _mm_or_ps(v7, v8);
     _mm_store_ps(reinterpret_cast<float*>(&self->unk30), v7);
 }

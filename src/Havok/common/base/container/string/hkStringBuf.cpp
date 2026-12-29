@@ -76,7 +76,7 @@ struct StringState
 
 void hkStringBuf_appendJoin(StringState* self, void* arg2, void* arg3, void* arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7);
 
-StringState* hkStringBuf_ctor_char_2(StringState* self, void* arg2, void* arg3, void* arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7)
+StringState* hkStringBuf_ctor_char_2(StringState* self, void* s0, void* s1, void* s2, uint64_t s3, uint64_t s4, uint64_t s5)
 {
     char* buffer = self->buffer;
     self->refCount = 0;
@@ -84,7 +84,7 @@ StringState* hkStringBuf_ctor_char_2(StringState* self, void* arg2, void* arg3, 
     self->data = buffer;
     *buffer = 0;
     ++self->refCount;
-    hkStringBuf_appendJoin(self, arg2, arg3, arg4, arg5, arg6, arg7);
+    hkStringBuf_appendJoin(self, s0, s1, s2, s3, s4, s5);
     return self;
 }
 }   // namespace ns_hkStringBuf_ctor_char_2
@@ -782,11 +782,11 @@ namespace ns_hkStringBuf_setJoin {
 extern void hkStringBuf_clear(void);
 extern void hkStringBuf_appendJoin(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t hkStringBuf_setJoin(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6,uint64_t argument7)
+uint64_t hkStringBuf_setJoin(uint64_t self,uint64_t s0,uint64_t s1,uint64_t s2, uint64_t s3,uint64_t s4,uint64_t s5)
 {
   hkStringBuf_clear();
-  hkStringBuf_appendJoin((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6), (uint64_t)(argument7));
-  return argument1;
+  hkStringBuf_appendJoin((uint64_t)(self), (uint64_t)(s0), (uint64_t)(s1), (uint64_t)(s2), (uint64_t)(s3), (uint64_t)(s4), (uint64_t)(s5));
+  return self;
 }
 }   // namespace ns_hkStringBuf_setJoin
 
@@ -998,17 +998,17 @@ extern void hkStringBuf_setLength(uint64_t, uint32_t);
 extern uint32_t hkString_strLen(uint64_t);
 extern void hkMemUtil_memCpy(uint64_t, uint64_t, uint32_t);
 
-void hkStringBuf_append(int64_t *argument1,int64_t argument2,int argument3)
+void hkStringBuf_append(int64_t *self,int64_t s,int len)
 {
   int value1;
 
-  if (argument2 != 0) {
-    if (argument3 < 0) {
-      argument3 = hkString_strLen((uint64_t)(argument2));
+  if (s != 0) {
+    if (len < 0) {
+      len = hkString_strLen((uint64_t)(s));
     }
-    value1 = (int)argument1[1] + -1;
-    hkStringBuf_setLength((uint64_t)(argument1), (uint32_t)(value1 + argument3));
-    hkMemUtil_memCpy((uint64_t)((int64_t)value1 + *argument1), (uint64_t)(argument2), (uint32_t)(argument3));
+    value1 = (int)self[1] + -1;
+    hkStringBuf_setLength((uint64_t)(self), (uint32_t)(value1 + len));
+    hkMemUtil_memCpy((uint64_t)((int64_t)value1 + *self), (uint64_t)(s), (uint32_t)(len));
   }
   return;
 }
@@ -1236,16 +1236,16 @@ int hkMath_max2_int_int_hkStringBuf(int apArg1, int apArg2)
 
 // @f4 0x14175d290
 namespace ns_hkArrayUtil_constructWithArray_char {
-void hkArrayUtil_constructWithArray_char(uint8_t *argument1,int argument2,int64_t argument3)
+void hkArrayUtil_constructWithArray_char(uint8_t *t,int n,int64_t tcopy)
 {
   uint8_t *value1;
   int64_t value2;
 
-  value2 = (int64_t)argument2;
-  if (0 < argument2) {
-    value1 = argument1;
+  value2 = (int64_t)n;
+  if (0 < n) {
+    value1 = t;
     do {
-      *value1 = value1[argument3 - (int64_t)argument1];
+      *value1 = value1[tcopy - (int64_t)t];
       value2 = value2 + -1;
       value1 = value1 + 1;
     } while (value2 != 0);

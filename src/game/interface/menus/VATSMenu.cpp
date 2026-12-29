@@ -180,35 +180,35 @@ extern char* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VATSMenu_dtor(char* arg0)
+void VATSMenu_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = VATSMenu_vftable_SWFToCodeFunctionHandler;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = VATSMenu_vftable_BSInputEventUser;
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = VATSMenu_vftable;
+    *reinterpret_cast<char**>(self) = VATSMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((self + 0x10)) = VATSMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>((self + 0xE0)) = VATSMenu_vftable;
     char* result1 = HUDMode_QVATS();
     SendHUDMessage_PopHudMode(result1);
     char* value3 = BSTSingletonSDMBase_pinstanceS_ControlMap;
     ControlMap_PopInputContext(value3, 0xE);
     char* value5 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (value5 != 0) {
-        BSTEventSource_MenuOpenCloseEvent_UnregisterSink((value5 + 0x18), (arg0 + 0xE0));
+        BSTEventSource_MenuOpenCloseEvent_UnregisterSink((value5 + 0x18), (self + 0xE0));
     }
-    char* value8 = *reinterpret_cast<char**>((arg0 + 0xE8));
+    char* value8 = *reinterpret_cast<char**>((self + 0xE8));
     if (value8 != 0) {
         char* value9 = *reinterpret_cast<char**>(value8);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value8))[0](value8, 1);
     }
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = BSTEventSink_MenuOpenCloseEvent_vftable;
-    GameMenuBase_dtor(arg0);
+    *reinterpret_cast<char**>((self + 0xE0)) = BSTEventSink_MenuOpenCloseEvent_vftable;
+    GameMenuBase_dtor(self);
 }
 }   // namespace ns_VATSMenu_dtor
 
 // @f4 0x140bd3d30
 namespace ns_VATSMenu_ShouldHandleEvent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void VATSMenu_ShouldHandleEvent(char* arg0)
+void VATSMenu_ShouldHandleEvent(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xD8));
+    char* value1 = *reinterpret_cast<char**>((self + 0xD8));
     char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[1]((value1 + 0xB0));
 }
@@ -217,9 +217,9 @@ void VATSMenu_ShouldHandleEvent(char* arg0)
 // @f4 0x140bd3e60
 namespace ns_VATSMenu_HandleEvent_CursorMoveEvent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void VATSMenu_HandleEvent_CursorMoveEvent(char* arg0)
+void VATSMenu_HandleEvent_CursorMoveEvent(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xD8));
+    char* value1 = *reinterpret_cast<char**>((self + 0xD8));
     char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[5]((value1 + 0xB0));
 }
@@ -228,9 +228,9 @@ void VATSMenu_HandleEvent_CursorMoveEvent(char* arg0)
 // @f4 0x140bd3e80
 namespace ns_VATSMenu_HandleEvent_ThumbstickEvent {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void VATSMenu_HandleEvent_ThumbstickEvent(char* arg0)
+void VATSMenu_HandleEvent_ThumbstickEvent(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xD8));
+    char* value1 = *reinterpret_cast<char**>((self + 0xD8));
     char* value2 = *reinterpret_cast<char**>((value1 + 0xB0));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0xB0)))[4]((value1 + 0xB0));
 }
@@ -1058,8 +1058,8 @@ unsigned int VATSMenu_lambda_e70009a0_operator_call(Object* apThis, Arg1* apArg1
 	if ((unsigned char)r0)
 	{
 	Type4_0* v1 = apThis->p0;
-	unsigned __int64 r1 = TESObjectREFR_GetHandle(apArg1->p0, &kLocal10);
-	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(r1, v1->u0);
+	unsigned __int64 handle = TESObjectREFR_GetHandle(apArg1->p0, &kLocal10);
+	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, v1->u0);
 	if ((unsigned char)r2)
 	{
 	VATSMenu_lambda_4aff7326_operator_call(apThis->u8, apArg1->p0);
@@ -2072,15 +2072,15 @@ struct RefCounted
 extern "C" __declspec(noalias) bool VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(Object* a1, SmartPtr** a2);
 extern "C" void VATSMenuPrivate_VatsMenuObj_SetMenuState(Object* a1, int state);
 
-void VATSMenuPrivate_VatsMenuObj_StartPlayback(Object* __restrict a1)
+void VATSMenuPrivate_VatsMenuObj_StartPlayback(Object* __restrict self)
 {
     RefCounted* target = 0;
     {
         union { SmartPtr* sptarget; unsigned char pad_1[8]; }; sptarget = 0;
 
-        if (VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(a1, &sptarget) && a1->field_1228 != 0)
+        if (VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(self, &sptarget) && self->field_1228 != 0)
         {
-            VATSMenuPrivate_VatsMenuObj_SetMenuState(a1, 5);
+            VATSMenuPrivate_VatsMenuObj_SetMenuState(self, 5);
         }
         target = (RefCounted*)sptarget;
     }
@@ -2753,15 +2753,15 @@ namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_CursorMoveEvent {
 void VATSMenuPrivate_VatsMenuObj_MousePickLimb(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VATSMenuPrivate_VatsMenuObj_HandleEvent_CursorMoveEvent(char* arg0, char* arg1)
+void VATSMenuPrivate_VatsMenuObj_HandleEvent_CursorMoveEvent(char* self, char* apEvent)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x1188));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x1188));
     if (value1 != 5) {
-        VATSMenuPrivate_VatsMenuObj_MousePickLimb((arg0 - 0xB0));
-        *reinterpret_cast<uint32_t*>((arg1 + 0x24)) = 2;
+        VATSMenuPrivate_VatsMenuObj_MousePickLimb((self - 0xB0));
+        *reinterpret_cast<uint32_t*>((apEvent + 0x24)) = 2;
         return;
     }
-    *reinterpret_cast<uint32_t*>((arg1 + 0x24)) = 2;
+    *reinterpret_cast<uint32_t*>((apEvent + 0x24)) = 2;
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_CursorMoveEvent
 
@@ -3362,7 +3362,7 @@ namespace ns_VATSMenu_lambda_1d21f37d_operator_call {
 void BSTArray_ForEach_lambda_b157552f(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t VATSMenu_lambda_1d21f37d_operator_call(char* arg0, char* arg1)
+uint32_t VATSMenu_lambda_1d21f37d_operator_call(char* self, char* arREFR)
 {
     struct Local20 {
         char* f0;
@@ -3370,8 +3370,8 @@ uint32_t VATSMenu_lambda_1d21f37d_operator_call(char* arg0, char* arg1)
     };
     Local20 out1;
     uint8_t out2;
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    out1.f0 = arg1;
+    char* value1 = *reinterpret_cast<char**>(self);
+    out1.f0 = arREFR;
     out2 = 0x0;
     out1.f8 = &out2;
     BSTArray_ForEach_lambda_b157552f((value1 + 0x6A0), &out1);
@@ -3856,19 +3856,19 @@ void VATSMenuPrivate_PartInfo_IssueRaycast(char*);
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t VATSMenu_lambda_d8db24ab_helper_func_cdecl(char* arg0)
+uint32_t VATSMenu_lambda_d8db24ab_helper_func_cdecl(char* arpart)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value1 = *reinterpret_cast<char**>((arpart + 0x10));
     char* value2 = *reinterpret_cast<char**>((value1 + 0x88));
     if (value2 == 0) {
         char* value3 = *reinterpret_cast<char**>((value1 + 0x90));
         if (value3 == 0) {
             VatsEffectTarget_CreateOcclusionQueries(value1);
             char* value5 = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueVATSOcclusionQuery(value5, (arg0 + 0x10));
+            TaskQueueInterface_QueueVATSOcclusionQuery(value5, (arpart + 0x10));
         }
     }
-    VATSMenuPrivate_PartInfo_IssueRaycast(arg0);
+    VATSMenuPrivate_PartInfo_IssueRaycast(arpart);
     return 1;
 }
 }   // namespace ns_VATSMenu_lambda_d8db24ab_helper_func_cdecl
@@ -4134,10 +4134,10 @@ struct Local {
 };
 
 // Looks the object up and releases it.  src: reasoned name
-bool VATSMenu_lambda_ad3e34fb_helper_func_cdecl(void* a1)
+bool VATSMenu_lambda_ad3e34fb_helper_func_cdecl(void* ahActor)
 {
     Local* local = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(a1, &local);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(ahActor, &local);
 
     if (local)
     {
@@ -4157,12 +4157,12 @@ bool VATSMenu_lambda_ad3e34fb_helper_func_cdecl(void* a1)
 namespace ns_VATSMenu_lambda_7290c9d2_operator_call {
 uint64_t VATSMenuPrivate_IsValidVATSTarget_Actor(uint64_t, uint8_t);
 
-bool VATSMenu_lambda_7290c9d2_operator_call(uint64_t arg1, uint64_t arg2)
+bool VATSMenu_lambda_7290c9d2_operator_call(uint64_t self, uint64_t ahTarget)
 {
-    const uint64_t callResult1 = VATSMenuPrivate_IsValidVATSTarget_Actor(arg2, 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t callResult1 = VATSMenuPrivate_IsValidVATSTarget_Actor(ahTarget, 1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint8_t*>(value2) = static_cast<uint8_t>(callResult1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
     return value5 == static_cast<uint8_t>(0);
 }
@@ -4416,10 +4416,10 @@ unsigned int VATSMenu_lambda_0e8115cd_operator_call(Object* apThis, Arg1* apArg1
 	v1 = r0;
 	if ((unsigned char)r0)
 	{
-	unsigned __int64 r1 = TESObjectREFR_GetHandle(apArg1->p0, &kLocal8);
-	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(r1, 1);
-	apThis->p0->u0 = (unsigned char)r2;
-	v1 = r2;
+	unsigned __int64 handle = TESObjectREFR_GetHandle(apArg1->p0, &kLocal8);
+	unsigned char tESObjectREFR = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
+	apThis->p0->u0 = (unsigned char)tESObjectREFR;
+	v1 = tESObjectREFR;
 	}
 	}
 	return !apThis->p0->u0;
@@ -4704,12 +4704,12 @@ uint8_t Projectile_Manager_IsProjectileCellAttached(char*);
 uint32_t VATSMenu_lambda_e70009a0_operator_call(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t VATSMenu_lambda_2022b34b_operator_call(char* arg0, char* arg1)
+uint32_t VATSMenu_lambda_2022b34b_operator_call(char* self, char* aspProjectile)
 {
-    uint8_t result1 = Projectile_Manager_IsProjectileCellAttached(arg1);
+    uint8_t result1 = Projectile_Manager_IsProjectileCellAttached(aspProjectile);
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        return VATSMenu_lambda_e70009a0_operator_call(value2, arg1);
+        char* value2 = *reinterpret_cast<char**>(self);
+        return VATSMenu_lambda_e70009a0_operator_call(value2, aspProjectile);
     }
     return 1;
 }
@@ -4962,13 +4962,13 @@ unsigned char VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(unsigned __int64, 
 unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Local18 kLocal18;
-	unsigned char r0 = Projectile_Manager_IsProjectileCellAttached(apArg1);
-	if ((unsigned char)r0)
+	unsigned char projectileCellAttached = Projectile_Manager_IsProjectileCellAttached(apArg1);
+	if ((unsigned char)projectileCellAttached)
 	{
 	Type3_0* v0 = apThis->p0;
 	Type2_0* v1 = apArg1->p0;
 	unsigned __int64 v3;
-	v3 = r0;
+	v3 = projectileCellAttached;
 	if (v1)
 	{
 	unsigned char r1 = v1->V199();
@@ -4976,10 +4976,10 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, Arg1* apArg1
 	v2 = r1;
 	if ((unsigned char)r1)
 	{
-	unsigned __int64 r2 = TESObjectREFR_GetHandle(apArg1->p0, &kLocal18);
-	unsigned char r3 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(r2, 1);
-	v0->p0->u0 = (unsigned char)r3;
-	v2 = r3;
+	unsigned __int64 handle = TESObjectREFR_GetHandle(apArg1->p0, &kLocal18);
+	unsigned char tESObjectREFR = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
+	v0->p0->u0 = (unsigned char)tESObjectREFR;
+	v2 = tESObjectREFR;
 	}
 	v3 = v2;
 	}
@@ -5037,13 +5037,13 @@ void VATSCamera_BaseCamera_SetCurrentState(Object*, unsigned __int64, float);
 
 void VATSCamera_Camera_ActivateState_ActorLookCameraState(Object* apThis, unsigned __int64 auiArg1, float afArg2)
 {
-	Type1_80* v0 = apThis->p80;
-	if (v0)
+	Type1_80* p802 = apThis->p80;
+	if (p802)
 	{
-	v0->V3();
+	p802->V3();
 	}
-	unsigned __int64 r1 = VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(apThis);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 actorLookCameraState = VATSCamera_Camera_GetState_VATSCamera_ActorLookCameraState(apThis);
+	unsigned __int64 v1 = actorLookCameraState;
 	VATSCamera_ActorLookCameraState_Activate(v1, auiArg1);
 	VATSCamera_BaseCamera_SetCurrentState(apThis, v1, afArg2);
 }
@@ -5076,13 +5076,13 @@ void VATSCamera_BaseCamera_SetCurrentState(Object*, unsigned __int64, float);
 
 void VATSCamera_Camera_ActivateState_LookAtCameraState(Object* apThis, unsigned __int64 auiArg1, float afArg2)
 {
-	Type1_80* v0 = apThis->p80;
-	if (v0)
+	Type1_80* p802 = apThis->p80;
+	if (p802)
 	{
-	v0->V3();
+	p802->V3();
 	}
-	unsigned __int64 r1 = VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(apThis);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 lookAtCameraState = VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(apThis);
+	unsigned __int64 v1 = lookAtCameraState;
 	VATSCamera_LookAtCameraState_Activate(v1, auiArg1);
 	VATSCamera_BaseCamera_SetCurrentState(apThis, v1, afArg2);
 }
@@ -5098,7 +5098,7 @@ struct vc0 {
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable[];
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 
-unsigned int BSTArray_Add_PartInfo_896(__int64 a0, __int64 a1, __int64 a2)
+unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, __int64 aP1)
 {
     struct { __int64 q[2]; } lframe;
     unsigned int v1006;
@@ -5108,7 +5108,7 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 a0, __int64 a1, __int64 a2)
     unsigned int v1010;
     __int64 v1011;
     unsigned int v1012;
-    unsigned int v1017;
+    unsigned int addUninitialized;
     __int64 v1026;
     __int64 v1028;
     void* v1029;
@@ -5124,19 +5124,19 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 a0, __int64 a1, __int64 a2)
     int t16;
     __int64 t18;
     int t20;
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(a0))));
+    v1006 = (unsigned int)(*(int*)((char*)((__int64)(self))));
     v1007 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable);
-    v1008 = (__int64)((__int64)(a0));
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(self));
+    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)((__int64)(self));
     v1009 = (__int64)((__int64)&lframe);
     v1010 = (unsigned int)(v1006 & (unsigned int)2147483647);
-    v1011 = (__int64)((__int64)(a0) + (__int64)904);
+    v1011 = (__int64)((__int64)(self) + (__int64)904);
     v1012 = (unsigned int)((int)56);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1007);
-    v1017 = (int)BSTArrayBase_AddUninitialized((__int64)(v1011), (__int64)(v1009), (int)((int)(v1010)), (int)((int)(v1012)));
+    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1011), (__int64)(v1009), (int)((int)(v1010)), (int)((int)(v1012)));
     v1026 = (__int64)((__int64)(-1));
-    if (v1017 != (unsigned int)(-1)) {
-        v1028 = (__int64)(*(__int64*)((char*)(a2)));
+    if (addUninitialized != (unsigned int)(-1)) {
+        v1028 = (__int64)(*(__int64*)((char*)(aP1)));
         if (v1028 != (__int64)0) {
             t7 = (__int64)((__int64)&*(int*)((char*)(v1028) + 8));
             t9 = (int)_InterlockedIncrement((long*)(t7));
@@ -5147,7 +5147,7 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 a0, __int64 a1, __int64 a2)
         } else {
             v1029 = (void*)(*(__int64*)((char*)(v1008) + 8));
         }
-        v1030 = (__int64)(v1017);
+        v1030 = (__int64)(addUninitialized);
         v1031 = (__int64)(v1030 * (__int64)56);
         v1032 = (unsigned char*)(v1031 + (__int64)v1029);
         if (v1032 != 0) {
@@ -5175,13 +5175,13 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 a0, __int64 a1, __int64 a2)
             }
         }
     }
-    v1048 = (__int64)(*(__int64*)((char*)(a2)));
+    v1048 = (__int64)(*(__int64*)((char*)(aP1)));
     if (v1048 != (__int64)0) {
         if (_InterlockedDecrement((long*)((char*)v1048 + 8)) == 0) {
             ((vc0*)(v1048))->s1();
         }
     }
-    return v1017;
+    return addUninitialized;
 }
 }   // namespace ns_BSTArray_Add_PartInfo_896
 
@@ -5694,10 +5694,10 @@ struct VatsFunctionArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Binds a method of the VATS menu object into a new callback and appends it to the array (a null entry when allocation fails).
-void VatsFunctionArray::UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj(VatsMenuObj* hint, VatsFunction::Method method, void* arg1, void* arg2)
+void VatsFunctionArray::UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj(VatsMenuObj* hint, VatsFunction::Method method, void* pMemberFunc, void* arFuncName)
 {
     void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(VatsFunction), 0, false);
-    VatsFunction* function = memory ? ConstructVatsFunction(memory, hint, method, arg1, arg2) : 0;
+    VatsFunction* function = memory ? ConstructVatsFunction(memory, hint, method, pMemberFunc, arFuncName) : 0;
     PushBack(function);
 }
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj
@@ -6192,14 +6192,14 @@ struct Self
 
 // Finds the first entry equal to the value, or -1.
 // src: reasoned name
-int Find_TargetHeading(Self* self, int* a2, unsigned int start)
+int Find_TargetHeading(Self* self, int* arValue, unsigned int start)
 {
     int index = -1;
     unsigned int count = self->m_iCount;
 
     for (unsigned int i = start; i < count && index == -1; ++i)
     {
-        if (self->m_pData[i].m_i0 == *a2)
+        if (self->m_pData[i].m_i0 == *arValue)
             index = i;
     }
 
@@ -8142,21 +8142,21 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_ctor(char* arg0, uint32_t arg1)
+char* BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_ctor(char* self, uint32_t aiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x18)) = 0;
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x10)) = 0;
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x18) - 0x8)) = 0;
-    BSTArrayBase_ctor((arg0 + 0x18));
+    *reinterpret_cast<char**>(((self + 0x18) - 0x18)) = 0;
+    *reinterpret_cast<char**>(((self + 0x18) - 0x10)) = 0;
+    *reinterpret_cast<uint32_t*>(((self + 0x18) - 0x8)) = 0;
+    BSTArrayBase_ctor((self + 0x18));
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0x18), &out1, arg1, 0x10);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0x18), &out1, aiReserveSize, 0x10);
+    return self;
 }
 }   // namespace ns_BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_ctor
 
@@ -8261,11 +8261,11 @@ namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_
 void BSTArrayBase_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_2(char* arg0)
+char* BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_2(char* self)
 {
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0xB0));
-    return arg0;
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0xB0));
+    return self;
 }
 }   // namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_ctor_2
 
@@ -8304,19 +8304,19 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_ctor_ActionInfo(char* arg0, uint32_t arg1)
+char* BSTArray_ctor_ActionInfo(char* self, uint32_t aiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0xB88));
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0xB88));
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0xB88), &out1, arg1, 0xB8);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0xB88), &out1, aiReserveSize, 0xB8);
+    return self;
 }
 }   // namespace ns_BSTArray_ctor_ActionInfo
 
@@ -8327,19 +8327,19 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_ctor_VatsMenuObj(char* arg0, uint32_t arg1)
+char* BSTArray_ctor_VatsMenuObj(char* self, uint32_t aiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0x88));
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0x88));
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0x88), &out1, arg1, 8);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0x88), &out1, aiReserveSize, 8);
+    return self;
 }
 }   // namespace ns_BSTArray_ctor_VatsMenuObj
 
@@ -8350,19 +8350,19 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_VATSMenuPrivate_PartInfo_BSTSmallArrayHeapAllocator_896_ctor(char* arg0, uint32_t arg1)
+char* BSTArray_VATSMenuPrivate_PartInfo_BSTSmallArrayHeapAllocator_896_ctor(char* self, uint32_t aiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0x388));
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0x388));
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0x388), &out1, arg1, 0x38);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0x388), &out1, aiReserveSize, 0x38);
+    return self;
 }
 }   // namespace ns_BSTArray_VATSMenuPrivate_PartInfo_BSTSmallArrayHeapAllocator_896_ctor
 
@@ -8373,19 +8373,19 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_26_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTArray_bool_BSTSmallArrayHeapAllocator_26_ctor(char* arg0, uint32_t arg1)
+char* BSTArray_bool_BSTSmallArrayHeapAllocator_26_ctor(char* self, uint32_t aiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0x28));
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0x28));
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_26_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0x28), &out1, arg1, 1);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0x28), &out1, aiReserveSize, 1);
+    return self;
 }
 }   // namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_ctor
 
@@ -8395,22 +8395,22 @@ extern uint8_t BSTFunction_VATSMenuPrivate_VatsMenuObj_vftable[];
 void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t *
-BSTFunction_VATSMenuPrivate_VatsMenuObj_ctor(uint64_t *argument1,int64_t argument2,uint64_t *argument3,uint64_t argument4,
-             uint64_t argument5)
+BSTFunction_VATSMenuPrivate_VatsMenuObj_ctor(uint64_t *self,int64_t arParentObject,uint64_t *apMemberFunc,uint64_t arFuncName,
+             uint64_t arFlashTarget)
 
 {
   int64_t value1;
 
-  value1 = argument2;
-  if (argument2 != 0) {
-    value1 = argument2 + 0x28;
+  value1 = arParentObject;
+  if (arParentObject != 0) {
+    value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(argument4),(uint64_t)(argument5));
-  *argument1 = (uint64_t)BSTFunction_VATSMenuPrivate_VatsMenuObj_vftable;
-  argument1[4] = *argument3;
-  argument1[5] = argument3[1];
-  argument1[6] = argument2;
-  return argument1;
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  *self = (uint64_t)BSTFunction_VATSMenuPrivate_VatsMenuObj_vftable;
+  self[4] = *apMemberFunc;
+  self[5] = apMemberFunc[1];
+  self[6] = arParentObject;
+  return self;
 }
 }   // namespace ns_BSTFunction_VATSMenuPrivate_VatsMenuObj_ctor
 
@@ -8442,11 +8442,11 @@ namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2 {
 void BSTArrayBase_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2(char* arg0)
+char* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2(char* self)
 {
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0xB0));
-    return arg0;
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0xB0));
+    return self;
 }
 }   // namespace ns_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_ctor_2
 
@@ -8457,19 +8457,19 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmallArray_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_16_ctor(char* arg0, uint32_t arg1)
+char* BSTSmallArray_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_16_ctor(char* self, uint32_t auiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0xB88));
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0xB88));
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_2944_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0xB88), &out1, arg1, 0xB8);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0xB88), &out1, auiReserveSize, 0xB8);
+    return self;
 }
 }   // namespace ns_BSTSmallArray_BSTSmallArray_VATSMenuPrivate_ActionInfo_3_16_ctor
 
@@ -8480,19 +8480,19 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmallArray_ctor_VATSMenuPrivate(char* arg0, uint32_t arg1)
+char* BSTSmallArray_ctor_VATSMenuPrivate(char* self, uint32_t auiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0x88));
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0x88));
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0x88), &out1, arg1, 8);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0x88), &out1, auiReserveSize, 8);
+    return self;
 }
 }   // namespace ns_BSTSmallArray_ctor_VATSMenuPrivate
 
@@ -8503,19 +8503,19 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmallArray_VATSMenuPrivate_PartInfo_16_ctor(char* arg0, uint32_t arg1)
+char* BSTSmallArray_VATSMenuPrivate_PartInfo_16_ctor(char* self, uint32_t auiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0x388));
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0x388));
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0x388), &out1, arg1, 0x38);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0x388), &out1, auiReserveSize, 0x38);
+    return self;
 }
 }   // namespace ns_BSTSmallArray_VATSMenuPrivate_PartInfo_16_ctor
 
@@ -8526,19 +8526,19 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_26_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmallArray_bool_26_ctor(char* arg0, uint32_t arg1)
+char* BSTSmallArray_bool_26_ctor(char* self, uint32_t auiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<uint32_t*>(arg0) = 0x80000000;
-    BSTArrayBase_ctor((arg0 + 0x28));
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000;
+    BSTArrayBase_ctor((self + 0x28));
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_26_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0x28), &out1, arg1, 1);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0x28), &out1, auiReserveSize, 1);
+    return self;
 }
 }   // namespace ns_BSTSmallArray_bool_26_ctor
 
@@ -8565,41 +8565,41 @@ void* TMenuFactory_VATSMenu_VATSMenuPrivate_VATSMenuName_ctor(void* object, void
 // @f4 0x140be3750
 namespace ns_VATSMenuPrivate_ActionInfo_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* VATSMenuPrivate_ActionInfo_ctor(char* arg0, char* arg1)
+char* VATSMenuPrivate_ActionInfo_ctor(char* self, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(arg0) = value1;
+    *reinterpret_cast<char**>(self) = value1;
     char* value2 = *reinterpret_cast<char**>(arg1);
     if (value2 != 0) {
-        long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
     }
-    *reinterpret_cast<char**>(arg0) = value2;
+    *reinterpret_cast<char**>(self) = value2;
     char* value4 = *reinterpret_cast<char**>((arg1 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x8)) = value4;
+    *reinterpret_cast<char**>((self + 0x8)) = value4;
     char* value5 = *reinterpret_cast<char**>((arg1 + 0x10));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = value5;
+    *reinterpret_cast<char**>((self + 0x10)) = value5;
     char* value6 = *reinterpret_cast<char**>((arg1 + 0x10));
     if (value6 != 0) {
-        long value7 = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
+        long interlockedIncrement2 = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
     }
-    *reinterpret_cast<char**>((arg0 + 0x10)) = value6;
+    *reinterpret_cast<char**>((self + 0x10)) = value6;
     uint32_t value8 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = value8;
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = value8;
     uint32_t value9 = *reinterpret_cast<uint32_t*>((arg1 + 0x1C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x1C)) = value9;
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value9;
     uint32_t value10 = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x20)) = value10;
+    *reinterpret_cast<uint32_t*>((self + 0x20)) = value10;
     uint32_t value11 = *reinterpret_cast<uint32_t*>((arg1 + 0x24));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x24)) = value11;
+    *reinterpret_cast<uint32_t*>((self + 0x24)) = value11;
     uint32_t value12 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = value12;
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = value12;
     uint32_t value13 = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x2C)) = value13;
+    *reinterpret_cast<uint32_t*>((self + 0x2C)) = value13;
     uint8_t value14 = *reinterpret_cast<uint8_t*>((arg1 + 0x30));
-    *reinterpret_cast<uint8_t*>((arg0 + 0x30)) = value14;
+    *reinterpret_cast<uint8_t*>((self + 0x30)) = value14;
     uint8_t value15 = *reinterpret_cast<uint8_t*>((arg1 + 0x31));
-    *reinterpret_cast<uint8_t*>((arg0 + 0x31)) = value15;
-    return arg0;
+    *reinterpret_cast<uint8_t*>((self + 0x31)) = value15;
+    return self;
 }
 }   // namespace ns_VATSMenuPrivate_ActionInfo_ctor
 
@@ -8645,13 +8645,13 @@ void BSFixedString_ctor(char*);
 void BSGFxDisplayObject_DisplayObjectInit_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_ctor(char* arg0)
+char* VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_ctor(char* self)
 {
-    BSGFxDisplayObject_DisplayObjectInit_ctor(arg0);
-    BSFixedString_ctor((arg0 + 0x110));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x118)) = 0x0;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x11C)) = 0x0;
-    return arg0;
+    BSGFxDisplayObject_DisplayObjectInit_ctor(self);
+    BSFixedString_ctor((self + 0x110));
+    *reinterpret_cast<uint32_t*>((self + 0x118)) = 0x0;
+    *reinterpret_cast<uint8_t*>((self + 0x11C)) = 0x0;
+    return self;
 }
 }   // namespace ns_VATSMenuPrivate_VatsMenuObj_FXPartInfo_PartInfoInit_ctor
 
@@ -9334,12 +9334,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void VatsEffectTarget_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VATSMenuPrivate_PartInfo_dtor(char* arg0)
+void VATSMenuPrivate_PartInfo_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             VatsEffectTarget_dtor(value1);
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -9348,10 +9348,10 @@ void VATSMenuPrivate_PartInfo_dtor(char* arg0)
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
         }
     }
-    char* value8 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value8 = *reinterpret_cast<char**>((self + 0x8));
     if (value8 != 0) {
-        long value9 = _InterlockedDecrement(reinterpret_cast<long*>((value8 + 0x8)));
-        if (value9 == 0) {
+        long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value8 + 0x8)));
+        if (interlockedDecrement2 == 0) {
             char* value10 = *reinterpret_cast<char**>(value8);
             (*reinterpret_cast<void (***)(char*)>(value8))[1](value8);
         }
@@ -9422,12 +9422,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void VatsEffectTarget_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VATSMenuPrivate_PotentialVATSTarget_dtor(char* arg0)
+void VATSMenuPrivate_PotentialVATSTarget_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             VatsEffectTarget_dtor(value1);
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -9445,18 +9445,18 @@ namespace ns_BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiv
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu(char* arg0, char* arg1)
+char* BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu(char* self, char* aRhs)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(aRhs);
+    char* value2 = *reinterpret_cast<char**>(self);
     if (value1 != value2) {
         if (value1 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>(value1));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value1));
         }
-        *reinterpret_cast<char**>(arg0) = value1;
+        *reinterpret_cast<char**>(self) = value1;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(value2);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_BSTSmartPointer_operator_assign_VATSCommand_BSTSmartPointerIntrusiveRefCount_VATSMenu
 
@@ -10866,15 +10866,15 @@ void BSTSmallArrayHeapAllocator_2944_Allocate(void* apArg1, void* apArg2, void* 
 
 // @f4 0x140be5d50
 namespace ns_BSWrap_int {
-void BSWrap_int(uint64_t arg1, uint32_t arg2, uint32_t arg3)
+void BSWrap_int(uint64_t ariVal, uint32_t aiMin, uint32_t aiMax)
 {
-    if (!(static_cast<int32_t>(arg2) >= static_cast<int32_t>(arg3))) {
-        const uint32_t value111 = *reinterpret_cast<const uint32_t*>(arg1);
-        if (!(static_cast<int32_t>(value111) >= static_cast<int32_t>(arg2))) {
-            *reinterpret_cast<uint32_t*>(arg1) = ((arg3 - static_cast<uint32_t>((static_cast<int32_t>(((arg2 - value111) - 1)) % static_cast<int32_t>((arg3 - arg2))))) - 1);
+    if (!(static_cast<int32_t>(aiMin) >= static_cast<int32_t>(aiMax))) {
+        const uint32_t value111 = *reinterpret_cast<const uint32_t*>(ariVal);
+        if (!(static_cast<int32_t>(value111) >= static_cast<int32_t>(aiMin))) {
+            *reinterpret_cast<uint32_t*>(ariVal) = ((aiMax - static_cast<uint32_t>((static_cast<int32_t>(((aiMin - value111) - 1)) % static_cast<int32_t>((aiMax - aiMin))))) - 1);
         } else {
-            if (!(static_cast<int32_t>(value111) < static_cast<int32_t>(arg3))) {
-                *reinterpret_cast<uint32_t*>(arg1) = (static_cast<uint32_t>((static_cast<int32_t>((value111 - arg2)) % static_cast<int32_t>((arg3 - arg2)))) + arg2);
+            if (!(static_cast<int32_t>(value111) < static_cast<int32_t>(aiMax))) {
+                *reinterpret_cast<uint32_t*>(ariVal) = (static_cast<uint32_t>((static_cast<int32_t>((value111 - aiMin)) % static_cast<int32_t>((aiMax - aiMin)))) + aiMin);
             }
         }
     }
@@ -11813,16 +11813,16 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTArray_InitialReserve_ActionInfo_168(char* arg0, uint32_t arg1)
+void BSTArray_InitialReserve_ActionInfo_168(char* self, uint32_t aiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    out1.f8 = arg0;
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_168_vftable;
-    BSTArrayBase_InitialReserve((arg0 + 0xB0), &out1, arg1, 0x38);
+    BSTArrayBase_InitialReserve((self + 0xB0), &out1, aiReserveSize, 0x38);
 }
 }   // namespace ns_BSTArray_InitialReserve_ActionInfo_168
 
@@ -11863,16 +11863,16 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTArray_InitialReserve_VatsMenuObj(char* arg0, uint32_t arg1)
+void BSTArray_InitialReserve_VatsMenuObj(char* self, uint32_t aiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    out1.f8 = arg0;
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;
-    BSTArrayBase_InitialReserve((arg0 + 0x88), &out1, arg1, 8);
+    BSTArrayBase_InitialReserve((self + 0x88), &out1, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_InitialReserve_VatsMenuObj
 
@@ -11882,16 +11882,16 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTArray_InitialReserve_PartInfo(char* arg0, uint32_t arg1)
+void BSTArray_InitialReserve_PartInfo(char* self, uint32_t aiReserveSize)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    out1.f8 = arg0;
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable;
-    BSTArrayBase_InitialReserve((arg0 + 0x388), &out1, arg1, 0x38);
+    BSTArrayBase_InitialReserve((self + 0x388), &out1, aiReserveSize, 0x38);
 }
 }   // namespace ns_BSTArray_InitialReserve_PartInfo
 
@@ -11930,20 +11930,20 @@ uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialSetup(uint64_t arg1, uint32_t arg2, uint32_t arg3)
+void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialSetup(uint64_t self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0;
+    localState1.value2 = self;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(arg1 + 0x18, reinterpret_cast<uintptr_t>(&localState1), (arg2 > arg3) ? arg2 : arg3, 8);
+    const uint64_t callResult1 = BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 8);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        if (!(arg3 == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x18) = arg3;
+        if (!(aiInitialSize == 0)) {
+            *reinterpret_cast<uint32_t*>(self + 0x18) = aiInitialSize;
             return;
         }
         return;
@@ -11960,19 +11960,19 @@ void VATSMenuPrivate_PartInfo_IssueRaycast(char*);
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VATSMenuPrivate_PartInfo_IssueOcclusionQueries(char* arg0)
+void VATSMenuPrivate_PartInfo_IssueOcclusionQueries(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     char* value2 = *reinterpret_cast<char**>((value1 + 0x88));
     if (value2 == 0) {
         char* value3 = *reinterpret_cast<char**>((value1 + 0x90));
         if (value3 == 0) {
             VatsEffectTarget_CreateOcclusionQueries(value1);
             char* value5 = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueVATSOcclusionQuery(value5, (arg0 + 0x10));
+            TaskQueueInterface_QueueVATSOcclusionQuery(value5, (self + 0x10));
         }
     }
-    VATSMenuPrivate_PartInfo_IssueRaycast(arg0);
+    VATSMenuPrivate_PartInfo_IssueRaycast(self);
 }
 }   // namespace ns_VATSMenuPrivate_PartInfo_IssueOcclusionQueries
 
@@ -13510,8 +13510,8 @@ unsigned __int64 BSTArray_DestructItems_3_2944(Object*, unsigned int, unsigned i
 
 void BSTArray_RemoveLast_BSTSmallArray(Object* apThis)
 {
-	unsigned __int64 r0 = BSTArray_DestructItems_3_2944(apThis, apThis->ub88 - 1, 1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 destructItems = BSTArray_DestructItems_3_2944(apThis, apThis->ub88 - 1, 1);
+	unsigned __int64 v0 = destructItems;
 	--apThis->ub88;
 }
 }   // namespace ns_BSTArray_RemoveLast_BSTSmallArray

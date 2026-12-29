@@ -19,6 +19,8 @@
 #include "NiObjectNET.h"
 #include "shared/NiColor.h"
 #include "NiAVObject.h"
+#include "fields/UI3DSceneManager.h"
+#include "fields/MenuLight.h"
 
 // @f4 0x1412b6090
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -395,11 +397,11 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
     __m128 t10;
     __m128 t11;
     uint64_t t12;
-    t0 = *(uint64_t*)(self + 0x18);
+    t0 = *(uint64_t *)&((fields::UI3DSceneManager *)self)->spUICamera_m_pObject;
     if ((t0 != (uint64_t)0)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x60) = *(uint32_t*)(self + 0xc0);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x64) = *(uint32_t*)(self + 0xc4);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x68) = *(uint32_t*)(self + 0xc8);
+        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x60) = *(uint32_t *)&((fields::UI3DSceneManager *)self)->kLastCameraTranslate_x;
+        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x64) = *(uint32_t *)&((fields::UI3DSceneManager *)self)->kLastCameraTranslate_y;
+        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x68) = *(uint32_t *)&((fields::UI3DSceneManager *)self)->kLastCameraTranslate_z;
         t1 = *(float*)(self + 0xdc);
         t2 = *(float*)(self + 0xd8);
         t3 = *(float*)(self + 0xd4);
@@ -425,9 +427,9 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
         *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
         *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l28 + 0x18) = 0;
-        *(float*)(self + 0xc0) = NiPoint3_ZERO;
-        *(float*)(self + 0xc4) = NiPoint3_ZERO_y;
-        *(float*)(self + 0xc8) = NiPoint3_ZERO_z;
+        ((fields::UI3DSceneManager *)self)->kLastCameraTranslate_x = NiPoint3_ZERO;
+        ((fields::UI3DSceneManager *)self)->kLastCameraTranslate_y = NiPoint3_ZERO_y;
+        ((fields::UI3DSceneManager *)self)->kLastCameraTranslate_z = NiPoint3_ZERO_z;
         t10 = DirectX_g_XMIdentityR1;
         t11 = DirectX_g_XMIdentityR2;
         *(__m128*)(self + 0xd0) = DirectX_g_XMIdentityR0;
@@ -482,18 +484,18 @@ void NiAVObject_Update(Type2_18*, void*);
 void UI3DSceneManager_SetCameraPosition(Object* apThis, Arg1* apArg1)
 {
 	Localm28 kLocalm28;
-	Type2_18* v0 = apThis->p18;
-	if (v0)
+	Type2_18* p182 = apThis->p18;
+	if (p182)
 	{
-	v0->u60 = apArg1->u0;
-	v0->u64 = apArg1->u4;
+	p182->u60 = apArg1->u0;
+	p182->u64 = apArg1->u4;
 	unsigned int v1 = apArg1->u8;
-	v0->u68 = v1;
+	p182->u68 = v1;
 	kLocalm28.u8 = 0;
 	kLocalm28.u10 = 0;
 	kLocalm28.u18 = 0;
 	kLocalm28.f0 = 0.0f;
-	NiAVObject_Update(v0, &kLocalm28);
+	NiAVObject_Update(p182, &kLocalm28);
 	}
 }
 }   // namespace ns_UI3DSceneManager_SetCameraPosition
@@ -1305,16 +1307,16 @@ void MenuLight_DeleteChildren(uint8_t* self)
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
-    if ((*(uint64_t*)(self + 0x28) != (uint64_t)0)) {
-        MenuLight_DeleteChildren((uint8_t*)*(uint64_t*)(self + 0x28));
+    int32_t interlockedDecrement;
+    if ((*(uint64_t *)&((fields::MenuLight *)self)->pNext != (uint64_t)0)) {
+        MenuLight_DeleteChildren((uint8_t*)*(uint64_t *)&((fields::MenuLight *)self)->pNext);
     }
-    t0 = *(uint64_t*)(self + 0x28);
+    t0 = *(uint64_t *)&((fields::MenuLight *)self)->pNext;
     if ((t0 != (uint64_t)0)) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x20);
         if ((t1 != (uint64_t)0)) {
-            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-            if ((r2 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
             }
         }
@@ -1326,7 +1328,7 @@ void MenuLight_DeleteChildren(uint8_t* self)
     } else {
         v0 = (uint64_t)0;
     }
-    *(uint64_t*)(self + 0x28) = (uint64_t)0;
+    *(uint64_t *)&((fields::MenuLight *)self)->pNext = (uint64_t)0;
 }
 }   // namespace ns_MenuLight_DeleteChildren
 

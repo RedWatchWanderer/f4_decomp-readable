@@ -4160,11 +4160,11 @@ void** Scaleform_GFx_AS3_Abc_Multiname_GetNamespaceSetInfo(Holder* holder, Conta
 
 // @f4 0x1420a8f20
 namespace ns_Scaleform_GFx_AS3_Tracer_GetNamespaceType {
-uint64_t Scaleform_GFx_AS3_Tracer_GetNamespaceType(int64_t argument1)
+uint64_t Scaleform_GFx_AS3_Tracer_GetNamespaceType(int64_t self)
 {
   return *(uint64_t *)
           (*(int64_t *)
-            (*(int64_t *)(*(int64_t *)(*(int64_t *)(argument1 + 0x20) + 0x28) + 0x28) + 0x1e0) +
+            (*(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28) + 0x1e0) +
           200);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_GetNamespaceType
@@ -5233,16 +5233,16 @@ extern void Scaleform_GFx_AS3_Tracer_ctor(uint64_t, uint64_t, uint64_t, uint64_t
 extern void Scaleform_GFx_AS3_Tracer_dtor(uint64_t);
 extern void Scaleform_GFx_AS3_Tracer_EmitCode(uint64_t);
 
-int64_t Scaleform_GFx_AS3_VMAbcFile_GetOpCode(int64_t argument1,int64_t argument2)
+int64_t Scaleform_GFx_AS3_VMAbcFile_GetOpCode(int64_t self,int64_t cf)
 {
   int64_t value1;
   int64_t value2;
   uint8_t buffer148 [320];
 
-  value1 = *(int64_t *)(argument1 + 0x28);
-  value2 = (int64_t)*(int *)(argument2 + 0x30) * 0x38 + *(int64_t *)(argument1 + 0xd0);
+  value1 = *(int64_t *)(self + 0x28);
+  value2 = (int64_t)*(int *)(cf + 0x30) * 0x38 + *(int64_t *)(self + 0xd0);
   if (*(int64_t *)(value2 + 0x10) == 0) {
-    Scaleform_GFx_AS3_Tracer_ctor((uint64_t)(buffer148), (uint64_t)(*(uint64_t *)(value1 + 0x30)), (uint64_t)(argument2), (uint64_t)(value2));
+    Scaleform_GFx_AS3_Tracer_ctor((uint64_t)(buffer148), (uint64_t)(*(uint64_t *)(value1 + 0x30)), (uint64_t)(cf), (uint64_t)(value2));
     if (*(char *)(value1 + 0xa8) == '\0') {
       Scaleform_GFx_AS3_Tracer_EmitCode((uint64_t)(buffer148));
     }
@@ -5622,16 +5622,16 @@ uint64_t Scaleform_GFx_AS3_SlotContainerType_GetPrevInd(Container* container, ui
 
 // @f4 0x1420aa3b0
 namespace ns_Scaleform_GFx_AS3_Slots_GetPrevSlotIndex {
-uint64_t Scaleform_GFx_AS3_Slots_GetPrevSlotIndex(uint64_t *argument1,uint64_t argument2)
+uint64_t Scaleform_GFx_AS3_Slots_GetPrevSlotIndex(uint64_t *self,uint64_t ind)
 {
   uint64_t value1;
 
-  value1 = *argument1;
-  while (argument2 < value1) {
-    argument1 = (uint64_t *)argument1[1];
-    value1 = *argument1;
+  value1 = *self;
+  while (ind < value1) {
+    self = (uint64_t *)self[1];
+    value1 = *self;
   }
-  return *(uint64_t *)((argument2 - *argument1) * 0x38 + 8 + argument1[2]);
+  return *(uint64_t *)((ind - *self) * 0x38 + 8 + self[2]);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Slots_GetPrevSlotIndex
 
@@ -7716,10 +7716,10 @@ uint64_t Scaleform_Render_TreeNodeArray_GetSize(Holder* holder)
 
 // @f4 0x1420ac420
 namespace ns_Scaleform_GFx_AS3_ValueRegisterFile_GetSize {
-int64_t Scaleform_GFx_AS3_ValueRegisterFile_GetSize(uint16_t *argument1)
+int64_t Scaleform_GFx_AS3_ValueRegisterFile_GetSize(uint16_t *self)
 {
-  return (uint64_t)*argument1 -
-         ((int64_t)((uint64_t)(uint32_t)(*(int *)(argument1 + 4) - *(int *)(argument1 + 0xc)) - 0x20) >> 5
+  return (uint64_t)*self -
+         ((int64_t)((uint64_t)(uint32_t)(*(int *)(self + 4) - *(int *)(self + 0xc)) - 0x20) >> 5
          );
 }
 }   // namespace ns_Scaleform_GFx_AS3_ValueRegisterFile_GetSize
@@ -13108,12 +13108,12 @@ bool ConstPool::HasPublicNamespace(const Multiname& mn) const {
 namespace ns_Scaleform_GFx_AS3_AvmTextField_HasStyleSheet {
 extern uint64_t Scaleform_GFx_TextField_GetCSSData(uint64_t);
 
-uint8_t Scaleform_GFx_AS3_AvmTextField_HasStyleSheet(int64_t argument1)
+uint8_t Scaleform_GFx_AS3_AvmTextField_HasStyleSheet(int64_t self)
 {
-  int64_t value1;
+  int64_t cSSData;
 
-  value1 = Scaleform_GFx_TextField_GetCSSData((uint64_t)(*(uint64_t *)(argument1 + -0x30)));
-  if ((value1 == 0) || (*(int64_t *)(value1 + 0x28) == 0)) {
+  cSSData = Scaleform_GFx_TextField_GetCSSData((uint64_t)(*(uint64_t *)(self + -0x30)));
+  if ((cSSData == 0) || (*(int64_t *)(cSSData + 0x28) == 0)) {
     return 0;
   }
   return 1;
@@ -14628,12 +14628,12 @@ bool Scaleform_GFx_AS3_Value_IsCallable_AS3_All(const Value* object)
 
 // @f4 0x1420b31c0
 namespace ns_Scaleform_GFx_AS3_Value_IsCallable_KindType {
-bool Scaleform_GFx_AS3_Value_IsCallable_KindType(int argument1)
+bool Scaleform_GFx_AS3_Value_IsCallable_KindType(int k)
 {
   uint32_t value1;
 
-  if (4 < argument1) {
-    value1 = argument1 - 8;
+  if (4 < k) {
+    value1 = k - 8;
     if (3 < value1) {
       return 1;
     }
@@ -14709,13 +14709,13 @@ bool AvmSprite::IsChildrenCreatedFlagSet() const
 
 // @f4 0x1420b3200
 namespace ns_Scaleform_GFx_AS3_SlotInfo_IsClass {
-bool Scaleform_GFx_AS3_SlotInfo_IsClass(uint32_t *argument1)
+bool Scaleform_GFx_AS3_SlotInfo_IsClass(uint32_t *self)
 {
   uint64_t value1;
 
-  value1 = (uint64_t)(*argument1 & 0x7c00);
-  if (((*argument1 & 0x7c00) == 0x400) ||
-     ((*(uint8_t **)(argument1 + 8) != (uint8_t *)0x0 && (value1 = 0, (**(uint8_t **)(argument1 + 8) & 0xf) == 4))
+  value1 = (uint64_t)(*self & 0x7c00);
+  if (((*self & 0x7c00) == 0x400) ||
+     ((*(uint8_t **)(self + 8) != (uint8_t *)0x0 && (value1 = 0, (**(uint8_t **)(self + 8) & 0xf) == 4))
      )) {
     return 1;
   }

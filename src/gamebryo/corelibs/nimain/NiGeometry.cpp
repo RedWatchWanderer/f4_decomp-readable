@@ -18,6 +18,7 @@
 #include "shared/Part.h"
 #include "shared/HashEntry.h"
 #include "shared/HashTable.h"
+#include "fields/NiGeometry.h"
 
 // @f4 0x141bc69c0
 namespace ns_NiGeometry_CopyMembers {
@@ -26,34 +27,34 @@ namespace ns_NiGeometry_CopyMembers {
 uint8_t* NiObject_CreateSharedClone(uint8_t*, uint8_t*);
 void NiAVObject_CopyMembers(uint8_t*, uint8_t*, uint8_t*);
 
-void NiGeometry_CopyMembers(uint8_t* self, uint8_t* a1, uint8_t* a2)
+void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint64_t t0;
-    uint8_t* r1;
+    uint8_t* createSharedClone;
     uint64_t t2;
-    int32_t r3;
+    int32_t interlockedDecrement;
     uint64_t t4;
     uint64_t t5;
-    uint8_t* r6;
-    ((void (*)(uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x1e0))(a1, *(uint64_t*)(self + 0x130));
-    NiAVObject_CopyMembers(self, a1, a2);
+    uint8_t* createSharedClone2;
+    ((void (*)(uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(pkDest) + 0x1e0))(pkDest, *(uint64_t *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject);
+    NiAVObject_CopyMembers(self, pkDest, kCloning);
     t0 = *(uint64_t*)(self + 0x128);
     if ((t0 != (uint64_t)0)) {
-        r1 = NiObject_CreateSharedClone((uint8_t*)t0, a2);
-        t2 = *(uint64_t*)(a1 + 0x128);
-        if ((t2 != (uint64_t)r1)) {
-            if (((uint64_t)r1 != (uint64_t)0)) {
-                _InterlockedIncrement((long*)(r1 + 0x8));
-                v0 = r1;
+        createSharedClone = NiObject_CreateSharedClone((uint8_t*)t0, kCloning);
+        t2 = *(uint64_t*)(pkDest + 0x128);
+        if ((t2 != (uint64_t)createSharedClone)) {
+            if (((uint64_t)createSharedClone != (uint64_t)0)) {
+                _InterlockedIncrement((long*)(createSharedClone + 0x8));
+                v0 = createSharedClone;
             } else {
                 v0 = 0;
             }
-            *(uint64_t*)(a1 + 0x128) = (uint64_t)v0;
+            *(uint64_t*)(pkDest + 0x128) = (uint64_t)v0;
             if ((t2 != (uint64_t)0)) {
-                r3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-                if ((r3 == 0)) {
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+                if ((interlockedDecrement == 0)) {
                     ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
                 }
             }
@@ -61,9 +62,9 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* a1, uint8_t* a2)
     }
     t4 = *(uint64_t*)(self + 0x120);
     if ((t4 != (uint64_t)0)) {
-        t5 = *(uint64_t*)(a1);
-        r6 = NiObject_CreateSharedClone((uint8_t*)t4, a2);
-        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x150))(a1, r6);
+        t5 = *(uint64_t*)(pkDest);
+        createSharedClone2 = NiObject_CreateSharedClone((uint8_t*)t4, kCloning);
+        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
         v1 = (uint8_t*)t5;
     } else {
         v1 = self;
@@ -81,7 +82,7 @@ void NiAVObject_LoadBinary(uint8_t*, uint8_t*);
 void NiStream_LoadFixedString(uint8_t*, uint8_t*);
 void NiStream_ReadLinkID(uint8_t*);
 
-void NiGeometry_LoadBinary(uint8_t* self, uint8_t* a1)
+void NiGeometry_LoadBinary(uint8_t* self, uint8_t* kStream)
 {
     uint8_t l28[4];
     uint64_t l20[1];
@@ -106,10 +107,10 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* a1)
     uint64_t t10;
     uint64_t t11;
     uint64_t r12;
-    NiAVObject_LoadBinary(self, a1);
-    NiStream_ReadLinkID(a1);
-    NiStream_ReadLinkID(a1);
-    t0 = *(uint64_t*)(a1 + 0x398);
+    NiAVObject_LoadBinary(self, kStream);
+    NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(kStream);
+    t0 = *(uint64_t*)(kStream + 0x398);
     h18 = 0;
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
     r2 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(t0, (uint8_t*)&h18, (0 + 4));
@@ -121,8 +122,8 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* a1)
         v2 = 0;
         do {
             BSFixedString_ctor(((uint8_t*)l20));
-            NiStream_LoadFixedString(a1, ((uint8_t*)l20));
-            t4 = *(uint64_t*)(a1 + 0x398);
+            NiStream_LoadFixedString(kStream, ((uint8_t*)l20));
+            t4 = *(uint64_t*)(kStream + 0x398);
             t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t4);
             r6 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x28))(t4, ((uint8_t*)h20), 4);
             *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) + r6);
@@ -136,17 +137,17 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* a1)
         v3 = t0;
         v4 = 0;
     }
-    t7 = *(uint64_t*)(a1 + 0x398);
+    t7 = *(uint64_t*)(kStream + 0x398);
     t8 = *(uint64_t*)((uint8_t*)(uint8_t*)t7);
     r9 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t8 + 0x28))(t7, ((uint8_t*)l28), 4);
     *(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0x8) + r9);
-    t10 = *(uint64_t*)(a1 + 0x398);
+    t10 = *(uint64_t*)(kStream + 0x398);
     h10 = (uint8_t)0x0;
     t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t10);
     r12 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x28))(t10, (uint8_t*)&h10, 1);
     *(uint64_t*)((uint8_t*)(uint8_t*)t10 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t10 + 0x8) + r12);
-    NiStream_ReadLinkID(a1);
-    NiStream_ReadLinkID(a1);
+    NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(kStream);
 }
 }   // namespace ns_NiGeometry_LoadBinary
 
@@ -858,20 +859,20 @@ void NiGeometry_UpdatePropertyControllers(Object* apThis, unsigned __int64 auiAr
 {
 	if (((unsigned char)(apThis->u108 >> 0x2e) & 1))
 	{
-	Type1_128* v0 = apThis->p128;
-	if (v0)
+	Type1_128* p1282 = apThis->p128;
+	if (p1282)
 	{
-	if (v0->u18)
+	if (p1282->u18)
 	{
-	v0->V41();
+	p1282->V41();
 	}
 	}
-	Type2_120* v1 = apThis->p120;
-	if (v1)
+	Type2_120* p1202 = apThis->p120;
+	if (p1202)
 	{
-	if (v1->u18)
+	if (p1202->u18)
 	{
-	v1->V41(auiArg1);
+	p1202->V41(auiArg1);
 	}
 	}
 	}
@@ -1558,11 +1559,11 @@ struct Point3Slot {
 
 uint8_t* NiGeometry_CreateWorldNormals(uint8_t* self)
 {
-    uint16_t n = *(uint16_t*)(*(uint8_t**)(self + 0x130) + 0x10);
+    uint16_t n = *(uint16_t*)(*(uint8_t* *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject + 0x10);
     if (n == 0)
         return 0;
     Point3Slot* p = new Point3Slot[n];
-    uint8_t* d = *(uint8_t**)(self + 0x130);
+    uint8_t* d = *(uint8_t* *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject;
     NiMatrix3_TransformVectors(self + 0x70, *(uint16_t*)(d + 0x10), *(uint8_t**)(d + 0x38), (uint8_t*)p);
     return (uint8_t*)p;
 }

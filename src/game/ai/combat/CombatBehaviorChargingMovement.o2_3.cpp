@@ -36,6 +36,7 @@
 #include "shared/HashTable.h"
 #include "shared/BehaviorFrame.h"
 #include "shared/BehaviorFrames.h"
+#include "fields/CombatBehaviorThread.h"
 
 // @f4 0x14087b390
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame {
@@ -441,21 +442,21 @@ uint64_t CombatPathingGoalPolicyWithdraw_SaveGame(uint64_t, uint64_t);
 uint64_t CombatPathingSearchPolicyStandard_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(uint64_t arg1, uint64_t arg2)
+uint64_t CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apSaveGameBuffer)
 {
     CombatPathingRequest_SaveGame();
-    CombatPathingGoalPolicyWithdraw_SaveGame(arg1 + 0x168, arg2);
-    CombatPathingSearchPolicyStandard_SaveGame(arg1 + 0x190, arg2);
-    const float value561 = *reinterpret_cast<const float*>(arg1 + 0x1a8);
-    const uint32_t value641 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    const uint32_t value701 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    CombatPathingGoalPolicyWithdraw_SaveGame(self + 0x168, apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(self + 0x190, apSaveGameBuffer);
+    const float value561 = *reinterpret_cast<const float*>(self + 0x1a8);
+    const uint32_t value641 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint32_t value701 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x10);
     if (!((value641 + 4) <= value701)) {
-        BGSSaveGameBuffer_ExpandBuffer(arg2, (value641 + 4));
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value641 + 4));
     }
-    const uint32_t value851 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    const uint32_t value851 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
+    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
     *reinterpret_cast<float*>(static_cast<uint64_t>(value851) + value881) = value561;
-    *reinterpret_cast<uint32_t*>(arg2 + 0x14) = (value641 + 4);
+    *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value641 + 4);
     return value881;
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw
@@ -1982,14 +1983,14 @@ namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyWithdraw_S
 uint64_t CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch();
 float CombatTunnelPathController_CalculateTunnelCost(uint64_t);
 
-float CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyWithdraw_Setup(uint64_t arg1)
+float CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyWithdraw_Setup(uint64_t self)
 {
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x170);
     const float callResult2 = CombatTunnelPathController_CalculateTunnelCost(value3);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x24) = 0;
-    *reinterpret_cast<float*>(arg1 + 0x20) = callResult2;
+    *reinterpret_cast<uint8_t*>(self + 0x24) = 0;
+    *reinterpret_cast<float*>(self + 0x20) = callResult2;
     return callResult2;
 }
 }   // namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyWithdraw_Setup
@@ -3187,7 +3188,7 @@ void CombatBehaviorAOEAttack_Update(unsigned char* apData);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Update(void* apUnused, unsigned char** appBase)
 {
-	CombatBehaviorAOEAttack_Update(*appBase + *(unsigned int*)((unsigned char*)appBase + 0x120));
+	CombatBehaviorAOEAttack_Update(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAOEAttack_Update
 
@@ -3197,7 +3198,7 @@ void CombatBehaviorAdvance_Update(unsigned char* apData);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Update(void* apUnused, unsigned char** appBase)
 {
-	CombatBehaviorAdvance_Update(*appBase + *(unsigned int*)((unsigned char*)appBase + 0x120));
+	CombatBehaviorAdvance_Update(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_Update
 
@@ -3207,7 +3208,7 @@ void CombatBehaviorAnimate_Update(unsigned char* apData);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Update(void* apUnused, unsigned char** appBase)
 {
-	CombatBehaviorAnimate_Update(*appBase + *(unsigned int*)((unsigned char*)appBase + 0x120));
+	CombatBehaviorAnimate_Update(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_Update
 
@@ -3235,7 +3236,7 @@ void CombatBehaviorChargePast_Update(unsigned char* apData);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Update(void* apUnused, unsigned char** appBase)
 {
-	CombatBehaviorChargePast_Update(*appBase + *(unsigned int*)((unsigned char*)appBase + 0x120));
+	CombatBehaviorChargePast_Update(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChargePast_Update
 
@@ -3481,35 +3482,35 @@ uint64_t CombatSharedPathT_CombatCoveredPath_UpdatePartnerSearch(uint64_t);
 uint64_t CombatSharedPathT_CombatCoveredPath_UpdatePartner(uint64_t);
 uint64_t CombatSharedPathT_CombatCoveredPath_UpdatePath(uint64_t);
 
-void CombatSharedPathT_CombatCoveredPath_Update(uint64_t arg1)
+void CombatSharedPathT_CombatCoveredPath_Update(uint64_t self)
 {
-    const uint32_t value91 = *reinterpret_cast<const uint32_t*>(arg1 + 0x14);
+    const uint32_t value91 = *reinterpret_cast<const uint32_t*>(self + 0x14);
     if (!(static_cast<uint32_t>(static_cast<uint64_t>(value91) - 0x4) <= 2)) {
-        CombatPath_SetLastState(arg1, value91);
-        const uint32_t value301 = *reinterpret_cast<const uint32_t*>(arg1 + 0xb8);
+        CombatPath_SetLastState(self, value91);
+        const uint32_t value301 = *reinterpret_cast<const uint32_t*>(self + 0xb8);
         if (!(value301 != 2)) {
-            CombatSharedPathT_CombatCoveredPath_UpdatePath(arg1);
+            CombatSharedPathT_CombatCoveredPath_UpdatePath(self);
         } else {
             if (!(((value301 + 0xfffffff9u) & 0xfffffffdu) == 0)) {
-                const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+                const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x98);
                 if (!(value641 == 0)) {
-                    CombatSharedPathT_CombatCoveredPath_UpdatePartner(arg1);
+                    CombatSharedPathT_CombatCoveredPath_UpdatePartner(self);
                 } else {
-                    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(arg1 + 0x78);
+                    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x78);
                     if (!(value841 == 0)) {
-                        CombatSharedPathT_CombatCoveredPath_UpdatePartnerSearch(arg1);
+                        CombatSharedPathT_CombatCoveredPath_UpdatePartnerSearch(self);
                     } else {
-                        CombatPath_SetState(arg1, 6);
-                        *reinterpret_cast<uint32_t*>(arg1 + 0xb8) = 6;
+                        CombatPath_SetState(self, 6);
+                        *reinterpret_cast<uint32_t*>(self + 0xb8) = 6;
                     }
                 }
             } else {
-                CombatSharedPathT_CombatCoveredPath_UpdateQueuedPath(arg1);
+                CombatSharedPathT_CombatCoveredPath_UpdateQueuedPath(self);
             }
         }
     } else {
         if (!(value91 != 4)) {
-            CombatCoveredPath_Update(arg1);
+            CombatCoveredPath_Update(self);
         }
     }
 }

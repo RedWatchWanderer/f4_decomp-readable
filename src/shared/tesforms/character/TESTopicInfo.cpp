@@ -1233,12 +1233,12 @@ struct ObservedLayout3 {
     uint32_t fieldc;
 };
 
-void TESTopicInfo_CreateGroupData(uint64_t arg1, ObservedLayout2* typed2, const ObservedLayout3* typed3)
+void TESTopicInfo_CreateGroupData(uint64_t self, ObservedLayout2* typed2, const ObservedLayout3* typed3)
 {
     if (!(reinterpret_cast<uintptr_t>(typed2) == 0)) {
         typed2->field0 = 0;
         if (!(reinterpret_cast<uintptr_t>(typed3) == 0)) {
-            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x20);
             if (!(value401 == 0)) {
                 const uint32_t value491 = typed3->fieldc;
                 if (!(value491 == 0)) {
@@ -4795,17 +4795,17 @@ namespace ns_TESTopicInfo_CloneResponseList {
 uint64_t ResponseListWrapper_CopyResponseList(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t TESTopicInfo_GetResponseList(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t TESTopicInfo_CloneResponseList(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t TESTopicInfo_CloneResponseList(uint64_t self, uint64_t aResponseListWrapper, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value1 == 0)) {
-        return TESTopicInfo_GetResponseList(value1, arg2, arg3, arg4);
+        return TESTopicInfo_GetResponseList(value1, aResponseListWrapper, arg3, arg4);
     }
-    if (!(arg2 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-        return ResponseListWrapper_CopyResponseList(arg2, value2, arg3, arg4);
+    if (!(aResponseListWrapper == 0)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+        return ResponseListWrapper_CopyResponseList(aResponseListWrapper, value2, arg3, arg4);
     }
-    return arg2;
+    return aResponseListWrapper;
 }
 }   // namespace ns_TESTopicInfo_CloneResponseList
 
@@ -5489,7 +5489,7 @@ extern uint64_t sDefaultPlayerAddressFileFemale_uValue_str;
 extern uint64_t sDefaultPlayerAddressDisplayMale_uValue_str;
 extern uint64_t sDefaultPlayerAddressFileMale_uValue_str;
 
-uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t arOutDisplayName, uint64_t arOutFileName)
 {
     const uint64_t callResult1 = FindPlayerAddressData();
     if (!(static_cast<uint8_t>(callResult1) != 0)) {
@@ -5497,15 +5497,15 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arg1, uint64_t arg2, u
         const uint64_t callResult2 = Actor_GetSex(value2);
         if (!(static_cast<uint32_t>(callResult2) != 0)) {
             const uint64_t value4 = sDefaultPlayerAddressDisplayMale_uValue_str;
-            const uint64_t callResult3 = BSFixedStringCS_operator_shl(arg2, value4);
+            const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, value4);
             const uint64_t value6 = sDefaultPlayerAddressFileMale_uValue_str;
-            const uint64_t callResult4 = BSFixedString_operator_shl(arg3, value6);
+            const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, value6);
             return 0;
         }
         const uint64_t value4 = sDefaultPlayerAddressDisplayFemale_uValue_str;
-        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arg2, value4);
+        const uint64_t callResult3 = BSFixedStringCS_operator_shl(arOutDisplayName, value4);
         const uint64_t value6 = sDefaultPlayerAddressFileFemale_uValue_str;
-        const uint64_t callResult4 = BSFixedString_operator_shl(arg3, value6);
+        const uint64_t callResult4 = BSFixedString_operator_shl(arOutFileName, value6);
         return 0;
     }
     return 1;
@@ -8544,10 +8544,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_QUESTSTAGEDATA_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TOPIC_INFO_QUESTSTAGEDATA(table);
     }
 }
@@ -8574,10 +8574,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_TESTopicInfo_TOPIC_INFO_SCENEDATA_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_TESTopicInfo_TOPIC_INFO_SCENEDATA_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_SCENEDATA_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_TOPIC_INFO_SCENEDATA_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TOPIC_INFO_SCENEDATA(table);
     }
 }
@@ -8604,10 +8604,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_TESTopicInfo_BGSLocalizedString_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_TESTopicInfo_BGSLocalizedString_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_BGSLocalizedString_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TESTopicInfo_BGSLocalizedString(table);
     }
 }
@@ -8634,10 +8634,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_TESTopicInfo_BSFixedString_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_TESTopicInfo_BSFixedString_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_BSFixedString_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_BSFixedString_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TESTopicInfo_BSFixedString(table);
     }
 }
@@ -8664,10 +8664,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_TESTopicInfo_CHARISMA_CHALLENGE_DIFFICULTY_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_TESTopicInfo_CHARISMA_CHALLENGE_DIFFICULTY_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_DIFFICULTY_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_DIFFICULTY_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_CHARISMA_CHALLENGE_DIFFICULTY(table);
     }
 }
@@ -8694,10 +8694,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_TESTopicInfo_CHARISMA_CHALLENGE_SUCCESS_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_CHARISMA_CHALLENGE_SUCCESS(table);
     }
 }
@@ -8826,11 +8826,11 @@ struct Cls {
     void* unk10;
 };
 
-extern "C" Cls* BSTScatterTableEntry_ctor_TESTopicInfo_BSFixedString(Cls* self, void* a2, void** a3, void* a4)
+extern "C" Cls* BSTScatterTableEntry_ctor_TESTopicInfo_BSFixedString(Cls* self, void* apNext, void** aKey, void* aValue)
 {
-    self->unk00 = *a3;
-    BSFixedString_ctor_2(&self->unk08, a4);
-    self->unk10 = a2;
+    self->unk00 = *aKey;
+    BSFixedString_ctor_2(&self->unk08, aValue);
+    self->unk10 = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_TESTopicInfo_BSFixedString

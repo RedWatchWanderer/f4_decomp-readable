@@ -41,6 +41,7 @@
 #include "TESObjectREFR.h"
 #include "shared/CombatPathBuilder.h"
 #include "NiPointer.h"
+#include "fields/CombatBehaviorThread.h"
 
 // @f4 0x140860af0
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -372,27 +373,27 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSPathingNode_dtor((uint64_t)(value1));
         value1 = value1 + 0x48;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_dtor
@@ -1662,14 +1663,14 @@ uint64_t CombatPath_Fail();
 
 extern unsigned char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw[];
 
-uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(uint64_t arg1)
+uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw);
-    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg1 + 0x14);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw);
+    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x14);
     if (!((value191 - 1) > 3)) {
         CombatPath_Fail();
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     if (!(value341 == 0)) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
@@ -1677,7 +1678,7 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
             reinterpret_cast<DispatchInterface_3c*>(value341)->Invoke(1);
         }
     }
-    return CombatSharedPathT_CombatPath_dtor_CombatPath(arg1);
+    return CombatSharedPathT_CombatPath_dtor_CombatPath(self);
 }
 }   // namespace ns_CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyWithdraw
 
@@ -2029,19 +2030,19 @@ extern "C" void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 extern "C" void CombatPath_dtor(void*);
 
-void CombatSharedPathT_CombatPath_dtor(void* a0)
+void CombatSharedPathT_CombatPath_dtor(void* self)
 {
-    void* v1022;
+    void* pObject;
     {
-        *(void**)a0 = (void*)CombatSharedPathT_CombatPath_vftable;
+        *(void**)self = (void*)CombatSharedPathT_CombatPath_vftable;
         Handle h;
-        h.bits = *(int*)((char*)a0 + 0x10);
+        h.bits = *(int*)((char*)self + 0x10);
         NiPointer<void> spactor;
         spactor.m_pObject = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&h, &spactor);
-        v1022 = spactor.m_pObject;
-        if (v1022 != 0) {
-            void* v1023 = *(void**)((char*)v1022 + 0x328);
+        pObject = spactor.m_pObject;
+        if (pObject != 0) {
+            void* v1023 = *(void**)((char*)pObject + 0x328);
             if (v1023 != 0) {
                 int v1024 = CombatBlackboardDisableMovementRequestFlag_uiFlag;
                 void* v1025 = *(void**)((char*)v1023 + 0x58);
@@ -2049,38 +2050,38 @@ void CombatSharedPathT_CombatPath_dtor(void* a0)
             }
         }
     }
-    void* v1027 = *(void**)((char*)a0 + 0x60);
+    void* v1027 = *(void**)((char*)self + 0x60);
     if (v1027 != 0) {
         int v1028 = *(int*)((char*)v1027 + 0x10);
-        int v1030 = (*(int*)((char*)a0 + 0x14) == 6);
+        int v1030 = (*(int*)((char*)self + 0x14) == 6);
         *(int*)((char*)v1027 + 0x10) = (v1028 & 0x1fffffff) | ((v1030 + 2) << 29);
     }
-    if (v1022 != 0) {
-        void* v1036 = (char*)v1022 + 0x20;
-        long v1039 = _InterlockedDecrement((long*)((char*)v1036 + 8));
-        if ((v1039 & 0x3ff) == 0) {
+    if (pObject != 0) {
+        void* v1036 = (char*)pObject + 0x20;
+        long interlockedDecrement = _InterlockedDecrement((long*)((char*)v1036 + 8));
+        if ((interlockedDecrement & 0x3ff) == 0) {
             ((Vtbl*)v1036)->s1();
         }
     }
-    if (*(void**)((char*)a0 + 0x68) != 0) {
-        BSTArrayHeapAllocator_Deallocate((char*)a0 + 0x68);
-        *(int*)((char*)a0 + 0x78) = 0;
+    if (*(void**)((char*)self + 0x68) != 0) {
+        BSTArrayHeapAllocator_Deallocate((char*)self + 0x68);
+        *(int*)((char*)self + 0x78) = 0;
     }
-    BSTArrayBase_dtor((char*)a0 + 0x78);
-    BSTArrayHeapAllocator_dtor((char*)a0 + 0x68);
-    NiRefObject* v1096 = *(NiRefObject**)((char*)a0 + 0x60);
+    BSTArrayBase_dtor((char*)self + 0x78);
+    BSTArrayHeapAllocator_dtor((char*)self + 0x68);
+    NiRefObject* v1096 = *(NiRefObject**)((char*)self + 0x60);
     if (v1096 != 0)
         v1096->DecRefCount();
-    NiRefObject* v1111 = *(NiRefObject**)((char*)a0 + 0x58);
+    NiRefObject* v1111 = *(NiRefObject**)((char*)self + 0x58);
     if (v1111 != 0)
         v1111->DecRefCount();
-    NiRefObject* v1126 = *(NiRefObject**)((char*)a0 + 0x50);
+    NiRefObject* v1126 = *(NiRefObject**)((char*)self + 0x50);
     if (v1126 != 0)
         v1126->DecRefCount();
-    NiRefObject* v1141 = *(NiRefObject**)((char*)a0 + 0x48);
+    NiRefObject* v1141 = *(NiRefObject**)((char*)self + 0x48);
     if (v1141 != 0)
         v1141->DecRefCount();
-    void* v1156 = *(void**)((char*)a0 + 0x40);
+    void* v1156 = *(void**)((char*)self + 0x40);
     if (v1156 != 0) {
         if (_InterlockedDecrement((long*)v1156) == 0) {
             BSPathingSolution_dtor(v1156);
@@ -2089,7 +2090,7 @@ void CombatSharedPathT_CombatPath_dtor(void* a0)
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, v1156, 0);
         }
     }
-    CombatPath_dtor(a0);
+    CombatPath_dtor(self);
 }
 }   // namespace ns_CombatSharedPathT_CombatPath_dtor
 
@@ -8483,7 +8484,7 @@ void CombatBehaviorDynamicSelector_ConditionalChildSelector_Abort(unsigned char*
 
 void CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorDynamicSelector(void* apUnused, unsigned char** appBase)
 {
-	CombatBehaviorDynamicSelector_ConditionalChildSelector_Abort(*appBase + *(unsigned int*)((unsigned char*)appBase + 0x120));
+	CombatBehaviorDynamicSelector_ConditionalChildSelector_Abort(*appBase + ((fields::CombatBehaviorThread *)appBase)->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorDynamicSelector
 
@@ -9115,30 +9116,30 @@ namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add {
 extern uint8_t BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
 
-uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *self,uint8_t *a1)
+uint32_t BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add(uint8_t *self,uint8_t *aValue)
 {
-    uint32_t v1;
+    uint32_t addUninitialized;
     uint8_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable);
     m_s18.f1 = self;
-    v1 = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x38),(uint8_t *)&m_s18.f0, *(uint32_t *)self & 0x7fffffff,0x18);
-    if (v1 != 0xffffffff) {
+    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x38),(uint8_t *)&m_s18.f0, *(uint32_t *)self & 0x7fffffff,0x18);
+    if (addUninitialized != 0xffffffff) {
         if ((*(uint32_t *)self & 0x80000000) != 0) {
             v2 = self + 8;
         }
         else {
             v2 = *(uint8_t **)(self + 8);
         }
-        v2 = v2 + (uint64_t)v1 * 0x18;
+        v2 = v2 + (uint64_t)addUninitialized * 0x18;
         if (v2 != (uint8_t *)0x0) {
-            *(uint64_t *)v2 = *(uint64_t *)a1;
-            *(uint64_t *)(v2 + 8) = *(uint64_t *)(a1 + 8);
-            *(uint64_t *)(v2 + 0x10) = *(uint64_t *)(a1 + 0x10);
+            *(uint64_t *)v2 = *(uint64_t *)aValue;
+            *(uint64_t *)(v2 + 8) = *(uint64_t *)(aValue + 8);
+            *(uint64_t *)(v2 + 0x10) = *(uint64_t *)(aValue + 0x10);
         }
     }
-    return v1;
+    return addUninitialized;
 }
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48_Add
 
@@ -9175,12 +9176,12 @@ namespace ns_AStarSearch_AddGoalNode {
 uint64_t BSTObjectArena_Allocate_CombatBehaviorChargingMovement(uint64_t);
 uint64_t AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(uint64_t, uint64_t);
 
-uint64_t AStarSearch_AddGoalNode(uint64_t arg1, uint64_t arg2, float arg3, float arg4)
+uint64_t AStarSearch_AddGoalNode(uint64_t self, uint64_t aNodeData, float afCost, float afHeuristic)
 {
-    const uint64_t callResult1 = BSTObjectArena_Allocate_CombatBehaviorChargingMovement((arg1 + 16));
-    *reinterpret_cast<float*>(callResult1) = arg3;
-    *reinterpret_cast<float*>(callResult1 + 0x4) = arg4;
-    AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(arg1 + 0x68, callResult1);
+    const uint64_t callResult1 = BSTObjectArena_Allocate_CombatBehaviorChargingMovement((self + 16));
+    *reinterpret_cast<float*>(callResult1) = afCost;
+    *reinterpret_cast<float*>(callResult1 + 0x4) = afHeuristic;
+    AStarQueue_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_AddNode(self + 0x68, callResult1);
     return callResult1;
 }
 }   // namespace ns_AStarSearch_AddGoalNode
@@ -10376,10 +10377,10 @@ uint32_t BSCRC32_CRC_char(const char* name)
 namespace ns_BSCRC32_CRC_char_uint {
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint32_t BSCRC32_CRC_char_uint(uint64_t arg1, uint64_t arg2)
+uint32_t BSCRC32_CRC_char_uint(uint64_t apString, uint64_t aInitialValue)
 {
     uint32_t outputValue1;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), arg1, 0, static_cast<uint32_t>(arg2));
+    BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), apString, 0, static_cast<uint32_t>(aInitialValue));
     const uint32_t value2 = outputValue1;
     return value2;
 }
@@ -10574,11 +10575,11 @@ bool CombatPathUtilities_CheckLocationNearPath_NiPoint3(void* a1, Temp* temp, fl
 
 // Builds the scoped helper, runs the position check through it, and reports whether the
 // check succeeded, tearing the helper down either way.
-bool CombatPathUtilities_CheckLocationNearPath_CombatBehaviorChargingMovement(void* a1, void* a2, float pos) {
+bool CombatPathUtilities_CheckLocationNearPath_CombatBehaviorChargingMovement(void* arPath, void* arLocation, float pos) {
     Temp temp;
     BSPathingLocation_ctor_2(&temp);
     Out2 out2;
-    bool result = CombatPathUtilities_CheckLocationNearPath_NiPoint3(a1, &temp, pos, &out2);
+    bool result = CombatPathUtilities_CheckLocationNearPath_NiPoint3(arPath, &temp, pos, &out2);
     BSPathingLocation_dtor(&temp);
     return result;
 }
@@ -12029,8 +12030,8 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyWithdraw(Object* 
 	apArg1->u190 = apThis->u190;
 	apArg1->u198 = apThis->u198;
 	apArg1->u1a0 = apThis->u1a0;
-	unsigned int v0 = apThis->u1a8;
-	apArg1->u1a8 = v0;
+	unsigned int u1a82 = apThis->u1a8;
+	apArg1->u1a8 = u1a82;
 }
 }   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyWithdraw
 

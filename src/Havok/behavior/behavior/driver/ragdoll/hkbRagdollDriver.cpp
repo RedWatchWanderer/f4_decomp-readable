@@ -262,19 +262,19 @@ void hkbRagdollDriver_dtor(Object* apThis)
 {
 	apThis->pVtable = hkbRagdollDriver_vftable;
 	hkbRagdollDriver_setRagdollInterface(apThis, 0);
-	unsigned __int64 v0 = apThis->u98;
-	if (v0)
+	unsigned __int64 u982 = apThis->u98;
+	if (u982)
 	{
-	unsigned int v1 = apThis->ua0;
+	unsigned int ua02 = apThis->ua0;
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	r1->p58->V2(v0, (v1 * 3) << 4);
+	r1->p58->V2(u982, (ua02 * 3) << 4);
 	apThis->u98 = 0;
 	}
-	unsigned __int64 v2 = apThis->u90;
-	if (v2)
+	unsigned __int64 u902 = apThis->u90;
+	if (u902)
 	{
 	Result3* r3 = (Result3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	hkMemoryRouter_easyFree(r3->u58, v2);
+	hkMemoryRouter_easyFree(r3->u58, u902);
 	apThis->u90 = 0;
 	}
 	hkMapBase_clearAndDeallocate_uint64(&apThis->k58, hkContainerHeapAllocator_s_alloc);

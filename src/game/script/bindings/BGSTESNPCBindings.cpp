@@ -3018,10 +3018,10 @@ public:
     Cls* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* p2);
 };
 
-Cls* Cls::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* p2)
+Cls* Cls::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* arVM)
 {
     uint64_t slot = 0;
-    bool ok = p2->Slot9(13, &slot);
+    bool ok = arVM->Slot9(13, &slot);
     LocalE* src;
     if (ok) {
         LocalE dst;
@@ -3110,10 +3110,10 @@ public:
     Cls* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* p2);
 };
 
-Cls* Cls::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* p2)
+Cls* Cls::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* arVM)
 {
     uint64_t slot = 0;
-    bool ok = p2->Slot9(13, &slot);
+    bool ok = arVM->Slot9(13, &slot);
     LocalE* src;
     if (ok) {
         LocalE dst;

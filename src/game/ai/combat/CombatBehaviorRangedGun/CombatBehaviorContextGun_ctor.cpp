@@ -120,7 +120,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    uint64_t SourceFiles_pArray;
+    uint64_t unk008;
     unsigned int uiFormFlags;               // +0x10
     unsigned int uiFormID;                  // +0x14
     uint64_t unk018;
@@ -663,7 +663,7 @@ public:
     ActorHandle hAttacker;                           // +0x068
     ActorHandle hTarget;                             // +0x06c
     ActorHandle hLastTarget;                         // +0x070
-    unsigned int eCurrentStance;
+    unsigned int unk074;
     uint64_t unk078[31];                             // +0x078
     unsigned int uiCacheCount;                       // +0x170
     unsigned int unk174;
@@ -683,8 +683,8 @@ public:
     unsigned int uiStackPosition;                                           // +0x120
     unsigned int unk124;
     uint64_t ContextPtr[2];                                                 // +0x128
-    uint64_t pCurrentNode;
-    uint64_t pPreviousNode;
+    uint64_t unk138;
+    uint64_t unk140;
     int eStatus;                                                            // +0x148
     int eState;                                                             // +0x14c
     CombatFlagsT<int> Flags;                                                // +0x150

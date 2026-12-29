@@ -58,6 +58,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "fields/EffectItem.h"
 
 // @f4 0x140c0a670
 namespace ns_PipboyInventoryData_lambda_3917b636_operator_call {
@@ -831,10 +832,10 @@ void PipboyInventoryData_ClearAllItems(char*);
 void PipboyObject_Clear(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyInventoryData_DoClearData(char* arg0)
+void PipboyInventoryData_DoClearData(char* self)
 {
-    PipboyInventoryData_ClearAllItems(arg0);
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0xE8));
+    PipboyInventoryData_ClearAllItems(self);
+    char* value2 = *reinterpret_cast<char**>((self + 0xE8));
     PipboyObject_Clear(value2);
 }
 }   // namespace ns_PipboyInventoryData_DoClearData
@@ -1183,13 +1184,13 @@ const char* ActorValueInfo_QAbbreviation(void* info);
 void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOutAbbrev)
 {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&arOutAbbrev, &str_empty, 0);
-    void* effectData = *(void**)((uint8_t*)apEffect + 0x10);
+    void* effectData = *(void* *)&((fields::EffectItem *)apEffect)->pEffectSetting;
     void* info = *(void**)((uint8_t*)effectData + 0xd8);
     if (info == 0)
         return;
     if (ActorValueInfo_QAbbreviation(info) != 0)
     {
-        void* effect = *(void**)((uint8_t*)apEffect + 0x10);
+        void* effect = *(void* *)&((fields::EffectItem *)apEffect)->pEffectSetting;
         if (*(uint32_t*)((uint8_t*)effect + 0xd0) == 0x22)
         {
             void* value = *(void**)((uint8_t*)effect + 0xd8);
@@ -1201,7 +1202,7 @@ void PipboyInventoryData::GetAbbrev(EffectItem const* apEffect, BSStringT& arOut
                 BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&arOutAbbrev, format, abbrev);
                 return;
             }
-            effect = *(void**)((uint8_t*)apEffect + 0x10);
+            effect = *(void* *)&((fields::EffectItem *)apEffect)->pEffectSetting;
             value = *(void**)((uint8_t*)effect + 0xd8);
             instance = BSTSingletonImplicit_ActorValue_QInstance();
             if (*(void**)((uint8_t*)instance + 8) == value)
@@ -1374,19 +1375,19 @@ void PipboyInventoryData_QueueItemCardRepopulate(char*, uint32_t);
 extern uint32_t hPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* arg0, char* arg1)
+uint32_t PipboyInventoryData_ProcessEvent_PerkEntryUpdatedEvent(char* self, char* arEvent)
 {
     uint32_t value1 = hPlayer_2;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(arg1);
+    uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
     if (value2 == value1) {
-        char* value3 = *reinterpret_cast<char**>((arg1 + 0x8));
+        char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
         if (value3 != 0) {
             char* value4 = *reinterpret_cast<char**>(value3);
             uint32_t result5 = (*reinterpret_cast<uint32_t (***)(char*)>(value3))[4](value3);
             if (result5 != 1) {
-                PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB0), 0x2B);
-                PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB0), 0x1D);
-                PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB0), 0x30);
+                PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), 0x2B);
+                PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), 0x1D);
+                PipboyInventoryData_QueueItemCardRepopulate((self - 0xB0), 0x30);
             }
         }
     }
@@ -1400,14 +1401,14 @@ void PipboyInventoryData_QueueItemCardRepopulate(char*, uint32_t);
 extern uint32_t hPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyInventoryData_ProcessEvent_PerkValueChangedEvent(char* arg0, char* arg1)
+uint32_t PipboyInventoryData_ProcessEvent_PerkValueChangedEvent(char* self, char* arEvent)
 {
     uint32_t value1 = hPlayer_2;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x4));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((arEvent + 0x4));
     if (value2 == value1) {
-        PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB8), 0x2B);
-        PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB8), 0x1D);
-        PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xB8), 0x30);
+        PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), 0x2B);
+        PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), 0x1D);
+        PipboyInventoryData_QueueItemCardRepopulate((self - 0xB8), 0x30);
     }
     return 0;
 }
@@ -1420,12 +1421,12 @@ void PipboyDataGroup_UnlockDataGroup(char*);
 void PipboyInventoryData_RepopulateItem(char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyInventoryData_ProcessEvent_InventoryInterface(char* arg0, char* arg1)
+uint32_t PipboyInventoryData_ProcessEvent_InventoryInterface(char* self, char* rEvent)
 {
-    PipboyDataGroup_LockDataGroup((arg0 - 0xC0));
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    PipboyInventoryData_RepopulateItem((arg0 - 0xC0), value2);
-    PipboyDataGroup_UnlockDataGroup((arg0 - 0xC0));
+    PipboyDataGroup_LockDataGroup((self - 0xC0));
+    char* value2 = *reinterpret_cast<char**>(rEvent);
+    PipboyInventoryData_RepopulateItem((self - 0xC0), value2);
+    PipboyDataGroup_UnlockDataGroup((self - 0xC0));
     return 0;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_InventoryInterface
@@ -1706,12 +1707,12 @@ namespace ns_PipboyInventoryData_ProcessEvent_PlayerDifficultySettingChanged {
 void PipboyInventoryData_QueueItemCardRepopulate(char*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyInventoryData_ProcessEvent_PlayerDifficultySettingChanged(char* arg0)
+uint32_t PipboyInventoryData_ProcessEvent_PlayerDifficultySettingChanged(char* self)
 {
-    PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xE0), 0x2B);
-    PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xE0), 0x1D);
-    PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xE0), 0x30);
-    PipboyInventoryData_QueueItemCardRepopulate((arg0 - 0xE0), 0x2C);
+    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), 0x2B);
+    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), 0x1D);
+    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), 0x30);
+    PipboyInventoryData_QueueItemCardRepopulate((self - 0xE0), 0x2C);
     return 0;
 }
 }   // namespace ns_PipboyInventoryData_ProcessEvent_PlayerDifficultySettingChanged
@@ -2357,27 +2358,27 @@ int8_t ExtraDataList_GetQuickkeyIndex(uint8_t*);
 uint8_t* PipboyObject_GetMember_PipboyPrimitiveValue_int(uint8_t*, uint8_t*);
 uint8_t* PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(uint8_t*, uint8_t*);
 
-void PipboyInventoryData_UpdateMergeableData(uint8_t* self, uint8_t* a1, uint8_t* a2)
+void PipboyInventoryData_UpdateMergeableData(uint8_t* self, uint8_t* apStack, uint8_t* apData)
 {
-    uint8_t* r0;
+    uint8_t* pipboyInventoryData;
     uint64_t t1;
-    int8_t r2;
+    int8_t quickkeyIndex;
     uint8_t* r3;
     uint64_t t4;
-    if (((uint64_t)a1 != (uint64_t)0)) {
-        if (((uint64_t)a2 != (uint64_t)0)) {
-            r0 = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(a2, PipboyInventoryData_CountKeySC);
-            if ((*(uint32_t*)(r0 + 0x18) != (*(uint32_t*)(a1 + 0x20) + *(uint32_t*)(r0 + 0x18)))) {
-                *(uint32_t*)(r0 + 0x18) = (*(uint32_t*)(a1 + 0x20) + *(uint32_t*)(r0 + 0x18));
-                ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(r0) + 0x28))(r0);
+    if (((uint64_t)apStack != (uint64_t)0)) {
+        if (((uint64_t)apData != (uint64_t)0)) {
+            pipboyInventoryData = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(apData, PipboyInventoryData_CountKeySC);
+            if ((*(uint32_t*)(pipboyInventoryData + 0x18) != (*(uint32_t*)(apStack + 0x20) + *(uint32_t*)(pipboyInventoryData + 0x18)))) {
+                *(uint32_t*)(pipboyInventoryData + 0x18) = (*(uint32_t*)(apStack + 0x20) + *(uint32_t*)(pipboyInventoryData + 0x18));
+                ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(pipboyInventoryData) + 0x28))(pipboyInventoryData);
             }
-            t1 = *(uint64_t*)(a1 + 0x18);
-            r2 = ExtraDataList_GetQuickkeyIndex((uint8_t*)t1);
-            if (((int8_t)r2 >= (int8_t)0x0)) {
-                r3 = PipboyObject_GetMember_PipboyPrimitiveValue_int(a2, PipboyInventoryData_FavoriteKeySC);
-                if ((*(uint32_t*)(r3 + 0x18) != (uint32_t)(int32_t)(int8_t)(uint8_t)r2)) {
+            t1 = *(uint64_t*)(apStack + 0x18);
+            quickkeyIndex = ExtraDataList_GetQuickkeyIndex((uint8_t*)t1);
+            if (((int8_t)quickkeyIndex >= (int8_t)0x0)) {
+                r3 = PipboyObject_GetMember_PipboyPrimitiveValue_int(apData, PipboyInventoryData_FavoriteKeySC);
+                if ((*(uint32_t*)(r3 + 0x18) != (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIndex)) {
                     t4 = *(uint64_t*)(r3);
-                    *(uint32_t*)(r3 + 0x18) = (uint32_t)(int32_t)(int8_t)(uint8_t)r2;
+                    *(uint32_t*)(r3 + 0x18) = (uint32_t)(int32_t)(int8_t)(uint8_t)quickkeyIndex;
                     ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(r3);
                     return;
                 } else {
@@ -2532,12 +2533,12 @@ uint64_t PipboyArray_CreateElement_bool(uint64_t, uint32_t);
 
 extern unsigned char PipboyInventoryData_PaperdollKeySC[];
 
-void PipboyInventoryData_PopulatePaperDollSection(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void PipboyInventoryData_PopulatePaperDollSection(uint64_t self, uint64_t apInventoryItem, uint64_t apItemEntry)
 {
-    if (arg2 == 0) {
+    if (apInventoryItem == 0) {
         return;
     } else {
-        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apInventoryItem);
         if (value101 == 0) {
             return;
         } else {
@@ -2545,10 +2546,10 @@ void PipboyInventoryData_PopulatePaperDollSection(uint64_t arg1, uint64_t arg2, 
             if (value211 != 0x1d) {
                 return;
             } else {
-                const uint64_t callResult471 = PipboyObject_CreateMember_PipboyArray(arg3, reinterpret_cast<uintptr_t>(PipboyInventoryData_PaperdollKeySC));
+                const uint64_t callResult471 = PipboyObject_CreateMember_PipboyArray(apItemEntry, reinterpret_cast<uintptr_t>(PipboyInventoryData_PaperdollKeySC));
                 uint32_t loopValue1 = 0;
                 for (;;) {
-                    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg2);
+                    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(apInventoryItem);
                     const uint64_t callResult691 = PipboyInventoryUtils_MatchesSlot(value641, loopValue1);
                     PipboyArray_CreateElement_bool(callResult471, static_cast<uint32_t>(static_cast<uint8_t>(callResult691)));
                     loopValue1 = (loopValue1 + 1);
@@ -4250,33 +4251,33 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 uint8_t* BGSInventoryItem_GetStackAt(uint8_t*, uint32_t);
 uint8_t* PipboyInventoryData_GetMergeableStackEntry(uint8_t*, uint8_t*, uint8_t*);
 
-uint32_t PipboyInventoryData_lambda_b561313f_operator_call(uint8_t* a0, uint8_t* a1)
+uint32_t PipboyInventoryData_lambda_b561313f_operator_call(uint8_t* self, uint8_t* arItem)
 {
     uint64_t l18[2];
-    bool r0;
-    uint32_t r1;
-    uint8_t* r2;
+    bool uint;
+    uint32_t equippedStackID;
+    uint8_t* stackAt;
     uint64_t t3;
-    uint8_t* r4;
+    uint8_t* mergeableStackEntry;
     uint64_t t5;
     uint32_t t6;
-    uint32_t r7;
-    if (((uint32_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x1a) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0)))) {
-        r0 = BGSInventoryItem_IsEquipped_uint(a1, 0);
-        if (((uint8_t)r0 != (uint8_t)0x0)) {
-            r1 = BGSInventoryItem_GetEquippedStackID(a1);
-            r2 = BGSInventoryItem_GetStackAt(a1, r1);
-            t3 = *(uint64_t*)(a0 + 0x8);
-            r4 = PipboyInventoryData_GetMergeableStackEntry((uint8_t*)t3, a1, r2);
-            if (((uint64_t)r4 != (uint64_t)0)) {
-                t5 = *(uint64_t*)(a0 + 0x10);
+    uint32_t addUninitialized;
+    if (((uint32_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(arItem) + 0x1a) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self)))) {
+        uint = BGSInventoryItem_IsEquipped_uint(arItem, 0);
+        if (((uint8_t)uint != (uint8_t)0x0)) {
+            equippedStackID = BGSInventoryItem_GetEquippedStackID(arItem);
+            stackAt = BGSInventoryItem_GetStackAt(arItem, equippedStackID);
+            t3 = *(uint64_t*)(self + 0x8);
+            mergeableStackEntry = PipboyInventoryData_GetMergeableStackEntry((uint8_t*)t3, arItem, stackAt);
+            if (((uint64_t)mergeableStackEntry != (uint64_t)0)) {
+                t5 = *(uint64_t*)(self + 0x10);
                 t6 = *(uint32_t*)((uint8_t*)(uint8_t*)t5 + 0x10);
                 *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 *(uint64_t*)((uint8_t*)l18 + 0x8) = t5;
-                r7 = BSTArrayBase_AddUninitialized((uint8_t*)(t5 + (uint64_t)0x18), ((uint8_t*)l18), t6, 8);
-                if ((r7 != 0xffffffffu)) {
-                    if (((*(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x8) + ((uint64_t)r7 * (uint64_t)8)) != (uint64_t)0)) {
-                        *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x8) + ((uint64_t)r7 * (uint64_t)8))) = (uint64_t)r4;
+                addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t5 + (uint64_t)0x18), ((uint8_t*)l18), t6, 8);
+                if ((addUninitialized != 0xffffffffu)) {
+                    if (((*(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                        *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)mergeableStackEntry;
                         return 1;
                     } else {
                         return 1;
@@ -4503,7 +4504,7 @@ struct Context {
     uint64_t PipboyInventoryData_lambda_4ce1469b_operator_call(uint8_t *a2,uint32_t a3);
 };
 
-uint64_t Context::PipboyInventoryData_lambda_4ce1469b_operator_call(uint8_t *a2,uint32_t a3)
+uint64_t Context::PipboyInventoryData_lambda_4ce1469b_operator_call(uint8_t *a2,uint32_t apForm)
 {
     uint8_t PVar1;
     uint8_t *self;
@@ -4526,7 +4527,7 @@ uint64_t Context::PipboyInventoryData_lambda_4ce1469b_operator_call(uint8_t *a2,
     v4 = MemoryManager_Allocate((uint8_t *)&MemoryManager_Instance_cbuffer,0x20,0,false);
     if (v4 != (uint8_t *)0x0) {
         PipboyValue_ctor(v4,(uint64_t)self);
-        *(uint32_t *)(v4 + 0x18) = a3;
+        *(uint32_t *)(v4 + 0x18) = apForm;
         *(uint8_t ***)v4 = (uint8_t **)(&PipboyPrimitiveValue_unsigned_int_vftable);
     }
     else {
@@ -5071,10 +5072,10 @@ uint32_t PipboyValue_GetId(char*);
 void PipboyArray_CreateElement_unsigned_int(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyInventoryData_lambda_88d973a9_operator_call(char* arg0, char* arg1)
+uint32_t PipboyInventoryData_lambda_88d973a9_operator_call(char* self, char* apItementry)
 {
-    uint32_t result1 = PipboyValue_GetId(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg0);
+    uint32_t result1 = PipboyValue_GetId(apItementry);
+    char* value2 = *reinterpret_cast<char**>(self);
     char* value3 = *reinterpret_cast<char**>(value2);
     PipboyArray_CreateElement_unsigned_int(value3, result1);
     return 1;
@@ -5310,9 +5311,9 @@ bool PipboyInventoryData_lambda_e58b7b7f_helper_func_cdecl(ManagedObject* const&
 namespace ns_PipboyInventoryData_lambda_de3bfc3d_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int PipboyInventoryData_lambda_e99e71c7_operator_call(void*, void*);
-int PipboyInventoryData_lambda_de3bfc3d_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return PipboyInventoryData_lambda_e99e71c7_operator_call(*self, arg2);
+int PipboyInventoryData_lambda_de3bfc3d_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return PipboyInventoryData_lambda_e99e71c7_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -8928,12 +8929,12 @@ void PipboyValue_ctor(char*, void*);
 extern char PipboyPrimitiveValue_int_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_int_ctor(char* arg0, uint32_t arg1, void* arg2)
+char* PipboyPrimitiveValue_int_ctor(char* self, uint32_t aValue, void* apParent)
 {
-    PipboyValue_ctor(arg0, arg2);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = arg1;
-    *reinterpret_cast<char**>(arg0) = PipboyPrimitiveValue_int_vftable;
-    return arg0;
+    PipboyValue_ctor(self, apParent);
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = aValue;
+    *reinterpret_cast<char**>(self) = PipboyPrimitiveValue_int_vftable;
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_int_ctor
 
@@ -9047,14 +9048,14 @@ namespace ns_PipboyInventoryData_StackEntry_ctor {
 void InventoryInterface_Handle_ctor_TESBoundObject(char*, uint32_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyInventoryData_StackEntry_ctor(char* arg0, char* arg1)
+char* PipboyInventoryData_StackEntry_ctor(char* self, char* ahItemOwner)
 {
     uint32_t out1;
-    *reinterpret_cast<char**>(arg0) = 0;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
+    *reinterpret_cast<char**>(self) = 0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     out1 = value1;
-    InventoryInterface_Handle_ctor_TESBoundObject((arg0 + 0x8), &out1);
-    return arg0;
+    InventoryInterface_Handle_ctor_TESBoundObject((self + 0x8), &out1);
+    return self;
 }
 }   // namespace ns_PipboyInventoryData_StackEntry_ctor
 
@@ -9260,30 +9261,30 @@ void PipboyInventoryData_ItemEntry_dtor(void* apArg1)
 // @f4 0x140c18b10
 namespace ns_PipboyPrimitiveValue_int_operator_assign {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_int_operator_assign(char* arg0, uint32_t arg1)
+char* PipboyPrimitiveValue_int_operator_assign(char* self, uint32_t aValue)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x18));
-    if (value1 != arg1) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = arg1;
-        (*reinterpret_cast<void (***)(char*)>(arg0))[5](arg0);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x18));
+    if (value1 != aValue) {
+        char* value2 = *reinterpret_cast<char**>(self);
+        *reinterpret_cast<uint32_t*>((self + 0x18)) = aValue;
+        (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_int_operator_assign
 
 // @f4 0x140c18b30
 namespace ns_PipboyPrimitiveValue_unsigned_int_operator_assign {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_unsigned_int_operator_assign(char* arg0, uint32_t arg1)
+char* PipboyPrimitiveValue_unsigned_int_operator_assign(char* self, uint32_t aValue)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x18));
-    if (value1 != arg1) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = arg1;
-        (*reinterpret_cast<void (***)(char*)>(arg0))[5](arg0);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x18));
+    if (value1 != aValue) {
+        char* value2 = *reinterpret_cast<char**>(self);
+        *reinterpret_cast<uint32_t*>((self + 0x18)) = aValue;
+        (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_unsigned_int_operator_assign
 
@@ -9293,17 +9294,17 @@ void BSFixedStringCS_operator_assign(char*);
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_BSFixedStringCS_operator_assign(char* arg0, char* arg1)
+char* PipboyPrimitiveValue_BSFixedStringCS_operator_assign(char* self, char* aValue)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value1 = *reinterpret_cast<char**>(aValue);
+    char* value2 = *reinterpret_cast<char**>((self + 0x18));
     if (value2 != value1) {
-        BSFixedStringCS_operator_assign((arg0 + 0x18));
-        char* value4 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[5](arg0);
+        BSFixedStringCS_operator_assign((self + 0x18));
+        char* value4 = *reinterpret_cast<char**>(self);
+        (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
-    BSFixedStringCS_dtor(arg1);
-    return arg0;
+    BSFixedStringCS_dtor(aValue);
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_BSFixedStringCS_operator_assign
 
@@ -10763,17 +10764,17 @@ struct Cls {
     uint8_t unk00[0x78];
 };
 
-extern "C" int ItemEntrySorter_HealthSorter(void* a1, void* a2, uint32_t a3, void* a4, uint32_t a5)
+extern "C" int ItemEntrySorter_HealthSorter(void* self, void* apItem1, uint32_t auiStackID1, void* apItem2, uint32_t auiStackID2)
 {
     void* rsi;
-    if (a2 != nullptr) {
-        rsi = BGSInventoryItem_GetInstanceData(a2, a3);
+    if (apItem1 != nullptr) {
+        rsi = BGSInventoryItem_GetInstanceData(apItem1, auiStackID1);
     } else {
         rsi = nullptr;
     }
     void* rdi;
-    if (a4 != nullptr) {
-        rdi = BGSInventoryItem_GetInstanceData(a4, a5);
+    if (apItem2 != nullptr) {
+        rdi = BGSInventoryItem_GetInstanceData(apItem2, auiStackID2);
     } else {
         rdi = nullptr;
     }
@@ -12200,8 +12201,8 @@ void Json_Value_operator_assign(unsigned __int64, unsigned __int64);
 void PipboyPrimitiveValue_unsigned_int_Serialize(Object* apThis, unsigned __int64 auiArg1)
 {
 	Localm38 kLocalm38;
-	unsigned __int64 r0 = Json_Value_ctor_uint(&kLocalm38, apThis->u18);
-	Json_Value_operator_assign(auiArg1, r0);
+	unsigned __int64 u182 = Json_Value_ctor_uint(&kLocalm38, apThis->u18);
+	Json_Value_operator_assign(auiArg1, u182);
 }
 }   // namespace ns_PipboyPrimitiveValue_unsigned_int_Serialize
 
@@ -12228,11 +12229,11 @@ struct Value
 
 // Builds a value from the owner's float and moves it to the destination.
 // src: reasoned name
-void PipboyPrimitiveValue_float_Serialize(Self* self, void* a2)
+void PipboyPrimitiveValue_float_Serialize(Self* self, void* arJson)
 {
     Value local;
     Value* value = (Value*)Json_Value_ctor_double(&local, self->m_f18);
-    Json_Value_operator_assign(a2, value);
+    Json_Value_operator_assign(arJson, value);
 }
 }   // namespace ns_PipboyPrimitiveValue_float_Serialize
 
@@ -12398,11 +12399,11 @@ void PipboyValue_SerializeChanges(char*);
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyPrimitiveValue_bool_SerializeChanges(char* arg0, char* arg1)
+void PipboyPrimitiveValue_bool_SerializeChanges(char* self, char* arSerializer)
 {
-    PipboyValue_SerializeChanges(arg0);
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    BSByteBuffer_Write(value2, (arg0 + 0x18), 1);
+    PipboyValue_SerializeChanges(self);
+    char* value2 = *reinterpret_cast<char**>(arSerializer);
+    BSByteBuffer_Write(value2, (self + 0x18), 1);
 }
 }   // namespace ns_PipboyPrimitiveValue_bool_SerializeChanges
 

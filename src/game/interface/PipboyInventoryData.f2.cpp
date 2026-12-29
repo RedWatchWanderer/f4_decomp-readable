@@ -1081,13 +1081,13 @@ struct VObj {
 };
 
 // SetComparisonDifference_float: 248 bytes. src: reasoned from disassembly.
-void SetComparisonDifference_float(void* arg1, void* arg2, void* arg3) {
-    void* p = GetItemCardEntry(arg2, arg1);
+void SetComparisonDifference_float(void* aValueID, void* apItemObj, void* apCompareObj) {
+    void* p = GetItemCardEntry(apItemObj, aValueID);
     if (!p) {
         return;
     }
 
-    void* q = GetItemCardEntry(arg3, arg1);
+    void* q = GetItemCardEntry(apCompareObj, aValueID);
 
     void* r = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(p, &PipboyInventoryData_ValueKeySC);
     float xmm7 = *(float*)((char*)r + 0x18);

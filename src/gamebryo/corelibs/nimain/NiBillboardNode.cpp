@@ -98,8 +98,8 @@ void NiNode_CopyMembers();
 void NiBillboardNode_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiNode_CopyMembers();
-	unsigned short v0 = apThis->u140;
-	apArg1->u140 = (unsigned short)v0;
+	unsigned short u1402 = apThis->u140;
+	apArg1->u140 = (unsigned short)u1402;
 }
 }   // namespace ns_NiBillboardNode_CopyMembers
 

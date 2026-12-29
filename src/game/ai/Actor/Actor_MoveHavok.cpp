@@ -1247,20 +1247,20 @@ public:
     uint64_t unk1e8;
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint64_t CollisionBound_m_kName_pData;
+    uint64_t unk200;
     uint64_t unk208;
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
     uint64_t unk228;
-    uint64_t BumperCollisionBound_m_kName_pData;
+    uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
     uint64_t unk250;
     uint64_t unk258;
     uint64_t unk260;
-    uint64_t pOrientationCtrl;
+    uint64_t unk268;
     uint64_t unk270;
     uint64_t unk278;
     uint64_t unk280;
@@ -1270,7 +1270,7 @@ public:
     uint64_t unk2a0;
     uint64_t unk2a8;
     uint64_t unk2b0;
-    uint64_t Context_m_stateManager;
+    uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
     uint64_t unk2d0;
@@ -1279,7 +1279,7 @@ public:
     uint64_t unk2e8;
     uint64_t unk2f0;
     uint64_t unk2f8;
-    unsigned int iFlags;
+    unsigned int unk300;
     hknpCharacterState::hknpCharacterStateType eWantState;   // 304
     uint64_t unk308;
     uint64_t unk310;

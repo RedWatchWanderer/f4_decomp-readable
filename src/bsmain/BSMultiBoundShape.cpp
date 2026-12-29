@@ -99,8 +99,8 @@ void NiObject_CopyMembers();
 void BSMultiBoundShape_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiObject_CopyMembers();
-	unsigned int v0 = apThis->u10;
-	apArg1->u10 = v0;
+	unsigned int u102 = apThis->u10;
+	apArg1->u10 = u102;
 }
 }   // namespace ns_BSMultiBoundShape_CopyMembers
 

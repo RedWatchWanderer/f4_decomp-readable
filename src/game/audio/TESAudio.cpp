@@ -56,6 +56,7 @@
 #include "BSHandleRefObject.h"
 #include "shared/BSTSetKeyValuePolicy.h"
 #include "BSScrapArray.h"
+#include "fields/TESForm.h"
 
 // @f4 0x140c8bdf0
 namespace ns_TESAudio_lambda_3917b636_operator_call {
@@ -280,7 +281,7 @@ void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 ListEntry* TESAudio_VoiceCategoryMgmt_SpeechEntry_ctor(void* mem, TESForm* form, const char* name, void* arg3, void* arg4, void* arg5);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-void TESAudio_CategorizeVoice(TESForm* form, NameBuffer* name, void* arg3, void* arg4, void* arg5)
+void TESAudio_CategorizeVoice(TESForm* form, NameBuffer* name, void* apScene, void* apTopic, void* apOutputModel)
 {
     if (form == TESObjectREFR_pPlayerRefr) {
         NameSource* source = BGSAudio_QPlayerVoiceSoundCategory();
@@ -305,7 +306,7 @@ void TESAudio_CategorizeVoice(TESForm* form, NameBuffer* name, void* arg3, void*
     void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
     ListEntry* entry;
     if (mem) {
-        entry = TESAudio_VoiceCategoryMgmt_SpeechEntry_ctor(mem, form, name->text, arg3, arg4, arg5);
+        entry = TESAudio_VoiceCategoryMgmt_SpeechEntry_ctor(mem, form, name->text, apScene, apTopic, apOutputModel);
         if (entry)
             _InterlockedIncrement(&entry->refCount);
     } else {
@@ -769,12 +770,12 @@ void TESObjectREFR_GetHandle(void*, uint32_t*);
 void TESAudio_SetAcousticSpace(void*);
 void UpdateAcousticChildMarkers(uint32_t*, uint8_t);
 
-void TESAudio_EnterAcousticSpaceBound(Struct* arg1) {
+void TESAudio_EnterAcousticSpaceBound(Struct* arSpaceRef) {
     SpaceLock.Lock(0);
     uint32_t val;
-    TESObjectREFR_GetHandle(arg1, &val);
-    if (hCurrentSpaceRef != val && arg1->m_oe0) {
-        TESAudio_SetAcousticSpace(arg1->m_oe0);
+    TESObjectREFR_GetHandle(arSpaceRef, &val);
+    if (hCurrentSpaceRef != val && arSpaceRef->m_oe0) {
+        TESAudio_SetAcousticSpace(arSpaceRef->m_oe0);
         hCurrentSpaceRef = val;
         uint32_t copy = val;
         UpdateAcousticChildMarkers(&copy, 1);
@@ -2741,7 +2742,7 @@ extern char MenuModeHandler_MenuListener[];
 extern char* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t TESAudio_lambda_ea1aad2f_helper_func_cdecl(char* arg0)
+uint32_t TESAudio_lambda_ea1aad2f_helper_func_cdecl(char* aMenuName)
 {
     struct Local20 {
         uint64_t f0;
@@ -2749,9 +2750,9 @@ uint32_t TESAudio_lambda_ea1aad2f_helper_func_cdecl(char* arg0)
     };
     Local20 out1;
     char* value1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-    uint8_t result2 = UI_GetMenuOpen_BSFixedString(value1, arg0);
+    uint8_t result2 = UI_GetMenuOpen_BSFixedString(value1, aMenuName);
     if (result2 != 0) {
-        BSFixedString_ctor_2(&out1, arg0);
+        BSFixedString_ctor_2(&out1, aMenuName);
         out1.f8 = 0x1;
         MenuModeHandler_MenuModeCounterListener_ProcessEvent(MenuModeHandler_MenuListener, &out1, 0);
         BSFixedString_dtor(&out1);
@@ -2904,24 +2905,24 @@ char MenuModeHandler_IsSFXCategory(int64_t);
 inline bool bit_5(uint32_t f) { return (f >> 5) & 1; }
 inline bool bit_4(uint32_t f) { return (f >> 4) & 1; }
 
-uint64_t TESAudio_lambda_4fc26ab7_operator_call(uint64_t *a1,int64_t a2)
+uint64_t TESAudio_lambda_4fc26ab7_operator_call(uint64_t *self,int64_t apForm)
 {
-    char v1;
+    char sFXCategory;
     uint8_t v2;
     uint16_t v3;
 
-    if (!bit_5(*(uint32_t *)(a2 + 0x10))) {
-        v1 = MenuModeHandler_IsSFXCategory(a2);
-        if (v1 != '\0') {
-            v2 = *(uint32_t *)(a2 + 0x60) >> 3;
-            if (((v2 & 1) != 0) || (bit_4(*(uint32_t *)(a2 + 0x60)))) {
+    if (!bit_5(((fields::TESForm *)apForm)->iFormFlags)) {
+        sFXCategory = MenuModeHandler_IsSFXCategory(apForm);
+        if (sFXCategory != '\0') {
+            v2 = *(uint32_t *)(apForm + 0x60) >> 3;
+            if (((v2 & 1) != 0) || (bit_4(*(uint32_t *)(apForm + 0x60)))) {
                 if ((v2 & 1) != 0) {
                     v3 = 0;
                 }
                 else {
-                    v3 = *(uint16_t *)*a1;
+                    v3 = *(uint16_t *)*self;
                 }
-                PauseUnpauseCategory(*(uint8_t *)a1[1],a2 + 0x30,1,v3);
+                PauseUnpauseCategory(*(uint8_t *)self[1],apForm + 0x30,1,v3);
             }
         }
     }
@@ -2987,16 +2988,16 @@ uint64_t BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Add_BGSSoundOutput(u
 
 extern unsigned char PlayerOPMMgr_OPMArray[];
 
-uint32_t TESAudio_lambda_4d886659_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESAudio_lambda_4d886659_operator_call(uint64_t self, uint64_t apForm)
 {
-    if (arg2 == 0) {
+    if (apForm == 0) {
         return 1;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
     if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
         return 1;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x40);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apForm + 0x40);
     if ((static_cast<uint8_t>((value2 >> 4)) & 1) == 0) {
         return 1;
     }
@@ -3011,20 +3012,20 @@ uint64_t BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Add_BGSSoundOutput(u
 
 extern unsigned char PlayerOPMMgr_OPMArray[];
 
-uint32_t TESAudio_lambda_4d886659_helper_func_cdecl(uint64_t arg1)
+uint32_t TESAudio_lambda_4d886659_helper_func_cdecl(uint64_t apForm)
 {
-    if (arg1 == 0) {
+    if (apForm == 0) {
         return 1;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
     if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
         return 1;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apForm + 0x40);
     if ((static_cast<uint8_t>((value2 >> 4)) & 1) == 0) {
         return 1;
     }
-    BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Add_BGSSoundOutput(reinterpret_cast<uintptr_t>(PlayerOPMMgr_OPMArray), arg1);
+    BSTArray_BSISoundOutputModel_BSTArrayHeapAllocator_Add_BGSSoundOutput(reinterpret_cast<uintptr_t>(PlayerOPMMgr_OPMArray), apForm);
     return 1;
 }
 }   // namespace ns_TESAudio_lambda_4d886659_helper_func_cdecl
@@ -4197,8 +4198,8 @@ void TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI(Object* apThis)
 	TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS = (unsigned short)r0;
 	unsigned int v0 = (unsigned short)r0;
 	float v1 = apThis->f8;
-	unsigned short r1 = BSAudioUtil_ClampFadeTimeSeconds(v1);
-	unsigned int v2 = (unsigned short)r1;
+	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v1);
+	unsigned int v2 = (unsigned short)clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_DialogueCamCtrlr_CooldownMS = v2;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI
@@ -4219,8 +4220,8 @@ unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 void TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI(Object* apThis)
 {
 	float v0 = apThis->f8;
-	unsigned short r0 = BSAudioUtil_ClampFadeTimeSeconds(v0);
-	unsigned int v1 = (unsigned short)r0;
+	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
+	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_InterestingCtrlr_CooldownMS = v1;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI
@@ -4241,8 +4242,8 @@ unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 void TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI(Object* apThis)
 {
 	float v0 = apThis->f8;
-	unsigned short r0 = BSAudioUtil_ClampFadeTimeSeconds(v0);
-	unsigned int v1 = (unsigned short)r0;
+	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
+	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_HighlightCtrlr_CooldownMS = v1;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI
@@ -5287,12 +5288,12 @@ void BSSoundCategoryHandle_FadeTo(void*, unsigned int, unsigned int, unsigned in
 void TESAudio_lambda_71af7551_operator_call(void*, unsigned short auiArg1, unsigned short auiArg2)
 {
 	Local20 kLocal20;
-	Result0* r0 = BGSAudio_QHolotapeSoundCategory();
-	if (r0)
+	Result0* holotapeSoundCategory = BGSAudio_QHolotapeSoundCategory();
+	if (holotapeSoundCategory)
 	{
-	if (&r0->k30)
+	if (&holotapeSoundCategory->k30)
 	{
-	BSSoundCategoryHandle_ctor(&kLocal20, &r0->k30);
+	BSSoundCategoryHandle_ctor(&kLocal20, &holotapeSoundCategory->k30);
 	BSSoundCategoryHandle_FadeTo(&kLocal20, 0, (unsigned short)((unsigned short)auiArg1), (unsigned short)((unsigned short)auiArg2));
 	}
 	}
@@ -9608,23 +9609,23 @@ uint64_t BGSAudio_QHolotapeSoundCategory(void);
 void BSSoundCategoryHandle_ctor(uint64_t, uint64_t);
 void BSSoundCategoryHandle_FadeTo(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551(uint16_t *arg1,uint16_t arg2)
+void TESAudio_DuckingMgmt_DuckingAttenManager_Update_lambda_71af7551(uint16_t *self,uint16_t aNewAtten)
 {
-  int64_t value1;
+  int64_t holotapeSoundCategory;
   uint16_t value2;
   uint8_t value3 [8];
 
-  if (*arg1 != arg2) {
+  if (*self != aNewAtten) {
     value2 = TESAudio_DuckingMgmt_usDialogDuckingFadeUpMS;
-    if (arg2 > *arg1) {
+    if (aNewAtten > *self) {
       value2 = TESAudio_DuckingMgmt_usDialogDuckingFadeDownMS;
     }
-    value1 = BGSAudio_QHolotapeSoundCategory();
-    if ((value1 != 0) && (value1 + 0x30 != 0)) {
-      BSSoundCategoryHandle_ctor((uint64_t)(value3), (uint64_t)(value1 + 0x30));
-      BSSoundCategoryHandle_FadeTo((uint64_t)(value3), (uint64_t)(0), (uint64_t)(arg2), (uint64_t)(value2));
+    holotapeSoundCategory = BGSAudio_QHolotapeSoundCategory();
+    if ((holotapeSoundCategory != 0) && (holotapeSoundCategory + 0x30 != 0)) {
+      BSSoundCategoryHandle_ctor((uint64_t)(value3), (uint64_t)(holotapeSoundCategory + 0x30));
+      BSSoundCategoryHandle_FadeTo((uint64_t)(value3), (uint64_t)(0), (uint64_t)(aNewAtten), (uint64_t)(value2));
     }
-    *arg1 = arg2;
+    *self = aNewAtten;
   }
   return;
 }
@@ -9919,14 +9920,14 @@ uint64_t SettingT_INISettingCollection_ctor_float(uint64_t, uint64_t, float);
 extern unsigned char TESAudio_DuckingMgmt_InstancedIni_vftable[];
 extern unsigned char TESAudio_DuckingMgmt_AttenInstancedIni_vftable[];
 
-uint64_t TESAudio_DuckingMgmt_AttenInstancedIni_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, float arg5)
+uint64_t TESAudio_DuckingMgmt_AttenInstancedIni_ctor(uint64_t self, uint64_t apPrefix, uint64_t apSuffix, uint64_t apSection, float aDefault)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x22) - 0x22) = reinterpret_cast<uintptr_t>(TESAudio_DuckingMgmt_InstancedIni_vftable);
-    const uint64_t callResult1 = TESAudio_DuckingMgmt_InstancedIni_BuildSettingName((arg1 + 0x22));
-    SettingT_INISettingCollection_ctor_float(arg1 + 0x8, callResult1, arg5);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x20) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESAudio_DuckingMgmt_AttenInstancedIni_vftable);
-    return arg1;
+    *reinterpret_cast<uint64_t*>((self + 0x22) - 0x22) = reinterpret_cast<uintptr_t>(TESAudio_DuckingMgmt_InstancedIni_vftable);
+    const uint64_t callResult1 = TESAudio_DuckingMgmt_InstancedIni_BuildSettingName((self + 0x22));
+    SettingT_INISettingCollection_ctor_float(self + 0x8, callResult1, aDefault);
+    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESAudio_DuckingMgmt_AttenInstancedIni_vftable);
+    return self;
 }
 }   // namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_ctor
 
@@ -10066,13 +10067,13 @@ uint64_t SettingT_INISettingCollection_ctor_float(uint64_t, uint64_t, float);
 
 extern unsigned char TESAudio_DuckingMgmt_InstancedIni_vftable[];
 
-uint64_t TESAudio_DuckingMgmt_InstancedIni_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, float arg5)
+uint64_t TESAudio_DuckingMgmt_InstancedIni_ctor(uint64_t self, uint64_t apPrefix, uint64_t apSuffix, uint64_t apSection, float aDefault)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x22) - 0x22) = reinterpret_cast<uintptr_t>(TESAudio_DuckingMgmt_InstancedIni_vftable);
-    const uint64_t callResult1 = TESAudio_DuckingMgmt_InstancedIni_BuildSettingName((arg1 + 0x22));
-    SettingT_INISettingCollection_ctor_float(arg1 + 0x8, callResult1, arg5);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x20) = static_cast<uint16_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>((self + 0x22) - 0x22) = reinterpret_cast<uintptr_t>(TESAudio_DuckingMgmt_InstancedIni_vftable);
+    const uint64_t callResult1 = TESAudio_DuckingMgmt_InstancedIni_BuildSettingName((self + 0x22));
+    SettingT_INISettingCollection_ctor_float(self + 0x8, callResult1, aDefault);
+    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(0);
+    return self;
 }
 }   // namespace ns_TESAudio_DuckingMgmt_InstancedIni_ctor
 
@@ -10099,14 +10100,14 @@ namespace ns_NotInRegionFinder_ctor {
 void BSTArrayBase_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* NotInRegionFinder_ctor(char* arg0, char* arg1)
+char* NotInRegionFinder_ctor(char* self, char* apRegionSoundsA)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x18)) = 0;
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x10)) = 0;
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x18) - 0x8)) = 0;
-    BSTArrayBase_ctor((arg0 + 0x18));
-    *reinterpret_cast<char**>((arg0 + 0x20)) = arg1;
-    return arg0;
+    *reinterpret_cast<char**>(((self + 0x18) - 0x18)) = 0;
+    *reinterpret_cast<char**>(((self + 0x18) - 0x10)) = 0;
+    *reinterpret_cast<uint32_t*>(((self + 0x18) - 0x8)) = 0;
+    BSTArrayBase_ctor((self + 0x18));
+    *reinterpret_cast<char**>((self + 0x20)) = apRegionSoundsA;
+    return self;
 }
 }   // namespace ns_NotInRegionFinder_ctor
 
@@ -10214,12 +10215,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HandleDetail_AsKeyStorage_dtor_TESAudio(char* arg0)
+void HandleDetail_AsKeyStorage_dtor_TESAudio(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             uint32_t value3 = *reinterpret_cast<uint32_t*>((value1 + 0x4));
             if (value3 != 0xFFFFFFFF) {
                 BSSoundHandle_FadeOutAndRelease((value1 + 0x4), 0x1F4);
@@ -10893,13 +10894,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableEntry_dtor_TESAudio(char* arg0)
+void BSTScatterTableEntry_dtor_TESAudio(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    *reinterpret_cast<char**>((self + 0x10)) = 0;
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             uint32_t value3 = *reinterpret_cast<uint32_t*>((value1 + 0x4));
             if (value3 != 0xFFFFFFFF) {
                 BSSoundHandle_FadeOutAndRelease((value1 + 0x4), 0x1F4);
@@ -11192,12 +11193,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTScatterTableBase_dtor_PipboyMapData(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_ChildMarkerSet_BSTSmartPointerIntrusiveRefCount_dtor(char* arg0)
+void BSTSmartPointer_ChildMarkerSet_BSTSmartPointerIntrusiveRefCount_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTScatterTableBase_dtor_PipboyMapData((value1 + 0x10));
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -11220,12 +11221,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_RepeaterData(char* arg0)
+void BSTSmartPointer_dtor_RepeaterData(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             uint32_t value3 = *reinterpret_cast<uint32_t*>((value1 + 0x4));
             if (value3 != 0xFFFFFFFF) {
                 BSSoundHandle_FadeOutAndRelease((value1 + 0x4), 0x1F4);
@@ -11271,14 +11272,14 @@ extern char SettingT_INISettingCollection_vftable[];
 extern char* SettingT_INISettingCollection_pCollection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void TESAudio_DuckingMgmt_AttenInstancedIni_dtor(char* arg0)
+void TESAudio_DuckingMgmt_AttenInstancedIni_dtor(char* self)
 {
-    *reinterpret_cast<char**>((arg0 + 0x8)) = SettingT_INISettingCollection_vftable;
-    SettingT_INISettingCollection_InitCollection(arg0);
+    *reinterpret_cast<char**>((self + 0x8)) = SettingT_INISettingCollection_vftable;
+    SettingT_INISettingCollection_InitCollection(self);
     char* value2 = SettingT_INISettingCollection_pCollection;
     char* value3 = *reinterpret_cast<char**>(value2);
-    (*reinterpret_cast<void (***)(char*, char*)>(value2))[2](value2, (arg0 + 0x8));
-    Setting_dtor((arg0 + 0x8));
+    (*reinterpret_cast<void (***)(char*, char*)>(value2))[2](value2, (self + 0x8));
+    Setting_dtor((self + 0x8));
 }
 }   // namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_dtor
 
@@ -11302,18 +11303,18 @@ public:
 extern unsigned char SettingT_INIPrefSettingCollection_vftable[];
 extern uint64_t SettingT_INIPrefSettingCollection_pCollection;
 
-uint64_t AudioPrefSetting_dtor(uint64_t arg1)
+uint64_t AudioPrefSetting_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(SettingT_INIPrefSettingCollection_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(SettingT_INIPrefSettingCollection_vftable);
     SettingT_INIPrefSettingCollection_InitCollection();
     const uint64_t value3 = SettingT_INIPrefSettingCollection_pCollection;
-    reinterpret_cast<DispatchInterface_30*>(value3)->Invoke(arg1 + 0x18);
-    Setting_dtor(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(SettingT_INIPrefSettingCollection_vftable);
+    reinterpret_cast<DispatchInterface_30*>(value3)->Invoke(self + 0x18);
+    Setting_dtor(self + 0x18);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SettingT_INIPrefSettingCollection_vftable);
     SettingT_INIPrefSettingCollection_InitCollection();
     const uint64_t value9 = SettingT_INIPrefSettingCollection_pCollection;
-    reinterpret_cast<DispatchInterface_51*>(value9)->Invoke(arg1);
-    return Setting_dtor(arg1);
+    reinterpret_cast<DispatchInterface_51*>(value9)->Invoke(self);
+    return Setting_dtor(self);
 }
 }   // namespace ns_AudioPrefSetting_dtor
 
@@ -11368,14 +11369,14 @@ extern char SettingT_INISettingCollection_vftable[];
 extern char* SettingT_INISettingCollection_pCollection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void TESAudio_DuckingMgmt_InstancedIni_dtor(char* arg0)
+void TESAudio_DuckingMgmt_InstancedIni_dtor(char* self)
 {
-    *reinterpret_cast<char**>((arg0 + 0x8)) = SettingT_INISettingCollection_vftable;
-    SettingT_INISettingCollection_InitCollection(arg0);
+    *reinterpret_cast<char**>((self + 0x8)) = SettingT_INISettingCollection_vftable;
+    SettingT_INISettingCollection_InitCollection(self);
     char* value2 = SettingT_INISettingCollection_pCollection;
     char* value3 = *reinterpret_cast<char**>(value2);
-    (*reinterpret_cast<void (***)(char*, char*)>(value2))[2](value2, (arg0 + 0x8));
-    Setting_dtor((arg0 + 0x8));
+    (*reinterpret_cast<void (***)(char*, char*)>(value2))[2](value2, (self + 0x8));
+    Setting_dtor((self + 0x8));
 }
 }   // namespace ns_TESAudio_DuckingMgmt_InstancedIni_dtor
 
@@ -13126,11 +13127,11 @@ unsigned char BSSoundHandle_IsValid(void*);
 unsigned char TESAudio_VoiceCategoryMgmt_SpeechEntry_CheckExpired(Object* apThis)
 {
 	unsigned __int64 r0 = GetTickCount64();
-	unsigned __int64 v0 = r0 - apThis->u10;
+	unsigned __int64 u102 = r0 - apThis->u10;
 	unsigned char r1 = BSSoundHandle_IsValid(&apThis->k8);
 	if (!(unsigned char)r1)
 	{
-	if ((__int64)v0 >= 0)
+	if ((__int64)u102 >= 0)
 	{
 	return 1;
 	}
@@ -14877,10 +14878,10 @@ void SettingHandlerMap_InstallSettingHandler(char*, char*);
 extern char TESAudio_DuckingMgmt_InstancedIni_HandleINIChange_address[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void TESAudio_DuckingMgmt_InstancedIni_InitSettingHandler(char* arg0)
+void TESAudio_DuckingMgmt_InstancedIni_InitSettingHandler(char* self)
 {
-    TESAudio_DuckingMgmt_InstancedIni_RegisterII((arg0 + 0x8), arg0);
-    SettingHandlerMap_InstallSettingHandler((arg0 + 0x8), TESAudio_DuckingMgmt_InstancedIni_HandleINIChange_address);
+    TESAudio_DuckingMgmt_InstancedIni_RegisterII((self + 0x8), self);
+    SettingHandlerMap_InstallSettingHandler((self + 0x8), TESAudio_DuckingMgmt_InstancedIni_HandleINIChange_address);
 }
 }   // namespace ns_TESAudio_DuckingMgmt_InstancedIni_InitSettingHandler
 
@@ -15451,7 +15452,7 @@ extern "C" void TESDataHandler_ForEachFormOfType_lambda_4d886659(void* aTable, i
 
 // Releases the global array and reports the event.
 // src: reasoned name
-int PlayerOPMMgr_HotloadRefresher_ProcessEvent(void* a1, void* a2, void* a3)
+int PlayerOPMMgr_HotloadRefresher_ProcessEvent(void* self, void* a2, void* a3)
 {
     if (PlayerOPMMgr_OPMArray.data)
     {

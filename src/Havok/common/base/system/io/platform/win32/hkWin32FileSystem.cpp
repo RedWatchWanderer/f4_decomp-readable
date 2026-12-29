@@ -277,15 +277,15 @@ namespace ns_Win32Impl_ctor {
 extern uint8_t Win32Impl_vftable[];
 extern void hkStringPtr_ctor_char(uint64_t, uint64_t);
 
-uint64_t * Win32Impl_ctor(uint64_t *argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+uint64_t * Win32Impl_ctor(uint64_t *self,uint64_t fs,uint64_t top,uint64_t wildcard)
 {
-  argument1[2] = argument2;
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(Win32Impl_vftable);
-  hkStringPtr_ctor_char((uint64_t)(argument1 + 3), (uint64_t)(argument3));
-  hkStringPtr_ctor_char((uint64_t)(argument1 + 4), (uint64_t)(argument4));
-  argument1[5] = 0;
-  return argument1;
+  self[2] = fs;
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *self = reinterpret_cast<uint64_t>(Win32Impl_vftable);
+  hkStringPtr_ctor_char((uint64_t)(self + 3), (uint64_t)(top));
+  hkStringPtr_ctor_char((uint64_t)(self + 4), (uint64_t)(wildcard));
+  self[5] = 0;
+  return self;
 }
 }   // namespace ns_Win32Impl_ctor
 

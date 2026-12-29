@@ -351,15 +351,15 @@ namespace ns_BGSTalkingActivator_SaveGame {
 uint64_t TESObjectACTI_SaveGame();
 uint64_t BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint32_t);
 
-void BGSTalkingActivator_SaveGame(uint64_t arg1, uint64_t arg2)
+void BGSTalkingActivator_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     TESObjectACTI_SaveGame();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1b);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x1b);
     if ((static_cast<uint8_t>((value2 >> 0x17)) & 1) == 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x148);
-    BGSSaveGameBuffer_SaveFormID_TESForm(arg2, value3, 0);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x148);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, value3, 0);
     return;
 }
 }   // namespace ns_BGSTalkingActivator_SaveGame
@@ -374,20 +374,20 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void BGSTalkingActivator_LoadGame(uint64_t arg1, uint64_t arg2)
+void BGSTalkingActivator_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
     TESObjectACTI_LoadGame();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x40);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apLoadGameBuffer + 0x40);
     if ((static_cast<uint8_t>((value2 >> 0x17)) & 1) == 0) {
         return;
     }
     outputValue1 = 0;
-    BGSLoadGameBuffer_LoadFormID(arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value5 = outputValue1;
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x148) = callResult4;
+    *reinterpret_cast<uint64_t*>(self + 0x148) = callResult4;
     return;
 }
 }   // namespace ns_BGSTalkingActivator_LoadGame

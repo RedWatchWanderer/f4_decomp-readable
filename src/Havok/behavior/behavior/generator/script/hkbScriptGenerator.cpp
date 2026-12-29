@@ -11,6 +11,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hkbScriptGenerator.h"
 
 // @f4 0x141ef2ab0
 namespace ns_hkbScriptGenerator_ctor {
@@ -125,10 +126,10 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
 namespace ns_hkbScriptGenerator_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
-uint8_t hkbScriptGenerator_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint8_t hkbScriptGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
-  if (*(int64_t *)(argument1 + 0x88) == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(argument3), (uint64_t)("You must specify a child generator."));
+  if (*(int64_t *)&((fields::hkbScriptGenerator *)self)->m_child_m_pntr == 0) {
+    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a child generator."));
     return 0;
   }
   return 1;
@@ -142,7 +143,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbScriptGenerator_ctor_2(uint64_t, uint64_t);
 
-void hkbScriptGenerator_cloneNode(uint64_t argument1)
+void hkbScriptGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -151,7 +152,7 @@ void hkbScriptGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbScriptGenerator_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkbScriptGenerator_ctor_2((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbScriptGenerator_cloneNode

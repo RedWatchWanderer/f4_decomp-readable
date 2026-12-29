@@ -1088,20 +1088,20 @@ float RadioManager_QInvalidStation();
 float TESObjectREFR_GetReceiverFrequency(uint8_t* self)
 {
     uint64_t l38[3];
-    float r0;
+    float invalidStation;
     float t1;
-    bool r2;
-    r0 = RadioManager_QInvalidStation();
+    bool currentReceiverData;
+    invalidStation = RadioManager_QInvalidStation();
     t1 = real_3f800000;
     *(uint64_t*)((uint8_t*)l38) = (uint64_t)0;
     *(uint8_t*)((uint8_t*)l38 + 0x10) = (uint8_t)0x1; *(uint8_t*)(((uint8_t*)l38 + 0x10) + 1) = (uint8_t)0x0;
     *(float*)((uint8_t*)l38 + 0x8) = 0.0f;
     *(float*)((uint8_t*)l38 + 0xc) = t1;
-    r2 = TESObjectREFR_GetCurrentReceiverData(self, ((uint8_t*)l38));
-    if (((uint8_t)r2 != (uint8_t)0x0)) {
+    currentReceiverData = TESObjectREFR_GetCurrentReceiverData(self, ((uint8_t*)l38));
+    if (((uint8_t)currentReceiverData != (uint8_t)0x0)) {
         return *(float*)((uint8_t*)l38 + 0x8);
     } else {
-        return r0;
+        return invalidStation;
     }
 }
 }   // namespace ns_TESObjectREFR_GetReceiverFrequency
@@ -1857,10 +1857,10 @@ void ExtraDataList_GetOwnerFaction(unsigned __int64);
 
 void TESObjectREFR_GetOwner(Object* apThis)
 {
-	unsigned __int64 r0 = ExtraDataList_GetOwnerAsNPC(apThis->u100);
-	if (!r0)
+	unsigned __int64 u1002 = ExtraDataList_GetOwnerAsNPC(apThis->u100);
+	if (!u1002)
 	{
-	unsigned __int64 v0 = r0;
+	unsigned __int64 v0 = u1002;
 	ExtraDataList_GetOwnerFaction(apThis->u100);
 	return;
 	}
@@ -2281,14 +2281,14 @@ extern "C" {
     void* ExtraDataList_GetOwner(void* param_rcx);
 }
 
-extern "C" bool TESObjectREFR_GetHasOwner(void** param_rcx)
+extern "C" bool TESObjectREFR_GetHasOwner(void** self)
 {
     struct TargetContainer {
         uint8_t unk00[0x100];
         void* target;
     };
 
-    TargetContainer* container = (TargetContainer*)param_rcx;
+    TargetContainer* container = (TargetContainer*)self;
     void* target = container->target;
     void* result = ExtraDataList_GetOwner(target);
 
@@ -2918,8 +2918,8 @@ void TESValueForm_GetFormValue(unsigned __int64, unsigned __int64);
 
 void TESObjectREFR_GetValue(Object* apThis)
 {
-	unsigned __int64 r0 = ExtraDataList_GetInstanceData(apThis->u100);
-	TESValueForm_GetFormValue(apThis->ue0, r0);
+	unsigned __int64 u1002 = ExtraDataList_GetInstanceData(apThis->u100);
+	TESValueForm_GetFormValue(apThis->ue0, u1002);
 }
 }   // namespace ns_TESObjectREFR_GetValue
 
@@ -2982,10 +2982,10 @@ void ExtraDataList_SetTeleportPtr(unsigned __int64, unsigned __int64);
 
 unsigned __int64 TESObjectREFR_AddTeleport(Object* apThis)
 {
-	unsigned __int64 r0 = ExtraDataList_GetTeleport(apThis->u100);
+	unsigned __int64 u1002 = ExtraDataList_GetTeleport(apThis->u100);
 	unsigned __int64 v1;
-	v1 = r0;
-	if (!r0)
+	v1 = u1002;
+	if (!u1002)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -3214,9 +3214,9 @@ uint64_t MapMarkerData_GetLocationName(uint64_t);
 
 extern unsigned char str_empty[];
 
-uint64_t TESObjectREFR_GetMapMarkerName(uint64_t arg1)
+uint64_t TESObjectREFR_GetMapMarkerName(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
     const uint64_t callResult1 = ExtraDataList_GetMapMarkerData(value1);
     if (!(callResult1 == 0)) {
         return MapMarkerData_GetLocationName(callResult1);
@@ -3551,21 +3551,21 @@ public:
 uint64_t ExtraDataList_SetLeveledCreature(uint64_t, uint64_t, uint64_t);
 uint64_t TESForm_ForceChange(uint64_t, uint32_t);
 
-uint64_t TESObjectREFR_SetLeveledCreature(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t TESObjectREFR_SetLeveledCreature(uint64_t self, uint64_t apOriginalBase, uint64_t appTemplateA)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint8_t value281 = *reinterpret_cast<const uint8_t*>(value151 + 0x1a);
     if (value281 != 0x2d) {
         return value151;
     } else {
-        if ((arg2 == 0) || (arg3 == 0)) {
-            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1);
-            reinterpret_cast<DispatchInterface_43*>(arg1)->Invoke(0x40000);
+        if ((apOriginalBase == 0) || (appTemplateA == 0)) {
+            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self);
+            reinterpret_cast<DispatchInterface_43*>(self)->Invoke(0x40000);
         } else {
-            TESForm_ForceChange(arg1, 0x40000);
+            TESForm_ForceChange(self, 0x40000);
         }
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
-        const uint64_t callResult831 = ExtraDataList_SetLeveledCreature(value701, arg2, arg3);
+        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0x100);
+        const uint64_t callResult831 = ExtraDataList_SetLeveledCreature(value701, apOriginalBase, appTemplateA);
         return callResult831;
     }
 }
@@ -3849,19 +3849,19 @@ uint64_t ExtraDataList_GetMultiBoundData(uint64_t, uint64_t, uint64_t, uint64_t)
 extern uint64_t pBoundMarker;
 extern uint64_t pRoomMarker;
 
-uint64_t TESObjectREFR_GetMultiBoundData(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t TESObjectREFR_GetMultiBoundData(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint64_t value2 = pBoundMarker;
     if (!(value1 == value2)) {
         const uint64_t value3 = pRoomMarker;
         if (!(value1 == value3)) {
             return static_cast<uint64_t>(0);
         }
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x100);
         return ExtraDataList_GetMultiBoundData(value4, value1, arg3, arg4);
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x100);
     return ExtraDataList_GetMultiBoundData(value3, value1, arg3, arg4);
 }
 }   // namespace ns_TESObjectREFR_GetMultiBoundData
@@ -4262,9 +4262,9 @@ unsigned __int64 TESObjectREFR_GetSpawnContainer(Object* apThis, unsigned __int6
 namespace ns_TESObjectREFR_GetBaseLocationRefType {
 uint64_t TESForm_GetFormComponent_2(uint64_t, uint32_t);
 
-uint64_t TESObjectREFR_GetBaseLocationRefType(uint64_t arg1)
+uint64_t TESObjectREFR_GetBaseLocationRefType(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint64_t callResult1 = TESForm_GetFormComponent_2(value1, 0x524c4643);
     if (!(callResult1 == 0)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
@@ -5726,7 +5726,7 @@ void TESObjectREFR::AttachAllChildRef3D()
                         }
                         value16 = (Object8*)value7;
                     }
-                    BSSimpleList<uint32_t>* value21 = result->m_pkNext;
+                    BSSimpleList<uint32_t>* pkNext = result->m_pkNext;
                     if (value16 != 0)
                     {
                         Object9* sub = (Object9*)&value16->m20;
@@ -5736,7 +5736,7 @@ void TESObjectREFR::AttachAllChildRef3D()
                             sub->vf1();
                         }
                     }
-                    result = value21;
+                    result = pkNext;
                 } while (result != 0);
                 void* result14 = this->vf140();
                 StackObj20 tmp2;
@@ -6090,27 +6090,27 @@ public:
 
 extern uint64_t TESObjectREFR_pPlayerRefr;
 
-void TESObjectREFR_SetDroppedItemData(uint64_t arg1, uint64_t arg2)
+void TESObjectREFR_SetDroppedItemData(uint64_t apDropper, uint64_t apDroppedItem)
 {
     uint32_t outputValue1;
     uint32_t outputValue2;
-    if (!(arg2 == 0)) {
-        if (!(arg1 == 0)) {
+    if (!(apDroppedItem == 0)) {
+        if (!(apDropper == 0)) {
             const uint64_t value301 = TESObjectREFR_pPlayerRefr;
-            if (!(arg1 == value301)) {
-                const uint64_t callResult421 = TESObjectREFR_GetRefPersists(arg2);
+            if (!(apDropper == value301)) {
+                const uint64_t callResult421 = TESObjectREFR_GetRefPersists(apDroppedItem);
                 if (!(static_cast<uint8_t>(callResult421) != 0)) {
-                    const uint64_t callResult541 = TESObjectREFR_GetQuestObject(arg2);
+                    const uint64_t callResult541 = TESObjectREFR_GetQuestObject(apDroppedItem);
                     if (!(static_cast<uint8_t>(callResult541) != 0)) {
-                        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
-                        ExtraDataList_AddDroppedItem(value631, arg2);
-                        TESObjectREFR_GetHandle(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+                        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(apDropper + 0x100);
+                        ExtraDataList_AddDroppedItem(value631, apDroppedItem);
+                        TESObjectREFR_GetHandle(apDropper, reinterpret_cast<uintptr_t>(&outputValue1));
                         const uint32_t value911 = outputValue1;
-                        const uint64_t value951 = *reinterpret_cast<const uint64_t*>(arg2 + 0x100);
+                        const uint64_t value951 = *reinterpret_cast<const uint64_t*>(apDroppedItem + 0x100);
                         outputValue2 = value911;
                         ExtraDataList_SetItemDropper(value951, reinterpret_cast<uintptr_t>(&outputValue2));
-                        const uint64_t value1161 = *reinterpret_cast<const uint64_t*>(arg2);
-                        reinterpret_cast<DispatchInterface_7f*>(arg2)->Invoke(0x80000000u);
+                        const uint64_t value1161 = *reinterpret_cast<const uint64_t*>(apDroppedItem);
+                        reinterpret_cast<DispatchInterface_7f*>(apDroppedItem)->Invoke(0x80000000u);
                     }
                 }
             }
@@ -6187,9 +6187,9 @@ typedef void (*VFunc)(Self* self, int arg);
 
 extern "C" void ExtraDataList_SetPackageStartLocation(void* p, void* a2, void* a3, void* a4, float a5);
 
-void TESObjectREFR_SetPackageStartLocation(Self* self, void* a2, void* a3, void* a4, float a5)
+void TESObjectREFR_SetPackageStartLocation(Self* self, void* apWorld, void* apIntCell, void* aPt, float afzrotation)
 {
-    ExtraDataList_SetPackageStartLocation(self->m_pField100, a2, a3, a4, a5);
+    ExtraDataList_SetPackageStartLocation(self->m_pField100, apWorld, apIntCell, aPt, afzrotation);
     ((VFunc)self->m_pVt[13])(self, 0x800);
 }
 }   // namespace ns_TESObjectREFR_SetPackageStartLocation
@@ -6597,13 +6597,13 @@ int TESObjectREFR_ExtraData_lambda_bd2b512d_helper_func_cdecl(void* object)
 namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_operator_call {
 uint64_t bhkNPCollisionObject_IsBodyStaticOrKeyframed(uint64_t);
 
-uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_operator_call(uint64_t self, uint64_t apColObj)
 {
-    const uint64_t callResult1 = bhkNPCollisionObject_IsBodyStaticOrKeyframed(arg2);
+    const uint64_t callResult1 = bhkNPCollisionObject_IsBodyStaticOrKeyframed(apColObj);
     if (static_cast<uint8_t>(callResult1) != 0) {
         return 0;
     }
-    *reinterpret_cast<uint16_t*>(arg2 + 0x18) = (*reinterpret_cast<const uint16_t*>(arg2 + 0x18) | 8);
+    *reinterpret_cast<uint16_t*>(apColObj + 0x18) = (*reinterpret_cast<const uint16_t*>(apColObj + 0x18) | 8);
     return 0;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_operator_call
@@ -6612,13 +6612,13 @@ uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_operator_call(uint64_t arg1, ui
 namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl {
 uint64_t bhkNPCollisionObject_IsBodyStaticOrKeyframed();
 
-uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl(uint64_t arg1)
+uint32_t TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl(uint64_t apColObj)
 {
     const uint64_t callResult1 = bhkNPCollisionObject_IsBodyStaticOrKeyframed();
     if (static_cast<uint8_t>(callResult1) != 0) {
         return 0;
     }
-    *reinterpret_cast<uint16_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x18) | 8);
+    *reinterpret_cast<uint16_t*>(apColObj + 0x18) = (*reinterpret_cast<const uint16_t*>(apColObj + 0x18) | 8);
     return 0;
 }
 }   // namespace ns_TESObjectREFR_ExtraData_lambda_4361ad20_helper_func_cdecl
@@ -6867,21 +6867,21 @@ namespace ns_TESObjectREFR_ExtraData_lambda_62b214dc_operator_call {
 typedef uint64_t (*MemberCallback_16)(uint64_t);
 uint64_t TESObjectREFR_GetRefSavedFormTypeForBaseObject(uint64_t);
 
-uint64_t TESObjectREFR_ExtraData_lambda_62b214dc_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t TESObjectREFR_ExtraData_lambda_62b214dc_operator_call(uint64_t self, uint64_t apForm)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t callResult221 = (*reinterpret_cast<const MemberCallback_16*>(value101 + 0x170))(arg2);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apForm);
+    const uint64_t callResult221 = (*reinterpret_cast<const MemberCallback_16*>(value101 + 0x170))(apForm);
     if (!(static_cast<uint8_t>(callResult221) == 0)) {
-        const uint64_t callResult351 = TESObjectREFR_GetRefSavedFormTypeForBaseObject(arg2);
-        const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t callResult351 = TESObjectREFR_GetRefSavedFormTypeForBaseObject(apForm);
+        const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint32_t value441 = *reinterpret_cast<const uint32_t*>(value401);
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint8_t*>(value461) = static_cast<uint8_t>(((value401 & 0xffffffffffffff00ULL) | static_cast<uint8_t>(static_cast<uint32_t>(callResult351) == value441)));
     } else {
-        const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint8_t*>(value561) = 0;
     }
-    const uint64_t value621 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value621 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value721 = *reinterpret_cast<const uint8_t*>(value621);
     return static_cast<uint8_t>(value721 != static_cast<uint8_t>(0));
 }

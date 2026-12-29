@@ -27,6 +27,7 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/Point3.h"
+#include "fields/TESObjectREFR.h"
 
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
@@ -37,14 +38,14 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t DestructibleObjectStage_dtor(uint64_t arg1)
+uint64_t DestructibleObjectStage_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (value1 == 0) {
-        return BSFixedString_dtor(arg1 + 0x28);
+        return BSFixedString_dtor(self + 0x28);
     }
     reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(1);
-    return BSFixedString_dtor(arg1 + 0x28);
+    return BSFixedString_dtor(self + 0x28);
 }
 }   // namespace ns_DestructibleObjectStage_dtor
 
@@ -886,9 +887,9 @@ struct SubObject14013A4C0 {
 
 extern "C" SubObject14013A4C0* BGSDestructibleObjectForm_GetDestructionForm(void* a1);
 
-int BGSDestructibleObjectForm_GetModelSwapIndex(void* a1, void* a2)
+int BGSDestructibleObjectForm_GetModelSwapIndex(void* apForm, void* apModelSwap)
 {
-    SubObject14013A4C0* sub = BGSDestructibleObjectForm_GetDestructionForm(a1);
+    SubObject14013A4C0* sub = BGSDestructibleObjectForm_GetDestructionForm(apForm);
     if (!sub)
         return -1;
 
@@ -904,7 +905,7 @@ int BGSDestructibleObjectForm_GetModelSwapIndex(void* a1, void* a2)
     ArrayEntry14013A4C0** data = array->data;
     for (; index < count; ++index) {
         ArrayEntry14013A4C0* entry = data[index];
-        if (entry->key == a2)
+        if (entry->key == apModelSwap)
             return index;
     }
     return -1;
@@ -1216,10 +1217,10 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ob
     __int64 value5;
     unsigned int result;
     __int64 ptr2;
-    __int64 value6;
+    __int64 pParentCell2;
     __int64 ptr3;
     __int64 value7;
-    unsigned int value8;
+    unsigned int spawnDebrisAtDebrisNodes;
     unsigned int value9;
     if (obj == 0) {
         return 0;
@@ -1236,8 +1237,8 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ob
             goto done;
         }
         if (BSRangeNode_SetCurrent(obj, (unsigned int)(unsigned char)(unsigned int)value3) != 0) {
-            value6 = *(__int64*)((char*)obj2 + 0xb8);
-            BGSDebris_SpawnDebris(value2, value6, obj + 160, (unsigned int)value4, TESObjectREFR_GetScale(obj2), value5);
+            pParentCell2 = *(__int64 *)&((fields::TESObjectREFR *)obj2)->pParentCell;
+            BGSDebris_SpawnDebris(value2, pParentCell2, obj + 160, (unsigned int)value4, TESObjectREFR_GetScale(obj2), value5);
             result = 1;
         }
     }
@@ -1248,10 +1249,10 @@ int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(__int64 value, __int64 ob
             if ((unsigned short)value5 < *(unsigned short*)((char*)ptr3 + 0x132)) {
                 do {
                     value7 = *(__int64*)((char*)*(__int64*)((char*)ptr3 + 0x128) + (__int64)(unsigned int)value5 * 8);
-                    value8 = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, value2, (unsigned int)value3, obj2, (unsigned int)value4);
+                    spawnDebrisAtDebrisNodes = BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(value, value7, value2, (unsigned int)value3, obj2, (unsigned int)value4);
                     value9 = *(unsigned short*)((char*)ptr3 + 0x132);
                     value5 = (unsigned int)value5 + 1;
-                    result = result + value8;
+                    result = result + spawnDebrisAtDebrisNodes;
                 } while ((unsigned int)value5 < value9);
             }
         }
@@ -1503,10 +1504,10 @@ void BGSDestructibleObjectForm_PreloadReplacementModels(BGSDestructibleObjectFor
                 Object4* value9 = apThis->pData->m20;
                 if (value5 != 0)
                 {
-                    void* value6 = apThis->pData;
+                    void* pData2 = apThis->pData;
                     void* value7 = apThis->pData->m20;
                     _InterlockedIncrement((long*)&value5->m30);
-                    value8 = (Object2*)value6;
+                    value8 = (Object2*)pData2;
                     value9 = (Object4*)value7;
                 }
                 value8->m20 = (Object4*)value5;
@@ -1866,8 +1867,8 @@ Result0* bhkNPCollisionObject_GetCollisionFilterInfo(Arg1*, void*);
 unsigned int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Local18 kLocal18;
-	Result0* r0 = bhkNPCollisionObject_GetCollisionFilterInfo(apArg1, &kLocal18);
-	unsigned int v0 = r0->u0 & 0x7f;
+	Result0* collisionFilterInfo = bhkNPCollisionObject_GetCollisionFilterInfo(apArg1, &kLocal18);
+	unsigned int v0 = collisionFilterInfo->u0 & 0x7f;
 	if ((unsigned char)(v0) == 0x13)
 	{
 	apThis->p0->u0 = 1;

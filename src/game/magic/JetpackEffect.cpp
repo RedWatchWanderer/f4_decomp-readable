@@ -169,11 +169,11 @@ namespace ns_JetpackEffect_Revert {
 void ActiveEffect_Revert(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void JetpackEffect_Revert(char* arg0)
+void JetpackEffect_Revert(char* self)
 {
-    ActiveEffect_Revert(arg0);
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    (*reinterpret_cast<void (***)(char*)>(arg0))[23](arg0);
+    ActiveEffect_Revert(self);
+    char* value2 = *reinterpret_cast<char**>(self);
+    (*reinterpret_cast<void (***)(char*)>(self))[23](self);
 }
 }   // namespace ns_JetpackEffect_Revert
 
@@ -181,17 +181,17 @@ void JetpackEffect_Revert(char* arg0)
 namespace ns_JetpackEffect_ProcessEvent {
 uint64_t JetpackEffect_JetpackStop(uint64_t);
 
-uint32_t JetpackEffect_ProcessEvent(uint64_t arg1, uint64_t arg2)
+uint32_t JetpackEffect_ProcessEvent(uint64_t self, uint64_t arEvt)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arEvt + 0x8);
     if (value1 == 0) {
         return 0;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0x10);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x10);
     if (value2 == 0) {
         return 0;
     }
-    JetpackEffect_JetpackStop((arg1 + 0xffffffffffffff38ULL));
+    JetpackEffect_JetpackStop((self + 0xffffffffffffff38ULL));
     return 0;
 }
 }   // namespace ns_JetpackEffect_ProcessEvent
@@ -479,17 +479,17 @@ void BSTEventSource_MenuModeChangeEvent_UnregisterSink(void*, void*);
 
 void JetpackEffect_UnregisterHandlers(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u58;
-	if (v0)
+	unsigned __int64 u582 = apThis->u58;
+	if (u582)
 	{
-	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(v0);
-	if (r0)
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(u582);
+	if (targetAsActor)
 	{
 	if (apThis->ud8)
 	{
 	JetpackEffect_JetpackStop(apThis);
 	}
-	if (r0 == TESObjectREFR_pPlayerRefr)
+	if (targetAsActor == TESObjectREFR_pPlayerRefr)
 	{
 	BSTEventSource_MenuModeChangeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->k70, &apThis->kc8);
 	}

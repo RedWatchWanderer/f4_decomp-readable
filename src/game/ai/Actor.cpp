@@ -77,6 +77,8 @@
 #include "shared/BSAudio.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "fields/Actor.h"
+#include "fields/TESObjectREFR.h"
 
 // @f4 0x140d6d930
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -725,12 +727,12 @@ void ActorSounds_ReleaseAllWeaponIdleSounds(Object* apThis, unsigned char auiArg
 {
 	Local8 kLocal8;
 	Local18 kLocal18;
-	unsigned __int64 v0 = apThis->u300;
-	if (v0)
+	unsigned __int64 u3002 = apThis->u300;
+	if (u3002)
 	{
 	kLocal8.p0 = &auiArg1;
 	kLocal18.p0 = &kLocal8;
-	AIProcess_ForEachEquippedItem_lambda_fd48fa0c(v0, 0x2b, &kLocal18);
+	AIProcess_ForEachEquippedItem_lambda_fd48fa0c(u3002, 0x2b, &kLocal18);
 	}
 }
 }   // namespace ns_ActorSounds_ReleaseAllWeaponIdleSounds
@@ -1020,30 +1022,30 @@ bool ExtraDataList_GetCreatureAwakeSound(uint8_t*, uint8_t*);
 void ExtraDataList_SetCreatureAwakeSound(uint8_t*, uint8_t*);
 void BSSoundHandle_Pause(uint8_t*);
 
-void ActorSounds_PauseAwakeSound(uint8_t* a0)
+void ActorSounds_PauseAwakeSound(uint8_t* arActor)
 {
     uint64_t l28[4];
     float t0;
     uint64_t t1;
-    bool r2;
+    bool creatureAwakeSound;
     uint64_t t3;
     t0 = real_3f800000;
-    t1 = *(uint64_t*)(a0 + 0x100);
+    t1 = *(uint64_t*)(arActor + 0x100);
     *(uint32_t*)((uint8_t*)l28) = 0xffffffffu;
     *(float*)((uint8_t*)l28 + 0xc) = t0;
     *(uint8_t*)((uint8_t*)l28 + 0x4) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)l28 + 0x4) + 1) = (uint8_t)0x0;
     *(uint32_t*)((uint8_t*)l28 + 0x8) = 0;
     *(uint32_t*)((uint8_t*)l28 + 0x10) = 0;
-    r2 = ExtraDataList_GetCreatureAwakeSound((uint8_t*)t1, ((uint8_t*)l28));
-    if (((uint8_t)r2 != (uint8_t)0x0)) {
+    creatureAwakeSound = ExtraDataList_GetCreatureAwakeSound((uint8_t*)t1, ((uint8_t*)l28));
+    if (((uint8_t)creatureAwakeSound != (uint8_t)0x0)) {
         if ((*(uint32_t*)((uint8_t*)l28 + 0x10) == 0)) {
             BSSoundHandle_Pause(((uint8_t*)l28));
         }
     }
-    t3 = *(uint64_t*)(a0);
+    t3 = *(uint64_t*)(arActor);
     *(uint32_t*)((uint8_t*)l28 + 0x10) = 1;
-    ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x68))(a0, 0x80000000u);
-    ExtraDataList_SetCreatureAwakeSound((uint8_t*)*(uint64_t*)(a0 + 0x100), ((uint8_t*)l28));
+    ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x68))(arActor, 0x80000000u);
+    ExtraDataList_SetCreatureAwakeSound((uint8_t*)*(uint64_t*)(arActor + 0x100), ((uint8_t*)l28));
 }
 }   // namespace ns_ActorSounds_PauseAwakeSound
 
@@ -1104,27 +1106,27 @@ bool ExtraDataList_GetCreatureAwakeSound(uint8_t*, uint8_t*);
 void ExtraDataList_SetCreatureAwakeSound(uint8_t*, uint8_t*);
 void ActorSounds_UpdateAwakeSound(uint8_t*);
 
-void ActorSounds_ResumeAwakeSound(uint8_t* a0)
+void ActorSounds_ResumeAwakeSound(uint8_t* arActor)
 {
     uint64_t l28[4];
     float t0;
     uint64_t t1;
-    bool r2;
+    bool creatureAwakeSound;
     uint64_t t3;
     t0 = real_3f800000;
-    t1 = *(uint64_t*)(a0 + 0x100);
+    t1 = *(uint64_t*)(arActor + 0x100);
     *(uint32_t*)((uint8_t*)l28) = 0xffffffffu;
     *(uint8_t*)((uint8_t*)l28 + 0x4) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)l28 + 0x4) + 1) = (uint8_t)0x0;
     *(float*)((uint8_t*)l28 + 0xc) = t0;
     *(uint32_t*)((uint8_t*)l28 + 0x8) = 0;
     *(uint32_t*)((uint8_t*)l28 + 0x10) = 0;
-    r2 = ExtraDataList_GetCreatureAwakeSound((uint8_t*)t1, ((uint8_t*)l28));
-    if (((uint8_t)r2 != (uint8_t)0x0)) {
-        t3 = *(uint64_t*)(a0 + 0x100);
+    creatureAwakeSound = ExtraDataList_GetCreatureAwakeSound((uint8_t*)t1, ((uint8_t*)l28));
+    if (((uint8_t)creatureAwakeSound != (uint8_t)0x0)) {
+        t3 = *(uint64_t*)(arActor + 0x100);
         *(uint32_t*)((uint8_t*)l28 + 0x10) = 0;
         ExtraDataList_SetCreatureAwakeSound((uint8_t*)t3, ((uint8_t*)l28));
     }
-    ActorSounds_UpdateAwakeSound(a0);
+    ActorSounds_UpdateAwakeSound(arActor);
 }
 }   // namespace ns_ActorSounds_ResumeAwakeSound
 
@@ -3853,7 +3855,7 @@ void NiMatrix3_FromEulerAnglesZXY(char*, float, float, float);
 float TESObjectREFR_GetScale(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float Actor_GetActorTransform(char* arg0, char* arg1)
+float Actor_GetActorTransform(char* self, char* arOutTransform)
 {
     struct Local20 {
         float f0;
@@ -3861,19 +3863,19 @@ float Actor_GetActorTransform(char* arg0, char* arg1)
         float f8;
     };
     Local20 out1;
-    Actor_GetActorRotation(arg0, &out1);
+    Actor_GetActorRotation(self, &out1);
     float value2 = out1.f4;
     float value3 = out1.f0;
     float value4 = out1.f8;
-    NiMatrix3_FromEulerAnglesZXY(arg1, value4, value3, value2);
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arg0 + 0xD0));
-    *reinterpret_cast<uint32_t*>((arg1 + 0x30)) = value6;
-    uint32_t value7 = *reinterpret_cast<uint32_t*>((arg0 + 0xD4));
-    *reinterpret_cast<uint32_t*>((arg1 + 0x34)) = value7;
-    uint32_t value8 = *reinterpret_cast<uint32_t*>((arg0 + 0xD8));
-    *reinterpret_cast<uint32_t*>((arg1 + 0x38)) = value8;
-    float result9 = TESObjectREFR_GetScale(arg0);
-    *reinterpret_cast<float*>((arg1 + 0x3C)) = result9;
+    NiMatrix3_FromEulerAnglesZXY(arOutTransform, value4, value3, value2);
+    uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0xD0));
+    *reinterpret_cast<uint32_t*>((arOutTransform + 0x30)) = value6;
+    uint32_t value7 = *reinterpret_cast<uint32_t*>((self + 0xD4));
+    *reinterpret_cast<uint32_t*>((arOutTransform + 0x34)) = value7;
+    uint32_t value8 = *reinterpret_cast<uint32_t*>((self + 0xD8));
+    *reinterpret_cast<uint32_t*>((arOutTransform + 0x38)) = value8;
+    float result9 = TESObjectREFR_GetScale(self);
+    *reinterpret_cast<float*>((arOutTransform + 0x3C)) = result9;
     return result9;
 }
 }   // namespace ns_Actor_GetActorTransform
@@ -4191,8 +4193,8 @@ void NiMatrix3_FromEulerAnglesZXY(unsigned __int64, float, float, float);
 unsigned __int64 Actor_GetActorOrientation(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	Localm18 kLocalm18;
-	Result0* r0 = Actor_GetActorRotation(auiArg0, &kLocalm18);
-	NiMatrix3_FromEulerAnglesZXY(auiArg1, r0->f8, r0->f0, r0->f4);
+	Result0* actorRotation = Actor_GetActorRotation(auiArg0, &kLocalm18);
+	NiMatrix3_FromEulerAnglesZXY(auiArg1, actorRotation->f8, actorRotation->f0, actorRotation->f4);
 	return auiArg1;
 }
 }   // namespace ns_Actor_GetActorOrientation
@@ -4202,13 +4204,13 @@ namespace ns_Actor_GetActorOrientation_NiPoint3 {
 void NiMatrix3_FromEulerAnglesZXY(char*, float, float, float);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* Actor_GetActorOrientation_NiPoint3(char* arg0, char* arg1)
+char* Actor_GetActorOrientation_NiPoint3(char* arRotation, char* arOrientation)
 {
-    float value1 = *reinterpret_cast<float*>((arg0 + 0x4));
-    float value2 = *reinterpret_cast<float*>(arg0);
-    float value3 = *reinterpret_cast<float*>((arg0 + 0x8));
-    NiMatrix3_FromEulerAnglesZXY(arg1, value3, value2, value1);
-    return arg1;
+    float value1 = *reinterpret_cast<float*>((arRotation + 0x4));
+    float value2 = *reinterpret_cast<float*>(arRotation);
+    float value3 = *reinterpret_cast<float*>((arRotation + 0x8));
+    NiMatrix3_FromEulerAnglesZXY(arOrientation, value3, value2, value1);
+    return arOrientation;
 }
 }   // namespace ns_Actor_GetActorOrientation_NiPoint3
 
@@ -4437,14 +4439,14 @@ struct Actor
 void* BGSPickupPutdownSounds_GetPutdownSound(void* actor, uint8_t flag);
 void* BGSPickupPutdownSounds_GetPickupSound(void* actor, uint8_t flag);
 
-void* Actor_GetPickUpSound(void* unused, Actor* actor, uint8_t arg3, uint8_t arg4)
+void* Actor_GetPickUpSound(void* unused, Actor* actor, uint8_t abPickUp, uint8_t abUse)
 {
     if (actor != 0)
     {
-        if (arg4 && actor->unk1a == 0x30)
+        if (abUse && actor->unk1a == 0x30)
             return actor->unk1c0;
 
-        if (arg3)
+        if (abPickUp)
             return BGSPickupPutdownSounds_GetPickupSound(actor, 1);
 
         return BGSPickupPutdownSounds_GetPutdownSound(actor, 1);
@@ -4684,8 +4686,8 @@ void Actor_ForceGreetPlayer(Object* apThis, Arg1* apArg1)
 	if (apArg1)
 	{
 	apThis->V97(0);
-	unsigned __int64 v0 = apArg1->u20;
-	AIProcess_ProcessGreet_TESTopic(apThis->u300, apThis, v0, apArg1, 0, 0, (unsigned char)bBackgroundLoadLipFiles_uValue_str, 0);
+	unsigned __int64 u202 = apArg1->u20;
+	AIProcess_ProcessGreet_TESTopic(apThis->u300, apThis, u202, apArg1, 0, 0, (unsigned char)bBackgroundLoadLipFiles_uValue_str, 0);
 	}
 	unsigned __int64 r2 = AIProcess_SetGreetingTimer(apThis->u300, 3.0f);
 	unsigned __int64 v1 = r2;
@@ -4829,9 +4831,9 @@ namespace ns_Actor_UpdateAnimation_ReplayDelays {
 void BSTArray_ConditionalRemove_IDLE_REPLAY_DELAY(__int64, __int64, int);
 __int64 AIProcess_GetReplayDelayArray(__int64);
 
-void Actor_UpdateAnimation_ReplayDelays(void* a0)
+void Actor_UpdateAnimation_ReplayDelays(void* self)
 {
-    __int64 process = *(__int64*)((uint8_t*)a0 + 0x300);
+    __int64 process = *(__int64 *)&((fields::Actor *)self)->pCurrentProcess;
     if (process != 0)
     {
         __int64 delays = AIProcess_GetReplayDelayArray(process);
@@ -4921,17 +4923,17 @@ struct Cls_ret {
     void* unk68;
 };
 
-extern "C" void* Actor_GetBloodDecalTexture(Cls* self, void* a2, uint32_t a3)
+extern "C" void* Actor_GetBloodDecalTexture(Cls* self, void* pWeaponImpactDataSet, uint32_t aeDamagedLimb)
 {
-    if (a2 != nullptr) {
+    if (pWeaponImpactDataSet != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(self);
         LocalCls_ret* r = static_cast<LocalCls_ret*>(
             reinterpret_cast<void* (*)(Cls*)>(vtbl[0x488 / 8])(self));
         unsigned int v = r->flags;
         if (((unsigned char)(v >> 0xe) & 1) == 0) {
-            void* rax = Actor_GetBloodImpactMaterial(self, a3);
+            void* rax = Actor_GetBloodImpactMaterial(self, aeDamagedLimb);
             if (rax != nullptr) {
-                Cls_ret* r2 = static_cast<Cls_ret*>(BGSImpactDataSet_GetImpactData_BGSMaterialType(a2, rax));
+                Cls_ret* r2 = static_cast<Cls_ret*>(BGSImpactDataSet_GetImpactData_BGSMaterialType(pWeaponImpactDataSet, rax));
                 if (r2 != nullptr) {
                     return r2->unk68;
                 }
@@ -5287,12 +5289,12 @@ struct Type1_418
 
 unsigned char Actor_BreathesAboveWater(Object* apThis)
 {
-	unsigned int v0 = apThis->p418->u1a0;
-	if (!((unsigned char)(v0 >> 8) & 1))
+	unsigned int u1a02 = apThis->p418->u1a0;
+	if (!((unsigned char)(u1a02 >> 8) & 1))
 	{
-	if (((unsigned char)(v0 >> 6) & 1))
+	if (((unsigned char)(u1a02 >> 6) & 1))
 	{
-	if (!((unsigned char)(v0 >> 7) & 1))
+	if (!((unsigned char)(u1a02 >> 7) & 1))
 	{
 	return 0;
 	}
@@ -5390,12 +5392,12 @@ struct Type1_418
 
 unsigned char Actor_SwimsOnly(Object* apThis)
 {
-	unsigned int v0 = apThis->p418->u1a0;
-	if (!((unsigned char)(v0 >> 8) & 1))
+	unsigned int u1a02 = apThis->p418->u1a0;
+	if (!((unsigned char)(u1a02 >> 8) & 1))
 	{
-	if (((unsigned char)(v0 >> 6) & 1))
+	if (((unsigned char)(u1a02 >> 6) & 1))
 	{
-	if (!((unsigned char)(v0 >> 7) & 1))
+	if (!((unsigned char)(u1a02 >> 7) & 1))
 	{
 	return 1;
 	}
@@ -5572,10 +5574,10 @@ struct Type1_418
 
 unsigned char Actor_GoesOverWater(Object* apThis)
 {
-	Type1_418* v0 = apThis->p418;
-	if (!((unsigned char)(v0->u1a0 >> 7) & 1))
+	Type1_418* p4182 = apThis->p418;
+	if (!((unsigned char)(p4182->u1a0 >> 7) & 1))
 	{
-	unsigned int v1 = v0->u1d8 >> 2;
+	unsigned int v1 = p4182->u1d8 >> 2;
 	if (!((unsigned char)(v1) & 1))
 	{
 	return 0;
@@ -6983,16 +6985,16 @@ typedef uint64_t (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 extern uint64_t KeywordActorTypeDogDO_SC_pForm;
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-uint8_t Actor_ShouldSwimAtSurface(int64_t argument1)
+uint8_t Actor_ShouldSwimAtSurface(int64_t self)
 
 {
   char value1;
-  int64_t value2;
+  int64_t instance;
 
-  value2 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  value1 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(argument1 + 0x50) + 8)))((uint64_t)(argument1 + 0x50), (uint64_t)(*(uint64_t *)(value2 + 0x660)), (uint64_t)(0)));
+  instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+  value1 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(self + 0x50) + 8)))((uint64_t)(self + 0x50), (uint64_t)(*(uint64_t *)(instance + 0x660)), (uint64_t)(0)));
   if (value1 == '\0') {
-    value1 = (char)((*reinterpret_cast<const StoredCallback2*>((*(int64_t *)(argument1 + 0x50) + 8)))((uint64_t)(argument1 + 0x50), (uint64_t)(KeywordActorTypeDogDO_SC_pForm), (uint64_t)(0)));
+    value1 = (char)((*reinterpret_cast<const StoredCallback2*>((*(int64_t *)(self + 0x50) + 8)))((uint64_t)(self + 0x50), (uint64_t)(KeywordActorTypeDogDO_SC_pForm), (uint64_t)(0)));
     if (value1 == '\0') {
       return 0;
     }
@@ -7006,11 +7008,11 @@ namespace ns_Actor_CanWarpOnPathFailure {
 extern char* NoPathFailureWarpingKeyword_SC_pForm;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Actor_CanWarpOnPathFailure(char* arg0)
+bool Actor_CanWarpOnPathFailure(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x50));
+    char* value1 = *reinterpret_cast<char**>((self + 0x50));
     char* value2 = NoPathFailureWarpingKeyword_SC_pForm;
-    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((arg0 + 0x50)))[1]((arg0 + 0x50), value2, 0);
+    uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((self + 0x50)))[1]((self + 0x50), value2, 0);
     bool value4 = result3 == 0;
     return value4;
 }
@@ -7400,18 +7402,18 @@ void* Actor_GetCurrentScene_Object::Actor_GetCurrentScene()
 namespace ns_Actor_GetIntimidatedbyPlayer {
 uint64_t AIProcess_GetPackedDate();
 
-uint8_t Actor_GetIntimidatedbyPlayer(uint64_t arg1)
+uint8_t Actor_GetIntimidatedbyPlayer(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x3a8);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x3a8);
     if (!(value1 == 0x7fffffff)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x43c);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x43c);
         if (!((static_cast<uint8_t>((value2 >> 10)) & 1) != 0)) {
             const uint64_t callResult1 = AIProcess_GetPackedDate();
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x3a8);
+            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x3a8);
             if (!(static_cast<uint32_t>(callResult1) > value4)) {
                 return 1;
             }
-            *reinterpret_cast<uint32_t*>(arg1 + 0x3a8) = 0x7fffffff;
+            *reinterpret_cast<uint32_t*>(self + 0x3a8) = 0x7fffffff;
             return 0;
         }
         return 0;
@@ -7450,19 +7452,19 @@ extern "C" void Actor_SetIntimidatedbyPlayer(void* self, uint8_t flag)
 namespace ns_Actor_GetBribedbyPlayer {
 uint64_t AIProcess_GetPackedDate();
 
-uint8_t Actor_GetBribedbyPlayer(uint64_t arg1)
+uint8_t Actor_GetBribedbyPlayer(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x3a8);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x3a8);
     if (!(value1 == 0x7fffffff)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x43c);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x43c);
         if (!((static_cast<uint8_t>((value2 >> 10)) & 1) == 0)) {
             const uint64_t callResult1 = AIProcess_GetPackedDate();
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x3a8);
+            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x3a8);
             if (!(static_cast<uint32_t>(callResult1) > value4)) {
                 return 1;
             }
-            *reinterpret_cast<uint32_t*>(arg1 + 0x43c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x43c) & 0xfffffbffu);
-            *reinterpret_cast<uint32_t*>(arg1 + 0x3a8) = 0x7fffffff;
+            *reinterpret_cast<uint32_t*>(self + 0x43c) = (*reinterpret_cast<const uint32_t*>(self + 0x43c) & 0xfffffbffu);
+            *reinterpret_cast<uint32_t*>(self + 0x3a8) = 0x7fffffff;
             return 0;
         }
         return 0;
@@ -7846,9 +7848,9 @@ char* AIProcess_GetCharController(char*);
 void bhkCharacterController_SetTrueState(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_StartFloating(char* arg0)
+void Actor_StartFloating(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
         char* result2 = AIProcess_GetCharController(value1);
         if (result2 != 0) {
@@ -7984,11 +7986,11 @@ struct Object
 
 unsigned char Actor_IsTalking(Object* apThis)
 {
-	unsigned int v0 = apThis->u2d0;
-	unsigned int v1 = v0 >> 8;
+	unsigned int u2d02 = apThis->u2d0;
+	unsigned int v1 = u2d02 >> 8;
 	if (((unsigned char)(v1) & 1))
 	{
-	if (((unsigned char)(v0 >> 7) & 1))
+	if (((unsigned char)(u2d02 >> 7) & 1))
 	{
 	if (0.0f >= apThis->f38c)
 	{
@@ -8441,11 +8443,11 @@ namespace ns_Actor_StopAlarmOnActor {
 uint64_t Actor_EndInterruptPackage(uint64_t, uint32_t);
 uint64_t AIProcess_ClearActionHeadTrackTarget(uint64_t, uint64_t, uint8_t);
 
-uint64_t Actor_StopAlarmOnActor(uint64_t arg1)
+uint64_t Actor_StopAlarmOnActor(uint64_t self)
 {
-    Actor_EndInterruptPackage(arg1, 0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x300);
-    return AIProcess_ClearActionHeadTrackTarget(value2, arg1, 1);
+    Actor_EndInterruptPackage(self, 0);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x300);
+    return AIProcess_ClearActionHeadTrackTarget(value2, self, 1);
 }
 }   // namespace ns_Actor_StopAlarmOnActor
 
@@ -8625,7 +8627,7 @@ bool Actor_CanDrawWeapon(__int64 actor)
     unsigned char canMove = (unsigned char)ActorState_DoGetMoveModeBits(stateAddress, (int)moveBits);
     if (canMove != 0)
     {
-        __int64 race = *(__int64*)((uint8_t*)actor + 0x418);
+        __int64 race = *(__int64 *)&((fields::Actor *)actor)->pRace;
         unsigned int flags = *(unsigned int*)((uint8_t*)race + 0x1a0);
         if (((uint8_t)(flags >> 6) & 1) == 0)
             goto fail;
@@ -10300,9 +10302,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t Actor_GetClassFullName(uint64_t arg1)
+uint64_t Actor_GetClassFullName(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x240);
     if (!(value2 == 0)) {
         if (!((value2 + 0x20) == 0)) {
@@ -10325,9 +10327,9 @@ namespace ns_Actor_GetRaceFullName {
 extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* Actor_GetRaceFullName(char* arg0)
+char* Actor_GetRaceFullName(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x418));
+    char* value1 = *reinterpret_cast<char**>((self + 0x418));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((value1 + 0x20));
         uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*)>((value1 + 0x20)))[7]((value1 + 0x20));
@@ -10564,9 +10566,9 @@ char* AIProcess_GetCharController(char*);
 void bhkCharacterController_SetWorld(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Actor_DetachCharController(char* arg0)
+bool Actor_DetachCharController(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
         char* result2 = AIProcess_GetCharController(value1);
         if (result2 != 0) {
@@ -11050,8 +11052,8 @@ unsigned char PlayerCharacter_IsSleepingorResting(unsigned __int64);
 
 unsigned char Actor_OnAddCellPerformQueueReference(void*, Arg1* apArg1)
 {
-	unsigned char r0 = PlayerCharacter_IsSleepingorResting(pPlayer_2);
-	unsigned __int64 v0 = r0;
+	unsigned char sleepingorResting = PlayerCharacter_IsSleepingorResting(pPlayer_2);
+	unsigned __int64 v0 = sleepingorResting;
 	if (!(unsigned char)v0)
 	{
 	if (apArg1->u44 != 3)
@@ -11432,10 +11434,10 @@ extern "C" {
     bool AIProcess_GetRagdollInstant(void* param_rcx);
 }
 
-bool Actor_GetRagdollInstant(void* param_rcx)
+bool Actor_GetRagdollInstant(void* self)
 {
 
-    void* ptr = *(void**)((uint8_t*)param_rcx + 0x300);
+    void* ptr = *(void* *)&((fields::Actor *)self)->pCurrentProcess;
 
     if (ptr != nullptr)
     {
@@ -11728,7 +11730,7 @@ void Actor::ResetInventory(bool abLeveledOnly)
     uint8_t *this_00;
     uint8_t *this_01;
     bool v1;
-    uint32_t v2;
+    uint32_t keywordItemCount;
     int64_t v3;
     uint8_t *v4;
     uint8_t *v5;
@@ -11756,8 +11758,8 @@ void Actor::ResetInventory(bool abLeveledOnly)
     }
     if ((*(int64_t *)(self + 0xe0) != 0) && (*(int64_t *)(*(int64_t *)(self + 0xe0) + 0x2a8) != 0)) {
         v5 = (uint8_t *)PowerArmor_GetFrameKeyword();
-        v2 = TESObjectREFR_GetKeywordItemCount((uint8_t *)self,v5,0x1d,true, (uint8_t *)0x0);
-        if (v2 == 0) {
+        keywordItemCount = TESObjectREFR_GetKeywordItemCount((uint8_t *)self,v5,0x1d,true, (uint8_t *)0x0);
+        if (keywordItemCount == 0) {
             this_01 = *(uint8_t **)(self + 0x100);
             v5 = (uint8_t *)PowerArmor_GetLinkedFurnitureKeyword();
             v6 = ((uint8_t *)(((ExtraDataList *)(this_01))->GetLinkedRef((BGSKeyword *)(v5), true)));
@@ -11799,7 +11801,7 @@ static __forceinline void Help_1(unsigned int& v1131, unsigned char& v1136, __in
     }
 }
 
-unsigned char Actor_RecalcLeveledActor(__int64 a0, int a1)
+unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
 {
     __int64 v1005;
     __int64 v1006;
@@ -11811,7 +11813,7 @@ unsigned char Actor_RecalcLeveledActor(__int64 a0, int a1)
     unsigned int v1024;
     __int64 v1025;
     __int64 v1038;
-    unsigned char v1043;
+    unsigned char actorInPowerArmor;
     unsigned char v1052;
     __int64 v1053;
     __int64 v1066;
@@ -11836,10 +11838,10 @@ unsigned char Actor_RecalcLeveledActor(__int64 a0, int a1)
     unsigned int v1161;
     unsigned int v1162;
     unsigned char v1175;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 224));
-    v1006 = (__int64)((__int64)(a0));
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 256));
-    v1008 = (unsigned int)((unsigned int)(a1));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 224));
+    v1006 = (__int64)((__int64)(self));
+    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 256));
+    v1008 = (unsigned int)((unsigned int)(auiCurrentTime));
     v1013 = (__int64)ExtraDataList_GetLevCreaOriginalBase((__int64)(v1007));
     v1022 = (__int64)(v1013);
     if (v1013 != (__int64)0) {
@@ -11854,8 +11856,8 @@ unsigned char Actor_RecalcLeveledActor(__int64 a0, int a1)
             }
             *(int*)((char*)(v1006) + 1088) &= (int)(-4097);
             v1038 = (__int64)(v1006);
-            v1043 = (unsigned char)PowerArmor_QActorInPowerArmor((__int64)(v1038));
-            if (v1043 != (unsigned char)0) {
+            actorInPowerArmor = (unsigned char)PowerArmor_QActorInPowerArmor((__int64)(v1038));
+            if (actorInPowerArmor != (unsigned char)0) {
                 v1052 = (unsigned char)((unsigned char)1);
                 v1053 = (__int64)(v1006);
                 PowerArmor_ResetActorInPowerArmor((__int64)(v1053), (unsigned char)(v1052));
@@ -12294,11 +12296,11 @@ namespace ns_Actor_ClearFurniture {
 void AIProcess_ClearFurniture(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ClearFurniture(char* arg0)
+void Actor_ClearFurniture(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
-        AIProcess_ClearFurniture(value1, arg0, 9);
+        AIProcess_ClearFurniture(value1, self, 9);
     }
 }
 }   // namespace ns_Actor_ClearFurniture
@@ -12317,11 +12319,11 @@ unsigned char AIProcess_SitOrSleep(unsigned __int64, Object*);
 
 unsigned char Actor_EnterFurniture(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u300;
-	if (v0)
+	unsigned __int64 u3002 = apThis->u300;
+	if (u3002)
 	{
-	unsigned char r0 = AIProcess_SitOrSleep(v0, apThis);
-	unsigned __int64 v1 = r0;
+	unsigned char sitOrSleep = AIProcess_SitOrSleep(u3002, apThis);
+	unsigned __int64 v1 = sitOrSleep;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -12338,7 +12340,7 @@ extern "C" {
 }
 
 void Actor_GetLevel(void* rcx) {
-    void* rcx_ptr = *(void**)((uint8_t*)rcx + 0xe0);
+    void* rcx_ptr = *(void* *)&((fields::Actor *)rcx)->data_pObjectReference;
     void* target_rcx = (void*)((uintptr_t)rcx_ptr + 0x68);
 
     TESActorBaseData_GetLevel(target_rcx);
@@ -12872,8 +12874,8 @@ unsigned char TESAIForm_GetAggression(unsigned __int64);
 
 unsigned int Actor_GetActorBaseAggression(Object* apThis)
 {
-	unsigned char r0 = TESAIForm_GetAggression(apThis->ue0 + 0xf8);
-	return (unsigned char)r0;
+	unsigned char aggression = TESAIForm_GetAggression(apThis->ue0 + 0xf8);
+	return (unsigned char)aggression;
 }
 }   // namespace ns_Actor_GetActorBaseAggression
 
@@ -12891,8 +12893,8 @@ unsigned char TESAIForm_GetConfidence(unsigned __int64);
 
 unsigned int Actor_GetActorBaseConfidence(Object* apThis)
 {
-	unsigned char r0 = TESAIForm_GetConfidence(apThis->ue0 + 0xf8);
-	return (unsigned char)r0;
+	unsigned char confidence = TESAIForm_GetConfidence(apThis->ue0 + 0xf8);
+	return (unsigned char)confidence;
 }
 }   // namespace ns_Actor_GetActorBaseConfidence
 
@@ -12910,8 +12912,8 @@ unsigned char TESAIForm_GetEnergy(unsigned __int64);
 
 unsigned int Actor_GetActorBaseEnergyLevel(Object* apThis)
 {
-	unsigned char r0 = TESAIForm_GetEnergy(apThis->ue0 + 0xf8);
-	return (unsigned char)r0;
+	unsigned char energy = TESAIForm_GetEnergy(apThis->ue0 + 0xf8);
+	return (unsigned char)energy;
 }
 }   // namespace ns_Actor_GetActorBaseEnergyLevel
 
@@ -13406,13 +13408,13 @@ void MovementControllerNPC_ProcessMessages(char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ProcessMovementControllerMessages(char* arg0)
+void Actor_ProcessMovementControllerMessages(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x318));
+    char* value1 = *reinterpret_cast<char**>((self + 0x318));
     if (value1 != 0) {
         uint32_t value2 = etMemContextS;
         etMemContextS = 0x4C;
-        char* value3 = *reinterpret_cast<char**>((arg0 + 0x318));
+        char* value3 = *reinterpret_cast<char**>((self + 0x318));
         MovementControllerNPC_ProcessMessages(value3);
         etMemContextS = value2;
     }
@@ -13425,12 +13427,12 @@ uint32_t AIProcess_GetBumped(char*);
 void AIProcess_EndBumpTimer(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_UpdateMovement_ResetBumpTimer(char* arg0)
+void Actor_UpdateMovement_ResetBumpTimer(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     uint32_t result2 = AIProcess_GetBumped(value1);
     if (result2 == 0xFFFFFFFF) {
-        char* value3 = *reinterpret_cast<char**>((arg0 + 0x300));
+        char* value3 = *reinterpret_cast<char**>((self + 0x300));
         AIProcess_EndBumpTimer(value3);
     }
 }
@@ -13441,14 +13443,14 @@ namespace ns_Actor_UpdateCharacterControllerSimulationSettings {
 extern uint32_t Main_iSceneIsComplex;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_UpdateCharacterControllerSimulationSettings(char* arg0, char* arg1)
+void Actor_UpdateCharacterControllerSimulationSettings(char* self, char* arCharController)
 {
     uint32_t value1 = Main_iSceneIsComplex;
     if (value1 != 0) {
-        *reinterpret_cast<uint32_t*>((arg1 + 0x300)) |= 0x100000;
+        *reinterpret_cast<uint32_t*>((arCharController + 0x300)) |= 0x100000;
         return;
     }
-    *reinterpret_cast<uint32_t*>((arg1 + 0x300)) &= 0xFFEFFFFF;
+    *reinterpret_cast<uint32_t*>((arCharController + 0x300)) &= 0xFFEFFFFF;
 }
 }   // namespace ns_Actor_UpdateCharacterControllerSimulationSettings
 
@@ -14140,9 +14142,9 @@ void AIProcess_SetGreetingTimer(char*, float, void*, void*);
 extern float fAIGreetingTimer_uValue_str;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void Actor_ResetGreetingTimer(char* arg0, void* arg1, void* arg2, void* arg3)
+void Actor_ResetGreetingTimer(char* self, void* arg1, void* arg2, void* arg3)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     float value2 = fAIGreetingTimer_uValue_str;
     AIProcess_SetGreetingTimer(value1, value2, arg2, arg3);
 }
@@ -14506,20 +14508,20 @@ unsigned char PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(unsigned __
 
 unsigned char Actor_CheckRelationshipValueforCrime(Object* apThis, unsigned int auiArg1, Arg2* apArg2)
 {
-	Type1_e0* v0 = apThis->pe0;
-	if (v0)
+	Type1_e0* pe02 = apThis->pe0;
+	if (pe02)
 	{
-	if (((unsigned char)(v0->u70 >> 5) & 1))
+	if (((unsigned char)(pe02->u70 >> 5) & 1))
 	{
 	unsigned int v1;
 	v1 = (unsigned int)auiArg1;
 	if (apArg2)
 	{
-	float r0 = ExtraDataList_GetFavorCost(apArg2->u100);
-	v1 = (unsigned int)auiArg1 + (int)(r0);
+	float u1002 = ExtraDataList_GetFavorCost(apArg2->u100);
+	v1 = (unsigned int)auiArg1 + (int)(u1002);
 	}
-	unsigned char r1 = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer_2, apThis, (int)v1 < 1 ? 1 : v1);
-	return !(unsigned char)r1;
+	unsigned char calculateRelationshipShouldIgnoreCrime = PlayerCharacter_CalculateRelationshipShouldIgnoreCrime(pPlayer_2, apThis, (int)v1 < 1 ? 1 : v1);
+	return !(unsigned char)calculateRelationshipShouldIgnoreCrime;
 	}
 	}
 	return 0;
@@ -14530,12 +14532,12 @@ unsigned char Actor_CheckRelationshipValueforCrime(Object* apThis, unsigned int 
 namespace ns_Actor_UpdateQueuedScenegraph {
 uint64_t Actor_UpdateSceneGraph(uint64_t, uint8_t);
 
-uint8_t Actor_UpdateQueuedScenegraph(uint64_t arg1)
+uint8_t Actor_UpdateQueuedScenegraph(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x2d0);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x2d0);
     if (!((value1 & 1) == 0)) {
-        Actor_UpdateSceneGraph(arg1, 1);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x2d0) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x2d0) & 0xfffffffeu);
+        Actor_UpdateSceneGraph(self, 1);
+        *reinterpret_cast<uint32_t*>(self + 0x2d0) = (*reinterpret_cast<const uint32_t*>(self + 0x2d0) & 0xfffffffeu);
         return 1;
     }
     return 0;
@@ -14547,11 +14549,11 @@ namespace ns_Actor_ClearFromEquippedItems {
 void AIProcess_ClearEquippedItem(char*, char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ClearFromEquippedItems(char* arg0, char* arg1)
+void Actor_ClearFromEquippedItems(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
-        AIProcess_ClearEquippedItem(value1, arg0, arg1, 0);
+        AIProcess_ClearEquippedItem(value1, self, apForm, 0);
     }
 }
 }   // namespace ns_Actor_ClearFromEquippedItems
@@ -14562,11 +14564,11 @@ void TaskQueueInterface_QueueReparentWeapon(char*, char*, char*, uint32_t, uint8
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ReparentWeapon(char* arg0, char* arg1, uint32_t arg2, uint8_t arg3)
+void Actor_ReparentWeapon(char* self, char* apWeapon, uint32_t aEquipIndex, uint8_t abWeaponDrawn)
 {
-    if (arg1 != 0) {
+    if (apWeapon != 0) {
         char* value1 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueReparentWeapon(value1, arg0, arg1, arg2, arg3);
+        TaskQueueInterface_QueueReparentWeapon(value1, self, apWeapon, aEquipIndex, abWeaponDrawn);
     }
 }
 }   // namespace ns_Actor_ReparentWeapon
@@ -14576,11 +14578,11 @@ namespace ns_Actor_SetCrimeGoldValue {
 void TESFaction_SetCrimeGoldValue(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_SetCrimeGoldValue(char* arg0, char* arg1, char* arg2, uint32_t arg3)
+void Actor_SetCrimeGoldValue(char* self, char* apFaction, char* arg2, uint32_t aiValue)
 {
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0xE0));
-        TESFaction_SetCrimeGoldValue(arg1, value1, arg3);
+    if (apFaction != 0) {
+        char* value1 = *reinterpret_cast<char**>((self + 0xE0));
+        TESFaction_SetCrimeGoldValue(apFaction, value1, aiValue);
     }
 }
 }   // namespace ns_Actor_SetCrimeGoldValue
@@ -14590,13 +14592,13 @@ namespace ns_Actor_ModCrimeGoldValue {
 void TESFaction_ModCrimeGoldValue(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_ModCrimeGoldValue(char* arg0, char* arg1, char* arg2, uint32_t arg3)
+uint32_t Actor_ModCrimeGoldValue(char* self, char* apFaction, char* arg2, uint32_t aiValue)
 {
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0xE0));
-        TESFaction_ModCrimeGoldValue(arg1, value1, arg3);
+    if (apFaction != 0) {
+        char* value1 = *reinterpret_cast<char**>((self + 0xE0));
+        TESFaction_ModCrimeGoldValue(apFaction, value1, aiValue);
     }
-    return arg3;
+    return aiValue;
 }
 }   // namespace ns_Actor_ModCrimeGoldValue
 
@@ -14605,11 +14607,11 @@ namespace ns_Actor_RemoveCrimeGoldValue {
 void TESFaction_ModCrimeGoldValue(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_RemoveCrimeGoldValue(char* arg0, char* arg1, char* arg2, uint32_t arg3)
+void Actor_RemoveCrimeGoldValue(char* self, char* apFaction, char* arg2, uint32_t aiValue)
 {
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>((arg0 + 0xE0));
-        TESFaction_ModCrimeGoldValue(arg1, value1, arg3);
+    if (apFaction != 0) {
+        char* value1 = *reinterpret_cast<char**>((self + 0xE0));
+        TESFaction_ModCrimeGoldValue(apFaction, value1, aiValue);
     }
 }
 }   // namespace ns_Actor_RemoveCrimeGoldValue
@@ -15372,9 +15374,9 @@ namespace ns_Actor_GetCurrentPackageLocation {
 char* AIProcess_GetPackageThatIsRunning_2(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* Actor_GetCurrentPackageLocation(char* arg0)
+char* Actor_GetCurrentPackageLocation(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
         char* result2 = AIProcess_GetPackageThatIsRunning_2(value1);
         if (result2 != 0) {
@@ -15695,26 +15697,26 @@ void AIProcess_SetTarget(char*, char*, uint32_t*);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_SetCurrentTarget(char* arg0, char* arg1)
+void Actor_SetCurrentTarget(char* self, char* apRef)
 {
     uint32_t out1;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
-        if (arg1 != 0) {
-            uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
+        if (apRef != 0) {
+            uint32_t value2 = *reinterpret_cast<uint32_t*>((apRef + 0x28));
             if ((value2 & 0x3FF) == 0) {
                 uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
                 out1 = value4;
             } else {
                 BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out1);
             }
-            char* value6 = *reinterpret_cast<char**>((arg0 + 0x300));
-            AIProcess_SetTarget(value6, arg0, &out1);
+            char* value6 = *reinterpret_cast<char**>((self + 0x300));
+            AIProcess_SetTarget(value6, self, &out1);
             return;
         }
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out1);
-        char* value9 = *reinterpret_cast<char**>((arg0 + 0x300));
-        AIProcess_SetTarget(value9, arg0, &out1);
+        char* value9 = *reinterpret_cast<char**>((self + 0x300));
+        AIProcess_SetTarget(value9, self, &out1);
     }
 }
 }   // namespace ns_Actor_SetCurrentTarget
@@ -15820,20 +15822,20 @@ unsigned __int64 ExtraDataList_GetPackageExtra(unsigned __int64);
 
 unsigned __int64 Actor_GetPackageSetAsPcurrent(Object* apThis)
 {
-	Type1_300* v0 = (Type1_300*)apThis->p300;
-	if (v0)
+	Type1_300* p3002 = (Type1_300*)apThis->p300;
+	if (p3002)
 	{
-	unsigned __int64 v1 = v0->u20;
-	if (v1)
+	unsigned __int64 u202 = p3002->u20;
+	if (u202)
 	{
-	unsigned char r0 = TESPackage_IsInterruptPackage(v1);
-	if ((unsigned char)r0)
+	unsigned char interruptPackage = TESPackage_IsInterruptPackage(u202);
+	if ((unsigned char)interruptPackage)
 	{
 	return ExtraDataList_GetPackageExtra(apThis->u100);
 
 	}
 	}
-	return v1;
+	return u202;
 	}
 	return 0;
 }
@@ -16795,11 +16797,11 @@ Result0* AIProcess_GetPackageThatIsRunning_2(unsigned __int64);
 
 unsigned char Actor_IsinSpectator(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u300;
-	if (v0)
+	unsigned __int64 u3002 = apThis->u300;
+	if (u3002)
 	{
-	Result0* r0 = AIProcess_GetPackageThatIsRunning_2(v0);
-	Result0* v1 = r0;
+	Result0* packageThatIsRunning = AIProcess_GetPackageThatIsRunning_2(u3002);
+	Result0* v1 = packageThatIsRunning;
 	if (v1)
 	{
 	if (v1->u24 == 0x18)
@@ -16938,12 +16940,12 @@ struct Obj
     void Actor_WarpActorAndFollowers_NiPoint3(void* a, float f2, float f3, void* p4, void* p5, bool b6, bool b7, bool b8);
 };
 
-void Obj::Actor_WarpActorAndFollowers_NiPoint3(void* a, float f2, float f3, void* p4, void* p5, bool b6, bool b7, bool b8)
+void Obj::Actor_WarpActorAndFollowers_NiPoint3(void* a, float f2, float f3, void* afPitch, void* apCell, bool b6, bool b7, bool b8)
 {
-    if (p4 || p5)
+    if (afPitch || apCell)
     {
-        Actor_WarpTo(this, a, f2, f3, p4, p5, b8, false, false);
-        Actor_WarpFollowers(this, a, f2, f3, p4, p5, b6, b7);
+        Actor_WarpTo(this, a, f2, f3, afPitch, apCell, b8, false, false);
+        Actor_WarpFollowers(this, a, f2, f3, afPitch, apCell, b6, b7);
     }
 }
 }   // namespace ns_Actor_WarpActorAndFollowers_NiPoint3
@@ -16972,10 +16974,10 @@ void Actor_WarpActorAndFollowers_NiPoint3(unsigned __int64, void*, float, float,
 
 void Actor_WarpActorAndFollowers_TESObjectREFR(unsigned __int64 auiArg0, Arg1* apArg1, unsigned char auiArg2, unsigned char auiArg3, unsigned char auiArg4)
 {
-	unsigned __int64 v0 = apArg1->ub8;
-	unsigned __int64 r0 = TESObjectREFR_GetWorldSpace(apArg1);
-	unsigned __int64 v1 = r0;
-	Actor_WarpActorAndFollowers_NiPoint3(auiArg0, &apArg1->kd0, apArg1->fc8, 0.0f, v0, v1, (unsigned char)((unsigned char)auiArg2), (unsigned char)((unsigned char)auiArg3), (unsigned char)((unsigned char)auiArg4));
+	unsigned __int64 ub82 = apArg1->ub8;
+	unsigned __int64 worldSpace = TESObjectREFR_GetWorldSpace(apArg1);
+	unsigned __int64 v1 = worldSpace;
+	Actor_WarpActorAndFollowers_NiPoint3(auiArg0, &apArg1->kd0, apArg1->fc8, 0.0f, ub82, v1, (unsigned char)((unsigned char)auiArg2), (unsigned char)((unsigned char)auiArg3), (unsigned char)((unsigned char)auiArg4));
 }
 }   // namespace ns_Actor_WarpActorAndFollowers_TESObjectREFR
 
@@ -17152,18 +17154,18 @@ struct Acc58_uint64_t {
     uint64_t Get() const { return f; }
 };
 
-float Actor_GetWidth(uint8_t* a0)
+float Actor_GetWidth(uint8_t* self)
 {
     uint64_t v0;
-        v0 = (*(uint64_t*)(a0 + 0x300) != (uint64_t)0) ? ((const Acc58_uint64_t*)(*(uint64_t*)(a0 + 0x300)))->Get() : (uint64_t)0;
+        v0 = (*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess))->Get() : (uint64_t)0;
     if ((v0 != (uint64_t)0)) {
         if (((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x1)) & (uint8_t)0x1) == (uint8_t)0x0)) {
             return *(float*)((uint8_t*)(uint8_t*)v0 + 0x4);
         } else {
-            return Actor_CalculateCachedWidth(a0);
+            return Actor_CalculateCachedWidth(self);
         }
     } else {
-        return Actor_CalculateCachedWidth(a0);
+        return Actor_CalculateCachedWidth(self);
     }
 }
 }   // namespace ns_Actor_GetWidth
@@ -17180,18 +17182,18 @@ struct Acc58_uint64_t {
     uint64_t Get() const { return f; }
 };
 
-float Actor_GetActorWidthOrRefDiameter(uint8_t* a0)
+float Actor_GetActorWidthOrRefDiameter(uint8_t* self)
 {
     uint64_t v0;
-        v0 = (*(uint64_t*)(a0 + 0x300) != (uint64_t)0) ? ((const Acc58_uint64_t*)(*(uint64_t*)(a0 + 0x300)))->Get() : (uint64_t)0;
+        v0 = (*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess != (uint64_t)0) ? ((const Acc58_uint64_t*)(*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess))->Get() : (uint64_t)0;
     if ((v0 != (uint64_t)0)) {
         if (((uint8_t)((uint8_t)(~(uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x2c) >> (uint8_t)0x1)) & (uint8_t)0x1) == (uint8_t)0x0)) {
             return *(float*)((uint8_t*)(uint8_t*)v0 + 0x4);
         } else {
-            return Actor_CalculateCachedWidth(a0);
+            return Actor_CalculateCachedWidth(self);
         }
     } else {
-        return Actor_CalculateCachedWidth(a0);
+        return Actor_CalculateCachedWidth(self);
     }
 }
 }   // namespace ns_Actor_GetActorWidthOrRefDiameter
@@ -17422,10 +17424,10 @@ bool Actor_CanSneak(Object* apArg1)
 namespace ns_Actor_IsPointSubmergedMoreThan {
 float Actor_IsPointDeepUnderWater(uint64_t, uint64_t, uint64_t, uint32_t);
 
-bool Actor_IsPointSubmergedMoreThan(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4)
+bool Actor_IsPointSubmergedMoreThan(uint64_t self, uint64_t aPoint, uint64_t apCell, float afHeight)
 {
-    const float callResult151 = Actor_IsPointDeepUnderWater(arg1, arg2, arg3, 0);
-    return callResult151 >= arg4;
+    const float callResult151 = Actor_IsPointDeepUnderWater(self, aPoint, apCell, 0);
+    return callResult151 >= afHeight;
 }
 }   // namespace ns_Actor_IsPointSubmergedMoreThan
 
@@ -18413,9 +18415,9 @@ int64_t AIProcess_GetPackageThatIsRunning_2(int64_t);
 
 void AIProcess_SetFurniture(uint8_t *, uint8_t *, uint32_t *);
 
-void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *a1,uint8_t *a2)
+void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *apFurniture)
 {
-    uint8_t *v1;
+    uint8_t *spExtraList_pPtr2;
     char v2;
     bool v3;
     bool v4;
@@ -18423,23 +18425,23 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *a1,uint8_t *a2)
     int v6;
     int64_t v7;
     uint8_t *v8;
-    uint64_t v9;
+    uint64_t target;
     uint32_t home_8;
     uint8_t *home_10;
     uint8_t s78[24];
     uint8_t s60[40];
 
-    home_10 = a1;
+    home_10 = apTarget;
     v2 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x7f0)))(self));
     if (v2 == '\0') {
-        ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SetRunOncePackage((TESPackage *)((uint8_t *)0x0), (Actor *)(self));
-        ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((Actor *)(self), false);
-        if (*(int64_t *)(self + 0x300) != 0) {
-            v7 = AIProcess_GetPackageThatIsRunning_2(*(int64_t *)(self + 0x300));
+        ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetRunOncePackage((TESPackage *)((uint8_t *)0x0), (Actor *)(self));
+        ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ClearActionHeadTrackTarget((Actor *)(self), false);
+        if (*(int64_t *)&((fields::Actor *)self)->pCurrentProcess != 0) {
+            v7 = AIProcess_GetPackageThatIsRunning_2(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess);
             if (v7 != 0) {
                 v8 = (uint8_t *)0x0;
-                if (*(int64_t *)(self + 0x300) != 0) {
-                    v8 = (uint8_t *)AIProcess_GetPackageThatIsRunning_2(*(int64_t *)(self + 0x300));
+                if (*(int64_t *)&((fields::Actor *)self)->pCurrentProcess != 0) {
+                    v8 = (uint8_t *)AIProcess_GetPackageThatIsRunning_2(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess);
                 }
                 v3 = ((TESPackage *)(v8))->IsInterruptPackage();
                 if (v3) {
@@ -18457,29 +18459,29 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *a1,uint8_t *a2)
         ((TESPackage *)(v8))->SetPackageTarget((PackageTarget *)(s78));
         *(uint32_t *)(v8 + 0xc0) = 0x1b;
         ((PackageTarget *)(*(uint8_t **)(v8 + 0x40)))->SetTargType((PACK_TARG_TYPE)(0));
-        ((PackageTarget *)(*(uint8_t **)(v8 + 0x40)))->SetTargReference((TESObjectREFR *)((uint8_t *)a1));
+        ((PackageTarget *)(*(uint8_t **)(v8 + 0x40)))->SetTargReference((TESObjectREFR *)((uint8_t *)apTarget));
         ((PackageTarget *)(*(uint8_t **)(v8 + 0x40)))->SetTargValue(0);
-        ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ComputeLastTimeProcessed();
-        v7 = *(int64_t *)(*(uint8_t **)(self + 0x300) + 0x20);
+        ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ComputeLastTimeProcessed();
+        v7 = *(int64_t *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess + 0x20);
         if (v7 != 0) {
-            v1 = *(uint8_t **)(self + 0x100);
-            v3 = ((AIProcess *)(*(uint8_t **)(self + 0x300)))->IsPackageDoneOnce();
-            v5 = ((AIProcess *)(*(uint8_t **)(self + 0x300)))->IsTargetActivated();
-            v4 = ((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCurrentActionComplete();
-            v9 = AIProcess_GetTarget(*(uint64_t *)(self + 0x300),&home_8);
-            v6 = ((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCurrentProcedureIndex();
-            ExtraDataList_SetPackageExtra(v1,(uint8_t *)(v7),v6,v9,v4,v5,v3);
-            a1 = home_10;
+            spExtraList_pPtr2 = *(uint8_t * *)&((fields::Actor *)self)->spExtraList_pPtr;
+            v3 = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->IsPackageDoneOnce();
+            v5 = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->IsTargetActivated();
+            v4 = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->GetCurrentActionComplete();
+            target = AIProcess_GetTarget(*(uint64_t *)&((fields::Actor *)self)->pCurrentProcess,&home_8);
+            v6 = ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->GetCurrentProcedureIndex();
+            ExtraDataList_SetPackageExtra(spExtraList_pPtr2,(uint8_t *)(v7),v6,target,v4,v5,v3);
+            apTarget = home_10;
         }
-        if (!((a2 == (uint8_t *)0x0) || ((*(uint32_t *)(a2 + 0x28) & 0x3ff) != 0))) {
+        if (!((apFurniture == (uint8_t *)0x0) || ((((fields::TESObjectREFR *)apFurniture)->m_uiRefCount & 0x3ff) != 0))) {
             home_8 = BSUntypedPointerHandle_21_5_hNull;
         }
         else {
-            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&home_8, a2);
+            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&home_8, apFurniture);
         }
-        AIProcess_SetFurniture(*(uint8_t **)(self + 0x300),self,&home_8);
+        AIProcess_SetFurniture(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess,self,&home_8);
         (*(void (**)(uint8_t *, uint8_t *, uint64_t, bool, uint8_t))(*(int64_t *)self + 2000))(self,v8,0,true,0);
-        ((Actor *)(a1))->InitiateDoNothingPackage();
+        ((Actor *)(apTarget))->InitiateDoNothingPackage();
         PackageTarget_dtor(s78);
         PackageLocation_dtor(s60);
     }
@@ -18530,12 +18532,12 @@ namespace ns_Actor_SetObjectReference {
 void TESObjectREFR_SetObjectReference(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void Actor_SetObjectReference(char* arg0)
+void Actor_SetObjectReference(char* self)
 {
-    TESObjectREFR_SetObjectReference(arg0);
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0xE0));
+    TESObjectREFR_SetObjectReference(self);
+    char* value2 = *reinterpret_cast<char**>((self + 0xE0));
     char* value3 = *reinterpret_cast<char**>((value2 + 0x1B8));
-    *reinterpret_cast<char**>((arg0 + 0x418)) = value3;
+    *reinterpret_cast<char**>((self + 0x418)) = value3;
 }
 }   // namespace ns_Actor_SetObjectReference
 
@@ -20537,19 +20539,19 @@ uint32_t Actor_StopMoving(char*, float);
 extern float real_3f800000;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_SetRestrained(char* arg0, uint8_t arg1)
+uint32_t Actor_SetRestrained(char* self, uint8_t abFlag)
 {
-    if (arg1 != 0) {
-        char* value4 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*, uint32_t)>(arg0))[261](arg0, 6);
+    if (abFlag != 0) {
+        char* value4 = *reinterpret_cast<char**>(self);
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(self))[261](self, 6);
         float value6 = real_3f800000;
-        return Actor_StopMoving(arg0, value6);
+        return Actor_StopMoving(self, value6);
     }
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x130));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x130));
     uint32_t value2 = value1 & 0x1e0000;
     if (value2 == 0xC0000) {
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        return (*reinterpret_cast<uint32_t (***)(char*, uint32_t)>(arg0))[261](arg0, 0);
+        char* value3 = *reinterpret_cast<char**>(self);
+        return (*reinterpret_cast<uint32_t (***)(char*, uint32_t)>(self))[261](self, 0);
     }
     return value2;
 }
@@ -20558,13 +20560,13 @@ uint32_t Actor_SetRestrained(char* arg0, uint8_t arg1)
 // @f4 0x140d8a130
 namespace ns_Actor_SetReanimated {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_SetReanimated(char* arg0, uint8_t arg1)
+uint32_t Actor_SetReanimated(char* self, uint8_t abFlag)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    if (arg1 != 0) {
-        return (*reinterpret_cast<uint32_t (***)(char*, uint32_t)>(arg0))[261](arg0, 4);
+    char* value1 = *reinterpret_cast<char**>(self);
+    if (abFlag != 0) {
+        return (*reinterpret_cast<uint32_t (***)(char*, uint32_t)>(self))[261](self, 4);
     }
-    return (*reinterpret_cast<uint32_t (***)(char*, uint32_t)>(arg0))[261](arg0, 0);
+    return (*reinterpret_cast<uint32_t (***)(char*, uint32_t)>(self))[261](self, 0);
 }
 }   // namespace ns_Actor_SetReanimated
 
@@ -20776,7 +20778,7 @@ static inline bool IsRagdollState(unsigned int state)
 unsigned char Actor_ShouldBeRagdolled(__int64 actor)
 {
     unsigned char bgraphWantsRagdoll = 0;
-    unsigned int actorFlags = *(unsigned int*)((char*)actor + 0x2d0);
+    unsigned int actorFlags = ((fields::Actor *)actor)->m_uFlags_Flags;
     __int64 self = actor;
     unsigned int lethalValue = actorFlags >> 0x1f;
     unsigned char lethalBit = (unsigned char)((unsigned char)lethalValue & (unsigned char)1);
@@ -20787,7 +20789,7 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         {
             unsigned char animFlag = *(unsigned char*)((char*)self + 0x134);
             if ((animFlag & 1) == 0)
-                goto fail;
+                return 1;
         }
         unsigned int stateFlags = *(unsigned int*)((char*)self + 0x130);
         unsigned int ragdollState = (stateFlags >> 0x15) & 0xf;
@@ -20795,7 +20797,7 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
             goto doCall;
         if (IsRagdollState(ragdollState))
             goto doCall;
-        goto fail;
+        return 1;
     doCall:
         __int64 graph = *(__int64*)((char*)self + 0x48);
         __int64 graphThis = self + 0x48;
@@ -20805,11 +20807,10 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         if (graphResult != 0)
         {
             if (bgraphWantsRagdoll != 0)
-                goto fail;
+                return 1;
         }
         return 0;
     }
-fail:
     return 1;
 }
 }   // namespace ns_Actor_ShouldBeRagdolled
@@ -20834,13 +20835,13 @@ struct Owner {
 };
 
 // src: reasoned name — picks the routing path and forwards the request.
-void Actor_Reset3D(Owner* self, uint8_t arg2, uint32_t arg3, uint8_t arg4, uint32_t arg5)
+void Actor_Reset3D(Owner* self, uint8_t abReloadAll, uint32_t auiAdditionalFlags, uint8_t abQueueReset, uint32_t auiExcludeFlags)
 {
     uint8_t flag;
 
     if (self->m_pSub300 != NULL) {
         uint32_t subFlags = AIProcess_GetAll3DUpdateFlags(self->m_pSub300);
-        if ((subFlags | arg3) & 0xC)
+        if ((subFlags | auiAdditionalFlags) & 0xC)
             goto no;
     }
 
@@ -20851,10 +20852,10 @@ no:
     flag = 0;
 
 done:
-    if (arg4 && (flag || arg2))
-        TaskQueueInterface_QueueCharacterReset3D(TaskQueueInterface_pInstance, self, arg2, arg3, arg5);
+    if (abQueueReset && (flag || abReloadAll))
+        TaskQueueInterface_QueueCharacterReset3D(TaskQueueInterface_pInstance, self, abReloadAll, auiAdditionalFlags, auiExcludeFlags);
     else
-        Actor_DoReset3D(self, arg2, arg3, arg5);
+        Actor_DoReset3D(self, abReloadAll, auiAdditionalFlags, auiExcludeFlags);
 }
 }   // namespace ns_Actor_Reset3D
 
@@ -21800,13 +21801,13 @@ struct Cls {
     uint8_t unk00[0x170];
 };
 
-extern "C" float Actor_GetDesirability(Cls* self, void* arg2, void* arg3)
+extern "C" float Actor_GetDesirability(Cls* self, void* arg2, void* apArmor)
 {
-    if (arg3 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(arg3);
+    if (apArmor != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(apArmor);
         typedef bool (*Fn)(void*);
-        if (reinterpret_cast<Fn>(vtbl[0x170 / 8])(arg3)) {
-            void* rbx = TESObjectREFR_GetInventoryItem(self, arg3);
+        if (reinterpret_cast<Fn>(vtbl[0x170 / 8])(apArmor)) {
+            void* rbx = TESObjectREFR_GetInventoryItem(self, apArmor);
             if (rbx != nullptr) {
                 // ArmorRatingVisitorBase stores its last flag at +0x18.
                 __declspec(align(8)) uint8_t buf[0x20];
@@ -22553,7 +22554,7 @@ void BSTArrayBase_ctor(__int64);
 void BSTArrayBase_dtor(__int64);
 void BSScrapArrayAllocator_Deallocate(__int64);
 
-struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_v1065() {} }; void Actor_AddObjecttoContainer(__int64 a0, __int64 a1, __int64 a2, int a3, __int64 a4, __int64 a5)
+struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_v1065() {} }; void Actor_AddObjecttoContainer(__int64 self, __int64 apObj, __int64 aspExtra, int aicount, __int64 apOldContainer, __int64 aReason)
 {
     U_lframe lframe;
     __int64 v1011;
@@ -22564,11 +22565,11 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
     __int64 v1016;
     __int64 v1017;
     __int64 v1018;
-    __int64 v1023;
+    __int64 owner;
     __int64 v1032;
     __int64 v1046;
     __int64 v1047;
-    __int64 v1052;
+    __int64 originalReferenceHandle;
     __int64 v1061;
     __int64 v1062;
     __int64 v1076;
@@ -22607,13 +22608,13 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
     __int64 v1197;
     __int64 v1211;
     unsigned int v1212;
-    unsigned int v1214;
+    unsigned int interlockedDecrement;
     __int64 v1215;
     __int64 v1230;
     __int64 v1244;
     __int64 v1258;
     unsigned int v1259;
-    unsigned int v1261;
+    unsigned int interlockedDecrement2;
     __int64 v1262;
     __int64 v1276;
     __int64 v1277;
@@ -22679,16 +22680,16 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
     int t111;
     v1011 = (unsigned int)((unsigned int)0);
     v1012 = (unsigned int)((int)(-1));
-    v1013 = (__int64)((__int64)(a2));
-    v1014 = (__int64)((__int64)(a0));
-    v1015 = (unsigned int)((unsigned int)(a3));
-    if ((__int64)(a0) == (__int64)(*(__int64*)TESObjectREFR_pPlayerRefr)) {
-        v1016 = (__int64)(*(__int64*)((char*)((__int64)(a2))));
+    v1013 = (__int64)((__int64)(aspExtra));
+    v1014 = (__int64)((__int64)(self));
+    v1015 = (unsigned int)((unsigned int)(aicount));
+    if ((__int64)(self) == (__int64)(*(__int64*)TESObjectREFR_pPlayerRefr)) {
+        v1016 = (__int64)(*(__int64*)((char*)((__int64)(aspExtra))));
         if (v1016 == (__int64)0) goto LType;
         v1017 = (__int64)((__int64)(*(__int64*)pPlayer_2));
         v1018 = (__int64)(*(__int64*)((char*)(v1017) + 224));
-        v1023 = (__int64)ExtraDataList_GetOwner((__int64)(v1016));
-        if (v1023 == v1018) {
+        owner = (__int64)ExtraDataList_GetOwner((__int64)(v1016));
+        if (owner == v1018) {
             v1032 = (__int64)(*(__int64*)((char*)(v1013)));
             ExtraDataList_RemoveOwnership((__int64)(v1032));
         }
@@ -22696,10 +22697,10 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
     v1046 = (__int64)(*(__int64*)((char*)(v1013)));
     if (v1046 != (__int64)0) {
         v1047 = (__int64)((__int64)&lframe);
-        v1052 = (__int64)ExtraDataList_GetOriginalReferenceHandle((__int64)(v1046), (__int64)(v1047));
+        originalReferenceHandle = (__int64)ExtraDataList_GetOriginalReferenceHandle((__int64)(v1046), (__int64)(v1047));
         v1061 = (__int64)((__int64)&lframe + (__int64)8);
         *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1011);
-        v1062 = (__int64)(v1052);
+        v1062 = (__int64)(originalReferenceHandle);
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1062), (__int64)(v1061));
         v1076 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
         if (v1076 != (__int64)0) {
@@ -22772,8 +22773,8 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
                         v1211 = (__int64)(v1175 + (__int64)32);
                         v1212 = (unsigned int)(v1012);
                         t43 = (__int64)((__int64)&*(int*)((char*)(v1211) + 8));
-                        v1214 = (int)_InterlockedDecrement((long*)(t43));
-                        t45 = (unsigned int)(v1214 & (unsigned int)1023);
+                        interlockedDecrement = (int)_InterlockedDecrement((long*)(t43));
+                        t45 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                         if (t45 == (unsigned int)0) {
                             v1215 = (__int64)(*(__int64*)((char*)(v1211)));
                             ((vc1*)(v1211))->s1();
@@ -22794,13 +22795,13 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
             v1258 = (__int64)(v1076 + (__int64)32);
             v1259 = (unsigned int)(v1012);
             t52 = (__int64)((__int64)&*(int*)((char*)(v1258) + 8));
-            v1261 = (int)_InterlockedDecrement((long*)(t52));
-            t54 = (unsigned int)(v1261 & (unsigned int)1023);
+            interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t52));
+            t54 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
             if (t54 == (unsigned int)0) {
                 v1262 = (__int64)(*(__int64*)((char*)(v1258)));
                 ((vc2*)(v1258))->s1();
             }
-            v1015 = (unsigned int)((int)(a3));
+            v1015 = (unsigned int)((int)(aicount));
         }
     }
     LType:;
@@ -22810,14 +22811,14 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
         t58 = (__int64)((__int64)&*(int*)((char*)(v1276)));
         t60 = (int)_InterlockedIncrement((long*)(t58));
     }
-    v1277 = (__int64)((__int64)(a4));
-    v1278 = (__int64)((__int64)(a1));
+    v1277 = (__int64)((__int64)(apOldContainer));
+    v1278 = (__int64)((__int64)(apObj));
     v1279 = (__int64)((__int64)&lframe + (__int64)24);
     v1280 = (unsigned int)(v1015);
     v1281 = (__int64)(v1014);
     TESObjectREFR_AddBoundObjectItem((__int64)(v1281), (__int64)(v1278), (__int64)(v1279), (int)((int)(v1280)), (__int64)(v1277));
     v1295 = (__int64)((__int64)(*(__int64*)TESObjectREFR_pPlayerRefr));
-    v1296 = (__int64)((__int64)(a1));
+    v1296 = (__int64)((__int64)(apObj));
     if (v1014 == v1295) {
         if ((unsigned char)*(unsigned char*)((char*)(v1296) + 26) == (unsigned char)44) {
             std::atomic_signal_fence(std::memory_order_seq_cst); v1297 = (__int64)((__int64)(*(__int64*)pPlayer_2));
@@ -22825,7 +22826,7 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
             if (v1298 != (__int64)0) {
                 v1299 = (unsigned int)((int)(*(int*)BGSEquipIndex_DEFAULT));
                 v1304 = (__int64)AIProcess_GetCurrentAmmo((__int64)(v1298), (int)((int)(v1299)));
-                v1296 = (__int64)((__int64)(a1));
+                v1296 = (__int64)((__int64)(apObj));
                 v1297 = (__int64)((__int64)(*(__int64*)pPlayer_2));
                 v1295 = (__int64)((__int64)(*(__int64*)TESObjectREFR_pPlayerRefr));
             } else {
@@ -22841,7 +22842,7 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
                 v1331 = (__int64)(v1320);
                 v1332 = (__int64)(v1297);
                 Actor_AdjustArrowsInQuiver((__int64)(v1332), (__int64)(v1331), (int)((int)(v1329)), (int)((int)(v1330)));
-                v1296 = (__int64)((__int64)(a1));
+                v1296 = (__int64)((__int64)(apObj));
                 v1295 = (__int64)((__int64)(*(__int64*)TESObjectREFR_pPlayerRefr));
             }
         }
@@ -22849,7 +22850,7 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
     v1346 = (__int64)(*(__int64*)((char*)(v1014) + 768));
     if (v1346 != (__int64)0) {
         if ((unsigned char)*(unsigned char*)((char*)(v1296) + 26) == (unsigned char)44) {
-            v1348 = (__int64)((__int64)&a1);
+            v1348 = (__int64)((__int64)&apObj);
             v1349 = (__int64)((__int64)&lframe + (__int64)32);
             v1350 = (unsigned char)((unsigned char)43);
             *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1348);
@@ -22857,7 +22858,7 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
             *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)(v1014);
             *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1351);
             AIProcess_ForEachEquippedItem_lambda_407bcde5((__int64)(v1346), (unsigned char)(v1350), (__int64)(v1349));
-            v1296 = (__int64)((__int64)(a1));
+            v1296 = (__int64)((__int64)(apObj));
             v1295 = (__int64)((__int64)(*(__int64*)TESObjectREFR_pPlayerRefr));
         }
     }
@@ -23494,13 +23495,13 @@ char* BGSAnimationSystemUtils_GetProjectForActor();
 void BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Actor_PopulateGraphProjectsToLoad(char* arg0, char* arg1, char* arg2)
+bool Actor_PopulateGraphProjectsToLoad(char* self, char* arg1, char* arProjectFilenameA)
 {
     char* result1 = BGSAnimationSystemUtils_GetProjectForActor();
     if (result1 != 0) {
         uint8_t value2 = *reinterpret_cast<uint8_t*>(result1);
         if (value2 != 0) {
-            BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(arg2, result1);
+            BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char(arProjectFilenameA, result1);
             return true;
         }
         return false;
@@ -24299,21 +24300,21 @@ void AIProcess_SetTarget(char*, char*, uint32_t*);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* Actor_SetUpTalkingActivatorActor(char* arg0, char* arg1)
+char* Actor_SetUpTalkingActivatorActor(char* self, char* apTarget)
 {
     uint32_t out1;
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(arg1))[13](arg1, 0x80000000);
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
+    char* value1 = *reinterpret_cast<char**>(apTarget);
+    (*reinterpret_cast<void (***)(char*, uint32_t)>(apTarget))[13](apTarget, 0x80000000);
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((apTarget + 0x28));
     if ((value3 & 0x3FF) == 0) {
         uint32_t value5 = BSUntypedPointerHandle_21_5_hNull;
         out1 = value5;
     } else {
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out1, arg1);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&out1, apTarget);
     }
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x300));
-    AIProcess_SetTarget(value7, arg0, &out1);
-    return arg1;
+    char* value7 = *reinterpret_cast<char**>((self + 0x300));
+    AIProcess_SetTarget(value7, self, &out1);
+    return apTarget;
 }
 }   // namespace ns_Actor_SetUpTalkingActivatorActor
 
@@ -24848,11 +24849,11 @@ Result0* AIProcess_GetPackageThatIsRunning_2(unsigned __int64);
 
 unsigned char Actor_IsProcessingTresPassAlarm(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u300;
-	if (v0)
+	unsigned __int64 u3002 = apThis->u300;
+	if (u3002)
 	{
-	Result0* r0 = AIProcess_GetPackageThatIsRunning_2(v0);
-	Result0* v1 = r0;
+	Result0* packageThatIsRunning = AIProcess_GetPackageThatIsRunning_2(u3002);
+	Result0* v1 = packageThatIsRunning;
 	if (v1)
 	{
 	if (v1->u24 == 0x17)
@@ -24944,11 +24945,11 @@ int Actor_GetCurrentCollisionGroup(__int64 obj)
     } locals;
     __int64 value;
     __int64 value2;
-    __int64 value3;
+    __int64 charController;
     __int64 ptr;
     int value4;
-    __int64 value5;
-    __int64 value6;
+    __int64 pCurrentProcess2;
+    __int64 charController2;
     int value7;
     __int64 ptr2;
     unsigned int result;
@@ -24959,9 +24960,9 @@ int Actor_GetCurrentCollisionGroup(__int64 obj)
     if (Actor_GetMount(obj, value) != 0) {
         value2 = *(__int64*)((char*)(__int64)locals.second + 0x300);
         if (value2 != 0) {
-            value3 = AIProcess_GetCharController(value2);
-            if (value3 != 0) {
-                ptr = bhkNPCollisionObject_GetCollisionFilterInfo(value3, (__int64)&value8);
+            charController = AIProcess_GetCharController(value2);
+            if (charController != 0) {
+                ptr = bhkNPCollisionObject_GetCollisionFilterInfo(charController, (__int64)&value8);
                 goto done;
             }
         }
@@ -24969,11 +24970,11 @@ int Actor_GetCurrentCollisionGroup(__int64 obj)
         ptr = (__int64)&value4;
         goto done;
     }
-    value5 = *(__int64*)((char*)obj + 0x300);
-    if (value5 != 0) {
-        value6 = AIProcess_GetCharController(value5);
-        if (value6 != 0) {
-            ptr = bhkNPCollisionObject_GetCollisionFilterInfo(value6, (__int64)&locals);
+    pCurrentProcess2 = *(__int64 *)&((fields::Actor *)obj)->pCurrentProcess;
+    if (pCurrentProcess2 != 0) {
+        charController2 = AIProcess_GetCharController(pCurrentProcess2);
+        if (charController2 != 0) {
+            ptr = bhkNPCollisionObject_GetCollisionFilterInfo(charController2, (__int64)&locals);
             goto done;
         }
     }
@@ -25004,10 +25005,10 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_DeleteCurrentProcess(char* arg0)
+void Actor_DeleteCurrentProcess(char* self)
 {
     Actor_PreDeleteCachedActorValues();
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value2 = *reinterpret_cast<char**>((self + 0x300));
     if (value2 != 0) {
         AIProcess_dtor(value2);
         uint32_t value4 = MemoryManager_Instance_uiinitFence;
@@ -25016,7 +25017,7 @@ void Actor_DeleteCurrentProcess(char* arg0)
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
     }
-    *reinterpret_cast<char**>((arg0 + 0x300)) = 0;
+    *reinterpret_cast<char**>((self + 0x300)) = 0;
 }
 }   // namespace ns_Actor_DeleteCurrentProcess
 
@@ -25491,11 +25492,11 @@ namespace ns_Actor_FadeIn {
 void AIProcess_FadeIn(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_FadeIn(char* arg0)
+void Actor_FadeIn(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
-        AIProcess_FadeIn(value1, arg0, 0);
+        AIProcess_FadeIn(value1, self, 0);
     }
 }
 }   // namespace ns_Actor_FadeIn
@@ -25505,11 +25506,11 @@ namespace ns_Actor_FadeOut {
 void AIProcess_FadeOut(char*, char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_FadeOut(char* arg0)
+void Actor_FadeOut(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
-        AIProcess_FadeOut(value1, arg0, 0, 0);
+        AIProcess_FadeOut(value1, self, 0, 0);
     }
 }
 }   // namespace ns_Actor_FadeOut
@@ -25553,11 +25554,11 @@ namespace ns_Actor_CalcArmorRating_BGSInventoryItem {
 extern "C" void ActorUtils_ArmorRatingVisitorBase_ctor(void* self, void* src, uint8_t flag);
 extern "C" void ActorUtils_ArmorRatingVisitorBase_operator_call(void* self, void* src, uint32_t value);
 
-extern "C" float Actor_CalcArmorRating_BGSInventoryItem(void* src, void* arg2, uint32_t value)
+extern "C" float Actor_CalcArmorRating_BGSInventoryItem(void* src, void* arItem, uint32_t value)
 {
     uint8_t buffer[0x20];
     ActorUtils_ArmorRatingVisitorBase_ctor(buffer, src, 1);
-    ActorUtils_ArmorRatingVisitorBase_operator_call(buffer, arg2, value);
+    ActorUtils_ArmorRatingVisitorBase_operator_call(buffer, arItem, value);
     return *reinterpret_cast<float*>(buffer + 0x10);
 }
 }   // namespace ns_Actor_CalcArmorRating_BGSInventoryItem
@@ -26772,13 +26773,13 @@ void TaskQueueInterface_QueueActorApplyCriticalStage(char*, char*);
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ApplyCriticalStage(char* arg0)
+void Actor_ApplyCriticalStage(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[140](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[140](self);
     if (result2 != 0) {
         char* value3 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueActorApplyCriticalStage(value3, arg0);
+        TaskQueueInterface_QueueActorApplyCriticalStage(value3, self);
     }
 }
 }   // namespace ns_Actor_ApplyCriticalStage
@@ -26915,9 +26916,9 @@ namespace ns_Actor_RemoveMiddleHighExtra {
 void ExtraDataList_SetBoneScaleMap(void*, uint32_t);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls ExtraDataList_SetBoneScaleMap).
-void Actor_RemoveMiddleHighExtra(void* p0)
+void Actor_RemoveMiddleHighExtra(void* self)
 {
-    ExtraDataList_SetBoneScaleMap(*reinterpret_cast<void**>(static_cast<char*>(p0) + 0x100), 0);
+    ExtraDataList_SetBoneScaleMap(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x100), 0);
 }
 }   // namespace ns_Actor_RemoveMiddleHighExtra
 
@@ -26959,23 +26960,23 @@ unsigned char Actor_IsCloseToGround(Object* apThis, float afArg1)
 {
 	Localm38 kLocalm38;
 	Local8 kLocal8;
-	unsigned __int64 v0 = apThis->u300;
-	if (v0)
+	unsigned __int64 u3002 = apThis->u300;
+	if (u3002)
 	{
-	unsigned __int64 r0 = AIProcess_GetCharController(v0);
+	unsigned __int64 charController = AIProcess_GetCharController(u3002);
 	Result1* v2;
-	v2 = (Result1*)r0;
-	if (r0)
+	v2 = (Result1*)charController;
+	if (charController)
 	{
 	kLocal8.u0 = 0x13;
-	Result1* r1 = ActorUtils_GetBodyPart3D_Actor(apThis, &kLocal8, 0, 0);
-	if (r1)
+	Result1* actor = ActorUtils_GetBodyPart3D_Actor(apThis, &kLocal8, 0, 0);
+	if (actor)
 	{
-	float v1 = r1->fa8;
-	bhkCharacterController_GetPosition_NiPoint3(r0, &kLocalm38);
-	return afArg1 >= (v1 - kLocalm38.f8);
+	float fa82 = actor->fa8;
+	bhkCharacterController_GetPosition_NiPoint3(charController, &kLocalm38);
+	return afArg1 >= (fa82 - kLocalm38.f8);
 	}
-	v2 = (Result1*)r1;
+	v2 = (Result1*)actor;
 	}
 	return 1;
 	}
@@ -28146,15 +28147,15 @@ void Actor_HideDismemberedLimb(__int64 obj, int value, __int64 value2, __int64 o
         __int64 item17;
     } locals;
     __int64 ptr;
-    __int64 value3;
+    __int64 bodyPartData;
     __int64 ptr2;
     __int64 value4;
-    __int64 value5;
-    __int64 value6;
+    __int64 sixth2;
+    __int64 ninth2;
     __int64 value7;
-    __int64 value8;
+    __int64 eighth2;
     if (obj2 == 0) {
-        if (flag == (unsigned char)obj2) goto done;
+        if (flag == (unsigned char)obj2) return;
     }
     if (value2 != 0) {
         locals.sixth = TESObjectREFR_Get3D();
@@ -28164,22 +28165,22 @@ void Actor_HideDismemberedLimb(__int64 obj, int value, __int64 value2, __int64 o
         }
         locals.eighth = ptr;
         if (ptr == 0) {
-            if (flag == (unsigned char)ptr) goto done;
+            if (flag == (unsigned char)ptr) return;
         }
-        value3 = Actor_GetBodyPartData(obj);
-        if (value3 != 0) {
-            ptr2 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(value3, (unsigned int)value);
+        bodyPartData = Actor_GetBodyPartData(obj);
+        if (bodyPartData != 0) {
+            ptr2 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(bodyPartData, (unsigned int)value);
             locals.seventh = ptr2;
             if (ptr2 != 0) {
                 locals.first = 0;
                 locals.second = (unsigned char)((unsigned char)((unsigned char)(unsigned int)*(unsigned char*)((char*)ptr2 + 0x114) >> 4) & 1);
                 value4 = ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x408))(obj);
-                value5 = locals.sixth;
-                value6 = (__int64)&locals.ninth;
+                sixth2 = locals.sixth;
+                ninth2 = (__int64)&locals.ninth;
                 value7 = value4;
-                value8 = (__int64)&locals.eighth;
+                eighth2 = (__int64)&locals.eighth;
                 locals.tenth = obj;
-                locals.ninth = value8;
+                locals.ninth = eighth2;
                 locals.eleventh = (__int64)&locals.seventh;
                 locals.twelfth = (__int64)&flag;
                 locals.item13 = (__int64)&locals.second;
@@ -28187,19 +28188,18 @@ void Actor_HideDismemberedLimb(__int64 obj, int value, __int64 value2, __int64 o
                 locals.item15 = (__int64)&locals.sixth;
                 locals.item16 = (__int64)&obj2;
                 locals.item17 = (__int64)&locals;
-                NiNode_ForEachChild_lambda_b643950f(value5, value6);
+                NiNode_ForEachChild_lambda_b643950f(sixth2, ninth2);
                 if (value7 != 0) {
                     if (value == 1) {
                         BGSBodyPart_HideShowMeatcap(value7, (unsigned int)*(unsigned char*)((char*)(__int64)locals.seventh + 0x120), 101, 1, 0);
                     }
                 }
                 if (locals.first != 0) {
-                    AIProcess_RefreshClothExtraDataCache(*(__int64*)((char*)obj + 0x300), obj);
+                    AIProcess_RefreshClothExtraDataCache(*(__int64 *)&((fields::Actor *)obj)->pCurrentProcess, obj);
                 }
             }
         }
     }
-    done:
     return;
 }
 }   // namespace ns_Actor_HideDismemberedLimb
@@ -28440,24 +28440,24 @@ struct Flag {
     uint8_t v;
 };
 
-void Actor_ClearDismemberedLimbs(__int64 a0)
+void Actor_ClearDismemberedLimbs(__int64 self)
 {
-    __int64 v1012 = TESObjectREFR_Get3D();
+    __int64 get3D = TESObjectREFR_Get3D();
     void* v1021 = BGSBodyPartData_pPlayerBodyPartData;
     void* v1024 = 0;
     if (v1021 != 0) {
-        v1024 = ((void*)a0 == TESObjectREFR_pPlayerRefr) ? v1021 : 0;
+        v1024 = ((void*)self == TESObjectREFR_pPlayerRefr) ? v1021 : 0;
     }
-    __int64 v1031 = ((vc0*)a0)->s145();
+    __int64 v1031 = ((vc0*)self)->s145();
     if (v1024 == 0) {
         if (v1031 == 0 || (v1024 = (void*)TESRace_GetBodyPartData(v1031)) == 0) {
             v1024 = BGSBodyPartData_pDefaultBodyPartData;
         }
     }
-    if (v1012 != 0 && *(__int64*)((char*)a0 + 0x300) != 0 && v1024 != 0) {
-        __int64 v1061 = BSUtilities_GetObjectByName(v1012, (__int64)FixedStrings_strLimbNodeName, 1, true);
-        if (v1061 != 0) {
-            __int64 v1076 = ((vc1*)v1061)->s4();
+    if (get3D != 0 && *(__int64 *)&((fields::Actor *)self)->pCurrentProcess != 0 && v1024 != 0) {
+        __int64 objectByName = BSUtilities_GetObjectByName(get3D, (__int64)FixedStrings_strLimbNodeName, 1, true);
+        if (objectByName != 0) {
+            __int64 v1076 = ((vc1*)objectByName)->s4();
             if (v1076 != 0) {
                 unsigned short count = *(unsigned short*)((char*)v1076 + 0x132);
                 for (unsigned int i = 0; i < count; ++i) {
@@ -28468,14 +28468,14 @@ void Actor_ClearDismemberedLimbs(__int64 a0)
                         BSVisit_TraverseScenegraphGeometries_lambda_770c739d(elem, &flag);
                     }
                 }
-                __int64 v1129 = ((vc0*)a0)->s129();
+                __int64 v1129 = ((vc0*)self)->s129();
                 if (v1129 != 0) {
                     ((vc3*)v1076)->s58(v1129, 1);
                     BipedAnim_AttachToSkeleton(v1076, v1129, 0, 0);
                 }
-                __int64 v1178 = ExtraDataList_GetDismembermentExtra(*(__int64*)((char*)a0 + 0x100));
-                if (v1178 != 0) {
-                    *(unsigned short*)((char*)v1178 + 0x1a) = 0;
+                __int64 spExtraList_pPtr2 = ExtraDataList_GetDismembermentExtra(*(__int64 *)&((fields::Actor *)self)->spExtraList_pPtr);
+                if (spExtraList_pPtr2 != 0) {
+                    *(unsigned short*)((char*)spExtraList_pPtr2 + 0x1a) = 0;
                 }
             }
         }
@@ -29434,11 +29434,11 @@ static __forceinline bool IsNotReady(__int64 state)
     return (unsigned int)(state) != (int)4;
 }
 
-__int64 Actor_GetFactionFightReaction(__int64 a0, __int64 a1)
+__int64 Actor_GetFactionFightReaction(__int64 self, __int64 apActor)
 {
     __int64 result;
-    __int64 actorCopy = a1;
-    __int64 selfCopy = a0;
+    __int64 actorCopy = apActor;
+    __int64 selfCopy = self;
     unsigned int flag;
     __int64 process;
     __int64 selfProcess;
@@ -29449,19 +29449,19 @@ __int64 Actor_GetFactionFightReaction(__int64 a0, __int64 a1)
     __int64 selfLocal;
     int zero;
     {
-        if (a1 != 0)
+        if (apActor != 0)
         {
-            process = *(__int64*)((uint8_t*)a1 + 0x300);
+            process = *(__int64 *)&((fields::Actor *)apActor)->pCurrentProcess;
             if (process != 0)
             {
                 ProcessInfo* __restrict info = (ProcessInfo*)process;
                 flag = (unsigned int)(info->flagDF);
                 if (flag == 0)
                 {
-                    selfProcess = *(__int64*)((uint8_t*)a0 + 0x300);
+                    selfProcess = *(__int64 *)&((fields::Actor *)self)->pCurrentProcess;
                     if (selfProcess != 0)
                     {
-                        knowledge = AIProcess_CreateActorKnowledge(selfProcess, a0, a1);
+                        knowledge = AIProcess_CreateActorKnowledge(selfProcess, self, apActor);
                         knowledgeResult = knowledge;
                         if (knowledge != 0)
                         {
@@ -30225,23 +30225,23 @@ uint64_t ExtraDataList_GetFactionChangesExtra(uint64_t);
 uint64_t ExtraFactionChanges_GetFactionRank(uint64_t, uint64_t, uint64_t);
 uint64_t TESActorBaseData_GetFactionRank(uint64_t, uint64_t, uint64_t);
 
-int Actor_GetFactionRank(int64_t argument1,uint64_t argument2,uint8_t argument3)
+int Actor_GetFactionRank(int64_t self,uint64_t apFaction,uint8_t abPC)
 
 {
-  char value1;
-  int64_t value2;
+  char factionRank;
+  int64_t spExtraList_pPtr2;
   int aiStackX_8 [2];
 
   aiStackX_8[0] = -1;
-  value2 = ExtraDataList_GetFactionChangesExtra((uint64_t)(*(uint64_t *)(argument1 + 0x100)));
-  if (value2 != 0) {
-    value1 = (char)(ExtraFactionChanges_GetFactionRank((uint64_t)(value2),(uint64_t)(argument2),(uint64_t)(aiStackX_8)));
-    if (value1 != '\0') {
+  spExtraList_pPtr2 = ExtraDataList_GetFactionChangesExtra((uint64_t)(*(uint64_t *)&((fields::Actor *)self)->spExtraList_pPtr));
+  if (spExtraList_pPtr2 != 0) {
+    factionRank = (char)(ExtraFactionChanges_GetFactionRank((uint64_t)(spExtraList_pPtr2),(uint64_t)(apFaction),(uint64_t)(aiStackX_8)));
+    if (factionRank != '\0') {
       return aiStackX_8[0];
     }
   }
-  value1 = (char)(TESActorBaseData_GetFactionRank((uint64_t)(*(int64_t *)(argument1 + 0xe0) + 0x68),(uint64_t)(argument2),(uint64_t)(argument3)));
-  return (int)value1;
+  factionRank = (char)(TESActorBaseData_GetFactionRank((uint64_t)(*(int64_t *)&((fields::Actor *)self)->data_pObjectReference + 0x68),(uint64_t)(apFaction),(uint64_t)(abPC)));
+  return (int)factionRank;
 }
 }   // namespace ns_Actor_GetFactionRank
 
@@ -30250,16 +30250,16 @@ namespace ns_Actor_ModFactionRank {
 extern uint32_t Actor_GetFactionRank(uint64_t, uint64_t, uint64_t);
 extern void Actor_SetFactionRank(uint64_t, uint64_t, uint32_t);
 
-void Actor_ModFactionRank(uint64_t argument1,int64_t argument2,char argument3,uint8_t argument4)
+void Actor_ModFactionRank(uint64_t self,int64_t apFaction,char acModify,uint8_t abPC)
 {
   int value1;
 
-  if ((argument2 != 0) && (value1 = Actor_GetFactionRank((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument4)), -1 < value1)) {
-    value1 = value1 + argument3;
+  if ((apFaction != 0) && (value1 = Actor_GetFactionRank((uint64_t)(self), (uint64_t)(apFaction), (uint64_t)(abPC)), -1 < value1)) {
+    value1 = value1 + acModify;
     if (value1 < 0) {
       value1 = 0;
     }
-    Actor_SetFactionRank((uint64_t)(argument1), (uint64_t)(argument2), (uint32_t)(value1));
+    Actor_SetFactionRank((uint64_t)(self), (uint64_t)(apFaction), (uint32_t)(value1));
   }
   return;
 }
@@ -30356,8 +30356,8 @@ Result0* TESObjectREFR_GetOriginalObjectReference();
 
 unsigned char Actor_IsUnique()
 {
-	Result0* r0 = TESObjectREFR_GetOriginalObjectReference();
-	Result0* v0 = r0;
+	Result0* originalObjectReference = TESObjectREFR_GetOriginalObjectReference();
+	Result0* v0 = originalObjectReference;
 	if (v0)
 	{
 	unsigned int v1 = v0->u70 >> 5;
@@ -31600,16 +31600,16 @@ struct Target {
     void Actor_RemoveTemporaryPerk(void* arg2);
 };
 
-void Target::Actor_RemoveTemporaryPerk(void* arg2) {
+void Target::Actor_RemoveTemporaryPerk(void* self) {
     AutoWriteLock guard(&lock);
     Sub420* s = sub420;
     if (s) {
-        Perks_RemoveTemporaryPerk(s, this, arg2);
+        Perks_RemoveTemporaryPerk(s, this, self);
         uint32_t id = GetId();
         Msg msg;
         msg.type = 1;
         msg.id = id;
-        msg.arg2 = arg2;
+        msg.arg2 = self;
         msg.flag = 0;
         BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(unk1c8, &msg);
         Sub420* s2 = sub420;
@@ -31626,11 +31626,11 @@ void Target::Actor_RemoveTemporaryPerk(void* arg2) {
 namespace ns_Actor_GetPerkRank {
 uint64_t AIProcess_GetPerkRank(uint64_t, uint64_t, uint64_t);
 
-uint64_t Actor_GetPerkRank(uint64_t arg1, uint64_t arg2)
+uint64_t Actor_GetPerkRank(uint64_t self, uint64_t apPerk)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x300);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x300);
     if (!(value1 == 0)) {
-        const uint64_t callResult1 = AIProcess_GetPerkRank(value1, arg1, arg2);
+        const uint64_t callResult1 = AIProcess_GetPerkRank(value1, self, apPerk);
         return static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(callResult1)));
     }
     return value1;

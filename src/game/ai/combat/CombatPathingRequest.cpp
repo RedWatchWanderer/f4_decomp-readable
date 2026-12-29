@@ -43,6 +43,10 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "shared/IBSTCreator.h"
+#include "fields/CombatPathingRequest.h"
+#include "fields/CombatPathingRequestAdapter.h"
+#include "fields/CombatPathingRequestMultiGoal.h"
+#include "fields/BGSSaveGameBuffer.h"
 
 // @f4 0x1411ed3e0
 namespace ns_CombatPathingRequest_lambda_3917b636_operator_call {
@@ -110,10 +114,10 @@ struct CombatPathingSearchArea {
 };
 
 // Builds the path from the search area.  src: reasoned name
-void CombatPathingSearchArea_LoadGame(CombatPathingSearchArea* self, void* a2)
+void CombatPathingSearchArea_LoadGame(CombatPathingSearchArea* self, void* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(self);
-    return CombatMathUtilities_Load_ShapeCollection(a2, self ? (char*)self + 0x10 : (char*)0);
+    return CombatMathUtilities_Load_ShapeCollection(apLoadGameBuffer, self ? (char*)self + 0x10 : (char*)0);
 }
 }   // namespace ns_CombatPathingSearchArea_LoadGame
 
@@ -580,27 +584,27 @@ uint8_t* BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper
 uint8_t* CombatPathingSearchArea_Clone(uint8_t*);
 void BSPathingRequest_CopyTo(uint8_t*, uint8_t*);
 
-void CombatPathingRequest_CopyTo(uint8_t* self, uint8_t* a1)
+void CombatPathingRequest_CopyTo(uint8_t* self, uint8_t* apRequest)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint64_t t0;
-    uint8_t* r1;
+    uint8_t* clone;
     uint64_t t2;
-    int32_t r3;
-    BSPathingRequest_CopyTo(self, a1);
-    *(uint32_t*)(a1 + 0x140) = *(uint32_t*)(self + 0x140);
-    *(uint32_t*)(a1 + 0x144) = *(uint32_t*)(self + 0x144);
-    *(uint32_t*)(a1 + 0x14c) = *(uint32_t*)(self + 0x14c);
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((a1 + 0x160), (self + 0x160));
-    t0 = *(uint64_t*)(self + 0x158);
+    int32_t interlockedDecrement;
+    BSPathingRequest_CopyTo(self, apRequest);
+    *(uint32_t*)(apRequest + 0x140) = ((fields::CombatPathingRequest *)self)->hActor_iBits;
+    *(uint32_t*)(apRequest + 0x144) = *(uint32_t *)&((fields::CombatPathingRequest *)self)->Flags_Flags;
+    *(uint32_t*)(apRequest + 0x14c) = *(uint32_t *)&((fields::CombatPathingRequest *)self)->fSearchRadius;
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((apRequest + 0x160), (self + 0x160));
+    t0 = *(uint64_t *)&((fields::CombatPathingRequest *)self)->spSearchArea_m_pObject;
     if ((t0 != (uint64_t)0)) {
-        r1 = CombatPathingSearchArea_Clone((uint8_t*)t0);
-        v0 = r1;
+        clone = CombatPathingSearchArea_Clone((uint8_t*)t0);
+        v0 = clone;
     } else {
         v0 = 0;
     }
-    t2 = *(uint64_t*)(a1 + 0x158);
+    t2 = *(uint64_t*)(apRequest + 0x158);
     if ((t2 != (uint64_t)v0)) {
         if (((uint64_t)v0 != (uint64_t)0)) {
             _InterlockedIncrement((long*)(v0 + 0x8));
@@ -608,10 +612,10 @@ void CombatPathingRequest_CopyTo(uint8_t* self, uint8_t* a1)
         } else {
             v1 = 0;
         }
-        *(uint64_t*)(a1 + 0x158) = (uint64_t)v1;
+        *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
         if ((t2 != (uint64_t)0)) {
-            r3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((r3 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
             }
         }
@@ -993,8 +997,8 @@ void CombatPathingRequest_Write(Object* apThis, Arg1* apArg1)
 {
 	unsigned int r0 = apArg1->V16();
 	unsigned int v0 = (unsigned int)r0;
-	unsigned int r1 = PathingStreamSaveGame_GetClassType();
-	if (v0 == (unsigned int)r1)
+	unsigned int classType = PathingStreamSaveGame_GetClassType();
+	if (v0 == (unsigned int)classType)
 	{
 	apThis->V16(apArg1->u8);
 	return;
@@ -1064,8 +1068,8 @@ void CombatPathingRequest_Read(Object* apThis, Arg1* apArg1)
 {
 	unsigned int r0 = apArg1->V17();
 	unsigned int v0 = (unsigned int)r0;
-	unsigned int r1 = PathingStreamLoadGame_GetClassType();
-	if (v0 == (unsigned int)r1)
+	unsigned int classType = PathingStreamLoadGame_GetClassType();
+	if (v0 == (unsigned int)classType)
 	{
 	apThis->V17(apArg1->u8);
 	return;
@@ -1279,31 +1283,31 @@ uint8_t* BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper
 uint8_t* CombatPathingSearchArea_Clone(uint8_t*);
 void BSPathingRequest_CopyTo(uint8_t*, uint8_t*);
 
-void CombatPathingRequestAdapter_CopyTo(uint8_t* self, uint8_t* a1)
+void CombatPathingRequestAdapter_CopyTo(uint8_t* self, uint8_t* apRequest)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint64_t v2;
     uint64_t t0;
-    uint8_t* r1;
+    uint8_t* clone;
     uint64_t t2;
-    int32_t r3;
+    int32_t interlockedDecrement;
     uint64_t t4;
     uint64_t t5;
-    int32_t r6;
-    BSPathingRequest_CopyTo(self, a1);
-    *(uint32_t*)(a1 + 0x140) = *(uint32_t*)(self + 0x140);
-    *(uint32_t*)(a1 + 0x144) = *(uint32_t*)(self + 0x144);
-    *(uint32_t*)(a1 + 0x14c) = *(uint32_t*)(self + 0x14c);
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((a1 + 0x160), (self + 0x160));
-    t0 = *(uint64_t*)(self + 0x158);
+    int32_t interlockedDecrement2;
+    BSPathingRequest_CopyTo(self, apRequest);
+    *(uint32_t*)(apRequest + 0x140) = ((fields::CombatPathingRequestAdapter *)self)->hActor_iBits;
+    *(uint32_t*)(apRequest + 0x144) = *(uint32_t *)&((fields::CombatPathingRequestAdapter *)self)->Flags_Flags;
+    *(uint32_t*)(apRequest + 0x14c) = *(uint32_t *)&((fields::CombatPathingRequestAdapter *)self)->fSearchRadius;
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((apRequest + 0x160), (self + 0x160));
+    t0 = *(uint64_t *)&((fields::CombatPathingRequestAdapter *)self)->spSearchArea_m_pObject;
     if ((t0 != (uint64_t)0)) {
-        r1 = CombatPathingSearchArea_Clone((uint8_t*)t0);
-        v0 = r1;
+        clone = CombatPathingSearchArea_Clone((uint8_t*)t0);
+        v0 = clone;
     } else {
         v0 = 0;
     }
-    t2 = *(uint64_t*)(a1 + 0x158);
+    t2 = *(uint64_t*)(apRequest + 0x158);
     if ((t2 != (uint64_t)v0)) {
         if (((uint64_t)v0 != (uint64_t)0)) {
             _InterlockedIncrement((long*)(v0 + 0x8));
@@ -1311,16 +1315,16 @@ void CombatPathingRequestAdapter_CopyTo(uint8_t* self, uint8_t* a1)
         } else {
             v1 = 0;
         }
-        *(uint64_t*)(a1 + 0x158) = (uint64_t)v1;
+        *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
         if ((t2 != (uint64_t)0)) {
-            r3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((r3 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
             }
         }
     }
-    t4 = *(uint64_t*)(self + 0x168);
-    t5 = *(uint64_t*)(a1 + 0x168);
+    t4 = *(uint64_t *)&((fields::CombatPathingRequestAdapter *)self)->spRequest_pPtr;
+    t5 = *(uint64_t*)(apRequest + 0x168);
     if ((t4 != t5)) {
         if ((t4 != (uint64_t)0)) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
@@ -1328,10 +1332,10 @@ void CombatPathingRequestAdapter_CopyTo(uint8_t* self, uint8_t* a1)
         } else {
             v2 = (uint64_t)0;
         }
-        *(uint64_t*)(a1 + 0x168) = v2;
+        *(uint64_t*)(apRequest + 0x168) = v2;
         if ((t5 != (uint64_t)0)) {
-            r6 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8));
-            if ((r6 == 0)) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8));
+            if ((interlockedDecrement2 == 0)) {
                 ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
             }
         }
@@ -1418,14 +1422,14 @@ void CombatPathingRequest_LoadGame();
 void PathingStreamLoadGame_ctor(uint64_t, uint64_t);
 void PathingStreamLoadGame_dtor(uint64_t);
 
-void CombatPathingRequestAdapter_LoadGame(int64_t argument1,uint64_t argument2)
+void CombatPathingRequestAdapter_LoadGame(int64_t self,uint64_t apLoadGameBuffer)
 
 {
   int64_t alStack_18 [2];
 
   CombatPathingRequest_LoadGame();
-  PathingStreamLoadGame_ctor((uint64_t)(alStack_18),(uint64_t)(argument2));
-  (*reinterpret_cast<const StoredCallback1*>((alStack_18[0] + 0x68)))((uint64_t)(alStack_18), (uint64_t)(argument1 + 0x168));
+  PathingStreamLoadGame_ctor((uint64_t)(alStack_18),(uint64_t)(apLoadGameBuffer));
+  (*reinterpret_cast<const StoredCallback1*>((alStack_18[0] + 0x68)))((uint64_t)(alStack_18), (uint64_t)(self + 0x168));
   PathingStreamLoadGame_dtor((uint64_t)(alStack_18));
   return;
 }
@@ -1521,15 +1525,15 @@ uint8_t * CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiG
 uint8_t * CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal(uint8_t *, uint8_t *);
 inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
 
-uint8_t * CombatPathingRequestMultiGoal_CreateBuilder(uint8_t *self, uint8_t *a1)
+uint8_t * CombatPathingRequestMultiGoal_CreateBuilder(uint8_t *self, uint8_t *arspSolution)
 {
     uint8_t *v1;
 
-    if (((!bit_1(*(uint32_t *)(self + 0x144))) || (((uint8_t)self[0x144] & 1) == 0)) && ((!bit_1(*(uint32_t *)(self + 0x144)) || (((uint8_t)self[0x144] & 1) != 0)))) {
-        v1 = CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal (self,a1);
+    if (((!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags)) || (((uint8_t)self[0x144] & 1) == 0)) && ((!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags) || (((uint8_t)self[0x144] & 1) != 0)))) {
+        v1 = CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal (self,arspSolution);
         return v1;
     }
-    v1 = CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal (self,a1);
+    v1 = CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal (self,arspSolution);
     return v1;
 }
 }   // namespace ns_CombatPathingRequestMultiGoal_CreateBuilder
@@ -1543,27 +1547,27 @@ uint8_t* BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper
 uint8_t* CombatPathingSearchArea_Clone(uint8_t*);
 void BSPathingRequest_CopyTo(uint8_t*, uint8_t*);
 
-void CombatPathingRequestMultiGoal_CopyTo(uint8_t* self, uint8_t* a1)
+void CombatPathingRequestMultiGoal_CopyTo(uint8_t* self, uint8_t* apRequest)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint64_t t0;
-    uint8_t* r1;
+    uint8_t* clone;
     uint64_t t2;
-    int32_t r3;
-    BSPathingRequest_CopyTo(self, a1);
-    *(uint32_t*)(a1 + 0x140) = *(uint32_t*)(self + 0x140);
-    *(uint32_t*)(a1 + 0x144) = *(uint32_t*)(self + 0x144);
-    *(uint32_t*)(a1 + 0x14c) = *(uint32_t*)(self + 0x14c);
-    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((a1 + 0x160), (self + 0x160));
-    t0 = *(uint64_t*)(self + 0x158);
+    int32_t interlockedDecrement;
+    BSPathingRequest_CopyTo(self, apRequest);
+    *(uint32_t*)(apRequest + 0x140) = ((fields::CombatPathingRequestMultiGoal *)self)->hActor_iBits;
+    *(uint32_t*)(apRequest + 0x144) = *(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags;
+    *(uint32_t*)(apRequest + 0x14c) = *(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->fSearchRadius;
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((apRequest + 0x160), (self + 0x160));
+    t0 = *(uint64_t *)&((fields::CombatPathingRequestMultiGoal *)self)->spSearchArea_m_pObject;
     if ((t0 != (uint64_t)0)) {
-        r1 = CombatPathingSearchArea_Clone((uint8_t*)t0);
-        v0 = r1;
+        clone = CombatPathingSearchArea_Clone((uint8_t*)t0);
+        v0 = clone;
     } else {
         v0 = 0;
     }
-    t2 = *(uint64_t*)(a1 + 0x158);
+    t2 = *(uint64_t*)(apRequest + 0x158);
     if ((t2 != (uint64_t)v0)) {
         if (((uint64_t)v0 != (uint64_t)0)) {
             _InterlockedIncrement((long*)(v0 + 0x8));
@@ -1571,15 +1575,15 @@ void CombatPathingRequestMultiGoal_CopyTo(uint8_t* self, uint8_t* a1)
         } else {
             v1 = 0;
         }
-        *(uint64_t*)(a1 + 0x158) = (uint64_t)v1;
+        *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
         if ((t2 != (uint64_t)0)) {
-            r3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((r3 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
             }
         }
     }
-    BSTArray_CopyTo_CombatPathingLocationWeightedGoal((self + 0x168), (a1 + 0x168));
+    BSTArray_CopyTo_CombatPathingLocationWeightedGoal((self + 0x168), (apRequest + 0x168));
 }
 }   // namespace ns_CombatPathingRequestMultiGoal_CopyTo
 
@@ -1640,7 +1644,7 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     __int64 ptr = obj + 360;
     __int64 index = 0;
     if (ptr != 0) {
-        value = *(int*)((char*)obj + 0x178);
+        value = *(int *)&((fields::CombatPathingRequestMultiGoal *)obj)->GoalArray_iSize;
     } else {
         value = (unsigned int)index;
     }
@@ -1652,36 +1656,36 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
             value3 = (__int64)&locals;
             ptr2 = value2 + index;
             BSPathingLocation_Write(ptr2, value3);
-            value4 = *(int*)((char*)obj2 + 0x14);
+            value4 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
             f = *(float*)((char*)ptr2 + 0x30);
             value5 = value4 + 4;
-            if (value5 > (unsigned int)*(int*)((char*)obj2 + 0x10)) {
+            if (value5 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
                 BGSSaveGameBuffer_ExpandBuffer(obj2, value5);
             }
-            *(float*)((char*)(__int64)(unsigned int)*(int*)((char*)obj2 + 0x14) + *(__int64*)((char*)obj2 + 8)) = f;
-            *(int*)((char*)obj2 + 0x14) = value5;
+            *(float*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer) = f;
+            *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value5;
             value6 = value5 + 4;
             f2 = *(float*)((char*)ptr2 + 0x38);
-            if (value6 > (unsigned int)*(int*)((char*)obj2 + 0x10)) {
+            if (value6 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
                 BGSSaveGameBuffer_ExpandBuffer(obj2, value6);
             }
-            ptr3 = (unsigned int)*(int*)((char*)obj2 + 0x14);
-            value7 = *(__int64*)((char*)obj2 + 8);
+            ptr3 = (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
+            value7 = *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer;
             index += 64;
             *(float*)((char*)ptr3 + value7) = f2;
-            *(int*)((char*)obj2 + 0x14) = value6;
+            *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value6;
             --count;
         } while (count != 0);
     }
-    unsigned int value8 = *(int*)((char*)obj2 + 0x14);
-    unsigned int value9 = *(int*)((char*)obj + 0x198);
+    unsigned int value8 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
+    unsigned int value9 = *(int *)&((fields::CombatPathingRequestMultiGoal *)obj)->uiChosenGoal;
     unsigned int value10 = value8 + 4;
-    if (value10 > (unsigned int)*(int*)((char*)obj2 + 0x10)) {
+    if (value10 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(obj2, value10);
     }
-    *(int*)((char*)(__int64)(unsigned int)*(int*)((char*)obj2 + 0x14) + *(__int64*)((char*)obj2 + 8)) = value9;
+    *(int*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer) = value9;
     __int64 value11 = (__int64)&locals;
-    *(int*)((char*)obj2 + 0x14) = value10;
+    *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value10;
     PathingStreamSaveGame_dtor(value11);
 }
 }   // namespace ns_CombatPathingRequestMultiGoal_SaveGame
@@ -6496,12 +6500,12 @@ public:
 
 void* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard(void* arg0, void* arg1);
 
-void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CombatPathingRequestStandard_CreateBuilder(void* arg1)
+void* CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CombatPathingRequestStandard_CreateBuilder(void* self)
 {
     unsigned char bit = (this->flags >> 1) & 1;
     if (bit)
-        return CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard(this, arg1);
-    return CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard(this, arg1);
+        return CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard(this, self);
+    return CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard(this, self);
 }
 }   // namespace ns_CombatPathingRequestStandard_CreateBuilder
 

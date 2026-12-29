@@ -11,6 +11,7 @@
 #include "Actor.h"
 #include "TESForm.h"
 #include "BaseFormComponent.h"
+#include "fields/SpellItem.h"
 
 // @f4 0x14007d200
 namespace ns_SpellItem_lambda_3763db3e_ctor {
@@ -183,13 +184,13 @@ struct S {
 
 void* SpellItem_InitializeData(S* self)
 {
-    *(uint32_t*)((char*)self + 0x108) = 0xffffffff;
-    *(uint32_t*)((char*)self + 0x118) = 3;
+    *(uint32_t *)&((fields::SpellItem *)self)->data_iCostOverride = 0xffffffff;
+    *(uint32_t *)&((fields::SpellItem *)self)->data_eCastingType = 3;
     *(uint64_t*)((char*)self + 0x11c) = 5;
     *(uint64_t*)((char*)self + 0x10c) = 0;
-    *(uint32_t*)((char*)self + 0x114) = 0;
-    *(uint32_t*)((char*)self + 0x124) = 0;
-    *(uint64_t*)((char*)self + 0x128) = 0;
+    *(uint32_t *)&((fields::SpellItem *)self)->data_fChargeTime = 0;
+    *(uint32_t *)&((fields::SpellItem *)self)->data_fRange = 0;
+    *(uint64_t *)&((fields::SpellItem *)self)->data_pCastingPerk = 0;
     MagicItem_InitializeData(self);
     void** vt = self->comp_vtbl;
     return ((void* (*)(void*, void*))vt[8])((char*)self + 0xd0, SpellEquipSlot_pForm);

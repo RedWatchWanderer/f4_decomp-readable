@@ -13,6 +13,7 @@
 #include "shared/StreamBuffer.h"
 #include "shared/SmartPtr.h"
 #include "shared/QueueEntry.h"
+#include "fields/BSInputEnableManager.h"
 
 // @f4 0x141b20510
 namespace ns_BSInputEnableManager_ctor {
@@ -436,10 +437,10 @@ bool BSInputEnableManager_UserEventEnabled(FlagOwner* owner, uint32_t flags)
     BSSpinLock* lock = &owner->lock;
     BSSpinLock_Lock(lock, 0);
 
-    bool result = (*(uint32_t*)((uint8_t*)owner + 0x120) & flags) != 0;
+    bool result = (((fields::BSInputEnableManager *)owner)->uiForceEnableInputUserEventsFlags & flags) != 0;
     if (!result)
     {
-        uint32_t mask = *(uint32_t*)((uint8_t*)owner + 0x118);
+        uint32_t mask = ((fields::BSInputEnableManager *)owner)->uiCachedInputUserEventsFlags;
         result = (mask & flags) == flags;
     }
 
@@ -914,12 +915,12 @@ extern "C" __declspec(thread) int etMemContextS;
 
 extern "C" void BSInputEnableManager_NotifyLayerChanged_lambda_b89fe127(void* a1, void** args, int argCount);
 
-void BSInputEnableManager_EnableOtherEvent(void* a1, int a2, int a3, bool a4, int a5)
+void BSInputEnableManager_EnableOtherEvent(void* self, int auiLayer, int auiOtherEventFlags, bool abEnable, int aeSenderID)
 {
     int saved = etMemContextS;
     etMemContextS = 0x56;
-    void* args[4] = { &a2, a1, &a3, &a4 };
-    BSInputEnableManager_NotifyLayerChanged_lambda_b89fe127(a1, args, a5);
+    void* args[4] = { &auiLayer, self, &auiOtherEventFlags, &abEnable };
+    BSInputEnableManager_NotifyLayerChanged_lambda_b89fe127(self, args, aeSenderID);
     etMemContextS = saved;
 }
 }   // namespace ns_BSInputEnableManager_EnableOtherEvent
@@ -1297,18 +1298,18 @@ public:
     virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
 };
 
-uint8_t BSInputEnableManager_EnableLayer_Load(uint64_t arg1, uint64_t arg2)
+uint8_t BSInputEnableManager_EnableLayer_Load(uint64_t self, uint64_t akLoadBuffer)
 {
     uint32_t outputValue1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_20*>(arg2)->Invoke(4, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_20*>(akLoadBuffer)->Invoke(4, reinterpret_cast<uintptr_t>(&outputValue1));
     if (!(static_cast<uint32_t>(callResult1) != 0)) {
         const uint32_t value3 = outputValue1;
-        *reinterpret_cast<uint32_t*>(arg1) = value3;
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3d*>(arg2)->Invoke(4, reinterpret_cast<uintptr_t>(&outputValue1));
+        *reinterpret_cast<uint32_t*>(self) = value3;
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(akLoadBuffer);
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3d*>(akLoadBuffer)->Invoke(4, reinterpret_cast<uintptr_t>(&outputValue1));
         if (!(static_cast<uint32_t>(callResult2) != 0)) {
             const uint32_t value7 = outputValue1;
-            *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value7;
+            *reinterpret_cast<uint32_t*>(self + 0x4) = value7;
             return 1;
         }
         return 0;
@@ -1387,16 +1388,16 @@ struct Holder { Ref* m_p0; };
 struct Self { Holder* m_p0; };
 extern "C" void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(Ref* aOld, Holder* aHolder);
 
-bool BSInputEnableManager_lambda_0f518b3e_operator_call(Self* self, Ref** a2)
+bool BSInputEnableManager_lambda_0f518b3e_operator_call(Self* self, Ref** akCurLayer)
 {
-    Ref* n = *a2;
+    Ref* n = *akCurLayer;
     if ((unsigned long)n->m_refCount <= 1)
     {
         Holder* h = self->m_p0;
         Ref* old = h->m_p0;
         if (n != old)
         {
-            Ref* p = *a2;
+            Ref* p = *akCurLayer;
             if (p != NULL)
                 _InterlockedIncrement(&p->m_refCount);
             h->m_p0 = p;
@@ -2447,12 +2448,12 @@ struct Cls {
     uint32_t unk14;
 };
 
-extern "C" Cls* BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint(Cls* self, uint32_t value, const void* other, uint32_t arg4, uint32_t arg5)
+extern "C" Cls* BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint(Cls* self, uint32_t value, const void* other, uint32_t auiUserEventDisables, uint32_t auiOtherEventDisables)
 {
     self->unk00 = value;
     BSFixedString_ctor_2(&self->unk08, other);
-    self->unk10 = arg4;
-    self->unk14 = arg5;
+    self->unk10 = auiUserEventDisables;
+    self->unk14 = auiOtherEventDisables;
     return self;
 }
 }   // namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor_uint

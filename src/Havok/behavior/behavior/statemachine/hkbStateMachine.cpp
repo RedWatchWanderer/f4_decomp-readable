@@ -29,6 +29,8 @@
 #include "hkbContext.h"
 #include "shared/hkbProjectData.h"
 #include "shared/hkbVariableBounds.h"
+#include "fields/hkbStateMachine.h"
+#include "fields/hkbBehaviorGraph.h"
 
 // @f4 0x141898ab0
 namespace ns_hkbStateMachine_collectBindables {
@@ -1436,11 +1438,11 @@ struct Container {
     int32_t listenerCount;
 };
 
-void hkbStateMachine_StateInfo_onUpdate(Container* container, void* arg2, float value, void* arg4)
+void hkbStateMachine_StateInfo_onUpdate(Container* container, void* context, float value, void* sm)
 {
     for (int32_t i = 0; i < container->listenerCount; ++i) {
         ListenerBase* listener = container->listeners[i];
-        listener->unk28(arg2, value, arg4);
+        listener->unk28(context, value, sm);
     }
 }
 }   // namespace ns_hkbStateMachine_StateInfo_onUpdate
@@ -5206,10 +5208,10 @@ namespace ns_hkbStateMachine_getCurrentActiveChild {
 
 uint8_t* hkbStateMachine_getCurrentActiveChild(uint8_t* self)
 {
-    if (((int32_t)*(uint32_t*)(self + 0xf8) > 0)) {
-        return (uint8_t*)*(uint64_t*)(((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xf0) + ((uint64_t)(int64_t)(int32_t)(*(uint32_t*)(self + 0xf8) - 1) + ((uint64_t)(int64_t)(int32_t)(*(uint32_t*)(self + 0xf8) - 1) * (uint64_t)4)) * 8));
+    if (((int32_t)*(uint32_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_size > 0)) {
+        return (uint8_t*)*(uint64_t*)(((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_data + ((uint64_t)(int64_t)(int32_t)(*(uint32_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_size - 1) + ((uint64_t)(int64_t)(int32_t)(*(uint32_t *)&((fields::hkbStateMachine *)self)->m_activeTransitions_m_size - 1) * (uint64_t)4)) * 8));
     } else {
-        return (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xd0) + ((uint64_t)(uint32_t)*(uint16_t*)(self + 0x144) >> (uint8_t)0x1) * 8)) + 0x58);
+        return (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::hkbStateMachine *)self)->m_states_m_data + ((uint64_t)(uint32_t)((fields::hkbStateMachine *)self)->m_sCurrentStateIndexAndEntered >> (uint8_t)0x1) * 8)) + 0x58);
     }
 }
 }   // namespace ns_hkbStateMachine_getCurrentActiveChild
@@ -5534,13 +5536,13 @@ void hkbStateMachine_sendCurrentStateOnExit(EntryOwner* owner, void* arg)
 namespace ns_hkbStateMachine_setCurrentStateID {
 extern uint64_t hkbStateMachine_getStateIndex(void);
 
-void hkbStateMachine_setCurrentStateID(int64_t argument1,uint32_t argument2)
+void hkbStateMachine_setCurrentStateID(int64_t self,uint32_t aiStateIDToSet)
 {
-  short value1;
+  short stateIndex;
 
-  *(uint32_t *)(argument1 + 0xc0) = argument2;
-  value1 = (short)hkbStateMachine_getStateIndex();
-  *(short *)(argument1 + 0x144) = value1 * 2;
+  *(uint32_t *)&((fields::hkbStateMachine *)self)->m_currentStateId = aiStateIDToSet;
+  stateIndex = (short)hkbStateMachine_getStateIndex();
+  *(short *)&((fields::hkbStateMachine *)self)->m_sCurrentStateIndexAndEntered = stateIndex * 2;
   return;
 }
 }   // namespace ns_hkbStateMachine_setCurrentStateID
@@ -8402,12 +8404,12 @@ struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj {
     hkbEventQueue_enqueueWithInternalId_hkbEventProperty_VTable* vtable;
 };
 
-extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Value* value, void* arg3, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj* obj)
+extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Value* value, void* sender, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj* obj)
 {
     uint32_t v0 = value->unk00;
     uint64_t v8 = value->unk08;
     uint8_t local[0x18];
-    *reinterpret_cast<void**>(local + 0x10) = arg3;
+    *reinterpret_cast<void**>(local + 0x10) = sender;
     *reinterpret_cast<uint32_t*>(local + 0x00) = v0;
     *reinterpret_cast<uint64_t*>(local + 0x08) = v8;
     if (obj != nullptr) {
@@ -8488,14 +8490,14 @@ Element6* hkArray6::hkArray_expandOne_TransitionInfoReference()
 namespace ns_hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate {
 uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate(int64_t argument1,uint64_t argument2)
+uint64_t hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate(int64_t self,uint64_t stateMachineTemplate)
 
 {
-  int value1;
+  int uint;
 
-  value1 = (int)(hkMapBase_getWithDefault_uint64((uint64_t)(*(int64_t *)(argument1 + 0xe8) + 0x30),(uint64_t)(argument2),(uint64_t)(0xffffffffffffffff)));
+  uint = (int)(hkMapBase_getWithDefault_uint64((uint64_t)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_globalTransitionData_m_pntr + 0x30),(uint64_t)(stateMachineTemplate),(uint64_t)(0xffffffffffffffff)));
   return *(uint64_t *)
-          (*(int64_t *)(*(int64_t *)(argument1 + 0xe8) + 0x10) + 8 + (int64_t)value1 * 0x30);
+          (*(int64_t *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_globalTransitionData_m_pntr + 0x10) + 8 + (int64_t)uint * 0x30);
 }
 }   // namespace ns_hkbBehaviorGraph_getBehaviorTemplateFromStateMachineTemplate
 

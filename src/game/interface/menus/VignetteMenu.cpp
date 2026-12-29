@@ -218,9 +218,9 @@ void UIMessageQueue_AddMessage(char*, char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VignetteMenu_Call(char* arg0, char* arg1)
+void VignetteMenu_Call(char* self, char* arParams)
 {
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x30));
+    char* value1 = *reinterpret_cast<char**>((arParams + 0x30));
     if (value1 == 0) {
         char* value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         char* result3 = InterfaceStrings_QVignetteMenu();

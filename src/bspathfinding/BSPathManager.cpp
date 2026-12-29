@@ -826,7 +826,7 @@ void MaterialBinding::PathingTaskData_Setup(const PropertyPointer& newProperty, 
 
 // @f4 0x1424a7570
 namespace ns_PathManagerImpl_DrawPath_NiAVObject {
-extern "C" bool PathManagerImpl_DrawPath_NiAVObject(void* self, uint32_t a2, uint8_t flag)
+extern "C" bool PathManagerImpl_DrawPath_NiAVObject(void* self, uint32_t aspNode, uint8_t flag)
 {
     uint8_t* p = static_cast<uint8_t*>(self);
     void** obj;
@@ -1470,19 +1470,19 @@ uint64_t BSJobs_JobList_AddJob(uint64_t, uint64_t, uint64_t, uint32_t);
 
 extern unsigned char PathingTaskData_ProcessPhysicsPathingTask_address[];
 
-uint32_t BSPathManager_lambda_86052b62_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSPathManager_lambda_86052b62_operator_call(uint64_t self, uint64_t arg2, uint64_t aspTaskData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspTaskData);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x68);
     if (value2 != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3);
         *reinterpret_cast<uint8_t*>(value1 + 0x6d) = static_cast<uint8_t>(value4 == 0);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg3);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(aspTaskData);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6);
         const uint64_t callResult1 = BSJobs_JobList_AddJob(value8, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value7, 0);
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint32_t*>(value10) = (*reinterpret_cast<const uint32_t*>(value10) + 1);
         return 1;
     }
@@ -1490,14 +1490,14 @@ uint32_t BSPathManager_lambda_86052b62_operator_call(uint64_t arg1, uint64_t arg
     if (value3 == 0) {
         return 1;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
     *reinterpret_cast<uint8_t*>(value1 + 0x6d) = static_cast<uint8_t>(value5 == 0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(aspTaskData);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value7);
     const uint64_t callResult1 = BSJobs_JobList_AddJob(value9, reinterpret_cast<uintptr_t>(PathingTaskData_ProcessPhysicsPathingTask_address), value8, 0);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint32_t*>(value11) = (*reinterpret_cast<const uint32_t*>(value11) + 1);
     return 1;
 }
@@ -1574,9 +1574,9 @@ int BSPathManager_lambda_51e1baeb_operator_call(void*, void*, TimedOwner** owner
 namespace ns_BSPathManager_lambda_0e022c9f_operator_call {
 uint64_t PathManagerServer_AttachTask(uint64_t, uint64_t);
 
-uint32_t BSPathManager_lambda_0e022c9f_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSPathManager_lambda_0e022c9f_operator_call(uint64_t self, uint64_t arg2, uint64_t aspTaskData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspTaskData);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x68);
     if (value2 != 0) {
         return 1;
@@ -1589,8 +1589,8 @@ uint32_t BSPathManager_lambda_0e022c9f_operator_call(uint64_t arg1, uint64_t arg
     if (value4 == 0) {
         return 1;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
-    PathManagerServer_AttachTask(value5, arg3);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
+    PathManagerServer_AttachTask(value5, aspTaskData);
     return 1;
 }
 }   // namespace ns_BSPathManager_lambda_0e022c9f_operator_call
@@ -2919,27 +2919,27 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)*argument1;
+  value1 = (uint64_t *)*self;
   if (value1 != (uint64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release((uint64_t)(*value1));
         value1 = value1 + 2;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor
@@ -2953,16 +2953,16 @@ void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void BSTScatterTableBase_dtor_PathingTaskData(int64_t argument1)
+void BSTScatterTableBase_dtor_PathingTaskData(int64_t self)
 
 {
   uint64_t value1;
   int64_t value2;
   int value3;
 
-  value2 = *(int64_t *)(argument1 + 0x20);
+  value2 = *(int64_t *)(self + 0x20);
   if (value2 != 0) {
-    value3 = *(int *)(argument1 + 4);
+    value3 = *(int *)(self + 4);
     while (value3 != 0) {
       value3 = value3 + -1;
       if (*(int64_t *)(value2 + 0x10) != 0) {
@@ -2972,18 +2972,18 @@ void BSTScatterTableBase_dtor_PathingTaskData(int64_t argument1)
       }
       value2 = value2 + 0x18;
     }
-    value1 = *(uint64_t *)(argument1 + 0x20);
+    value1 = *(uint64_t *)(self + 0x20);
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    *(uint64_t *)(argument1 + 4) = 0;
-    *(uint64_t *)(argument1 + 0x20) = 0;
-    *(uint32_t *)(argument1 + 0xc) = 0;
+    *(uint64_t *)(self + 4) = 0;
+    *(uint64_t *)(self + 0x20) = 0;
+    *(uint32_t *)(self + 0xc) = 0;
     return;
   }
-  *(uint64_t *)(argument1 + 4) = 0;
-  *(uint32_t *)(argument1 + 0xc) = 0;
+  *(uint64_t *)(self + 4) = 0;
+  *(uint32_t *)(self + 0xc) = 0;
   return;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_PathingTaskData

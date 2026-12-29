@@ -329,12 +329,12 @@ typedef uint64_t code_t(...);
 
 extern float fSystemTimeClock;
 
-void ProcessLists_SetSystemTimeClock(uint64_t a1,float a2)
+void ProcessLists_SetSystemTimeClock(uint64_t self,float afvalue)
 {
   int i1;
 
-  fSystemTimeClock = a2;
-  if (100000.0 < a2) {
+  fSystemTimeClock = afvalue;
+  if (100000.0 < afvalue) {
     fSystemTimeClock = 0.0;
   }
   i1 = _isnan((double)fSystemTimeClock);

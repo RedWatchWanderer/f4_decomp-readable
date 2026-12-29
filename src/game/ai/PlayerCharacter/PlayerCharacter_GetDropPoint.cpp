@@ -655,7 +655,7 @@ public:
     uint64_t unkbb0, unkbb8, unkbc0, unkbc8, unkbd0, unkbd8;
     uint64_t unkbe0, unkbe8, unkbf0, unkbf8, unkc00, unkc08;
     uint64_t unkc10, unkc18, unkc20, unkc28, unkc30, unkc38;
-    uint64_t spNiPipboyLight_m_pObject;
+    uint64_t unkc40;
     float fDropAngleMod;
     float fLastDropAngleMod;
 };

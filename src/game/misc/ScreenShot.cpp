@@ -175,7 +175,7 @@ void BSGraphics_Renderer_Unlock(char*);
 extern char BSGraphics_gRenderer[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScreenShot_SaveScreenShot(char* arg0, char* arg1)
+void ScreenShot_SaveScreenShot(char* apSaveFile, char* aspScreenshot)
 {
     struct Local20 {
         char* f0;
@@ -184,20 +184,20 @@ void ScreenShot_SaveScreenShot(char* arg0, char* arg1)
     };
     Local20 out1;
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value2 = *reinterpret_cast<char**>(aspScreenshot);
     char* value3 = *reinterpret_cast<char**>((value2 + 0x38));
     BSGraphics_Renderer_MapTexture(BSGraphics_gRenderer, value3, 1, &out1);
     uint32_t value5 = out1.fC;
     char* value6 = out1.f0;
-    BGSSaveLoadFile_Write(arg0, value6, value5);
-    char* value8 = *reinterpret_cast<char**>(arg1);
+    BGSSaveLoadFile_Write(apSaveFile, value6, value5);
+    char* value8 = *reinterpret_cast<char**>(aspScreenshot);
     char* value9 = *reinterpret_cast<char**>((value8 + 0x38));
     BSGraphics_Renderer_UnmapTexture(BSGraphics_gRenderer, value9);
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-    char* value12 = *reinterpret_cast<char**>(arg1);
+    char* value12 = *reinterpret_cast<char**>(aspScreenshot);
     if (value12 != 0) {
-        long value13 = _InterlockedDecrement(reinterpret_cast<long*>((value12 + 0x8)));
-        if (value13 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value12 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value14 = *reinterpret_cast<char**>(value12);
             (*reinterpret_cast<void (***)(char*)>(value12))[1](value12);
         }

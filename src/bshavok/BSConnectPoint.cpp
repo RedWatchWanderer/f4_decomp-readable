@@ -720,16 +720,16 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
 {
-    const uint64_t callResult1 = BSFixedString_QString((arg1 + 8));
-    NiStream_SaveCString(arg2, callResult1);
-    const uint64_t callResult3 = BSFixedString_QString(arg1 + 0x10);
-    NiStream_SaveCString(arg2, callResult3);
-    NiQuaternion_SaveBinary(arg1 + 0x18, arg2);
-    NiPoint3_SaveBinary(arg1 + 0x28, arg2);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_67*>(value7)->Invoke(arg1 + 0x34, 4);
+    const uint64_t callResult1 = BSFixedString_QString((self + 8));
+    NiStream_SaveCString(arStream, callResult1);
+    const uint64_t callResult3 = BSFixedString_QString(self + 0x10);
+    NiStream_SaveCString(arStream, callResult3);
+    NiQuaternion_SaveBinary(self + 0x18, arStream);
+    NiPoint3_SaveBinary(self + 0x28, arStream);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_67*>(value7)->Invoke(self + 0x34, 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult7);
     return callResult7;
 }
@@ -1315,10 +1315,10 @@ void NiObjectNET_SetName(Arg1*, unsigned __int64);
 unsigned int BSConnectPoint_lambda_aef4d95e_operator_call(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apThis->u8;
-	unsigned char r0 = BSConnectPoint_GetNewName(&apArg1->k10, apThis->p0->u0, v0);
-	if ((unsigned char)r0)
+	unsigned char newName = BSConnectPoint_GetNewName(&apArg1->k10, apThis->p0->u0, v0);
+	if ((unsigned char)newName)
 	{
-	unsigned __int64 v1 = r0;
+	unsigned __int64 v1 = newName;
 	NiObjectNET_SetName(apArg1, apThis->u8);
 	}
 	return 0;
@@ -1563,10 +1563,10 @@ ResultObj* BSSkin_Instance_MakeClone(void*, OuterParam*);
 void BSGeometry_SetSkinInstance(InnerArg*, ResultObj*);
 int BSConnectPoint_lambda_41e9f0a5_operator_call(Visitor*, void*);
 
-int BSConnectPoint_lambda_8e277268_operator_call(SelfObj* self, Arg2* arg2)
+int BSConnectPoint_lambda_8e277268_operator_call(SelfObj* self, Arg2* apObject)
 {
-    if (arg2) {
-        InnerArg* inner = arg2->vf10();
+    if (apObject) {
+        InnerArg* inner = apObject->vf10();
         if (inner) {
             ResultObj* res = inner->f140;
             if (res) {
@@ -2064,16 +2064,16 @@ uint64_t NiObjectNET_RemoveExtraData(uint64_t, uint64_t);
 
 extern unsigned char BSConnectPoint_ChildOrigin_TagS[];
 
-uint32_t BSConnectPoint_lambda_9c565d60_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSConnectPoint_lambda_9c565d60_operator_call(uint64_t self, uint64_t pobj)
 {
-    if (arg2 == 0) {
+    if (pobj == 0) {
         return 1;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(arg2)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(pobj)->Invoke();
     if (callResult1 == 0) {
         return 1;
     }
-    NiObjectNET_RemoveExtraData(arg2, reinterpret_cast<uintptr_t>(BSConnectPoint_ChildOrigin_TagS));
+    NiObjectNET_RemoveExtraData(pobj, reinterpret_cast<uintptr_t>(BSConnectPoint_ChildOrigin_TagS));
     return 1;
 }
 }   // namespace ns_BSConnectPoint_lambda_9c565d60_operator_call
@@ -2391,8 +2391,8 @@ unsigned int BSConnectPoint_lambda_a7b8fb39_operator_call(Object* apThis, Arg1* 
 	Type2_0* v1 = apThis->p0;
 	if (apThis->p0->u0)
 	{
-	unsigned char r1 = BSConnectPoint_ConnectToParent(v1, apThis->u10);
-	apThis->p8->u0 = (unsigned char)r1;
+	unsigned char u102 = BSConnectPoint_ConnectToParent(v1, apThis->u10);
+	apThis->p8->u0 = (unsigned char)u102;
 	}
 	return !apThis->p8->u0;
 }
@@ -3501,7 +3501,7 @@ static inline void Help_1(__int64& v1097, __int64& v1081)
     v1081 = (__int64)(v1081 + (__int64)0x28);
 }
 
-bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 a0)
+bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 arArray)
 {
     struct { __int64 q[6]; } lframe;
     __int64 v1007;
@@ -3541,7 +3541,7 @@ bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(__int64 a0)
     __int64 v_l24;
     __int64 v_w_rsp;
     v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(arArray));
     v1009 = (__int64)((__int64)&lframe + (__int64)40);
     v_lh0 = false;
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1007);
@@ -5469,12 +5469,12 @@ uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t NiExtraData_dtor(uint64_t);
 
-uint64_t BSConnectPoint_Parents_dtor(uint64_t arg1)
+uint64_t BSConnectPoint_Parents_dtor(uint64_t self)
 {
-    BSTArray_Clear_BSConnectPoint((arg1 + 0x18), 1);
-    BSTArrayBase_dtor(arg1 + 0x28);
-    BSTArrayHeapAllocator_dtor(arg1 + 0x18);
-    return NiExtraData_dtor(arg1);
+    BSTArray_Clear_BSConnectPoint((self + 0x18), 1);
+    BSTArrayBase_dtor(self + 0x28);
+    BSTArrayHeapAllocator_dtor(self + 0x18);
+    return NiExtraData_dtor(self);
 }
 }   // namespace ns_BSConnectPoint_Parents_dtor
 
@@ -5487,18 +5487,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t arg1)
+uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x2028);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x2028);
     if (value1 == 0) {
-        return BSTScatterTableBase_dtor_BSFlattenedBoneRef(arg1 + 0x8);
+        return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
     }
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue2 != 0) {
-        return BSTScatterTableBase_dtor_BSFlattenedBoneRef(arg1 + 0x8);
+        return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
     }
     reinterpret_cast<DispatchInterface_1e*>(value1)->Invoke();
-    return BSTScatterTableBase_dtor_BSFlattenedBoneRef(arg1 + 0x8);
+    return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
 }
 }   // namespace ns_BSConnectPoint_SkinAttach_dtor
 
@@ -5744,26 +5744,26 @@ void NiCamera::BSTArray_BSGeometry_BSScrapArrayAllocator_Clear(bool enable)
 
 // @f4 0x141d6b550
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef {
-void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *argument1,int64_t argument2,int64_t *argument3,int64_t *argument4)
+void BSTScatterTableKernel_ConstructEntry_BSFlattenedBoneRef(int64_t *apEntry,int64_t apNext,int64_t *aKey,int64_t *aValue)
 
 {
   int64_t value1;
 
-  if (argument1 != (int64_t *)0x0) {
-    *argument1 = *argument3;
-    value1 = *argument3;
+  if (apEntry != (int64_t *)0x0) {
+    *apEntry = *aKey;
+    value1 = *aKey;
     if (value1 != 0) {
             _InterlockedIncrement((long *)((int *)(value1 + 8)));
     }
-    *argument1 = value1;
-    argument1[1] = *argument4;
-    value1 = *argument4;
+    *apEntry = value1;
+    apEntry[1] = *aValue;
+    value1 = *aValue;
     if (value1 != 0) {
             _InterlockedIncrement((long *)((int *)(value1 + 8)));
     }
-    argument1[1] = value1;
-    *(int *)(argument1 + 2) = (int)argument4[1];
-    argument1[3] = argument2;
+    apEntry[1] = value1;
+    *(int *)(apEntry + 2) = (int)aValue[1];
+    apEntry[3] = apNext;
   }
   return;
 }

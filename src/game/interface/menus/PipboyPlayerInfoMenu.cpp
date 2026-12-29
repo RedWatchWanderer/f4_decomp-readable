@@ -59,8 +59,8 @@ extern "C" unsigned char PipboyPlayerInfoMenu_vftable;
 
 // Constructs a PipboyPlayerInfoMenu over its PipboySubMenu base and installs the
 // derived vftable, returning the object.  src: RTTI (class key), reasoned name
-void* ConstructPipboyPlayerInfoMenu(void* self, void* arg1, void* arg2) {
-    PipboySubMenu_ctor(self, arg1, arg2);
+void* ConstructPipboyPlayerInfoMenu(void* self, void* arDataObj, void* arMenuObj) {
+    PipboySubMenu_ctor(self, arDataObj, arMenuObj);
     *(void**)self = &PipboyPlayerInfoMenu_vftable;
     return self;
 }

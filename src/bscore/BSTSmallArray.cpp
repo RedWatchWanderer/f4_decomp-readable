@@ -536,7 +536,7 @@ public:
 };
 
 // Appends one item to the small array.  src: reasoned name
-void BSTArray_float_BSTSmallArrayHeapAllocator_12_InsertUninitialized(char* self, uint32_t a2)
+void BSTArray_float_BSTSmallArrayHeapAllocator_12_InsertUninitialized(char* self, uint32_t aiIndex)
 {
     uint32_t flags = *(uint32_t*)self;
     uint32_t size = flags & 0x7fffffffu;
@@ -544,7 +544,7 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_12_InsertUninitialized(char* self
 
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<12> > functor((BSTSmallArrayHeapAllocator<12>*)self);
 
-    BSTArrayBase_InsertUninitialized(self + 0x18, &functor, data, size, a2, 4);
+    BSTArrayBase_InsertUninitialized(self + 0x18, &functor, data, size, aiIndex, 4);
 }
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_InsertUninitialized
 

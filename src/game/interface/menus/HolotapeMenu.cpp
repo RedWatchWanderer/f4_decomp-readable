@@ -108,10 +108,10 @@ extern char HolotapeDataManager_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void HolotapeDataManager_dtor(char* p0)
+void HolotapeDataManager_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((p0 + 0x10) - 0x10)) = HolotapeDataManager_vftable;
-    BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor((p0 + 0x10));
+    *reinterpret_cast<char**>(((self + 0x10) - 0x10)) = HolotapeDataManager_vftable;
+    BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor((self + 0x10));
     BSTSingletonSDMBase_pinstanceS_HolotapeDataManager = 0;
 }
 }   // namespace ns_HolotapeDataManager_dtor
@@ -639,25 +639,25 @@ namespace ns_HolotapeMenu_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HolotapeMenu_MapCodeObjectFunctions(char* arg0)
+void HolotapeMenu_MapCodeObjectFunctions(char* self)
 {
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "executeCommand", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "notifyScripts", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "closeHolotape", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "playSound", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "registerSound", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "playRegisteredSound", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "pauseRegisteredSound", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "stopRegisteredSound", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "getTextReplaceID", 8);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "getTextReplaceValue", 9);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "getHighscore", 0xA);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "setHighscore", 0xB);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "getSaveData", 0xC);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "setSaveData", 0xD);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "playActionAnim", 0xE);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "playLeftAnim", 0xF);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "playRightAnim", 0x10);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "executeCommand", 0);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "notifyScripts", 1);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "closeHolotape", 2);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "playSound", 3);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "registerSound", 4);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "playRegisteredSound", 5);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "pauseRegisteredSound", 6);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "stopRegisteredSound", 7);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "getTextReplaceID", 8);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "getTextReplaceValue", 9);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "getHighscore", 0xA);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "setHighscore", 0xB);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "getSaveData", 0xC);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "setSaveData", 0xD);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "playActionAnim", 0xE);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "playLeftAnim", 0xF);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "playRightAnim", 0x10);
 }
 }   // namespace ns_HolotapeMenu_MapCodeObjectFunctions
 
@@ -891,25 +891,25 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t HolotapeMenu_lambda_ea6bc415_operator_call(char* arg0, char* arg1)
+uint32_t HolotapeMenu_lambda_ea6bc415_operator_call(char* self, char* arItem)
 {
     uint64_t out1;
     char* value1 = pPlayer_2;
     char* value2 = *reinterpret_cast<char**>((value1 + 0xA40));
-    char* value3 = *reinterpret_cast<char**>(arg1);
+    char* value3 = *reinterpret_cast<char**>(arItem);
     if (value3 == value2) {
-        char* value4 = *reinterpret_cast<char**>((arg1 + 0x8));
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
-        char* value6 = *reinterpret_cast<char**>(arg0);
+        char* value4 = *reinterpret_cast<char**>((arItem + 0x8));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
+        char* value6 = *reinterpret_cast<char**>(self);
         char* value7 = *reinterpret_cast<char**>((value4 + 0x18));
         ExtraDataList_GetUniqueID(value7, value6, value5);
-        char* value9 = *reinterpret_cast<char**>((arg1 + 0x8));
+        char* value9 = *reinterpret_cast<char**>((arItem + 0x8));
         char* value10 = *reinterpret_cast<char**>((value9 + 0x18));
         char* result11 = ExtraDataList_GetOriginalReference(value10, &out1);
-        char* value12 = *reinterpret_cast<char**>((arg0 + 0x10));
+        char* value12 = *reinterpret_cast<char**>((self + 0x10));
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(result11, value12);
     }
-    char* value15 = *reinterpret_cast<char**>(arg0);
+    char* value15 = *reinterpret_cast<char**>(self);
     uint16_t value16 = *reinterpret_cast<uint16_t*>(value15);
     bool value17 = value16 == 0;
     return value17;
@@ -1714,8 +1714,8 @@ Object* TerminalHolotapeMenu_ctor(Object* apThis)
 	apThis->pVtable = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = TerminalHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = TerminalHolotapeMenu_vftable;
-	unsigned __int64 r1 = InterfaceStrings_QTerminalMenu();
-	unsigned __int64 v0 = r1;
+	unsigned __int64 terminalMenu = InterfaceStrings_QTerminalMenu();
+	unsigned __int64 v0 = terminalMenu;
 	BSFixedString_operator_assign(&apThis->k48, v0);
 	TESAudio_ActivateCategoryDucking(0);
 	TerminalMenuUtils_PlayHolotapeMovie(apThis->u40);
@@ -1730,16 +1730,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -1747,11 +1747,11 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(int64_t *argument1)
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor
@@ -1798,10 +1798,10 @@ void PipboyHolotapeMenu_dtor(Object* apThis)
 	apThis->pVtable = PipboyHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = PipboyHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = PipboyHolotapeMenu_vftable;
-	unsigned __int64 r0 = TESAudio_DisableCategoryDucking(0);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = HUDMode_QHolotape();
-	SendHUDMessage_PopHudMode(r1);
+	unsigned __int64 disableCategoryDucking = TESAudio_DisableCategoryDucking(0);
+	unsigned __int64 v0 = disableCategoryDucking;
+	unsigned __int64 holotape = HUDMode_QHolotape();
+	SendHUDMessage_PopHudMode(holotape);
 	HolotapeMenu_dtor(apThis);
 }
 }   // namespace ns_PipboyHolotapeMenu_dtor
@@ -1815,13 +1815,13 @@ extern char TerminalHolotapeMenu_vftable_BSInputEventUser[];
 extern char TerminalHolotapeMenu_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void TerminalHolotapeMenu_dtor(char* arg0)
+void TerminalHolotapeMenu_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = TerminalHolotapeMenu_vftable_BSInputEventUser;
-    *reinterpret_cast<char**>((arg0 + 0xE0)) = TerminalHolotapeMenu_vftable;
+    *reinterpret_cast<char**>(self) = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((self + 0x10)) = TerminalHolotapeMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>((self + 0xE0)) = TerminalHolotapeMenu_vftable;
     TESAudio_DisableCategoryDucking(0);
-    HolotapeMenu_dtor(arg0);
+    HolotapeMenu_dtor(self);
 }
 }   // namespace ns_TerminalHolotapeMenu_dtor
 
@@ -2035,10 +2035,10 @@ Object* PipboyHolotapeMenu_scalar_deleting_dtor(Object* apThis, unsigned int aui
 	apThis->pVtable = PipboyHolotapeMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = PipboyHolotapeMenu_vftable_BSInputEventUser;
 	apThis->pVtablee0 = PipboyHolotapeMenu_vftable;
-	unsigned __int64 r0 = TESAudio_DisableCategoryDucking(0);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = HUDMode_QHolotape();
-	SendHUDMessage_PopHudMode(r1);
+	unsigned __int64 disableCategoryDucking = TESAudio_DisableCategoryDucking(0);
+	unsigned __int64 v0 = disableCategoryDucking;
+	unsigned __int64 holotape = HUDMode_QHolotape();
+	SendHUDMessage_PopHudMode(holotape);
 	HolotapeMenu_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{
@@ -2180,16 +2180,16 @@ namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -2197,10 +2197,10 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(int64_t *argument1,ch
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -2294,13 +2294,13 @@ void TerminalMenuUtils_StopHolotapeMovie(char*);
 extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TerminalHolotapeMenu_ProcessCancel(char* arg0)
+void TerminalHolotapeMenu_ProcessCancel(char* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     char* result2 = InterfaceStrings_QTerminalHolotapeMenu();
     UIMessageQueue_AddMessage(value1, result2, 3);
     UIUtils_PlayMenuSound_char("UITerminalHolotapeProgramQuit");
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x40));
+    char* value5 = *reinterpret_cast<char**>((self + 0x40));
     TerminalMenuUtils_StopHolotapeMovie(value5);
 }
 }   // namespace ns_TerminalHolotapeMenu_ProcessCancel

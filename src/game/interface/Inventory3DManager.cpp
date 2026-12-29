@@ -50,6 +50,7 @@
 #include "shared/NiTFlags.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "fields/Inventory3DManager.h"
 
 // @f4 0x141289b70
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -221,19 +222,19 @@ void BaseLoadedInventoryModel_dtor(Object* apThis)
 	v0->V0(1);
 	}
 	}
-	Type2_10* v1 = apThis->p10;
-	if (v1)
+	Type2_10* p102 = apThis->p10;
+	if (p102)
 	{
-	if (!_InterlockedDecrement(&v1->u8))
+	if (!_InterlockedDecrement(&p102->u8))
 	{
-	v1->V1();
+	p102->V1();
 	}
 	}
 	Type3_0* v2 = apThis->p0;
 	if (v2)
 	{
-	unsigned char r2 = TESForm_IsCreated(v2);
-	if ((unsigned char)r2)
+	unsigned char created = TESForm_IsCreated(v2);
+	if ((unsigned char)created)
 	{
 	if (v2->u1a == 0x30)
 	{
@@ -506,7 +507,7 @@ void Inventory3DManager_dtor(uint8_t *self)
     BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy ((uint8_t *)(self + 0xf8));
     BGSInventoryItem_dtor((uint8_t *)(self + 200));
     BSFixedString_dtor((uint8_t *)(self + 0xc0));
-    v3 = *(uint8_t **)(self + 0xb8);
+    v3 = *(uint8_t * *)&((fields::Inventory3DManager *)self)->spOriginalExtra_pPtr;
     if (v3 != (uint8_t *)0x0) {
         if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
             ClearEmbeddedList((Record *)(v3));
@@ -516,17 +517,17 @@ void Inventory3DManager_dtor(uint8_t *self)
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
         }
     }
-    v4 = *(uint64_t **)(self + 0xa8);
+    v4 = *(uint64_t * *)&((fields::Inventory3DManager *)self)->spLoadTask_m_pObject;
     if (v4 != (uint64_t *)0x0) {
         v2 = (int *)(v4 + 6);
         if (_InterlockedDecrement((long *)&*v2) == 0) {
             (*(void (**)(uint64_t *, uint64_t))*v4)(v4,1);
         }
     }
-    if (*(int64_t *)(self + 0x30) != 0) {
-        BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems((uint8_t *)(self + 0x30),0, *(uint32_t *)(self + 0x40));
+    if (*(int64_t *)&((fields::Inventory3DManager *)self)->LoadedModelsA_pBuffer != 0) {
+        BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems((uint8_t *)(self + 0x30),0, ((fields::Inventory3DManager *)self)->LoadedModelsA_iSize);
         BSTArrayHeapAllocator_Deallocate((uint8_t *)(self + 0x30));
-        *(uint32_t *)(self + 0x40) = 0;
+        ((fields::Inventory3DManager *)self)->LoadedModelsA_iSize = 0;
     }
     BSTArrayBase_dtor((uint8_t *)(self + 0x40));
     BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x30));
@@ -556,30 +557,30 @@ void Inventory3DManager_Begin3D(uint8_t* self)
     uint8_t* v0;
     float t0;
     float t1;
-    uint8_t* r2;
+    uint8_t* allocate;
     uint8_t* r3;
     t0 = fInventory3DItemScreenPosY_uValue_str;
     t1 = fInventory3DItemScreenPosX_uValue_str;
-    *(uint32_t*)(self + 0x1c) = 0x3f800000;
-    *(float*)(self + 0x14) = t1;
-    *(float*)(self + 0x18) = t0;
+    *(uint32_t *)&((fields::Inventory3DManager *)self)->ModelPosition_z = 0x3f800000;
+    ((fields::Inventory3DManager *)self)->ModelPosition_x = t1;
+    ((fields::Inventory3DManager *)self)->ModelPosition_y = t0;
     *(uint8_t*)(self + 0x10) = (uint8_t)(((uint8_t*)(self + 0x10))[0] | (uint8_t)0x10);
     if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    r2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x110, 0x10, true);
-    if (((uint64_t)r2 != (uint64_t)0)) {
-        r3 = TESObjectREFR_ctor(r2);
+    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x110, 0x10, true);
+    if (((uint64_t)allocate != (uint64_t)0)) {
+        r3 = TESObjectREFR_ctor(allocate);
         v0 = r3;
     } else {
         v0 = 0;
     }
-    *(uint64_t*)(self + 0xb0) = (uint64_t)v0;
+    *(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef = (uint64_t)v0;
     TESForm_SetTemporary(v0);
-    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t*)(self + 0xb0), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)pPlayer_2 + 0xe0));
-    BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb0) + 0x100));
+    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)pPlayer_2 + 0xe0));
+    BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef + 0x100));
     *(uint64_t*)(self + 0x124) = (uint64_t)0;
-    *(uint8_t*)(self + 0x139) = (uint8_t)0x0;
+    *(uint8_t *)&((fields::Inventory3DManager *)self)->bMouseRotation = (uint8_t)0x0;
 }
 }   // namespace ns_Inventory3DManager_Begin3D
 
@@ -1799,9 +1800,9 @@ extern "C" void BSTScatterTableBase_ForEachImpl_Inventory3DManager(void* aHandle
 
 // Stores the input mode and notifies the handler.
 // src: reasoned name
-void Inventory3DManager_SetAllRenderingDisabled(unsigned char a1)
+void Inventory3DManager_SetAllRenderingDisabled(unsigned char aDisabled)
 {
-    Inventory3DManager_AllRenderingDisabled = a1;
+    Inventory3DManager_AllRenderingDisabled = aDisabled;
     unsigned char flag;
     memset(&flag, 0, sizeof(flag));
     void* p = &flag;
@@ -2332,17 +2333,17 @@ namespace ns_Inventory3DManager_QueueLoad3D {
 void BGSInventoryItem_ShareWith(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Inventory3DManager_QueueLoad3D(char* arg0, char* arg1, uint32_t arg2, char* arg3)
+void Inventory3DManager_QueueLoad3D(char* self, char* arItem, uint32_t auiItemExtraIndex, char* apItemBaseOverride)
 {
-    BGSInventoryItem_ShareWith(arg1, (arg0 + 0xC8));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xD8)) = arg2;
-    if (arg3 != 0) {
-        *reinterpret_cast<char**>((arg0 + 0xE0)) = arg3;
+    BGSInventoryItem_ShareWith(arItem, (self + 0xC8));
+    *reinterpret_cast<uint32_t*>((self + 0xD8)) = auiItemExtraIndex;
+    if (apItemBaseOverride != 0) {
+        *reinterpret_cast<char**>((self + 0xE0)) = apItemBaseOverride;
     } else {
-        char* value2 = *reinterpret_cast<char**>(arg1);
-        *reinterpret_cast<char**>((arg0 + 0xE0)) = value2;
+        char* value2 = *reinterpret_cast<char**>(arItem);
+        *reinterpret_cast<char**>((self + 0xE0)) = value2;
     }
-    *reinterpret_cast<uint8_t*>((arg0 + 0x138)) = 1;
+    *reinterpret_cast<uint8_t*>((self + 0x138)) = 1;
 }
 }   // namespace ns_Inventory3DManager_QueueLoad3D
 
@@ -2504,11 +2505,11 @@ namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTa
 void BSTScatterTableBase_ForEachImpl_lambda_08ce4627(char*, uint64_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_QueueMaterialSwap(uint64_t p0, char* p1)
+void nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_QueueMaterialSwap(uint64_t self, char* apSwap)
 {
     uint64_t l30;
-    l30 = p0;
-    BSTScatterTableBase_ForEachImpl_lambda_08ce4627((p1 + 0x28), &l30);
+    l30 = self;
+    BSTScatterTableBase_ForEachImpl_lambda_08ce4627((apSwap + 0x28), &l30);
 }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemMaterialSwapMaterialLoadTask_QueueMaterialSwap
 
@@ -2756,11 +2757,11 @@ addToTable:
 // @f4 0x14128edb0
 namespace ns_Inventory3DManager_lambda_fd0cb865_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* p0, char* p1, char* p2)
+uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* self, char* arspObj, char* apParent)
 {
-    char* v1 = *reinterpret_cast<char**>(p2);
-    char* v2 = *reinterpret_cast<char**>(p1);
-    (*reinterpret_cast<void (***)(char*, char*)>(p2))[61](p2, v2);
+    char* v1 = *reinterpret_cast<char**>(apParent);
+    char* v2 = *reinterpret_cast<char**>(arspObj);
+    (*reinterpret_cast<void (***)(char*, char*)>(apParent))[61](apParent, v2);
     return 1;
 }
 }   // namespace ns_Inventory3DManager_lambda_fd0cb865_operator_call
@@ -3107,11 +3108,11 @@ add_entry:
 // @f4 0x14128f170
 namespace ns_Inventory3DManager_lambda_e25afece_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* p0, char* p1, char* p2)
+uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* self, char* arspObj, char* apParent)
 {
-    char* v1 = *reinterpret_cast<char**>(p2);
-    char* v2 = *reinterpret_cast<char**>(p1);
-    (*reinterpret_cast<void (***)(char*, char*)>(p2))[61](p2, v2);
+    char* v1 = *reinterpret_cast<char**>(apParent);
+    char* v2 = *reinterpret_cast<char**>(arspObj);
+    (*reinterpret_cast<void (***)(char*, char*)>(apParent))[61](apParent, v2);
     return 1;
 }
 }   // namespace ns_Inventory3DManager_lambda_e25afece_operator_call
@@ -3556,10 +3557,10 @@ namespace ns_Inventory3DManager_lambda_08ce4627_operator_call {
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t Inventory3DManager_lambda_08ce4627_operator_call(char* p0, void* p1, void* p2)
+uint32_t Inventory3DManager_lambda_08ce4627_operator_call(char* self, void* p1, void* arSwap)
 {
-    char* v1 = *reinterpret_cast<char**>(p0);
-    BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile((v1 + 0xB8), p2);
+    char* v1 = *reinterpret_cast<char**>(self);
+    BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile((v1 + 0xB8), arSwap);
     return 1;
 }
 }   // namespace ns_Inventory3DManager_lambda_08ce4627_operator_call
@@ -8707,9 +8708,9 @@ unsigned int BSTInterpolator_QFinished(UnkObject* self) {
 // @f4 0x141295800
 namespace ns_Inventory3DManager_QInputEnabled {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Inventory3DManager_QInputEnabled(char* arg0)
+uint32_t Inventory3DManager_QInputEnabled(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0xE8));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0xE8));
     bool value2 = value1 == 0;
     return value2;
 }

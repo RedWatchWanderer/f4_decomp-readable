@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <xmmintrin.h>
 #include "shared/hclOperator.h"
+#include "fields/hclCopyVerticesOperator.h"
 
 // @f4 0x141e27230
 namespace ns_hclCopyVerticesOperator_ctor_hclCopyVerticesOperatorCpu {
@@ -15,18 +16,18 @@ extern uint8_t str_Copy_All_Vertices[];
 uint8_t* hkStringPtr_operator_assign_char(uint8_t*, uint8_t*);
 void hkStringPtr_ctor_char(uint8_t*, uint8_t*);
 
-uint64_t hclCopyVerticesOperator_ctor(uint8_t* a0)
+uint64_t hclCopyVerticesOperator_ctor(uint8_t* self)
 {
-    *(uint32_t*)(a0 + 0x8) = 0xffff0001u;
-    *(uint64_t*)(a0) = (uint64_t)hclOperator_vftable;
-    hkStringPtr_ctor_char((a0 + 0x10), 0);
-    *(uint32_t*)(a0 + 0x18) = 4;
-    ((uint64_t*)(a0))[0] = (uint64_t)hclCopyVerticesOperator_vftable;
-    *(uint64_t*)(a0 + 0x28) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x30) = 0;
-    hkStringPtr_operator_assign_char((a0 + 0x10), str_Copy_All_Vertices);
-    *(uint8_t*)(a0 + 0x34) = (uint8_t)0x0;
-    return (uint64_t)a0;
+    ((fields::hclCopyVerticesOperator *)self)->m_memSizeAndRefCount = 0xffff0001u;
+    *(uint64_t*)(self) = (uint64_t)hclOperator_vftable;
+    hkStringPtr_ctor_char((self + 0x10), 0);
+    ((fields::hclCopyVerticesOperator *)self)->m_type_m_storage = 4;
+    ((uint64_t*)(self))[0] = (uint64_t)hclCopyVerticesOperator_vftable;
+    *(uint64_t*)(self + 0x28) = (uint64_t)0;
+    ((fields::hclCopyVerticesOperator *)self)->m_startVertexOut = 0;
+    hkStringPtr_operator_assign_char((self + 0x10), str_Copy_All_Vertices);
+    *(uint8_t *)&((fields::hclCopyVerticesOperator *)self)->m_copyNormals_m_bool = (uint8_t)0x0;
+    return (uint64_t)self;
 }
 }   // namespace ns_hclCopyVerticesOperator_ctor_hclCopyVerticesOperatorCpu
 

@@ -1579,19 +1579,19 @@ extern uint8_t Scaleform_Render_DICommand_Merge_vftable[];
 uint8_t* Scaleform_Render_DICommandQueue_allocCommandFromPage(uint8_t*, uint32_t, uint8_t*);
 void Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(uint8_t*, uint8_t*);
 
-bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Merge(uint8_t* self, uint8_t* a1)
+bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Merge(uint8_t* self, uint8_t* src)
 {
-    uint8_t* r0 = Scaleform_Render_DICommandQueue_allocCommandFromPage(self, 0x40, (self + 0x70));
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(r0, a1);
-        *(uint64_t*)(r0) = (uint64_t)Scaleform_Render_DICommand_Merge_vftable;
-        *(uint32_t*)(r0 + 0x30) = *(uint32_t*)(a1 + 0x30);
-        *(uint32_t*)(r0 + 0x34) = *(uint32_t*)(a1 + 0x34);
-        *(uint32_t*)(r0 + 0x38) = *(uint32_t*)(a1 + 0x38);
-        *(uint32_t*)(r0 + 0x3c) = *(uint32_t*)(a1 + 0x3c);
+    uint8_t* allocCommandFromPage = Scaleform_Render_DICommandQueue_allocCommandFromPage(self, 0x40, (self + 0x70));
+    if (((uint64_t)allocCommandFromPage != (uint64_t)0)) {
+        Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(allocCommandFromPage, src);
+        *(uint64_t*)(allocCommandFromPage) = (uint64_t)Scaleform_Render_DICommand_Merge_vftable;
+        *(uint32_t*)(allocCommandFromPage + 0x30) = *(uint32_t*)(src + 0x30);
+        *(uint32_t*)(allocCommandFromPage + 0x34) = *(uint32_t*)(src + 0x34);
+        *(uint32_t*)(allocCommandFromPage + 0x38) = *(uint32_t*)(src + 0x38);
+        *(uint32_t*)(allocCommandFromPage + 0x3c) = *(uint32_t*)(src + 0x3c);
         return (uint8_t)0x1 != 0;
     } else {
-        return r0 != 0;
+        return allocCommandFromPage != 0;
     }
 }
 }   // namespace ns_Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_Merge
@@ -4169,15 +4169,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_Clear[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Clear_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Clear_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_Clear);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_Clear);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_Clear_DrawableImage
 
@@ -4227,15 +4227,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_CreateTexture[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_CreateTexture_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_CreateTexture_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_CreateTexture);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_CreateTexture);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_CreateTexture_DrawableImage
 
@@ -4285,15 +4285,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_Draw[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Draw_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Draw_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_Draw);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_Draw);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_Draw_DrawableImage
 
@@ -4343,15 +4343,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_FillRect[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_FillRect_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_FillRect_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_FillRect);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_FillRect);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_FillRect_DrawableImage
 
@@ -4401,15 +4401,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_FloodFill[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_FloodFill_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_FloodFill_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_FloodFill);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_FloodFill);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_FloodFill_DrawableImage
 
@@ -4459,15 +4459,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_GetColorBoundsRect[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_GetColorBoundsRect_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_GetColorBoundsRect_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_GetColorBoundsRect);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_GetColorBoundsRect);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_GetColorBoundsRect_DrawableImage
 
@@ -4517,15 +4517,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_GetPixel32[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_GetPixel32_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_GetPixel32_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_GetPixel32);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_GetPixel32);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_GetPixel32_DrawableImage
 
@@ -4575,15 +4575,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_GetPixels[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_GetPixels_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_GetPixels_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_GetPixels);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_GetPixels);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_GetPixels_DrawableImage
 
@@ -4633,15 +4633,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_Histogram[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Histogram_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Histogram_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_Histogram);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_Histogram);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_Histogram_DrawableImage
 
@@ -4691,15 +4691,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_HitTest[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_HitTest_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_HitTest_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_HitTest);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_HitTest);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_HitTest_DrawableImage
 
@@ -4749,15 +4749,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_Noise[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Noise_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_Noise_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_Noise);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_Noise);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_Noise_DrawableImage
 
@@ -4807,15 +4807,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_PerlinNoise[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_PerlinNoise_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_PerlinNoise_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_PerlinNoise);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_PerlinNoise);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_PerlinNoise_DrawableImage
 
@@ -4865,15 +4865,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_PixelDissolve[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_PixelDissolve_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_PixelDissolve_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_PixelDissolve);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_PixelDissolve);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_PixelDissolve_DrawableImage
 
@@ -4923,15 +4923,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_SetPixel32[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_SetPixel32_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_SetPixel32_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_SetPixel32);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_SetPixel32);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_SetPixel32_DrawableImage
 
@@ -4981,15 +4981,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommandImpl_vftable_DICommand_SetPixels[];
 
-uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_SetPixels_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommandImpl_ctor_DICommand_SetPixels_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_SetPixels);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommandImpl_vftable_DICommand_SetPixels);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommandImpl_ctor_DICommand_SetPixels_DrawableImage
 
@@ -6043,13 +6043,13 @@ struct Object
     void* unk30;
 };
 
-Object* Scaleform_Render_DICommand_ApplyFilter_ctor_DrawableImage(Object* self, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6)
+Object* Scaleform_Render_DICommand_ApplyFilter_ctor_DrawableImage(Object* self, void* image, void* source, void* sr, void* dp, void* filter)
 {
-    Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(self, arg2, arg3, arg4, arg5);
+    Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(self, image, source, sr, dp);
     self->unk00 = &Scaleform_Render_DICommand_ApplyFilter_vftable;
-    if (arg6 != 0)
-        Scaleform_RefCountImpl_AddRef(arg6);
-    self->unk30 = arg6;
+    if (filter != 0)
+        Scaleform_RefCountImpl_AddRef(filter);
+    self->unk30 = filter;
     return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_ApplyFilter_ctor_DrawableImage
@@ -6103,16 +6103,16 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_Clear_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_Clear_ctor_DrawableImage(uint64_t *argument1,int64_t *argument2,uint32_t *argument3)
+uint64_t * Scaleform_Render_DICommand_Clear_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t *color)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_Clear_vftable);
-  *(uint32_t *)(argument1 + 2) = *argument3;
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_Clear_vftable);
+  *(uint32_t *)(self + 2) = *color;
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Clear_ctor_DrawableImage
 
@@ -6658,15 +6658,15 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_CreateTexture_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_CreateTexture_ctor_DrawableImage(uint64_t *argument1,int64_t *argument2)
+uint64_t * Scaleform_Render_DICommand_CreateTexture_ctor_DrawableImage(uint64_t *self,int64_t *image)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_CreateTexture_vftable);
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_CreateTexture_vftable);
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_CreateTexture_ctor_DrawableImage
 
@@ -7033,22 +7033,22 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_GetColorBoundsRect_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DrawableImage(uint64_t *argument1,int64_t *argument2,uint32_t argument3,uint32_t argument4, uint8_t argument5,uint64_t argument6)
+uint64_t * Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t mask,uint32_t color, uint8_t findColor,uint64_t result)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *(uint32_t *)(argument1 + 2) = argument3;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_GetColorBoundsRect_vftable);
-  *(uint32_t *)((int64_t)argument1 + 0x14) = argument4;
-  *(uint8_t *)(argument1 + 3) = argument5;
-  argument1[4] = argument6;
-  if ((char)argument2[9] == '\0') {
-    *(uint8_t *)((int64_t)argument1 + 0x13) = 0;
+  self[1] = (uint64_t)image;
+  *(uint32_t *)(self + 2) = mask;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_GetColorBoundsRect_vftable);
+  *(uint32_t *)((int64_t)self + 0x14) = color;
+  *(uint8_t *)(self + 3) = findColor;
+  self[4] = result;
+  if ((char)image[9] == '\0') {
+    *(uint8_t *)((int64_t)self + 0x13) = 0;
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DrawableImage
 
@@ -7190,28 +7190,28 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_GetPixels_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_GetPixels_ctor_DrawableImage(uint64_t *argument1,int64_t *argument2,uint32_t *argument3,uint64_t argument4, uint64_t argument5)
+uint64_t * Scaleform_Render_DICommand_GetPixels_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t *srcRect,uint64_t provider, uint64_t result)
 {
   uint32_t value1;
   uint32_t value2;
   uint32_t value3;
 
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_GetPixels_vftable);
-  value1 = argument3[3];
-  value2 = argument3[2];
-  value3 = argument3[1];
-  *(uint32_t *)(argument1 + 2) = *argument3;
-  *(uint32_t *)((int64_t)argument1 + 0x14) = value3;
-  *(uint32_t *)(argument1 + 3) = value2;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = value1;
-  argument1[5] = argument5;
-  argument1[4] = argument4;
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_GetPixels_vftable);
+  value1 = srcRect[3];
+  value2 = srcRect[2];
+  value3 = srcRect[1];
+  *(uint32_t *)(self + 2) = *srcRect;
+  *(uint32_t *)((int64_t)self + 0x14) = value3;
+  *(uint32_t *)(self + 3) = value2;
+  *(uint32_t *)((int64_t)self + 0x1c) = value1;
+  self[5] = result;
+  self[4] = provider;
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_GetPixels_ctor_DrawableImage
 
@@ -7279,27 +7279,27 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_Histogram_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_Histogram_ctor_DrawableImage(uint64_t *argument1,int64_t *argument2,uint32_t *argument3,uint64_t argument4)
+uint64_t * Scaleform_Render_DICommand_Histogram_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t *srcRect,uint64_t result)
 {
   uint32_t value1;
   uint32_t value2;
   uint32_t value3;
 
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_Histogram_vftable);
-  value1 = argument3[3];
-  value2 = argument3[2];
-  value3 = argument3[1];
-  *(uint32_t *)(argument1 + 2) = *argument3;
-  *(uint32_t *)((int64_t)argument1 + 0x14) = value3;
-  *(uint32_t *)(argument1 + 3) = value2;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = value1;
-  argument1[4] = argument4;
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_Histogram_vftable);
+  value1 = srcRect[3];
+  value2 = srcRect[2];
+  value3 = srcRect[1];
+  *(uint32_t *)(self + 2) = *srcRect;
+  *(uint32_t *)((int64_t)self + 0x14) = value3;
+  *(uint32_t *)(self + 3) = value2;
+  *(uint32_t *)((int64_t)self + 0x1c) = value1;
+  self[4] = result;
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Histogram_ctor_DrawableImage
 
@@ -7428,32 +7428,32 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_HitTest_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_HitTest_ctor_ImageBase(uint64_t *argument1,int64_t *argument2,int64_t *argument3,uint32_t *argument4, uint32_t *argument5,uint32_t argument6,uint32_t argument7,uint64_t argument8)
+uint64_t * Scaleform_Render_DICommand_HitTest_ctor_ImageBase(uint64_t *self,int64_t *image,int64_t *secondImage,uint32_t *firstPoint, uint32_t *secondPoint,uint32_t firstThreshold,uint32_t secondThreshold,uint64_t result)
 {
   uint32_t value1;
 
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_HitTest_vftable);
-  if (argument3 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument3 + 8)))((uint64_t)(argument3));
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_HitTest_vftable);
+  if (secondImage != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*secondImage + 8)))((uint64_t)(secondImage));
   }
-  argument1[2] = (uint64_t)argument3;
-  argument1[3] = 0;
-  argument1[4] = 0;
-  value1 = argument4[1];
-  *(uint32_t *)(argument1 + 5) = *argument4;
-  *(uint32_t *)((int64_t)argument1 + 0x2c) = value1;
-  value1 = argument5[1];
-  *(uint32_t *)(argument1 + 6) = *argument5;
-  *(uint32_t *)((int64_t)argument1 + 0x34) = value1;
-  *(uint32_t *)(argument1 + 7) = argument6;
-  *(uint32_t *)((int64_t)argument1 + 0x3c) = argument7;
-  argument1[8] = argument8;
-  return argument1;
+  self[2] = (uint64_t)secondImage;
+  self[3] = 0;
+  self[4] = 0;
+  value1 = firstPoint[1];
+  *(uint32_t *)(self + 5) = *firstPoint;
+  *(uint32_t *)((int64_t)self + 0x2c) = value1;
+  value1 = secondPoint[1];
+  *(uint32_t *)(self + 6) = *secondPoint;
+  *(uint32_t *)((int64_t)self + 0x34) = value1;
+  *(uint32_t *)(self + 7) = firstThreshold;
+  *(uint32_t *)((int64_t)self + 0x3c) = secondThreshold;
+  self[8] = result;
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_HitTest_ctor_ImageBase
 
@@ -7586,20 +7586,20 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_Noise_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_Noise_ctor_DrawableImage(uint64_t *argument1,int64_t *argument2,uint32_t argument3,uint32_t argument4, uint32_t argument5,uint32_t argument6,uint8_t argument7)
+uint64_t * Scaleform_Render_DICommand_Noise_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t randomSeed,uint32_t low, uint32_t high,uint32_t channelMask,uint8_t grayscale)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *(uint32_t *)(argument1 + 2) = argument3;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_Noise_vftable);
-  *(uint32_t *)(argument1 + 3) = argument5;
-  *(uint32_t *)((int64_t)argument1 + 0x14) = argument4;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = argument6;
-  *(uint8_t *)(argument1 + 4) = argument7;
-  return argument1;
+  self[1] = (uint64_t)image;
+  *(uint32_t *)(self + 2) = randomSeed;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_Noise_vftable);
+  *(uint32_t *)(self + 3) = high;
+  *(uint32_t *)((int64_t)self + 0x14) = low;
+  *(uint32_t *)((int64_t)self + 0x1c) = channelMask;
+  *(uint8_t *)(self + 4) = grayscale;
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Noise_ctor_DrawableImage
 
@@ -8069,28 +8069,28 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_SetPixels_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_SetPixels_ctor_DrawableImage(uint64_t *argument1,int64_t *argument2,uint32_t *argument3,uint64_t argument4, uint64_t argument5)
+uint64_t * Scaleform_Render_DICommand_SetPixels_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t *destRect,uint64_t provider, uint64_t result)
 {
   uint32_t value1;
   uint32_t value2;
   uint32_t value3;
 
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
-  if (argument2 != (int64_t *)0x0) {
-    ((Callback1V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2));
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
+  if (image != (int64_t *)0x0) {
+    ((Callback1V)(*(uint64_t *)(*image + 8)))((uint64_t)(image));
   }
-  argument1[1] = (uint64_t)argument2;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_SetPixels_vftable);
-  value1 = argument3[3];
-  value2 = argument3[2];
-  value3 = argument3[1];
-  *(uint32_t *)(argument1 + 2) = *argument3;
-  *(uint32_t *)((int64_t)argument1 + 0x14) = value3;
-  *(uint32_t *)(argument1 + 3) = value2;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = value1;
-  argument1[5] = argument5;
-  argument1[4] = argument4;
-  return argument1;
+  self[1] = (uint64_t)image;
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_SetPixels_vftable);
+  value1 = destRect[3];
+  value2 = destRect[2];
+  value3 = destRect[1];
+  *(uint32_t *)(self + 2) = *destRect;
+  *(uint32_t *)((int64_t)self + 0x14) = value3;
+  *(uint32_t *)(self + 3) = value2;
+  *(uint32_t *)((int64_t)self + 0x1c) = value1;
+  self[5] = result;
+  self[4] = provider;
+  return self;
 }
 }   // namespace ns_Scaleform_Render_DICommand_SetPixels_ctor_DrawableImage
 
@@ -8303,7 +8303,7 @@ struct Vol_8_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3)
+uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* self, uint64_t controlContext, uint64_t commandQueue, uint64_t i)
 {
     uint32_t h8;
     uint8_t* v0;
@@ -8320,57 +8320,57 @@ uint64_t Scaleform_Render_DrawableImageContext_ctor(uint8_t* a0, uint64_t a1, ui
     uint64_t r7;
     uint8_t* t8;
     uint8_t* r9;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    ((Vol_8_uint32_t*)(a0))->f = 1;
-    *(uint64_t*)(a0 + 0x28) = (uint64_t)0;
-    ((Vol_148_uint64_t*)(a0))->f = a1;
-    *(uint64_t*)(a0 + 0x30) = (uint64_t)0;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_Render_DrawableImageContext_vftable_RefCountBase;
-    *(uint64_t*)(a0 + 0x150) = a2;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)Scaleform_Render_DrawableImageContext_vftable_ContextImpl;
-    Scaleform_Lock_ctor((a0 + 0x158), 0);
-    *(uint64_t*)(a0 + 0x180) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x188) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x190) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x198) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x1a0) = *(uint64_t*)((uint8_t*)(uint8_t*)a3);
-    *(uint64_t*)(a0 + 0x1a8) = *(uint64_t*)((uint8_t*)(uint8_t*)a3 + 0x8);
-    *(uint64_t*)(a0 + 0x1b0) = *(uint64_t*)((uint8_t*)(uint8_t*)a3 + 0x10);
-    *(uint64_t*)(a0 + 0x1b8) = *(uint64_t*)((uint8_t*)(uint8_t*)a3 + 0x18);
-    if (((uint64_t)(a0 + 0x38) != (uint64_t)0)) {
+    *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    ((Vol_8_uint32_t*)(self))->f = 1;
+    *(uint64_t*)(self + 0x28) = (uint64_t)0;
+    ((Vol_148_uint64_t*)(self))->f = controlContext;
+    *(uint64_t*)(self + 0x30) = (uint64_t)0;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_Render_DrawableImageContext_vftable_RefCountBase;
+    *(uint64_t*)(self + 0x150) = commandQueue;
+    *(uint64_t*)(self + 0x10) = (uint64_t)Scaleform_Render_DrawableImageContext_vftable_ContextImpl;
+    Scaleform_Lock_ctor((self + 0x158), 0);
+    *(uint64_t*)(self + 0x180) = (uint64_t)0;
+    *(uint64_t*)(self + 0x188) = (uint64_t)0;
+    *(uint64_t*)(self + 0x190) = (uint64_t)0;
+    *(uint64_t*)(self + 0x198) = (uint64_t)0;
+    *(uint64_t*)(self + 0x1a0) = *(uint64_t*)((uint8_t*)(uint8_t*)i);
+    *(uint64_t*)(self + 0x1a8) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x8);
+    *(uint64_t*)(self + 0x1b0) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x10);
+    *(uint64_t*)(self + 0x1b8) = *(uint64_t*)((uint8_t*)(uint8_t*)i + 0x18);
+    if (((uint64_t)(self + 0x38) != (uint64_t)0)) {
         t0 = Scaleform_Memory_pGlobalHeap;
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-        r2 = ((uint64_t (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x78))(t0, a0);
+        r2 = ((uint64_t (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x78))(t0, self);
         t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x78);
-        r4 = Scaleform_Render_ContextImpl_Context_ctor((a0 + 0x38), (uint8_t*)r2);
-        v0 = (a0 + 0x38);
+        r4 = Scaleform_Render_ContextImpl_Context_ctor((self + 0x38), (uint8_t*)r2);
+        v0 = (self + 0x38);
         v1 = r4;
     } else {
         v0 = 0;
         v1 = 0;
     }
-    *(uint64_t*)(a0 + 0x30) = (uint64_t)v1;
+    *(uint64_t*)(self + 0x30) = (uint64_t)v1;
     t5 = Scaleform_Memory_pGlobalHeap;
     h8 = 2;
     t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5);
-    r7 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70))(t5, a0, 0xf0, (uint8_t*)&h8);
+    r7 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70))(t5, self, 0xf0, (uint8_t*)&h8);
     t8 = *(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x70);
     if ((r7 != (uint64_t)0)) {
-        r9 = Scaleform_Render_DICommandQueue_ctor((uint8_t*)r7, a0);
+        r9 = Scaleform_Render_DICommandQueue_ctor((uint8_t*)r7, self);
         v2 = r9;
         v3 = r9;
     } else {
         v2 = 0;
         v3 = 0;
     }
-    if ((*(uint64_t*)(a0 + 0x198) != (uint64_t)0)) {
-        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(a0 + 0x198));
+    if ((*(uint64_t*)(self + 0x198) != (uint64_t)0)) {
+        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x198));
     }
-    *(uint64_t*)(a0 + 0x198) = (uint64_t)v2;
-    if ((((uint64_t*)(a0 + 0x148))[0] != (uint64_t)0)) {
-        Scaleform_Render_ContextImpl_Context_AddCaptureNotify((uint8_t*)*(uint64_t*)(a0 + 0x148), (a0 + 0x10));
+    *(uint64_t*)(self + 0x198) = (uint64_t)v2;
+    if ((((uint64_t*)(self + 0x148))[0] != (uint64_t)0)) {
+        Scaleform_Render_ContextImpl_Context_AddCaptureNotify((uint8_t*)*(uint64_t*)(self + 0x148), (self + 0x10));
     }
-    return (uint64_t)a0;
+    return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_Render_DrawableImageContext_ctor
 
@@ -13156,19 +13156,19 @@ extern bool Scaleform_Render_DICommand_ExecuteSWOnAddCommand(Context* context, M
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*,uint32_t,void*);
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 
-void Scaleform_Render_DrawableImage_Noise(MainObj* obj, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint8_t a6)
+void Scaleform_Render_DrawableImage_Noise(MainObj* obj, uint32_t randomSeed, uint32_t low, uint32_t high, uint32_t channelMask, uint8_t grayscale)
 {
     Context context;
     context.header = reinterpret_cast<const ContextVtable*>(&Scaleform_Render_DICommand_vftable);
     if (obj != 0)
         obj->unk08();
     context.obj = obj;
-    context.a5 = a5;
+    context.a5 = channelMask;
     context.header = &Scaleform_Render_DICommand_Noise_vftable;
-    context.a6 = a6;
-    context.a2 = a2;
-    context.a3 = a3;
-    context.a4 = a4;
+    context.a6 = grayscale;
+    context.a2 = randomSeed;
+    context.a3 = low;
+    context.a4 = high;
 
     InnerB* inner = obj->inner;
     if (inner != 0 && inner->innerC != 0)
@@ -13470,12 +13470,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x1422db660
-void ShapeDataFloatMP::RectanglePath(float x1, float y1, float x2, float y2)
+void ShapeDataFloatMP::RectanglePath(float self, float y1, float x2, float y2)
 {
-    pData->MoveTo(x1, y1);
+    pData->MoveTo(self, y1);
     pData->LineTo(x2, y1);
     pData->LineTo(x2, y2);
-    pData->LineTo(x1, y2);
+    pData->LineTo(self, y2);
     pData->ClosePath();
     pData->EndPath();
 }

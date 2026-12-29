@@ -402,7 +402,7 @@ uint64_t BSTArray_ForEach_lambda_6e953b57(uint64_t, uint64_t);
 
 extern unsigned char BSConnectPoint_Parents_TagS[];
 
-uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arg1, uint64_t arg2)
+uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t arMount)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -410,13 +410,13 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arg1, uint64_t arg2)
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arMount);
     localState2 = 0;
-    const uint64_t callResult241 = (*reinterpret_cast<const MemberCallback_18*>(value61 + 0x460))(arg2);
+    const uint64_t callResult241 = (*reinterpret_cast<const MemberCallback_18*>(value61 + 0x460))(arMount);
     if (!(callResult241 == 0)) {
         const uint64_t callResult451 = NiObjectNET_GetExtraData(callResult241, reinterpret_cast<uintptr_t>(BSConnectPoint_Parents_TagS));
         if (!(callResult451 == 0)) {
-            localState1.value1 = arg1;
+            localState1.value1 = arRider;
             localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
             BSTArray_ForEach_lambda_6e953b57(callResult451 + 0x18, reinterpret_cast<uintptr_t>(&localState1));
         }

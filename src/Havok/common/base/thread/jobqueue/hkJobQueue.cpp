@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "shared/ItemList.h"
 #include "havok_base.h"
+#include "fields/hkJobQueue.h"
 
 // @f4 0x1418f0010
 namespace ns_hkJobQueue_getNextJob {
@@ -425,21 +426,21 @@ namespace ns_hkJobQueue_checkQueueAndReleaseOneWaitingThread {
 extern void hkSemaphore_release_hkWin32Semaphore_2(uint64_t, uint64_t);
 extern void hkJobQueue_releaseOneWaitingThread(uint64_t, uint64_t);
 
-void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t argument1,int argument2,int64_t argument3)
+void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t self,int queueIndex,int64_t data)
 {
   int64_t value1;
   short value2;
 
-  if (argument2 < *(int *)(argument1 + 200)) {
-    value1 = argument3 + (int64_t)argument2 * 2;
+  if (queueIndex < ((fields::hkJobQueue *)self)->m_numQueueSemaphores) {
+    value1 = data + (int64_t)queueIndex * 2;
     value2 = *(short *)(value1 + 0x2a);
     if (value2 != 0) {
       *(short *)(value1 + 0x2a) = value2 + -1;
-      hkSemaphore_release_hkWin32Semaphore_2((uint64_t)(*(uint64_t *)(argument1 + 0xa0 + (int64_t)argument2 * 8)), (uint64_t)(1));
+      hkSemaphore_release_hkWin32Semaphore_2((uint64_t)(*(uint64_t *)(self + 0xa0 + (int64_t)queueIndex * 8)), (uint64_t)(1));
       return;
     }
   }
-  hkJobQueue_releaseOneWaitingThread((uint64_t)(argument1), (uint64_t)(argument3));
+  hkJobQueue_releaseOneWaitingThread((uint64_t)(self), (uint64_t)(data));
   return;
 }
 }   // namespace ns_hkJobQueue_checkQueueAndReleaseOneWaitingThread
@@ -530,7 +531,7 @@ namespace ns_hkJobQueue_lockQueue {
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 void* hkJobQueue_lockQueue(void* self) {
     EnterCriticalSection(self);
-    return *(void**)((char*)self + 0x28);
+    return *(void* *)&((fields::hkJobQueue *)self)->m_data;
 }
 }   // namespace ns_hkJobQueue_lockQueue
 

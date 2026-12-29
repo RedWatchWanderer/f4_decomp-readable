@@ -122,14 +122,14 @@ namespace ns_Calendar_dtor {
 extern char* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void Calendar_dtor(char* arg0)
+void Calendar_dtor(char* self)
 {
-    *reinterpret_cast<char**>((arg0 + 0x8)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x18)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x20)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x28)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x30)) = 0;
+    *reinterpret_cast<char**>((self + 0x8)) = 0;
+    *reinterpret_cast<char**>((self + 0x10)) = 0;
+    *reinterpret_cast<char**>((self + 0x18)) = 0;
+    *reinterpret_cast<char**>((self + 0x20)) = 0;
+    *reinterpret_cast<char**>((self + 0x28)) = 0;
+    *reinterpret_cast<char**>((self + 0x30)) = 0;
     BSTSingletonSDMBase_pinstanceS_Calendar = 0;
 }
 }   // namespace ns_Calendar_dtor

@@ -127,37 +127,37 @@ union FlaggedFloat {
     unsigned int bits;
 };
 
-void DetectionState_SetDetectionData(Entry* a1, int a2, unsigned int a3, bool a4, FlaggedFloat a5, int a6, const unsigned int* a7, const unsigned int* a8, const unsigned int* a9) {
-    a1->modeRaw &= 0xFFFFFF80u;
-    a1->pair = a2;
-    unsigned int packed = (unsigned int)(a5.flag & 1) | ((a6 & 7) << 1);
-    packed = (packed << 1) | (unsigned int)(a4 & 1);
-    packed = (packed << 2) | (a3 & 3);
-    a1->modeRaw |= packed;
-    if (a1->m_c) {
-        a5.value = AITimer_fTimer;
-        a1->v40 = a5.bits;
-        a1->base[0] = a7[0];
-        a1->base[1] = a7[1];
-        a1->base[2] = a7[2];
-        a1->alt[0] = a9[0];
-        a1->alt[1] = a9[1];
-        a1->alt[2] = a9[2];
+void DetectionState_SetDetectionData(Entry* self, int aDetectionLevel, unsigned int aeDetectionType, bool abLOS, FlaggedFloat ab360LOS, int aeLOSLocation, const unsigned int* arTargetLocation, const unsigned int* arDetectedLocation, const unsigned int* arVisibleLocation) {
+    self->modeRaw &= 0xFFFFFF80u;
+    self->pair = aDetectionLevel;
+    unsigned int packed = (unsigned int)(ab360LOS.flag & 1) | ((aeLOSLocation & 7) << 1);
+    packed = (packed << 1) | (unsigned int)(abLOS & 1);
+    packed = (packed << 2) | (aeDetectionType & 3);
+    self->modeRaw |= packed;
+    if (self->m_c) {
+        ab360LOS.value = AITimer_fTimer;
+        self->v40 = ab360LOS.bits;
+        self->base[0] = arTargetLocation[0];
+        self->base[1] = arTargetLocation[1];
+        self->base[2] = arTargetLocation[2];
+        self->alt[0] = arVisibleLocation[0];
+        self->alt[1] = arVisibleLocation[1];
+        self->alt[2] = arVisibleLocation[2];
     }
-    int m = (a1->countLo > a1->countHi) ? a1->countLo : a1->countHi;
+    int m = (self->countLo > self->countHi) ? self->countLo : self->countHi;
     if (m > 0) {
-        a5.value = AITimer_fTimer;
-        a1->v44 = a5.bits;
-        a1->active[0] = a8[0];
-        a1->active[1] = a8[1];
-        a1->active[2] = a8[2];
+        ab360LOS.value = AITimer_fTimer;
+        self->v44 = ab360LOS.bits;
+        self->active[0] = arDetectedLocation[0];
+        self->active[1] = arDetectedLocation[1];
+        self->active[2] = arDetectedLocation[2];
     } else if (m == 0) {
-        a1->inactive[0] = a8[0];
-        a1->inactive[1] = a8[1];
-        a1->inactive[2] = a8[2];
+        self->inactive[0] = arDetectedLocation[0];
+        self->inactive[1] = arDetectedLocation[1];
+        self->inactive[2] = arDetectedLocation[2];
     }
-    a5.value = AITimer_fTimer;
-    a1->v48 = a5.bits;
+    ab360LOS.value = AITimer_fTimer;
+    self->v48 = ab360LOS.bits;
 }
 }   // namespace ns_DetectionState_SetDetectionData
 

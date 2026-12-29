@@ -857,12 +857,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_SoundMgrInternal(char* arg0)
+void BSTScatterTableDefaultKVStorage_dtor_SoundMgrInternal(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -931,12 +931,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_SoundMgrInternal(char* arg0)
+void BSTSmartPointer_dtor_SoundMgrInternal(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor((value1 + 0x8));
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {

@@ -8,11 +8,11 @@
 namespace ns_Scaleform_Lock_Locker_ctor {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 
-uint64_t * Scaleform_Lock_Locker_ctor(uint64_t *argument1,uint64_t argument2)
+uint64_t * Scaleform_Lock_Locker_ctor(uint64_t *self,uint64_t plock)
 {
-  *argument1 = argument2;
-  EnterCriticalSection((void *)(argument2));
-  return argument1;
+  *self = plock;
+  EnterCriticalSection((void *)(plock));
+  return self;
 }
 }   // namespace ns_Scaleform_Lock_Locker_ctor
 
@@ -20,11 +20,11 @@ uint64_t * Scaleform_Lock_Locker_ctor(uint64_t *argument1,uint64_t argument2)
 namespace ns_Scaleform_LockSafe_Locker_ctor {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 
-uint64_t * Scaleform_LockSafe_Locker_ctor(uint64_t *argument1,uint64_t argument2)
+uint64_t * Scaleform_LockSafe_Locker_ctor(uint64_t *self,uint64_t lock)
 {
-  *argument1 = argument2;
-  EnterCriticalSection((void *)(argument2));
-  return argument1;
+  *self = lock;
+  EnterCriticalSection((void *)(lock));
+  return self;
 }
 }   // namespace ns_Scaleform_LockSafe_Locker_ctor
 
@@ -487,10 +487,10 @@ public:
     ~CriticalSectionGuard() { LeaveCriticalSection(lock_); }
 };
 
-uint64_t Scaleform_MemoryHeapMH_GetFootprint(uint64_t arg1)
+uint64_t Scaleform_MemoryHeapMH_GetFootprint(uint64_t self)
 {
-    CriticalSectionGuard lockGuard(reinterpret_cast<CRITICAL_SECTION*>(arg1 + 0x98));
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc8);
+    CriticalSectionGuard lockGuard(reinterpret_cast<CRITICAL_SECTION*>(self + 0x98));
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xc8);
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value291 + 0x230);
     return value391;
 }
@@ -963,7 +963,7 @@ struct RequestOwner {
 
 // Runs one request through the owner's handler, passing a scratch buffer.
 // src: reasoned name
-void Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap_2(RequestOwner* self, void* arg2, void* arg3, void* request,
+void Scaleform_MemoryHeapMH_allocMem_HeapMH_PageInfoMH_HeapMH_MemoryHeap_2(RequestOwner* self, void* parentInfo, void* thisPtr, void* request,
                    void* unused, uint8_t flag)
 {
     char storage[0x20];

@@ -2972,7 +2972,7 @@ namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ct
 void std_Func_class_Do_alloc_KeywordStoryEventArgConverter(char*, void*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_KeywordStoryEventArgConverter(char* arg0, char* arg1)
+char* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_KeywordStoryEventArgConverter(char* self, char* aFunc)
 {
     struct Local20 {
         uint32_t f0;
@@ -2987,26 +2987,26 @@ char* BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Keyw
     };
     Local20 out1;
     uint64_t out2;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(aFunc);
     out1.f0 = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x4));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((aFunc + 0x4));
     out1.f4 = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((aFunc + 0x8));
     out1.f8 = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((arg1 + 0xC));
+    uint32_t value4 = *reinterpret_cast<uint32_t*>((aFunc + 0xC));
     out1.fC = value4;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg1 + 0x10));
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((aFunc + 0x10));
     out1.f10 = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x14));
+    uint32_t value6 = *reinterpret_cast<uint32_t*>((aFunc + 0x14));
     out1.f14 = value6;
-    char* value7 = *reinterpret_cast<char**>((arg1 + 0x18));
+    char* value7 = *reinterpret_cast<char**>((aFunc + 0x18));
     out1.f18 = value7;
-    char* value8 = *reinterpret_cast<char**>((arg1 + 0x20));
+    char* value8 = *reinterpret_cast<char**>((aFunc + 0x20));
     out1.f20 = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
+    uint32_t value9 = *reinterpret_cast<uint32_t*>((aFunc + 0x28));
     out1.f28 = value9;
-    std_Func_class_Do_alloc_KeywordStoryEventArgConverter(arg0, &out1, &out2);
-    return arg0;
+    std_Func_class_Do_alloc_KeywordStoryEventArgConverter(self, &out1, &out2);
+    return self;
 }
 }   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_KeywordStoryEventArgConverter
 
@@ -5482,11 +5482,11 @@ struct ErrorHandler {
     void* vtable;
 };
 
-void GameScript_LogObjectError_lambda_669174e3(void* arg0, void* arg1, ErrorHandler* handler, uint32_t severity, uint32_t extra)
+void GameScript_LogObjectError_lambda_669174e3(void* aNameFunctor, void* apError, ErrorHandler* handler, uint32_t severity, uint32_t extra)
 {
     LambdaCapture capture;
-    capture.arg0 = arg0;
-    capture.arg1 = arg1;
+    capture.arg0 = aNameFunctor;
+    capture.arg1 = apError;
 
     CachedErrorMessageImpl message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -5528,11 +5528,11 @@ struct ErrorHandler {
     void* vtable;
 };
 
-void GameScript_LogObjectError_lambda_a1c4875e(void* arg0, void* arg1, ErrorHandler* handler, uint32_t severity, uint32_t extra)
+void GameScript_LogObjectError_lambda_a1c4875e(void* aNameFunctor, void* apError, ErrorHandler* handler, uint32_t severity, uint32_t extra)
 {
     LambdaCapture capture;
-    capture.arg0 = arg0;
-    capture.arg1 = arg1;
+    capture.arg0 = aNameFunctor;
+    capture.arg1 = apError;
 
     CachedErrorMessageImpl message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -5574,11 +5574,11 @@ struct ErrorHandler {
     void* vtable;
 };
 
-void GameScript_LogObjectError_lambda_c5ed8583(void* arg0, void* arg1, ErrorHandler* handler, uint32_t severity, uint32_t extra)
+void GameScript_LogObjectError_lambda_c5ed8583(void* aNameFunctor, void* apError, ErrorHandler* handler, uint32_t severity, uint32_t extra)
 {
     LambdaCapture capture;
-    capture.arg0 = arg0;
-    capture.arg1 = arg1;
+    capture.arg0 = aNameFunctor;
+    capture.arg1 = apError;
 
     CachedErrorMessageImpl message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -5620,11 +5620,11 @@ struct ErrorHandler {
     void* vtable;
 };
 
-void GameScript_LogObjectError_lambda_c64b4243(void* arg0, void* arg1, ErrorHandler* handler, uint32_t severity, uint32_t extra)
+void GameScript_LogObjectError_lambda_c64b4243(void* aNameFunctor, void* apError, ErrorHandler* handler, uint32_t severity, uint32_t extra)
 {
     LambdaCapture capture;
-    capture.arg0 = arg0;
-    capture.arg1 = arg1;
+    capture.arg0 = aNameFunctor;
+    capture.arg1 = apError;
 
     CachedErrorMessageImpl message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -6461,31 +6461,31 @@ struct Cls {
     int i20;
 };
 
-extern "C" Cls* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_RefStoryEventArgConverter(Cls* self, void* a2, void* a3, uint8_t* a4, uint8_t* a5, uint8_t* a6)
+extern "C" Cls* GameScript_StoryEventArguments_ctor_LocationStoryEventArgConverter_RefStoryEventArgConverter(Cls* self, void* aEvent, void* arVM, uint8_t* asArg1Name, uint8_t* asArg2Name, uint8_t* asArg3Name)
 {
-    int ebx = (int)(int8_t)a4[1];
-    int eax = (int)(int8_t)a4[0];
-    int edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(a2) + 4);
+    int ebx = (int)(int8_t)asArg1Name[1];
+    int eax = (int)(int8_t)asArg1Name[0];
+    int edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(aEvent) + 4);
     ebx = (ebx << 8) + eax;
     void* rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->i00 = BGSStoryEventManager_GetEventMemberIndex(rax, edi, ebx);
 
-    edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(a2) + 4);
-    ebx = (int)(int8_t)a5[1];
-    eax = (int)(int8_t)a5[0];
+    edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(aEvent) + 4);
+    ebx = (int)(int8_t)asArg2Name[1];
+    eax = (int)(int8_t)asArg2Name[0];
     ebx = (ebx << 8) + eax;
     rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->i04 = BGSStoryEventManager_GetEventMemberIndex(rax, edi, ebx);
 
-    edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(a2) + 4);
-    ebx = (int)(int8_t)a6[1];
-    eax = (int)(int8_t)a6[0];
+    edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(aEvent) + 4);
+    ebx = (int)(int8_t)asArg3Name[1];
+    eax = (int)(int8_t)asArg3Name[0];
     ebx = (ebx << 8) + eax;
     rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->i08 = BGSStoryEventManager_GetEventMemberIndex(rax, edi, ebx);
 
-    (&self->p10)[0] = a2;
-    self->p18 = a3;
+    (&self->p10)[0] = aEvent;
+    self->p18 = arVM;
     self->i20 = 3;
     return self;
 }
@@ -6611,46 +6611,46 @@ struct Dst {
     uint32_t unk28;
 };
 
-extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self, Src* src, void* a3, int8_t* a4, int8_t* a5, int8_t* a6, int8_t* a7, int8_t* a8)
+extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils(Dst* self, Src* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
 {
     uint32_t v = src->unk04;
 
-    int b0 = a4[1];
-    int b1 = a4[0];
+    int b0 = asArg1Name[1];
+    int b1 = asArg1Name[0];
     uint32_t key0 = (uint32_t)((b0 << 8) + b1);
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
     uint32_t v1 = src->unk04;
-    int c0 = a5[1];
-    int c1 = a5[0];
+    int c0 = asArg2Name[1];
+    int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
     uint32_t v2 = src->unk04;
-    int d0 = a6[1];
-    int d1 = a6[0];
+    int d0 = asArg3Name[1];
+    int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
     uint32_t v3 = src->unk04;
-    int e0 = a7[1];
-    int e1 = a7[0];
+    int e0 = asArg4Name[1];
+    int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
     uint32_t v4 = src->unk04;
-    int f0 = a8[1];
-    int f1 = a8[0];
+    int f0 = asArg5Name[1];
+    int f1 = asArg5Name[0];
     uint32_t key4 = (uint32_t)((f0 << 8) + f1);
     void* h4 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     (&self->unk10)[0] = BGSStoryEventManager_GetEventMemberIndex(h4, v4, key4);
 
     self->unk18 = src;
-    self->unk20 = a3;
+    self->unk20 = arVM;
     self->unk28 = 5;
     return self;
 }
@@ -6917,46 +6917,46 @@ struct Dst {
     uint32_t unk28;
 };
 
-extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(Dst* self, Src* src, void* a3, int8_t* a4, int8_t* a5, int8_t* a6, int8_t* a7, int8_t* a8)
+extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_5(Dst* self, Src* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
 {
     uint32_t v = src->unk04;
 
-    int b0 = a4[1];
-    int b1 = a4[0];
+    int b0 = asArg1Name[1];
+    int b1 = asArg1Name[0];
     uint32_t key0 = (uint32_t)((b0 << 8) + b1);
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
     uint32_t v1 = src->unk04;
-    int c0 = a5[1];
-    int c1 = a5[0];
+    int c0 = asArg2Name[1];
+    int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
     uint32_t v2 = src->unk04;
-    int d0 = a6[1];
-    int d1 = a6[0];
+    int d0 = asArg3Name[1];
+    int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
     uint32_t v3 = src->unk04;
-    int e0 = a7[1];
-    int e1 = a7[0];
+    int e0 = asArg4Name[1];
+    int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
     uint32_t v4 = src->unk04;
-    int f0 = a8[1];
-    int f1 = a8[0];
+    int f0 = asArg5Name[1];
+    int f1 = asArg5Name[0];
     uint32_t key4 = (uint32_t)((f0 << 8) + f1);
     void* h4 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     (&self->unk10)[0] = BGSStoryEventManager_GetEventMemberIndex(h4, v4, key4);
 
     self->unk18 = src;
-    self->unk20 = a3;
+    self->unk20 = arVM;
     self->unk28 = 5;
     return self;
 }
@@ -6984,46 +6984,46 @@ struct Dst {
     uint32_t unk28;
 };
 
-extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* self, Src* src, void* a3, int8_t* a4, int8_t* a5, int8_t* a6, int8_t* a7, int8_t* a8)
+extern "C" Dst* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_6(Dst* self, Src* src, void* arVM, int8_t* asArg1Name, int8_t* asArg2Name, int8_t* asArg3Name, int8_t* asArg4Name, int8_t* asArg5Name)
 {
     uint32_t v = src->unk04;
 
-    int b0 = a4[1];
-    int b1 = a4[0];
+    int b0 = asArg1Name[1];
+    int b1 = asArg1Name[0];
     uint32_t key0 = (uint32_t)((b0 << 8) + b1);
     void* h0 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk00 = BGSStoryEventManager_GetEventMemberIndex(h0, v, key0);
 
     uint32_t v1 = src->unk04;
-    int c0 = a5[1];
-    int c1 = a5[0];
+    int c0 = asArg2Name[1];
+    int c1 = asArg2Name[0];
     uint32_t key1 = (uint32_t)((c0 << 8) + c1);
     void* h1 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk04 = BGSStoryEventManager_GetEventMemberIndex(h1, v1, key1);
 
     uint32_t v2 = src->unk04;
-    int d0 = a6[1];
-    int d1 = a6[0];
+    int d0 = asArg3Name[1];
+    int d1 = asArg3Name[0];
     uint32_t key2 = (uint32_t)((d0 << 8) + d1);
     void* h2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk08 = BGSStoryEventManager_GetEventMemberIndex(h2, v2, key2);
 
     uint32_t v3 = src->unk04;
-    int e0 = a7[1];
-    int e1 = a7[0];
+    int e0 = asArg4Name[1];
+    int e1 = asArg4Name[0];
     uint32_t key3 = (uint32_t)((e0 << 8) + e1);
     void* h3 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->unk0c = BGSStoryEventManager_GetEventMemberIndex(h3, v3, key3);
 
     uint32_t v4 = src->unk04;
-    int f0 = a8[1];
-    int f1 = a8[0];
+    int f0 = asArg5Name[1];
+    int f1 = asArg5Name[0];
     uint32_t key4 = (uint32_t)((f0 << 8) + f1);
     void* h4 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     (&self->unk10)[0] = BGSStoryEventManager_GetEventMemberIndex(h4, v4, key4);
 
     self->unk18 = src;
-    self->unk20 = a3;
+    self->unk20 = arVM;
     self->unk28 = 5;
     return self;
 }
@@ -7371,31 +7371,31 @@ struct Cls {
     int i20;
 };
 
-extern "C" Cls* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_9(Cls* self, void* a2, void* a3, uint8_t* a4, uint8_t* a5, uint8_t* a6)
+extern "C" Cls* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_9(Cls* self, void* aEvent, void* arVM, uint8_t* asArg1Name, uint8_t* asArg2Name, uint8_t* asArg3Name)
 {
-    int ebx = (int)(int8_t)a4[1];
-    int eax = (int)(int8_t)a4[0];
-    int edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(a2) + 4);
+    int ebx = (int)(int8_t)asArg1Name[1];
+    int eax = (int)(int8_t)asArg1Name[0];
+    int edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(aEvent) + 4);
     ebx = (ebx << 8) + eax;
     void* rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->i00 = BGSStoryEventManager_GetEventMemberIndex(rax, edi, ebx);
 
-    edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(a2) + 4);
-    ebx = (int)(int8_t)a5[1];
-    eax = (int)(int8_t)a5[0];
+    edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(aEvent) + 4);
+    ebx = (int)(int8_t)asArg2Name[1];
+    eax = (int)(int8_t)asArg2Name[0];
     ebx = (ebx << 8) + eax;
     rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->i04 = BGSStoryEventManager_GetEventMemberIndex(rax, edi, ebx);
 
-    edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(a2) + 4);
-    ebx = (int)(int8_t)a6[1];
-    eax = (int)(int8_t)a6[0];
+    edi = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(aEvent) + 4);
+    ebx = (int)(int8_t)asArg3Name[1];
+    eax = (int)(int8_t)asArg3Name[0];
     ebx = (ebx << 8) + eax;
     rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     self->i08 = BGSStoryEventManager_GetEventMemberIndex(rax, edi, ebx);
 
-    (&self->p10)[0] = a2;
-    self->p18 = a3;
+    (&self->p10)[0] = aEvent;
+    self->p18 = arVM;
     self->i20 = 3;
     return self;
 }
@@ -10875,9 +10875,9 @@ struct Type3_8
 
 unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGameScriptUtils(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

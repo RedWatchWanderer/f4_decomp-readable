@@ -101,15 +101,15 @@ extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
 struct L0 { char pad[0x300]; void* p300; };
 struct L1 { L0* p0; };
 struct A2 { L1* p0; void* p8; };
-void BGSProcedureStayAway_Process(void* a1, A2* a2)
+void BGSProcedureStayAway_Process(void* self, A2* arContext)
 {
-    L0* p = a2->p0->p0;
+    L0* p = arContext->p0->p0;
     if (!p->p300) return;
     if (Actor_GetProcessLevel(p)) return;
-    if (!a2->p0->p0->p300) return;
-    void* p8 = a2->p8;
-    BGSProcedureStayAway_UpdateExecState(a1, a2);
-    BGSProcedureStayAwayExecState_ProcessHigh(p8, a2);
+    if (!arContext->p0->p0->p300) return;
+    void* p8 = arContext->p8;
+    BGSProcedureStayAway_UpdateExecState(self, arContext);
+    BGSProcedureStayAwayExecState_ProcessHigh(p8, arContext);
 }
 }   // namespace ns_BGSProcedureStayAway_Process
 
@@ -383,12 +383,12 @@ extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
 struct L0 { char pad[0x300]; void* p300; };
 struct L1 { L0* p0; };
 struct A2 { L1* p0; void* p8; };
-void BGSProcedureStayAway_ProcessHigh(void* a1, A2* a2)
+void BGSProcedureStayAway_ProcessHigh(void* self, A2* arContext)
 {
-    if (!a2->p0->p0->p300) return;
-    void* p8 = a2->p8;
-    BGSProcedureStayAway_UpdateExecState(a1, a2);
-    BGSProcedureStayAwayExecState_ProcessHigh(p8, a2);
+    if (!arContext->p0->p0->p300) return;
+    void* p8 = arContext->p8;
+    BGSProcedureStayAway_UpdateExecState(self, arContext);
+    BGSProcedureStayAwayExecState_ProcessHigh(p8, arContext);
 }
 }   // namespace ns_BGSProcedureStayAway_ProcessHigh
 
@@ -409,7 +409,7 @@ namespace ns_BGSProcedureStayAwayExecState_CleanUp {
 extern "C" void* AIProcess_GetPackageThatIsRunning_2(void*);
 extern "C" void Actor_EndInterruptPackage(void*, int);
 struct S { char pad[0x300]; void* p300; };
-void BGSProcedureStayAwayExecState_CleanUp(void* a1, S** pp)
+void BGSProcedureStayAwayExecState_CleanUp(void* self, S** pp)
 {
     S* s = *pp;
     void* p = s->p300;
@@ -947,9 +947,9 @@ void IDList::BGSProcedureStayAwayExecState_RemoveAvoidedRef(const uint32_t& id)
 // @f4 0x140028730
 namespace ns_BGSProcedureStayAway_lambda_0593fafb_operator_call {
 extern "C" void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void*);
-int BGSProcedureStayAway_lambda_0593fafb_operator_call(void** a1)
+int BGSProcedureStayAway_lambda_0593fafb_operator_call(void** self)
 {
-    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*a1);
+    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*self);
     return 1;
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_0593fafb_operator_call
@@ -957,9 +957,9 @@ int BGSProcedureStayAway_lambda_0593fafb_operator_call(void** a1)
 // @f4 0x140028760
 namespace ns_BGSProcedureStayAway_lambda_91a42b29_operator_call {
 extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*);
-int BGSProcedureStayAway_lambda_91a42b29_operator_call(void** a1)
+int BGSProcedureStayAway_lambda_91a42b29_operator_call(void** self)
 {
-    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*a1);
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*self);
     return 1;
 }
 }   // namespace ns_BGSProcedureStayAway_lambda_91a42b29_operator_call

@@ -174,16 +174,16 @@ namespace ns_BSPlayerDistanceCheckController_ctor {
 extern uint8_t BSPlayerDistanceCheckController_vftable[];
 void NiTimeController_ctor();
 
-uint64_t * BSPlayerDistanceCheckController_ctor(uint64_t *argument1)
+uint64_t * BSPlayerDistanceCheckController_ctor(uint64_t *self)
 
 {
   NiTimeController_ctor();
-  *argument1 = (uint64_t)BSPlayerDistanceCheckController_vftable;
-  argument1[9] = 0xbf800000bf800000;
-  *(uint32_t *)(argument1 + 10) = 0xbf800000;
-  argument1[0xb] = 0;
-  *(uint16_t *)(argument1 + 2) = *(uint16_t *)(argument1 + 2) | 0x100;
-  return argument1;
+  *self = (uint64_t)BSPlayerDistanceCheckController_vftable;
+  self[9] = 0xbf800000bf800000;
+  *(uint32_t *)(self + 10) = 0xbf800000;
+  self[0xb] = 0;
+  *(uint16_t *)(self + 2) = *(uint16_t *)(self + 2) | 0x100;
+  return self;
 }
 }   // namespace ns_BSPlayerDistanceCheckController_ctor
 

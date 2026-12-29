@@ -224,7 +224,7 @@ bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(UIntTable *se
           p->value = aValue;
           bResult = true;
           // A key hit exits the search and skips the free-entry lookup.
-          goto done;
+          return bResult;
         }
         p = p->pNext;
       } while (p != self->pEOL);
@@ -254,7 +254,6 @@ bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(UIntTable *se
       }
     }
   }
-done:
   return bResult;
 }
 

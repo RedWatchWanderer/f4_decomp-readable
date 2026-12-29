@@ -9,6 +9,7 @@
 #include <DirectXMath.h>
 #include <emmintrin.h>
 #include "NiPointer.h"
+#include "fields/QueuedFile.h"
 
 // @f4 0x141ca7d00
 namespace ns_QueuedFile_GetChildCount {
@@ -242,33 +243,33 @@ typedef uint64_t code_t(...);
 
 extern uint64_t pIOManager_2;
 void IOManager_RequeueTask(uint64_t, uint64_t, int) throw();
-void QueuedFile_Requeue(int64_t a1,uint32_t a2)
+void QueuedFile_Requeue(int64_t self,uint32_t aeNewPriority)
 {
   int64_t * __restrict pl3;
   uint64_t u6;
   int64_t l4;
   uint32_t u1;
   int64_t l2;
-  int32_t l5;
+  int32_t index;
 
-  if ((*(int64_t *)(a1 + 0x50) != 0) && (u1 = *(uint32_t *)(*(int64_t *)(a1 + 0x50) + 0x38), 0 != u1)) {
+  if ((*(int64_t *)&((fields::QueuedFile *)self)->pChildren != 0) && (u1 = *(uint32_t *)(*(int64_t *)&((fields::QueuedFile *)self)->pChildren + 0x38), 0 != u1)) {
     u6 = (uint64_t)u1;
-    l5 = 0;
+    index = 0;
     do {
-      l2 = *(int64_t *)(0x50 + a1);
+      l2 = *(int64_t *)(0x50 + self);
       l4 = 0x10 + l2;
       if ((*(uint32_t *)(l2 + 8) & 0x80000000) == 0) {
-        l4 = *(int64_t *)(0x10 + (*(int64_t *)(a1 + 0x50)));
+        l4 = *(int64_t *)(0x10 + (*(int64_t *)&((fields::QueuedFile *)self)->pChildren));
       }
-      pl3 = *(int64_t **)(l4 + l5);
+      pl3 = *(int64_t **)(l4 + index);
       if (pl3 != (int64_t *)0x0) {
-        (**(code_t **)(*pl3 + 0x38))(pl3,a2);
+        (**(code_t **)(*pl3 + 0x38))(pl3,aeNewPriority);
       }
-      l5 = l5 + 8;
+      index = index + 8;
       u6 = u6 - 1;
     } while (u6);
   }
-  IOManager_RequeueTask(pIOManager_2,a1,a2);
+  IOManager_RequeueTask(pIOManager_2,self,aeNewPriority);
   return;
 }
 }   // namespace ns_QueuedFile_Requeue
@@ -565,11 +566,11 @@ uint64_t QueuedFile_dtor(uint64_t);
 
 extern unsigned char QueuedNamedFile_vftable[];
 
-uint64_t QueuedNamedFile_dtor(uint64_t arg1)
+uint64_t QueuedNamedFile_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x60) - 0x60) = reinterpret_cast<uintptr_t>(QueuedNamedFile_vftable);
-    BSFixedString_dtor((arg1 + 0x60));
-    return QueuedFile_dtor(arg1);
+    *reinterpret_cast<uint64_t*>((self + 0x60) - 0x60) = reinterpret_cast<uintptr_t>(QueuedNamedFile_vftable);
+    BSFixedString_dtor((self + 0x60));
+    return QueuedFile_dtor(self);
 }
 }   // namespace ns_QueuedNamedFile_dtor
 
@@ -847,7 +848,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* pThis, void** a2) {
+uint32_t BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* pThis, void** aValue) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_40_vftable;
     functor.m_o8 = pThis;
@@ -857,8 +858,8 @@ uint32_t BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* p
         void** arr = (*(uint32_t*)pThis & 0x80000000U) ? (void**)((char*)pThis + 8) : *(void***)((char*)pThis + 8);
         void** slot = &arr[idx];
         if (slot) {
-            *slot = *a2;
-            void* obj = *a2;
+            *slot = *aValue;
+            void* obj = *aValue;
             if (obj) {
                 _InterlockedIncrement((long*)((char*)obj + 0x30));
             }

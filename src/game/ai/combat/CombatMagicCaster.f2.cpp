@@ -778,9 +778,9 @@ bool CombatMagicCasterCloak::CheckShouldEquip(
 namespace ns_CombatMagicCasterTargetEffect_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
-uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t arg1)
+uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const float value41 = *reinterpret_cast<const float*>(value1 + 0x40);
     const float value91 = fCombatMagicTacticalDuration_uValue_str;
     if (value41 >= value91) {

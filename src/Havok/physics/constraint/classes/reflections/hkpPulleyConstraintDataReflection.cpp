@@ -20,11 +20,11 @@ namespace ns_finishLoadedObjecthkpPulleyConstraintData {
 extern uint8_t hkpPulleyConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
-void finishLoadedObjecthkpPulleyConstraintData(uint64_t *argument1)
+void finishLoadedObjecthkpPulleyConstraintData(uint64_t *p)
 {
-  if (argument1 != (uint64_t *)0x0) {
+  if (p != (uint64_t *)0x0) {
     hkpConstraintData_ctor();
-    *argument1 = reinterpret_cast<uint64_t>(hkpPulleyConstraintData_vftable);
+    *p = reinterpret_cast<uint64_t>(hkpPulleyConstraintData_vftable);
   }
   return;
 }

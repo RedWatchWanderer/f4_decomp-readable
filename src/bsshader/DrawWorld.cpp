@@ -515,13 +515,13 @@ extern "C" {
     void BSCullingGroup_Add(void* param_rcx, void* param_rdx, void* param_r8, uint32_t param_r9);
 }
 
-int32_t DrawWorld_lambda_231906de_operator_call(void* param_rcx, void* param_rdx)
+int32_t DrawWorld_lambda_231906de_operator_call(void* self, void* psubav)
 {
-    void* param_rcx_deref = *(void**)param_rcx;
-    void* param_r8_adj = (void*)((uint8_t*)param_rdx + 0xb0);
+    void* param_rcx_deref = *(void**)self;
+    void* param_r8_adj = (void*)((uint8_t*)psubav + 0xb0);
     uint32_t param_r9_zero = 0;
 
-    BSCullingGroup_Add(param_rcx_deref, param_rdx, param_r8_adj, param_r9_zero);
+    BSCullingGroup_Add(param_rcx_deref, psubav, param_r8_adj, param_r9_zero);
 
     return 1;
 }
@@ -533,13 +533,13 @@ extern "C" {
     void BSCullingGroup_Add(void* param_rcx, void* param_rdx, void* param_r8, uint32_t param_r9);
 }
 
-int32_t DrawWorld_lambda_e531183c_operator_call(void* param_rcx, void* param_rdx)
+int32_t DrawWorld_lambda_e531183c_operator_call(void* self, void* psubav)
 {
-    void* param_rcx_deref = *(void**)param_rcx;
-    void* param_r8_adj = (void*)((uint8_t*)param_rdx + 0xb0);
+    void* param_rcx_deref = *(void**)self;
+    void* param_r8_adj = (void*)((uint8_t*)psubav + 0xb0);
     uint32_t param_r9_zero = 0;
 
-    BSCullingGroup_Add(param_rcx_deref, param_rdx, param_r8_adj, param_r9_zero);
+    BSCullingGroup_Add(param_rcx_deref, psubav, param_r8_adj, param_r9_zero);
 
     return 1;
 }
@@ -2090,21 +2090,21 @@ bool DrawWorld_DecalHasAllRequiredTextures(int64_t) __asm__("?DrawWorld_DecalHas
 #define F4_RESULT void
 #define F4_RETURN(value) return
 #endif
-F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t argument1)
+F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t apDecal)
 {
   int64_t *value1;
-  uint32_t value2;
+  uint32_t index;
   bool value3;
   uint32_t kind;
   uint32_t elementKind;
 
   value3 = false;
-  if (*(int64_t *)(argument1 + 0x10) != 0) {
-    kind = *(uint32_t *)(*(int64_t *)(argument1 + 0x10) + 0xc) & 0x70000000;
+  if (*(int64_t *)(apDecal + 0x10) != 0) {
+    kind = *(uint32_t *)(*(int64_t *)(apDecal + 0x10) + 0xc) & 0x70000000;
     value3 = (kind == 0x30000000) || (kind == 0x40000000);
   }
-  value2 = 1;
-  value1 = (int64_t *)(argument1 + 0x18);
+  index = 1;
+  value1 = (int64_t *)(apDecal + 0x18);
   do {
     if (!value3) {
       F4_RETURN(value3);
@@ -2117,9 +2117,9 @@ F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t argument1)
     else {
       value3 = false;
     }
-    value2 = value2 + 1;
+    index = index + 1;
     value1 = value1 + 1;
-  } while (value2 < 10);
+  } while (index < 10);
   F4_RETURN(value3);
 }
 #undef F4_RESULT
@@ -5741,17 +5741,17 @@ uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint3
 
 extern unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
-uint64_t BSTArray_SetAllocSize_BSCullingGroup(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_SetAllocSize_BSCullingGroup(uint64_t self, uint64_t aiAllocSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable);
-    const uint64_t callResult1 = BSTArrayBase_SetAllocSize((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), value1, static_cast<uint32_t>(arg2), 0x170);
+    const uint64_t callResult1 = BSTArrayBase_SetAllocSize((self + 16), reinterpret_cast<uintptr_t>(&localState1), value1, static_cast<uint32_t>(aiAllocSize), 0x170);
     return callResult1;
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSCullingGroup

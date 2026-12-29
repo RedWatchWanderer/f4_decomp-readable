@@ -945,13 +945,13 @@ Object* Scaleform_HashSetBase_ctor_StringDataPtr(Object* apArg1)
 
 // @f4 0x1421b52a0
 namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_FixedSizeHash_int64 {
-uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64(uint64_t *argument1,uint32_t *argument2,uint64_t argument3)
+uint64_t * Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_int64(uint64_t *self,uint32_t *key,uint64_t next)
 {
-  *argument1 = argument3;
-  *(uint32_t *)(argument1 + 2) = *argument2;
-  argument1[3] = *(uint64_t *)(argument2 + 2);
-  argument1[4] = *(uint64_t *)(argument2 + 4);
-  return argument1;
+  *self = next;
+  *(uint32_t *)(self + 2) = *key;
+  self[3] = *(uint64_t *)(key + 2);
+  self[4] = *(uint64_t *)(key + 4);
+  return self;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_ctor_int_StringDataPtr_FixedSizeHash_int64
 
@@ -2691,14 +2691,14 @@ Result* Scaleform_ResourceFormatter_ctor(Result* result, Owner* owner, Source* s
 namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_String {
 extern uint8_t Scaleform_StrFormatter_vftable[];
 
-uint64_t * Scaleform_StrFormatter_ctor_MsgFormat_String(uint64_t *argument1,uint64_t argument2,uint64_t *argument3)
+uint64_t * Scaleform_StrFormatter_ctor_MsgFormat_String(uint64_t *self,uint64_t f,uint64_t *v)
 {
-  argument1[1] = argument2;
-  *(uint8_t *)(argument1 + 2) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
-  argument1[3] = (*argument3 & 0xfffffffffffffffc) + 0xc;
-  argument1[4] = *(uint64_t *)(*argument3 & 0xfffffffffffffffc) & 0x7fffffffffffffff;
-  return argument1;
+  self[1] = f;
+  *(uint8_t *)(self + 2) = 0;
+  *self = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
+  self[3] = (*v & 0xfffffffffffffffc) + 0xc;
+  self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
+  return self;
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_String
 
@@ -2774,14 +2774,14 @@ String* Scaleform_StrFormatter_ctor_MsgFormat_char(String* self, void* arg, cons
 namespace ns_Scaleform_StrFormatter_ctor_String {
 extern uint8_t Scaleform_StrFormatter_vftable[];
 
-uint64_t * Scaleform_StrFormatter_ctor_String(uint64_t *argument1,uint64_t *argument2)
+uint64_t * Scaleform_StrFormatter_ctor_String(uint64_t *self,uint64_t *v)
 {
-  argument1[1] = 0;
-  *(uint8_t *)(argument1 + 2) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
-  argument1[3] = (*argument2 & 0xfffffffffffffffc) + 0xc;
-  argument1[4] = *(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff;
-  return argument1;
+  self[1] = 0;
+  *(uint8_t *)(self + 2) = 0;
+  *self = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
+  self[3] = (*v & 0xfffffffffffffffc) + 0xc;
+  self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
+  return self;
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_String
 
@@ -4865,15 +4865,15 @@ void Scaleform_SwitchFormatter_Convert(__int64 obj)
 {
     __int64 value;
     __int64 ptr;
-    __int64 value2;
+    __int64 stringDataPtr;
     __int64 ptr2;
     __int64 value3;
     if (*(unsigned char*)((char*)obj + 0x10) == 0) {
         value = obj + 24;
         ptr = obj + 40;
-        value2 = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(obj + 32, value);
-        if (value2 >= 0) {
-            ptr2 = *(__int64*)((char*)obj + 0x20) + ((value2 + (value2 << 2) + 4) << 3);
+        stringDataPtr = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(obj + 32, value);
+        if (stringDataPtr >= 0) {
+            ptr2 = *(__int64*)((char*)obj + 0x20) + ((stringDataPtr + (stringDataPtr << 2) + 4) << 3);
             if (ptr2 != 0) {
                 if (ptr == 0) goto done2;
                 *(__int64*)ptr = *(__int64*)((char*)ptr2 + 8);

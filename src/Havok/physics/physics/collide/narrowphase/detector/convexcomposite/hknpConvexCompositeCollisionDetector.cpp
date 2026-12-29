@@ -1586,15 +1586,15 @@ void hknpGskCollisionCache::setQuality(hknpSolverInfo const& solverInfo, hknpBod
 
 	if ((bodyB.m_flags.get() & bodyA.m_flags.get() & 0x800) != 0)
 	{
-		__m128 v11 = _mm_cvtsi32_ss(_mm_setzero_ps(), bodyA.m_maxContactDistance);
-		__m128 v12 = _mm_cvtsi32_ss(_mm_setzero_ps(), bodyB.m_maxContactDistance);
+		__m128 maxContactDistance = _mm_cvtsi32_ss(_mm_setzero_ps(), bodyA.m_maxContactDistance);
+		__m128 maxContactDistance2 = _mm_cvtsi32_ss(_mm_setzero_ps(), bodyB.m_maxContactDistance);
 		// Q14: Reuse one scalar slot for both half-distance bit patterns.
 		unsigned int factorBits = (unsigned int)((int)materialA.m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance.getStorage() << 16);
 		__m128 v13 = _mm_load_ss(reinterpret_cast<float const*>(&factorBits));
 		factorBits = (unsigned int)((int)materialB.m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance.getStorage() << 16);
 		__m128 v14 = _mm_load_ss(reinterpret_cast<float const*>(&factorBits));
 
-		m_linearTim = _mm_cvtsi128_si32(_mm_cvttps_epi32(_mm_min_ps(_mm_max_ps(_mm_add_ps(_mm_mul_ps(_mm_max_ps(_mm_shuffle_ps(v13, v13, 0), _mm_shuffle_ps(v14, v14, 0)), solverInfo.m_distanceToLinearTim.m_real), _mm_add_ps(_mm_shuffle_ps(v12, v12, 0), _mm_shuffle_ps(v11, v11, 0))), _mm_setzero_ps()), xmm_477fff00477fff00477fff00477fff00)));
+		m_linearTim = _mm_cvtsi128_si32(_mm_cvttps_epi32(_mm_min_ps(_mm_max_ps(_mm_add_ps(_mm_mul_ps(_mm_max_ps(_mm_shuffle_ps(v13, v13, 0), _mm_shuffle_ps(v14, v14, 0)), solverInfo.m_distanceToLinearTim.m_real), _mm_add_ps(_mm_shuffle_ps(maxContactDistance2, maxContactDistance2, 0), _mm_shuffle_ps(maxContactDistance, maxContactDistance, 0))), _mm_setzero_ps()), xmm_477fff00477fff00477fff00477fff00)));
 	}
 }
 }   // namespace ns_hknpGskCollisionCache_setQuality

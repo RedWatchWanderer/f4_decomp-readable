@@ -1592,33 +1592,33 @@ uint64_t BGSConstructibleObject_FindRecipe(uint64_t);
 uint64_t BuildABot_CanModBePlacedAtIdx(uint64_t, uint32_t);
 uint64_t BSTArray_Add_BGSMod(uint64_t, uint64_t);
 
-uint32_t BuildABot_lambda_f618be34_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BuildABot_lambda_f618be34_operator_call(uint64_t self, uint64_t apForm)
 {
-    if (arg2 == 0) {
+    if (apForm == 0) {
         return 1;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0xc2);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apForm + 0xc2);
     if (value1 != 0x2d) {
         return 1;
     }
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(arg2 + 0xc0);
+    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(apForm + 0xc0);
     const uint64_t callResult1 = BGSKeyword_GetTypedKeywordByIndex(2, static_cast<uint32_t>(value2));
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     if (callResult1 != value4) {
         return 1;
     }
-    const uint64_t callResult2 = BGSConstructibleObject_FindRecipe(arg2);
+    const uint64_t callResult2 = BGSConstructibleObject_FindRecipe(apForm);
     if (callResult2 == 0) {
         return 1;
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value6);
-    const uint64_t callResult3 = BuildABot_CanModBePlacedAtIdx(arg2, static_cast<uint32_t>(value7));
+    const uint64_t callResult3 = BuildABot_CanModBePlacedAtIdx(apForm, static_cast<uint32_t>(value7));
     if (static_cast<uint8_t>(callResult3) == 0) {
         return 1;
     }
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    BSTArray_Add_BGSMod((value9 + 0x20), arg2);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    BSTArray_Add_BGSMod((value9 + 0x20), apForm);
     return 1;
 }
 }   // namespace ns_BuildABot_lambda_f618be34_operator_call
@@ -1844,7 +1844,7 @@ uint8_t BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(int64_t, char
 
 void BSFixedString_dtor(uint8_t *);
 
-uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *a1,int64_t *a2)
+uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *self,int64_t *apParent)
 {
     int *v1;
     uint32_t v2;
@@ -1855,9 +1855,9 @@ uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *a1,int64_t *a2)
     struct { char *f0; uint64_t f1; int *f2; uint64_t f3; } m_s138;
     char s118 [256];
 
-    v2 = ((BSFixedString *)((uint8_t *)(*a2 + 0x10)))->QLength();
+    v2 = ((BSFixedString *)((uint8_t *)(*apParent + 0x10)))->QLength();
     if (2 < v2) {
-        v3 = ((char *)(((BSFixedString *)((uint8_t *)(*a2 + 0x10)))->QString()));
+        v3 = ((char *)(((BSFixedString *)((uint8_t *)(*apParent + 0x10)))->QString()));
         v3 = v3 + 2;
         v4 = strrchr(v3,0x7c);
         if (v4 != (char *)0x0) {
@@ -1868,14 +1868,14 @@ uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *a1,int64_t *a2)
                 strcpy_s(s118,0x100,v3);
                 s118[v4 - v3] = '\0';
                 m_s138.f0 = s118;
-                m_s138.f1 = a1[1];
+                m_s138.f1 = self[1];
                 m_s138.f2 = &id;
-                m_s138.f3 = a1[2];
-                BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(*(int64_t *)*a1 + 0xa0,&m_s138.f0);
+                m_s138.f3 = self[2];
+                BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(*(int64_t *)*self + 0xa0,&m_s138.f0);
             }
         }
     }
-    v1 = (int *)*a2;
+    v1 = (int *)*apParent;
     if (v1 != (int *)0x0) {
         if (_InterlockedDecrement((long *)&*v1) == 0) {
             BSFixedString_dtor((uint8_t *)(v1 + 4));
@@ -3505,31 +3505,31 @@ uint8_t* BGSObjectInstanceExtra_GetModFromID(uint32_t);
 uint8_t* BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve(uint8_t*);
 uint8_t* NiObjectNET_GetExtraData(uint8_t*, uint8_t*);
 
-uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t a0, uint8_t* a1)
+uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint64_t t0;
     uint64_t r1;
     uint8_t* t2;
-    uint8_t* r3;
+    uint8_t* extraData;
     uint32_t t4;
-    uint8_t* r5;
+    uint8_t* modFromID;
     uint64_t t6;
     uint64_t r7;
     uint64_t t8;
-    uint8_t* r9;
-    t0 = *(uint64_t*)(a1);
-    r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40))(a1);
+    uint8_t* reserve;
+    t0 = *(uint64_t*)(apAVObj);
+    r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40))(apAVObj);
     t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40);
     if ((r1 != (uint64_t)0)) {
-        r3 = NiObjectNET_GetExtraData((uint8_t*)r1, BSConnectPoint_ChildOrigin_TagS);
-        if (((uint64_t)r3 != (uint64_t)0)) {
-            t4 = *(uint32_t*)(r3 + 0x28);
-            r5 = BGSObjectInstanceExtra_GetModFromID(t4);
-            if (((uint64_t)r5 == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x8)))) {
-                if ((*(uint8_t*)(r3 + 0x2c) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x8) + 0x8))) {
-                    BSTObjectArena_Add_BSGeometry(*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x10), r1);
+        extraData = NiObjectNET_GetExtraData((uint8_t*)r1, BSConnectPoint_ChildOrigin_TagS);
+        if (((uint64_t)extraData != (uint64_t)0)) {
+            t4 = *(uint32_t*)(extraData + 0x28);
+            modFromID = BGSObjectInstanceExtra_GetModFromID(t4);
+            if (((uint64_t)modFromID == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8)))) {
+                if ((*(uint8_t*)(extraData + 0x2c) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8) + 0x8))) {
+                    BSTObjectArena_Add_BSGeometry(*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x10), r1);
                     return 0;
                 } else {
                     return 0;
@@ -3541,15 +3541,15 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t a0, uint8_t* a1)
             return 0;
         }
     } else {
-        t6 = *(uint64_t*)(a1);
-        r7 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x30))(a1);
+        t6 = *(uint64_t*)(apAVObj);
+        r7 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x30))(apAVObj);
         if ((r7 != (uint64_t)0)) {
-            t8 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18);
-            r9 = BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve((uint8_t*)t8);
-            if (((uint64_t)r9 != (uint64_t)0)) {
-                *(uint64_t*)(r9) = (uint64_t)a1;
-                _InterlockedIncrement((long*)(a1 + 0x8));
-                v0 = r9;
+            t8 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18);
+            reserve = BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve((uint8_t*)t8);
+            if (((uint64_t)reserve != (uint64_t)0)) {
+                *(uint64_t*)(reserve) = (uint64_t)apAVObj;
+                _InterlockedIncrement((long*)(apAVObj + 0x8));
+                v0 = reserve;
             } else {
                 v0 = 0;
             }
@@ -4519,7 +4519,7 @@ uint64_t BSTScatterTableBase_ForEachImpl_lambda_5b65a8b5(uint64_t, uint64_t);
 
 extern unsigned char BuildABot_EquipWeapFirstKeywords_at_8[];
 
-uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t self, uint64_t arEquippedItem)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -4528,7 +4528,7 @@ uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t arg1, uint64_t arg2)
     LocalHelperState1 localState1;
     uint64_t localState2;
     uint64_t localState3;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x10);
     if (value1 == 0) {
         return 1;
     }
@@ -4536,12 +4536,12 @@ uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t arg1, uint64_t arg2)
     if ((static_cast<uint8_t>((value2 >> 2)) & 1) == 0) {
         return 1;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arEquippedItem);
     const uint64_t callResult1 = BGSKeywordForm_GetFormAsKeywordForm(value3);
     if (callResult1 == 0) {
         return 1;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x8);
     const uint64_t callResult2 = BGSKeywordForm_GetInstanceKeywordData(callResult1, value5);
     if (callResult2 == 0) {
         return 1;
@@ -4550,7 +4550,7 @@ uint32_t BuildABot_lambda_0180d530_operator_call(uint64_t arg1, uint64_t arg2)
     if ((callResult2 + 8) == 0) {
         return 1;
     }
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = value8;
     localState1.value2 = reinterpret_cast<uintptr_t>(&localState2);
     localState3 = reinterpret_cast<uintptr_t>(&localState1);
@@ -5275,14 +5275,14 @@ int32_t EntryVisitor::BuildABot_lambda_878728b6_operator_call(const Entry* entry
 namespace ns_BuildABot_lambda_ad5a55a4_operator_call {
 __int64 BGSObjectInstanceExtra_GetModFromID(int);
 
-int BuildABot_lambda_ad5a55a4_operator_call(__int64 a0, __int64 a1)
+int BuildABot_lambda_ad5a55a4_operator_call(__int64 self, __int64 arData)
 {
     int ret_p2;
     __int64 v1004;
     unsigned int v1005;
     __int64 v1006;
     unsigned int v1007;
-    __int64 v1012;
+    __int64 modFromID;
     __int64 v1022;
     __int64 v1021;
 
@@ -5298,19 +5298,19 @@ int BuildABot_lambda_ad5a55a4_operator_call(__int64 a0, __int64 a1)
     {
       unsigned int v1024;
     unsigned char t5;
-    v1004 = (__int64)((__int64)(a0));
-    v1005 = (unsigned int)(*(int*)((char*)((__int64)(a1))));
-    v1006 = (__int64)((__int64)(a1));
+    v1004 = (__int64)((__int64)(self));
+    v1005 = (unsigned int)(*(int*)((char*)((__int64)(arData))));
+    v1006 = (__int64)((__int64)(arData));
     v1007 = (unsigned int)((int)1);
-    v1012 = (__int64)BGSObjectInstanceExtra_GetModFromID((int)((int)(v1005)));
+    modFromID = (__int64)BGSObjectInstanceExtra_GetModFromID((int)((int)(v1005)));
 
-        if (v1012 != (__int64)0) {
+        if (modFromID != (__int64)0) {
           __int64 v1028;
             v1021 = (__int64)(*(__int64*)((char*)(v1004)));
             if ((unsigned char)*(unsigned char*)((char*)(v1006) + 6) == (unsigned char)0) {
                 v1022 = (__int64)(*(__int64*)((char*)(v1021)));
                 if ((unsigned char)*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
-                    v1023 = (unsigned int)(*(int*)((char*)(v1012) + 16));
+                    v1023 = (unsigned int)(*(int*)((char*)(modFromID) + 16));
                     v1024 = (unsigned int)(v1023 >> (unsigned char)7);
                     t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1024));
                     if (t5 != (unsigned char)0) {
@@ -5324,7 +5324,7 @@ int BuildABot_lambda_ad5a55a4_operator_call(__int64 a0, __int64 a1)
                 auto t1 = *(__int64*)((char*)(v1021) + 8);
                 v1025 = (__int64)(t1);
               }
-                if (v1012 == (__int64)*(__int64*)((char*)(v1025))) {
+                if (modFromID == (__int64)*(__int64*)((char*)(v1025))) {
                     v1026 = (__int64)(*(__int64*)((char*)(v1025) + 8));
                     v1027 = (unsigned int)(*(unsigned char*)((char*)(v1026)));
                     if ((unsigned char)*(unsigned char*)((char*)(v1006) + 4) == (unsigned char)(v1027)) {
@@ -8676,26 +8676,26 @@ uint64_t BGSKeyword_GetTypedKeywordByIndex(int, int);
 int64_t * BuildABot_ModTreeNode_AddChild(int64_t a1,int64_t a2,char a3, char a4);
 uint64_t BuildABot_FindModTreeNode_BGSKeyword(uint64_t a1,int64_t a2,char a3);
 
-void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(int64_t *a1,uint64_t *a2)
+void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(int64_t *self,uint64_t *aFunc)
 {
     uint32_t ebx = 0;
-    uint64_t *rdi = a2;
-    int64_t *r15 = a1;
+    uint64_t *rdi = aFunc;
+    int64_t *r15 = self;
     if (*(uint32_t*)(r15 + 1) <= ebx) return;
     do {
         auto t1 = *(uint16_t*)(*r15 + (uint64_t)ebx * 2);
-        uint64_t r14 = BGSKeyword_GetTypedKeywordByIndex(2, t1);
-        uint64_t rdx = *(uint64_t*)r14;
-        uint64_t rax = ((uint64_t(*)(uint64_t))(*(uint64_t*)(rdx + 0x1d0)))(r14);
-        int64_t l5 = BSstristr_BGSModelMaterialSwap((int64_t)((char*)strrchr((char*)rax, 0x5f)), (char*)(*rdi));
-        if (l5) {
+        uint64_t typedKeywordByIndex = BGSKeyword_GetTypedKeywordByIndex(2, t1);
+        uint64_t rdx = *(uint64_t*)typedKeywordByIndex;
+        uint64_t rax = ((uint64_t(*)(uint64_t))(*(uint64_t*)(rdx + 0x1d0)))(typedKeywordByIndex);
+        int64_t bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((int64_t)((char*)strrchr((char*)rax, 0x5f)), (char*)(*rdi));
+        if (bGSModelMaterialSwap) {
             uint64_t rax2 = *(uint64_t*)(rdi + 2);
             uint8_t sil = *(uint8_t*)rax2;
             uint64_t rax3;
             rax3 = *(uint64_t*)(rdi + 1);
             uint64_t rbp = *(uint64_t*)rax3;
-            if ((BuildABot_FindModTreeNode_BGSKeyword(rbp, r14, sil)) == 0) {
-                BuildABot_ModTreeNode_AddChild(rbp, r14, sil, 1);
+            if ((BuildABot_FindModTreeNode_BGSKeyword(rbp, typedKeywordByIndex, sil)) == 0) {
+                BuildABot_ModTreeNode_AddChild(rbp, typedKeywordByIndex, sil, 1);
                 *(uint8_t*)*(uint64_t*)(rdi + 3) = 1;
             }
         }
@@ -10997,10 +10997,10 @@ public:
 };
 uint64_t BSTArray_TESBoundObject_BSScrapArrayAllocator_Insert(uint64_t, uint32_t, uint64_t);
 
-bool BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call(uint64_t arg1, uint64_t arg2)
+bool BSTSetBase_SetForEachConstShimFunctor_lambda_a2667641_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(akKey);
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61);
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(value151);
     const uint64_t callResult311 = reinterpret_cast<DispatchInterface_1f*>((value181 + 0x158))->Invoke(value91, 0);

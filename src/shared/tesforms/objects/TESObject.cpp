@@ -512,22 +512,22 @@ void TESObject_GetModelFileName(unsigned __int64 auiArg0, Arg1* apArg1)
 	{
 	if (((unsigned char)(apArg1->u440 >> 5) & 1))
 	{
-	unsigned __int64 r0 = Actor_GetNPC(apArg1);
-	unsigned __int64 r1 = TESNPC_GetModel(r0, 1);
-	if (r1)
+	unsigned __int64 nPC = Actor_GetNPC(apArg1);
+	unsigned __int64 model = TESNPC_GetModel(nPC, 1);
+	if (model)
 	{
 	return;
 	}
 	}
 	}
-	unsigned __int64 r2 = TESObjectREFR_GetModel(apArg1);
-	if (r2)
+	unsigned __int64 model2 = TESObjectREFR_GetModel(apArg1);
+	if (model2)
 	{
 	return;
 	}
 	}
-	unsigned __int64 r3 = TESBipedModelForm_GetWorldModel(auiArg0, apArg1);
-	if (r3)
+	unsigned __int64 worldModel = TESBipedModelForm_GetWorldModel(auiArg0, apArg1);
+	if (worldModel)
 	{
 	return;
 	}
@@ -1159,12 +1159,12 @@ namespace ns_TESBoundObject_LoadObjectBound {
 uint64_t TESFile_GetTESChunk(uint64_t);
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
-void TESBoundObject_LoadObjectBound(uint64_t arg1, uint64_t arg2)
+void TESBoundObject_LoadObjectBound(uint64_t self, uint64_t apFile)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t callResult241 = TESFile_GetTESChunk(arg2);
+    if (!(apFile == 0)) {
+        const uint64_t callResult241 = TESFile_GetTESChunk(apFile);
         if (!(static_cast<uint32_t>(callResult241) != 0x444e424f)) {
-            TESFile_GetChunkData_uint(arg2, arg1 + 0x20, 12);
+            TESFile_GetChunkData_uint(apFile, self + 0x20, 12);
         }
     }
 }

@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "havok_base.h"
+#include "fields/hkTrackerSnapshot.h"
 
 // @f4 0x141abba10
 namespace ns_hkTrackerSnapshot_checkConsistent {
@@ -171,17 +172,17 @@ namespace ns_hkTrackerSnapshot_ctor {
 extern uint8_t s_malloc[];
 extern void hkMemorySnapshot_ctor(uint64_t, uint64_t);
 
-uint64_t * hkTrackerSnapshot_ctor(uint64_t *argument1)
+uint64_t * hkTrackerSnapshot_ctor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(s_malloc);
-  argument1[1] = 0;
-  *(uint32_t *)(argument1 + 2) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x14) = 0x80000000;
-  hkMemorySnapshot_ctor((uint64_t)(argument1 + 3), (uint64_t)(0));
-  argument1[0xf] = 0;
-  *(uint32_t *)(argument1 + 0x10) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x84) = 0x80000000;
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(s_malloc);
+  self[1] = 0;
+  *(uint32_t *)(self + 2) = 0;
+  *(uint32_t *)&((fields::hkTrackerSnapshot *)self)->m_classAllocations_m_capacityAndFlags = 0x80000000;
+  hkMemorySnapshot_ctor((uint64_t)(self + 3), (uint64_t)(0));
+  self[0xf] = 0;
+  *(uint32_t *)(self + 0x10) = 0;
+  *(uint32_t *)&((fields::hkTrackerSnapshot *)self)->m_memSysStatistics_m_capacityAndFlags = 0x80000000;
+  return self;
 }
 }   // namespace ns_hkTrackerSnapshot_ctor
 

@@ -401,7 +401,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1404c3470
-void BGSTextureSet::Clone3D(TESObjectREFR* reference, NiPointer<NiAVObject>& object, bool arg3)
+void BGSTextureSet::Clone3D(TESObjectREFR* reference, NiPointer<NiAVObject>& object, bool arsp3d)
 {
     ScopedMemoryContext context(0x5C);
     object = new (MemoryManager::Instance().Allocate(sizeof(BSFadeNode), 0x10, true)) BSFadeNode;

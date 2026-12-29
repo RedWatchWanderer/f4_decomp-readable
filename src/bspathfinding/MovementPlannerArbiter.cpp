@@ -18,6 +18,7 @@
 #include "shared/RefObject.h"
 #include "BSFixedString.h"
 #include "shared/IMovementPlannerAgent.h"
+#include "fields/MovementPlannerArbiter.h"
 
 // @f4 0x14253afe0
 namespace ns_MovementPlannerArbiter_ctor {
@@ -751,7 +752,7 @@ namespace ns_MovementPlannerArbiter_GetTimeSinceLastUnblockedTranslation {
 
 float MovementPlannerArbiter_GetTimeSinceLastUnblockedTranslation(void* self, void* a2)
 {
-    return *(float*)((char*)self + 8);
+    return *(float *)&((fields::MovementPlannerArbiter *)self)->uiRefCount;
 }
 }   // namespace ns_MovementPlannerArbiter_GetTimeSinceLastUnblockedTranslation
 

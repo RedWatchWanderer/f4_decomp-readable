@@ -21,6 +21,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/ReadWriteLock.h"
 #include "shared/BSGFxShaderFXTarget.h"
+#include "fields/ContainerMenuBase.h"
 
 // @f4 0x140b095f0
 namespace ns_ContainerMenuBase_lambda_3917b636_operator_call {
@@ -61,12 +62,12 @@ namespace ns_DisableHeavyItemsFunc_SetContainerRef {
 void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void DisableHeavyItemsFunc_SetContainerRef(void* p0, char* p1)
+void DisableHeavyItemsFunc_SetContainerRef(void* self, char* arContainerRef)
 {
     uint32_t l38;
-    uint32_t v1 = *reinterpret_cast<uint32_t*>(p1);
+    uint32_t v1 = *reinterpret_cast<uint32_t*>(arContainerRef);
     l38 = v1;
-    DisableHeavyItemsFunc_FindEncumbrance(p0, &l38);
+    DisableHeavyItemsFunc_FindEncumbrance(self, &l38);
 }
 }   // namespace ns_DisableHeavyItemsFunc_SetContainerRef
 
@@ -220,23 +221,23 @@ void ContainerMenuBase_dtor(__int64 obj)
         atexit_atonexit((__int64)atexit_BSFixedString_QEmptyString_empty);
     }
     BSFixedString_operator_assign(obj + 864, (__int64)BSFixedString_QEmptyString_empty);
-    __int64 value6 = Interface3D_Renderer_GetByName((__int64)strContainer3D);
-    if (value6 != 0) {
-        Interface3D_Renderer_Release(value6);
+    __int64 byName = Interface3D_Renderer_GetByName((__int64)strContainer3D);
+    if (byName != 0) {
+        Interface3D_Renderer_Release(byName);
     }
-    *(int*)((char*)obj + 0x428) = (unsigned int)BSUntypedPointerHandle_21_5_hNull;
+    *(int *)&((fields::ContainerMenuBase *)obj)->hContainerRef_iBits = (unsigned int)BSUntypedPointerHandle_21_5_hNull;
     __int64 value7 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage(value7, InterfaceStrings_QVignetteMenu(), 3);
     Rumble_AutoRumblePause_dtor(obj + 1044);
-    if (*(__int64*)((char*)obj + 0x3f8) != 0) {
+    if (*(__int64 *)&((fields::ContainerMenuBase *)obj)->PartialContainerUpdateList_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 1016);
-        *(int*)((char*)obj + 0x408) = 0;
+        *(int *)&((fields::ContainerMenuBase *)obj)->PartialContainerUpdateList_iSize = 0;
     }
     BSTArrayBase_dtor(obj + 1032);
     BSTArrayHeapAllocator_dtor(obj + 1016);
-    if (*(__int64*)((char*)obj + 0x3e0) != 0) {
+    if (*(__int64 *)&((fields::ContainerMenuBase *)obj)->PartialPlayerUpdateList_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 992);
-        *(int*)((char*)obj + 0x3f0) = 0;
+        *(int *)&((fields::ContainerMenuBase *)obj)->PartialPlayerUpdateList_iSize = 0;
     }
     BSTArrayBase_dtor(obj + 1008);
     BSTArrayHeapAllocator_dtor(obj + 992);
@@ -249,37 +250,37 @@ void ContainerMenuBase_dtor(__int64 obj)
     BSTArrayBase_dtor(value2 + 112);
     BSTArrayHeapAllocator_dtor(value2 + 96);
     BSTEventSource_InvInterfaceStateChangeEvent_dtor(value2);
-    __int64 ptr = *(__int64*)((char*)obj + 0x198);
+    __int64 ptr = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pQuantityMenu_mc__Myptr;
     if (ptr != 0) {
         *(__int64*)ptr;
         ((VObject*)ptr)->Unk_00(1);
     }
-    __int64 ptr2 = *(__int64*)((char*)obj + 0x190);
+    __int64 ptr2 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pItemCard_mc__Myptr;
     if (ptr2 != 0) {
         *(__int64*)ptr2;
         ((VObject2*)ptr2)->Unk_00(1);
     }
-    __int64 ptr3 = *(__int64*)((char*)obj + 0x188);
+    __int64 ptr3 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pContainerInventory_mc__Myptr;
     if (ptr3 != 0) {
         *(__int64*)ptr3;
         ((VObject3*)ptr3)->Unk_00(1);
     }
-    __int64 ptr4 = *(__int64*)((char*)obj + 0x180);
+    __int64 ptr4 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pPlayerInventory_mc__Myptr;
     if (ptr4 != 0) {
         *(__int64*)ptr4;
         ((VObject4*)ptr4)->Unk_00(1);
     }
-    __int64 ptr5 = *(__int64*)((char*)obj + 0x178);
+    __int64 ptr5 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pContainerList_mc__Myptr;
     if (ptr5 != 0) {
         *(__int64*)ptr5;
         ((VObject5*)ptr5)->Unk_00(1);
     }
-    __int64 ptr6 = *(__int64*)((char*)obj + 0x170);
+    __int64 ptr6 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pContainerBracketBackground_mc__Myptr;
     if (ptr6 != 0) {
         *(__int64*)ptr6;
         ((VObject6*)ptr6)->Unk_00(1);
     }
-    __int64 ptr7 = *(__int64*)((char*)obj + 0x168);
+    __int64 ptr7 = *(__int64 *)&((fields::ContainerMenuBase *)obj)->pPlayerBracketBackground_mc__Myptr;
     if (ptr7 != 0) {
         *(__int64*)ptr7;
         ((VObject7*)ptr7)->Unk_00(1);
@@ -346,25 +347,25 @@ namespace ns_ContainerMenuBase_MapCodeObjectFunctions {
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ContainerMenuBase_MapCodeObjectFunctions(char* arg0)
+void ContainerMenuBase_MapCodeObjectFunctions(char* self)
 {
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "PlaySound", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "transferItem", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "onIntroAnimComplete", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "show3D", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "exitMenu", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "takeAllItems", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "getItemValue", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "updateItemPickpocketInfo", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "getSelectedItemEquippable", 8);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "getSelectedItemEquipped", 9);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "toggleSelectedItemEquipped", 0xA);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "confirmInvest", 0xB);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "sendXButton", 0xC);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "sendYButton", 0xD);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "updateSortButtonLabel", 0xF);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "sortItems", 0x10);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "inspectItem", 0x11);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "PlaySound", 0);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "transferItem", 1);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "onIntroAnimComplete", 2);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "show3D", 3);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "exitMenu", 4);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "takeAllItems", 5);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "getItemValue", 6);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "updateItemPickpocketInfo", 7);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "getSelectedItemEquippable", 8);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "getSelectedItemEquipped", 9);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "toggleSelectedItemEquipped", 0xA);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "confirmInvest", 0xB);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "sendXButton", 0xC);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "sendYButton", 0xD);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "updateSortButtonLabel", 0xF);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "sortItems", 0x10);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "inspectItem", 0x11);
 }
 }   // namespace ns_ContainerMenuBase_MapCodeObjectFunctions
 
@@ -374,18 +375,18 @@ typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t UserEvents_QRightStick(void);
 extern uint64_t IMenu_ShouldHandleEvent(uint64_t, uint64_t);
 
-uint8_t ContainerMenuBase_ShouldHandleEvent(int64_t argument1,int64_t *argument2)
+uint8_t ContainerMenuBase_ShouldHandleEvent(int64_t self,int64_t *apEvent)
 {
-  int64_t *value1;
+  int64_t *rightStick;
   int64_t *value2;
   char value3;
 
-  if ((*(char *)(argument1 + 0x41d) != '\0') || (*(char *)(argument1 + 0x41c) != '\0')) {
+  if ((*(char *)(self + 0x41d) != '\0') || (*(char *)(self + 0x41c) != '\0')) {
     return 0;
   }
-  value1 = (int64_t *)UserEvents_QRightStick();
-  value2 = (int64_t *)((Callback1R)(*(uint64_t *)(*argument2 + 0x10)))((uint64_t)(argument2));
-  if ((*value2 == *value1) || (value3 = (char)(IMenu_ShouldHandleEvent((uint64_t)(argument1), (uint64_t)(argument2))), value3 != '\0')) {
+  rightStick = (int64_t *)UserEvents_QRightStick();
+  value2 = (int64_t *)((Callback1R)(*(uint64_t *)(*apEvent + 0x10)))((uint64_t)(apEvent));
+  if ((*value2 == *rightStick) || (value3 = (char)(IMenu_ShouldHandleEvent((uint64_t)(self), (uint64_t)(apEvent))), value3 != '\0')) {
     return 1;
   }
   return 0;
@@ -504,20 +505,20 @@ void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 void BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink(char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ContainerMenuBase_SetContainerRef(char* arg0, char* arg1)
+void ContainerMenuBase_SetContainerRef(char* self, char* ahContainerRef)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x428)) = value1;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahContainerRef);
+    *reinterpret_cast<uint32_t*>((self + 0x428)) = value1;
     {
         uint32_t out1 = value1;
-        DisableHeavyItemsFunc_FindEncumbrance((arg0 + 0x418), &out1);
+        DisableHeavyItemsFunc_FindEncumbrance((self + 0x418), &out1);
     }
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x428));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x428));
     {
         uint32_t out1 = value3;
-        InventoryUserUIInterface_SetInventoryRef((arg0 + 0x220), &out1);
+        InventoryUserUIInterface_SetInventoryRef((self + 0x220), &out1);
     }
-    BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink((arg0 + 0x220), (arg0 + 0xE0));
+    BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink((self + 0x220), (self + 0xE0));
 }
 }   // namespace ns_ContainerMenuBase_SetContainerRef
 
@@ -526,11 +527,11 @@ namespace ns_ContainerMenuBase_SetContainerMenuMode {
 void BSGFxShaderFXTarget_SetToHUDColor(char*, bool);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ContainerMenuBase_SetContainerMenuMode(char* arg0, uint32_t arg1)
+void ContainerMenuBase_SetContainerMenuMode(char* self, uint32_t aeMode)
 {
-    uint32_t value1 = arg1 - 1;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x410)) = arg1;
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x178));
+    uint32_t value1 = aeMode - 1;
+    *reinterpret_cast<uint32_t*>((self + 0x410)) = aeMode;
+    char* value2 = *reinterpret_cast<char**>((self + 0x178));
     bool value3 = value1 <= 1;
     BSGFxShaderFXTarget_SetToHUDColor(value2, value3);
 }
@@ -978,11 +979,11 @@ int ContainerMenuBase_lambda_de12c324_helper_func_cdecl(Closable221* self)
 namespace ns_ContainerMenuBase_lambda_617a4a14_operator_call {
 uint64_t BGSInventoryItem_GetDisplayFullName_uint(uint64_t, uint32_t);
 
-uint32_t ContainerMenuBase_lambda_617a4a14_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint32_t ContainerMenuBase_lambda_617a4a14_operator_call(uint64_t self, uint64_t apItem1, uint64_t auiStackID1, uint64_t apItem2, uint64_t auiStackID2)
 {
     uint32_t result;
-    const uint64_t callResult191 = BGSInventoryItem_GetDisplayFullName_uint(arg2, static_cast<uint32_t>(arg3));
-    const uint64_t callResult341 = BGSInventoryItem_GetDisplayFullName_uint(arg4, static_cast<uint32_t>(arg5));
+    const uint64_t callResult191 = BGSInventoryItem_GetDisplayFullName_uint(apItem1, static_cast<uint32_t>(auiStackID1));
+    const uint64_t callResult341 = BGSInventoryItem_GetDisplayFullName_uint(apItem2, static_cast<uint32_t>(auiStackID2));
     if (!(callResult191 == 0)) {
         if (!(callResult341 == 0)) {
             result = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(callResult191), reinterpret_cast<const char*>(callResult341), static_cast<size_t>(0x104)));
@@ -1076,12 +1077,12 @@ extern "C" int BGSInventoryItem_GetInventoryValue_uint(void* self, uint32_t a, u
 
 extern "C" int ContainerMenuBase_lambda_0310f5cb_operator_call(void* self, void* a, uint32_t b, void* c, uint32_t d)
 {
-    int r1 = BGSInventoryItem_GetInventoryValue_uint(a, b, 0);
-    int r2 = BGSInventoryItem_GetInventoryValue_uint(c, d, 0);
-    if (r2 > r1) {
+    int uint = BGSInventoryItem_GetInventoryValue_uint(a, b, 0);
+    int uint2 = BGSInventoryItem_GetInventoryValue_uint(c, d, 0);
+    if (uint2 > uint) {
         return 1;
     }
-    return (r1 <= r2) ? 0 : -1;
+    return (uint <= uint2) ? 0 : -1;
 }
 }   // namespace ns_ContainerMenuBase_lambda_0310f5cb_operator_call
 
@@ -1111,9 +1112,9 @@ namespace ns_ContainerMenuBase_lambda_45b371ad_helper_func_cdecl {
 void ContainerMenuBase_lambda_45b371ad_operator_call(uint32_t, void*, uint32_t, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ContainerMenuBase_lambda_45b371ad_helper_func_cdecl(void* p0, uint32_t p1, void* p2, uint32_t p3)
+void ContainerMenuBase_lambda_45b371ad_helper_func_cdecl(void* apItem1, uint32_t auiStackID1, void* apItem2, uint32_t auiStackID2)
 {
-    ContainerMenuBase_lambda_45b371ad_operator_call(0, p0, p1, p2, p3);
+    ContainerMenuBase_lambda_45b371ad_operator_call(0, apItem1, auiStackID1, apItem2, auiStackID2);
 }
 }   // namespace ns_ContainerMenuBase_lambda_45b371ad_helper_func_cdecl
 
@@ -1179,9 +1180,9 @@ namespace ns_ContainerMenuBase_lambda_6b86165f_helper_func_cdecl {
 void ContainerMenuBase_lambda_6b86165f_operator_call(uint32_t, void*, uint32_t, void*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ContainerMenuBase_lambda_6b86165f_helper_func_cdecl(void* p0, uint32_t p1, void* p2, uint32_t p3)
+void ContainerMenuBase_lambda_6b86165f_helper_func_cdecl(void* apItem1, uint32_t auiStackID1, void* apItem2, uint32_t auiStackID2)
 {
-    ContainerMenuBase_lambda_6b86165f_operator_call(0, p0, p1, p2, p3);
+    ContainerMenuBase_lambda_6b86165f_operator_call(0, apItem1, auiStackID1, apItem2, auiStackID2);
 }
 }   // namespace ns_ContainerMenuBase_lambda_6b86165f_helper_func_cdecl
 
@@ -2415,14 +2416,14 @@ struct TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct
     void* unkf8;
 };
 
-extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_18b0deeb(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* param_rdx, uint8_t param_r8)
+extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_18b0deeb(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
     void* p = self->unkf8;
     if (p != nullptr) {
-        BGSInventoryList_ForEach_lambda_18b0deeb(p, param_rdx);
+        BGSInventoryList_ForEach_lambda_18b0deeb(p, arFunctor);
         return;
     }
-    if (param_r8 != 0) {
+    if (abSkipIfOriginalContainer != 0) {
         return;
     }
     void* obj = TESObjectREFR_HasContainer(self);
@@ -2430,7 +2431,7 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_18b0deeb(TESObjectREFR
         void* v = BGSInventoryItem_GetScratchItem();
         void* local[2];
         local[0] = v;
-        local[1] = param_rdx;
+        local[1] = arFunctor;
         TESContainer_ForEachContainerObject_lambda_b3c08ac7(obj, local);
     }
 }
@@ -2769,11 +2770,11 @@ void InventoryUserUIInterface_ClearEntries(char*);
 void InventoryUserUIInterface_AddEntries_ContainerMenuBase(char*, void*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase(char* p0, void* p1, void* p2)
+void InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase(char* self, void* arValidationFunc, void* arSortingFunc)
 {
-    InventoryUserUIInterface_ClearEntries(p0);
-    InventoryUserUIInterface_AddEntries_ContainerMenuBase(p0, p1, p2);
-    *reinterpret_cast<uint8_t*>((p0 + 0x78)) = 0x0;
+    InventoryUserUIInterface_ClearEntries(self);
+    InventoryUserUIInterface_AddEntries_ContainerMenuBase(self, arValidationFunc, arSortingFunc);
+    *reinterpret_cast<uint8_t*>((self + 0x78)) = 0x0;
 }
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase
 

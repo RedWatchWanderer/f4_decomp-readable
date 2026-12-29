@@ -3774,7 +3774,7 @@ class Memory
 {
 public:
     template <class T, class A1>
-    static __forceinline T* New(A1 a1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(a1); }
+    static __forceinline T* New(A1 arg1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(arg1); }
 };
 
 class UniquePtrFactory
@@ -7530,11 +7530,11 @@ inline void base_init(__int64 a0, const Tmp& t)
     *(int*)(a0 + 8) = 2;
     bnet_impl_detail_FixedString_ctor_char_1024(a0 + 16, t);
 }
-__int64 bnet_SteamExternalAuthInfo_ctor_uchar(__int64 a0)
+__int64 bnet_SteamExternalAuthInfo_ctor_uchar(__int64 self)
 {
-    base_init(a0, bnet_SteamExternalAuthInfo_SetPayload());
-    *(__int64*)a0 = (__int64)bnet_SteamExternalAuthInfo_vftable_global;
-    return a0;
+    base_init(self, bnet_SteamExternalAuthInfo_SetPayload());
+    *(__int64*)self = (__int64)bnet_SteamExternalAuthInfo_vftable_global;
+    return self;
 }
 }   // namespace ns_bnet_SteamExternalAuthInfo_ctor_uchar
 
@@ -9080,31 +9080,31 @@ struct FuncClass
     void std_Func_class_operator_call_BSBNetAccountManager(int r, unsigned long long v1, const char* v2, const char* v3) const;
 };
 // src: PC_PDB_2019 0x1425be990
-void FuncClass::std_Func_class_operator_call_BSBNetAccountManager(int r, unsigned long long v1, const char* v2, const char* v3) const
+void FuncClass::std_Func_class_operator_call_BSBNetAccountManager(int r, unsigned long long _Vx0, const char* _Vx1, const char* _Vx2) const
 {
     if (_Impl == 0)
         std::_Xbad_function_call();
-    _Impl->call(&r, &v1, &v2, &v3);
+    _Impl->call(&r, &_Vx0, &_Vx1, &_Vx2);
 }
 }   // namespace ns_std_Func_class_operator_call_BSBNetAccountManager
 
 // @f4 0x1425be9e0
 namespace ns_std_Pmf_wrap_operator_call_BSEntitlement {
-extern "C" void std_Pmf_wrap_operator_call_BSEntitlement(void* self, void* a2, uint32_t a3, void* a4, void* a5, void* a6, void* a7)
+extern "C" void std_Pmf_wrap_operator_call_BSEntitlement(void* self, void* _Pfnobj, uint32_t _V0, void* _V1, void* _V2, void* _V3, void* _V4)
 {
     typedef void (*Fn)(void*, uint32_t, void*, void*, void*, void*);
     Fn fn = *reinterpret_cast<Fn*>(self);
-    fn(a2, a3, a4, a5, a6, a7);
+    fn(_Pfnobj, _V0, _V1, _V2, _V3, _V4);
 }
 }   // namespace ns_std_Pmf_wrap_operator_call_BSEntitlement
 
 // @f4 0x1425bea30
 namespace ns_std_Pmf_wrap_operator_call_BSLegalDocument {
-extern "C" void std_Pmf_wrap_operator_call_BSLegalDocument(void* self, void* a2, uint32_t a3, void* a4, void* a5, void* a6, void* a7)
+extern "C" void std_Pmf_wrap_operator_call_BSLegalDocument(void* self, void* _Pfnobj, uint32_t _V0, void* _V1, void* _V2, void* _V3, void* _V4)
 {
     typedef void (*Fn)(void*, uint32_t, void*, void*, void*, void*);
     Fn fn = *reinterpret_cast<Fn*>(self);
-    fn(a2, a3, a4, a5, a6, a7);
+    fn(_Pfnobj, _V0, _V1, _V2, _V3, _V4);
 }
 }   // namespace ns_std_Pmf_wrap_operator_call_BSLegalDocument
 

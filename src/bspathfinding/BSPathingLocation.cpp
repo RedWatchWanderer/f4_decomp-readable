@@ -21,28 +21,29 @@
 #include "NiPoint2.h"
 #include "shared/FindTriangleForLocationFilter.h"
 #include "shared/NavMeshInfo.h"
+#include "fields/BSPathingLocation.h"
 
 // @f4 0x142488da0
 namespace ns_BSPathingLocation_ctor {
-uint32_t * BSPathingLocation_ctor(uint32_t *argument1)
+uint32_t * BSPathingLocation_ctor(uint32_t *self)
 
 {
 
-  *argument1 = 0x7f7fffff;
+  *self = 0x7f7fffff;
 
-  argument1[1] = 0x7f7fffff;
+  self[1] = 0x7f7fffff;
 
-  argument1[2] = 0x7f7fffff;
+  self[2] = 0x7f7fffff;
 
-  *(uint64_t *)(argument1 + 4) = 0;
+  *(uint64_t *)(self + 4) = 0;
 
-  *(uint64_t *)(argument1 + 6) = 0;
+  *(uint64_t *)(self + 6) = 0;
 
-  *(uint64_t *)(argument1 + 8) = 0;
+  *(uint64_t *)(self + 8) = 0;
 
-  argument1[10] = 0xffff;
+  self[10] = 0xffff;
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_BSPathingLocation_ctor
@@ -507,27 +508,27 @@ namespace ns_BSPathingLocation_ctor_NiPoint3 {
 extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_t, uint64_t);
 
-uint32_t * BSPathingLocation_ctor_NiPoint3(uint32_t *argument1,uint32_t *argument2,uint64_t argument3)
+uint32_t * BSPathingLocation_ctor_NiPoint3(uint32_t *self,uint32_t *arLocation,uint64_t arHintLoc)
 
 {
 
-  *argument1 = *argument2;
+  *self = *arLocation;
 
-  argument1[1] = argument2[1];
+  self[1] = arLocation[1];
 
-  argument1[2] = argument2[2];
+  self[2] = arLocation[2];
 
-  *(uint64_t *)(argument1 + 4) = 0;
+  *(uint64_t *)(self + 4) = 0;
 
-  *(uint64_t *)(argument1 + 6) = 0;
+  *(uint64_t *)(self + 6) = 0;
 
-  *(uint64_t *)(argument1 + 8) = 0;
+  *(uint64_t *)(self + 8) = 0;
 
-  argument1[10] = 0xffff;
+  self[10] = 0xffff;
 
-  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(argument1),(uint64_t)(argument3),(uint64_t)(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8));
+  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),(uint64_t)(arHintLoc),(uint64_t)(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8));
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_BSPathingLocation_ctor_NiPoint3
@@ -538,27 +539,27 @@ void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_
 
 uint32_t *
 
-BSPathingLocation_ctor_FindTriangleForLocationFilter(uint32_t *argument1,uint32_t *argument2,uint64_t argument3,uint64_t argument4)
+BSPathingLocation_ctor_FindTriangleForLocationFilter(uint32_t *self,uint32_t *arLocation,uint64_t arHintLoc,uint64_t arFilter)
 
 {
 
-  *argument1 = *argument2;
+  *self = *arLocation;
 
-  argument1[1] = argument2[1];
+  self[1] = arLocation[1];
 
-  argument1[2] = argument2[2];
+  self[2] = arLocation[2];
 
-  *(uint64_t *)(argument1 + 4) = 0;
+  *(uint64_t *)(self + 4) = 0;
 
-  *(uint64_t *)(argument1 + 6) = 0;
+  *(uint64_t *)(self + 6) = 0;
 
-  *(uint64_t *)(argument1 + 8) = 0;
+  *(uint64_t *)(self + 8) = 0;
 
-  argument1[10] = 0xffff;
+  self[10] = 0xffff;
 
-  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(argument1),(uint64_t)(argument3),(uint64_t)(argument4));
+  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),(uint64_t)(arHintLoc),(uint64_t)(arFilter));
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_BSPathingLocation_ctor_FindTriangleForLocationFilter
@@ -849,13 +850,13 @@ void* BSPathingLocation_SetLocationAndCell(Object2* apArg1, Object* apArg2, Obje
 
 // @f4 0x142489760
 namespace ns_BSPathingLocation_GetBestNavMeshInfo {
-uint64_t BSPathingLocation_GetBestNavMeshInfo(uint64_t arg1)
+uint64_t BSPathingLocation_GetBestNavMeshInfo(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value1 != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         if (!(value2 == 0)) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x2a);
+            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x2a);
             if (!((value3 & 1) == 0)) {
                 const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
                 const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
@@ -913,7 +914,7 @@ struct Cls {
     uint16_t field28;
 };
 
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle(Cls* self, uint64_t param2, uint16_t* out)
+extern "C" bool BSPathingLocation_GetNavMeshAndTriangle(Cls* self, uint64_t arpRetNavMesh, uint16_t* out)
 {
     void* p = self->ptr10;
     if (p != nullptr && self->field28 != 0xFFFF) {
@@ -937,7 +938,7 @@ struct Cls {
     uint16_t field28;
 };
 
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(Cls* self, uint64_t param2, uint16_t* out)
+extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(Cls* self, uint64_t arRetNavMesh, uint16_t* out)
 {
     void* p = self->ptr10;
     if (p != nullptr && self->field28 != 0xFFFF) {
@@ -1046,10 +1047,10 @@ struct Type1_10
 
 unsigned char BSPathingLocation_HasNavMeshData(Object* apThis)
 {
-	Type1_10* v0 = apThis->p10;
-	if (v0)
+	Type1_10* p102 = apThis->p10;
+	if (p102)
 	{
-	if (v0->u40)
+	if (p102->u40)
 	{
 	if (apThis->u28 != 0xffff)
 	{
@@ -1088,7 +1089,7 @@ void BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(void* se
 // src: reasoned - sets field +0x28 to 0xffff then tail-calls BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter
 void BSPathingLocation_ForceResolveNavMeshInfo(void* self)
 {
-    *(unsigned short*)((char*)self + 0x28) = 0xffff;
+    *(unsigned short *)&((fields::BSPathingLocation *)self)->usTriangle = 0xffff;
     BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(self);
 }
 }   // namespace ns_BSPathingLocation_ForceResolveNavMeshInfo
@@ -1510,10 +1511,10 @@ public:
 
 extern uint64_t BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
 
-uint64_t BSPathingLocation_IsCloseTo(uint64_t arg1, uint64_t arg2, float arg3)
+uint64_t BSPathingLocation_IsCloseTo(uint64_t self, uint64_t aOtherLoc, float afTolerance)
 {
     const uint64_t value1 = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(value1)->Invoke(arg1, arg1 + 0x20, arg2, arg2 + 0x20, arg3);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(value1)->Invoke(self, self + 0x20, aOtherLoc, aOtherLoc + 0x20, afTolerance);
     return callResult1;
 }
 }   // namespace ns_BSPathingLocation_IsCloseTo
@@ -2275,18 +2276,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,

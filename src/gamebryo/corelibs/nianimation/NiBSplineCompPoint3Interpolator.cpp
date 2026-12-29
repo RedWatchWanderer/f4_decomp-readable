@@ -30,8 +30,8 @@ void NiBSplineCompPoint3Interpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiBSplinePoint3Interpolator_CopyMembers();
 	apArg1->u40 = apThis->u40;
-	unsigned int v0 = apThis->u44;
-	apArg1->u44 = v0;
+	unsigned int u442 = apThis->u44;
+	apArg1->u44 = u442;
 }
 }   // namespace ns_NiBSplineCompPoint3Interpolator_CopyMembers
 

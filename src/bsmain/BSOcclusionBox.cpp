@@ -91,8 +91,8 @@ void BSOcclusionBox_CopyMembers(Object* apThis, Arg1* apArg1)
 	BSOcclusionShape_CopyMembers();
 	apArg1->u60 = apThis->u60;
 	apArg1->u64 = apThis->u64;
-	unsigned int v0 = apThis->u68;
-	apArg1->u68 = v0;
+	unsigned int u682 = apThis->u68;
+	apArg1->u68 = u682;
 	apArg1->u54 = 1;
 }
 }   // namespace ns_BSOcclusionBox_CopyMembers

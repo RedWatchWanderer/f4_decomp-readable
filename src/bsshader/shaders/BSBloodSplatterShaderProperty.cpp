@@ -175,9 +175,9 @@ int BSBloodSplatterShaderProperty::ForEachTexture(TextureVisitor* visitor)
 namespace ns_BSBloodSplatterShaderProperty_LoadTexture {
 uint64_t BSShaderManager_GetTexture(uint64_t, uint8_t, uint64_t, uint32_t, uint8_t, uint8_t);
 
-void BSBloodSplatterShaderProperty_LoadTexture(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSBloodSplatterShaderProperty_LoadTexture(uint64_t self, uint64_t auiIndex, uint64_t apFilename)
 {
-    BSShaderManager_GetTexture(arg3, 1, (arg1 + 0x70) + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8), 0, 0, 0);
+    BSShaderManager_GetTexture(apFilename, 1, (self + 0x70) + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8), 0, 0, 0);
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_LoadTexture
 

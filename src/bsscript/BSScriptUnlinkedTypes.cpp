@@ -1068,12 +1068,12 @@ struct WriteInstructionsFunctor {
     uint8_t unk24;
 };
 
-extern "C" uint8_t BSScript_UnlinkedTypes_InstructionStream_WriteToStorage(void* self, void* a2, void* a3)
+extern "C" uint8_t BSScript_UnlinkedTypes_InstructionStream_WriteToStorage(void* self, void* aStringTable, void* arOutput)
 {
     WriteInstructionsFunctor functor;
     functor.vtable = &BSScript_UnlinkedTypes_WriteInstructionsFunctor_vftable;
-    functor.unk08 = a2;
-    functor.unk10 = a3;
+    functor.unk08 = aStringTable;
+    functor.unk10 = arOutput;
     functor.unk18 = 0;
     functor.unk20 = 0;
     functor.unk24 = 1;
@@ -1487,10 +1487,10 @@ void Holder::BSScript_UnlinkedTypes_Function_SetArgument(uint32_t index, void* a
 namespace ns_BSScript_UnlinkedTypes_Function_GetLocal {
 extern uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
-uint64_t BSScript_UnlinkedTypes_Function_GetLocal(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+uint64_t BSScript_UnlinkedTypes_Function_GetLocal(int64_t self,uint64_t auiIndex,uint64_t arsName,uint64_t arsType)
 {
-  BSFixedString_operator_assign((uint64_t)(argument3), (uint64_t)(*(int64_t *)(argument1 + 0x68) + (argument2 & 0xffffffff) * 8));
-  return BSFixedString_operator_assign((uint64_t)(argument4), (uint64_t)(*(int64_t *)(argument1 + 0x88) + (argument2 & 0xffffffff) * 8));
+  BSFixedString_operator_assign((uint64_t)(arsName), (uint64_t)(*(int64_t *)(self + 0x68) + (auiIndex & 0xffffffff) * 8));
+  return BSFixedString_operator_assign((uint64_t)(arsType), (uint64_t)(*(int64_t *)(self + 0x88) + (auiIndex & 0xffffffff) * 8));
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_GetLocal
 
@@ -1740,25 +1740,25 @@ extern void BSScript_UnlinkedTypes_Object_ClearClassInfo(void);
 extern void BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator(uint64_t);
 extern void BSScript_UnlinkedTypes_DebugInfo_dtor(uint64_t);
 
-void BSScript_UnlinkedTypes_Object_dtor(int64_t argument1)
+void BSScript_UnlinkedTypes_Object_dtor(int64_t self)
 {
   BSScript_UnlinkedTypes_Object_ClearClassInfo();
-  BSFixedString_dtor((uint64_t)(argument1 + 0x238));
-  BSTScatterTableBase_dtor_ByteCode((uint64_t)(argument1 + 0x210));
-  BSTScatterTableBase_dtor_BSTScrapHashMap_Function((uint64_t)(argument1 + 0x1d8));
-  BSTScatterTableBase_dtor_UnlinkedTypes_Function((uint64_t)(argument1 + 0x1a8));
-  BSTScatterTableBase_dtor_ObjStruct((uint64_t)(argument1 + 0x178));
-  BSTScatterTableBase_dtor_UnlinkedTypes_Function((uint64_t)(argument1 + 0x148));
-  BSTScatterTableBase_dtor_Property((uint64_t)(argument1 + 0x118));
-  BSTScatterTableBase_dtor_ObjVariable((uint64_t)(argument1 + 0xe8));
-  BSFixedString_dtor((uint64_t)(argument1 + 0xd0));
-  BSFixedString_dtor((uint64_t)(argument1 + 200));
-  BSFixedString_dtor((uint64_t)(argument1 + 0xc0));
-  BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator((uint64_t)(argument1 + 0x98));
-  BSScript_UnlinkedTypes_DebugInfo_dtor((uint64_t)(argument1 + 0x28));
-  BSFixedString_dtor((uint64_t)(argument1 + 0x18));
-  BSFixedString_dtor((uint64_t)(argument1 + 0x10));
-  BSFixedString_dtor((uint64_t)(argument1));
+  BSFixedString_dtor((uint64_t)(self + 0x238));
+  BSTScatterTableBase_dtor_ByteCode((uint64_t)(self + 0x210));
+  BSTScatterTableBase_dtor_BSTScrapHashMap_Function((uint64_t)(self + 0x1d8));
+  BSTScatterTableBase_dtor_UnlinkedTypes_Function((uint64_t)(self + 0x1a8));
+  BSTScatterTableBase_dtor_ObjStruct((uint64_t)(self + 0x178));
+  BSTScatterTableBase_dtor_UnlinkedTypes_Function((uint64_t)(self + 0x148));
+  BSTScatterTableBase_dtor_Property((uint64_t)(self + 0x118));
+  BSTScatterTableBase_dtor_ObjVariable((uint64_t)(self + 0xe8));
+  BSFixedString_dtor((uint64_t)(self + 0xd0));
+  BSFixedString_dtor((uint64_t)(self + 200));
+  BSFixedString_dtor((uint64_t)(self + 0xc0));
+  BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator((uint64_t)(self + 0x98));
+  BSScript_UnlinkedTypes_DebugInfo_dtor((uint64_t)(self + 0x28));
+  BSFixedString_dtor((uint64_t)(self + 0x18));
+  BSFixedString_dtor((uint64_t)(self + 0x10));
+  BSFixedString_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Object_dtor
@@ -2393,21 +2393,21 @@ void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uin
 void BSScript_FormatError_BSScriptErrorLogger(uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BSScriptUnlinkedTypes_lambda_642ffada_operator_call(uint64_t *argument1,uint64_t argument2)
+void BSScriptUnlinkedTypes_lambda_642ffada_operator_call(uint64_t *self,uint64_t arsError)
 
 {
-  uint64_t value1;
-  uint64_t value2;
-  uint64_t value3;
+  uint64_t string;
+  uint64_t string2;
+  uint64_t string3;
   uint8_t value4 [1024];
   uint8_t value5 [1024];
 
-  value1 = BSFixedString_QString((uint64_t)(argument1[2]));
-  value2 = BSFixedString_QString((uint64_t)(argument1[1]));
-  value3 = BSFixedString_QString((uint64_t)(*argument1));
-  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Failed_to_find_variable_s_used_in_s_s),(uint64_t)(value3),(uint64_t)(value2),(uint64_t)(value1));
+  string = BSFixedString_QString((uint64_t)(self[2]));
+  string2 = BSFixedString_QString((uint64_t)(self[1]));
+  string3 = BSFixedString_QString((uint64_t)(*self));
+  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Failed_to_find_variable_s_used_in_s_s),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
   BSScript_FormatError_BSScriptErrorLogger((uint64_t)(value4),(uint64_t)(2),(uint64_t)(value5),(uint64_t)(0x400));
-  BSFixedString_operator_shl((uint64_t)(argument2),(uint64_t)(value5));
+  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(value5));
   return;
 }
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_642ffada_operator_call
@@ -2567,7 +2567,7 @@ struct Cls {
     void* unk10;
 };
 
-extern "C" void BSScriptUnlinkedTypes_lambda_3215cdc4_operator_call(Cls* self, void* arg2)
+extern "C" void BSScriptUnlinkedTypes_lambda_3215cdc4_operator_call(Cls* self, void* arsError)
 {
     uint32_t* p0 = self->unk00;
     void* p8 = *reinterpret_cast<void**>(self->unk08);
@@ -2576,7 +2576,7 @@ extern "C" void BSScriptUnlinkedTypes_lambda_3215cdc4_operator_call(Cls* self, v
     void* p8_8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p8) + 8);
     char buffer[0x400];
     BSsprintf_char_uint64(buffer, 0x400, str_Argument_u_on_instruction_s_must_be_s, val0, p8_8, p10);
-    BSFixedString_operator_shl(arg2, buffer);
+    BSFixedString_operator_shl(arsError, buffer);
 }
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_3215cdc4_operator_call
 
@@ -2588,19 +2588,19 @@ void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSScript_FormatError_BSScriptErrorLogger(uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BSScriptUnlinkedTypes_lambda_a2cee023_operator_call(uint64_t *argument1,uint64_t argument2)
+void BSScriptUnlinkedTypes_lambda_a2cee023_operator_call(uint64_t *self,uint64_t arError)
 
 {
-  uint64_t value1;
-  uint64_t value2;
+  uint64_t string;
+  uint64_t string2;
   uint8_t value3 [1024];
   uint8_t value4 [1024];
 
-  value1 = BSFixedString_QString((uint64_t)(argument1[1]));
-  value2 = BSFixedString_QString((uint64_t)(*argument1));
-  BSsprintf_char_uint64((uint64_t)(value3),(uint64_t)(0x400),(uint64_t)(str_s_s_is_flagged_as_a_non_normal_function),(uint64_t)(value2),(uint64_t)(value1));
+  string = BSFixedString_QString((uint64_t)(self[1]));
+  string2 = BSFixedString_QString((uint64_t)(*self));
+  BSsprintf_char_uint64((uint64_t)(value3),(uint64_t)(0x400),(uint64_t)(str_s_s_is_flagged_as_a_non_normal_function),(uint64_t)(string2),(uint64_t)(string));
   BSScript_FormatError_BSScriptErrorLogger((uint64_t)(value3),(uint64_t)(2),(uint64_t)(value4),(uint64_t)(0x400));
-  BSFixedString_operator_shl((uint64_t)(argument2),(uint64_t)(value4));
+  BSFixedString_operator_shl((uint64_t)(arError),(uint64_t)(value4));
   return;
 }
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_a2cee023_operator_call
@@ -4405,21 +4405,21 @@ extern uint8_t MemoryManager_Instance_uiinitFence[];
 uint8_t* MemoryManager_GetThreadScrapHeap(uint8_t*);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
-uint64_t BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_ctor(uint8_t* a0)
+uint64_t BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_ctor(uint8_t* self)
 {
-    uint8_t* r0;
-    *(uint64_t*)(a0) = (uint64_t)BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_vftable;
-    ((uint32_t*)(a0 + 0x8))[0] = 0;
-    *(uint64_t*)(a0 + 0x1c) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x24) = 0;
-    *(uint64_t*)(a0 + 0x28) = (uint64_t)BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
+    uint8_t* threadScrapHeap;
+    *(uint64_t*)(self) = (uint64_t)BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_vftable;
+    ((uint32_t*)(self + 0x8))[0] = 0;
+    *(uint64_t*)(self + 0x1c) = (uint64_t)0;
+    *(uint32_t*)(self + 0x24) = 0;
+    *(uint64_t*)(self + 0x28) = (uint64_t)BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
     if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    r0 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    *(uint64_t*)(a0 + 0x30) = (uint64_t)r0;
-    ((uint64_t*)(a0 + 0x38))[0] = (uint64_t)0;
-    return (uint64_t)a0;
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    *(uint64_t*)(self + 0x30) = (uint64_t)threadScrapHeap;
+    ((uint64_t*)(self + 0x38))[0] = (uint64_t)0;
+    return (uint64_t)self;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_ctor
 
@@ -4548,24 +4548,24 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 
 uint64_t *
-BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor(uint64_t *argument1,uint64_t argument2,uint64_t argument3,uint32_t argument4)
+BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor(uint64_t *self,uint64_t arOutputStream,uint64_t aInstructionOffsetMap,uint32_t auiNumInstructions)
 
 {
-  uint64_t value1;
+  uint64_t threadScrapHeap;
 
-  argument1[1] = argument2;
-  argument1[2] = argument3;
-  *(uint32_t *)(argument1 + 3) = argument4;
-  *argument1 = (uint64_t)BSScript_UnlinkedTypes_UnpackInstructionsFunctor_vftable;
+  self[1] = arOutputStream;
+  self[2] = aInstructionOffsetMap;
+  *(uint32_t *)(self + 3) = auiNumInstructions;
+  *self = (uint64_t)BSScript_UnlinkedTypes_UnpackInstructionsFunctor_vftable;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-  argument1[4] = value1;
-  argument1[5] = 0;
-  argument1[6] = 0;
-  argument1[7] = 0;
-  return argument1;
+  threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
+  self[4] = threadScrapHeap;
+  self[5] = 0;
+  self[6] = 0;
+  self[7] = 0;
+  return self;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor
 

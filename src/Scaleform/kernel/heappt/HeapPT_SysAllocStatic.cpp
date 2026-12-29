@@ -25,33 +25,33 @@ extern uint8_t Scaleform_SysAllocStatic_vftable[];
 extern void Scaleform_SysAllocStatic_AddMemSegment(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_HeapPT_AllocLite_ctor(uint64_t, uint64_t);
 
-uint64_t * Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic(uint64_t *argument1,int64_t argument2,uint64_t argument3,int64_t argument4, uint64_t argument5,int64_t argument6,uint64_t argument7,int64_t argument8, uint64_t argument9)
+uint64_t * Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic(uint64_t *self,int64_t mem1,uint64_t size1,int64_t mem2, uint64_t size2,int64_t mem3,uint64_t size3,int64_t mem4, uint64_t size4)
 {
   uint64_t value1;
 
-  argument1[1] = 0x1000;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_SysAllocStatic_vftable);
+  self[1] = 0x1000;
+  *self = reinterpret_cast<uint64_t>(Scaleform_SysAllocStatic_vftable);
   value1 = 0;
-  argument1[2] = 0;
-  argument1[3] = 0;
-  argument1[0x2c] = 0;
-  if (argument1 + 4 != (uint64_t *)0x0) {
-    value1 = Scaleform_HeapPT_AllocLite_ctor((uint64_t)(argument1 + 4), (uint64_t)(0x1000));
+  self[2] = 0;
+  self[3] = 0;
+  self[0x2c] = 0;
+  if (self + 4 != (uint64_t *)0x0) {
+    value1 = Scaleform_HeapPT_AllocLite_ctor((uint64_t)(self + 4), (uint64_t)(0x1000));
   }
-  argument1[3] = value1;
-  if (argument2 != 0) {
-    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3));
+  self[3] = value1;
+  if (mem1 != 0) {
+    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem1), (uint64_t)(size1));
   }
-  if (argument4 != 0) {
-    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(argument1), (uint64_t)(argument4), (uint64_t)(argument5));
+  if (mem2 != 0) {
+    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem2), (uint64_t)(size2));
   }
-  if (argument6 != 0) {
-    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(argument1), (uint64_t)(argument6), (uint64_t)(argument7));
+  if (mem3 != 0) {
+    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem3), (uint64_t)(size3));
   }
-  if (argument8 != 0) {
-    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(argument1), (uint64_t)(argument8), (uint64_t)(argument9));
+  if (mem4 != 0) {
+    Scaleform_SysAllocStatic_AddMemSegment((uint64_t)(self), (uint64_t)(mem4), (uint64_t)(size4));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic
 

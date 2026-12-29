@@ -101,7 +101,7 @@ void hkbScriptAssetLoader::clearEntries()
     uint8_t *v1;
     uint64_t _Var2;
     uint8_t * v3;
-    char *v4;
+    char *key;
 
     this_00 = (uint8_t *)(self + 0x18);
     {
@@ -134,8 +134,8 @@ void hkbScriptAssetLoader::clearEntries()
     v1 = hkCachedHashMap_getIterator_hkContainerHeapAllocator(this_00);
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(this_00,&home_8,v1);
     while (home_8 != (uint8_t)0x0) {
-        v4 = (char *)hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey(this_00,v1);
-        hkString_strFree_hkMemoryAllocator(v4,(uint8_t *)&hkContainerHeapAllocator_s_alloc);
+        key = (char *)hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey(this_00,v1);
+        hkString_strFree_hkMemoryAllocator(key,(uint8_t *)&hkContainerHeapAllocator_s_alloc);
         v1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext(this_00,v1);
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(this_00,&home_8,v1);
     }

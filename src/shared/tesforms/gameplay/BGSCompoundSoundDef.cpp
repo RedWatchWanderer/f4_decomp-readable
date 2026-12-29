@@ -370,7 +370,7 @@ int BGSCompoundSoundDef_DoGetType()
 namespace ns_BGSCompoundSoundDef_DoAudibilityTest {
 uint64_t BSTScatterTableBase_ForEachImpl_AudibilityTestFunctor(uint64_t, uint64_t);
 
-uint32_t BGSCompoundSoundDef_DoAudibilityTest(uint64_t arg1, float arg2)
+uint32_t BGSCompoundSoundDef_DoAudibilityTest(uint64_t self, float afDistance)
 {
     struct LocalHelperState1 {
         float value1;
@@ -378,12 +378,12 @@ uint32_t BGSCompoundSoundDef_DoAudibilityTest(uint64_t arg1, float arg2)
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    localState1.value1 = arg2;
+    localState1.value1 = afDistance;
     localState1.value2 = 0;
     localState2 = reinterpret_cast<uintptr_t>(&localState1);
-    BSTScatterTableBase_ForEachImpl_AudibilityTestFunctor((arg1 + 0x20), reinterpret_cast<uintptr_t>(&localState2));
-    const uint8_t value5 = localState1.value2;
-    return static_cast<uint32_t>(value5);
+    BSTScatterTableBase_ForEachImpl_AudibilityTestFunctor((self + 0x20), reinterpret_cast<uintptr_t>(&localState2));
+    const uint8_t value22 = localState1.value2;
+    return static_cast<uint32_t>(value22);
 }
 }   // namespace ns_BGSCompoundSoundDef_DoAudibilityTest
 
@@ -856,10 +856,10 @@ uint32_t CollectSoundDescriptor(Ctx* pCtx, uint64_t uiFormID) {
 namespace ns_BGSCompoundSoundDef_lambda_39952a63_operator_call {
 uint64_t BGSSoundDescriptorForm_GetIsLoop(uint64_t);
 
-uint32_t BGSCompoundSoundDef_lambda_39952a63_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSCompoundSoundDef_lambda_39952a63_operator_call(uint64_t self, uint64_t apDesc)
 {
-    const uint64_t callResult1 = BGSSoundDescriptorForm_GetIsLoop(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t callResult1 = BGSSoundDescriptorForm_GetIsLoop(apDesc);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint8_t*>(value2) = static_cast<uint8_t>(callResult1);
     return 0;
 }
@@ -2447,10 +2447,10 @@ void BSTScatterTableBase_dtor_BGSSoundDescriptorForm_BSTSetKeyValuePolicy(Contai
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_39952a63_operator_call {
 uint64_t BGSSoundDescriptorForm_GetIsLoop(uint64_t);
 
-uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_39952a63_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_39952a63_operator_call(uint64_t self, uint64_t akKey)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(akKey);
     const uint64_t callResult1 = BGSSoundDescriptorForm_GetIsLoop(value2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1);
     *reinterpret_cast<uint8_t*>(value4) = static_cast<uint8_t>(callResult1);
@@ -3299,10 +3299,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetAttenuation(__int64 a0)
+void BSISoundOutputModel_GetAttenuation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s9();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetAttenuation
@@ -3586,17 +3586,17 @@ uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint3
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable[];
 
-uint64_t BSTArray_SetAllocSize_BSAudioMonitor(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_SetAllocSize_BSAudioMonitor(uint64_t self, uint64_t aiAllocSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable);
-    const uint64_t callResult1 = BSTArrayBase_SetAllocSize((arg1 + 0x20), reinterpret_cast<uintptr_t>(&localState1), (value1 & ~(1u << 31)), static_cast<uint32_t>(arg2), 8);
+    const uint64_t callResult1 = BSTArrayBase_SetAllocSize((self + 0x20), reinterpret_cast<uintptr_t>(&localState1), (value1 & ~(1u << 31)), static_cast<uint32_t>(aiAllocSize), 8);
     return callResult1;
 }
 }   // namespace ns_BSTArray_SetAllocSize_BSAudioMonitor

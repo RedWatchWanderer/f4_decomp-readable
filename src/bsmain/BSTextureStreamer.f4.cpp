@@ -40,21 +40,21 @@ inline uint32_t decref_15(int64_t * v1, int64_t * v3)
     return count;
 }
 
-void BSTextureStreamer_lambda_b91db845_operator_call(int64_t *a1,int64_t *a2)
+void BSTextureStreamer_lambda_b91db845_operator_call(int64_t *self,int64_t *arTexture)
 {
     int64_t *v1;
     int64_t *v3;
 
     MemoryContextScope ctx0(0x2a);
     v3 = IRendererResourceManager_pInstance;
-    (*(void (**)(int64_t *, int64_t))(*v3 + 0xf8))(v3,*a1);
-    a1 = (int64_t *)*a1;
-    v3 = (int64_t *)*a2;
-    if (v3 != a1) {
-        if (a1 != (int64_t *)0x0) {
-            _InterlockedIncrement((long *)&*(int *)(a1 + 1));
+    (*(void (**)(int64_t *, int64_t))(*v3 + 0xf8))(v3,*self);
+    self = (int64_t *)*self;
+    v3 = (int64_t *)*arTexture;
+    if (v3 != self) {
+        if (self != (int64_t *)0x0) {
+            _InterlockedIncrement((long *)&*(int *)(self + 1));
         }
-        *a2 = (int64_t)a1;
+        *arTexture = (int64_t)self;
         if (v3 != (int64_t *)0x0) {
             v1 = v3 + 1;
             decref_15(v1, v3);
@@ -85,7 +85,7 @@ inline uint32_t decref_16(int64_t * v1, int64_t * v3, int64_t * v4)
     return count;
 }
 
-void BSTextureStreamer_lambda_629cb2bb_operator_call(int64_t *a1,int64_t *a2)
+void BSTextureStreamer_lambda_629cb2bb_operator_call(int64_t *self,int64_t *arTexture)
 {
     int64_t *v1;
     int64_t *v3;
@@ -93,14 +93,14 @@ void BSTextureStreamer_lambda_629cb2bb_operator_call(int64_t *a1,int64_t *a2)
 
     MemoryContextScope ctx0(0x2a);
     v3 = IRendererResourceManager_pInstance;
-    (*(void (**)(int64_t *, uint64_t))(*v3 + 0xf8))(v3,*(uint64_t *)(*a1 + 200));
-    v3 = (int64_t *)*a2;
-    v4 = *(int64_t **)(*a1 + 200);
+    (*(void (**)(int64_t *, uint64_t))(*v3 + 0xf8))(v3,*(uint64_t *)(*self + 200));
+    v3 = (int64_t *)*arTexture;
+    v4 = *(int64_t **)(*self + 200);
     if (v3 != v4) {
         if (v4 != (int64_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v4 + 1));
         }
-        *a2 = (int64_t)v4;
+        *arTexture = (int64_t)v4;
         if (v3 != (int64_t *)0x0) {
             v1 = v3 + 1;
             decref_16(v1, v3, v4);
@@ -131,7 +131,7 @@ inline uint32_t decref_16(int64_t * v1, int64_t * v3, int64_t * v4)
     return count;
 }
 
-void BSTextureStreamer_lambda_b977ca9a_operator_call(int64_t *a1,int64_t *a2)
+void BSTextureStreamer_lambda_b977ca9a_operator_call(int64_t *self,int64_t *arTexture)
 {
     int64_t *v1;
     int64_t *v3;
@@ -139,14 +139,14 @@ void BSTextureStreamer_lambda_b977ca9a_operator_call(int64_t *a1,int64_t *a2)
 
     MemoryContextScope ctx0(0x2a);
     v3 = IRendererResourceManager_pInstance;
-    (*(void (**)(int64_t *, uint64_t))(*v3 + 0xf8))(v3,*(uint64_t *)(*a1 + 200));
-    v3 = (int64_t *)*a2;
-    v4 = *(int64_t **)(*a1 + 200);
+    (*(void (**)(int64_t *, uint64_t))(*v3 + 0xf8))(v3,*(uint64_t *)(*self + 200));
+    v3 = (int64_t *)*arTexture;
+    v4 = *(int64_t **)(*self + 200);
     if (v3 != v4) {
         if (v4 != (int64_t *)0x0) {
             _InterlockedIncrement((long *)&*(int *)(v4 + 1));
         }
-        *a2 = (int64_t)v4;
+        *arTexture = (int64_t)v4;
         if (v3 != (int64_t *)0x0) {
             v1 = v3 + 1;
             decref_16(v1, v3, v4);

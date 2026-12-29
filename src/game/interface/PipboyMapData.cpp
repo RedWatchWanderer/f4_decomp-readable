@@ -39,6 +39,7 @@
 #include "shared/PipboyDataGroup.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/CriticalSection.h"
+#include "fields/PipboyMapData.h"
 
 // @f4 0x140c233f0
 namespace ns_PipboyMapData_lambda_3917b636_operator_call {
@@ -1021,7 +1022,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern char* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyMapData_ProcessEvent_PlayerUpdateEvent(char* arg0)
+uint32_t PipboyMapData_ProcessEvent_PlayerUpdateEvent(char* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x1E0));
@@ -1029,10 +1030,10 @@ uint32_t PipboyMapData_ProcessEvent_PlayerUpdateEvent(char* arg0)
         char* value3 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         uint8_t result4 = PlayerCamera_QCameraEquals(value3, 1);
         if (result4 == 0) {
-            PipboyMapData_UpdatePlayerMarkerPosition((arg0 - 0xA0));
-            PipboyMapData_UpdatePlayerMarkerRotation((arg0 - 0xA0));
-            PipboyMapData_UpdateQuestAndDoorMarkers((arg0 - 0xA0));
-            PipboyMapData_UpdateCurrLocationNames((arg0 - 0xA0));
+            PipboyMapData_UpdatePlayerMarkerPosition((self - 0xA0));
+            PipboyMapData_UpdatePlayerMarkerRotation((self - 0xA0));
+            PipboyMapData_UpdateQuestAndDoorMarkers((self - 0xA0));
+            PipboyMapData_UpdateCurrLocationNames((self - 0xA0));
         }
     }
     return 0;
@@ -1063,16 +1064,16 @@ namespace ns_PipboyMapData_ProcessEvent_TESQuestEvent {
 void PipboyMapData_UpdateQuestAndDoorMarkers(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyMapData_ProcessEvent_TESQuestEvent(char* arg0, char* arg1)
+uint32_t PipboyMapData_ProcessEvent_TESQuestEvent(char* self, char* evt)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(evt);
     if (value1 != 0) {
         if (value1 == 3) {
-            PipboyMapData_UpdateQuestAndDoorMarkers((arg0 - 0xB0));
+            PipboyMapData_UpdateQuestAndDoorMarkers((self - 0xB0));
         }
         return 0;
     }
-    PipboyMapData_UpdateQuestAndDoorMarkers((arg0 - 0xB0));
+    PipboyMapData_UpdateQuestAndDoorMarkers((self - 0xB0));
     return 0;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_TESQuestEvent
@@ -1082,9 +1083,9 @@ namespace ns_PipboyMapData_ProcessEvent_PlayerCharacterQuestEvent {
 void PipboyMapData_UpdateQuestAndDoorMarkers(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyMapData_ProcessEvent_PlayerCharacterQuestEvent(char* arg0)
+uint32_t PipboyMapData_ProcessEvent_PlayerCharacterQuestEvent(char* self)
 {
-    PipboyMapData_UpdateQuestAndDoorMarkers((arg0 - 0xB8));
+    PipboyMapData_UpdateQuestAndDoorMarkers((self - 0xB8));
     return 0;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_PlayerCharacterQuestEvent
@@ -1095,10 +1096,10 @@ void PipboyMapData_UpdateCustomMarker(char*);
 void PipboyMapData_UpdatePowerArmorMarker(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyMapData_ProcessEvent_CustomMarkerUpdate(char* arg0)
+uint32_t PipboyMapData_ProcessEvent_CustomMarkerUpdate(char* self)
 {
-    PipboyMapData_UpdateCustomMarker((arg0 - 0xC0));
-    PipboyMapData_UpdatePowerArmorMarker((arg0 - 0xC0));
+    PipboyMapData_UpdateCustomMarker((self - 0xC0));
+    PipboyMapData_UpdatePowerArmorMarker((self - 0xC0));
     return 0;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_CustomMarkerUpdate
@@ -1201,9 +1202,9 @@ namespace ns_PipboyMapData_ProcessEvent_LocalMapCameraUpdate {
 void PipboyMapData_UpdateLocalMapExtents(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyMapData_ProcessEvent_LocalMapCameraUpdate(char* arg0)
+uint32_t PipboyMapData_ProcessEvent_LocalMapCameraUpdate(char* self)
 {
-    PipboyMapData_UpdateLocalMapExtents((arg0 - 0xD0));
+    PipboyMapData_UpdateLocalMapExtents((self - 0xD0));
     return 0;
 }
 }   // namespace ns_PipboyMapData_ProcessEvent_LocalMapCameraUpdate
@@ -1572,14 +1573,14 @@ void BSFixedStringCS_dtor(uint64_t);
 uint64_t TESWorldSpace_GetWorldMapTextureName(uint64_t);
 uint64_t PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(uint64_t, uint64_t);
 
-void PipboyMapData_UpdateCurrLocationNames(int64_t argument1)
+void PipboyMapData_UpdateCurrLocationNames(int64_t self)
 
 {
   int64_t value1;
   uint64_t value2;
   int64_t *value3;
   int64_t *value4;
-  uint8_t *value5;
+  uint8_t *worldMapTextureName;
   uint8_t *value6;
   uint8_t auStackX_10 [8];
 
@@ -1587,19 +1588,19 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t argument1)
   if (value1 != 0) {
     value2 = (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(value1 + 0x20) + 0x40)))((uint64_t)(value1 + 0x20));
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
-    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)(argument1 + 0xe8)),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrWorldspaceNameKeySC)));
+    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrWorldspaceNameKeySC)));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
       (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x28)))((uint64_t)(value4));
     }
     BSFixedStringCS_dtor((uint64_t)(value3));
-    value5 = (uint8_t *)TESWorldSpace_GetWorldMapTextureName((uint64_t)(value1));
+    worldMapTextureName = (uint8_t *)TESWorldSpace_GetWorldMapTextureName((uint64_t)(value1));
     value6 = str_empty;
-    if (value5 != (uint8_t *)0x0) {
-      value6 = value5;
+    if (worldMapTextureName != (uint8_t *)0x0) {
+      value6 = worldMapTextureName;
     }
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value6));
-    value4 = (int64_t *)PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu((uint64_t)(*(uint64_t *)(argument1 + 0xe8)),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_WorldMapTextureKeySC)));
+    value4 = (int64_t *)PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_WorldMapTextureKeySC)));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
       (*reinterpret_cast<const StoredCallback3*>((*value4 + 0x28)))((uint64_t)(value4));
@@ -1610,7 +1611,7 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t argument1)
   if (value1 != 0) {
     value2 = (*reinterpret_cast<const StoredCallback4*>((*(int64_t *)(value1 + 0x20) + 0x40)))((uint64_t)(value1 + 0x20));
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
-    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)(argument1 + 0xe8)),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrCellNameKeySC)));
+    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrCellNameKeySC)));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
       (*reinterpret_cast<const StoredCallback5*>((*value4 + 0x28)))((uint64_t)(value4));
@@ -4883,12 +4884,12 @@ void PipboyValue_ctor(char*, void*);
 extern char PipboyPrimitiveValue_unsigned_char_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_unsigned_char_ctor(char* arg0, uint8_t arg1, void* arg2)
+char* PipboyPrimitiveValue_unsigned_char_ctor(char* self, uint8_t aValue, void* apParent)
 {
-    PipboyValue_ctor(arg0, arg2);
-    *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = arg1;
-    *reinterpret_cast<char**>(arg0) = PipboyPrimitiveValue_unsigned_char_vftable;
-    return arg0;
+    PipboyValue_ctor(self, apParent);
+    *reinterpret_cast<uint8_t*>((self + 0x18)) = aValue;
+    *reinterpret_cast<char**>(self) = PipboyPrimitiveValue_unsigned_char_vftable;
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_unsigned_char_ctor
 
@@ -4900,13 +4901,13 @@ void BSFixedStringCS_dtor(void*);
 extern char PipboyPrimitiveValue_BGSLocalizedString_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_BGSLocalizedString_ctor(char* arg0, void* arg1, void* arg2)
+char* PipboyPrimitiveValue_BGSLocalizedString_ctor(char* self, void* aValue, void* apParent)
 {
-    PipboyValue_ctor(arg0, arg2);
-    *reinterpret_cast<char**>(arg0) = PipboyPrimitiveValue_BGSLocalizedString_vftable;
-    BSFixedStringCS_ctor_2((arg0 + 0x18), arg1);
-    BSFixedStringCS_dtor(arg1);
-    return arg0;
+    PipboyValue_ctor(self, apParent);
+    *reinterpret_cast<char**>(self) = PipboyPrimitiveValue_BGSLocalizedString_vftable;
+    BSFixedStringCS_ctor_2((self + 0x18), aValue);
+    BSFixedStringCS_dtor(aValue);
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_BGSLocalizedString_ctor
 
@@ -4935,66 +4936,66 @@ PipboyThrottleSettings<float>::PipboyThrottleSettings() throw()
 // @f4 0x140c2c6d0
 namespace ns_std_function_bool_cdecl_unsigned_char_unsigned_char_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* std_function_bool_cdecl_unsigned_char_unsigned_char_ctor(char* arg0, char* arg1)
+char* std_function_bool_cdecl_unsigned_char_unsigned_char_ctor(char* self, char* _Right)
 {
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((_Right + 0x18));
     if (value1 == 0) {
-        *reinterpret_cast<char**>((arg0 + 0x18)) = value1;
-        return arg0;
+        *reinterpret_cast<char**>((self + 0x18)) = value1;
+        return self;
     }
     char* value2 = *reinterpret_cast<char**>(value1);
-    if (value1 == arg1) {
-        char* result4 = (*reinterpret_cast<char* (***)(char*, char*)>(value1))[0](value1, arg0);
-        *reinterpret_cast<char**>((arg0 + 0x18)) = result4;
-        return arg0;
+    if (value1 == _Right) {
+        char* result4 = (*reinterpret_cast<char* (***)(char*, char*)>(value1))[0](value1, self);
+        *reinterpret_cast<char**>((self + 0x18)) = result4;
+        return self;
     }
     char* result3 = (*reinterpret_cast<char* (***)(char*, uint32_t)>(value1))[0](value1, 0);
-    *reinterpret_cast<char**>((arg0 + 0x18)) = result3;
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x18)) = result3;
+    return self;
 }
 }   // namespace ns_std_function_bool_cdecl_unsigned_char_unsigned_char_ctor
 
 // @f4 0x140c2c730
 namespace ns_std_function_bool_cdecl_float_float_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* std_function_bool_cdecl_float_float_ctor(char* arg0, char* arg1)
+char* std_function_bool_cdecl_float_float_ctor(char* self, char* _Right)
 {
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((_Right + 0x18));
     if (value1 == 0) {
-        *reinterpret_cast<char**>((arg0 + 0x18)) = value1;
-        return arg0;
+        *reinterpret_cast<char**>((self + 0x18)) = value1;
+        return self;
     }
     char* value2 = *reinterpret_cast<char**>(value1);
-    if (value1 == arg1) {
-        char* result4 = (*reinterpret_cast<char* (***)(char*, char*)>(value1))[0](value1, arg0);
-        *reinterpret_cast<char**>((arg0 + 0x18)) = result4;
-        return arg0;
+    if (value1 == _Right) {
+        char* result4 = (*reinterpret_cast<char* (***)(char*, char*)>(value1))[0](value1, self);
+        *reinterpret_cast<char**>((self + 0x18)) = result4;
+        return self;
     }
     char* result3 = (*reinterpret_cast<char* (***)(char*, uint32_t)>(value1))[0](value1, 0);
-    *reinterpret_cast<char**>((arg0 + 0x18)) = result3;
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x18)) = result3;
+    return self;
 }
 }   // namespace ns_std_function_bool_cdecl_float_float_ctor
 
 // @f4 0x140c2c790
 namespace ns_std_function_bool_cdecl_bool_bool_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* std_function_bool_cdecl_bool_bool_ctor(char* arg0, char* arg1)
+char* std_function_bool_cdecl_bool_bool_ctor(char* self, char* _Right)
 {
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((_Right + 0x18));
     if (value1 == 0) {
-        *reinterpret_cast<char**>((arg0 + 0x18)) = value1;
-        return arg0;
+        *reinterpret_cast<char**>((self + 0x18)) = value1;
+        return self;
     }
     char* value2 = *reinterpret_cast<char**>(value1);
-    if (value1 == arg1) {
-        char* result4 = (*reinterpret_cast<char* (***)(char*, char*)>(value1))[0](value1, arg0);
-        *reinterpret_cast<char**>((arg0 + 0x18)) = result4;
-        return arg0;
+    if (value1 == _Right) {
+        char* result4 = (*reinterpret_cast<char* (***)(char*, char*)>(value1))[0](value1, self);
+        *reinterpret_cast<char**>((self + 0x18)) = result4;
+        return self;
     }
     char* result3 = (*reinterpret_cast<char* (***)(char*, uint32_t)>(value1))[0](value1, 0);
-    *reinterpret_cast<char**>((arg0 + 0x18)) = result3;
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x18)) = result3;
+    return self;
 }
 }   // namespace ns_std_function_bool_cdecl_bool_bool_ctor
 
@@ -5367,20 +5368,20 @@ extern void PipboyValue_dtor(uint64_t);
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor(uint64_t *argument1)
+void PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor(uint64_t *self)
 {
   int64_t value1;
 
-  *argument1 = reinterpret_cast<uint64_t>(PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_vftable);
-  value1 = argument1[3];
+  *self = reinterpret_cast<uint64_t>(PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_vftable);
+  value1 = self[3];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
     }
     MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
-    argument1[3] = 0;
+    self[3] = 0;
   }
-  PipboyValue_dtor((uint64_t)(argument1));
+  PipboyValue_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_dtor
@@ -5392,11 +5393,11 @@ void BSFixedStringCS_dtor(void*);
 extern char PipboyPrimitiveValue_BGSLocalizedString_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyPrimitiveValue_BGSLocalizedString_dtor(char* arg0)
+void PipboyPrimitiveValue_BGSLocalizedString_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x18)) = PipboyPrimitiveValue_BGSLocalizedString_vftable;
-    BSFixedStringCS_dtor((arg0 + 0x18));
-    PipboyValue_dtor(arg0);
+    *reinterpret_cast<char**>(((self + 0x18) - 0x18)) = PipboyPrimitiveValue_BGSLocalizedString_vftable;
+    BSFixedStringCS_dtor((self + 0x18));
+    PipboyValue_dtor(self);
 }
 }   // namespace ns_PipboyPrimitiveValue_BGSLocalizedString_dtor
 
@@ -5690,15 +5691,15 @@ void CallbackSet::PipboyMapData_UpdateQuestTargetFunctor_dtor()
 // @f4 0x140c2d210
 namespace ns_PipboyPrimitiveValue_unsigned_char_operator_assign {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* PipboyPrimitiveValue_unsigned_char_operator_assign(char* arg0, uint8_t arg1)
+char* PipboyPrimitiveValue_unsigned_char_operator_assign(char* self, uint8_t aValue)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x18));
-    if (value1 != arg1) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x18)) = arg1;
-        (*reinterpret_cast<void (***)(char*)>(arg0))[5](arg0);
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x18));
+    if (value1 != aValue) {
+        char* value2 = *reinterpret_cast<char**>(self);
+        *reinterpret_cast<uint8_t*>((self + 0x18)) = aValue;
+        (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_PipboyPrimitiveValue_unsigned_char_operator_assign
 
@@ -5889,12 +5890,12 @@ struct Func
     Impl*   m_pImpl;   // 0x18
 };
 
-void std_Func_class_operator_call_bool_uchar(Func* self, char a2, char a3)
+void std_Func_class_operator_call_bool_uchar(Func* self, char _Vx0, char _Vx1)
 {
     Impl* p = self->m_pImpl;
     if (!p)
         std::_Xbad_function_call();
-    p->DoCall(a2, a3);
+    p->DoCall(_Vx0, _Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_bool_uchar
 
@@ -5928,13 +5929,13 @@ struct Self
 
 // Invokes the held callable with the two values.
 // src: reasoned name
-void std_Func_class_operator_call_bool_float(Self* self, float a1, float a2)
+void std_Func_class_operator_call_bool_float(Self* self, float _Vx0, float _Vx1)
 {
     Callable* callable = self->m_p18;
     if (callable == NULL)
         std::_Xbad_function_call();
 
-    callable->m_pVtbl->m_pfn10(callable, &a1, &a2);
+    callable->m_pVtbl->m_pfn10(callable, &_Vx0, &_Vx1);
 }
 }   // namespace ns_std_Func_class_operator_call_bool_float
 
@@ -8151,11 +8152,11 @@ void PipboyValue_SerializeChanges(char*);
 void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyPrimitiveValue_unsigned_char_SerializeChanges(char* arg0, char* arg1)
+void PipboyPrimitiveValue_unsigned_char_SerializeChanges(char* self, char* arSerializer)
 {
-    PipboyValue_SerializeChanges(arg0);
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    BSByteBuffer_Write(value2, (arg0 + 0x18), 1);
+    PipboyValue_SerializeChanges(self);
+    char* value2 = *reinterpret_cast<char**>(arSerializer);
+    BSByteBuffer_Write(value2, (self + 0x18), 1);
 }
 }   // namespace ns_PipboyPrimitiveValue_unsigned_char_SerializeChanges
 
@@ -8165,26 +8166,26 @@ extern uint8_t str_empty[];
 extern void PipboyValue_SerializeChanges(void);
 extern void BSBinarySerializer_Serialize(uint64_t, uint64_t, uint64_t);
 
-void PipboyPrimitiveValue_SerializeChanges(int64_t argument1,uint64_t argument2)
+void PipboyPrimitiveValue_SerializeChanges(int64_t self,uint64_t arSerializer)
 {
   uint64_t value1;
   uint8_t *value2;
 
   PipboyValue_SerializeChanges();
-  if (*(uint16_t *)(argument1 + 0x20) == 0xffff) {
+  if (*(uint16_t *)(self + 0x20) == 0xffff) {
     value1 = 0xffffffffffffffff;
     do {
       value1 = value1 + 1;
-    } while (*(char *)(*(int64_t *)(argument1 + 0x18) + value1) != '\0');
+    } while (*(char *)(*(int64_t *)(self + 0x18) + value1) != '\0');
   }
   else {
-    value1 = (uint64_t)*(uint16_t *)(argument1 + 0x20);
+    value1 = (uint64_t)*(uint16_t *)(self + 0x20);
   }
   value2 = (uint8_t *)str_empty;
-  if (*(uint8_t **)(argument1 + 0x18) != (uint8_t *)0x0) {
-    value2 = *(uint8_t **)(argument1 + 0x18);
+  if (*(uint8_t **)(self + 0x18) != (uint8_t *)0x0) {
+    value2 = *(uint8_t **)(self + 0x18);
   }
-  BSBinarySerializer_Serialize((uint64_t)(argument2), (uint64_t)(value2), (uint64_t)(value1 & 0xffffffff));
+  BSBinarySerializer_Serialize((uint64_t)(arSerializer), (uint64_t)(value2), (uint64_t)(value1 & 0xffffffff));
   return;
 }
 }   // namespace ns_PipboyPrimitiveValue_SerializeChanges
@@ -9036,10 +9037,10 @@ void Lambdaed11d247FuncImpl::_Delete_this(bool deallocate)
 // @f4 0x140c30960
 namespace ns_std_Func_impl_Do_call_lambda_203712f3 {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool std_Func_impl_Do_call_lambda_203712f3(char* arg0, char* arg1, char* arg2)
+bool std_Func_impl_Do_call_lambda_203712f3(char* self, char* _V0, char* _V1)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>(arg2);
-    uint8_t value2 = *reinterpret_cast<uint8_t*>(arg1);
+    uint8_t value1 = *reinterpret_cast<uint8_t*>(_V1);
+    uint8_t value2 = *reinterpret_cast<uint8_t*>(_V0);
     bool value3 = value2 != value1;
     return value3;
 }

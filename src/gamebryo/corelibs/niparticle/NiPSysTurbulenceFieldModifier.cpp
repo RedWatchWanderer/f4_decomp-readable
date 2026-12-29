@@ -261,20 +261,20 @@ uint64_t NiPSysFieldModifier_ctor_char(float, uint64_t, uint64_t, uint64_t, floa
 
 extern unsigned char NiPSysTurbulenceFieldModifier_vftable[];
 
-uint64_t NiPSysTurbulenceFieldModifier_ctor_char(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, float arg5, uint64_t arg6, float arg7, float arg8)
+uint64_t NiPSysTurbulenceFieldModifier_ctor_char(uint64_t self, uint64_t pcName, uint64_t pkFieldObj, uint64_t fMagnitude, float fAttenuation, uint64_t bUseMaxDistance, float fMaxDistance, float fFrequency)
 {
-    NiPSysFieldModifier_ctor_char(arg5, arg2, arg3, arg4, arg5, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg6))), arg7);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x58) = 0xff7fffffu;
+    NiPSysFieldModifier_ctor_char(fAttenuation, pcName, pkFieldObj, fMagnitude, fAttenuation, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(bUseMaxDistance))), fMaxDistance);
+    *reinterpret_cast<uint32_t*>(self + 0x58) = 0xff7fffffu;
     const float value731 = 9.99999975e-05f;
-    *reinterpret_cast<float*>(arg1 + 0x50) = arg8;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiPSysTurbulenceFieldModifier_vftable);
-    if (!(arg8 >= value731)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x54) = 0x461c4000;
+    *reinterpret_cast<float*>(self + 0x50) = fFrequency;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPSysTurbulenceFieldModifier_vftable);
+    if (!(fFrequency >= value731)) {
+        *reinterpret_cast<uint32_t*>(self + 0x54) = 0x461c4000;
     } else {
         const float value1061 = 1.0f;
-        *reinterpret_cast<float*>(arg1 + 0x54) = (value1061 / arg8);
+        *reinterpret_cast<float*>(self + 0x54) = (value1061 / fFrequency);
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_ctor_char
 
@@ -742,15 +742,15 @@ const NiRTTI* NiPSysTurbulenceFieldModifier::GetRTTI() const
 
 // @f4 0x141c7bac0
 namespace ns_NiPSysTurbulenceFieldModifier_SetFrequency {
-void NiPSysTurbulenceFieldModifier_SetFrequency(uint64_t arg1, float arg2)
+void NiPSysTurbulenceFieldModifier_SetFrequency(uint64_t self, float fFrequency)
 {
     const float value1 = 9.99999975e-05f;
-    *reinterpret_cast<float*>(arg1 + 0x50) = arg2;
-    if (!(arg2 >= value1)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x54) = 0x461c4000;
+    *reinterpret_cast<float*>(self + 0x50) = fFrequency;
+    if (!(fFrequency >= value1)) {
+        *reinterpret_cast<uint32_t*>(self + 0x54) = 0x461c4000;
     } else {
         const float value221 = 1.0f;
-        *reinterpret_cast<float*>(arg1 + 0x54) = (value221 / arg2);
+        *reinterpret_cast<float*>(self + 0x54) = (value221 / fFrequency);
     }
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_SetFrequency

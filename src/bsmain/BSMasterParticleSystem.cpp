@@ -39,8 +39,8 @@ void NiNode_CopyMembers();
 void BSMasterParticleSystem_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiNode_CopyMembers();
-	unsigned short v0 = apThis->u17a;
-	apArg1->u17a = (unsigned short)v0;
+	unsigned short u17a2 = apThis->u17a;
+	apArg1->u17a = (unsigned short)u17a2;
 }
 }   // namespace ns_BSMasterParticleSystem_CopyMembers
 
@@ -77,13 +77,13 @@ public:
     void BSMasterParticleSystem_LoadBinary(P2_118* p2);
 };
 
-void Cls141cf9dc0::BSMasterParticleSystem_LoadBinary(P2_118* p2)
+void Cls141cf9dc0::BSMasterParticleSystem_LoadBinary(P2_118* self)
 {
-    NiNode_LoadBinary(this, p2);
-    Node118* n = p2->f398;
+    NiNode_LoadBinary(this, self);
+    Node118* n = self->f398;
     uint64_t v = n->Slot5(&f17a, 2);
     n->f08 += v;
-    NiStream_ReadMultipleLinkIDs(p2);
+    NiStream_ReadMultipleLinkIDs(self);
 }
 }   // namespace ns_BSMasterParticleSystem_LoadBinary
 

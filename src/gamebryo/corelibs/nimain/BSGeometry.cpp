@@ -11,6 +11,7 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "NiPointer.h"
+#include "fields/BSGeometry.h"
 
 // @f4 0x141bb0890
 namespace ns_BSGeometry_CopyMembers {
@@ -19,34 +20,34 @@ namespace ns_BSGeometry_CopyMembers {
 uint8_t* NiObject_CreateSharedClone(uint8_t*, uint8_t*);
 void NiAVObject_CopyMembers(uint8_t*, uint8_t*, uint8_t*);
 
-void BSGeometry_CopyMembers(uint8_t* self, uint8_t* a1, uint8_t* a2)
+void BSGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
 {
     uint8_t* v0;
     uint64_t t0;
-    uint8_t* r1;
+    uint8_t* createSharedClone;
     uint64_t t2;
-    int32_t r3;
+    int32_t interlockedDecrement;
     uint64_t t4;
     uint64_t t5;
-    uint8_t* r6;
+    uint8_t* createSharedClone2;
     float t7;
-    NiAVObject_CopyMembers(self, a1, a2);
-    *(uint64_t*)(a1 + 0x150) = *(uint64_t*)(self + 0x150);
+    NiAVObject_CopyMembers(self, pkDest, kCloning);
+    *(uint64_t *)&((fields::BSGeometry *)pkDest)->uiVertexDesc = *(uint64_t *)&((fields::BSGeometry *)self)->uiVertexDesc;
     t0 = *(uint64_t*)(self + 0x138);
     if ((t0 != (uint64_t)0)) {
-        r1 = NiObject_CreateSharedClone((uint8_t*)t0, a2);
-        t2 = *(uint64_t*)(a1 + 0x138);
-        if ((t2 != (uint64_t)r1)) {
-            if (((uint64_t)r1 != (uint64_t)0)) {
-                _InterlockedIncrement((long*)(r1 + 0x8));
-                v0 = r1;
+        createSharedClone = NiObject_CreateSharedClone((uint8_t*)t0, kCloning);
+        t2 = *(uint64_t*)(pkDest + 0x138);
+        if ((t2 != (uint64_t)createSharedClone)) {
+            if (((uint64_t)createSharedClone != (uint64_t)0)) {
+                _InterlockedIncrement((long*)(createSharedClone + 0x8));
+                v0 = createSharedClone;
             } else {
                 v0 = 0;
             }
-            *(uint64_t*)(a1 + 0x138) = (uint64_t)v0;
+            *(uint64_t*)(pkDest + 0x138) = (uint64_t)v0;
             if ((t2 != (uint64_t)0)) {
-                r3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-                if ((r3 == 0)) {
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+                if ((interlockedDecrement == 0)) {
                     ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
                 }
             }
@@ -54,15 +55,15 @@ void BSGeometry_CopyMembers(uint8_t* self, uint8_t* a1, uint8_t* a2)
     }
     t4 = *(uint64_t*)(self + 0x130);
     if ((t4 != (uint64_t)0)) {
-        t5 = *(uint64_t*)(a1);
-        r6 = NiObject_CreateSharedClone((uint8_t*)t4, a2);
-        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x150))(a1, r6);
+        t5 = *(uint64_t*)(pkDest);
+        createSharedClone2 = NiObject_CreateSharedClone((uint8_t*)t4, kCloning);
+        ((void (*)(uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x150))(pkDest, createSharedClone2);
     }
-    t7 = *(float*)(self + 0x12c);
-    *(uint32_t*)(a1 + 0x120) = *(uint32_t*)(self + 0x120);
-    *(uint32_t*)(a1 + 0x124) = *(uint32_t*)(self + 0x124);
-    *(uint32_t*)(a1 + 0x128) = *(uint32_t*)(self + 0x128);
-    ((float*)(a1 + 0x12c))[0] = t7;
+    t7 = *(float *)&((fields::BSGeometry *)self)->kModelBound_m_iRadiusAsInt;
+    *(uint32_t *)&((fields::BSGeometry *)pkDest)->kModelBound_m_kCenter_x = *(uint32_t *)&((fields::BSGeometry *)self)->kModelBound_m_kCenter_x;
+    *(uint32_t *)&((fields::BSGeometry *)pkDest)->kModelBound_m_kCenter_y = *(uint32_t *)&((fields::BSGeometry *)self)->kModelBound_m_kCenter_y;
+    *(uint32_t *)&((fields::BSGeometry *)pkDest)->kModelBound_m_kCenter_z = *(uint32_t *)&((fields::BSGeometry *)self)->kModelBound_m_kCenter_z;
+    ((float*)(pkDest + 0x12c))[0] = t7;
 }
 }   // namespace ns_BSGeometry_CopyMembers
 
@@ -81,15 +82,15 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSGeometry_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSGeometry_LoadBinary(uint64_t self, uint64_t kStream)
 {
     NiAVObject_LoadBinary();
-    NiBound_LoadBinary(arg1 + 0x120, arg2);
-    NiStream_ReadLinkID(arg2);
-    NiStream_ReadLinkID(arg2);
-    NiStream_ReadLinkID(arg2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0980_56*>(value6)->Invoke(arg1 + 0x150, 8);
+    NiBound_LoadBinary(self + 0x120, kStream);
+    NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(kStream);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0980_56*>(value6)->Invoke(self + 0x150, 8);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult6);
     return callResult6;
 }
@@ -407,18 +408,18 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSGeometry_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSGeometry_SaveBinary(uint64_t self, uint64_t kStream)
 {
     NiAVObject_SaveBinary();
-    NiBound_SaveBinary(arg1 + 0x120, arg2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x140);
-    reinterpret_cast<DispatchInterface141bb0b20_31*>(arg2)->Invoke(value4);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
-    reinterpret_cast<DispatchInterface141bb0b20_41*>(arg2)->Invoke(value7);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x130);
-    reinterpret_cast<DispatchInterface141bb0b20_51*>(arg2)->Invoke(value10);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0b20_6e*>(value12)->Invoke(arg1 + 0x150, 8);
+    NiBound_SaveBinary(self + 0x120, kStream);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x140);
+    reinterpret_cast<DispatchInterface141bb0b20_31*>(kStream)->Invoke(value4);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x138);
+    reinterpret_cast<DispatchInterface141bb0b20_41*>(kStream)->Invoke(value7);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x130);
+    reinterpret_cast<DispatchInterface141bb0b20_51*>(kStream)->Invoke(value10);
+    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface141bb0b20_6e*>(value12)->Invoke(self + 0x150, 8);
     *reinterpret_cast<uint64_t*>(value12 + 0x8) = (*reinterpret_cast<const uint64_t*>(value12 + 0x8) + callResult6);
     return callResult6;
 }
@@ -1020,20 +1021,20 @@ void BSGeometry_UpdatePropertyControllers(Object* apThis, unsigned __int64 auiAr
 {
 	if (((unsigned char)(apThis->u108 >> 0x2e) & 1))
 	{
-	Type1_138* v0 = apThis->p138;
-	if (v0)
+	Type1_138* p1382 = apThis->p138;
+	if (p1382)
 	{
-	if (v0->u18)
+	if (p1382->u18)
 	{
-	v0->V41();
+	p1382->V41();
 	}
 	}
-	Type2_130* v1 = apThis->p130;
-	if (v1)
+	Type2_130* p1302 = apThis->p130;
+	if (p1302)
 	{
-	if (v1->u18)
+	if (p1302->u18)
 	{
-	v1->V41(auiArg1);
+	p1302->V41(auiArg1);
 	}
 	}
 	}
@@ -1381,10 +1382,10 @@ void BSGeometry_UpdateTransforms(Object* apThis, Arg1* apArg1)
 namespace ns_BSGeometry_UpdateWorldData {
 uint64_t NiAVObject_UpdateWorldData();
 
-void BSGeometry_UpdateWorldData(uint64_t arg1)
+void BSGeometry_UpdateWorldData(uint64_t self)
 {
     NiAVObject_UpdateWorldData();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x138);
     if (value2 == 0) {
         return;
     }
@@ -1559,41 +1560,41 @@ struct Vol_138_uint64_t
     uint64_t volatile f;
 };
 
-uint64_t BSGeometry_ctor_uint64(uint64_t a0, uint64_t a1, uint64_t a2)
+uint64_t BSGeometry_ctor_uint64(uint64_t self, uint64_t apRendererData, uint64_t auiVertexDesc)
 {
     uint64_t t0;
-    int32_t r1;
+    int32_t interlockedDecrement;
     uint64_t t2;
-    int32_t r3;
-    NiAVObject_ctor((uint8_t*)a0);
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0) = (uint64_t)BSGeometry_vftable;
-    *(float*)((uint8_t*)(uint8_t*)a0 + 0x120) = NiPoint3_ZERO;
-    *(float*)((uint8_t*)(uint8_t*)a0 + 0x124) = NiPoint3_ZERO_y;
-    ((float*)((uint8_t*)(uint8_t*)a0 + 0x128))[0] = NiPoint3_ZERO_z;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x12c) = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x130) = (uint64_t)0;
-    ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)a0))->f = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x140) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x148) = a1;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x150) = a2;
-    ((uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x159))[0] = (uint8_t)0x0;
-    t0 = ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)a0))->f;
+    int32_t interlockedDecrement2;
+    NiAVObject_ctor((uint8_t*)self);
+    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSGeometry_vftable;
+    *(float*)((uint8_t*)(uint8_t*)self + 0x120) = NiPoint3_ZERO;
+    *(float*)((uint8_t*)(uint8_t*)self + 0x124) = NiPoint3_ZERO_y;
+    ((float*)((uint8_t*)(uint8_t*)self + 0x128))[0] = NiPoint3_ZERO_z;
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x12c) = 0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130) = (uint64_t)0;
+    ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x140) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x148) = apRendererData;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x150) = auiVertexDesc;
+    ((uint8_t*)((uint8_t*)(uint8_t*)self + 0x159))[0] = (uint8_t)0x0;
+    t0 = ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f;
     if ((t0 != (uint64_t)0)) {
-        ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)a0))->f = (uint64_t)0;
-        r1 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-        if ((r1 == 0)) {
+        ((Vol_138_uint64_t*)((uint8_t*)(uint8_t*)self))->f = (uint64_t)0;
+        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+        if ((interlockedDecrement == 0)) {
             ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))(t0);
         }
     }
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x130);
+    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130);
     if ((t2 != (uint64_t)0)) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x130) = (uint64_t)0;
-        r3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-        if ((r3 == 0)) {
+        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x130) = (uint64_t)0;
+        interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+        if ((interlockedDecrement2 == 0)) {
             ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))(t2);
         }
     }
-    return a0;
+    return self;
 }
 }   // namespace ns_BSGeometry_ctor_uint64
 
@@ -2021,13 +2022,13 @@ void SetFlagBit64(void* object, uint32_t bit, bool set)
 
 // @f4 0x141bb1960
 namespace ns_NiAVObject_SetHasPropController {
-uint64_t NiAVObject_SetHasPropController(uint64_t arg1, uint64_t arg2)
+uint64_t NiAVObject_SetHasPropController(uint64_t self, uint64_t abCtrlr)
 {
-    if (!(static_cast<uint8_t>(arg2) == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x108) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x108) | 0x400000000000ULL);
+    if (!(static_cast<uint8_t>(abCtrlr) == 0)) {
+        *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) | 0x400000000000ULL);
         return 0x400000000000ULL;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x108) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x108) & 0xffffbfffffffffffULL);
+    *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) & 0xffffbfffffffffffULL);
     return 0xffffbfffffffffffULL;
 }
 }   // namespace ns_NiAVObject_SetHasPropController

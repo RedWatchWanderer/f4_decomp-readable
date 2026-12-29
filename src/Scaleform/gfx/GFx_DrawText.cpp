@@ -1176,17 +1176,17 @@ namespace ns_Scaleform_GFx_DrawTextManager_Capture {
 extern void Scaleform_Render_ContextImpl_Context_Capture(uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Context_HasChanges(uint64_t);
 
-void Scaleform_GFx_DrawTextManager_Capture(int64_t argument1,char argument2)
+void Scaleform_GFx_DrawTextManager_Capture(int64_t self,char onChangeOnly)
 {
-  char value1;
+  char hasChanges;
 
-  if (argument2 != '\0') {
-    value1 = (char)Scaleform_Render_ContextImpl_Context_HasChanges((uint64_t)(*(int64_t *)(argument1 + 0x18) + 0x70));
-    if (value1 == '\0') {
+  if (onChangeOnly != '\0') {
+    hasChanges = (char)Scaleform_Render_ContextImpl_Context_HasChanges((uint64_t)(*(int64_t *)(self + 0x18) + 0x70));
+    if (hasChanges == '\0') {
       return;
     }
   }
-  Scaleform_Render_ContextImpl_Context_Capture((uint64_t)(*(int64_t *)(argument1 + 0x18) + 0x70));
+  Scaleform_Render_ContextImpl_Context_Capture((uint64_t)(*(int64_t *)(self + 0x18) + 0x70));
   return;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextManager_Capture
@@ -2942,8 +2942,8 @@ void Scaleform_GFx_DrawTextImpl_SetHtmlText_String(Context* context, Source* sou
 
     if (result.unk08 != 0) {
         Object10* obj10 = context->obj10;
-        void* value2 = Scaleform_Render_TreeText_GetDocView(context->obj18);
-        Scaleform_GFx_DrawTextImpl_ProcessImageTags(value2, obj10, &result);
+        void* obj182 = Scaleform_Render_TreeText_GetDocView(context->obj18);
+        Scaleform_GFx_DrawTextImpl_ProcessImageTags(obj182, obj10, &result);
     }
 
     Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(result.unk00, result.unk08);
@@ -3136,10 +3136,10 @@ namespace ns_Scaleform_GFx_DrawTextImpl_SetText_String {
 extern void Scaleform_GFx_DrawTextManager_CheckFontStatesChange(uint64_t);
 extern void Scaleform_Render_TreeText_SetText_char(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_DrawTextImpl_SetText_String(int64_t argument1,uint64_t *argument2)
+void Scaleform_GFx_DrawTextImpl_SetText_String(int64_t self,uint64_t *str)
 {
-  Scaleform_GFx_DrawTextManager_CheckFontStatesChange((uint64_t)(*(uint64_t *)(argument1 + 0x10)));
-  Scaleform_Render_TreeText_SetText_char((uint64_t)(*(uint64_t *)(argument1 + 0x18)), (uint64_t)((int64_t)(*argument2 & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*argument2 & 0xfffffffffffffffc) & 0x7fffffffffffffff));
+  Scaleform_GFx_DrawTextManager_CheckFontStatesChange((uint64_t)(*(uint64_t *)(self + 0x10)));
+  Scaleform_Render_TreeText_SetText_char((uint64_t)(*(uint64_t *)(self + 0x18)), (uint64_t)((int64_t)(*str & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*str & 0xfffffffffffffffc) & 0x7fffffffffffffff));
   return;
 }
 }   // namespace ns_Scaleform_GFx_DrawTextImpl_SetText_String

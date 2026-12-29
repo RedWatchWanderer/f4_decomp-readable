@@ -872,11 +872,11 @@ namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t str_empty[];
 
-void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t argument1)
+void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t self)
 {
   int64_t *value1;
 
-  value1 = *(int64_t **)(argument1 + 0x18);
+  value1 = *(int64_t **)(self + 0x18);
   if (value1 == (int64_t *)0x0) {
     return;
   }
@@ -933,11 +933,11 @@ namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t str_empty[];
 
-void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t argument1)
+void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t self)
 {
   int64_t *value1;
 
-  value1 = *(int64_t **)(argument1 + 0x18);
+  value1 = *(int64_t **)(self + 0x18);
   if (value1 == (int64_t *)0x0) {
     return;
   }
@@ -1405,11 +1405,11 @@ void Scaleform_GFx_IMEManagerBase_DoFinalize(Object* apArg1)
 namespace ns_Scaleform_GFx_IMEManagerBase_EnableIME {
 typedef void (*Callback0V)(void);
 
-void Scaleform_GFx_IMEManagerBase_EnableIME(int64_t *argument1,char argument2)
+void Scaleform_GFx_IMEManagerBase_EnableIME(int64_t *self,char enable)
 {
-  if ((char)argument1[9] == argument2) {
-    *(bool *)(argument1 + 9) = (char)argument1[9] == '\0';
-                     ((Callback0V)(*(uint64_t *)(*argument1 + 0xe0)))();
+  if ((char)self[9] == enable) {
+    *(bool *)(self + 9) = (char)self[9] == '\0';
+                     ((Callback0V)(*(uint64_t *)(*self + 0xe0)))();
     return;
   }
   return;
@@ -1779,15 +1779,15 @@ namespace ns_Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg {
 extern void Scaleform_String_operator_assign_SF_String(uint64_t, uint64_t);
 extern uint64_t Scaleform_String_GetLength(uint64_t);
 
-bool Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg(int64_t argument1,int64_t argument2)
+bool Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg(int64_t self,int64_t pdest)
 {
-  int64_t value1;
+  int64_t length;
 
-  if (argument2 != 0) {
-    Scaleform_String_operator_assign_SF_String((uint64_t)(argument2), (uint64_t)(*(int64_t *)(argument1 + 0x18) + 0x18));
+  if (pdest != 0) {
+    Scaleform_String_operator_assign_SF_String((uint64_t)(pdest), (uint64_t)(*(int64_t *)(self + 0x18) + 0x18));
   }
-  value1 = Scaleform_String_GetLength((uint64_t)(*(int64_t *)(argument1 + 0x18) + 0x18));
-  return value1 != 0;
+  length = Scaleform_String_GetLength((uint64_t)(*(int64_t *)(self + 0x18) + 0x18));
+  return length != 0;
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_GetCandidateListErrorMsg
 
@@ -2018,7 +2018,7 @@ bool Scaleform_GFx_IMEManagerBase_GetEnabled()
 
 // @f4 0x1422e33a0
 namespace ns_Scaleform_HashNode_GetHash_Movie {
-int64_t Scaleform_HashNode_GetHash_Movie(int64_t argument1)
+int64_t Scaleform_HashNode_GetHash_Movie(int64_t self)
 {
   int64_t value1;
   int64_t value2;
@@ -2029,7 +2029,7 @@ int64_t Scaleform_HashNode_GetHash_Movie(int64_t argument1)
   do {
     value1 = value3 + -1;
     value3 = value3 + -1;
-    value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + argument1);
+    value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
   } while (value3 != 0);
   return value2;
 }

@@ -297,13 +297,13 @@ Value* BSScript_ByteCode_Argument_CreateVariable(Value* value)
 namespace ns_BSScript_ByteCode_Argument_CreateStringLiteral {
 uint64_t BSFixedString_operator_assign(uint64_t);
 
-uint64_t BSScript_ByteCode_Argument_CreateStringLiteral(uint64_t arg1)
+uint64_t BSScript_ByteCode_Argument_CreateStringLiteral(uint64_t asString)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 4)) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 4)) = 0;
-    *reinterpret_cast<uint32_t*>(arg1) = 2;
-    BSFixedString_operator_assign((arg1 + 4));
-    return arg1;
+    *reinterpret_cast<uint64_t*>((asString + 4)) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((asString + 4)) = 0;
+    *reinterpret_cast<uint32_t*>(asString) = 2;
+    BSFixedString_operator_assign((asString + 4));
+    return asString;
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateStringLiteral
 
@@ -311,13 +311,13 @@ uint64_t BSScript_ByteCode_Argument_CreateStringLiteral(uint64_t arg1)
 namespace ns_BSScript_ByteCode_Argument_CreateTypeName {
 uint64_t BSFixedString_operator_assign(uint64_t);
 
-uint64_t BSScript_ByteCode_Argument_CreateTypeName(uint64_t arg1)
+uint64_t BSScript_ByteCode_Argument_CreateTypeName(uint64_t asTypeName)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 4)) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 4)) = 0;
-    *reinterpret_cast<uint32_t*>(arg1) = 8;
-    BSFixedString_operator_assign((arg1 + 4));
-    return arg1;
+    *reinterpret_cast<uint64_t*>((asTypeName + 4)) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((asTypeName + 4)) = 0;
+    *reinterpret_cast<uint32_t*>(asTypeName) = 8;
+    BSFixedString_operator_assign((asTypeName + 4));
+    return asTypeName;
 }
 }   // namespace ns_BSScript_ByteCode_Argument_CreateTypeName
 
@@ -1147,28 +1147,28 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void BSScript_ByteCode_Argument_ReleaseBitStream(int64_t *a1,uint32_t a2,uint64_t a3);
 uint64_t BSScript_ByteCode_PackedInstructionStream_ScanInstruction(int64_t a1,int64_t *a2,code_t *a3);
 
-void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(uint32_t *a1)
+void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(uint32_t *self)
 {
   uint64_t u1;
   char c2;
   uint64_t s18[2];
 
-  u1 = *(uint64_t *)(a1 + 2);
+  u1 = *(uint64_t *)(self + 2);
   s18[1] = 0;
   s18[0] = u1;
   do {
-    if ((uint32_t)((int)s18[1] + ((int)s18[0] - (int)u1) * 8) >= *a1) break;
-    c2 = (char)(BSScript_ByteCode_PackedInstructionStream_ScanInstruction((int64_t)(a1),(int64_t *)(s18),(code_t (__cdecl *))(BSScript_ByteCode_Argument_ReleaseBitStream)));
+    if ((uint32_t)((int)s18[1] + ((int)s18[0] - (int)u1) * 8) >= *self) break;
+    c2 = (char)(BSScript_ByteCode_PackedInstructionStream_ScanInstruction((int64_t)(self),(int64_t *)(s18),(code_t (__cdecl *))(BSScript_ByteCode_Argument_ReleaseBitStream)));
   } while (c2 != '\0');
-  u1 = *(uint64_t *)(a1 + 2);
+  u1 = *(uint64_t *)(self + 2);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(&MemoryManager_Instance_cbuffer),(uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
   MemoryManager_Deallocate((uint64_t)(&MemoryManager_Instance_cbuffer),u1,0);
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[0] = 0;
-  a1[1] = 0;
+  self[2] = 0;
+  self[3] = 0;
+  self[0] = 0;
+  self[1] = 0;
   return;
 }
 }   // namespace ns_BSScript_ByteCode_PackedInstructionStream_RemoveInstructions

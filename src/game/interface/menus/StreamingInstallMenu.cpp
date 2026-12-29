@@ -21,42 +21,42 @@ extern char StreamingInstallMenu_vftable_SWFToCodeFunctionHandler[];
 extern char StreamingInstallMenu_vftable_BSInputEventUser[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StreamingInstallMenu_dtor(char* arg0)
+void StreamingInstallMenu_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x128) - 0x128)) = StreamingInstallMenu_vftable_SWFToCodeFunctionHandler;
-    *reinterpret_cast<char**>(((arg0 + 0x128) - 0x118)) = StreamingInstallMenu_vftable_BSInputEventUser;
-    BSTArray_dtor_CreationClubMenu((arg0 + 0x128));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x110));
+    *reinterpret_cast<char**>(((self + 0x128) - 0x128)) = StreamingInstallMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>(((self + 0x128) - 0x118)) = StreamingInstallMenu_vftable_BSInputEventUser;
+    BSTArray_dtor_CreationClubMenu((self + 0x128));
+    char* value2 = *reinterpret_cast<char**>((self + 0x110));
     if (value2 != 0) {
         char* value3 = *reinterpret_cast<char**>(value2);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
     }
-    char* value6 = *reinterpret_cast<char**>((arg0 + 0x108));
+    char* value6 = *reinterpret_cast<char**>((self + 0x108));
     if (value6 != 0) {
         char* value7 = *reinterpret_cast<char**>(value6);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value6))[0](value6, 1);
     }
-    char* value10 = *reinterpret_cast<char**>((arg0 + 0x100));
+    char* value10 = *reinterpret_cast<char**>((self + 0x100));
     if (value10 != 0) {
         char* value11 = *reinterpret_cast<char**>(value10);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value10))[0](value10, 1);
     }
-    char* value14 = *reinterpret_cast<char**>((arg0 + 0xF8));
+    char* value14 = *reinterpret_cast<char**>((self + 0xF8));
     if (value14 != 0) {
         char* value15 = *reinterpret_cast<char**>(value14);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value14))[0](value14, 1);
     }
-    char* value18 = *reinterpret_cast<char**>((arg0 + 0xF0));
+    char* value18 = *reinterpret_cast<char**>((self + 0xF0));
     if (value18 != 0) {
         char* value19 = *reinterpret_cast<char**>(value18);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value18))[0](value18, 1);
     }
-    char* value22 = *reinterpret_cast<char**>((arg0 + 0xE8));
+    char* value22 = *reinterpret_cast<char**>((self + 0xE8));
     if (value22 != 0) {
         char* value23 = *reinterpret_cast<char**>(value22);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value22))[0](value22, 1);
     }
-    GameMenuBase_dtor(arg0);
+    GameMenuBase_dtor(self);
 }
 }   // namespace ns_StreamingInstallMenu_dtor
 

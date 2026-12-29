@@ -250,10 +250,10 @@ bool GameScript_LatentPlayerMover_TryMovePlayer(void* result, void* arg4, uint32
 int BSScript_TypeInfo_GetRawType(void* data);
 void BSScript_Variable_Cleanup(Variable*);
 
-bool GameScript_latentST_Debug_CenterOnCellAndWait(Obj* obj, uint32_t arg2, void* arg3, void* arg4)
+bool GameScript_latentST_Debug_CenterOnCellAndWait(Obj* obj, uint32_t auiStackID, void* arg3, void* arg1)
 {
-    void* result = BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance(obj, arg2, arg3, arg4);
-    if (GameScript_LatentPlayerMover_TryMovePlayer(result, arg4, 0, arg2, obj))
+    void* result = BSTSingletonImplicit_GameScript_LatentPlayerMover_QInstance(obj, auiStackID, arg3, arg1);
+    if (GameScript_LatentPlayerMover_TryMovePlayer(result, arg1, 0, auiStackID, obj))
         return true;
 
     Block block;
@@ -267,7 +267,7 @@ bool GameScript_latentST_Debug_CenterOnCellAndWait(Obj* obj, uint32_t arg2, void
     if (BSScript_TypeInfo_GetRawType(&block.unk08) == 4)
         block.unk10 = block.first.tag;
 
-    obj->unk188(arg2, &block.unk08);
+    obj->unk188(auiStackID, &block.unk08);
     BSScript_Variable_Cleanup((Variable*)&block.unk08);
     return true;
 }
@@ -403,9 +403,9 @@ namespace ns_BGSDebugBindings_lambda_da6d0106_operator_call {
 void ActorKnowledge_ClearDetectionState(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSDebugBindings_lambda_da6d0106_operator_call(void* p0, void* p1, char* p2)
+uint32_t BGSDebugBindings_lambda_da6d0106_operator_call(void* self, void* parameter0, char* arpKnowledge)
 {
-    char* v1 = *reinterpret_cast<char**>(p2);
+    char* v1 = *reinterpret_cast<char**>(arpKnowledge);
     ActorKnowledge_ClearDetectionState(v1);
     return 1;
 }
@@ -1951,9 +1951,9 @@ namespace ns_BGSDebugBindings_lambda_e4ed6564_operator_call {
 void ActorKnowledge_ClearDetectionState(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSDebugBindings_lambda_e4ed6564_operator_call(void* p0, char* p1)
+uint32_t BGSDebugBindings_lambda_e4ed6564_operator_call(void* self, char* arData)
 {
-    char* v1 = *reinterpret_cast<char**>((p1 + 0x8));
+    char* v1 = *reinterpret_cast<char**>((arData + 0x8));
     ActorKnowledge_ClearDetectionState(v1);
     return 1;
 }
@@ -2490,18 +2490,18 @@ extern char BSTEventSink_BGSActorCellEvent_vftable[];
 extern char GameScript_LatentPlayerMover_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_LatentPlayerMover_dtor(char* arg0)
+void GameScript_LatentPlayerMover_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = GameScript_LatentPlayerMover_vftable;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
+    *reinterpret_cast<char**>(self) = GameScript_LatentPlayerMover_vftable;
+    char* value1 = *reinterpret_cast<char**>((self + 0x18));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
-    *reinterpret_cast<char**>(arg0) = BSTEventSink_BGSActorCellEvent_vftable;
+    *reinterpret_cast<char**>(self) = BSTEventSink_BGSActorCellEvent_vftable;
 }
 }   // namespace ns_GameScript_LatentPlayerMover_dtor
 
@@ -3460,8 +3460,8 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_32cb6b89_GetErrorMsg(Cached
         v6.sLen = 0u;
 
         BSStringPool::Entry* pTypeName = *self->Functor;
-        BSStringPool::Entry* v5 = BSFixedString_QString(pTypeName);
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, str_Script_s_does_not_exist_ignoring_profili, v5);
+        BSStringPool::Entry* string = BSFixedString_QString(pTypeName);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, str_Script_s_does_not_exist_ignoring_profili, string);
 
         if (v6.pString != nullptr)
             pString = v6.pString;
@@ -3523,8 +3523,8 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_68a6c319_GetErrorMsg(Cached
         v6.sLen = 0u;
 
         BSStringPool::Entry* pTypeName = *self->Functor;
-        BSStringPool::Entry* v5 = BSFixedString_QString(pTypeName);
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, str_Script_s_is_not_valid_ignoring_profiling, v5);
+        BSStringPool::Entry* string = BSFixedString_QString(pTypeName);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, str_Script_s_is_not_valid_ignoring_profiling, string);
 
         if (v6.pString != nullptr)
             pString = v6.pString;
@@ -3542,12 +3542,12 @@ char* BSScript_Stack_GetStackFrameVariable(char*, char*, uint32_t, uint32_t);
 char* BSScript_Variable_AsObjectReference(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSScript_TypeTraits_BSScript_Object_GetFromStackFrame(char* arg0, uint32_t arg1, uint32_t arg2)
+char* BSScript_TypeTraits_BSScript_Object_GetFromStackFrame(char* akFrame, uint32_t auiIndex, uint32_t auiPageHint)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x38));
-    if (arg1 < value1) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        char* result3 = BSScript_Stack_GetStackFrameVariable(value2, arg0, arg1, arg2);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((akFrame + 0x38));
+    if (auiIndex < value1) {
+        char* value2 = *reinterpret_cast<char**>(akFrame);
+        char* result3 = BSScript_Stack_GetStackFrameVariable(value2, akFrame, auiIndex, auiPageHint);
         char* result4 = BSScript_Variable_AsObjectReference(result3);
         char* value5 = *reinterpret_cast<char**>(result4);
         return value5;
@@ -4274,7 +4274,7 @@ int BSScript_TypeInfo_GetRawType(void*);
 uint32_t BSScript_NativeFunction2_StubHandler_CallStub_BGSDebugBindings(void* target, void* field, Object* name, int32_t value, void* arg3, uint32_t arg4, void* arg5);
 void BSFixedString_ctor_char(Object* str, const char* text);
 
-uint32_t BSScript_NativeFunction2_MarshallAndDispatch_BGSDebugBindings(Context* context, void* target, void* arg3, uint32_t arg4, void* arg5, Record* record)
+uint32_t BSScript_NativeFunction2_MarshallAndDispatch_BGSDebugBindings(Context* context, void* target, void* arVM, uint32_t auiStackID, void* arRetVal, Record* record)
 {
     uint32_t index = BSScript_Stack_GetPageForFrame(record->manager, record);
 
@@ -4304,7 +4304,7 @@ uint32_t BSScript_NativeFunction2_MarshallAndDispatch_BGSDebugBindings(Context* 
         value = 0;
     }
 
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSDebugBindings(target, context->unk50, name, value, arg3, arg4, arg5);
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSDebugBindings(target, context->unk50, name, value, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSDebugBindings
 

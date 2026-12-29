@@ -18,11 +18,11 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 
 extern unsigned char BGSFootstepSet_vftable[];
 
-uint64_t BGSFootstepSet_ctor(uint64_t arg1)
+uint64_t BGSFootstepSet_ctor(uint64_t self)
 {
     TESForm_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSFootstepSet_vftable);
-    uint64_t loopValue1 = arg1 + 0x20;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSFootstepSet_vftable);
+    uint64_t loopValue1 = self + 0x20;
     uint32_t loopValue2 = 4;
     do {
         BSTArrayHeapAllocator_ctor(loopValue1);
@@ -30,8 +30,8 @@ uint64_t BGSFootstepSet_ctor(uint64_t arg1)
         loopValue1 = (loopValue1 + 0x18);
         loopValue2 = (loopValue2 - 1);
     } while (static_cast<int32_t>(loopValue2) >= 0);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x73;
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x73;
+    return self;
 }
 }   // namespace ns_BGSFootstepSet_ctor
 
@@ -154,7 +154,7 @@ void TESForm_AddCompileIndex(__int64, __int64);
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 
-int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 a0, __int64 a1)
+int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 self, __int64 apEntryStep)
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1003;
@@ -162,11 +162,11 @@ int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 a0, __int64 a1)
     __int64 v1005;
     int v_lh0;
     unsigned int v1006;
-    __int64 v1011;
+    __int64 file;
     __int64 v1020;
     __int64 v1021;
     unsigned int v1035;
-    __int64 v1040;
+    __int64 formByNumericID;
     __int64 v1049;
     __int64 v1050;
     unsigned int v1051;
@@ -178,30 +178,30 @@ int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 a0, __int64 a1)
     unsigned int v1069;
     __int64 v1070;
     unsigned int v1071;
-    unsigned int v1076;
+    unsigned int addUninitialized;
     __int64 v1085;
     __int64 v1086;
     __int64 v1087;
     unsigned int v1088;
     __int64 t19;
-    v1003 = (__int64)((__int64)(a0));
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
-    v1005 = (__int64)((__int64)(a1));
-    v_lh0 = (int)((unsigned int)(a1));
+    v1003 = (__int64)((__int64)(self));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
+    v1005 = (__int64)((__int64)(apEntryStep));
+    v_lh0 = (int)((unsigned int)(apEntryStep));
     __int64 v1057;
-    if ((unsigned int)(a1) != (unsigned int)0) {
+    if ((unsigned int)(apEntryStep) != (unsigned int)0) {
         if (v1004 != (__int64)0) {
             v1006 = (unsigned int)((int)(-1));
-            v1011 = (__int64)TESForm_GetFile((__int64)(v1004), (int)((int)(v1006)));
+            file = (__int64)TESForm_GetFile((__int64)(v1004), (int)((int)(v1006)));
             v1020 = (__int64)((__int64)&v_lh0);
-            v1021 = (__int64)(v1011);
+            v1021 = (__int64)(file);
             TESForm_AddCompileIndex((__int64)(v1020), (__int64)(v1021));
             v1035 = (unsigned int)(v_lh0);
-            v1040 = (__int64)TESForm_GetFormByNumericID((int)((int)(v1035)));
+            formByNumericID = (__int64)TESForm_GetFormByNumericID((int)((int)(v1035)));
             v1049 = (__int64)((__int64)BGSFootstep_RTTI_Type_Descriptor);
             v1050 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
             v1051 = (unsigned int)((unsigned int)0);
-            v1052 = (__int64)(v1040);
+            v1052 = (__int64)(formByNumericID);
             v1057 = (__int64)RTDynamicCast((__int64)(v1052), (int)((int)(v1051)), (__int64)(v1050), (__int64)(v1049), (int)((int)0));
             v1005 = (__int64)(v1057);
             if (v1057 == (__int64)0) goto LocalL;
@@ -215,9 +215,9 @@ int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 a0, __int64 a1)
     v1071 = (unsigned int)((int)8);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1067);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1066);
-    v1076 = (int)BSTArrayBase_AddUninitialized((__int64)(v1070), (__int64)(v1068), (int)((int)(v1069)), (int)((int)(v1071)));
-    if (v1076 != (unsigned int)(-1)) {
-        v1085 = (unsigned int)(v1076);
+    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1070), (__int64)(v1068), (int)((int)(v1069)), (int)((int)(v1071)));
+    if (addUninitialized != (unsigned int)(-1)) {
+        v1085 = (unsigned int)(addUninitialized);
         v1086 = (__int64)(*(__int64*)((char*)(v1066)));
         t19 = (__int64)(v1085 << (int)3);
         v1087 = (__int64)(v1086 + t19);

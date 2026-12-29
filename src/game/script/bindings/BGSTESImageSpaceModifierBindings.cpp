@@ -18,9 +18,9 @@ namespace ns_GameScript_mem_ImageSpaceModifier_Apply {
 void ImageSpaceModifierInstanceForm_Trigger(void*, float, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameScript_mem_ImageSpaceModifier_Apply(void* p0, void* p1, void* p2, float p3)
+void GameScript_mem_ImageSpaceModifier_Apply(void* apVM, void* auiStackID, void* apSelf, float arg1)
 {
-    ImageSpaceModifierInstanceForm_Trigger(p2, p3, 0);
+    ImageSpaceModifierInstanceForm_Trigger(apSelf, arg1, 0);
 }
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_Apply
 
@@ -40,9 +40,9 @@ namespace ns_GameScript_mem_ImageSpaceModifier_PopTo {
 uint64_t ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(uint64_t);
 uint64_t ImageSpaceModifierInstanceForm_Trigger(uint64_t, float, uint32_t);
 
-uint64_t GameScript_mem_ImageSpaceModifier_PopTo(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, float arg5)
+uint64_t GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg4, float arg5)
 {
-    ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(arg3);
+    ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(apSelf);
     return ImageSpaceModifierInstanceForm_Trigger(arg4, arg5, 0);
 }
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_PopTo

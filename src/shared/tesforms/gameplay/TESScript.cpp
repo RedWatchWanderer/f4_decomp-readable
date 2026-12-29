@@ -32,6 +32,9 @@
 #include "BaseFormComponent.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/CriticalSection.h"
+#include "fields/ScriptLocals.h"
+#include "fields/Script.h"
+#include "fields/ScriptCompileData.h"
 
 // @f4 0x1404e05e0
 namespace ns_TESScript_lambda_3763db3e_ctor {
@@ -162,20 +165,20 @@ extern void ScriptLocals_ClearVariableList(uint64_t);
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void ScriptLocals_dtor(int64_t argument1)
+void ScriptLocals_dtor(int64_t self)
 {
-  int64_t value1;
+  int64_t pScriptEffectData;
 
   ScriptLocals_ClearActionList();
-  ScriptLocals_ClearVariableList((uint64_t)(argument1));
-  value1 = *(int64_t *)(argument1 + 0x20);
-  if (value1 == 0) {
+  ScriptLocals_ClearVariableList((uint64_t)(self));
+  pScriptEffectData = *(int64_t *)&((fields::ScriptLocals *)self)->m_pScriptEffectData;
+  if (pScriptEffectData == 0) {
     return;
   }
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
+  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(pScriptEffectData), (uint64_t)(0));
   return;
 }
 }   // namespace ns_ScriptLocals_dtor
@@ -355,21 +358,21 @@ struct Node { void* m_p0; void* m_p8; };
 struct Entry { void* m_p0; unsigned int m_u8; };
 struct Self { char pad000[0x10]; Node* m_p10; };
 
-bool ScriptLocals_CheckActionFlag(Self* self, void* a2, unsigned int a3)
+bool ScriptLocals_CheckActionFlag(Self* self, void* apActionForm, unsigned int aiFlag)
 {
     for (Node* n = self->m_p10; n != NULL; n = (Node*)n->m_p8)
     {
         Entry* e = (Entry*)n->m_p0;
         if (e == NULL)
             break;
-        if (e->m_p0 == a2)
+        if (e->m_p0 == apActionForm)
         {
-            if ((e->m_u8 & a3) != 0)
+            if ((e->m_u8 & aiFlag) != 0)
                 return true;
             goto fail;
         }
     }
-    ScriptLocals_AddActionObject(self, a2, a3);
+    ScriptLocals_AddActionObject(self, apActionForm, aiFlag);
 fail:
     return false;
 }
@@ -1210,39 +1213,39 @@ void Script_CopyVariableList(uint8_t*, uint8_t*, uint8_t*);
 void Script_ClearAllReferenceObjects(uint8_t*);
 void Script_ClearVariableList(uint8_t*);
 
-void Script_Init(uint8_t* self, uint8_t* a1)
+void Script_Init(uint8_t* self, uint8_t* apCompileData)
 {
     uint64_t v0;
     uint64_t v1;
-    bool r0;
-    if (((uint8_t)((uint8_t)(*(uint32_t*)(self + 0x10) >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
+    bool needsUpdate;
+    if (((uint8_t)((uint8_t)(((fields::Script *)self)->iFormFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
         ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0xb0))();
     }
-    if (((uint16_t)*(uint16_t*)(a1 + 0x18) == (uint16_t)0xffff)) {
-        v0 = ((uint64_t)(uint32_t)*(uint16_t*)(a1 + 0x18) | 0xffffffffffffffffull);
+    if (((uint16_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen == (uint16_t)0xffff)) {
+        v0 = ((uint64_t)(uint32_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen | 0xffffffffffffffffull);
         do {
             v0 = (v0 + (uint64_t)1);
-        } while ((*(uint8_t*)(((uint8_t*)(uint8_t*)*(uint64_t*)(a1 + 0x10) + v0)) != (uint8_t)0x0));
+        } while ((*(uint8_t*)(((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString + v0)) != (uint8_t)0x0));
         v1 = v0;
     } else {
-        v1 = (uint64_t)(uint32_t)(uint16_t)*(uint16_t*)(a1 + 0x18);
+        v1 = (uint64_t)(uint32_t)(uint16_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen;
     }
     if (((uint32_t)v1 == 0)) {
         ((void (*)(uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x140))(self, (uint8_t)0x1);
         return;
     } else {
-        r0 = Script_NeedsUpdate(self, a1);
-        if (((uint8_t)r0 != (uint8_t)0x0)) {
-            ((void (*)(uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1d8))(self, ((*(uint64_t*)(a1 + 0x10) != (uint64_t)0) ? *(uint64_t*)(a1 + 0x10) : (uint64_t)str_empty));
-            *(uint64_t*)(self + 0x20) = *(uint64_t*)(a1 + 0x3c);
-            *(uint64_t*)(self + 0x28) = *(uint64_t*)(a1 + 0x44);
-            *(uint32_t*)(self + 0x30) = *(uint32_t*)(a1 + 0x4c);
-            Script_SetCompileData(self, ((uint32_t*)(self + 0x28))[0], (uint8_t*)*(uint64_t*)(a1 + 0x30));
+        needsUpdate = Script_NeedsUpdate(self, apCompileData);
+        if (((uint8_t)needsUpdate != (uint8_t)0x0)) {
+            ((void (*)(uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1d8))(self, ((*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString != (uint64_t)0) ? *(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString : (uint64_t)str_empty));
+            *(uint64_t*)(self + 0x20) = *(uint64_t*)(apCompileData + 0x3c);
+            *(uint64_t*)(self + 0x28) = *(uint64_t*)(apCompileData + 0x44);
+            *(uint32_t*)(self + 0x30) = *(uint32_t*)(apCompileData + 0x4c);
+            Script_SetCompileData(self, ((uint32_t*)(self + 0x28))[0], (uint8_t*)*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->pOutput);
             Script_ClearAllReferenceObjects(self);
             Script_ClearVariableList(self);
-            if ((*(uint32_t*)(self + 0x28) != 0)) {
-                Script_CopyReferencedObjectList((a1 + 0x60), (self + 0x60), self);
-                Script_CopyVariableList((a1 + 0x50), (self + 0x70), self);
+            if ((((fields::Script *)self)->m_header_dataSize != 0)) {
+                Script_CopyReferencedObjectList((apCompileData + 0x60), (self + 0x60), self);
+                Script_CopyVariableList((apCompileData + 0x50), (self + 0x70), self);
             }
             ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x140))(self, 0);
             ((void (*)(uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x148))(self, (uint8_t)0x1);
@@ -2145,12 +2148,12 @@ uint64_t Script_Run(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
 
 extern __declspec(thread) uint8_t Script_m_bSystemOutput;
 
-uint8_t Script_RunPartialScript(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Script_RunPartialScript(uint64_t self, uint64_t aeCompilerIndex, uint64_t apOwnerObject, uint64_t apOwnerLocals)
 {
-    if (!(static_cast<uint32_t>(arg2) != 1)) {
-        Script_m_bSystemOutput = static_cast<uint8_t>(arg2);
+    if (!(static_cast<uint32_t>(aeCompilerIndex) != 1)) {
+        Script_m_bSystemOutput = static_cast<uint8_t>(aeCompilerIndex);
     }
-    Script_Run(arg1, arg3, arg4, 0, 1);
+    Script_Run(self, apOwnerObject, apOwnerLocals, 0, 1);
     Script_m_bSystemOutput = 0;
     return 1;
 }
@@ -2227,7 +2230,7 @@ protected:
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void Script_CopyReferencedObjectList(uint8_t *a1, uint8_t *a2,uint8_t *a3)
+void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToList,uint8_t *apOwner)
 {
     int64_t *v1;
     int64_t v2;
@@ -2236,14 +2239,14 @@ void Script_CopyReferencedObjectList(uint8_t *a1, uint8_t *a2,uint8_t *a3)
     uint64_t *v4;
     char *v5;
 
-    if (a2 != (uint8_t *)0x0) {
-        for (; (a1 != (uint8_t *)0x0 && ((*(int64_t *)(a1 + 8) != 0 || (*(int64_t *)a1 != 0)))); a1 = *(uint8_t **)(a1 + 8)) {
+    if (pCopyToList != (uint8_t *)0x0) {
+        for (; (pCopyFromList != (uint8_t *)0x0 && ((*(int64_t *)(pCopyFromList + 8) != 0 || (*(int64_t *)pCopyFromList != 0)))); pCopyFromList = *(uint8_t **)(pCopyFromList + 8)) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
             self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
             if (self != (uint8_t *)0x0) {
-                v1 = *(int64_t **)a1;
+                v1 = *(int64_t **)pCopyFromList;
                 *(uint64_t *)self = 0;
                 *(uint32_t *)(self + 8) = 0;
                 v5 = "";
@@ -2253,8 +2256,8 @@ void Script_CopyReferencedObjectList(uint8_t *a1, uint8_t *a2,uint8_t *a3)
                 ((BSString *)(self))->Set((char const *)(v5), 0);
                 *(int64_t *)(self + 0x10) = v1[2];
                 *(int *)(self + 0x18) = (int)v1[3];
-                v2 = *(int64_t *)(a2 + 8);
-                v3 = a2;
+                v2 = *(int64_t *)(pCopyToList + 8);
+                v3 = pCopyToList;
                 while (v2 != 0) {
                     v3 = *(uint8_t **)(v3 + 8);
                     v2 = *(int64_t *)(v3 + 8);
@@ -4024,14 +4027,14 @@ extern __declspec(thread) uint64_t Script_pLastRefObject;
 extern __declspec(thread) uint64_t Script_pLastRefSearchScript;
 extern __declspec(thread) uint32_t Script_iLastRefSearchIndex;
 
-void Script_ClearOptimizationsForVar(uint64_t arg1, uint64_t arg2)
+void Script_ClearOptimizationsForVar(uint64_t apVarData, uint64_t auiVarID)
 {
     const uint64_t value261 = Script_pLastScriptLocals;
-    if (!(value261 != arg1)) {
+    if (!(value261 != apVarData)) {
         const uint64_t value371 = Script_pLastRefObject;
         if (!(value371 == 0)) {
             const uint32_t value461 = *reinterpret_cast<const uint32_t*>(value371 + 0x18);
-            if (!(value461 != static_cast<uint32_t>(arg2))) {
+            if (!(value461 != static_cast<uint32_t>(auiVarID))) {
                 Script_pLastRefSearchScript = static_cast<uint64_t>(0);
                 Script_pLastScriptLocals = static_cast<uint64_t>(0);
                 Script_iLastRefSearchIndex = 0xffffffffu;
@@ -4782,11 +4785,11 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 extern unsigned char str_empty[];
 
-uint64_t BSStringT_char_1_DynamicMemoryManagementPol_operator_assign(uint64_t arg1, uint64_t arg2)
+uint64_t BSStringT_char_1_DynamicMemoryManagementPol_operator_assign(uint64_t self, uint64_t arString)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty), 0);
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty), 0);
+    return self;
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_operator_assign_TESScript
 

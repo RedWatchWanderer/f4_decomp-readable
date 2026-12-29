@@ -45,10 +45,10 @@ public:
 
 extern unsigned char BSShadowFrustumLight_vftable[];
 
-uint64_t BSShadowFrustumLight_dtor(uint64_t arg1)
+uint64_t BSShadowFrustumLight_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSShadowFrustumLight_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShadowFrustumLight_vftable);
+    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0x40);
     if (!(value261 == 0)) {
         *reinterpret_cast<uint64_t*>(value191 + 0x40) = 0;
@@ -58,16 +58,16 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t arg1)
             reinterpret_cast<DispatchInterface_34*>(value261)->Invoke();
         }
     }
-    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
+    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
     if (!(value621 == 0)) {
         const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value621);
         reinterpret_cast<DispatchInterface_52*>(value621)->Invoke(1);
     }
-    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
+    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     *reinterpret_cast<uint64_t*>(value881 + 0xe0) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x140) = 0;
-    return BSShadowLight_dtor(arg1);
+    *reinterpret_cast<uint64_t*>(self + 0x140) = 0;
+    return BSShadowLight_dtor(self);
 }
 }   // namespace ns_BSShadowFrustumLight_dtor
 
@@ -304,13 +304,13 @@ uint64_t BSShadowLight_RenderShadowMap(uint64_t, uint64_t);
 
 extern unsigned char BSGraphics_gRenderTargetManager[];
 
-uint64_t BSShadowFrustumLight_Render(uint64_t arg1)
+uint64_t BSShadowFrustumLight_Render(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t callResult1 = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(reinterpret_cast<uintptr_t>(BSGraphics_gRenderTargetManager));
     *reinterpret_cast<uint32_t*>(value1 + 0x50) = static_cast<uint32_t>(callResult1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x198);
-    return BSShadowLight_RenderShadowMap(arg1, value4);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    return BSShadowLight_RenderShadowMap(self, value4);
 }
 }   // namespace ns_BSShadowFrustumLight_Render
 

@@ -362,19 +362,19 @@ extern "C" void ImageSpaceData_ApplyModifierData(Dst* self, Src* src)
     self->f60 = x * src->f08 + self->f60;
     self->f64 = x * src->f0c + self->f64;
 
-    float v10 = src->f10;
-    if (v10 > self->f68) {
-        self->f68 = v10;
+    float f102 = src->f10;
+    if (f102 > self->f68) {
+        self->f68 = f102;
     }
 
-    float v14 = src->f14;
-    if (v14 > self->f6c) {
-        self->f6c = v14;
+    float f142 = src->f14;
+    if (f142 > self->f6c) {
+        self->f6c = f142;
     }
 
-    float v18 = src->f18;
-    if (v18 > self->f70) {
-        self->f70 = v18;
+    float f182 = src->f18;
+    if (f182 > self->f70) {
+        self->f70 = f182;
         self->u74 = src->u1c;
         self->u78 = src->u20;
         self->u7c = src->u24;
@@ -383,18 +383,18 @@ extern "C" void ImageSpaceData_ApplyModifierData(Dst* self, Src* src)
         self->u88 = src->u30;
     }
 
-    float v34 = src->f34;
-    if (v34 > self->f8c) {
-        self->f8c = v34;
+    float f342 = src->f34;
+    if (f342 > self->f8c) {
+        self->f8c = f342;
         self->u90 = src->u38;
         self->u94 = src->u3c;
         self->ua0 = src->u48;
     }
 
-    float v98 = self->f98;
+    float f982 = self->f98;
     float v40 = src->f40;
-    if (!(v40 > v98)) {
-        v40 = v98;
+    if (!(v40 > f982)) {
+        v40 = f982;
     }
     self->f98 = v40;
 

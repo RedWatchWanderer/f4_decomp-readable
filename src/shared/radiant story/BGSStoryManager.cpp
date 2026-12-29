@@ -100,21 +100,21 @@ void BSTScatterTableBase_dtor_BGSRegisteredStoryEvent(void*);
 
 void BGSStoryManager_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u58;
+	unsigned __int64 u582 = apThis->u58;
 	apThis->pVtable = BGSStoryManager_vftable;
-	if (v0)
+	if (u582)
 	{
-	BSLog_dtor(v0);
+	BSLog_dtor(u582);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u582, false);
 	}
-	Type1_48* v1 = apThis->p48;
-	if (v1)
+	Type1_48* p482 = apThis->p48;
+	if (p482)
 	{
-	v1->V0(1);
+	p482->V0(1);
 	}
 	BSTScatterTableBase_dtor_BGSRegisteredStoryEvent(&apThis->k20);
 	BSTSingletonSDMBase_pinstanceS_BGSStoryManager = 0;
@@ -455,11 +455,11 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BGSStoryManager_Revert(uint64_t arg1)
+uint64_t BGSStoryManager_Revert(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(value1)->Invoke();
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x50) + 1);
+    *reinterpret_cast<uint32_t*>(self + 0x50) = (*reinterpret_cast<const uint32_t*>(self + 0x50) + 1);
     return callResult1;
 }
 }   // namespace ns_BGSStoryManager_Revert
@@ -1479,10 +1479,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BGSRegisteredStoryEvent_BGSStoryManagerEventNode_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_BGSRegisteredStoryEvent_BGSStoryManagerEventNode_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_BGSStoryManager(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_BGSStoryManager(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSRegisteredStoryEvent(table);
     }
 }

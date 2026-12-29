@@ -41,8 +41,8 @@ void Umbra_KDTraversal_Umbra_PointTraverse_1_init(Object* apThis, void*, void*, 
 	apThis->u4 = apArg3->u4;
 	apThis->u8 = apArg3->u8;
 	unsigned int v0 = apArg3->u8;
-	unsigned __int64 r0 = Umbra_KDTraverseStack_Umbra_NoUserData_init(&apThis->k10);
-	unsigned __int64 v1 = r0;
+	unsigned __int64 k102 = Umbra_KDTraverseStack_Umbra_NoUserData_init(&apThis->k10);
+	unsigned __int64 v1 = k102;
 	apThis->u688 = 1;
 }
 }   // namespace ns_Umbra_KDTraversal_Umbra_PointTraverse_1_init

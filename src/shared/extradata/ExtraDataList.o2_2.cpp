@@ -24,6 +24,7 @@
 #include "shared/SyncQueueObj.h"
 #include "shared/FixedString.h"
 #include "shared/ListNode.h"
+#include "fields/ExtraMissingRefIDs.h"
 
 // @f4 0x1400ad5b0
 namespace ns_BSTArrayIterator_operator_mul_RefrInteraction {
@@ -6020,19 +6021,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void ExtraAttachedArrows3D_DataItem_Clear(uint64_t arg1)
+void ExtraAttachedArrows3D_DataItem_Clear(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value131 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
         const uint32_t atomicValue261 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue261 != 0)) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_23*>(value131)->Invoke();
         }
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
 }
 }   // namespace ns_ExtraAttachedArrows3D_DataItem_Clear
 
@@ -6949,7 +6950,7 @@ namespace ns_ExtraMissingRefIDs_GetAttachRef {
 extern "C" void* TESForm_GetFormByNumericID(int x);
 void ExtraMissingRefIDs_GetAttachRef(void* self)
 {
-    void* p = TESForm_GetFormByNumericID(*(int*)((char*)self + 0x34));
+    void* p = TESForm_GetFormByNumericID(*(int *)&((fields::ExtraMissingRefIDs *)self)->uiAttachRefID);
     if (!p) return;
     void** vt = (void**)(*(void**)p);
     ((void (*)(void*))vt[51])(p);
@@ -6961,7 +6962,7 @@ namespace ns_ExtraMissingRefIDs_GetEnableParentRef {
 extern "C" void* TESForm_GetFormByNumericID(int x);
 void ExtraMissingRefIDs_GetEnableParentRef(void* self)
 {
-    void* p = TESForm_GetFormByNumericID(*(int*)((char*)self + 0x30));
+    void* p = TESForm_GetFormByNumericID(*(int *)&((fields::ExtraMissingRefIDs *)self)->uiEnableParentID);
     if (!p) return;
     void** vt = (void**)(*(void**)p);
     ((void (*)(void*))vt[51])(p);

@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hkInspectProcess.h"
 
 // @f4 0x141a8dab0
 namespace ns_hkInspectProcess_create {
@@ -17,14 +18,14 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkInspectProcess_ctor(uint64_t, uint64_t);
 
-int64_t hkInspectProcess_create(uint64_t argument1)
+int64_t hkInspectProcess_create(uint64_t contexts)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x60));
   if (value1 != 0) {
-    value1 = hkInspectProcess_ctor((uint64_t)(value1), (uint64_t)(argument1));
+    value1 = hkInspectProcess_ctor((uint64_t)(value1), (uint64_t)(contexts));
     if (value1 != 0) {
       return value1 + 0x10;
     }
@@ -147,7 +148,7 @@ void hkStructureLayout_ctor_LayoutRules(__int64, __int64);
 __int64 hkPlatformObjectWriter_Cache_get(__int64, __int64, __int64);
 void hkInspectProcess_addTopLevelObject(__int64, __int64, __int64, __int64);
 
-void hkInspectProcess_init(__int64 a0)
+void hkInspectProcess_init(__int64 self)
 {
     __int64 v1005;
     __int64 v1006;
@@ -160,7 +161,7 @@ void hkInspectProcess_init(__int64 a0)
     __int64 v1052;
     __int64 v1053;
     __int64 v1054;
-    __int64 v1059;
+    __int64 get;
     __int64 v1068;
     __int64 v1069;
     unsigned int v1083;
@@ -183,7 +184,7 @@ void hkInspectProcess_init(__int64 a0)
     __int64 v1178;
     __int64 v1191;
     __int64 v1192;
-    __int64 v1197;
+    __int64 write64u;
     __int64 v1206;
     unsigned int v1207;
     __int64 v1208;
@@ -194,9 +195,9 @@ void hkInspectProcess_init(__int64 a0)
     __int64 v1213;
     __int64 v1214;
     __int64 v_lh0;
-    v1005 = (__int64)((__int64)(a0));
-    if ((__int64)*(__int64*)((char*)((__int64)(a0)) + 64) != (__int64)0) {
-        v1006 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 24));
+    v1005 = (__int64)((__int64)(self));
+    if ((__int64)*(__int64*)((char*)((__int64)(self)) + 64) != (__int64)0) {
+        v1006 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 24));
         v1007 = (unsigned int)((int)47);
         hkOArchive_write32u((__int64)(v1006), (int)((int)(v1007)));
         v1021 = (__int64)(*(__int64*)((char*)(v1005) + 24));
@@ -210,8 +211,8 @@ void hkInspectProcess_init(__int64 a0)
             v1052 = (__int64)(*(__int64*)((char*)(v1005) + 72));
             v1053 = (__int64)((__int64)&v_lh0);
             v1054 = (__int64)(v1036);
-            v1059 = (__int64)hkPlatformObjectWriter_Cache_get((__int64)(v1052), (__int64)(v1054), (__int64)(v1053));
-            v1036 = (__int64)(v1059);
+            get = (__int64)hkPlatformObjectWriter_Cache_get((__int64)(v1052), (__int64)(v1054), (__int64)(v1053));
+            v1036 = (__int64)(get);
         }
         v1068 = (__int64)(*(__int64*)((char*)(v1005) + 24));
         v1069 = (__int64)(v1036);
@@ -246,7 +247,7 @@ void hkInspectProcess_init(__int64 a0)
             }
             v1191 = (__int64)(*(__int64*)((char*)(v1005) + 24));
             v1192 = (__int64)(v1160);
-            v1197 = (__int64)hkOArchive_write64u((__int64)(v1191), (__int64)(v1192));
+            write64u = (__int64)hkOArchive_write64u((__int64)(v1191), (__int64)(v1192));
             v1158 = (__int64)(v1158 + (__int64)8);
         } while (v1158 < v1159);
         v1206 = (__int64)(*(__int64*)((char*)(v1005) + 64));
@@ -372,27 +373,27 @@ extern void hkOArchive_write8u(uint64_t, uint8_t);
 extern void hkOArchive_write32u(uint64_t, uint64_t);
 extern void hkOArchive_write64u(uint64_t, uint64_t);
 
-uint64_t hkInspectProcess_addTopLevelObject(int64_t argument1,uint64_t argument2,int64_t argument3,uint64_t argument4)
+uint64_t hkInspectProcess_addTopLevelObject(int64_t self,uint64_t ptr,int64_t klass,uint64_t tag)
 {
   int64_t *value1;
   char *value2;
   int64_t value3;
   uint8_t buffer8 [8];
 
-  hkOArchive_write32u((uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint64_t)(0x19));
-  value3 = argument3;
-  if ((*(int64_t *)(*(int64_t *)(argument1 + 0x50) + 0x70) != 0) &&
-     (value2 = (char *)hkClass_hasVtable((uint64_t)(argument3), (uint64_t)(buffer8)), *value2 != '\0')) {
-    value1 = *(int64_t **)(*(int64_t *)(argument1 + 0x50) + 0x70);
-    value3 = ((Callback2R)(*(uint64_t *)(*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument2));
+  hkOArchive_write32u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint64_t)(0x19));
+  value3 = klass;
+  if ((*(int64_t *)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70) != 0) &&
+     (value2 = (char *)hkClass_hasVtable((uint64_t)(klass), (uint64_t)(buffer8)), *value2 != '\0')) {
+    value1 = *(int64_t **)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70);
+    value3 = ((Callback2R)(*(uint64_t *)(*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(ptr));
     if (value3 == 0) {
-      value3 = argument3;
+      value3 = klass;
     }
   }
-  hkOArchive_write8u((uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint8_t)(0x21));
-  hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint64_t)(argument2));
-  hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint64_t)(value3));
-  hkOArchive_write64u((uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint64_t)(argument4));
+  hkOArchive_write8u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint8_t)(0x21));
+  hkOArchive_write64u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint64_t)(ptr));
+  hkOArchive_write64u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint64_t)(value3));
+  hkOArchive_write64u((uint64_t)(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream), (uint64_t)(tag));
   return 0x19;
 }
 }   // namespace ns_hkInspectProcess_addTopLevelObject

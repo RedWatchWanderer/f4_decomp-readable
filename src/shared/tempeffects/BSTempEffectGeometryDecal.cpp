@@ -15,6 +15,7 @@
 #include "shared/OwnerStandIn.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "fields/BSTempEffectGeometryDecal.h"
 
 // @f4 0x1407305a0
 namespace ns_BSTempEffectGeometryDecal_lambda_3917b636_operator_call {
@@ -143,17 +144,17 @@ namespace ns_BSTempEffectGeometryDecal_GetWaitingOnCSWrite {
 extern uint8_t BSGraphics_gRenderer[];
 extern uint32_t BSGraphics_Renderer_IsBufferWritePending(uint64_t, uint64_t);
 
-uint8_t BSTempEffectGeometryDecal_GetWaitingOnCSWrite(int64_t argument1)
+uint8_t BSTempEffectGeometryDecal_GetWaitingOnCSWrite(int64_t self)
 {
-  char value1;
+  char bufferWritePending;
 
-  if (*(int64_t *)(argument1 + 0x30) != 0) {
-    value1 = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)(argument1 + 0x30) + 0x30)));
-    if (value1 != '\0') {
-      value1 = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)(argument1 + 0x30) + 0x38)));
-      if (value1 != '\0') {
-        value1 = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)(argument1 + 0x30) + 0x40)));
-        if (value1 != '\0') {
+  if (*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData != 0) {
+    bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x30)));
+    if (bufferWritePending != '\0') {
+      bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x38)));
+      if (bufferWritePending != '\0') {
+        bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x40)));
+        if (bufferWritePending != '\0') {
           return 1;
         }
       }
@@ -1179,14 +1180,14 @@ public:
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t a1)
+uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t auiCount)
 {
     uint8_t *v1;
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
-    v1 = ((uint8_t *)(((ScrapHeap *)((((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->GetThreadScrapHeap())))))->Allocate((uint64_t)a1 * 2, 0x10)));
+    v1 = ((uint8_t *)(((ScrapHeap *)((((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->GetThreadScrapHeap())))))->Allocate((uint64_t)auiCount * 2, 0x10)));
     *(uint8_t **)self = v1;
     return self;
 }
@@ -1258,11 +1259,11 @@ uint64_t ITempEffectFactory_RegisterFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftable[];
 
-uint64_t ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_ctor(uint64_t arg1)
+uint64_t ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftable);
-    ITempEffectFactory_RegisterFactory(3, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftable);
+    ITempEffectFactory_RegisterFactory(3, self);
+    return self;
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_ctor
 
@@ -1365,11 +1366,11 @@ uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 extern unsigned char ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftable[];
 extern unsigned char ITempEffectFactory_vftable[];
 
-uint64_t ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_dtor(uint64_t arg1)
+uint64_t ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftable);
     ITempEffectFactory_UnregisterFactory(3);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
     return reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_dtor

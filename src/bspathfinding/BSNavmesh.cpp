@@ -2857,10 +2857,10 @@ extern "C" unsigned short BSNavmesh_FindTriangleForLocation_float(void* a1, void
 
 // Reports whether the object has a valid identifier.
 // src: reasoned name
-bool BSNavmesh_IsPointInsideNavmesh(void* a1, void* a2)
+bool BSNavmesh_IsPointInsideNavmesh(void* self, void* arPoint)
 {
     unsigned short local;
-    unsigned short id = BSNavmesh_FindTriangleForLocation_float(a1, a2, (char*)BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, &local);
+    unsigned short id = BSNavmesh_FindTriangleForLocation_float(self, arPoint, (char*)BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, &local);
     return id != 0xFFFF;
 }
 }   // namespace ns_BSNavmesh_IsPointInsideNavmesh
@@ -3979,8 +3979,8 @@ struct Object
 
 unsigned __int64 BSNavmesh_GetTrianglesForGridCell(Object* apThis, unsigned int auiArg1)
 {
-	unsigned int v0 = apThis->ud0 * apThis->ud0;
-	if ((unsigned int)auiArg1 >= (v0))
+	unsigned int ud02 = apThis->ud0 * apThis->ud0;
+	if ((unsigned int)auiArg1 >= (ud02))
 	{
 	return 0;
 	}
@@ -5294,16 +5294,16 @@ void BSNavmesh::ReenablePortal(unsigned short aTriangleIndex, int aEdgeIndex)
 namespace ns_BSNavmesh_ClearPortalSwapsForTriangleRange {
 uint64_t BSTScatterTableBase_ConditionalRemoveImpl_lambda_76483e8c(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void BSNavmesh_ClearPortalSwapsForTriangleRange(uint64_t arg1, uint16_t arg2, uint64_t arg3, uint64_t arg4)
+void BSNavmesh_ClearPortalSwapsForTriangleRange(uint64_t self, uint16_t aStartingTriIndex, uint64_t aEndingTriIndex, uint64_t arg4)
 {
     struct LocalHelperState1 {
         uint16_t value1;
         uint16_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value1 = arg2;
-    localState1.value2 = static_cast<uint16_t>(arg3);
-    BSTScatterTableBase_ConditionalRemoveImpl_lambda_76483e8c((arg1 + 0x1a0), reinterpret_cast<uintptr_t>(&localState1), arg3, arg4);
+    localState1.value1 = aStartingTriIndex;
+    localState1.value2 = static_cast<uint16_t>(aEndingTriIndex);
+    BSTScatterTableBase_ConditionalRemoveImpl_lambda_76483e8c((self + 0x1a0), reinterpret_cast<uintptr_t>(&localState1), aEndingTriIndex, arg4);
     return;
 }
 }   // namespace ns_BSNavmesh_ClearPortalSwapsForTriangleRange
@@ -5723,11 +5723,11 @@ extern "C" int IntersectionCompareFunction(void* self, void* other)
 namespace ns_BSNavmesh_lambda_979a66ba_operator_call {
 uint64_t BSNavmeshObstacleCutter_CutNavmesh(uint64_t, uint64_t, uint64_t, uint8_t, uint8_t);
 
-uint32_t BSNavmesh_lambda_979a66ba_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSNavmesh_lambda_979a66ba_operator_call(uint64_t self, uint64_t arPtr)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSNavmeshObstacleCutter_CutNavmesh(value2, value1, arg2, 1, 1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    BSNavmeshObstacleCutter_CutNavmesh(value2, value1, arPtr, 1, 1);
     return 1;
 }
 }   // namespace ns_BSNavmesh_lambda_979a66ba_operator_call
@@ -5784,18 +5784,18 @@ int Lambda::BSNavmesh_lambda_aaba3fac_operator_call(unsigned short ausFrom, unsi
 namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshEdgeExtraInfo {
 void BSNavmeshEdgeExtraInfo_FixupNumericID(uint64_t, uint64_t);
 
-void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshEdgeExtraInfo(uint64_t argument1,int64_t *argument2)
+void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshEdgeExtraInfo(uint64_t arVisitor,int64_t *arInOutArray)
 
 {
-  int64_t value1;
+  int64_t index;
   uint64_t value2;
 
-  if (*(uint32_t *)(argument2 + 2) != 0) {
-    value2 = (uint64_t)*(uint32_t *)(argument2 + 2);
-    value1 = 0;
+  if (*(uint32_t *)(arInOutArray + 2) != 0) {
+    value2 = (uint64_t)*(uint32_t *)(arInOutArray + 2);
+    index = 0;
     do {
-      BSNavmeshEdgeExtraInfo_FixupNumericID((uint64_t)(*argument2 + value1),(uint64_t)(argument1));
-      value1 = value1 + 0xc;
+      BSNavmeshEdgeExtraInfo_FixupNumericID((uint64_t)(*arInOutArray + index),(uint64_t)(arVisitor));
+      index = index + 0xc;
       value2 = value2 - 1;
     } while (value2 != 0);
   }
@@ -5807,18 +5807,18 @@ void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshEdgeExtraInfo(
 namespace ns_BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPortal {
 void BSNavmeshTriangleDoorPortal_FixupNumericID(uint64_t, uint64_t);
 
-void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPortal(uint64_t argument1,int64_t *argument2)
+void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPortal(uint64_t arVisitor,int64_t *arInOutArray)
 
 {
-  int64_t value1;
+  int64_t index;
   uint64_t value2;
 
-  if (*(uint32_t *)(argument2 + 2) != 0) {
-    value2 = (uint64_t)*(uint32_t *)(argument2 + 2);
-    value1 = 0;
+  if (*(uint32_t *)(arInOutArray + 2) != 0) {
+    value2 = (uint64_t)*(uint32_t *)(arInOutArray + 2);
+    index = 0;
     do {
-      BSNavmeshTriangleDoorPortal_FixupNumericID((uint64_t)(*argument2 + value1),(uint64_t)(argument1));
-      value1 = value1 + 0x10;
+      BSNavmeshTriangleDoorPortal_FixupNumericID((uint64_t)(*arInOutArray + index),(uint64_t)(arVisitor));
+      index = index + 0x10;
       value2 = value2 - 1;
     } while (value2 != 0);
   }
@@ -6012,9 +6012,9 @@ struct Elem1_8
 
 unsigned int BSTArray_int_BSScrapArrayAllocator_Add_unsigned_short(Object* apThis, unsigned short auiArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 4);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -10762,12 +10762,12 @@ struct Cls {
     void* ptr28;
 };
 
-extern "C" void BSTHashMapBase_GetAt_ushort_BSNavmeshObstacleData(Cls* self, void* arg2, void* arg3)
+extern "C" void BSTHashMapBase_GetAt_ushort_BSNavmeshObstacleData(Cls* self, void* aKey, void* aValue)
 {
     uint32_t local;
     uint8_t* rsi = reinterpret_cast<uint8_t*>(self) + 8;
-    BSCRC32_GenerateCRC_2(&local, *reinterpret_cast<uint16_t*>(arg2), 0);
-    BSTScatterTableKernel_GetAt_ushort_BSNavmeshObstacleData(rsi, *reinterpret_cast<void**>(rsi + 0x20), local, arg2, arg3);
+    BSCRC32_GenerateCRC_2(&local, *reinterpret_cast<uint16_t*>(aKey), 0);
+    BSTScatterTableKernel_GetAt_ushort_BSNavmeshObstacleData(rsi, *reinterpret_cast<void**>(rsi + 0x20), local, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_ushort_BSNavmeshObstacleData
 
@@ -11109,8 +11109,8 @@ void BSNavmeshGrid_GetMeshBounds(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 	apArg1->u8 = apThis->u14;
 	apArg2->u0 = apThis->u18;
 	apArg2->u4 = apThis->u1c;
-	unsigned int v0 = apThis->u20;
-	apArg2->u8 = v0;
+	unsigned int u202 = apThis->u20;
+	apArg2->u8 = u202;
 }
 }   // namespace ns_BSNavmeshGrid_GetMeshBounds
 
@@ -11568,15 +11568,15 @@ void NiPointerBSNavmeshObstacleUndoDataArray::MoveItems(uint32_t destIndex, uint
 
 // @f4 0x1424c0100
 namespace ns_BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet {
-void BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet(int64_t argument1,uint32_t argument2,int64_t argument3,uint64_t argument4,uint32_t argument5)
+void BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
 
 {
 
-  if (argument5 != 0) {
+  if (auiCount != 0) {
 
-    memcpy_s((void*)(argument1 + (uint64_t)argument2 * 2), (size_t)((uint64_t)argument5 * 2), (const void*)(argument3 + (argument4 & 0xffffffff) * 2), (size_t)((uint64_t)argument5 * 2));
+    memcpy_s((void*)(apDestNode + (uint64_t)auiDestIndex * 2), (size_t)((uint64_t)auiCount * 2), (const void*)(apSourceNode + (auiSourceIndex & 0xffffffff) * 2), (size_t)((uint64_t)auiCount * 2));
 
-    memcpy_s((void*)(argument1 + ((uint64_t)argument2 + 4) * 8), (size_t)((uint64_t)argument5 * 8), (const void*)(argument3 + ((argument4 & 0xffffffff) + 4) * 8), (size_t)((uint64_t)argument5 * 8));
+    memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 4) * 8), (size_t)((uint64_t)auiCount * 8), (const void*)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 4) * 8), (size_t)((uint64_t)auiCount * 8));
 
   }
 
@@ -11846,13 +11846,13 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Read(uint64_t arg1, uint64_t arg2)
+uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Read(uint64_t arStream, uint64_t arVal)
 {
-    reinterpret_cast<DispatchInterface_13*>(arg1)->Invoke();
-    reinterpret_cast<DispatchInterface_20*>(arg1)->Invoke(arg2 + 0x4);
-    reinterpret_cast<DispatchInterface_2d*>(arg1)->Invoke(arg2 + 0x8);
-    reinterpret_cast<DispatchInterface_3a*>(arg1)->Invoke(arg2 + 0xc);
-    reinterpret_cast<DispatchInterface_47*>(arg1)->Invoke(arg2 + 0x10);
+    reinterpret_cast<DispatchInterface_13*>(arStream)->Invoke();
+    reinterpret_cast<DispatchInterface_20*>(arStream)->Invoke(arVal + 0x4);
+    reinterpret_cast<DispatchInterface_2d*>(arStream)->Invoke(arVal + 0x8);
+    reinterpret_cast<DispatchInterface_3a*>(arStream)->Invoke(arVal + 0xc);
+    reinterpret_cast<DispatchInterface_47*>(arStream)->Invoke(arVal + 0x10);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Read
@@ -11865,7 +11865,7 @@ struct BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAllocator_Read_
     void** vtable;
 };
 
-extern "C" bool BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAllocator_Read(BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAllocator_Read_Struct* self, void* param_rdx)
+extern "C" bool BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAllocator_Read(BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAllocator_Read_Struct* self, void* arRetVal)
 {
     uint32_t count;
     void** vtable = self->vtable;
@@ -11873,12 +11873,12 @@ extern "C" bool BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAlloca
     FUN_VTABLE_FUNC func = reinterpret_cast<FUN_VTABLE_FUNC>(vtable[4]);
     func(self, &count);
 
-    BSTArray_unsigned_short_BSTArrayHeapAllocator_SetSize(param_rdx, count);
+    BSTArray_unsigned_short_BSTArrayHeapAllocator_SetSize(arRetVal, count);
 
     uint32_t i = 0;
     if (count > 0) {
         do {
-            uint16_t* data = *reinterpret_cast<uint16_t**>(param_rdx);
+            uint16_t* data = *reinterpret_cast<uint16_t**>(arRetVal);
             void** vt = self->vtable;
             typedef void (*FUN_VTABLE_FUNC2)(void*, uint16_t*);
             FUN_VTABLE_FUNC2 func2 = reinterpret_cast<FUN_VTABLE_FUNC2>(vt[6]);
@@ -13397,18 +13397,18 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Write(uint64_t arg1, uint64_t arg2)
+uint8_t BSPathingStream_Trait_BSNavmeshWaypoint_Write(uint64_t arStream, uint64_t arVal)
 {
-    const float value2 = *reinterpret_cast<const float*>(arg2);
-    reinterpret_cast<DispatchInterface_17*>(arg1)->Invoke(value2);
-    const float value5 = *reinterpret_cast<const float*>(arg2 + 0x4);
-    reinterpret_cast<DispatchInterface_25*>(arg1)->Invoke(value5);
-    const float value8 = *reinterpret_cast<const float*>(arg2 + 0x8);
-    reinterpret_cast<DispatchInterface_33*>(arg1)->Invoke(value8);
-    const uint16_t value11 = *reinterpret_cast<const uint16_t*>(arg2 + 0xc);
-    reinterpret_cast<DispatchInterface_40*>(arg1)->Invoke(static_cast<uint32_t>(value11));
-    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-    reinterpret_cast<DispatchInterface_4c*>(arg1)->Invoke(value14);
+    const float value2 = *reinterpret_cast<const float*>(arVal);
+    reinterpret_cast<DispatchInterface_17*>(arStream)->Invoke(value2);
+    const float value5 = *reinterpret_cast<const float*>(arVal + 0x4);
+    reinterpret_cast<DispatchInterface_25*>(arStream)->Invoke(value5);
+    const float value8 = *reinterpret_cast<const float*>(arVal + 0x8);
+    reinterpret_cast<DispatchInterface_33*>(arStream)->Invoke(value8);
+    const uint16_t value11 = *reinterpret_cast<const uint16_t*>(arVal + 0xc);
+    reinterpret_cast<DispatchInterface_40*>(arStream)->Invoke(static_cast<uint32_t>(value11));
+    const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arVal + 0x10);
+    reinterpret_cast<DispatchInterface_4c*>(arStream)->Invoke(value14);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshWaypoint_Write

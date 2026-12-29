@@ -68,19 +68,19 @@ extern char* NiPoint2_ZERO;
 extern float fTweenCamZoomFOVMod_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float TweenMenuCameraState_Begin(char* arg0)
+float TweenMenuCameraState_Begin(char* self)
 {
-    *reinterpret_cast<uint8_t*>((arg0 + 0x54)) = 0;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
+    *reinterpret_cast<uint8_t*>((self + 0x54)) = 0;
+    char* value1 = *reinterpret_cast<char**>((self + 0x18));
     float result2 = PlayerCamera_GetDefaultFOV(value1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x4C)) = 0;
-    *reinterpret_cast<float*>((arg0 + 0x38)) = result2;
+    *reinterpret_cast<uint32_t*>((self + 0x4C)) = 0;
+    *reinterpret_cast<float*>((self + 0x38)) = result2;
     float value3 = fTweenCamZoomFOVMod_uValue_str;
-    *reinterpret_cast<float*>((arg0 + 0x50)) = value3;
+    *reinterpret_cast<float*>((self + 0x50)) = value3;
     char* value4 = NiPoint2_ZERO;
-    *reinterpret_cast<char**>((arg0 + 0x3C)) = value4;
+    *reinterpret_cast<char**>((self + 0x3C)) = value4;
     char* value5 = NiPoint2_ZERO;
-    *reinterpret_cast<char**>((arg0 + 0x44)) = value5;
+    *reinterpret_cast<char**>((self + 0x44)) = value5;
     return result2;
 }
 }   // namespace ns_TweenMenuCameraState_Begin
@@ -179,14 +179,14 @@ namespace ns_TweenMenuCameraState_ZoomInAndCloseCamera {
 extern char* NiPoint2_ZERO;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TweenMenuCameraState_ZoomInAndCloseCamera(char* arg0)
+void TweenMenuCameraState_ZoomInAndCloseCamera(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x54));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x54));
     if (value1 == 0) {
         char* value2 = NiPoint2_ZERO;
-        *reinterpret_cast<uint32_t*>((arg0 + 0x50)) = 0;
-        *reinterpret_cast<uint8_t*>((arg0 + 0x54)) = 1;
-        *reinterpret_cast<char**>((arg0 + 0x44)) = value2;
+        *reinterpret_cast<uint32_t*>((self + 0x50)) = 0;
+        *reinterpret_cast<uint8_t*>((self + 0x54)) = 1;
+        *reinterpret_cast<char**>((self + 0x44)) = value2;
     }
 }
 }   // namespace ns_TweenMenuCameraState_ZoomInAndCloseCamera

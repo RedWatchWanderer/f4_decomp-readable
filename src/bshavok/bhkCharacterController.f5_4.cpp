@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "stddef.h"
 
 // @f4 0x141d9ce30
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -871,12 +872,10 @@ extern const float real_3eaaaaab; // the share of the step height a contact may 
 // src: PC_PDB_2019 0x141d9ce30
 bool bhkCharacterController::IsStep(hknpCharacterProxy::Contact const &arResult)
 {
-#if defined(__clang__) && defined(_WIN32)
-    static_assert(__builtin_offsetof(bhkCharacterController, Context) == 0x2a0, "context");
-    static_assert(__builtin_offsetof(bhkCharacterController, iFlags) == 0x300, "flags");
-    static_assert(__builtin_offsetof(bhkCharacterController, fStepHeight) == 0x424, "step");
-    static_assert(__builtin_offsetof(bhkCharacterController, fCastDepthC) == 0x430, "depth");
-#endif
+    static_assert(offsetof(bhkCharacterController, Context) == 0x2a0, "context");
+    static_assert(offsetof(bhkCharacterController, iFlags) == 0x300, "flags");
+    static_assert(offsetof(bhkCharacterController, fStepHeight) == 0x424, "step");
+    static_assert(offsetof(bhkCharacterController, fCastDepthC) == 0x430, "depth");
     const hknpBSWorld *pWorld = GetWorldImpl()->spWorldNP;
     const hknpBody *pCharBody = GetBodyImpl();
     const hknpBody &body = const_cast<hknpBSWorld *>(pWorld)->getBody(arResult.m_bodyB);

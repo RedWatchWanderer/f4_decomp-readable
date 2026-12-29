@@ -272,12 +272,12 @@ uint64_t BSHavok_SetHavokStackSize(uint64_t, uint32_t, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
 
-void HavokSystem_HavokStackFunc(uint64_t arg1, uint32_t arg2)
+void HavokSystem_HavokStackFunc(uint64_t apThread, uint32_t auiThreadNum)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
     const uint64_t callResult1 = bhkMultithreadedSystem_QMaxNumHavokJobThreads(value1);
-    if (!(arg2 >= static_cast<uint32_t>(callResult1))) {
-        BSHavok_SetHavokStackSize(arg1, 0x32000, static_cast<uint32_t>(static_cast<uint64_t>(arg2) + 0x1));
+    if (!(auiThreadNum >= static_cast<uint32_t>(callResult1))) {
+        BSHavok_SetHavokStackSize(apThread, 0x32000, static_cast<uint32_t>(static_cast<uint64_t>(auiThreadNum) + 0x1));
         return;
     }
     return;
@@ -412,21 +412,21 @@ public:
 extern unsigned char HavokFileStreambufReader_vftable[];
 extern unsigned char hkBaseObject_vftable[];
 
-uint64_t HavokFileStreambufReader_dtor(uint64_t arg1)
+uint64_t HavokFileStreambufReader_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(HavokFileStreambufReader_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufReader_vftable);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (value2 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     if (value3 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
     reinterpret_cast<DispatchInterface_2a*>(value2)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
 }
 }   // namespace ns_HavokFileStreambufReader_dtor
@@ -443,10 +443,10 @@ public:
     virtual uint64_t Invoke(uint64_t, int64_t) = 0;
 };
 
-uint64_t HavokFileStreambufReader_read(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t HavokFileStreambufReader_read(uint64_t self, uint64_t apBuf, uint64_t aiBytes)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(arg2, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3))));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }
@@ -612,22 +612,22 @@ public:
 extern unsigned char HavokFileStreambufWriter_vftable[];
 extern unsigned char hkBaseObject_vftable[];
 
-uint64_t HavokFileStreambufWriter_dtor(uint64_t arg1)
+uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(HavokFileStreambufWriter_vftable);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufWriter_vftable);
     if (!(value1 == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(value3 == 0)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
             reinterpret_cast<DispatchInterface_2a*>(value3)->Invoke(1);
-            *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
+            *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
             return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         }
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
 }
 }   // namespace ns_HavokFileStreambufWriter_dtor
@@ -645,10 +645,10 @@ public:
     virtual uint64_t Invoke(uint64_t, int64_t) = 0;
 };
 
-uint64_t HavokFileStreambufWriter_write(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t HavokFileStreambufWriter_write(uint64_t self, uint64_t apBuf, uint64_t aiBytes)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(arg2, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3))));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(value1)->Invoke(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))));
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }
@@ -969,12 +969,12 @@ uint64_t hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-uint64_t hkDeallocate_char(uint64_t arg1)
+uint64_t hkDeallocate_char(uint64_t ptr)
 {
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
-    return hkMemoryRouter_easyFree(value3, arg1);
+    return hkMemoryRouter_easyFree(value3, ptr);
 }
 }   // namespace ns_hkDeallocate_char
 
@@ -984,16 +984,16 @@ uint64_t hkMapBase_reserve_uint64(uint64_t, uint64_t, uint32_t);
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-uint64_t hkMap_ctor_HavokStream(uint64_t arg1, uint64_t arg2)
+uint64_t hkMap_ctor_HavokStream(uint64_t self, uint64_t nelem)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = 0xffffffffu;
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-    if (static_cast<uint32_t>(arg2) == 0) {
-        return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0xc) = 0xffffffffu;
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    if (static_cast<uint32_t>(nelem) == 0) {
+        return self;
     }
-    hkMapBase_reserve_uint64(arg1, reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc), static_cast<uint32_t>(arg2));
-    return arg1;
+    hkMapBase_reserve_uint64(self, reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc), static_cast<uint32_t>(nelem));
+    return self;
 }
 }   // namespace ns_hkMap_ctor_HavokStream
 
@@ -1589,10 +1589,10 @@ Object* HavokFileStreambufWriter_scalar_deleting_dtor(Object* apThis, unsigned i
 	apThis->pVtable = HavokFileStreambufWriter_vftable;
 	if (apThis->u18)
 	{
-	Type1_10* v0 = apThis->p10;
-	if (v0)
+	Type1_10* p102 = apThis->p10;
+	if (p102)
 	{
-	v0->V0(1);
+	p102->V0(1);
 	}
 	}
 	apThis->pVtable = hkBaseObject_vftable;
@@ -2342,9 +2342,9 @@ uint64_t hkString_strRchr(uint64_t, int32_t);
 
 extern unsigned char str_empty_28[];
 
-void HavokError_hkGetFileBaseName(uint64_t arg1, uint64_t arg2)
+void HavokError_hkGetFileBaseName(uint64_t self, uint64_t apPath)
 {
-    uint64_t loopValue1 = arg2;
+    uint64_t loopValue1 = apPath;
     uint64_t loopValue2 = static_cast<uint64_t>(0);
     for (;;) {
         const int8_t value321 = *reinterpret_cast<const int8_t*>(loopValue2 + reinterpret_cast<uintptr_t>(str_empty_28));
@@ -2611,14 +2611,14 @@ uint64_t HavokFileStreambufWriter_ctor(uint64_t, uint64_t);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-uint64_t HavokStreambufFactory_openWriter(uint64_t arg1, uint64_t arg2)
+uint64_t HavokStreambufFactory_openWriter(uint64_t self, uint64_t apName)
 {
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_21*>(value3)->Invoke(0x20);
     if (!(callResult2 == 0)) {
-        return HavokFileStreambufWriter_ctor(callResult2, arg2);
+        return HavokFileStreambufWriter_ctor(callResult2, apName);
     }
     return callResult2;
 }

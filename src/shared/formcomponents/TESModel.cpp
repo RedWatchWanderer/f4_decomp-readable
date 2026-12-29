@@ -250,12 +250,12 @@ void TESModelRDT::TESModel_CopyComponent(BaseFormComponent* other)
 namespace ns_TESModel_LoadFlags {
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
-uint32_t TESModel_LoadFlags(uint64_t arg1, uint64_t arg2)
+uint32_t TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
 {
     uint8_t outputValue1;
-    TESFile_GetChunkData_uint(arg2, reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 1);
     const uint8_t value2 = outputValue1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+    *reinterpret_cast<uint8_t*>(apModel + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
     return static_cast<uint32_t>(value2);
 }
 }   // namespace ns_TESModel_LoadFlags
@@ -389,12 +389,12 @@ extern unsigned char TESModel_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 
-uint64_t TESModel_GetModelLength(uint64_t arg1)
+uint64_t TESModel_GetModelLength(uint64_t apObj)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
+    const uint64_t callResult1 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
     if (!(callResult1 != 0)) {
-        const uint64_t callResult2 = RTDynamicCast(arg1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), static_cast<uint32_t>(callResult1));
-        const uint64_t callResult3 = TESBipedModelForm_GetWorldTESModel_TESForm(arg1, callResult2);
+        const uint64_t callResult2 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), static_cast<uint32_t>(callResult1));
+        const uint64_t callResult3 = TESBipedModelForm_GetWorldTESModel_TESForm(apObj, callResult2);
         if (!(callResult3 != 0)) {
             return callResult3;
         }
@@ -460,12 +460,12 @@ uint64_t TESModel_GetDistantModelName(uint64_t, uint64_t);
 extern unsigned char TESModel_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void TESModel_GetDistantModelName_TESForm(uint64_t arg1, uint64_t arg2)
+void TESModel_GetDistantModelName_TESForm(uint64_t apModelName, uint64_t apForm)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t callResult431 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
+    if (!(apForm == 0)) {
+        const uint64_t callResult431 = RTDynamicCast(apForm, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
         if (!(callResult431 == 0)) {
-            TESModel_GetDistantModelName(callResult431, arg1);
+            TESModel_GetDistantModelName(callResult431, apModelName);
         }
     }
 }

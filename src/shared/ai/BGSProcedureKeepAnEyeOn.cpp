@@ -22,6 +22,7 @@
 #include "shared/IBSTCreator.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/BSPathingRequest.h"
+#include "fields/BGSProcedureKeepAnEyeOnExecState.h"
 
 // @f4 0x1406e6e70
 namespace ns_BGSProcedureKeepAnEyeOn_lambda_3763db3e_ctor {
@@ -335,14 +336,14 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
     __int64 cursor;
     __int64 ptr5;
     int value8;
-    __int64 value9;
+    __int64 fourth2;
     __int64 value10;
     __int64 ptr6;
     __int64 value11;
     __int64 ptr7;
     int value12;
-    __int64 value13;
-    __int64 value14;
+    __int64 fourth3;
+    __int64 second2;
     __int64 ptr8;
     __int64 value15;
     __int64 ptr9;
@@ -367,10 +368,10 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
                     do {
                         ptr5 = *(__int64*)((char*)cursor + 0x30);
                         cursor += 48;
-                        value9 = ((Callback2)*(__int64*)((char*)ptr5 + 0x20))(cursor, (__int64)&value8, (__int64)&locals.fourth);
+                        fourth2 = ((Callback2)*(__int64*)((char*)ptr5 + 0x20))(cursor, (__int64)&value8, (__int64)&locals.fourth);
                         value10 = (__int64)&locals;
                         locals.first = 0;
-                        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(value9, value10);
+                        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth2, value10);
                         ptr6 = locals.first;
                         if (ptr6 != 0) {
                             value11 = *(unsigned char*)((char*)ptr6 + 0x1a) == 65 ? ptr6 : 0;
@@ -386,10 +387,10 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, __int64 obj)
                     } while (cursor != value6);
                     goto done;
                 }
-                value13 = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x20))(ptr3, (__int64)&value12, (__int64)&locals.fourth);
-                value14 = (__int64)&locals.second;
+                fourth3 = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x20))(ptr3, (__int64)&value12, (__int64)&locals.fourth);
+                second2 = (__int64)&locals.second;
                 locals.second = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(value13, value14);
+                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth3, second2);
                 ptr8 = locals.second;
                 if (ptr8 != 0) {
                     value15 = *(unsigned char*)((char*)ptr8 + 0x1a) == 65 ? ptr8 : 0;
@@ -720,7 +721,7 @@ typedef void (*StoredCallback4)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IAIWorldLocation();
 uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 
-void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t argument1)
+void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t self)
 
 {
 
@@ -728,49 +729,49 @@ void BGSProcedureKeepAnEyeOnExecState_RecycleChildren(int64_t argument1)
 
   uint64_t value2;
 
-  uint64_t value3;
+  uint64_t iAIWorldLocation;
 
-  int64_t *value4;
+  int64_t *iAIWorldLocation2;
 
-  value1 = *(int64_t **)(argument1 + 8);
+  value1 = *(int64_t * *)&((fields::BGSProcedureKeepAnEyeOnExecState *)self)->pObservationLoc;
 
   if (value1 != (int64_t *)0x0) {
 
     value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0xb8)))((uint64_t)(value1));
 
-    value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
 
-    if (value4 != (int64_t *)0x0) {
+    if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      (*reinterpret_cast<const StoredCallback2*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
 
     }
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x10);
+  value1 = *(int64_t * *)&((fields::BGSProcedureKeepAnEyeOnExecState *)self)->pEndPursuitLoc;
 
   if (value1 != (int64_t *)0x0) {
 
     value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0xb8)))((uint64_t)(value1));
 
-    value3 = BSTSingletonImplicit_QInstance_IAIWorldLocation();
+    iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
-    value4 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(value3),(uint64_t)(value2));
+    iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation((uint64_t)(iAIWorldLocation),(uint64_t)(value2));
 
-    if (value4 != (int64_t *)0x0) {
+    if (iAIWorldLocation2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback4*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      (*reinterpret_cast<const StoredCallback4*>((*iAIWorldLocation2 + 0x10)))((uint64_t)(iAIWorldLocation2), (uint64_t)(value1));
 
     }
 
   }
 
-  *(uint64_t *)(argument1 + 8) = 0;
+  *(uint64_t *)&((fields::BGSProcedureKeepAnEyeOnExecState *)self)->pObservationLoc = 0;
 
-  *(uint64_t *)(argument1 + 0x10) = 0;
+  *(uint64_t *)&((fields::BGSProcedureKeepAnEyeOnExecState *)self)->pEndPursuitLoc = 0;
 
   return;
 
@@ -1365,10 +1366,10 @@ extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* aOwner, int aI
 
 // Looks the element up and returns its container.
 // src: reasoned name
-void* BGSProcedureBase_GetParam_IPackageDataAIWorldLocationHandle(void* a1, void** a2, int a3)
+void* BGSProcedureBase_GetParam_IPackageDataAIWorldLocationHandle(void* self, void** arContext, int auiParamIndex)
 {
-    void* key = *(void**)((char*)*a2 + 0x10);
-    void* result = BGSProcedureBase_ParameterArray_GetParam_2((char*)a1 + 8, a3, key);
+    void* key = *(void**)((char*)*arContext + 0x10);
+    void* result = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, auiParamIndex, key);
     if (result != NULL)
         return (char*)result - 8;
     return NULL;

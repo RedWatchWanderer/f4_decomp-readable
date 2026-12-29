@@ -549,10 +549,10 @@ namespace ns_DeferredDeleter_EnableDeferredDeleter {
 extern char* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void DeferredDeleter_EnableDeferredDeleter(uint8_t arg0)
+void DeferredDeleter_EnableDeferredDeleter(uint8_t abFlagSet)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
-    *reinterpret_cast<uint8_t*>((value1 + 0x88)) = arg0;
+    *reinterpret_cast<uint8_t*>((value1 + 0x88)) = abFlagSet;
 }
 }   // namespace ns_DeferredDeleter_EnableDeferredDeleter
 
@@ -806,8 +806,8 @@ unsigned char TESObjectREFR_GetRefPersists();
 
 unsigned char ReferenceIsPersistent()
 {
-	unsigned char r0 = TESObjectREFR_GetRefPersists();
-	if ((unsigned char)r0)
+	unsigned char refPersists = TESObjectREFR_GetRefPersists();
+	if ((unsigned char)refPersists)
 	{
 	Type* v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	if (v0)
@@ -1175,9 +1175,9 @@ namespace ns_DDQueueCollection_ProcessEvent {
 void DDQueueCollection_DeleteAll();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DDQueueCollection_ProcessEvent(char* arg0, char* arg1)
+uint32_t DDQueueCollection_ProcessEvent(char* self, char* arEvent)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(arEvent);
     if (value1 == 3) {
         DDQueueCollection_DeleteAll();
     }
@@ -1288,18 +1288,18 @@ void QueueWithOverflow_TESBoundObject_64_Push(char*, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void IDDQueueCollection_AddToQueue_TESBoundObject(char* arg0, char* arg1, char* arg2)
+void IDDQueueCollection_AddToQueue_TESBoundObject(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
-        QueueWithOverflow_TESBoundObject_64_Push((arg2 + 0x80), arg1);
+        QueueWithOverflow_TESBoundObject_64_Push((aQueue + 0x80), aObject);
         etMemContextS = value3;
         return;
     }
-    CleanupQueue_CleanupNow_BaseObjectQueuePolicy(arg2, arg1);
+    CleanupQueue_CleanupNow_BaseObjectQueuePolicy(aQueue, aObject);
 }
 }   // namespace ns_IDDQueueCollection_AddToQueue_TESBoundObject
 
@@ -1310,18 +1310,18 @@ void QueueWithOverflow_MuzzleFlash_32_Push(char*, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void IDDQueueCollection_AddToQueue_MuzzleFlash(char* arg0, char* arg1, char* arg2)
+void IDDQueueCollection_AddToQueue_MuzzleFlash(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
-        QueueWithOverflow_MuzzleFlash_32_Push((arg2 + 0x80), arg1);
+        QueueWithOverflow_MuzzleFlash_32_Push((aQueue + 0x80), aObject);
         etMemContextS = value3;
         return;
     }
-    CleanupQueue_CleanupNow_MuzzleFlashQueuePolicy(arg2, arg1);
+    CleanupQueue_CleanupNow_MuzzleFlashQueuePolicy(aQueue, aObject);
 }
 }   // namespace ns_IDDQueueCollection_AddToQueue_MuzzleFlash
 
@@ -1332,18 +1332,18 @@ void QueueWithOverflow_MovieResource_4_Push(char*, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void IDDQueueCollection_AddToQueue_MovieResource(char* arg0, char* arg1, char* arg2)
+void IDDQueueCollection_AddToQueue_MovieResource(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x46;
-        QueueWithOverflow_MovieResource_4_Push((arg2 + 0x80), arg1);
+        QueueWithOverflow_MovieResource_4_Push((aQueue + 0x80), aObject);
         etMemContextS = value3;
         return;
     }
-    CleanupQueue_CleanupNow_MovieResourceQueuePolicy(arg2, arg1);
+    CleanupQueue_CleanupNow_MovieResourceQueuePolicy(aQueue, aObject);
 }
 }   // namespace ns_IDDQueueCollection_AddToQueue_MovieResource
 
@@ -1354,18 +1354,18 @@ void QueueWithOverflow_Push_BSPointerHandle_2048(char*, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void IDDQueueCollection_AddToQueue_BSPointerHandle(char* arg0, char* arg1, char* arg2)
+void IDDQueueCollection_AddToQueue_BSPointerHandle(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
-        QueueWithOverflow_Push_BSPointerHandle_2048((arg2 + 0xF00), arg1);
+        QueueWithOverflow_Push_BSPointerHandle_2048((aQueue + 0xF00), aObject);
         etMemContextS = value3;
         return;
     }
-    CleanupQueue_CleanupNow_ReferenceQueuePolicy(arg2, arg1);
+    CleanupQueue_CleanupNow_ReferenceQueuePolicy(aQueue, aObject);
 }
 }   // namespace ns_IDDQueueCollection_AddToQueue_BSPointerHandle
 
@@ -1376,18 +1376,18 @@ void QueueWithOverflow_Push_BipedAnim(char*, char*);
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void IDDQueueCollection_AddToQueue_BipedAnim(char* arg0, char* arg1, char* arg2)
+void IDDQueueCollection_AddToQueue_BipedAnim(char* self, char* aObject, char* aQueue)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[0](self);
     if (result2 != 0) {
         uint32_t value3 = etMemContextS;
         etMemContextS = 0x56;
-        QueueWithOverflow_Push_BipedAnim((arg2 + 0x80), arg1);
+        QueueWithOverflow_Push_BipedAnim((aQueue + 0x80), aObject);
         etMemContextS = value3;
         return;
     }
-    CleanupQueue_CleanupNow_BipedAnimQueuePolicy(arg2, arg1);
+    CleanupQueue_CleanupNow_BipedAnimQueuePolicy(aQueue, aObject);
 }
 }   // namespace ns_IDDQueueCollection_AddToQueue_BipedAnim
 
@@ -1434,11 +1434,11 @@ void DispatchValue(CheckedObject* pChecked, void* pValue, DispatchTarget* pTarge
 // @f4 0x140d25850
 namespace ns_IDDQueueCollection_DeleteAllFromQueue {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void IDDQueueCollection_DeleteAllFromQueue(char* arg0, char* arg1)
+void IDDQueueCollection_DeleteAllFromQueue(char* self, char* aQueue)
 {
     for (;;) {
-        char* value1 = *reinterpret_cast<char**>(arg1);
-        uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg1))[1](arg1);
+        char* value1 = *reinterpret_cast<char**>(aQueue);
+        uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(aQueue))[1](aQueue);
         if (result2 == 0) {
             break;
         }
@@ -4427,12 +4427,12 @@ namespace ns_DeferredDeleter_QueueStatusEvent_ctor {
 void BSFixedString_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* DeferredDeleter_QueueStatusEvent_ctor(char* arg0, void* arg1, uint32_t arg2, uint32_t arg3)
+char* DeferredDeleter_QueueStatusEvent_ctor(char* self, void* aName, uint32_t aMaxSize, uint32_t aCurSize)
 {
-    BSFixedString_ctor_2(arg0);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = arg2;
-    *reinterpret_cast<uint32_t*>((arg0 + 0xC)) = arg3;
-    return arg0;
+    BSFixedString_ctor_2(self);
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = aMaxSize;
+    *reinterpret_cast<uint32_t*>((self + 0xC)) = aCurSize;
+    return self;
 }
 }   // namespace ns_DeferredDeleter_QueueStatusEvent_ctor
 
@@ -5418,7 +5418,7 @@ __int64 BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_dtor(__i
 unsigned char QueueWithOverflow_NiPointer_NiAVObject_64_Pop(__int64, __int64);
 int IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
-__int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 a0)
+__int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
 {
     __int64 zero;
     union {
@@ -5433,11 +5433,11 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 a0)
     __int64 vt;
 
     zero = 0;
-    *(__int64*)a0 = (__int64)CleanupQueue_vftable_Actor3DQueuePolicy;
+    *(__int64*)self = (__int64)CleanupQueue_vftable_Actor3DQueuePolicy;
 
     do {
         item = (Ref*)zero;
-        popped = QueueWithOverflow_NiPointer_NiAVObject_64_Pop(a0 + 0x80, (__int64)&item);
+        popped = QueueWithOverflow_NiPointer_NiAVObject_64_Pop(self + 0x80, (__int64)&item);
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 8));
             if (refs == 0)
@@ -5447,11 +5447,11 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 a0)
 
     coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
     if (coll != 0)
-        IDDQueueCollection_UnregisterQueue(coll, a0);
+        IDDQueueCollection_UnregisterQueue(coll, self);
 
-    BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_dtor(a0 + 0xe88);
+    BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_dtor(self + 0xe88);
 
-    p = (Ref**)((char*)a0 + 0x280);
+    p = (Ref**)((char*)self + 0x280);
     i = 63;
     do {
         Ref* obj = *--p;
@@ -5464,7 +5464,7 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 a0)
 
     vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy = zero;
-    *(__int64*)a0 = vt;
+    *(__int64*)self = vt;
     return vt;
 }
 }   // namespace ns_CleanupQueue_dtor_Actor3DQueuePolicy
@@ -5566,7 +5566,7 @@ __int64 BSTObjectArena_dtor_BSCloneReserver(__int64);
 unsigned char QueueWithOverflow_NiPointer_BSCloneReserver_64_Pop(__int64, __int64);
 int IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
-__int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 a0)
+__int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
 {
     __int64 zero;
     union {
@@ -5581,11 +5581,11 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 a0)
     __int64 vt;
 
     zero = 0;
-    *(__int64*)a0 = (__int64)CleanupQueue_vftable_CloneReserverQueuePolicy;
+    *(__int64*)self = (__int64)CleanupQueue_vftable_CloneReserverQueuePolicy;
 
     do {
         item = (Ref*)zero;
-        popped = QueueWithOverflow_NiPointer_BSCloneReserver_64_Pop(a0 + 0x80, (__int64)&item);
+        popped = QueueWithOverflow_NiPointer_BSCloneReserver_64_Pop(self + 0x80, (__int64)&item);
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 8));
             if (refs == 0)
@@ -5595,11 +5595,11 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 a0)
 
     coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
     if (coll != 0)
-        IDDQueueCollection_UnregisterQueue(coll, a0);
+        IDDQueueCollection_UnregisterQueue(coll, self);
 
-    BSTObjectArena_dtor_BSCloneReserver(a0 + 0xe88);
+    BSTObjectArena_dtor_BSCloneReserver(self + 0xe88);
 
-    p = (Ref**)((char*)a0 + 0x280);
+    p = (Ref**)((char*)self + 0x280);
     i = 63;
     do {
         Ref* obj = *--p;
@@ -5612,7 +5612,7 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 a0)
 
     vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy = zero;
-    *(__int64*)a0 = vt;
+    *(__int64*)self = vt;
     return vt;
 }
 }   // namespace ns_CleanupQueue_dtor_CloneReserverQueuePolicy
@@ -5632,7 +5632,7 @@ __int64 BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(__i
 unsigned char QueueWithOverflow_NiPointer_QueuedFile_64_Pop(__int64, __int64);
 int IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
-__int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 a0)
+__int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 {
     __int64 zero;
     union {
@@ -5645,13 +5645,13 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 a0)
 
 
     zero = 0;
-    *(__int64*)(((char*)a0)) = (__int64)CleanupQueue_vftable_QueuedFileQueuePolicy;
+    *(__int64*)(((char*)self)) = (__int64)CleanupQueue_vftable_QueuedFileQueuePolicy;
 
     unsigned char popped;
 
     do {
         item = (RefCounted*)zero;
-        popped = QueueWithOverflow_NiPointer_QueuedFile_64_Pop(a0 + 0x80, (__int64)&item);
+        popped = QueueWithOverflow_NiPointer_QueuedFile_64_Pop(self + 0x80, (__int64)&item);
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 0x30));
             if (refs == 0)
@@ -5662,11 +5662,11 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 a0)
 
     coll = *(__int64*)BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
     if (coll != 0)
-        IDDQueueCollection_UnregisterQueue(coll, a0);
+        IDDQueueCollection_UnregisterQueue(coll, self);
 
-    BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(a0 + 0xe88);
+    BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(self + 0xe88);
 
-    p = (RefCounted**)((char*)a0 + 0x280);
+    p = (RefCounted**)((char*)self + 0x280);
     i = 63;
     do {
         RefCounted* obj = *--p;
@@ -5680,7 +5680,7 @@ __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 a0)
 
     vt = (__int64)IGCQueue_vftable;
     *(__int64*)BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy = zero;
-    *(__int64*)((char*)a0) = vt;
+    *(__int64*)((char*)self) = vt;
     return vt;
 }
 }   // namespace ns_CleanupQueue_dtor_QueuedFileQueuePolicy
@@ -7318,14 +7318,14 @@ namespace ns_BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Add {
 char* BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Add(char* arg0, char* arg1)
+uint32_t BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_TESBoundObject_BSTObjectArenaHeapAlloc_256_Reserve();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
     }
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value4 = value3 - 1;
     return value4;
 }
@@ -7336,14 +7336,14 @@ namespace ns_BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Add {
 char* BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Add(char* arg0, char* arg1)
+uint32_t BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
     }
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value4 = value3 - 1;
     return value4;
 }
@@ -7379,14 +7379,14 @@ namespace ns_BSTObjectArena_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHa
 char* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(char* arg0, char* arg1)
+uint32_t BSTObjectArena_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc();
     if (result1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>(arg1);
+        uint32_t value2 = *reinterpret_cast<uint32_t*>(arElem);
         *reinterpret_cast<uint32_t*>(result1) = value2;
     }
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value4 = value3 - 1;
     return value4;
 }
@@ -7397,18 +7397,18 @@ namespace ns_BSTObjectArena_Add_BSAnimationGraphManager {
 char* BSTObjectArena_Reserve_BSAnimationGraphManager();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_BSAnimationGraphManager(char* arg0, char* arg1)
+uint32_t BSTObjectArena_Add_BSAnimationGraphManager(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BSAnimationGraphManager();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arg1);
+        char* value3 = *reinterpret_cast<char**>(arElem);
         if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
         }
     }
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value7 = value6 - 1;
     return value7;
 }
@@ -7419,18 +7419,18 @@ namespace ns_BSTObjectArena_Add_BipedAnim {
 char* BSTObjectArena_Reserve_BipedAnim();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_BipedAnim(char* arg0, char* arg1)
+uint32_t BSTObjectArena_Add_BipedAnim(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BipedAnim();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arg1);
+        char* value3 = *reinterpret_cast<char**>(arElem);
         if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>(value3));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
         }
     }
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value7 = value6 - 1;
     return value7;
 }
@@ -7441,19 +7441,19 @@ namespace ns_BSTObjectArena_NiPointer_BSCloneReserver_BSTObjectArenaHeapAlloc_25
 char* BSTObjectArena_Reserve_BSCloneReserver();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_NiPointer_BSCloneReserver_BSTObjectArenaHeapAlloc_256_Add(char* arg0, char* arg1)
+uint32_t BSTObjectArena_NiPointer_BSCloneReserver_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BSCloneReserver();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arg1);
+        char* value3 = *reinterpret_cast<char**>(arElem);
         if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
         }
         *reinterpret_cast<char**>(result1) = value3;
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value6 = value5 - 1;
     return value6;
 }
@@ -7464,19 +7464,19 @@ namespace ns_BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_A
 char* BSTObjectArena_Reserve_BSTempEffect();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_Add(char* arg0, char* arg1)
+uint32_t BSTObjectArena_NiPointer_BSTempEffect_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_Reserve_BSTempEffect();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arg1);
+        char* value3 = *reinterpret_cast<char**>(arElem);
         if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
         }
         *reinterpret_cast<char**>(result1) = value3;
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value6 = value5 - 1;
     return value6;
 }
@@ -7487,19 +7487,19 @@ namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add
 char* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add(char* arg0, char* arg1)
+uint32_t BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_Reserve();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arg1);
+        char* value3 = *reinterpret_cast<char**>(arElem);
         if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
         }
         *reinterpret_cast<char**>(result1) = value3;
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value6 = value5 - 1;
     return value6;
 }
@@ -7510,19 +7510,19 @@ namespace ns_BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add
 char* BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add(char* arg0, char* arg1)
+uint32_t BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Add(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_Reserve();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arg1);
+        char* value3 = *reinterpret_cast<char**>(arElem);
         if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x30)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x30)));
         }
         *reinterpret_cast<char**>(result1) = value3;
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value6 = value5 - 1;
     return value6;
 }
@@ -9045,17 +9045,17 @@ uint64_t BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim(uint64_t);
 void BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(uint64_t, uint64_t);
 void BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim(uint64_t, uint64_t);
 
-uint8_t BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BipedAnim(int64_t argument1,uint64_t argument2)
+uint8_t BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BipedAnim(int64_t self,uint64_t apObj)
 
 {
-  int64_t value1;
+  int64_t bipedAnim;
 
-  value1 = BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim((uint64_t)(argument1 + 0x800));
-  if (value1 == 0) {
+  bipedAnim = BSTLocklessQueue_PtrMultiProdCons_Next_BipedAnim((uint64_t)(self + 0x800));
+  if (bipedAnim == 0) {
     return 0;
   }
-  BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList((uint64_t)(value1),(uint64_t)(argument2));
-  BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim((uint64_t)(argument1 + 0x200),(uint64_t)(value1));
+  BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList((uint64_t)(bipedAnim),(uint64_t)(apObj));
+  BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim((uint64_t)(self + 0x200),(uint64_t)(bipedAnim));
   return 1;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BipedAnim
@@ -9561,12 +9561,12 @@ void TESDataHandler_ReleaseForm(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool FormPointerCleanupPolicy_BaseObjectQueuePolicy_CleanupItem(char* arg0, char* arg1)
+bool FormPointerCleanupPolicy_BaseObjectQueuePolicy_CleanupItem(char* self, char* arObj)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value2 = *reinterpret_cast<char**>(arObj);
     TESDataHandler_ReleaseForm(value1, value2);
-    char* value4 = *reinterpret_cast<char**>(arg1);
+    char* value4 = *reinterpret_cast<char**>(arObj);
     if (value4 != 0) {
         char* value5 = *reinterpret_cast<char**>(value4);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[0](value4, 1);
@@ -9610,9 +9610,9 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void MuzzleFlash_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool PointerCleanupPolicy_MuzzleFlashQueuePolicy_CleanupItem(char* arg0, char* arg1)
+bool PointerCleanupPolicy_MuzzleFlashQueuePolicy_CleanupItem(char* self, char* arObj)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(arObj);
     if (value1 != 0) {
         MuzzleFlash_dtor(value1);
         int value3 = MemoryManager_Instance_uiinitFence;

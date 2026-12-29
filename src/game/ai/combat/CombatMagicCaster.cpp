@@ -1206,16 +1206,16 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t CombatMagicCaster_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject();
-    const uint64_t callResult241 = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(arg2);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t callResult241 = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value291 == callResult241)) {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = callResult241;
+        *reinterpret_cast<uint64_t*>(self + 0x10) = callResult241;
         if (!(value291 == 0)) {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (!(atomicValue561 != 0)) {
@@ -1224,9 +1224,9 @@ uint64_t CombatMagicCaster_LoadGame(uint64_t arg1, uint64_t arg2)
             }
         }
     }
-    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult751 = reinterpret_cast<DispatchInterface_4b*>(value681)->Invoke();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult751;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = callResult751;
     return callResult751;
 }
 }   // namespace ns_CombatMagicCaster_LoadGame
@@ -3125,11 +3125,11 @@ void CombatBlackboard_Set_AITimer(unsigned __int64, void*, void*);
 void CombatMagicCasterSummon_NotifyStopCast(void*, Arg1* apArg1)
 {
 	Local10 kLocal10;
-	unsigned __int64 v0 = apArg1->u58;
+	unsigned __int64 u582 = apArg1->u58;
 	float v1 = AITimer_fTimer;
 	kLocal10.f0 = v1;
 	kLocal10.f4 = 30.0f;
-	CombatBlackboard_Set_AITimer(v0, MagicSummonRestrictionTimerKey, &kLocal10);
+	CombatBlackboard_Set_AITimer(u582, MagicSummonRestrictionTimerKey, &kLocal10);
 }
 }   // namespace ns_CombatMagicCasterSummon_NotifyStopCast
 
@@ -5289,9 +5289,9 @@ struct Arg1
 
 Arg1* CombatMagicCasterReanimate_GetMagicTarget(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->u28;
+	unsigned int u282 = apThis->u28;
 	apArg1->u0 = 0;
-	apArg1->u8 = v0;
+	apArg1->u8 = u282;
 	return apArg1;
 }
 }   // namespace ns_CombatMagicCasterReanimate_GetMagicTarget

@@ -650,11 +650,11 @@ uint64_t IExplosionFactory_dtor(uint64_t);
 
 extern unsigned char ConcreteExplosionFactory_ChainExplosion_1_vftable[];
 
-uint64_t ConcreteExplosionFactory_ChainExplosion_1_dtor(uint64_t arg1)
+uint64_t ConcreteExplosionFactory_ChainExplosion_1_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteExplosionFactory_ChainExplosion_1_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteExplosionFactory_ChainExplosion_1_vftable);
     IExplosionFactory_UnregisterFactory(1);
-    return IExplosionFactory_dtor(arg1);
+    return IExplosionFactory_dtor(self);
 }
 }   // namespace ns_ConcreteExplosionFactory_ChainExplosion_1_dtor
 

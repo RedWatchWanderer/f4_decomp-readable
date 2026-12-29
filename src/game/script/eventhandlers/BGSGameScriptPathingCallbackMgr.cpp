@@ -158,7 +158,7 @@ struct LocalInterface
 };
 
 // Assigns the global's counted object into self, then asks arg2 for a value.
-bool GameScript_Internal_LatentPathingCallback_Load(LocalHolder* self, LocalInterface* arg2)
+bool GameScript_Internal_LatentPathingCallback_Load(LocalHolder* self, LocalInterface* akStorage)
 {
     RefObject* old = self->ptr;
     RefObject* np = BSTSingletonSDMBase_pinstanceS_GameVM->fieldB0;
@@ -173,7 +173,7 @@ bool GameScript_Internal_LatentPathingCallback_Load(LocalHolder* self, LocalInte
     }
 
     int out;
-    int r = arg2->v04(4, &out);
+    int r = akStorage->v04(4, &out);
     if (r == 0)
         self->value = out;
     return r == 0;
@@ -190,15 +190,15 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 extern char* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_PathingCallbackMgr_dtor(char* arg0)
+void GameScript_PathingCallbackMgr_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = GameScript_PathingCallbackMgr_vftable;
+    *reinterpret_cast<char**>(self) = GameScript_PathingCallbackMgr_vftable;
     char* value1 = BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
     if (value1 != 0) {
-        BSTEventSource_BSPathEvent_UnregisterSink((value1 + 0x10), arg0);
+        BSTEventSource_BSPathEvent_UnregisterSink((value1 + 0x10), self);
     }
-    BSTScatterTableBase_dtor_LatentPathingCallback((arg0 + 0x20));
-    *reinterpret_cast<char**>(arg0) = BSTEventSink_BSPathEvent_vftable;
+    BSTScatterTableBase_dtor_LatentPathingCallback((self + 0x20));
+    *reinterpret_cast<char**>(self) = BSTEventSink_BSPathEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr = 0;
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_dtor

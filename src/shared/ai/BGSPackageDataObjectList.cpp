@@ -411,10 +411,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-bool ObjectListItem_IsValidTarget(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+bool ObjectListItem_IsValidTarget(uint64_t self, uint64_t arTargContext, uint64_t apRef)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg3 + 0xe0);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(arg1)->Invoke();
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apRef + 0xe0);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->Invoke();
     return value2 == callResult1;
 }
 }   // namespace ns_ObjectListItem_IsValidTarget
@@ -2041,9 +2041,9 @@ void FindFirstGreaterEqualSorted_ObjectListItem_ArrayQuickSortFunctor(void* apA,
 namespace ns_IsInArray_ObjectListItem {
 int Find_ObjectListItem(void* self, void* arg0, int arg1, void* arg2);
 
-bool IsInArray_ObjectListItem(void* self, void* arg0, void* arg2)
+bool IsInArray_ObjectListItem(void* self, void* arValue, void* arFunctor)
 {
-    return Find_ObjectListItem(self, arg0, 0, arg2) != -1;
+    return Find_ObjectListItem(self, arValue, 0, arFunctor) != -1;
 }
 }   // namespace ns_IsInArray_ObjectListItem
 
@@ -2052,12 +2052,12 @@ namespace ns_SortedInsert_ObjectListItem {
 extern "C" int32_t FindFirstGreaterEqualSorted_ObjectListItem_bool(void* self, void* param_rdx, void* param_r8, void** out);
 extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(void* self, uint32_t index, void* value);
 
-extern "C" int32_t SortedInsert_ObjectListItem(void* self, void* param_rdx, void* param_r8)
+extern "C" int32_t SortedInsert_ObjectListItem(void* self, void* arValue, void* arFunctor)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_ObjectListItem_bool(self, param_rdx, param_r8, &local);
+    int32_t index = FindFirstGreaterEqualSorted_ObjectListItem_bool(self, arValue, arFunctor, &local);
     if (index != -1) {
-        BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(self, (uint32_t)index, param_rdx);
+        BSTArray_ObjectListItem_BSTArrayHeapAllocator_Insert(self, (uint32_t)index, arValue);
     }
     return index;
 }
@@ -2193,27 +2193,27 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)*argument1;
+  value1 = (uint64_t *)*self;
   if (value1 != (uint64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(0));
         value1 = value1 + 6;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor
@@ -2230,17 +2230,17 @@ extern unsigned char BGSNamedPackageData_IAITarget_vftable_IPackageData[];
 extern unsigned char IPackageData_vftable[];
 extern unsigned char IAIWorldLocationHandle_vftable[];
 
-uint64_t BGSPackageDataObjectList_dtor(uint64_t arg1)
+uint64_t BGSPackageDataObjectList_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x20) - 0x20) = reinterpret_cast<uintptr_t>(BGSPackageDataObjectList_vftable_IAIWorldLocationHandle);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x20) - 0x18) = reinterpret_cast<uintptr_t>(BGSPackageDataObjectList_vftable_IPackageData);
-    BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor((arg1 + 0x20));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x10) & 0xfffffffffffffffcULL);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IAITarget_vftable_IPackageData);
-    BSFixedString_dtor(arg1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(IPackageData_vftable);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
+    *reinterpret_cast<uint64_t*>((self + 0x20) - 0x20) = reinterpret_cast<uintptr_t>(BGSPackageDataObjectList_vftable_IAIWorldLocationHandle);
+    *reinterpret_cast<uint64_t*>((self + 0x20) - 0x18) = reinterpret_cast<uintptr_t>(BGSPackageDataObjectList_vftable_IPackageData);
+    BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor((self + 0x20));
+    *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) & 0xfffffffffffffffcULL);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IAITarget_vftable_IPackageData);
+    BSFixedString_dtor(self + 0x10);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(IPackageData_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
     return reinterpret_cast<uintptr_t>(IAIWorldLocationHandle_vftable);
 }
 }   // namespace ns_BGSPackageDataObjectList_dtor

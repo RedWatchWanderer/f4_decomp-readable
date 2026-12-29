@@ -590,18 +590,18 @@ public:
 };
 
 // Hands the entry to the first or the second collector by its flag, creating the collector on first use.
-void Unknown::BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL(Unknown_Arg* arg, void* data, uint32_t arg3, uint32_t arg4)
+void Unknown::BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL(Unknown_Arg* arg, void* data, uint32_t apForm, uint32_t aiFormID)
 {
     if (arg->flags & 1) {
         if (!unk30) {
             unk30 = new Unknown_First;
         }
-        BGSConstructCellBlocksMap_AddCellForm(unk30, arg, data, arg3, arg4);
+        BGSConstructCellBlocksMap_AddCellForm(unk30, arg, data, apForm, aiFormID);
     } else {
         if (!unk38) {
             unk38 = new Unknown_Second;
         }
-        BGSConstructWorldSpacesMap_AddCellForm_TESObjectCELL(unk38, arg, data, arg3, arg4);
+        BGSConstructWorldSpacesMap_AddCellForm_TESObjectCELL(unk38, arg, data, apForm, aiFormID);
     }
     ++unk40;
 }
@@ -1447,9 +1447,9 @@ bool FindFormID_Ref::FindFormID(uint32_t id) const
 namespace ns_CallInitItem {
 uint64_t TESForm_InitItem(uint64_t);
 
-uint32_t CallInitItem(uint64_t arg1)
+uint32_t CallInitItem(uint64_t arFormData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arFormData);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
     if ((static_cast<uint8_t>((value2 >> 3)) & 1) != 0) {
         return 1;
@@ -4063,22 +4063,22 @@ uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-uint64_t BGSOffsetDataArray_ctor(uint64_t arg1)
+uint64_t BGSOffsetDataArray_ctor(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x18) - 0x8) = 0;
-    BSTArrayBase_ctor((arg1 + 0x18));
+    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
+    BSTArrayBase_ctor((self + 0x18));
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0;
-    localState1.value2 = arg1;
-    BSTArrayBase_InitialReserve(arg1 + 0x18, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x20), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
+    localState1.value2 = self;
+    BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x20), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10));
+    return self;
 }
 }   // namespace ns_BGSOffsetDataArray_ctor
 
@@ -4503,9 +4503,9 @@ uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BGSConstructedForms_dtor(uint64_t arg1)
+void BGSConstructedForms_dtor(uint64_t self)
 {
-    uint64_t loopValue1 = arg1 + 0x48;
+    uint64_t loopValue1 = self + 0x48;
     uint32_t loopValue2 = 2;
     for (;;) {
         loopValue1 = (loopValue1 - 0x18);
@@ -4637,16 +4637,16 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 }
 
-int BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap(void* a1, void* a2, unsigned char* a3)
+int BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap(void* self, void* a2, unsigned char* apItem)
 {
-    if (!a3)
+    if (!apItem)
         return 1;
     unsigned char scratch;
-    BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(a3 + 8, &scratch, true);
-    BSTScatterTableBase_dtor_BGSConstructFormsMap(a3 + 8);
+    BSTScatterTableBase_KillTable_BGSConstructFormsMap_BSContainer(apItem + 8, &scratch, true);
+    BSTScatterTableBase_dtor_BGSConstructFormsMap(apItem + 8);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, a3, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     return 1;
 }
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_BGSConstructCellsMap
@@ -4717,8 +4717,8 @@ void BGSConstructFormsInFileMap_ConstructForms(unsigned __int64, unsigned __int6
 
 unsigned int ConstructFormsFunctor_operator_call(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 r0 = TESFile_GetThreadSafeFile(auiArg1, 0x4000);
-	BGSConstructFormsInFileMap_ConstructForms(auiArg2, r0, apThis->u0);
+	unsigned __int64 threadSafeFile = TESFile_GetThreadSafeFile(auiArg1, 0x4000);
+	BGSConstructFormsInFileMap_ConstructForms(auiArg2, threadSafeFile, apThis->u0);
 	return 1;
 }
 }   // namespace ns_ConstructFormsFunctor_operator_call

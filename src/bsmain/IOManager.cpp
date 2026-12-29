@@ -23,6 +23,8 @@
 #include "shared/BSTAtomicValue.h"
 #include "NiPointer.h"
 #include "shared/CriticalSection.h"
+#include "fields/IOManager.h"
+#include "stddef.h"
 
 // @f4 0x141ca21b0
 namespace ns_BSTaskThread_ctor {
@@ -662,24 +664,24 @@ void IOManager_dtor(uint8_t *self)
     if (uiIOManagerShutdown == 0) {
         ((IOManager *)(self))->Shutdown();
     }
-    v1 = *(uint64_t **)(self + 0x13c0);
+    v1 = *(uint64_t * *)&((fields::IOManager *)self)->pThread;
     if (v1 != (uint64_t *)0x0) {
         (*(void (**)(uint64_t *, uint64_t))*v1)(v1,1);
     }
-    w_v2.v = *(uint8_t **)(self + 0x13c8);
+    w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->pBucketCounts;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
     ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v2.v), false);
     DeleteCriticalSection((uint8_t *)(self + 0x1398));
-    if (*(int64_t *)(self + 0x1380) != 0) {
+    if (*(int64_t *)&((fields::IOManager *)self)->ResourceDBA_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate((uint8_t *)(self + 0x1380));
-        *(uint32_t *)(self + 0x1390) = 0;
+        ((fields::IOManager *)self)->ResourceDBA_iSize = 0;
     }
     BSTArrayBase_dtor((uint8_t *)(self + 0x1390));
     BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x1380));
     ((IOManager::ProcessQueue *)((uint8_t *)(self + 0x100)))->RemoveAll();
-    w_v2.v = *(uint8_t **)(self + 0x1338);
+    w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->PostProcessQueue_pMemoryRoot;
     if (w_v2.v != (uint8_t *)0x0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -1997,12 +1999,8 @@ enum BSTaskManagerWaitAction : int;
 
 
 // src: PC_PDB_2019 0x141ca4660
-#ifdef __clang__
 struct IOManagerVptr { virtual ~IOManagerVptr(); };
 class IOManager : public IOManagerVptr, public BSTEventSource<BSTaskManagerWaitAction>,
-#else
-class IOManager : public BSTEventSource<BSTaskManagerWaitAction>,
-#endif
                   public BSTEventSource<BSTaskManagerTaskCycleComleteEvent>
 {
 public:
@@ -2043,10 +2041,8 @@ private:
 // src: PC_PDB_2019 0x141ca4660
 bool IOManager::OnProcessResources(unsigned __int64 aiKey)
 {
-#ifdef __clang__
     // Keep the queue's 128-byte alignment from padding the vptr itself.
     static_assert(offsetof(IOManager, ResourceDBA) == 0x1380, "resource database offset");
-#endif
     const uint8_t keyPriority = static_cast<uint8_t>(aiKey >> 56);
     const unsigned int priority = keyPriority < 7 ? keyPriority : 7;
 
@@ -3387,9 +3383,9 @@ struct Elem1_0
 
 unsigned int BSTArray_Add_IOManager(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned int auiArg3)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

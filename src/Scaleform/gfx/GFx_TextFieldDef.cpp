@@ -11,9 +11,9 @@
 namespace ns_Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint {
 extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(int64_t arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint
@@ -22,9 +22,9 @@ void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPol
 namespace ns_Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int {
 extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int(int64_t arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_int
@@ -1249,13 +1249,13 @@ void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx
 
 // @f4 0x1422f78a0
 namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2 {
-void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2(uint32_t *argument1,uint32_t *argument2)
+void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx_TextFieldDef_2(uint32_t *p,uint32_t *source)
 {
-  if (argument1 != (uint32_t *)0x0) {
-    *argument1 = *argument2;
-    argument1[1] = argument2[1];
-    argument1[2] = argument2[2];
-    argument1[3] = argument2[3];
+  if (p != (uint32_t *)0x0) {
+    *p = *source;
+    p[1] = source[1];
+    p[2] = source[2];
+    p[3] = source[3];
   }
   return;
 }
@@ -1263,13 +1263,13 @@ void Scaleform_ConstructorMov_Scaleform_GFx_TextKeyMap_KeyMapEntry_Construct_GFx
 
 // @f4 0x1422f78c0
 namespace ns_Scaleform_ConstructorMov_ConstructArray_TextKeyMap {
-void Scaleform_ConstructorMov_ConstructArray_TextKeyMap(int64_t argument1,int64_t argument2)
+void Scaleform_ConstructorMov_ConstructArray_TextKeyMap(int64_t p,int64_t count)
 {
-  for (; argument2 != 0; argument2 = argument2 + -1) {
-    if (argument1 != 0) {
-      *(uint32_t *)(argument1 + 4) = 0xffffffff;
+  for (; count != 0; count = count + -1) {
+    if (p != 0) {
+      *(uint32_t *)(p + 4) = 0xffffffff;
     }
-    argument1 = argument1 + 0x10;
+    p = p + 0x10;
   }
   return;
 }
@@ -1969,16 +1969,16 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t str_empty_69[];
 extern void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t);
 
-void Scaleform_GFx_Clipboard_SetPlainText(int64_t *argument1)
+void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
 {
   uint8_t *value1;
 
-  Scaleform_WStringBuffer_SetString_wchar_t((uint64_t)(argument1 + 3));
+  Scaleform_WStringBuffer_SetString_wchar_t((uint64_t)(self + 3));
   value1 = (uint8_t *)str_empty_69;
-  if ((uint8_t *)argument1[3] != (uint8_t *)0x0) {
-    value1 = (uint8_t *)argument1[3];
+  if ((uint8_t *)self[3] != (uint8_t *)0x0) {
+    value1 = (uint8_t *)self[3];
   }
-                     ((Callback3V)(*(uint64_t *)(*argument1 + 0x38)))((uint64_t)(argument1), (uint64_t)(value1), (uint64_t)(argument1[4]));
+                     ((Callback3V)(*(uint64_t *)(*self + 0x38)))((uint64_t)(self), (uint64_t)(value1), (uint64_t)(self[4]));
   return;
 }
 }   // namespace ns_Scaleform_GFx_Clipboard_SetPlainText

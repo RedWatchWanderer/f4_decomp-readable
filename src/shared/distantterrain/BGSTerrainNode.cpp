@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "shared/OwnerStandIn.h"
 #include "NiAVObject.h"
+#include "fields/BGSTerrainNode.h"
 
 // @f4 0x1407c5010
 namespace ns_BGSTerrainNode_dtor {
@@ -247,15 +248,15 @@ namespace ns_BGSTerrainNode_StartFadeRecurse {
 void BGSTerrainNode_StartFade(uint8_t*, int32_t);
 void BGSTerrainNode_StartFadeRecurse(uint8_t*, int32_t);
 
-void BGSTerrainNode_StartFadeRecurse(uint8_t* self, int32_t a1)
+void BGSTerrainNode_StartFadeRecurse(uint8_t* self, int32_t aeFadeState)
 {
     uint32_t v0;
-    BGSTerrainNode_StartFade(self, a1);
+    BGSTerrainNode_StartFade(self, aeFadeState);
     v0 = 0;
     do {
-        if ((*(int64_t*)(self + 0x30) != (int64_t)0)) {
-            if ((((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t*)(self + 0x30)) != (int64_t)0)) {
-                BGSTerrainNode_StartFadeRecurse((uint8_t*)((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t*)(self + 0x30)), a1);
+        if ((*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0)) {
+            if ((((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
+                BGSTerrainNode_StartFadeRecurse((uint8_t*)((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeFadeState);
             }
         }
         v0 = (v0 + 1);
@@ -398,25 +399,25 @@ namespace ns_BGSTerrainNode_UnloadDataRecurse {
 void BGSTerrainNode_UnloadData(uint8_t*, int32_t);
 void BGSTerrainNode_UnloadDataRecurse(uint8_t*, int32_t);
 
-void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t a1)
+void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
 {
     uint32_t v0;
     if (((uint8_t)(*(uint8_t*)(self + 0x40) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        BGSTerrainNode_UnloadData(self, a1);
+        BGSTerrainNode_UnloadData(self, aeDataToUnload);
     }
-    if (((uint8_t)((uint8_t)a1 & (uint8_t)0x2) != (uint8_t)0x0)) {
-        *(uint32_t*)(self + 0x40) = (*(uint32_t*)(self + 0x40) & 0xfffffe3fu);
-        *(uint32_t*)(self + 0x40) = (*(uint32_t*)(self + 0x40) | 0x20);
+    if (((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x2) != (uint8_t)0x0)) {
+        ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState & 0xfffffe3fu);
+        ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState | 0x20);
     }
-    if (((uint8_t)((uint8_t)a1 & (uint8_t)0x4) != (uint8_t)0x0)) {
-        *(uint32_t*)(self + 0x40) = (*(uint32_t*)(self + 0x40) & 0xfffff3ffu);
-        *(uint32_t*)(self + 0x40) = (*(uint32_t*)(self + 0x40) | 0x200);
+    if (((uint8_t)((uint8_t)aeDataToUnload & (uint8_t)0x4) != (uint8_t)0x0)) {
+        ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState & 0xfffff3ffu);
+        ((fields::BGSTerrainNode *)self)->uiNodeState = (((fields::BGSTerrainNode *)self)->uiNodeState | 0x200);
     }
     v0 = 0;
     do {
-        if ((*(int64_t*)(self + 0x30) != (int64_t)0)) {
-            if ((((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t*)(self + 0x30)) != (int64_t)0)) {
-                BGSTerrainNode_UnloadDataRecurse((uint8_t*)((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t*)(self + 0x30)), a1);
+        if ((*(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren != (int64_t)0)) {
+            if ((((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren) != (int64_t)0)) {
+                BGSTerrainNode_UnloadDataRecurse((uint8_t*)((((int64_t)v0 + ((int64_t)v0 * (int64_t)4)) << (uint8_t)0x4) + *(int64_t *)&((fields::BGSTerrainNode *)self)->pChildren), aeDataToUnload);
             }
         }
         v0 = (v0 + 1);

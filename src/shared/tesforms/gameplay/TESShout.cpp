@@ -863,9 +863,9 @@ void TESShout::SetEquipSlot()
 namespace ns_TESShout_Preload {
 uint64_t MagicItem_Preload(uint64_t);
 
-void TESShout_Preload(uint64_t arg1)
+void TESShout_Preload(uint64_t self)
 {
-    uint64_t loopValue1 = arg1 + 0x70;
+    uint64_t loopValue1 = self + 0x70;
     uint64_t loopValue2 = static_cast<uint64_t>(3);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);
@@ -885,9 +885,9 @@ void TESShout_Preload(uint64_t arg1)
 namespace ns_TESShout_Unload {
 uint64_t MagicItem_Unload(uint64_t, uint8_t);
 
-void TESShout_Unload(uint64_t arg1)
+void TESShout_Unload(uint64_t self)
 {
-    uint64_t loopValue1 = arg1 + 0x70;
+    uint64_t loopValue1 = self + 0x70;
     uint64_t loopValue2 = static_cast<uint64_t>(3);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);

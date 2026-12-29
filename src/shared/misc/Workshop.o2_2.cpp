@@ -176,19 +176,19 @@ extern "C" void BSTBTreePolicy_MoveLeft_TESObjectREFR(void* base, uint32_t dstIn
 
 // @f4 0x140245370
 namespace ns_BSTBTreePolicy_MoveRight_TESObjectREFR {
-void BSTBTreePolicy_MoveRight_TESObjectREFR(int64_t argument1,uint32_t argument2,uint32_t argument3,uint32_t argument4)
+void BSTBTreePolicy_MoveRight_TESObjectREFR(int64_t apNode,uint32_t auiStart,uint32_t auiDest,uint32_t auiCount)
 
 {
 
   int64_t value1;
 
-  if ((argument3 != argument2) && (argument4 != 0)) {
+  if ((auiDest != auiStart) && (auiCount != 0)) {
 
-    value1 = (uint64_t)argument4 << 3;
+    value1 = (uint64_t)auiCount << 3;
 
-    memmove_s((void*)(argument1 + (uint64_t)argument3 * 8), (size_t)(value1), (const void*)(argument1 + (uint64_t)argument2 * 8), (size_t)(value1));
+    memmove_s((void*)(apNode + (uint64_t)auiDest * 8), (size_t)(value1), (const void*)(apNode + (uint64_t)auiStart * 8), (size_t)(value1));
 
-    memmove_s((void*)(argument1 + ((uint64_t)argument3 + 7) * 8), (size_t)(value1), (const void*)(argument1 + ((uint64_t)argument2 + 7) * 8), (size_t)(value1));
+    memmove_s((void*)(apNode + ((uint64_t)auiDest + 7) * 8), (size_t)(value1), (const void*)(apNode + ((uint64_t)auiStart + 7) * 8), (size_t)(value1));
 
   }
 
@@ -2147,9 +2147,9 @@ extern "C" {
     void Workshop_HandleTurretLifeStateChange(void* param);
 }
 
-int32_t Workshop_WorkshopReferenceEventSink_ProcessEvent_Bleedout(void* param_rcx, void** param_rdx)
+int32_t Workshop_WorkshopReferenceEventSink_ProcessEvent_Bleedout(void* self, void** arEvt)
 {
-    void* ptr = *param_rdx;
+    void* ptr = *arEvt;
 
     if (ptr != nullptr)
     {
@@ -2239,9 +2239,9 @@ uint64_t VatsEffectControl_Disable(uint8_t);
 extern uint64_t Workshop_WorkshopItemKeyword_pForm;
 extern uint8_t Workshop_bEnabled;
 
-uint32_t Workshop_WorkshopReferenceEventSink_ProcessEvent_TESHarvestEvent(uint64_t arg1, uint64_t arg2)
+uint32_t Workshop_WorkshopReferenceEventSink_ProcessEvent_TESHarvestEvent(uint64_t self, uint64_t arEvt)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arEvt + 0x8);
     if (value1 == 0) {
         return 0;
     }

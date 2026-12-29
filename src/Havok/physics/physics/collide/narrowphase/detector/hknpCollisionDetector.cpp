@@ -480,14 +480,14 @@ void hknpShapeKeyArrayCacheCdDetector::destructCollisionCache(
 
 // @f4 0x14176c010
 namespace ns_hknpCollisionCacheUtils_getLeafShapeKeys {
-void hknpCollisionCacheUtils_getLeafShapeKeys(uint32_t *argument1,uint32_t *argument2,uint32_t *argument3)
+void hknpCollisionCacheUtils_getLeafShapeKeys(uint32_t *cache,uint32_t *shapeKeyA,uint32_t *shapeKeyB)
 {
-  if (*(char *)(argument1 + 2) == '\x01') {
-    *argument3 = *argument1;
+  if (*(char *)(cache + 2) == '\x01') {
+    *shapeKeyB = *cache;
     return;
   }
-  if (*(char *)(argument1 + 2) == '\x02') {
-    *argument2 = *argument1;
+  if (*(char *)(cache + 2) == '\x02') {
+    *shapeKeyA = *cache;
   }
   return;
 }

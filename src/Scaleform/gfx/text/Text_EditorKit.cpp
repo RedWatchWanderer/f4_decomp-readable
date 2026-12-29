@@ -136,13 +136,13 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(uint64_t arg1)
+void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(uint64_t self)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value101 == 0)) {
-        const uint8_t value211 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
+        const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x8);
         if (!(value211 == 0)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 0;
+            *reinterpret_cast<uint8_t*>(self + 0x8) = 0;
             const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value101 + 0x18);
             const uint32_t atomicValue391 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value311 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue391 != 0)) {
@@ -158,9 +158,9 @@ void Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(uint64_t
             const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value741);
             reinterpret_cast<DispatchInterface_57*>(value741)->Invoke(value101);
         }
-        *reinterpret_cast<uint64_t*>(arg1) = 0;
+        *reinterpret_cast<uint64_t*>(self) = 0;
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x8) = 0;
 }
 }   // namespace ns_Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor
 
@@ -331,25 +331,25 @@ void Scaleform_GFx_Text_EditorKit_dtor(Object* apThis)
 {
 	apThis->p0 = Scaleform_GFx_Text_EditorKit_vftable;
 	Scaleform_AutoPtr_Scaleform_GFx_Text_EditorKit_RestrictParams_dtor(&apThis->k30);
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	Scaleform_RefCountImpl_Release(v0);
+	Scaleform_RefCountImpl_Release(u282);
 	}
-	unsigned __int64 v1 = apThis->u20;
-	if (v1)
+	unsigned __int64 u202 = apThis->u20;
+	if (u202)
 	{
-	Scaleform_RefCountImpl_Release(v1);
+	Scaleform_RefCountImpl_Release(u202);
 	}
-	unsigned __int64 v2 = apThis->u18;
-	if (v2)
+	unsigned __int64 u182 = apThis->u18;
+	if (u182)
 	{
-	Scaleform_RefCountImpl_Release(v2);
+	Scaleform_RefCountImpl_Release(u182);
 	}
-	unsigned __int64 v3 = apThis->u10;
-	if (v3)
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	Scaleform_RefCountImpl_Release(v3);
+	Scaleform_RefCountImpl_Release(u102);
 	}
 	apThis->p0 = Scaleform_Render_Text_EditorKitBase_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
@@ -473,14 +473,14 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_AutoPtr_operator_assign_Text(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_AutoPtr_operator_assign_Text(uint64_t self, uint64_t p)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value151 == arg2)) {
+    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self);
+    if (!(value151 == p)) {
         if (!(value151 == 0)) {
-            const uint8_t value341 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
+            const uint8_t value341 = *reinterpret_cast<const uint8_t*>(self + 0x8);
             if (!(value341 == 0)) {
-                *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 0;
+                *reinterpret_cast<uint8_t*>(self + 0x8) = 0;
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151 + 0x18);
                 const uint32_t atomicValue521 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value441 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
                 if (!(atomicValue521 != 0)) {
@@ -497,10 +497,10 @@ uint64_t Scaleform_AutoPtr_operator_assign_Text(uint64_t arg1, uint64_t arg2)
                 reinterpret_cast<DispatchInterface_64*>(value871)->Invoke(value151);
             }
         }
-        *reinterpret_cast<uint64_t*>(arg1) = arg2;
+        *reinterpret_cast<uint64_t*>(self) = p;
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(arg2 != 0);
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(p != 0);
+    return self;
 }
 }   // namespace ns_Scaleform_AutoPtr_operator_assign_Text
 
@@ -1335,13 +1335,13 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_Text_EditorKit_ClearRestrict(uint64_t arg1)
+void Scaleform_GFx_Text_EditorKit_ClearRestrict(uint64_t self)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value101 == 0)) {
-        const uint8_t value221 = *reinterpret_cast<const uint8_t*>(arg1 + 0x38);
+        const uint8_t value221 = *reinterpret_cast<const uint8_t*>(self + 0x38);
         if (!(value221 == 0)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x38) = 0;
+            *reinterpret_cast<uint8_t*>(self + 0x38) = 0;
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value101 + 0x18);
             const uint32_t atomicValue401 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value321 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
             if (!(atomicValue401 != 0)) {
@@ -1357,9 +1357,9 @@ void Scaleform_GFx_Text_EditorKit_ClearRestrict(uint64_t arg1)
             const uint64_t value851 = *reinterpret_cast<const uint64_t*>(value751);
             reinterpret_cast<DispatchInterface_58*>(value751)->Invoke(value101);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x38) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x38) = 0;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_ClearRestrict
 
@@ -1529,10 +1529,10 @@ unsigned __int64 Scaleform_GFx_Text_EditorKit_CreateCompositionString(Object* ap
 	{
 	v1 = 0;
 	}
-	unsigned __int64 v2 = apThis->u28;
-	if (v2)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	Scaleform_RefCountImpl_Release(v2);
+	Scaleform_RefCountImpl_Release(u282);
 	}
 	apThis->u28 = v1;
 	return v1;
@@ -2136,19 +2136,19 @@ uint64_t Scaleform_RangeDataArray_FindRangeIndex(uint8_t*, int64_t);
 uint8_t* Scaleform_RangeDataArray_GetIteratorAt(uint8_t* self, uint8_t* a1, int64_t a2)
 {
     uint64_t v0;
-    uint64_t r0;
-    r0 = Scaleform_RangeDataArray_FindRangeIndex(self, a2);
-    if ((r0 != 0xffffffffffffffffull)) {
+    uint64_t rangeIndex;
+    rangeIndex = Scaleform_RangeDataArray_FindRangeIndex(self, a2);
+    if ((rangeIndex != 0xffffffffffffffffull)) {
         *(uint64_t*)(a1) = (uint64_t)self;
         *(uint64_t*)(a1 + 0x8) = (uint64_t)0;
-        if (((int64_t)r0 < (int64_t)0)) {
+        if (((int64_t)rangeIndex < (int64_t)0)) {
             *(uint64_t*)(a1 + 0x8) = (uint64_t)0;
             return a1;
         } else {
-            if ((r0 >= *(uint64_t*)(self + 0x8))) {
+            if ((rangeIndex >= *(uint64_t*)(self + 0x8))) {
                 v0 = (*(uint64_t*)(self + 0x8) + 0xffffffffffffffffull);
             } else {
-                v0 = r0;
+                v0 = rangeIndex;
             }
             *(uint64_t*)(a1 + 0x8) = v0;
             return a1;
@@ -2499,10 +2499,10 @@ public:
 
 unsigned char Scaleform_GFx_Text_EditorKit_HasCompositionString(Object* apThis)
 {
-	Type1_28* v0 = apThis->p28;
-	if (v0)
+	Type1_28* p282 = apThis->p28;
+	if (p282)
 	{
-	unsigned __int64 r0 = v0->V2();
+	unsigned __int64 r0 = p282->V2();
 	unsigned __int64 v1 = r0;
 	if (v1)
 	{
@@ -4475,9 +4475,9 @@ struct TargetStruct
     uint16_t field_a0;
 };
 
-extern "C" void Scaleform_GFx_Text_EditorKit_OnMouseUp(TargetStruct* self, void* arg1, void* arg2, uint8_t arg3)
+extern "C" void Scaleform_GFx_Text_EditorKit_OnMouseUp(TargetStruct* self, void* x, void* y, uint8_t buttons)
 {
-    if (arg3 & 0x01)
+    if (buttons & 0x01)
     {
         return;
     }
@@ -5208,7 +5208,7 @@ void SetTarget(Owner* owner, void* target)
 namespace ns_Scaleform_RangeDataArray_SetRange_int64_uint64 {
 uint64_t Scaleform_RangeDataArray_SetRange_ArrayLH(uint64_t, uint64_t);
 
-uint64_t Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t self, uint64_t index, uint64_t length, uint64_t data)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -5216,11 +5216,11 @@ uint64_t Scaleform_RangeDataArray_SetRange_int64_uint64(uint64_t arg1, uint64_t 
         uint64_t value3;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg4);
-    localState1.value1 = arg2;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(data);
+    localState1.value1 = index;
     localState1.value3 = value1;
-    localState1.value2 = arg3;
-    const uint64_t callResult1 = Scaleform_RangeDataArray_SetRange_ArrayLH(arg1, reinterpret_cast<uintptr_t>(&localState1));
+    localState1.value2 = length;
+    const uint64_t callResult1 = Scaleform_RangeDataArray_SetRange_ArrayLH(self, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 }   // namespace ns_Scaleform_RangeDataArray_SetRange_int64_uint64
@@ -5342,13 +5342,13 @@ void Scaleform_GFx_Text_CompositionString_SetText(Object* apThis, unsigned __int
 	Scaleform_Render_Text_Paragraph_Clear(&apThis->k28);
 	unsigned __int64 r2 = apThis->V5();
 	Scaleform_Render_Text_Paragraph_SetText(&apThis->k28, r2, auiArg1, auiArg2);
-	unsigned __int64 v0 = apThis->u30;
-	unsigned __int64 v1 = apThis->u10;
+	unsigned __int64 u302 = apThis->u30;
+	unsigned __int64 u102 = apThis->u10;
 	unsigned __int64 r4 = apThis->V5();
-	Scaleform_Render_Text_Paragraph_SetTextFormat(&apThis->k28, r4, v1, 0, v0);
-	unsigned __int64 v2 = apThis->u10;
+	Scaleform_Render_Text_Paragraph_SetTextFormat(&apThis->k28, r4, u102, 0, u302);
+	unsigned __int64 u103 = apThis->u10;
 	unsigned __int64 r6 = apThis->V5();
-	Scaleform_Render_Text_Paragraph_AppendTermNull(&apThis->k28, r6, v2);
+	Scaleform_Render_Text_Paragraph_AppendTermNull(&apThis->k28, r6, u103);
 	Scaleform_GFx_Text_CompositionString_Reformat(apThis);
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_SetText
@@ -5412,22 +5412,22 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphPos(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_Text_EditorKit_TextPos2GlyphPos(uint64_t self, uint64_t textPos)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x28);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_21*>(value3)->Invoke();
-        if (!(arg2 < callResult2)) {
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+        if (!(textPos < callResult2)) {
+            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x28);
             const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
             const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(value6)->Invoke();
-            return (callResult3 + arg2);
+            return (callResult3 + textPos);
         }
-        return arg2;
+        return textPos;
     }
-    return arg2;
+    return textPos;
 }
 }   // namespace ns_Scaleform_GFx_Text_EditorKit_TextPos2GlyphPos
 

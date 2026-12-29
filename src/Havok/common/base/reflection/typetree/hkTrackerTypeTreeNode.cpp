@@ -159,10 +159,10 @@ namespace ns_hkTrackerTypeTreeNode_dumpType_2 {
 extern void hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkTrackerTypeTreeNode_dumpType(void);
 
-void hkTrackerTypeTreeNode_dumpType_2(int64_t argument1,uint64_t argument2)
+void hkTrackerTypeTreeNode_dumpType_2(int64_t node,uint64_t stream)
 {
-  if (argument1 == 0) {
-    hkOstream_operator_shl_char_2((uint64_t)(argument2), (uint64_t)("(Unknown)"));
+  if (node == 0) {
+    hkOstream_operator_shl_char_2((uint64_t)(stream), (uint64_t)("(Unknown)"));
     return;
   }
   hkTrackerTypeTreeNode_dumpType();

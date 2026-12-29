@@ -1238,9 +1238,9 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BSFixedString_ctor_DynamicIdle
 namespace ns_BSStaticStringT_260_ctor_char {
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, void* arg2, int zero);
 
-void* BSStaticStringT_260_ctor_char(void* self, void* arg2)
+void* BSStaticStringT_260_ctor_char(void* self, void* apString)
 {
-    void* a2 = arg2;
+    void* a2 = apString;
     *(uint64_t*)((char*)self + 0x108) = 0;
     *(uint32_t*)((char*)self + 0x110) = 0;
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, a2, 0);
@@ -1252,9 +1252,9 @@ void* BSStaticStringT_260_ctor_char(void* self, void* arg2)
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton {
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* self, void* arg2, int zero);
 
-void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton(void* self, void* arg2)
+void* BSStringT_char_260_FixedLengthMemoryManagementPol_ctor_DynamicIdleDataSingleton(void* self, void* apString)
 {
-    void* a2 = arg2;
+    void* a2 = apString;
     *(uint64_t*)((char*)self + 0x108) = 0;
     *(uint32_t*)((char*)self + 0x110) = 0;
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, a2, 0);
@@ -1664,9 +1664,9 @@ extern "C" {
     void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* a, void* b, int c);
 }
 
-void* BSStaticStringT_260_operator_assign_char(void* self, void* a2)
+void* BSStaticStringT_260_operator_assign_char(void* self, void* apString)
 {
-    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, a2, 0);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_Set(self, apString, 0);
     return self;
 }
 }   // namespace ns_BSStaticStringT_260_operator_assign_char
@@ -1943,15 +1943,15 @@ struct Functor {
     void* allocator;
 };
 
-uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(void* a1, const void* a2) {
+uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_DynamicIdleDataSingleton(void* self, const void* amValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.allocator = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(a1) + 0x18, &functor, *reinterpret_cast<uint32_t*>(static_cast<char*>(a1) + 0x10), 8);
+    functor.allocator = self;
+    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x18, &functor, *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10), 8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    char* elem = *reinterpret_cast<char**>(static_cast<char*>(a1) + 8) + static_cast<uint64_t>(idx) * 8;
+    char* elem = *reinterpret_cast<char**>(static_cast<char*>(self) + 8) + static_cast<uint64_t>(idx) * 8;
     if (elem) {
-        BSFixedString_ctor_3(elem, a2);
+        BSFixedString_ctor_3(elem, amValue);
     }
     return idx;
 }
@@ -2882,11 +2882,11 @@ void BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83(void*, unsign
 unsigned int DynamicIdleDataSingletonHelper_ProcessEvent(unsigned __int64 auiArg0)
 {
 	Localm28 kLocalm28;
-	unsigned __int64 r0 = AnimationSystemUtils_GetDirectoryFileID();
+	unsigned __int64 directoryFileID = AnimationSystemUtils_GetDirectoryFileID();
 	kLocalm28.u18 = auiArg0;
-	kLocalm28.u10 = r0;
-	Result1* r1 = BSResource_ID_ctor_char_BSResourceID(&kLocalm28, ClipGeneratorDataRelativePathSC);
-	BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->k100, r1->u8, &kLocalm28.u10);
+	kLocalm28.u10 = directoryFileID;
+	Result1* bSResourceID = BSResource_ID_ctor_char_BSResourceID(&kLocalm28, ClipGeneratorDataRelativePathSC);
+	BSResource_EntryDBBase_DirectoryForEachStream_lambda_b2734f83(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->k100, bSResourceID->u8, &kLocalm28.u10);
 	return 0;
 }
 }   // namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_AnimationDataSetupEvent

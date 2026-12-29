@@ -38,6 +38,7 @@
 #include "shared/RefCountedObject.h"
 #include "shared/HeldObject.h"
 #include "shared/OwnedObject.h"
+#include "fields/BGSGrassManager.h"
 
 // @f4 0x14018f7d0
 namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
@@ -102,9 +103,9 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BGSQueuedGrassModelHan
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BGSQueuedGrassModelHandles (BSQueuedResourceCollection constructor inlined)
-BGSQueuedGrassModelHandles* ConstructBGSQueuedGrassModelHandles(BGSQueuedGrassModelHandles* handles, void* arg1, void* arg2)
+BGSQueuedGrassModelHandles* ConstructBGSQueuedGrassModelHandles(BGSQueuedGrassModelHandles* handles, void* aePriority, void* apParent)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, arg1, arg2, true);
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, true);
     handles->vtable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     handles->queueState = 0x80000000;
@@ -160,7 +161,7 @@ void BGSGrassManager_dtor(uint8_t *self)
     w_v2.v = etMemContextS;
     etMemContextS = 0x20;
     ((BGSGrassManager *)(self))->Clear();
-    v3 = *(uint8_t **)(self + 0x78);
+    v3 = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
     if (v3 != (uint8_t *)0x0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -168,7 +169,7 @@ void BGSGrassManager_dtor(uint8_t *self)
         ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
     }
     etMemContextS = w_v2.v;
-    v4 = *(int64_t **)(self + 0x60);
+    v4 = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
     if (v4 != (int64_t *)0x0) {
         v1 = v4 + 1;
         decref_19(v1, v4);
@@ -2182,9 +2183,9 @@ struct TargetObject {
     uint64_t unk_field_34;
 };
 
-TargetObject* NameContext_ctor(TargetObject* self, void* param2) {
+TargetObject* NameContext_ctor(TargetObject* self, void* apNameText) {
     const char* mesh_path = "meshes\\";
-    void* result = BSResource_PrepareName(self, 0x104, (const char*)param2, mesh_path);
+    void* result = BSResource_PrepareName(self, 0x104, (const char*)apNameText, mesh_path);
     ((TargetObject*)self)->unk_field_33 = result;
     return self;
 }
@@ -2595,16 +2596,16 @@ extern uint64_t (*lambda_b53adc36_operator_call_data)(uint64_t);
 extern unsigned char BSResource_LooseFileLocation_vftable[];
 extern unsigned char BSResource_Location_vftable[];
 
-uint64_t BSResource_LooseFileLocation_dtor(uint64_t arg1)
+uint64_t BSResource_LooseFileLocation_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = reinterpret_cast<uintptr_t>(BSResource_LooseFileLocation_vftable);
-    BSFixedString_dtor((arg1 + 16));
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
+    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = reinterpret_cast<uintptr_t>(BSResource_LooseFileLocation_vftable);
+    BSFixedString_dtor((self + 16));
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     if (value3 == 0) {
         return reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     }
-    return lambda_b53adc36_operator_call_data(arg1);
+    return lambda_b53adc36_operator_call_data(self);
 }
 }   // namespace ns_BSResource_LooseFileLocation_dtor
 
@@ -4310,9 +4311,9 @@ found:
 namespace ns_BSResource_EntryDBBase_Demand_BSModelDB_ID {
 uint64_t BSResource_EntryDBBase_Demand_BSModelDB_char(uint64_t, uint32_t, uint64_t, uint64_t, uint8_t, uint64_t);
 
-uint64_t BSResource_EntryDBBase_Demand_BSModelDB_ID(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t BSResource_EntryDBBase_Demand_BSModelDB_ID(uint64_t self, uint64_t arNameID, uint64_t arResult, uint64_t abCreateIfNotExist, uint64_t arUserArgs)
 {
-    const uint64_t callResult1 = BSResource_EntryDBBase_Demand_BSModelDB_char(arg1, 0, arg2, arg3, static_cast<uint8_t>(arg4), arg5);
+    const uint64_t callResult1 = BSResource_EntryDBBase_Demand_BSModelDB_char(self, 0, arNameID, arResult, static_cast<uint8_t>(abCreateIfNotExist), arUserArgs);
     return callResult1;
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSModelDB_ID
@@ -4388,13 +4389,13 @@ void BSResource_EntryDBBaseUtil_PostDemandEntryAction(QueryContext* query);
 void BSFixedString_dtor(LocalString* str);
 
 uint32_t BSResource_EntryDBBase_DemandEntry_BSModelDB(void* context, const char* name, QueryContext* query,
-                       void* arg4, void* arg5, bool flag)
+                       void* arResult, void* arUserArgs, bool flag)
 {
     EntryObject* entry = 0;
     int state = 0;
 
     uint32_t result = BSResource_EntryDBBaseUtil_DemandEntryAction(context, name, query, &entry, &state, flag);
-    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arg4, query);
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arResult, query);
 
     if (state == 1)
     {
@@ -4408,7 +4409,7 @@ uint32_t BSResource_EntryDBBase_DemandEntry_BSModelDB(void* context, const char*
                 pName = BSFixedString_QString(&text);
         }
 
-        BSModelDB_DBTraits_Create(&entry, pName, arg5, query->data, query->userFlags);
+        BSModelDB_DBTraits_Create(&entry, pName, arUserArgs, query->data, query->userFlags);
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(query);
         BSFixedString_dtor(&text);
     }
@@ -4835,10 +4836,10 @@ namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BSModelDB {
 extern "C" bool BSResource_EntryDBBaseUtil_WaitForEntry(void* self, uint8_t arg2, uint32_t arg3, void* arg4);
 extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB(void* self, void* arg2, void* arg3);
 
-extern "C" void BSResource_EntryDBBase_OnWaitForEntry_BSModelDB(void* self, void* arg2, uint8_t arg3, uint32_t arg4, void* arg5)
+extern "C" void BSResource_EntryDBBase_OnWaitForEntry_BSModelDB(void* self, void* apEntry, uint8_t abFlush, uint32_t auiMaxPriority, void* arEntryDB)
 {
-    if (!BSResource_EntryDBBaseUtil_WaitForEntry(arg2, arg3, arg4, arg5)) {
-        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB(self, arg2, arg5);
+    if (!BSResource_EntryDBBaseUtil_WaitForEntry(apEntry, abFlush, auiMaxPriority, arEntryDB)) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB(self, apEntry, arEntryDB);
     }
 }
 }   // namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BSModelDB
@@ -5938,10 +5939,10 @@ void BSShaderProperty_SetFlags(UnkObject* self, void* value) {
 
 // @f4 0x1401989f0
 namespace ns_BSResource_StreamerTraits_StreamRequest_SetKey {
-void BSResource_StreamerTraits_StreamRequest_SetKey(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSResource_StreamerTraits_StreamRequest_SetKey(uint64_t self, uint64_t aStreamKey, uint64_t aPriority, uint64_t aID)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = ((static_cast<uint64_t>(static_cast<uint32_t>(arg3)) << 0x20) | (arg2 >> 0x20));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = ((arg2 << 0x20) | static_cast<uint64_t>(static_cast<uint32_t>(arg4)));
+    *reinterpret_cast<uint64_t*>(self) = ((static_cast<uint64_t>(static_cast<uint32_t>(aPriority)) << 0x20) | (aStreamKey >> 0x20));
+    *reinterpret_cast<uint64_t*>(self + 0x8) = ((aStreamKey << 0x20) | static_cast<uint64_t>(static_cast<uint32_t>(aID)));
 }
 }   // namespace ns_BSResource_StreamerTraits_StreamRequest_SetKey
 
@@ -6047,12 +6048,12 @@ void BSGrassShaderProperty_SetWavePeriod(void* self, float value)
 
 // @f4 0x140198aa0
 namespace ns_BSMultiStreamInstanceTriShape_ShowGroup {
-void BSMultiStreamInstanceTriShape_ShowGroup(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSMultiStreamInstanceTriShape_ShowGroup(uint64_t self, uint64_t auiIndex, uint64_t abShow)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x170);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
     if (!(value2 == 0)) {
-        *reinterpret_cast<uint8_t*>(value2 + 0x51) = static_cast<uint8_t>(static_cast<uint8_t>(arg3) == 0);
+        *reinterpret_cast<uint8_t*>(value2 + 0x51) = static_cast<uint8_t>(static_cast<uint8_t>(abShow) == 0);
     }
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_ShowGroup

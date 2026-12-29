@@ -17,6 +17,7 @@
 #include "BSReadWriteLock.h"
 #include "NiExtraData.h"
 #include "NiPointer.h"
+#include "fields/NiExtraData.h"
 
 // @f4 0x141b963c0
 namespace ns_NiExtraData_CopyMembers {
@@ -462,7 +463,7 @@ bool NiExtraData_IsCloneable(const BSConnectPoint::ChildOrigin*)
 namespace ns_NiExtraData_ClearName {
 void NiExtraData_ClearName(void* rcx)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void* *)&((fields::NiExtraData *)rcx)->m_kName_pData = nullptr;
 }
 }   // namespace ns_NiExtraData_ClearName
 

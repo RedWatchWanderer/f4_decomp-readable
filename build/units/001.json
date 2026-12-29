@@ -94130,6 +94130,7 @@
 "?BSMultiBoundNode_CreateObject@ns_CreateNS_BSMultiBoundNode_Create@@YAXXZ":"0x141cd8710",
 "?BSMultiBoundNode_ms_RTTI@ns_BSMultiBoundNode_GetRTTI@@3VNiRTTI@1@B":"0x14609a070",
 "?BSMultiBoundNode_ms_RTTI@ns_init_BSMultiBoundNode_ms_RTTI@@3UTypeRegistration@1@A":"0x14609a070",
+"?BSMultiBoundNode_vftable@ns_BSMultiBoundNode_CreateObject@@3PAPEAXA":"0x142e31e98",
 "?BSMultiBoundNode_vftable@ns_BSMultiBoundNode_ctor@@3PAPEAXA":"0x142e31e98",
 "?BSMultiBoundOBB_ms_RTTI@ns_init_BSMultiBoundOBB_ms_RTTI@@3UTypeRegistration@1@A":"0x145fff0d8",
 "?BSMultiBoundRoom_ms_RTTI@ns_init_BSMultiBoundRoom_ms_RTTI@@3UTypeRegistration@1@A":"0x145fff0b8",

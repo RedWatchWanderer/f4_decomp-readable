@@ -1783,20 +1783,20 @@ uint64_t InventoryUserUIInterfaceEntry_RemoveStackID(uint64_t, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-uint32_t BarterMenu_lambda_43a0c523_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint32_t BarterMenu_lambda_43a0c523_operator_call(uint64_t self, uint64_t arEntry, uint64_t arbRemove, uint64_t arg4)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    const uint64_t callResult1 = BGSInventoryInterface_RequestInventoryItem(value1, arg2, arg3, arg4);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t callResult1 = BGSInventoryInterface_RequestInventoryItem(value1, arEntry, arbRemove, arg4);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (callResult1 != value3) {
         return 1;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
-    InventoryUserUIInterfaceEntry_RemoveStackID(arg2, value5);
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint8_t*>(arg3) = static_cast<uint8_t>(value7 == 0);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    InventoryUserUIInterfaceEntry_RemoveStackID(arEntry, value5);
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arEntry + 0x18);
+    *reinterpret_cast<uint8_t*>(arbRemove) = static_cast<uint8_t>(value7 == 0);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     *reinterpret_cast<uint8_t*>(value9) = 1;
     return 1;
 }
@@ -1808,20 +1808,20 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface[];
 __int64 BGSInventoryInterface_RequestInventoryItem(__int64, __int64, __int64);
 void BGSInventoryItem_ForEachStack_lambda_6847ba7c(__int64, __int64);
 
-int BarterMenu_lambda_86793691_operator_call(__int64 a0, __int64 a1, __int64 a2)
+int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __int64 a2)
 {
     struct { __int64 q[7]; } lframe;
     __int64 v1004;
     __int64 v1005;
     __int64 v1006;
-    __int64 v1011;
+    __int64 requestInventoryItem;
     __int64 v1020;
     unsigned int v1021;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1030;
+    __int64 requestInventoryItem2;
     __int64 v1039;
     __int64 v1040;
     int v_lh0;
@@ -1837,13 +1837,13 @@ int BarterMenu_lambda_86793691_operator_call(__int64 a0, __int64 a1, __int64 a2)
     __int64 v1062;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1004 = (__int64)((__int64)(a0));
+    v1004 = (__int64)((__int64)(self));
     v1005 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface));
-    v1006 = (__int64)((__int64)(a1));
-    v1011 = (__int64)BGSInventoryInterface_RequestInventoryItem((__int64)(v1005), (__int64)((__int64)(a1)), (__int64)((__int64)(a2)));
+    v1006 = (__int64)((__int64)(arEntry));
+    requestInventoryItem = (__int64)BGSInventoryInterface_RequestInventoryItem((__int64)(v1005), (__int64)((__int64)(arEntry)), (__int64)((__int64)(a2)));
     v1020 = (__int64)(*(__int64*)((char*)(v1004)));
     v1021 = (unsigned int)((unsigned int)0);
-    if (v1011 == (__int64)*(__int64*)((char*)(v1020))) {
+    if (requestInventoryItem == (__int64)*(__int64*)((char*)(v1020))) {
         v1022 = (__int64)(*(__int64*)((char*)(v1004) + 8));
         v1023 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface));
         v1024 = (__int64)(v1006);
@@ -1851,8 +1851,8 @@ int BarterMenu_lambda_86793691_operator_call(__int64 a0, __int64 a1, __int64 a2)
         v1025 = (__int64)(*(__int64*)((char*)(v1004) + 16));
         *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1006);
         *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1025);
-        v1030 = (__int64)BGSInventoryInterface_RequestInventoryItem((__int64)(v1023), (__int64)(v1024), (__int64)(v1020));
-        if (v1030 != (__int64)0) {
+        requestInventoryItem2 = (__int64)BGSInventoryInterface_RequestInventoryItem((__int64)(v1023), (__int64)(v1024), (__int64)(v1020));
+        if (requestInventoryItem2 != (__int64)0) {
             v1039 = (__int64)((__int64)&v_lh0);
             v1040 = (__int64)((__int64)&lframe + (__int64)24);
             v_lh0 = (int)(v1021);
@@ -1863,7 +1863,7 @@ int BarterMenu_lambda_86793691_operator_call(__int64 a0, __int64 a1, __int64 a2)
             v1042 = (__int64)((__int64)&lframe);
             *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1006);
             *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)(v1042);
-            v1043 = (__int64)(v1030);
+            v1043 = (__int64)(requestInventoryItem2);
             BGSInventoryItem_ForEachStack_lambda_6847ba7c((__int64)(v1043), (__int64)(v1040));
         }
     }
@@ -6501,13 +6501,13 @@ namespace ns_BSTScatterTableEntry_ctor_InventoryInterface {
 void InventoryInterface_Handle_ctor_BGSInventoryInterface(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_InventoryInterface(char* p0, char* p1, void* p2, char* p3)
+char* BSTScatterTableEntry_ctor_InventoryInterface(char* self, char* apNext, void* aKey, char* aValue)
 {
-    InventoryInterface_Handle_ctor_BGSInventoryInterface(p0, p2);
-    char* v2 = *reinterpret_cast<char**>(p3);
-    *reinterpret_cast<char**>((p0 + 0x8)) = v2;
-    *reinterpret_cast<char**>((p0 + 0x10)) = p1;
-    return p0;
+    InventoryInterface_Handle_ctor_BGSInventoryInterface(self, aKey);
+    char* v2 = *reinterpret_cast<char**>(aValue);
+    *reinterpret_cast<char**>((self + 0x8)) = v2;
+    *reinterpret_cast<char**>((self + 0x10)) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_InventoryInterface
 
@@ -6718,15 +6718,15 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTScatterTableBase_dtor_uint_int(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSContainer_HashMapDeleter_operator_call_InventoryInterface(char* arg0, char* arg1, char* arg2)
+uint32_t BSContainer_HashMapDeleter_operator_call_InventoryInterface(char* self, char* arg1, char* apItem)
 {
-    if (arg2 != 0) {
-        BSTScatterTableBase_dtor_uint_int((arg2 + 0x8));
+    if (apItem != 0) {
+        BSTScatterTableBase_dtor_uint_int((apItem + 0x8));
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(arg2, false);
+        MemoryManager_Instance_cbuffer.Deallocate(apItem, false);
     }
     return 1;
 }
@@ -7921,14 +7921,14 @@ namespace ns_Scaleform_GFx_Value_Invoke_BarterMenu {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Scaleform_GFx_Value_Invoke_BarterMenu(char* arg0, char* arg1, char* arg2)
+void Scaleform_GFx_Value_Invoke_BarterMenu(char* self, char* name, char* presult)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value3 = *reinterpret_cast<char**>(arg0);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    char* value2 = *reinterpret_cast<char**>((self + 0x10));
+    char* value3 = *reinterpret_cast<char**>(self);
     uint32_t value4 = value1 & 0x8f;
     bool value5 = value4 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, arg2, arg1, 0, 0, value5);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, presult, name, 0, 0, value5);
 }
 }   // namespace ns_Scaleform_GFx_Value_Invoke_BarterMenu
 
@@ -7948,10 +7948,10 @@ struct Self
 
 // Runs the operation with the state flag.
 // src: reasoned name
-void Scaleform_GFx_Value_Invoke_uint64(Self* self, void* a2, void* a3, void* a4, void* a5)
+void Scaleform_GFx_Value_Invoke_uint64(Self* self, void* name, void* presult, void* pargs, void* nargs)
 {
     bool flag = (self->m_u8 & 0x8f) == 0xa;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(self->m_p0, self->m_p10, a3, a2, a4, a5, flag);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(self->m_p0, self->m_p10, presult, name, pargs, nargs, flag);
 }
 }   // namespace ns_Scaleform_GFx_Value_Invoke_uint64
 

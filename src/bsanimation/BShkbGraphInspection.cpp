@@ -283,11 +283,11 @@ bool SearchAllStateMachineChildrenFunctor::operator()(const hkbContext& arContex
 
 // @f4 0x14172ab60
 namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo {
-uint64_t BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo(uint64_t argument1,int64_t argument2,int argument3)
+uint64_t BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo(uint64_t self,int64_t arStateMachine,int aStateIndex)
 {
   uint64_t result = 0;
-  if ((argument3 >= 0) && (argument3 < *(int *)(argument2 + 0xd8))) {
-    result = *(uint64_t *)(*(int64_t *)(*(int64_t *)(argument2 + 0xd0) + (int64_t)argument3 * 8) + 0x58);
+  if ((aStateIndex >= 0) && (aStateIndex < *(int *)(arStateMachine + 0xd8))) {
+    result = *(uint64_t *)(*(int64_t *)(*(int64_t *)(arStateMachine + 0xd0) + (int64_t)aStateIndex * 8) + 0x58);
   }
   return result;
 }

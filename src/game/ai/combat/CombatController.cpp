@@ -74,6 +74,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/BGSSaveGameBuffer.h"
 #include "BSTSingletonImplicit.h"
+#include "fields/CombatArea.h"
 
 // @f4 0x14089c520
 namespace ns_CombatController_lambda_3763db3e_ctor {
@@ -3506,14 +3507,14 @@ bool DirectionQuery::PreferSecondDirection(const NiPoint3& firstDirection,
 namespace ns_CombatController_CacheActorHandles {
 uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint64_t, uint64_t);
 
-void CombatController_CacheActorHandles(uint64_t arg1)
+void CombatController_CacheActorHandles(uint64_t self)
 {
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x170);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x170);
     if (!(value61 != 0)) {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((arg1 + 0x68), arg1 + 0x178);
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(arg1 + 0x6c, arg1 + 0x180);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((self + 0x68), self + 0x178);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(self + 0x6c, self + 0x180);
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x170) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x170) + 1);
+    *reinterpret_cast<uint32_t*>(self + 0x170) = (*reinterpret_cast<const uint32_t*>(self + 0x170) + 1);
 }
 }   // namespace ns_CombatController_CacheActorHandles
 
@@ -9680,7 +9681,7 @@ void SmallArray::BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_Clea
 namespace ns_CombatArea_ClearCombatController {
 void CombatArea_ClearCombatController(void* rcx)
 {
-    *(void**)((char*)rcx + 0x10) = nullptr;
+    *(void* *)&((fields::CombatArea *)rcx)->pCombatController = nullptr;
 }
 }   // namespace ns_CombatArea_ClearCombatController
 

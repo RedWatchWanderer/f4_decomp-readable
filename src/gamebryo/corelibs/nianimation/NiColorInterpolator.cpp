@@ -12,6 +12,7 @@
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
 #include "shared/NiColorA.h"
+#include "fields/NiColorInterpolator.h"
 
 // @f4 0x141c1ed20
 namespace ns_NiColorInterpolator_CopyMembers {
@@ -487,21 +488,21 @@ extern uint32_t NiInterpolator_INVALID_COLORA_b;
 extern uint32_t NiInterpolator_INVALID_COLORA_a;
 void NiKeyBasedInterpolator_ctor();
 
-uint64_t * NiColorInterpolator_ctor_NiColorData(uint64_t *argument1,int64_t argument2)
+uint64_t * NiColorInterpolator_ctor_NiColorData(uint64_t *self,int64_t pkColorData)
 
 {
   NiKeyBasedInterpolator_ctor();
-  *argument1 = (uint64_t)NiColorInterpolator_vftable;
-  *(uint32_t *)(argument1 + 3) = NiInterpolator_INVALID_COLORA;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = NiInterpolator_INVALID_COLORA_g;
-  *(uint32_t *)(argument1 + 4) = NiInterpolator_INVALID_COLORA_b;
-  *(uint32_t *)((int64_t)argument1 + 0x24) = NiInterpolator_INVALID_COLORA_a;
-  argument1[5] = argument2;
-  if (argument2 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument2 + 8)));
+  *self = (uint64_t)NiColorInterpolator_vftable;
+  *(uint32_t *)(self + 3) = NiInterpolator_INVALID_COLORA;
+  *(uint32_t *)&((fields::NiColorInterpolator *)self)->m_kColorValue_g = NiInterpolator_INVALID_COLORA_g;
+  *(uint32_t *)(self + 4) = NiInterpolator_INVALID_COLORA_b;
+  *(uint32_t *)&((fields::NiColorInterpolator *)self)->m_kColorValue_a = NiInterpolator_INVALID_COLORA_a;
+  self[5] = pkColorData;
+  if (pkColorData != 0) {
+        _InterlockedIncrement((long *)((int *)(pkColorData + 8)));
   }
-  *(uint32_t *)(argument1 + 6) = 0;
-  return argument1;
+  *(uint32_t *)(self + 6) = 0;
+  return self;
 }
 }   // namespace ns_NiColorInterpolator_ctor_NiColorData
 
@@ -563,25 +564,25 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t NiColorInterpolator_SetPoseValue(uint64_t arg1, uint64_t arg2)
+uint32_t NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value131 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue331 != 0)) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface141c1f260_2a*>(value131)->Invoke();
         }
     }
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value451;
-    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value501;
-    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value561;
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value621;
+    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
+    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
+    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
+    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
     return value621;
 }
 }   // namespace ns_NiColorInterpolator_SetPoseValue

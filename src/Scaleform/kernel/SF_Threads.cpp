@@ -1495,9 +1495,9 @@ bool Scaleform_AcquireInterface_CanAcquire()
 namespace ns_Scaleform_Event_CanAcquire {
 typedef void (*Callback1V)(uint64_t);
 
-void Scaleform_Event_CanAcquire(int64_t argument1)
+void Scaleform_Event_CanAcquire(int64_t self)
 {
-                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(argument1 + -0x18) + 8)))((uint64_t)(argument1 + -0x18));
+                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(self + -0x18) + 8)))((uint64_t)(self + -0x18));
   return;
 }
 }   // namespace ns_Scaleform_Event_CanAcquire
@@ -1591,11 +1591,11 @@ void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Thre
 
 // @f4 0x14203d490
 namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads_2 {
-void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads_2(uint64_t *argument1,uint64_t *argument2)
+void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Threads_2(uint64_t *p,uint64_t *source)
 {
-  if (argument1 != (uint64_t *)0x0) {
-    *argument1 = *argument2;
-    argument1[1] = argument2[1];
+  if (p != (uint64_t *)0x0) {
+    *p = *source;
+    p[1] = source[1];
   }
   return;
 }
@@ -1603,14 +1603,14 @@ void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_Construct_SF_Thre
 
 // @f4 0x14203d4b0
 namespace ns_Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray_SF_Threads {
-void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray(uint64_t *argument1,int64_t argument2)
+void Scaleform_ConstructorMov_Scaleform_Waitable_HandlerStruct_ConstructArray(uint64_t *p,int64_t count)
 {
-  for (; argument2 != 0; argument2 = argument2 + -1) {
-    if (argument1 != (uint64_t *)0x0) {
-      *argument1 = 0;
-      argument1[1] = 0;
+  for (; count != 0; count = count + -1) {
+    if (p != (uint64_t *)0x0) {
+      *p = 0;
+      p[1] = 0;
     }
-    argument1 = argument1 + 2;
+    p = p + 2;
   }
   return;
 }

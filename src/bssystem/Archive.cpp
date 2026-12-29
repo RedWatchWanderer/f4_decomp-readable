@@ -320,12 +320,12 @@ unsigned char ArchiveManager_CloseArchive(unsigned __int64 auiArg0)
 	unsigned __int64 v0 = FileFinder_pFinder;
 	if (v0)
 	{
-	unsigned int r1 = FileFinder_Exist(v0, auiArg0, &kLocalm118, 1, 0xffffffff);
-	if ((unsigned int)r1)
+	unsigned int exist = FileFinder_Exist(v0, auiArg0, &kLocalm118, 1, 0xffffffff);
+	if ((unsigned int)exist)
 	{
-	unsigned __int64 r2 = ArchiveManager_GetArchive(&kLocalm118);
-	unsigned char r3 = ArchiveManager_RemoveArchive(r2);
-	return (unsigned char)r3;
+	unsigned __int64 archive = ArchiveManager_GetArchive(&kLocalm118);
+	unsigned char removeArchive = ArchiveManager_RemoveArchive(archive);
+	return (unsigned char)removeArchive;
 	}
 	}
 	}
@@ -833,17 +833,17 @@ extern unsigned char Archive_vftable_NiRefObject[];
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 
-uint64_t Archive_dtor(uint64_t arg1)
+uint64_t Archive_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Archive_vftable_BSFile);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1b0) = reinterpret_cast<uintptr_t>(Archive_vftable_NiRefObject);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Archive_vftable_BSFile);
+    *reinterpret_cast<uint64_t*>(self + 0x1b0) = reinterpret_cast<uintptr_t>(Archive_vftable_NiRefObject);
     Archive_DeleteDirectoryStringArray();
-    Archive_DeleteFilenameStringArray(arg1, 0);
-    Archive_DeleteFileData(arg1);
-    DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(arg1 + 0x210));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x1b0) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
+    Archive_DeleteFilenameStringArray(self, 0);
+    Archive_DeleteFileData(self);
+    DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(self + 0x210));
+    *reinterpret_cast<uint64_t*>(self + 0x1b0) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
-    return BSFile_dtor(arg1);
+    return BSFile_dtor(self);
 }
 }   // namespace ns_Archive_dtor
 
@@ -935,17 +935,17 @@ unsigned char Archive_FindFileInDirectory(unsigned __int64, unsigned __int64, un
 
 unsigned char Archive_FindFile(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, Arg3* apArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
-	unsigned char r0 = Archive_FindDirectory(auiArg0, auiArg1, apArg3, auiArg5);
+	unsigned char directory = Archive_FindDirectory(auiArg0, auiArg1, apArg3, auiArg5);
 	unsigned __int64 v0;
-	v0 = r0;
-	if ((unsigned char)r0)
+	v0 = directory;
+	if ((unsigned char)directory)
 	{
-	unsigned char r1 = Archive_FindFileInDirectory(auiArg0, apArg3->u0, auiArg2, auiArg4, auiArg5, 0);
-	if ((unsigned char)r1)
+	unsigned char fileInDirectory = Archive_FindFileInDirectory(auiArg0, apArg3->u0, auiArg2, auiArg4, auiArg5, 0);
+	if ((unsigned char)fileInDirectory)
 	{
 	return 1;
 	}
-	v0 = r1;
+	v0 = fileInDirectory;
 	}
 	return 0;
 }
@@ -1473,20 +1473,20 @@ namespace ns_Archive_InvalidateFile {
 bool Archive_FindDirectory(__int64, __int64, __int64, int);
 __declspec(noalias) bool Archive_FindFileInDirectory(__int64, __int64, __int64, __int64, __int64, unsigned char);
 
-struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
+struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(__int64 self, __int64 arDirectoryHash, __int64 arFileNameHash, __int64 a3)
 {
     U_lframe lframe;
     __int64 v1003;
     __int64 v1004;
     unsigned int v1005;
     __int64 v1006;
-    unsigned char v1011;
+    unsigned char directory;
     __int64 v1020;
     __int64 v1021;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
-    unsigned char v1029;
+    unsigned char fileInDirectory;
     __int64 v1038;
     __int64 v1039;
     __int64 v1040;
@@ -1495,19 +1495,19 @@ struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(__i
     unsigned char v1043;
     unsigned char v1046;
     __int64 t13;
-    v1003 = (__int64)((__int64)(a2));
+    v1003 = (__int64)((__int64)(arFileNameHash));
     v1004 = (__int64)((__int64)&lframe);
     v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(a0));
-    v1011 = (unsigned char)Archive_FindDirectory((__int64)((__int64)(a0)), (__int64)((__int64)(a1)), (__int64)(v1004), (int)((int)(v1005)));
-    if (v1011 != (unsigned char)0) {
+    v1006 = (__int64)((__int64)(self));
+    directory = (unsigned char)Archive_FindDirectory((__int64)((__int64)(self)), (__int64)((__int64)(arDirectoryHash)), (__int64)(v1004), (int)((int)(v1005)));
+    if (directory != (unsigned char)0) {
         v1020 = (__int64)(v1003);
         v1021 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
         v1022 = (__int64)((__int64)&lframe + (__int64)8);
         v1023 = (__int64)(v1006);
         v1024 = (__int64)(v1021);
-        v1029 = (unsigned char)Archive_FindFileInDirectory((__int64)(v1023), (__int64)(v1024), (__int64)(v1020), (__int64)(v1022), (__int64)((__int64)0), (unsigned char)((unsigned char)0));
-        if (v1029 != (unsigned char)0) {
+        fileInDirectory = (unsigned char)Archive_FindFileInDirectory((__int64)(v1023), (__int64)(v1024), (__int64)(v1020), (__int64)(v1022), (__int64)((__int64)0), (unsigned char)((unsigned char)0));
+        if (fileInDirectory != (unsigned char)0) {
             v1038 = (__int64)(*(__int64*)((char*)(v1006) + 488));
             v1039 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
             t13 = (__int64)(v1021 << (int)1);
@@ -2573,25 +2573,25 @@ void ArchiveFile_dtor(Object*);
 
 void CompressedArchiveFile_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u1c0;
+	unsigned __int64 u1c02 = apThis->u1c0;
 	apThis->pVtable = CompressedArchiveFile_vftable;
-	if (v0)
+	if (u1c02)
 	{
-	inflateEnd_2(v0);
+	inflateEnd_2(u1c02);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u1c02, false);
 	}
-	unsigned __int64 v1 = apThis->u1c8;
-	if (v1)
+	unsigned __int64 u1c82 = apThis->u1c8;
+	if (u1c82)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u1c82, false);
 	}
 	ArchiveFile_dtor(apThis);
 }

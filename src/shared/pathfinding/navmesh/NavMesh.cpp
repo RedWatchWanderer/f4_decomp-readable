@@ -150,17 +150,17 @@ uint64_t Pathing_GetCell(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
-uint64_t NavMesh_GetParentSpace(uint64_t arg1)
+uint64_t NavMesh_GetParentSpace(uint64_t self)
 {
     const uint64_t value131 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    const uint64_t callResult231 = Pathing_GetCell(value131, arg1 + 0x208);
+    const uint64_t callResult231 = Pathing_GetCell(value131, self + 0x208);
     if (!(callResult231 == 0)) {
         const uint64_t value331 = BSTSingletonSDMBase_pinstanceS_Pathing;
-        const uint64_t callResult431 = Pathing_GetCell(value331, arg1 + 0x208);
+        const uint64_t callResult431 = Pathing_GetCell(value331, self + 0x208);
         const uint8_t value481 = *reinterpret_cast<const uint8_t*>(callResult431 + 0x40);
         if ((!((value481 & 1) != 0)) && (!((*reinterpret_cast<const uint64_t*>(callResult431 + 0xc8)) == 0))) {
             const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_Pathing;
-            const uint64_t callResult741 = Pathing_GetCell(value641, arg1 + 0x208);
+            const uint64_t callResult741 = Pathing_GetCell(value641, self + 0x208);
             const uint8_t value791 = *reinterpret_cast<const uint8_t*>(callResult741 + 0x40);
             if (!((value791 & 1) != 0)) {
                 const uint64_t value851 = *reinterpret_cast<const uint64_t*>(callResult741 + 0xc8);
@@ -170,7 +170,7 @@ uint64_t NavMesh_GetParentSpace(uint64_t arg1)
             }
         } else {
             const uint64_t value981 = BSTSingletonSDMBase_pinstanceS_Pathing;
-            return Pathing_GetCell(value981, arg1 + 0x208);
+            return Pathing_GetCell(value981, self + 0x208);
         }
     } else {
         return static_cast<uint64_t>(0);
@@ -663,8 +663,8 @@ void NavMesh_FixPortalsFromNavMeshDeletion_NavMeshInfo(unsigned __int64);
 
 void NavMesh_FixPortalsFromNavMeshDeletion_BSTSmartPointer(Object* apThis)
 {
-	unsigned __int64 r0 = BSNavmesh_QNavmeshInfo(apThis->u0 + 0x28);
-	NavMesh_FixPortalsFromNavMeshDeletion_NavMeshInfo(r0);
+	unsigned __int64 navmeshInfo = BSNavmesh_QNavmeshInfo(apThis->u0 + 0x28);
+	NavMesh_FixPortalsFromNavMeshDeletion_NavMeshInfo(navmeshInfo);
 }
 }   // namespace ns_NavMesh_FixPortalsFromNavMeshDeletion_BSTSmartPointer
 
@@ -954,10 +954,10 @@ static inline RefObject* objectFromHandle(Handle* handle)
     return reinterpret_cast<RefObject*>(reinterpret_cast<char*>(handle) - 0x28);
 }
 
-bool NavMesh_GetMatchingEdge(SourceObject* source, void* arg2, void* arg3, RefObject** dest, void* arg5, void* arg6)
+bool NavMesh_GetMatchingEdge(SourceObject* source, void* ausTriangleIndex, void* aiEdgeIndex, RefObject** dest, void* arOtherTriangleIndex, void* arOtherEdgeIndex)
 {
     Handle* handle = 0;
-    bool found = BSNavmesh_GetMatchingEdge_BSTSmartPointer(&source->handle, arg2, arg3, &handle, arg5, arg6);
+    bool found = BSNavmesh_GetMatchingEdge_BSTSmartPointer(&source->handle, ausTriangleIndex, aiEdgeIndex, &handle, arOtherTriangleIndex, arOtherEdgeIndex);
 
     RefObject* newObject = 0;
     if (handle)
@@ -5100,9 +5100,9 @@ struct Type3_0
 
 unsigned int BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -6104,7 +6104,7 @@ void BSTArray_ConstructDefaultItems_BSNavmeshClosedDoorInfo(ClosedDoorArrayData*
 
 // @f4 0x140746eb0
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo {
-void BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo(int64_t *argument1,uint64_t argument2,uint32_t argument3)
+void BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo(int64_t *self,uint64_t aiStartIndex,uint32_t aiCount)
 
 {
 
@@ -6114,11 +6114,11 @@ void BSTArray_ConstructDefaultItems_BSNavmeshEdgeExtraInfo(int64_t *argument1,ui
 
   uint64_t value3;
 
-  destination2 = (uint32_t *)(*argument1 + (argument2 & 0xffffffff) * 0xc);
+  destination2 = (uint32_t *)(*self + (aiStartIndex & 0xffffffff) * 0xc);
 
-  if (argument3 != 0) {
+  if (aiCount != 0) {
 
-    value3 = (uint64_t)argument3;
+    value3 = (uint64_t)aiCount;
 
     destination1 = (uint8_t *)((int64_t)destination2 + 10);
 

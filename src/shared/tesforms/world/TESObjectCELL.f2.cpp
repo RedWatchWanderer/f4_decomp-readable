@@ -1215,7 +1215,7 @@ __int64 TESObjectCELL_QueueAttachChild(__int64, __int64, int);
 __int64 TESWorldSpace_GetPortalGraph(__int64);
 __int64 BSPortalGraph_DetachAlwaysRenderChild(__int64, __int64);
 
-__int64 AttachToStaticOrActorNode(__int64 a0, __int64 a1, __int64 a2)
+__int64 AttachToStaticOrActorNode(__int64 apCell, __int64 apRef, __int64 apChild)
 {
     __int64 v1004;
     __int64 v1005;
@@ -1237,12 +1237,12 @@ __int64 AttachToStaticOrActorNode(__int64 a0, __int64 a1, __int64 a2)
     __int64 v1045;
     unsigned char t9;
     unsigned char t23;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 208));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a2)) + 40));
-    v1006 = (__int64)((__int64)(a2));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(apCell)) + 208));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(apChild)) + 40));
+    v1006 = (__int64)((__int64)(apChild));
     v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)(a1));
-    v1009 = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(apRef));
+    v1009 = (__int64)((__int64)(apCell));
     if (v1004 != (__int64)0) {
         v1010 = (__int64)(*(__int64*)((char*)(v1004) + 448));
         if (v1010 != (__int64)0) {

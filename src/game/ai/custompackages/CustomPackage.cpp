@@ -13,6 +13,7 @@
 #include "shared/Collector.h"
 #include "shared/Form.h"
 #include "shared/ManagedObject.h"
+#include "fields/CustomActorPackageData.h"
 
 // @f4 0x140f51e40
 namespace ns_CustomPackage_lambda_3917b636_operator_call {
@@ -193,12 +194,12 @@ void CustomActorPackageData_SaveGame(char* thisPtr, Buffer* buffer)
     {
         BGSPackageDataList_SaveGame(thisPtr + 8, buffer, (char*)pkg + 8);
     }
-    if (*(void**)(thisPtr + 0x20) != 0)
+    if (*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
     {
-        void* name = ((ProcState*)*(void**)(thisPtr + 0x20))->s5();
+        void* name = ((ProcState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s5();
         const char* str = (const char*)BSFixedString_QString(name);
         BGSSaveGameBuffer_SaveString(buffer, str, 0);
-        ((ProcState*)*(void**)(thisPtr + 0x20))->s6(buffer, thisPtr);
+        ((ProcState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->s6(buffer, thisPtr);
     }
     else
     {
@@ -326,12 +327,12 @@ namespace ns_CustomActorPackageData_ResetPackData {
 uint64_t TESPackage_GetCustomPackageData(uint64_t);
 uint64_t BGSPackageDataList_Copy(uint64_t, uint64_t);
 
-void CustomActorPackageData_ResetPackData(uint64_t arg1, uint64_t arg2)
+void CustomActorPackageData_ResetPackData(uint64_t self, uint64_t apPack)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t callResult161 = TESPackage_GetCustomPackageData(arg2);
+    if (!(apPack == 0)) {
+        const uint64_t callResult161 = TESPackage_GetCustomPackageData(apPack);
         if (!(callResult161 == 0)) {
-            BGSPackageDataList_Copy(arg1 + 0x8, callResult161 + 0x8);
+            BGSPackageDataList_Copy(self + 0x8, callResult161 + 0x8);
         }
     }
 }

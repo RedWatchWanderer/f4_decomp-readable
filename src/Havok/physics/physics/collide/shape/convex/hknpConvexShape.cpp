@@ -640,10 +640,10 @@ int hknpConvexShape::getFaceVertices(int faceId, hkVector4f& planeOut, hkcdVerte
 
 // @f4 0x14164f960
 namespace ns_hknpConvexShape_getShapeKeys {
-uint64_t hknpConvexShape_getShapeKeys(uint64_t argument1,uint32_t *argument2,uint64_t argument3,int argument4, uint32_t *argument5)
+uint64_t hknpConvexShape_getShapeKeys(uint64_t self,uint32_t *shapeKeysOut,uint64_t capacity,int previousKey, uint32_t *config)
 {
-  if (argument4 == -1) {
-    *argument2 = *argument5;
+  if (previousKey == -1) {
+    *shapeKeysOut = *config;
     return 1;
   }
   return 0;

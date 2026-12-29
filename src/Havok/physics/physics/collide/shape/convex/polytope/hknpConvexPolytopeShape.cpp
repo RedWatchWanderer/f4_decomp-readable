@@ -910,15 +910,15 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(void);
 
-void hknpConvexPolytopeShape_allocateConvexPolytopeShape(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4,uint32_t * argument5)
+void hknpConvexPolytopeShape_allocateConvexPolytopeShape(uint64_t numVertices,uint64_t numFaces,uint64_t numIndices,uint64_t sizeOfBaseClass,uint32_t * shapeSizeOut)
 {
-  uint32_t value1;
+  uint32_t calcConvexPolytopeShapeSize;
   int64_t value2;
 
-  value1 = (uint32_t)hknpConvexPolytopeShape_calcConvexPolytopeShapeSize();
-  *argument5 = value1;
+  calcConvexPolytopeShapeSize = (uint32_t)hknpConvexPolytopeShape_calcConvexPolytopeShapeSize();
+  *shapeSizeOut = calcConvexPolytopeShapeSize;
   value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(*argument5));
+                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(*shapeSizeOut));
   return;
 }
 }   // namespace ns_hknpConvexPolytopeShape_allocateConvexPolytopeShape

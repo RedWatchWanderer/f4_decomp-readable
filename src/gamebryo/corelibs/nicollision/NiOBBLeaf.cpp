@@ -64,7 +64,7 @@ struct CollisionNode
                       int k2);
 };
 
-bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char* pDataA, unsigned char* pDataB, unsigned a4,
+bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char* pDataA, unsigned char* pDataB, unsigned pkObj1,
 
                                   unsigned count, int k1, int k2)
 
@@ -98,9 +98,9 @@ bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char*
 
         return true;
 
-    return S_try(other->unk80, pDataA, pDataB, a4, count - 1, k1, k2) ||
+    return S_try(other->unk80, pDataA, pDataB, pkObj1, count - 1, k1, k2) ||
 
-           S_try(other->unk84, pDataA, pDataB, a4, count - 1, k1, k2);
+           S_try(other->unk84, pDataA, pDataB, pkObj1, count - 1, k1, k2);
 
 }
 }   // namespace ns_NiOBBLeaf_TestCollision
@@ -173,23 +173,23 @@ struct Node {
     Node* childB;
     int stamp;
 };
-int Node::NiOBBLeaf_FindCollisions(Node* other,void* a1,void* a2,Body* bodyA,Body* bodyB,int a5,int depth,int stampA,int stampB,void* a9)
+int Node::NiOBBLeaf_FindCollisions(Node* other,void* pTestNode,void* pkRoot0,Body* bodyA,Body* bodyB,int pkObj1,int depth,int stampA,int stampB,void* uiChangeStamp1)
 {
     if(stampA!=stamp) {bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&bodyA->unused));stamp=stampA;}
     if(stampB!=other->stamp) {other->bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&bodyB->unused));other->stamp=stampB;}
     if(!bounds.NiOBBox_TestIntersection(other->bounds))return 0;
     if(!other->isLeaf()) {
         if(depth && (other->childA || other->childB)) {
-            int result=NiOBBLeaf_FindCollisions(other->childA,a1,a2,bodyA,bodyB,a5,depth-1,stampA,stampB,a9);
+            int result=NiOBBLeaf_FindCollisions(other->childA,pTestNode,pkRoot0,bodyA,bodyB,pkObj1,depth-1,stampA,stampB,uiChangeStamp1);
             if(result>=1)return result;
-            result=NiOBBLeaf_FindCollisions(other->childB,a1,a2,bodyA,bodyB,a5,depth-1,stampA,stampB,a9);
+            result=NiOBBLeaf_FindCollisions(other->childB,pTestNode,pkRoot0,bodyA,bodyB,pkObj1,depth-1,stampA,stampB,uiChangeStamp1);
             if(result>=1)return result;
             return 0;
         }
-        return NiOBBNode_BoxBoxCollision(other,a1,a2,bodyA,bodyB,a9);
+        return NiOBBNode_BoxBoxCollision(other,pTestNode,pkRoot0,bodyA,bodyB,uiChangeStamp1);
     }
-    if(a5<0 && depth<0)return NiOBBLeaf_FaceFaceCollision(other,a1,a2,bodyA,bodyB,a9);
-    return NiOBBNode_BoxBoxCollision(other,a1,a2,bodyA,bodyB,a9);
+    if(pkObj1<0 && depth<0)return NiOBBLeaf_FaceFaceCollision(other,pTestNode,pkRoot0,bodyA,bodyB,uiChangeStamp1);
+    return NiOBBNode_BoxBoxCollision(other,pTestNode,pkRoot0,bodyA,bodyB,uiChangeStamp1);
 }
 }   // namespace ns_NiOBBLeaf_FindCollisions
 

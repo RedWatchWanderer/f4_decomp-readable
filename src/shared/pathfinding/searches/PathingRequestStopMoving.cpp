@@ -387,21 +387,21 @@ void BSTDerivedCreator_PathingRequestStopMoving_BSPathingRequest_Destroy(void*, 
 namespace ns_BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE {
 extern float real_7f7fffff;
 
-void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(uint64_t arg1, float arg2, uint64_t arg3)
+void BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE(uint64_t self, float afRadius, uint64_t aeType)
 {
-    *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x3b) & 0xfc);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x3b) | static_cast<uint8_t>(arg3));
-    if (!(static_cast<uint32_t>(arg3) == 0)) {
-        if (!(!(arg2 > _mm_cvtss_f32(_mm_setzero_ps())))) {
-            *reinterpret_cast<float*>(arg1 + 0x44) = arg2;
+    *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xfc);
+    *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) | static_cast<uint8_t>(aeType));
+    if (!(static_cast<uint32_t>(aeType) == 0)) {
+        if (!(!(afRadius > _mm_cvtss_f32(_mm_setzero_ps())))) {
+            *reinterpret_cast<float*>(self + 0x44) = afRadius;
             return;
         }
         const float value3 = real_7f7fffff;
-        *reinterpret_cast<float*>(arg1 + 0x44) = value3;
+        *reinterpret_cast<float*>(self + 0x44) = value3;
         return;
     }
     const float value3 = real_7f7fffff;
-    *reinterpret_cast<float*>(arg1 + 0x44) = value3;
+    *reinterpret_cast<float*>(self + 0x44) = value3;
     return;
 }
 }   // namespace ns_BSPathingGoal_SetGoalRadius_GOAL_RADIUS_TYPE

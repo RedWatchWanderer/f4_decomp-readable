@@ -31,20 +31,20 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSSoundHandle_FadeOutAndRelease(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release(char* arg0)
+void BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release(char* apPtr)
 {
-    if (arg0 != 0) {
-        long value1 = _InterlockedDecrement(reinterpret_cast<long*>(arg0));
-        if (value1 == 0) {
-            uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x4));
+    if (apPtr != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
+        if (interlockedDecrement == 0) {
+            uint32_t value2 = *reinterpret_cast<uint32_t*>((apPtr + 0x4));
             if (value2 != 0xFFFFFFFF) {
-                BSSoundHandle_FadeOutAndRelease((arg0 + 0x4), 0x1F4);
+                BSSoundHandle_FadeOutAndRelease((apPtr + 0x4), 0x1F4);
             }
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+            MemoryManager_Instance_cbuffer.Deallocate(apPtr, false);
         }
     }
 }
@@ -1616,26 +1616,26 @@ void NonDialogSubCategory_SetCategoryFrequency()
 // @f4 0x140c9fbb0
 namespace ns_NonDialogSubCategory_SetCategoryMute {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void NonDialogSubCategory_SetCategoryMute(char* arg0, uint8_t arg1, uint8_t arg2)
+void NonDialogSubCategory_SetCategoryMute(char* self, uint8_t abMuted, uint8_t abExclusive)
 {
-    if (arg2 != 0) {
-        *reinterpret_cast<uint8_t*>((arg0 + 0x1E)) = arg1;
+    if (abExclusive != 0) {
+        *reinterpret_cast<uint8_t*>((self + 0x1E)) = abMuted;
         return;
     }
-    *reinterpret_cast<uint8_t*>((arg0 + 0x1F)) = arg1;
+    *reinterpret_cast<uint8_t*>((self + 0x1F)) = abMuted;
 }
 }   // namespace ns_NonDialogSubCategory_SetCategoryMute
 
 // @f4 0x140c9fbc0
 namespace ns_NonDialogSubCategory_SetCategoryPaused {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void NonDialogSubCategory_SetCategoryPaused(char* arg0, uint8_t arg1, uint8_t arg2)
+void NonDialogSubCategory_SetCategoryPaused(char* self, uint8_t abPaused, uint8_t abExclusive)
 {
-    if (arg2 != 0) {
-        *reinterpret_cast<uint8_t*>((arg0 + 0x1C)) = arg1;
+    if (abExclusive != 0) {
+        *reinterpret_cast<uint8_t*>((self + 0x1C)) = abPaused;
         return;
     }
-    *reinterpret_cast<uint8_t*>((arg0 + 0x1D)) = arg1;
+    *reinterpret_cast<uint8_t*>((self + 0x1D)) = abPaused;
 }
 }   // namespace ns_NonDialogSubCategory_SetCategoryPaused
 
@@ -2088,8 +2088,8 @@ unsigned short BSAudioUtil_ClampAttenDecibels(float);
 void TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal(Object* apThis, Arg1* apArg1)
 {
 	float v0 = apArg1->f8 * -1.0f;
-	unsigned short r0 = BSAudioUtil_ClampAttenDecibels(v0);
-	unsigned __int64 v1 = r0;
+	unsigned short clampAttenDecibels = BSAudioUtil_ClampAttenDecibels(v0);
+	unsigned __int64 v1 = clampAttenDecibels;
 	apThis->u20 = (unsigned short)v1;
 }
 }   // namespace ns_TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal

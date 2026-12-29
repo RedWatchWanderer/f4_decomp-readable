@@ -485,16 +485,16 @@ void PackageTarget_SetTargReference_BSPointerHandle(unsigned __int64, void*);
 void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int auiArg1, void*, Arg3* apArg3)
 {
 	Local8 kLocal8;
-	unsigned int r0 = PackageTarget_GetTargType(apThis->u10);
-	if ((unsigned int)r0 == 5)
+	unsigned int u102 = PackageTarget_GetTargType(apThis->u10);
+	if ((unsigned int)u102 == 5)
 	{
-	unsigned int r1 = PackageTarget_GetTargInterruptData(apThis->u10);
-	if ((unsigned int)r1 == (unsigned int)auiArg1)
+	unsigned int u103 = PackageTarget_GetTargInterruptData(apThis->u10);
+	if ((unsigned int)u103 == (unsigned int)auiArg1)
 	{
 	PackageTarget_SetTargType(apThis->u10, 0);
-	unsigned __int64 v0 = apThis->u10;
+	unsigned __int64 u104 = apThis->u10;
 	kLocal8.u0 = apArg3->u0;
-	PackageTarget_SetTargReference_BSPointerHandle(v0, &kLocal8);
+	PackageTarget_SetTargReference_BSPointerHandle(u104, &kLocal8);
 	}
 	}
 }
@@ -895,14 +895,14 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-void BGSPackageDataPointerTemplate_dtor_IAITarget(uint64_t *argument1)
+void BGSPackageDataPointerTemplate_dtor_IAITarget(uint64_t *self)
 
 {
   int64_t value1;
 
-  value1 = argument1[3];
-  *argument1 = (uint64_t)BGSPackageDataPointerTemplate_vftable_IAITarget_kPackageDataRef2TypeName_IAIWorldLocationHandle;
-  argument1[1] = (uint64_t)BGSPackageDataPointerTemplate_vftable_IAITarget_PackageTarget_kPackageDataRef2TypeName;
+  value1 = self[3];
+  *self = (uint64_t)BGSPackageDataPointerTemplate_vftable_IAITarget_kPackageDataRef2TypeName_IAIWorldLocationHandle;
+  self[1] = (uint64_t)BGSPackageDataPointerTemplate_vftable_IAITarget_PackageTarget_kPackageDataRef2TypeName;
   if (value1 != 0) {
     PackageTarget_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -910,12 +910,12 @@ void BGSPackageDataPointerTemplate_dtor_IAITarget(uint64_t *argument1)
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
-  argument1[2] = argument1[2] & 0xfffffffffffffffc;
-  *argument1 = (uint64_t)BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
-  argument1[1] = (uint64_t)BGSNamedPackageData_IAITarget_vftable_IPackageData;
-  BSFixedString_dtor((uint64_t)(argument1 + 2));
-  argument1[1] = (uint64_t)IPackageData_vftable;
-  *argument1 = (uint64_t)IAIWorldLocationHandle_vftable;
+  self[2] = self[2] & 0xfffffffffffffffc;
+  *self = (uint64_t)BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle;
+  self[1] = (uint64_t)BGSNamedPackageData_IAITarget_vftable_IPackageData;
+  BSFixedString_dtor((uint64_t)(self + 2));
+  self[1] = (uint64_t)IPackageData_vftable;
+  *self = (uint64_t)IAIWorldLocationHandle_vftable;
   return;
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_dtor_IAITarget
@@ -1271,11 +1271,11 @@ struct TargetObject {
     const void* vtable;
 };
 
-void BGSPackageDataPointerTemplate_Load_IAITarget(void* param_rcx, void* param_rdx) {
-    BGSNamedPackageData_IAITarget_Load(param_rcx);
+void BGSPackageDataPointerTemplate_Load_IAITarget(void* self, void* apFile) {
+    BGSNamedPackageData_IAITarget_Load(self);
 
-    void* rbx = param_rcx;
-    void* rdi = param_rdx;
+    void* rbx = self;
+    void* rdi = apFile;
 
     void* vtable_ptr_addr = (uint8_t*)rbx - 8;
     void* vtable_ptr = *(void**)vtable_ptr_addr;

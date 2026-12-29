@@ -24,6 +24,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTArray_inst.h"
 #include "shared/Extra.h"
+#include "fields/ImportantEventData.h"
 
 // @f4 0x14002acc0
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton {
@@ -35,7 +36,7 @@ void* ImportantEventData_ctor_AnimationEventLookupSingleton(void* self)
     BSFixedString_ctor(self);
     *(uint32_t*)((char*)self + 8) = 0x80000000;
     BSTArrayBase_ctor((char*)self + 0x18);
-    *(char*)((char*)self + 0x20) = 0;
+    *(char *)&((fields::ImportantEventData *)self)->bMotionDriven = 0;
     return self;
 }
 }   // namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton
@@ -50,7 +51,7 @@ void* ImportantEventData_ctor_char(void* self)
     BSFixedString_ctor_char(self);
     *(uint32_t*)((char*)self + 8) = 0x80000000;
     BSTArrayBase_ctor((char*)self + 0x18);
-    *(char*)((char*)self + 0x20) = 0;
+    *(char *)&((fields::ImportantEventData *)self)->bMotionDriven = 0;
     return self;
 }
 }   // namespace ns_ImportantEventData_ctor_char
@@ -64,7 +65,7 @@ void* ImportantEventData_ctor_AnimationEventLookupSingleton_2(void* dst, void* s
 {
     BSFixedString_ctor_2(dst);
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton((char*)dst + 8, (char*)src + 8);
-    *(char*)((char*)dst + 0x20) = *(char*)((char*)src + 0x20);
+    *(char *)&((fields::ImportantEventData *)dst)->bMotionDriven = *(char*)((char*)src + 0x20);
     return dst;
 }
 }   // namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton_2
@@ -2485,11 +2486,11 @@ struct S {
     uint64_t f0, f8, f10;
 };
 
-void* BSTScatterTableEntry_ctor_BehaviorGraphSpecificData(void* self, void* a2, void* a3, void** a4)
+void* BSTScatterTableEntry_ctor_BehaviorGraphSpecificData(void* self, void* apNext, void* aKey, void** aValue)
 {
-    BSFixedString_ctor_2(self, (uint64_t)a3, (uint64_t)a3, a4);
-    ((S*)self)->f8 = (uint64_t)*a4;
-    ((S*)self)->f10 = (uint64_t)a2;
+    BSFixedString_ctor_2(self, (uint64_t)aKey, (uint64_t)aKey, aValue);
+    ((S*)self)->f8 = (uint64_t)*aValue;
+    ((S*)self)->f10 = (uint64_t)apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BehaviorGraphSpecificData

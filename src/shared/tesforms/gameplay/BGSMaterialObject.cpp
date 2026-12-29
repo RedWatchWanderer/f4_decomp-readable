@@ -1055,17 +1055,17 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   uint64_t value1;
   uint64_t *value2;
   uint64_t value3;
 
-  value2 = (uint64_t *)*argument1;
+  value2 = (uint64_t *)*self;
   if (value2 != (uint64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value3 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *value2;
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1076,10 +1076,10 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(int64_t *a
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }

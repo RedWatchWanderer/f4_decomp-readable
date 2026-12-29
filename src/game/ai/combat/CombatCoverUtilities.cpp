@@ -63,6 +63,8 @@
 #include "Actor.h"
 #include "shared/CombatPathingSearchPolicy.h"
 #include "shared/CombatBehaviorStack.h"
+#include "fields/CombatEnterCoverPathController.h"
+#include "fields/CombatPath.h"
 
 // @f4 0x141007f70
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -225,12 +227,12 @@ namespace ns_CombatCoverData_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatFlagsT_short_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatCoverData_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t CombatCoverData_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x4, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x5, 1, 1);
-    return CombatFlagsT_short_LoadGame(arg1 + 0x6, arg2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x5, 1, 1);
+    return CombatFlagsT_short_LoadGame(self + 0x6, apLoadGameBuffer);
 }
 }   // namespace ns_CombatCoverData_LoadGame
 
@@ -594,8 +596,8 @@ unsigned char CombatCoverEdge_GetNavMesh(Object* apThis)
 	unsigned __int64 v0 = apThis->u0;
 	if (v0)
 	{
-	unsigned char r0 = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(v0);
-	unsigned __int64 v1 = r0;
+	unsigned char bSTSmartPointer = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(v0);
+	unsigned __int64 v1 = bSTSmartPointer;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -1867,9 +1869,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void CombatCoverSearch_StartedSearch(uint64_t arg1)
+void CombatCoverSearch_StartedSearch(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x130);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x130);
     if (value1 == 0) {
         return;
     }
@@ -3783,11 +3785,11 @@ unsigned char CombatBlackboard_HasData_NiPointer_CombatCoverLocation(unsigned __
 
 unsigned char CombatCoverActorUtilities_IsActorUsingCover(Object* apThis)
 {
-	Type1_328* v0 = apThis->p328;
-	if (v0)
+	Type1_328* p3282 = apThis->p328;
+	if (p3282)
 	{
-	unsigned char r0 = CombatBlackboard_HasData_NiPointer_CombatCoverLocation(v0->u58, CombatCurrentCoverLocationKey);
-	unsigned __int64 v1 = r0;
+	unsigned char combatCoverLocation = CombatBlackboard_HasData_NiPointer_CombatCoverLocation(p3282->u58, CombatCurrentCoverLocationKey);
+	unsigned __int64 v1 = combatCoverLocation;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -4892,7 +4894,7 @@ uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGS
 void CombatCoverActorUtilities_SetCoverAimAngles(int64_t, int64_t);
 bool CombatEnterCoverPathController_EnterCoverLocation(int64_t a1,uint64_t a2,uint64_t a3);
 
-void CombatEnterCoverPathController_Finish(int64_t a1,int64_t a2)
+void CombatEnterCoverPathController_Finish(int64_t self,int64_t apPath)
 {
   uint32_t *pu2;
   int i3;
@@ -4900,16 +4902,16 @@ void CombatEnterCoverPathController_Finish(int64_t a1,int64_t a2)
   char c5;
   uint32_t h10 [2];
   uint64_t s18 [2];
-  int64_t path = a2;
+  int64_t path = apPath;
 
-  h10[0] = *(uint32_t *)(a2 + 0x10);
+  h10[0] = ((fields::CombatPath *)apPath)->hActor_iBits;
   s18[0] = 0;
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint64_t)(h10),(uint64_t)(s18));
   l4 = s18[0];
   if (0 != s18[0]) {
-    if ((*(float *)(a1 + 0x30) < 0.0 && *(float *)(a1 + 0x30) != 0.0) || (c5 = CombatEnterCoverPathController_EnterCoverLocation(a1,s18[0],path), c5 != '\0')) {
-      CombatCoverActorUtilities_SetCoverAimAngles(l4,*(uint64_t *)(a1 + 0x18));
-      pu2 = (uint32_t *)(*(int64_t *)(0x18 + a1) + 0xac);
+    if ((((fields::CombatEnterCoverPathController *)self)->fEnterCoverDistance < 0.0 && ((fields::CombatEnterCoverPathController *)self)->fEnterCoverDistance != 0.0) || (c5 = CombatEnterCoverPathController_EnterCoverLocation(self,s18[0],path), c5 != '\0')) {
+      CombatCoverActorUtilities_SetCoverAimAngles(l4,*(uint64_t *)&((fields::CombatEnterCoverPathController *)self)->spCoverLocation_m_pObject);
+      pu2 = (uint32_t *)(*(int64_t *)(0x18 + self) + 0xac);
       *pu2 = *pu2 | 0x2000;
     }
     int64_t *sub90 = (int64_t *)(l4 + 0x20);
@@ -6320,9 +6322,9 @@ struct Elem1_0
 
 unsigned int BSTArray_Add_CombatCoverEdgeLocation_uint(Object* apThis, unsigned int auiArg1, unsigned int auiArg2, float afArg3)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm28(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm28, v0, 8);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm28, capacity2, 8);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -8737,27 +8739,27 @@ public:
 
 extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStreamRead_Read_BSNavmeshEdgeHandle(uint64_t arg1, uint64_t arg2)
+uint8_t BSPathingStreamRead_Read_BSNavmeshEdgeHandle(uint64_t self, uint64_t arRetVal)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<DispatchInterface_20*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_20*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_35*>(value5)->Invoke(value4);
-        *reinterpret_cast<uint64_t*>(arg2) = callResult2;
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(arg2 + 0x8);
-        const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg1);
-        reinterpret_cast<DispatchInterface_5b*>(arg1)->Invoke(arg2 + 0x10);
+        *reinterpret_cast<uint64_t*>(arRetVal) = callResult2;
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(arRetVal + 0x8);
+        const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self);
+        reinterpret_cast<DispatchInterface_5b*>(self)->Invoke(arRetVal + 0x10);
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arg2) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(arg2 + 0x8);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arg1)->Invoke(arg2 + 0x10);
+    *reinterpret_cast<uint64_t*>(arRetVal) = 0;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(arRetVal + 0x8);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(self)->Invoke(arRetVal + 0x10);
     return 1;
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSNavmeshEdgeHandle
@@ -8799,24 +8801,24 @@ public:
 
 extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t arg1, uint64_t arg2)
+uint8_t BSPathingStreamRead_Read_BSNavmeshTriHandle(uint64_t self, uint64_t arRetVal)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<DispatchInterface_20*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_20*>(self)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_35*>(value5)->Invoke(value4);
-        *reinterpret_cast<uint64_t*>(arg2) = callResult2;
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
-        reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(arg2 + 0x8);
+        *reinterpret_cast<uint64_t*>(arRetVal) = callResult2;
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self);
+        reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(arRetVal + 0x8);
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arg2) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(arg2 + 0x8);
+    *reinterpret_cast<uint64_t*>(arRetVal) = 0;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(self)->Invoke(arRetVal + 0x8);
     return 1;
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSNavmeshTriHandle
@@ -12075,24 +12077,24 @@ namespace ns_CombatPathingRequestGeneric_ctor_CombatCoverUtilities {
 extern uint8_t CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindCover[];
 void CombatPathingRequest_ctor();
 
-uint64_t * CombatPathingRequestGeneric_ctor_CombatCoverUtilities(uint64_t *argument1,uint64_t *argument2,uint64_t *argument3)
+uint64_t * CombatPathingRequestGeneric_ctor_CombatCoverUtilities(uint64_t *self,uint64_t *arGoalPolicy,uint64_t *arSearchPolicy)
 
 {
   int64_t value1;
 
   CombatPathingRequest_ctor();
-  *argument1 = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindCover;
-  argument1[0x2d] = *argument2;
-  argument1[0x2e] = argument2[1];
-  value1 = argument2[1];
+  *self = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindCover;
+  self[0x2d] = *arGoalPolicy;
+  self[0x2e] = arGoalPolicy[1];
+  value1 = arGoalPolicy[1];
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }
-  argument1[0x2e] = value1;
-  argument1[0x2f] = *argument3;
-  argument1[0x30] = argument3[1];
-  argument1[0x31] = argument3[2];
-  return argument1;
+  self[0x2e] = value1;
+  self[0x2f] = *arSearchPolicy;
+  self[0x30] = arSearchPolicy[1];
+  self[0x31] = arSearchPolicy[2];
+  return self;
 }
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatCoverUtilities
 
@@ -18124,7 +18126,7 @@ namespace ns_CombatPathingSearchArea_CheckLocation_CombatCoverUtilities {
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
 uint64_t BSTArray_ForEach_lambda_162f7a33(uint8_t*, uint8_t*);
 
-bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, uint8_t* a1)
+bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, uint8_t* arLocation)
 {
     uint64_t l18[2];
     uint64_t h8;
@@ -18132,11 +18134,11 @@ bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, u
     float t1;
     float t2;
     uint64_t r3;
-    t0 = *(float*)(a1);
-    t1 = *(float*)(a1 + 0x4);
+    t0 = *(float*)(arLocation);
+    t1 = *(float*)(arLocation + 0x4);
     *(uint8_t*)((uint8_t*)l18 + 0x2) = (uint8_t)CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
     *(float*)((uint8_t*)l18 + 0x4) = t0;
-    t2 = *(float*)(a1 + 0x8);
+    t2 = *(float*)(arLocation + 0x8);
     *(float*)((uint8_t*)l18 + 0x8) = t1;
     h8 = (uint64_t)((uint8_t*)l18);
     *(float*)((uint8_t*)l18 + 0xc) = t2;

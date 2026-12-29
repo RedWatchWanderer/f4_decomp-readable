@@ -34,6 +34,7 @@
 #include "shared/MovementMessage.h"
 #include "IMovementInterface.h"
 #include "NiAVObject.h"
+#include "fields/MovementAgentPathFollowerStandard.h"
 
 // @f4 0x142503a80
 namespace ns_IMovementSelectIdle_dtor {
@@ -2592,16 +2593,16 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 obj2)
         int fourth;
         int unused2;
     } locals;
-    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x20))(obj2, (int)(unsigned int)*(int*)((char*)obj + 0x1a8));
+    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x20))(obj2, (int)(unsigned int)((fields::MovementAgentPathFollowerStandard *)obj)->eState);
     ((Callback2)*(__int64*)((char*)*(__int64*)obj2 + 0x60))(obj2, obj + 432);
     ((Callback2)*(__int64*)((char*)*(__int64*)obj2 + 0x68))(obj2, obj + 440);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x170));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x174));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x178));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x180));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x184));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x188));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x190));
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_x);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_y);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastMovementEuler_z);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_x);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_y);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->LastPointOnPath_z);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->fLastParameter);
     __int64 ptr = obj + 56;
     __int64 ptr2 = ptr;
     if (ptr != 0) {
@@ -2609,20 +2610,20 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 obj2)
         ((VObject*)ptr)->Unk_02();
     }
     ((Callback2)*(__int64*)((char*)*(__int64*)obj2 + 0x70))(obj2, (__int64)&ptr2);
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x1e0));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x1e4));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x1e8));
-    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x50))(obj2, (int)(unsigned int)*(unsigned char*)((char*)obj + 0x1f8));
-    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x20))(obj2, (int)(unsigned int)*(int*)((char*)obj + 0x1ec));
-    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x20))(obj2, (int)(unsigned int)*(int*)((char*)obj + 0x1f4));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x150));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x154));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x158));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x15c));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x160));
-    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, *(float*)((char*)obj + 0x164));
-    ((Callback4)*(__int64*)((char*)*(__int64*)obj2 + 0x50))(obj2, (unsigned char)(*(__int64*)((char*)obj + 0x1c0) != 0));
-    __int64 value = *(__int64*)((char*)obj + 0x1c0);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->fPointOnRadiusParameter);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionParameter);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->fNextActionSpeed);
+    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x50))(obj2, (int)(unsigned int)*(unsigned char *)&((fields::MovementAgentPathFollowerStandard *)obj)->bNextActionNormalized);
+    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x20))(obj2, (int)(unsigned int)*(int *)&((fields::MovementAgentPathFollowerStandard *)obj)->uiNextNodeWithAction);
+    ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 0x20))(obj2, (int)(unsigned int)((fields::MovementAgentPathFollowerStandard *)obj)->eCannedTurnState);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_x);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_y);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaVector_z);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_x);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_y);
+    ((Callback3)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2, ((fields::MovementAgentPathFollowerStandard *)obj)->TweenerOutput_DeltaRotation_z);
+    ((Callback4)*(__int64*)((char*)*(__int64*)obj2 + 0x50))(obj2, (unsigned char)(*(__int64 *)&((fields::MovementAgentPathFollowerStandard *)obj)->spStoredIdle_pPtr != 0));
+    __int64 value = *(__int64 *)&((fields::MovementAgentPathFollowerStandard *)obj)->spStoredIdle_pPtr;
     if (value != 0) {
         PathIdleData_Write(value, obj2);
     }
@@ -3104,9 +3105,9 @@ unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, flo
 
 void MovementAgentPathFollowerStandard_StartLoadedPathCompleteState(Object* apThis)
 {
-	Type1_1b0* v0 = apThis->p1b0;
-	unsigned __int64 r0 = PathFollowerStateKeepLastDirection_Init_float(&apThis->kd0, &apThis->k170, apThis->p1b0->f90, &apThis->k148);
-	unsigned __int64 v1 = r0;
+	Type1_1b0* p1b02 = apThis->p1b0;
+	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&apThis->kd0, &apThis->k170, apThis->p1b0->f90, &apThis->k148);
+	unsigned __int64 v1 = k1482;
 	apThis->p1d8 = &apThis->kd0;
 	apThis->u1a8 = 0xa;
 }
@@ -3146,8 +3147,8 @@ unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, flo
 
 void MovementAgentPathFollowerStandard_StartWaitingForFullStopState(Object* apThis)
 {
-	unsigned __int64 r0 = PathFollowerStateKeepLastDirection_Init_float(&apThis->kd0, &apThis->k170, 0.0f, &apThis->k148);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&apThis->kd0, &apThis->k170, 0.0f, &apThis->k148);
+	unsigned __int64 v0 = k1482;
 	apThis->p1d8 = &apThis->kd0;
 	apThis->u1a8 = 8;
 }
@@ -3287,8 +3288,8 @@ unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, flo
 
 void MovementAgentPathFollowerStandard_StartWaitForPathUpdateState(Object* apThis)
 {
-	unsigned __int64 r0 = PathFollowerStateKeepLastDirection_Init_float(&apThis->kd0, &apThis->k170, 0.0f, &apThis->k148);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&apThis->kd0, &apThis->k170, 0.0f, &apThis->k148);
+	unsigned __int64 v0 = k1482;
 	apThis->p1d8 = &apThis->kd0;
 	apThis->u1a8 = 0xb;
 }

@@ -485,12 +485,12 @@ void BSSpinLock_Lock(__int64, int) throw();
 unsigned int BSAnimationGraphManager_ProcessGraphEvent(__int64, __int64) throw();
 void BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(__int64, __int64) throw();
 
-extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int saved; Smc_etMemContextS(int c) throw() : saved(etMemContextS) { etMemContextS = c; } ~Smc_etMemContextS() throw() { etMemContextS = saved; } }; inline void* operator new(unsigned __int64, void* p) throw() { return p; } struct Rf104Sp { void* p; Rf104Sp(void* q) throw() : p(q) { if (q) _InterlockedIncrement((long*)((char*)q + 8)); } ~Rf104Sp() throw() { void* q = p; if (q) { if (_InterlockedDecrement((long*)((char*)q + 8)) == 0) delete (vc0*)(q); } } }; struct Rf104El { unsigned __int64 s; Rf104El(const Rf104El& r) throw() { new (&s) Rf104Sp((void*)(r.s & ~(unsigned __int64)1)); s = r.s; } ~Rf104El() throw() { s &= ~(unsigned __int64)1; reinterpret_cast<Rf104Sp*>(&s)->~Rf104Sp(); } }; struct Rf104It { Rf104El* p; Rf104It(Rf104El* q) throw() : p(q) {} Rf104El& operator*() const throw() { return *p; } Rf104It& operator++() throw() { Rf104El** pp = &p; ++*pp; return *this; } bool operator!=(const Rf104It& o) const throw() { return p != o.p; } }; struct Rf104Arr { Rf104El* data; unsigned cap; unsigned pad; unsigned size; Rf104It begin() throw() { Rf104El* p = 0; if (size) p = data; return Rf104It(p); } Rf104It end() throw() { return Rf104It(size == 0 ? 0 : data + size); } }; struct U_v1061 { __int64 v; U_v1061() {} }; bool BSAnimationGraphManager_SendEventToSubManagers(__int64 a0, __int64 a1)
+extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int saved; Smc_etMemContextS(int c) throw() : saved(etMemContextS) { etMemContextS = c; } ~Smc_etMemContextS() throw() { etMemContextS = saved; } }; inline void* operator new(unsigned __int64, void* p) throw() { return p; } struct Rf104Sp { void* p; Rf104Sp(void* q) throw() : p(q) { if (q) _InterlockedIncrement((long*)((char*)q + 8)); } ~Rf104Sp() throw() { void* q = p; if (q) { if (_InterlockedDecrement((long*)((char*)q + 8)) == 0) delete (vc0*)(q); } } }; struct Rf104El { unsigned __int64 s; Rf104El(const Rf104El& r) throw() { new (&s) Rf104Sp((void*)(r.s & ~(unsigned __int64)1)); s = r.s; } ~Rf104El() throw() { s &= ~(unsigned __int64)1; reinterpret_cast<Rf104Sp*>(&s)->~Rf104Sp(); } }; struct Rf104It { Rf104El* p; Rf104It(Rf104El* q) throw() : p(q) {} Rf104El& operator*() const throw() { return *p; } Rf104It& operator++() throw() { Rf104El** pp = &p; ++*pp; return *this; } bool operator!=(const Rf104It& o) const throw() { return p != o.p; } }; struct Rf104Arr { Rf104El* data; unsigned cap; unsigned pad; unsigned size; Rf104It begin() throw() { Rf104El* p = 0; if (size) p = data; return Rf104It(p); } Rf104It end() throw() { return Rf104It(size == 0 ? 0 : data + size); } }; struct U_v1061 { __int64 v; U_v1061() {} }; bool BSAnimationGraphManager_SendEventToSubManagers(__int64 self, __int64 arEventC)
 { bool r_ret1;
     struct { __int64 rz_v; } v1009;
 
     __int64 v1011;
-    __int64 v1012;
+    __int64 rz_v2;
     unsigned __int64 v1013;
     __int64 v_l72;
     ;
@@ -507,7 +507,7 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     __int64 v1042;
     __int64 v1043;
     __int64 v1044;
-    unsigned int v1049;
+    unsigned int processGraphEvent;
     __int64 v1060;
     __int64 v1062;
     __int64 v1063;
@@ -516,7 +516,7 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     struct { __int64 rz_v; } v1065;
     unsigned int v1066;
     ;
-    __int64 v1068;
+    __int64 rz_v3;
     __int64 v1082;
     __int64 v1083;
     __int64 v1084;
@@ -540,13 +540,13 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     __int64 t41;
     __int64 t45;
     int t47;
-    v1009.rz_v = (__int64)((__int64)(a0) + (__int64)208);
+    v1009.rz_v = (__int64)((__int64)(self) + (__int64)208);
 
     v1013 = (unsigned int)((unsigned int)0);
-    v1011 = (__int64)((__int64)(a0));
-    v1012 = (__int64)(v1009.rz_v);
+    v1011 = (__int64)((__int64)(self));
+    rz_v2 = (__int64)(v1009.rz_v);
     v_l72 = (__int64)(v1009.rz_v);
-    BSSpinLock_Lock((__int64)(v1012), (int)((int)(v1013)));
+    BSSpinLock_Lock((__int64)(rz_v2), (int)((int)(v1013)));
 
     v1028 = (unsigned int)((unsigned int)0);
 
@@ -561,10 +561,10 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
 
             v1042 = (__int64)(v1041 & (__int64)(-2));
             if (v1042 != (__int64)0) {
-                v1043 = (__int64)(((__int64)((__int64)(a1))));
+                v1043 = (__int64)(((__int64)((__int64)(arEventC))));
                 v1044 = (__int64)(v1042);
-                v1049 = (int)BSAnimationGraphManager_ProcessGraphEvent((__int64)(v1044), (__int64)(v1043));
-                if (v1049 != (unsigned int)0) {
+                processGraphEvent = (int)BSAnimationGraphManager_ProcessGraphEvent((__int64)(v1044), (__int64)(v1043));
+                if (processGraphEvent != (unsigned int)0) {
                     v1060 = (__int64)(rf_e104.s);
                     v1062 = (unsigned int)(v1034);
                     v1063 = (__int64)(v1060 & (__int64)(-2));
@@ -572,10 +572,10 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
                     v1065.rz_v = (__int64)(v1063 + (__int64)200);
                     v1066 = (unsigned int)((unsigned int)0);
 
-                    v1068 = (__int64)(v1065.rz_v);
+                    rz_v3 = (__int64)(v1065.rz_v);
 
                     v1029 = true;
-                    BSSpinLock_Lock((__int64)(v1068), (int)((int)(v1066)));
+                    BSSpinLock_Lock((__int64)(rz_v3), (int)((int)(v1066)));
                     v1082 = (unsigned int)(*(int*)((char*)(v1063) + 216));
                     if ((unsigned int)(v1082) < (unsigned int)*(int*)((char*)(v1063) + 80)) {
                         t18 = (int)((int)*(int*)((char*)(v1063) + 64) & (int)((-2147483647 - 1)));
@@ -1907,15 +1907,15 @@ extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor(int64_t argument1)
+void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor(int64_t self)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(argument1 + 8);
+  value1 = *(int64_t *)(self + 8);
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -1923,10 +1923,10 @@ void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor(in
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    BSScrapArrayAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 0x18) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x18));
+  BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSScrapArrayAllocator_dtor
@@ -2018,17 +2018,17 @@ void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t) throw();
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_dtor_BSAnimationGraphManager(uint64_t *a1)
+void BSTArray_dtor_BSAnimationGraphManager(uint64_t *self)
 {
   int * __restrict pi1;
   uint64_t *pu3;
   uint64_t *pu2;
   uint64_t u4;
 
-  pu3 = (uint64_t *)*a1;
+  pu3 = (uint64_t *)*self;
   if (pu3 != (uint64_t *)0x0) {
-    if (*(uint32_t *)(0x2 + a1) != 0) {
-      u4 = (uint64_t)*(uint32_t *)(a1 + 2);
+    if (*(uint32_t *)(0x2 + self) != 0) {
+      u4 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         *pu3 = *pu3 & 0xfffffffffffffffe;
         pu2 = (uint64_t *)*pu3;
@@ -2041,11 +2041,11 @@ void BSTArray_dtor_BSAnimationGraphManager(uint64_t *a1)
         pu3 = pu3 + 1;
       } while (u4);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(a1));
-    *(uint32_t *)(a1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(a1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(a1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_dtor_BSAnimationGraphManager
@@ -2625,16 +2625,16 @@ namespace ns_BSTArray_Clear_BSTTuple_BSFixedString_BSScrapArrayAllocator {
 void BSFixedString_dtor(uint64_t);
 void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_BSTTuple_BSFixedString(int64_t argument1,char argument2)
+void BSTArray_Clear_BSTTuple_BSFixedString(int64_t self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(argument1 + 8);
+  value1 = *(int64_t *)(self + 8);
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -2642,10 +2642,10 @@ void BSTArray_Clear_BSTTuple_BSFixedString(int64_t argument1,char argument2)
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    *(uint32_t *)(self + 0x18) = 0;
   }
   return;
 }

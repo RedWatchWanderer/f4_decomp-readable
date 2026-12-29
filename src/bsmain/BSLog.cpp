@@ -429,30 +429,30 @@ extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 extern void BSThread_dtor(uint64_t);
 
-void LogWriteThread_dtor(uint64_t *argument1)
+void LogWriteThread_dtor(uint64_t *self)
 {
   char value1;
 
-  *(uint8_t *)(argument1 + 0xb) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(LogWriteThread_vftable);
-  SetEvent((void *)(argument1[10]));
-  value1 = *(char *)((int64_t)argument1 + 0x59);
+  *(uint8_t *)(self + 0xb) = 0;
+  *self = reinterpret_cast<uint64_t>(LogWriteThread_vftable);
+  SetEvent((void *)(self[10]));
+  value1 = *(char *)((int64_t)self + 0x59);
   while (value1 != '\0') {
     Sleep((uint32_t)(0x14));
-    value1 = *(char *)((int64_t)argument1 + 0x59);
+    value1 = *(char *)((int64_t)self + 0x59);
   }
-  if (argument1[0xd] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0xd));
-    *(uint32_t *)(argument1 + 0xf) = 0;
-    if (argument1[0xd] != 0) {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0xd));
-      *(uint32_t *)(argument1 + 0xf) = 0;
+  if (self[0xd] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0xd));
+    *(uint32_t *)(self + 0xf) = 0;
+    if (self[0xd] != 0) {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0xd));
+      *(uint32_t *)(self + 0xf) = 0;
     }
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0xf));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0xd));
-  CloseHandle((void *)(argument1[10]));
-  BSThread_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 0xf));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xd));
+  CloseHandle((void *)(self[10]));
+  BSThread_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_LogWriteThread_dtor
@@ -733,7 +733,7 @@ int WriteToFile_BSSystemFile_char(__int64 obj, __int64 value, int value2)
     __int64 value4;
     __int64 value5;
     unsigned char flag;
-    unsigned int value6;
+    unsigned int doWrite;
     value3 = value;
     value4 = (unsigned int)value2;
     value5 = 0;
@@ -741,10 +741,10 @@ int WriteToFile_BSSystemFile_char(__int64 obj, __int64 value, int value2)
     if (value2 != (unsigned int)0) {
         again:
         if (flag != 0) {
-            value6 = BSSystemFile_DoWrite(obj, value3, value4, (__int64)&value5);
+            doWrite = BSSystemFile_DoWrite(obj, value3, value4, (__int64)&value5);
             *(int*)obj &= -2147483647 - 1;
-            *(int*)obj |= (int)value6;
-            if (value6 != 0) {
+            *(int*)obj |= (int)doWrite;
+            if (doWrite != 0) {
                 flag = 0;
             } else {
                 value4 -= value5;

@@ -121,7 +121,7 @@ public:
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void GetType();
+    virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
     virtual bool GetLocation(BSPathingLocation& arLocation) const;

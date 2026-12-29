@@ -493,9 +493,9 @@ extern char str_empty[];
 extern void* imp_stricmp;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Console_lambda_bdaf523c_helper_func_cdecl(char* arg0)
+bool Console_lambda_bdaf523c_helper_func_cdecl(char* arMacro)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(arMacro);
     char* value2 = value1 != 0 ? value1 : str_empty;
     uint32_t result3 = reinterpret_cast<uint32_t (*)(char*)>(imp_stricmp)(value2);
     bool value4 = result3 == 0;
@@ -683,9 +683,9 @@ extern char str_empty[];
 extern void* imp_stricmp;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Console_lambda_e1b042e3_helper_func_cdecl(char* arg0)
+bool Console_lambda_e1b042e3_helper_func_cdecl(char* arHotkey)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(arHotkey);
     char* value2 = value1 != 0 ? value1 : str_empty;
     uint32_t result3 = reinterpret_cast<uint32_t (*)(char*)>(imp_stricmp)(value2);
     bool value4 = result3 == 0;
@@ -749,7 +749,7 @@ extern void ConsoleMacro_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern uint64_t BSStringUtilities_IsWhitespace(uint64_t);
 
-void ReadConsoleFiles(uint8_t *argument1)
+void ReadConsoleFiles(uint8_t *apUserName)
 {
   char value1;
   uint64_t value2;
@@ -781,11 +781,11 @@ void ReadConsoleFiles(uint8_t *argument1)
     BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleHotkeyArray_2));
     ConsoleHotkeyArray_iSize = 0;
   }
-  while ((argument1 != (uint8_t *)0x0 && (value1 = (char)BSStringUtilities_IsWhitespace((uint64_t)(*argument1)), value1 != '\0'))) {
-    argument1 = argument1 + 1;
+  while ((apUserName != (uint8_t *)0x0 && (value1 = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), value1 != '\0'))) {
+    apUserName = apUserName + 1;
   }
-  ReadConsoleFile_2((uint64_t)(sConsoleDefaultINIFile_uValue_str), (uint64_t)(argument1), (uint8_t)(1));
-  ReadConsoleFile_2((uint64_t)(sConsoleINIFile_uValue_str), (uint64_t)(argument1), (uint8_t)(0));
+  ReadConsoleFile_2((uint64_t)(sConsoleDefaultINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(1));
+  ReadConsoleFile_2((uint64_t)(sConsoleINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(0));
   return;
 }
 }   // namespace ns_ReadConsoleFiles
@@ -2888,17 +2888,17 @@ void Script_ctor(char*);
 extern char* Console_pScopeQuest;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ConsoleCommand_ctor(char* p0)
+char* ConsoleCommand_ctor(char* self)
 {
-    Script_ctor(p0);
-    Script_ctor((p0 + 0x80));
-    TESForm_SetTemporary(p0);
-    TESForm_SetTemporary((p0 + 0x80));
+    Script_ctor(self);
+    Script_ctor((self + 0x80));
+    TESForm_SetTemporary(self);
+    TESForm_SetTemporary((self + 0x80));
     char* v5 = Console_pScopeQuest;
-    *reinterpret_cast<char**>((p0 + 0x58)) = v5;
+    *reinterpret_cast<char**>((self + 0x58)) = v5;
     char* v6 = Console_pScopeQuest;
-    *reinterpret_cast<char**>((p0 + 0xD8)) = v6;
-    return p0;
+    *reinterpret_cast<char**>((self + 0xD8)) = v6;
+    return self;
 }
 }   // namespace ns_ConsoleCommand_ctor
 
@@ -2966,16 +2966,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         Script_dtor((uint64_t)(value1 + 0x80));
         Script_dtor((uint64_t)(value1));
@@ -2983,11 +2983,11 @@ void BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor(int64_t *argument1)
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_dtor
@@ -2999,27 +2999,27 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         ConsoleHotkey_dtor((uint64_t)(value1));
         value1 = value1 + 0x30;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_dtor
@@ -3031,27 +3031,27 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         ConsoleMacro_dtor((uint64_t)(value1));
         value1 = value1 + 0x30;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_dtor
@@ -3085,25 +3085,25 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ConsoleHotkey_dtor(char* arg0)
+void ConsoleHotkey_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     if (value1 != 0) {
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
+        *reinterpret_cast<char**>((self + 0x10)) = 0;
     }
-    char* value5 = *reinterpret_cast<char**>(arg0);
+    char* value5 = *reinterpret_cast<char**>(self);
     if (value5 != 0) {
         int value6 = MemoryManager_Instance_uiinitFence;
         if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>(arg0) = 0;
+        *reinterpret_cast<char**>(self) = 0;
     }
 }
 }   // namespace ns_ConsoleHotkey_dtor
@@ -3116,25 +3116,25 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ConsoleMacro_dtor(char* arg0)
+void ConsoleMacro_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     if (value1 != 0) {
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
+        *reinterpret_cast<char**>((self + 0x10)) = 0;
     }
-    char* value5 = *reinterpret_cast<char**>(arg0);
+    char* value5 = *reinterpret_cast<char**>(self);
     if (value5 != 0) {
         int value6 = MemoryManager_Instance_uiinitFence;
         if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>(arg0) = 0;
+        *reinterpret_cast<char**>(self) = 0;
     }
 }
 }   // namespace ns_ConsoleMacro_dtor
@@ -3552,17 +3552,17 @@ uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized(char* arg0)
+uint32_t BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized(char* self)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((arg0 + 0x10), &out1, value1, 0x100);
+    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x100);
     return result2;
 }
 }   // namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized
@@ -3777,11 +3777,11 @@ Item* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_GetAt(Item** items, uint32_t i
 // @f4 0x141262540
 namespace ns_ButtonEvent_GetBSButtonCode {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t ButtonEvent_GetBSButtonCode(char* arg0)
+uint32_t ButtonEvent_GetBSButtonCode(char* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
     uint32_t value2 = value1 == 2 ? 0x10000 : 0;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x30));
     uint32_t value4 = value2 | value3;
     return value4;
 }

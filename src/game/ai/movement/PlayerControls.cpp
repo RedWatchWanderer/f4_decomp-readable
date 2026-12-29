@@ -34,6 +34,8 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BGSEquipIndex.h"
 #include "AIProcess.h"
+#include "fields/PlayerControls.h"
+#include "fields/PlayerCharacter.h"
 
 // @f4 0x140f421e0
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
@@ -391,14 +393,14 @@ int PlayerControls::ProcessEvent(const MenuName& arEvent, void*)
 namespace ns_PlayerControls_ProcessEvent_MenuModeChangeEvent {
 uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
-uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t arg1, uint64_t arg2)
+uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arEvent + 0x8);
     if (!(value1 == 0)) {
-        PlayerControls_SetupHeldStatesForForceRelease((arg1 + 0xffffffffffffffe8ULL));
+        PlayerControls_SetupHeldStatesForForceRelease((self + 0xffffffffffffffe8ULL));
         return 0;
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x74) = 1;
+    *reinterpret_cast<uint8_t*>(self + 0x74) = 1;
     return 0;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_MenuModeChangeEvent
@@ -407,14 +409,14 @@ uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t arg1, uint64_t
 namespace ns_PlayerControls_ProcessEvent_TESFurnitureEvent {
 extern uint64_t pPlayer_2;
 
-uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t arg1, uint64_t arg2)
+uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t arEvent)
 {
     const uint64_t value1 = pPlayer_2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEvent);
     if (!(value2 != value1)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEvent + 0x10);
         if (!(value3 != 0)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x68) = static_cast<uint8_t>(0);
+            *reinterpret_cast<uint8_t*>(self + 0x68) = static_cast<uint8_t>(0);
             return 0;
         }
         return 0;
@@ -1156,22 +1158,22 @@ public:
 };
 uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
-uint64_t PlayerControls_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     uint8_t outputValue1;
-    BGSLoadGameBuffer_LoadDataEndian(arg2, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1f0);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x1f0);
     const uint8_t value3 = outputValue1;
     reinterpret_cast<DispatchInterface_35*>(value2)->Invoke(static_cast<uint32_t>(value3));
-    BGSLoadGameBuffer_LoadDataEndian(arg2, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x220);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x220);
     const uint8_t value8 = outputValue1;
     reinterpret_cast<DispatchInterface_5d*>(value7)->Invoke(static_cast<uint32_t>(value8));
-    BGSLoadGameBuffer_LoadDataEndian(arg2, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(arg1 + 0x228);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 1, 1);
+    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x228);
     const uint8_t value13 = outputValue1;
     reinterpret_cast<DispatchInterface_85*>(value12)->Invoke(static_cast<uint32_t>(value13));
-    const uint64_t callResult7 = PlayerControls_SetupHeldStatesForForceRelease(arg1);
+    const uint64_t callResult7 = PlayerControls_SetupHeldStatesForForceRelease(self);
     return callResult7;
 }
 }   // namespace ns_PlayerControls_LoadGame
@@ -1180,7 +1182,7 @@ uint64_t PlayerControls_LoadGame(uint64_t arg1, uint64_t arg2)
 namespace ns_PlayerControls_FinishLoadGame {
 // PlayerControls_FinishLoadGame: sets a bool flag at far offset 0x8c.
 // src: reasoned â€” immediate byte store to an unknown owner (Q4).
-void PlayerControls_FinishLoadGame(void* self) { *(bool*)((char*)self + 0x8c) = true; }
+void PlayerControls_FinishLoadGame(void* self) { ((fields::PlayerControls *)self)->Data_bCheckHeldStates = true; }
 }   // namespace ns_PlayerControls_FinishLoadGame
 
 // @f4 0x140f43ff0
@@ -2807,9 +2809,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1e2adfbd(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_165fdcca(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_165fdcca(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -3486,10 +3488,10 @@ void BSFixedString_dtor(char*);
 extern char BSInputEventUser_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void AttackBlockHandler_dtor(char* arg0)
+void AttackBlockHandler_dtor(char* self)
 {
-    BSFixedString_dtor((arg0 + 0x30));
-    *reinterpret_cast<char**>(arg0) = BSInputEventUser_vftable;
+    BSFixedString_dtor((self + 0x30));
+    *reinterpret_cast<char**>(self) = BSInputEventUser_vftable;
 }
 }   // namespace ns_AttackBlockHandler_dtor
 
@@ -5736,7 +5738,7 @@ namespace ns_PlayerCharacter_SetLoopingActivateRef {
 // src: reasoned - copy int from arg2 into 0xa5c
 void PlayerCharacter_SetLoopingActivateRef(void* self, void* other)
 {
-    *(int*)((char*)self + 0xa5c) = *(int*)other;
+    *(int *)&((fields::PlayerCharacter *)self)->hLoopingActivateRef_iBits = *(int*)other;
 }
 }   // namespace ns_PlayerCharacter_SetLoopingActivateRef
 

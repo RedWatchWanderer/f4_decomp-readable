@@ -2151,13 +2151,13 @@ struct Object {
     void* list;
 };
 
-void BSTScatterTableBase_SetAtImpl_MovementArbiter(Object* self, void** arg2, void* arg3)
+void BSTScatterTableBase_SetAtImpl_MovementArbiter(Object* self, void** aKey, void* aValue)
 {
     uint32_t scratch;
-    BSCRC32_GenerateCRC_uint64(&scratch, *arg2, false);
+    BSCRC32_GenerateCRC_uint64(&scratch, *aKey, false);
     uint32_t value = scratch;
     uint8_t out;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->list, value, arg2, arg3, &out))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(self, self->list, value, aKey, aValue, &out))
         BSTScatterTableBase_Rehash_MovementArbiter(self);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter_2

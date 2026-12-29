@@ -189,12 +189,8 @@ public:
 BGSProjectile::BGSProjectile()
 {
     formType = 0x33;
-#ifdef __clang__
     // The reduced class declaration omits virtual slots before InitializeData.
     BGSProjectile::InitializeData();
-#else
-    InitializeData();
-#endif
 }
 }   // namespace ns_BGSProjectile_ctor
 

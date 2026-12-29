@@ -19,10 +19,10 @@ void Scaleform_Render_ShapeMeshProvider_dtor(Object*);
 
 void Scaleform_Render_ShapeDataFloatMP_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u88;
-	if (v0)
+	unsigned __int64 u882 = apThis->u88;
+	if (u882)
 	{
-	Scaleform_RefCountImpl_Release(v0);
+	Scaleform_RefCountImpl_Release(u882);
 	}
 	Scaleform_Render_ShapeMeshProvider_dtor(apThis);
 }

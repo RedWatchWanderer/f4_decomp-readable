@@ -128,12 +128,12 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_TESQuest_80_vftable[];
 
-uint64_t ConcreteFormFactory_TESQuest_80_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t ConcreteFormFactory_TESQuest_80_ctor(uint64_t self, uint64_t apName)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_TESQuest_80_vftable);
-    IFormFactory_RegisterFormFactory(0x50, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apName;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_TESQuest_80_vftable);
+    IFormFactory_RegisterFormFactory(0x50, self);
+    return self;
 }
 }   // namespace ns_ConcreteFormFactory_TESQuest_80_ctor
 
@@ -1591,13 +1591,13 @@ int TESQuest_ForEachTopicFunctor_operator_call_ClearAllSaidOnceInfosFunctor(void
 namespace ns_TESQuest_ForEachTopicFunctor_operator_call_ContainsDialogueOfSubtypeFunctor {
 uint64_t BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(uint64_t, uint64_t);
 
-uint32_t TESQuest_ForEachTopicFunctor_operator_call_ContainsDialogueOfSubtypeFunctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t TESQuest_ForEachTopicFunctor_operator_call_ContainsDialogueOfSubtypeFunctor(uint64_t self, uint64_t arg2, uint64_t apArray)
 {
-    if (arg3 == 0) {
+    if (apArray == 0) {
         return 1;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(arg3, value1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(apArray, value1);
     return 1;
 }
 }   // namespace ns_TESQuest_ForEachTopicFunctor_operator_call_ContainsDialogueOfSubtypeFunctor
@@ -1612,9 +1612,9 @@ struct TargetObject {
     void* unk_field_0;
 };
 
-int32_t TESQuest_ForEachTopicFunctor_operator_call_ContainsKeywordDialogueFunctor(TargetObject* self, void* param_rdx, void* param_r8) {
-    if (param_r8 != nullptr) {
-        BSTArray_ForEach_ContainsKeywordDialogueFunctor(param_r8, self->unk_field_0);
+int32_t TESQuest_ForEachTopicFunctor_operator_call_ContainsKeywordDialogueFunctor(TargetObject* self, void* param_rdx, void* apArray) {
+    if (apArray != nullptr) {
+        BSTArray_ForEach_ContainsKeywordDialogueFunctor(apArray, self->unk_field_0);
     }
 
     return 1;
@@ -1631,9 +1631,9 @@ struct TargetObject {
     void* unk_field_0;
 };
 
-int32_t TESQuest_ForEachTopicFunctor_operator_call_GetAllMatchingInfosFunctor(TargetObject* self, void* param_rdx, void* param_r8) {
-    if (param_r8 != nullptr) {
-        BSTArray_ForEach_GetAllMatchingInfosFunctor(param_r8, self->unk_field_0);
+int32_t TESQuest_ForEachTopicFunctor_operator_call_GetAllMatchingInfosFunctor(TargetObject* self, void* param_rdx, void* apArray) {
+    if (apArray != nullptr) {
+        BSTArray_ForEach_GetAllMatchingInfosFunctor(apArray, self->unk_field_0);
     }
 
     return 1;
@@ -3622,21 +3622,21 @@ extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 uint8_t BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(uint8_t *, uint8_t *);
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
 
-uint32_t BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add(uint8_t *self, uint8_t *a1)
+uint32_t BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add(uint8_t *self, uint8_t *aValue)
 {
-    uint32_t v1;
+    uint32_t addUninitialized;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     m_s18.f1 = self;
-    v1 = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x20);
+    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x20);
     m_s18.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-    if ((v1 != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)v1 * 0x20 + *(int64_t *)self), v2 != (uint64_t *)0x0)) {
-        *v2 = *(uint64_t *)a1;
-        BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB((uint8_t *)(v2 + 1),(uint8_t *)(a1 + 8));
+    if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)addUninitialized * 0x20 + *(int64_t *)self), v2 != (uint64_t *)0x0)) {
+        *v2 = *(uint64_t *)aValue;
+        BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB((uint8_t *)(v2 + 1),(uint8_t *)(aValue + 8));
     }
-    return v1;
+    return addUninitialized;
 }
 }   // namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add
 
@@ -5021,16 +5021,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t *value1;
   uint64_t value2;
 
-  if (*argument1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value1 = (int64_t *)(*argument1 + 8);
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+  if (*self != 0) {
+    if (*(uint32_t *)(self + 2) != 0) {
+      value1 = (int64_t *)(*self + 8);
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         if (*value1 != 0) {
           BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -5042,10 +5042,10 @@ void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(int64_t *a
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -5410,8 +5410,8 @@ void FindRefConditionalStateData_Clear(Object* apThis)
 	apThis->u88 = 0;
 	apThis->u98 = 0;
 	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = FindRefConditionalStateData_Reset(apThis);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 reset = FindRefConditionalStateData_Reset(apThis);
+	unsigned __int64 v1 = reset;
 	apThis->ud0 = 0;
 }
 }   // namespace ns_FindRefConditionalStateData_Clear
@@ -7263,18 +7263,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_BGSLocation_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_BGSLocation_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,

@@ -176,11 +176,11 @@ typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t hkMemoryMeshVertexBufferClass[];
 extern void hkClass_equals(uint64_t, uint64_t);
 
-void hkMemoryMeshMaterial_isCompatible(uint64_t argument1,int64_t *argument2)
+void hkMemoryMeshMaterial_isCompatible(uint64_t self,int64_t *buffer)
 {
   uint64_t value1;
 
-  value1 = ((Callback1R)(*(uint64_t *)(*argument2 + 0x10)))((uint64_t)(argument2));
+  value1 = ((Callback1R)(*(uint64_t *)(*buffer + 0x10)))((uint64_t)(buffer));
   hkClass_equals((uint64_t)(hkMemoryMeshVertexBufferClass), (uint64_t)(value1));
   return;
 }
@@ -253,12 +253,12 @@ namespace ns_hkMemoryMeshMaterial_addTexture {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkMemoryMeshMaterial_reserveTextureSlot(void);
 
-void hkMemoryMeshMaterial_addTexture(int64_t *argument1,uint64_t argument2)
+void hkMemoryMeshMaterial_addTexture(int64_t *self,uint64_t texture)
 {
-  uint32_t value1;
+  uint32_t reserveTextureSlot;
 
-  value1 = (uint32_t)hkMemoryMeshMaterial_reserveTextureSlot();
-                     ((Callback3V)(*(uint64_t *)(*argument1 + 0x68)))((uint64_t)(argument1), (uint64_t)(value1), (uint64_t)(argument2));
+  reserveTextureSlot = (uint32_t)hkMemoryMeshMaterial_reserveTextureSlot();
+                     ((Callback3V)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(reserveTextureSlot), (uint64_t)(texture));
   return;
 }
 }   // namespace ns_hkMemoryMeshMaterial_addTexture

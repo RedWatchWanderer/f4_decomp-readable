@@ -251,9 +251,9 @@ extern "C" {
     void flexDestroyTriangleMesh_2(void* param);
 }
 
-int32_t CollisionGeometryCache_lambda_a6001c0d_operator_call(void* param_rdi, void* param_rsi)
+int32_t CollisionGeometryCache_lambda_a6001c0d_operator_call(void* self, void* m)
 {
-    flexDestroyTriangleMesh_2(param_rsi);
+    flexDestroyTriangleMesh_2(m);
     return 1;
 }
 }   // namespace ns_CollisionGeometryCache_lambda_a6001c0d_operator_call
@@ -5273,14 +5273,14 @@ void std_List_buy_Freenode(void*, void* block)
 namespace ns_std_list_Incsize {
 extern unsigned char str_list_T_too_long[];
 
-uint64_t std_list_Incsize(uint64_t arg1, uint64_t arg2)
+uint64_t std_list_Incsize(uint64_t self, uint64_t _Count)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!((0x7fffffffffffffeULL - value1) >= arg2)) {
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!((0x7fffffffffffffeULL - value1) >= _Count)) {
         std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(str_list_T_too_long)));
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value1 + arg2;
-    return value1 + arg2;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value1 + _Count;
+    return value1 + _Count;
 }
 }   // namespace ns_std_list_Incsize
 

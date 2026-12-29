@@ -1658,12 +1658,12 @@ void ActorValueInfo::ClearData()
 
 // @f4 0x14069f5f0
 namespace ns_ActorValueInfo_AddEnumeration {
-void ActorValueInfo_AddEnumeration(uint64_t arg1, uint64_t arg2)
+void ActorValueInfo_AddEnumeration(uint64_t self, uint64_t acName)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x178);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x178);
     if (!(static_cast<uint32_t>(static_cast<uint64_t>(value1) + 0x1) >= 10)) {
-        *reinterpret_cast<uint64_t*>(arg1 + (static_cast<uint64_t>(value1) * 8) + 0x110) = arg2;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x178) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x178) + 1);
+        *reinterpret_cast<uint64_t*>(self + (static_cast<uint64_t>(value1) * 8) + 0x110) = acName;
+        *reinterpret_cast<uint32_t*>(self + 0x178) = (*reinterpret_cast<const uint32_t*>(self + 0x178) + 1);
     }
 }
 }   // namespace ns_ActorValueInfo_AddEnumeration
@@ -2938,14 +2938,14 @@ bad_alloc:
 namespace ns_std_Callable_fun_ApplyX {
 typedef uint64_t (*HelperCallback_35)(uint64_t, uint64_t, float, float, uint64_t);
 
-void std_Callable_fun_ApplyX(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+void std_Callable_fun_ApplyX(uint64_t self, uint64_t _V0, uint64_t _V1, uint64_t _V2, uint64_t _V3, uint64_t _V4)
 {
-    const float value111 = *reinterpret_cast<const float*>(arg4);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg6);
-    const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg2);
-    const float value411 = *reinterpret_cast<const float*>(arg5);
-    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg1);
-    reinterpret_cast<HelperCallback_35>(value451)(value301, arg3, value111, value411, value191);
+    const float value111 = *reinterpret_cast<const float*>(_V2);
+    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(_V4);
+    const uint64_t value301 = *reinterpret_cast<const uint64_t*>(_V0);
+    const float value411 = *reinterpret_cast<const float*>(_V3);
+    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self);
+    reinterpret_cast<HelperCallback_35>(value451)(value301, _V1, value111, value411, value191);
 }
 }   // namespace ns_std_Callable_fun_ApplyX
 
@@ -3321,12 +3321,12 @@ struct Wrapper
     Target* target;
 };
 
-void std_Func_class_operator_call_Actor(Wrapper* wrapper, uint64_t arg2, void* arg3, float arg4, uint64_t arg5, uint64_t arg6)
+void std_Func_class_operator_call_Actor(Wrapper* wrapper, uint64_t _Vx0, void* _Vx1, float _Vx2, uint64_t _Vx3, uint64_t _Vx4)
 {
     Target* target = wrapper->target;
     if (!target)
         std::_Xbad_function_call();
-    target->unk10(&arg2, arg3, &arg4, &arg5, &arg6);
+    target->unk10(&_Vx0, _Vx1, &_Vx2, &_Vx3, &_Vx4);
 }
 }   // namespace ns_std_Func_class_operator_call_Actor
 
@@ -4054,14 +4054,14 @@ void* std_Func_impl_Do_call_ActorValueOwner_Callback::std_Func_impl_Do_call_Acto
 namespace ns_std_Func_impl_Do_call_Actor {
 typedef uint64_t (*HelperCallback_36)(uint64_t, uint64_t, float, float, uint64_t);
 
-void std_Func_impl_Do_call_Actor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
+void std_Func_impl_Do_call_Actor(uint64_t self, uint64_t _V0, uint64_t _V1, uint64_t _V2, uint64_t _V3, uint64_t _V4)
 {
-    const float value111 = *reinterpret_cast<const float*>(arg4);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg6);
-    const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg2);
-    const float value411 = *reinterpret_cast<const float*>(arg5);
-    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    reinterpret_cast<HelperCallback_36>(value451)(value301, arg3, value111, value411, value191);
+    const float value111 = *reinterpret_cast<const float*>(_V2);
+    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(_V4);
+    const uint64_t value301 = *reinterpret_cast<const uint64_t*>(_V0);
+    const float value411 = *reinterpret_cast<const float*>(_V3);
+    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    reinterpret_cast<HelperCallback_36>(value451)(value301, _V1, value111, value411, value191);
 }
 }   // namespace ns_std_Func_impl_Do_call_Actor
 

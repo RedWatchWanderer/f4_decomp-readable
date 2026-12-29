@@ -34,6 +34,8 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/CombatObjectBase.h"
+#include "fields/CombatCoverLocation.h"
+#include "fields/CombatCoverSearch.h"
 
 // @f4 0x14101f4e0
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -257,12 +259,12 @@ uint8_t* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPa
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x98;
+        return static_cast<char*>(self) + 0x98;
     }
     return nullptr;
 }
@@ -272,12 +274,12 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestG
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x78;
+        return static_cast<char*>(self) + 0x78;
     }
     return nullptr;
 }
@@ -287,12 +289,12 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_Comb
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x40;
+        return static_cast<char*>(self) + 0x40;
     }
     return nullptr;
 }
@@ -1181,7 +1183,7 @@ namespace ns_CombatCoverLocation_QAttackOffset {
 // src: reasoned - float at offset 0xb4
 float CombatCoverLocation_QAttackOffset(void* self)
 {
-    return *(float*)((char*)self + 0xb4);
+    return ((fields::CombatCoverLocation *)self)->fAttackOffset;
 }
 }   // namespace ns_CombatCoverLocation_QAttackOffset
 
@@ -1582,7 +1584,7 @@ namespace ns_CombatCoverSearch_QCurrentDistance {
 // src: reasoned - float at offset 0x164
 float CombatCoverSearch_QCurrentDistance(void* self)
 {
-    return *(float*)((char*)self + 0x164);
+    return ((fields::CombatCoverSearch *)self)->fCurrentDistance;
 }
 }   // namespace ns_CombatCoverSearch_QCurrentDistance
 
@@ -2486,8 +2488,8 @@ struct SmartPtr {
 };
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 extern "C" bool CombatPathManager_QueuePath(void*, void*, const SmartPtr& p);
-bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindCover(Ref** self, void* arg2) {
-    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, arg2, SmartPtr(*self));
+bool CombatPathRequest_Queue_CombatPathingGoalPolicyFindCover(Ref** self, void* apPath) {
+    return CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, SmartPtr(*self));
 }
 }   // namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFindCover
 
@@ -2673,27 +2675,27 @@ public:
 
 extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arg1, uint64_t arg2)
+uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64_t arVal)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<DispatchInterface_20*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_20*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_35*>(value5)->Invoke(value4);
-        *reinterpret_cast<uint64_t*>(arg2) = callResult2;
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(arg2 + 0x8);
-        const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg1);
-        reinterpret_cast<DispatchInterface_5b*>(arg1)->Invoke(arg2 + 0x10);
+        *reinterpret_cast<uint64_t*>(arVal) = callResult2;
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
+        const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
+        const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arStream);
+        reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(arVal + 0x10);
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arg2) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(arg2 + 0x8);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arg1)->Invoke(arg2 + 0x10);
+    *reinterpret_cast<uint64_t*>(arVal) = 0;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arStream)->Invoke(arVal + 0x10);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Read
@@ -2735,24 +2737,24 @@ public:
 
 extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
-uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arg1, uint64_t arg2)
+uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, uint64_t arVal)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    reinterpret_cast<DispatchInterface_20*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_20*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
     if (!(value4 == 0)) {
         const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_35*>(value5)->Invoke(value4);
-        *reinterpret_cast<uint64_t*>(arg2) = callResult2;
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1);
-        reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(arg2 + 0x8);
+        *reinterpret_cast<uint64_t*>(arVal) = callResult2;
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
+        reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arg2) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arg1)->Invoke(arg2 + 0x8);
+    *reinterpret_cast<uint64_t*>(arVal) = 0;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arStream);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_4e*>(arStream)->Invoke(arVal + 0x8);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshTriHandle_Read

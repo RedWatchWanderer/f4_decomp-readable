@@ -5,6 +5,7 @@
 #include <cmath>
 #include <math.h>
 #include "shared/IDebugText.h"
+#include "fields/DebugText.h"
 
 // @f4 0x14211b780
 namespace ns_DebugText_GetDebugText_char {
@@ -109,9 +110,9 @@ extern unsigned char pDebugTextList_0_fY[];
 extern unsigned char pDebugTextList_at_18[];
 extern unsigned char DebugText_GetDebugText_data[];
 
-__int64 DebugText_GetDebugText(__int64 obj, float x, float x2, int value)
+__int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
 {
-    unsigned int value2;
+    unsigned int xPrintData_iSize2;
     unsigned int index;
     unsigned int index2;
     __int64 ptr;
@@ -121,27 +122,27 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float x2, int value)
     __int64 value3;
     __int64 value4;
     __int64 value5;
-    value2 = *(int*)((char*)obj + 0x30);
+    xPrintData_iSize2 = *(int *)&((fields::DebugText *)obj)->xPrintData_iSize;
     index = 0;
     index2 = index;
-    if (value2 != 0) {
-        ptr = *(__int64*)((char*)obj + 0x20);
+    if (xPrintData_iSize2 != 0) {
+        ptr = *(__int64 *)&((fields::DebugText *)obj)->xPrintData_pBuffer;
         cursor = ptr;
         do {
             ptr2 = *(__int64*)*(__int64*)cursor;
             if (!(x != *(float*)ptr2)) {
-                if (!(x2 != *(float*)((char*)ptr2 + 4))) {
+                if (!(afY != *(float*)((char*)ptr2 + 4))) {
                     if (*(int*)((char*)ptr2 + 8) == (int)(unsigned int)value) goto done;
                 }
             }
             ++index2;
             cursor += 8;
-        } while (index2 < value2);
+        } while (index2 < xPrintData_iSize2);
     }
     cursor2 = (__int64)pDebugTextList_0_fY;
     do {
         if (!(x != *(float*)((char*)cursor2 - 4))) {
-            if (!(x2 != *(float*)cursor2)) {
+            if (!(afY != *(float*)cursor2)) {
                 if (*(int*)((char*)cursor2 + 4) == (int)(unsigned int)value) goto done2;
             }
         }

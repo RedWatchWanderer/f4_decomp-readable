@@ -1208,9 +1208,9 @@ int hkbCompiledExpressionSet::getPrecedence(Token::Operator op) {
 
 // @f4 0x141a65890
 namespace ns_hkbCompiledExpressionSet_getFunctionArgumentCount {
-int hkbCompiledExpressionSet_getFunctionArgumentCount(uint8_t *self,int a1)
+int hkbCompiledExpressionSet_getFunctionArgumentCount(uint8_t *self,int op)
 {
-    switch(a1) {
+    switch(op) {
     case 1:
         return 0;
     default:
@@ -1264,12 +1264,12 @@ typedef struct {
     char pad2[0x18];    // +0x18..+0x2f
     void** m_ptrData;   // +0x30
 } Holder;
-float getVariableValue(Tok** a0, Holder const* a1, int const* a2, int a3)
+float getVariableValue(Tok** variableInfos, Holder const* variableValues, int const* idMap, int variableIndex)
 {
-    Holder const* h = a1;
-    long long idx = a3;
-    int n = a2[idx];
-    signed char type = (*a0)[idx].m_type;
+    Holder const* h = variableValues;
+    long long idx = variableIndex;
+    int n = idMap[idx];
+    signed char type = (*variableInfos)[idx].m_type;
 
     switch (type) {
     case 0: { bool b = h->m_intData[n] != 0; return (float)b; }
@@ -1289,18 +1289,18 @@ float getVariableValue(Tok** a0, Holder const* a1, int const* a2, int a3)
 
 // @f4 0x141a659f0
 namespace ns_hkArrayUtil_construct_hkbCompiledExpressionSet_Token {
-void hkArrayUtil_construct_hkbCompiledExpressionSet_Token(uint32_t *argument1,int argument2)
+void hkArrayUtil_construct_hkbCompiledExpressionSet_Token(uint32_t *t,int n)
 {
   int64_t value1;
 
-  value1 = (int64_t)argument2;
-  if (0 < argument2) {
+  value1 = (int64_t)n;
+  if (0 < n) {
     do {
-      if (argument1 != (uint32_t *)0x0) {
-        *argument1 = 0;
-        *(uint16_t *)(argument1 + 1) = 0;
+      if (t != (uint32_t *)0x0) {
+        *t = 0;
+        *(uint16_t *)(t + 1) = 0;
       }
-      argument1 = argument1 + 2;
+      t = t + 2;
       value1 = value1 + -1;
     } while (value1 != 0);
   }
@@ -1310,17 +1310,17 @@ void hkArrayUtil_construct_hkbCompiledExpressionSet_Token(uint32_t *argument1,in
 
 // @f4 0x141a65a20
 namespace ns_hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token {
-void hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token(uint64_t *argument1,int argument2,uint64_t *argument3)
+void hkArrayUtil_constructWithCopy_hkbCompiledExpressionSet_Token(uint64_t *t,int n,uint64_t *tcopy)
 {
   int64_t value1;
 
-  value1 = (int64_t)argument2;
-  if (0 < argument2) {
+  value1 = (int64_t)n;
+  if (0 < n) {
     do {
-      if (argument1 != (uint64_t *)0x0) {
-        *argument1 = *argument3;
+      if (t != (uint64_t *)0x0) {
+        *t = *tcopy;
       }
-      argument1 = argument1 + 1;
+      t = t + 1;
       value1 = value1 + -1;
     } while (value1 != 0);
   }

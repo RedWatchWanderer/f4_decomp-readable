@@ -241,12 +241,12 @@ struct Self
 
 // Initialises the limb IK modifier.
 // src: reasoned name
-Self* BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef a2)
+Self* BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(Self* self, IntRef flag)
 {
-    hkbNode_ctor_hkFinishLoadedObjectFlag(self, a2.m_value);
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_value);
     self->m_pVtbl = BSLimbIKModifier_vftable;
     self->m_p78 = NULL;
-    if (a2.m_value != 0)
+    if (flag.m_value != 0)
         self->m_b43 = 0x73;
     return self;
 }

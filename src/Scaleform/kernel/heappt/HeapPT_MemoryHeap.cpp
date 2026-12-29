@@ -343,7 +343,7 @@ void Scaleform_MemoryHeapPT_FreeSysDirect()
 namespace ns_Scaleform_MemoryHeapPT_GetAllocHeap {
 extern uint64_t Scaleform_HeapPT_GlobalPageTable;
 
-uint64_t Scaleform_MemoryHeapPT_GetAllocHeap(uint64_t argument1,uint64_t argument2)
+uint64_t Scaleform_MemoryHeapPT_GetAllocHeap(uint64_t self,uint64_t thisPtr)
 
 {
 
@@ -357,13 +357,13 @@ uint64_t Scaleform_MemoryHeapPT_GetAllocHeap(uint64_t argument1,uint64_t argumen
 
                 (*(int64_t *)
 
-                  (*(int64_t *)(Scaleform_HeapPT_GlobalPageTable + 8 + (argument2 >> 0x34) * 0x10) +
+                  (*(int64_t *)(Scaleform_HeapPT_GlobalPageTable + 8 + (thisPtr >> 0x34) * 0x10) +
 
-                  (uint64_t)((uint32_t)(argument2 >> 0x28) & 0xfff) * 0x10) +
+                  (uint64_t)((uint32_t)(thisPtr >> 0x28) & 0xfff) * 0x10) +
 
-                (uint64_t)((uint32_t)(argument2 >> 0x1c) & 0xfff) * 0x10) +
+                (uint64_t)((uint32_t)(thisPtr >> 0x1c) & 0xfff) * 0x10) +
 
-              (argument2 >> 0x14 & 0xff) * 0x10) + (argument2 >> 0xc & 0xff) * 8) + 0x28);
+              (thisPtr >> 0x14 & 0xff) * 0x10) + (thisPtr >> 0xc & 0xff) * 8) + 0x28);
 
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_GetAllocHeap
@@ -844,16 +844,16 @@ extern uint64_t Scaleform_MemoryHeap_CreateRootHeapPT(uint64_t);
 extern void Scaleform_HeapPT_PageTable_Init(void);
 extern void Scaleform_HeapPT_HeapRoot_ctor(uint64_t, uint64_t);
 
-bool Scaleform_SysAllocPaged_initHeapEngine(uint64_t argument1,uint64_t argument2)
+bool Scaleform_SysAllocPaged_initHeapEngine(uint64_t self,uint64_t heapDesc)
 {
-  int64_t value1;
+  int64_t createRootHeapPT;
 
   if ((Scaleform_HeapPT_GlobalPageTable == 0) && (Scaleform_HeapPT_GlobalRoot == 0)) {
     Scaleform_HeapPT_PageTable_Init();
-    Scaleform_HeapPT_HeapRoot_ctor((uint64_t)(RootMem), (uint64_t)(argument1));
+    Scaleform_HeapPT_HeapRoot_ctor((uint64_t)(RootMem), (uint64_t)(self));
   }
-  value1 = Scaleform_MemoryHeap_CreateRootHeapPT((uint64_t)(argument2));
-  return value1 != 0;
+  createRootHeapPT = Scaleform_MemoryHeap_CreateRootHeapPT((uint64_t)(heapDesc));
+  return createRootHeapPT != 0;
 }
 }   // namespace ns_Scaleform_SysAllocPaged_initHeapEngine
 

@@ -482,18 +482,18 @@ namespace ns_TESRegionList_HasData {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t TESRegionDataList_Find(uint64_t, uint32_t);
 
-uint8_t TESRegionList_HasData(int64_t argument1,uint32_t argument2,char argument3)
+uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,char abValidate)
 {
   int64_t *value1;
   char value2;
   int64_t *value3;
 
-  if (argument1 != 0) {
-    for (value1 = (int64_t *)(argument1 + 8); (value1 != (int64_t *)0x0 && (*value1 != 0));
+  if (self != 0) {
+    for (value1 = (int64_t *)(self + 8); (value1 != (int64_t *)0x0 && (*value1 != 0));
         value1 = (int64_t *)value1[1]) {
-      value3 = (int64_t *)TESRegionDataList_Find((uint64_t)(*(uint64_t *)(*value1 + 0x20)), (uint32_t)(argument2));
+      value3 = (int64_t *)TESRegionDataList_Find((uint64_t)(*(uint64_t *)(*value1 + 0x20)), (uint32_t)(aeFind));
       if ((value3 != (int64_t *)0x0) &&
-         ((argument3 == '\0' || (value2 = (char)(((Callback1R)(*(uint64_t *)(*value3 + 0x38))))((uint64_t)(value3)), value2 != '\0')))) {
+         ((abValidate == '\0' || (value2 = (char)(((Callback1R)(*(uint64_t *)(*value3 + 0x38))))((uint64_t)(value3)), value2 != '\0')))) {
         return 1;
       }
     }

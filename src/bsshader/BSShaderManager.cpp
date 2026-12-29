@@ -514,9 +514,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BSShaderManager_State_dtor(uint64_t arg1)
+void BSShaderManager_State_dtor(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1b8);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x1b8);
     if (!(value131 == 0)) {
         const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue251 != 0)) {
@@ -524,7 +524,7 @@ void BSShaderManager_State_dtor(uint64_t arg1)
             reinterpret_cast<DispatchInterface_22*>(value131)->Invoke();
         }
     }
-    const uint64_t value371 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+    const uint64_t value371 = *reinterpret_cast<const uint64_t*>(self + 0x68);
     if (!(value371 == 0)) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
         if (!(atomicValue461 != 0)) {
@@ -553,12 +553,12 @@ void BSShaderManager_SetInterior(uint8_t value)
 namespace ns_BSShaderManager_SetEmittanceRecurse {
 extern "C" void BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(void* arg1, void** arg2);
 
-extern "C" void BSShaderManager_SetEmittanceRecurse(void* param_rcx, void* param_rdx)
+extern "C" void BSShaderManager_SetEmittanceRecurse(void* apObject, void* aColor)
 {
-    if (param_rcx != nullptr)
+    if (apObject != nullptr)
     {
-        void* ptr = param_rdx;
-        BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(param_rcx, &ptr);
+        void* ptr = aColor;
+        BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(apObject, &ptr);
     }
 }
 }   // namespace ns_BSShaderManager_SetEmittanceRecurse
@@ -567,12 +567,12 @@ extern "C" void BSShaderManager_SetEmittanceRecurse(void* param_rcx, void* param
 namespace ns_BSShaderManager_SetExternalEmittanceRecurse {
 extern "C" void BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(void* arg1, void** arg2);
 
-extern "C" void BSShaderManager_SetExternalEmittanceRecurse(void* param_rcx, void* param_rdx)
+extern "C" void BSShaderManager_SetExternalEmittanceRecurse(void* apObject, void* apColor)
 {
-    if (param_rcx != nullptr)
+    if (apObject != nullptr)
     {
-        void* ptr = param_rdx;
-        BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(param_rcx, &ptr);
+        void* ptr = apColor;
+        BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(apObject, &ptr);
     }
 }
 }   // namespace ns_BSShaderManager_SetExternalEmittanceRecurse
@@ -1021,7 +1021,7 @@ extern void BSDFDecals_Compute_ReloadShaders(void);
 extern void BSSkinnedDecalCompute_ReloadShaders(void);
 extern void BSMeshCombinerComputeShader_ReloadShaders(void);
 
-void BSShaderManager_ReloadShaders_bool(uint8_t argument1)
+void BSShaderManager_ReloadShaders_bool(uint8_t abClear)
 {
   int64_t *value1;
   int64_t *value2;
@@ -1033,7 +1033,7 @@ void BSShaderManager_ReloadShaders_bool(uint8_t argument1)
   do {
     value1 = (int64_t *)*value2;
     if (value1 != (int64_t *)0x0) {
-      ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(argument1));
+      ((Callback2V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(abClear));
     }
     value2 = value2 + 1;
     value3 = value3 + -1;
@@ -3619,11 +3619,11 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSGeometry_BSTScatterTableHea
 namespace ns_BSEffectShaderProperty_SetExternalEmitColor {
 uint64_t BSShaderProperty_SetFlag(uint64_t, uint32_t, bool);
 
-uint64_t BSEffectShaderProperty_SetExternalEmitColor(uint64_t arg1, uint64_t arg2)
+uint64_t BSEffectShaderProperty_SetExternalEmitColor(uint64_t self, uint64_t apColor)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = arg2;
-    const uint64_t callResult1 = BSShaderProperty_SetFlag(arg1, 0x3e, arg2 == 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = 0x7fffffff;
+    *reinterpret_cast<uint64_t*>(self + 0x78) = apColor;
+    const uint64_t callResult1 = BSShaderProperty_SetFlag(self, 0x3e, apColor == 0);
+    *reinterpret_cast<uint32_t*>(self + 0x2c) = 0x7fffffff;
     return callResult1;
 }
 }   // namespace ns_BSEffectShaderProperty_SetExternalEmitColor

@@ -36,6 +36,7 @@
 #include "BSTEventSource.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "fields/TESForm.h"
 
 // @f4 0x140beddf0
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -314,15 +315,15 @@ void WorkshopMenu_ResetOnInput(Object* apThis)
 {
 	Localm38 kLocalm38;
 	Workshop_ContextData_ctor(&kLocalm38, pPlayer_2);
-	unsigned char r1 = Workshop_QNewItemMode();
-	if ((unsigned char)r1)
+	unsigned char newItemMode = Workshop_QNewItemMode();
+	if ((unsigned char)newItemMode)
 	{
 	Workshop_ToggleEditMode(&kLocalm38);
 	}
 	else
 	{
-	unsigned char r3 = Workshop_HasActiveEditItem();
-	if ((unsigned char)r3)
+	unsigned char hasActiveEditItem = Workshop_HasActiveEditItem();
+	if ((unsigned char)hasActiveEditItem)
 	{
 	Workshop_CancelActiveEdit(&kLocalm38);
 	}
@@ -1494,7 +1495,7 @@ int WorkshopMenu_lambda_7802e7d6_operator_call(__int64 obj, __int64 obj2, int va
                     auto t1 = *(__int64*)(t2);
                     value2 = (unsigned int)TESObjectREFR_GetInventoryObjectCount(t1, obj2);
                 }
-                if (*(unsigned char*)((char*)obj2 + 0x1a) == 8) {
+                if (((fields::TESForm *)obj2)->cFormType == 8) {
                     value2 = (unsigned int)value2 + TESObjectREFR_GetComponentItemCount(*(__int64*)*(__int64*)obj, obj2, 1);
                 }
             }
@@ -2884,15 +2885,15 @@ struct Self {
 
 void BGSKeywordForm_ForEachKeyword_lambda_e9665da7(void* obj, void** args);
 
-uint32_t WorkshopMenu_lambda_15081e6c_operator_call(Self* self, void* arg2) {
+uint32_t WorkshopMenu_lambda_15081e6c_operator_call(Self* self, void* apForm) {
     uint32_t res = 1;
-    void* tmp = arg2;
+    void* tmp = apForm;
     if ((*self->f00)->f28 != 0) {
         void* args[11];
         args[0] = &tmp;
         args[1] = self->f10;
         args[2] = self->f18;
-        args[3] = &arg2;
+        args[3] = &apForm;
         args[4] = &self->f20;
         args[5] = self->f28;
         args[6] = self->f30;
@@ -2977,20 +2978,20 @@ typedef uint64_t code_t(...);
 
 extern "C" void WorkshopMenu_lambda_f900566a_operator_call(void*, void*, uint16_t, uint16_t, uint32_t, uint8_t);
 
-uint64_t WorkshopMenu_lambda_6041d409_operator_call(uint64_t *a1,void *a2)
+uint64_t WorkshopMenu_lambda_6041d409_operator_call(uint64_t *self,void *apForm)
 {
   uint16_t u1;
   {
   int64_t l2;
   char c3;
 
-  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)a2 + 0x70) + 8)) ((int64_t)a2 + 0x70,**(uint64_t **)*a1,0));
+  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
   if ((c3 & c3) != '\0') {
-    u1 = *(uint16_t *)a1[4];
-    *(uint16_t *)a1[4] = u1 + 1;
-    l2 = *(int64_t *)(*(int64_t *)(a1[2] + 0x10) + (uint64_t)*(uint32_t *)a1[3] * 8);
-    WorkshopMenu_lambda_f900566a_operator_call((void *)a1[1],a2,*(uint16_t *)(l2 + 0x44),u1,*(uint32_t *)(l2 + 0x40) ,*(uint8_t *)a1[5]);
-    *(uint8_t *)a1[6] = 1;
+    u1 = *(uint16_t *)self[4];
+    *(uint16_t *)self[4] = u1 + 1;
+    l2 = *(int64_t *)(*(int64_t *)(self[2] + 0x10) + (uint64_t)*(uint32_t *)self[3] * 8);
+    WorkshopMenu_lambda_f900566a_operator_call((void *)self[1],apForm,*(uint16_t *)(l2 + 0x44),u1,*(uint32_t *)(l2 + 0x40) ,*(uint8_t *)self[5]);
+    *(uint8_t *)self[6] = 1;
     return 0;
   }
   }
@@ -3020,15 +3021,15 @@ struct Self {
 
 void BGSKeywordForm_ForEachKeyword_lambda_000af948(void* obj, void** args);
 
-uint32_t WorkshopMenu_lambda_9d17101f_operator_call(Self* self, void* arg2) {
+uint32_t WorkshopMenu_lambda_9d17101f_operator_call(Self* self, void* apForm) {
     uint32_t res = 1;
-    void* tmp = arg2;
+    void* tmp = apForm;
     if ((*self->f00)->f28 != 0) {
         void* args[11];
         args[0] = &tmp;
         args[1] = self->f10;
         args[2] = self->f18;
-        args[3] = &arg2;
+        args[3] = &apForm;
         args[4] = &self->f20;
         args[5] = self->f28;
         args[6] = self->f30;
@@ -3119,20 +3120,20 @@ typedef uint64_t code_t(...);
 
 extern "C" void WorkshopMenu_lambda_433b68d9_operator_call(void*, void*, uint16_t, uint16_t, uint32_t, uint8_t);
 
-uint64_t WorkshopMenu_lambda_0ff4a838_operator_call(uint64_t *a1,void *a2)
+uint64_t WorkshopMenu_lambda_0ff4a838_operator_call(uint64_t *self,void *apForm)
 {
   uint16_t u1;
   {
   int64_t l2;
   char c3;
 
-  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)a2 + 0x70) + 8)) ((int64_t)a2 + 0x70,**(uint64_t **)*a1,0));
+  c3 = (char)((**(code_t **)(*(int64_t *)((int64_t)apForm + 0x70) + 8)) ((int64_t)apForm + 0x70,**(uint64_t **)*self,0));
   if ((c3 & c3) != '\0') {
-    u1 = *(uint16_t *)a1[4];
-    *(uint16_t *)a1[4] = u1 + 1;
-    l2 = *(int64_t *)(*(int64_t *)(a1[2] + 0x10) + (uint64_t)*(uint32_t *)a1[3] * 8);
-    WorkshopMenu_lambda_433b68d9_operator_call((void *)a1[1],a2,*(uint16_t *)(l2 + 0x44),u1,*(uint32_t *)(l2 + 0x40) ,*(uint8_t *)a1[5]);
-    *(uint8_t *)a1[6] = 1;
+    u1 = *(uint16_t *)self[4];
+    *(uint16_t *)self[4] = u1 + 1;
+    l2 = *(int64_t *)(*(int64_t *)(self[2] + 0x10) + (uint64_t)*(uint32_t *)self[3] * 8);
+    WorkshopMenu_lambda_433b68d9_operator_call((void *)self[1],apForm,*(uint16_t *)(l2 + 0x44),u1,*(uint32_t *)(l2 + 0x40) ,*(uint8_t *)self[5]);
+    *(uint8_t *)self[6] = 1;
     return 0;
   }
   }
@@ -3974,9 +3975,9 @@ struct Elem1_0
 
 unsigned int BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_float_float_float(Object* apThis, float afArg1, float afArg2, float afArg3)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm48(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm48, v0, 0xc);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm48, capacity2, 0xc);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -6161,11 +6162,11 @@ void BGSCreatedObjectManager_IncrementRef(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTSmartPointer_ctor_WorkshopMenu(char* arg0, char* arg1)
+char* BSTSmartPointer_ctor_WorkshopMenu(char* self, char* aRhs)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(arg0) = value1;
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(aRhs);
+    *reinterpret_cast<char**>(self) = value1;
+    char* value2 = *reinterpret_cast<char**>(aRhs);
     if (value2 != 0) {
         uint8_t result3 = TESForm_IsCreated(value2);
         if (result3 != 0) {
@@ -6176,7 +6177,7 @@ char* BSTSmartPointer_ctor_WorkshopMenu(char* arg0, char* arg1)
             }
         }
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_BSTSmartPointer_ctor_WorkshopMenu
 
@@ -6185,22 +6186,22 @@ namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu {
 void BaseLoadedInventoryModel_ctor_WorkshopMenu(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu(char* arg0, char* arg1)
+char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu(char* self, char* arOtherPair)
 {
-    BaseLoadedInventoryModel_ctor_WorkshopMenu(arg0);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x40));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x40)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x44));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x44)) = value3;
-    uint16_t value4 = *reinterpret_cast<uint16_t*>((arg1 + 0x48));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x48)) = value4;
-    uint16_t value5 = *reinterpret_cast<uint16_t*>((arg1 + 0x4A));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x4A)) = value5;
-    uint16_t value6 = *reinterpret_cast<uint16_t*>((arg1 + 0x4C));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x4C)) = value6;
-    char* value7 = *reinterpret_cast<char**>((arg1 + 0x50));
-    *reinterpret_cast<char**>((arg0 + 0x50)) = value7;
-    return arg0;
+    BaseLoadedInventoryModel_ctor_WorkshopMenu(self);
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((arOtherPair + 0x40));
+    *reinterpret_cast<uint32_t*>((self + 0x40)) = value2;
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((arOtherPair + 0x44));
+    *reinterpret_cast<uint32_t*>((self + 0x44)) = value3;
+    uint16_t value4 = *reinterpret_cast<uint16_t*>((arOtherPair + 0x48));
+    *reinterpret_cast<uint16_t*>((self + 0x48)) = value4;
+    uint16_t value5 = *reinterpret_cast<uint16_t*>((arOtherPair + 0x4A));
+    *reinterpret_cast<uint16_t*>((self + 0x4A)) = value5;
+    uint16_t value6 = *reinterpret_cast<uint16_t*>((arOtherPair + 0x4C));
+    *reinterpret_cast<uint16_t*>((self + 0x4C)) = value6;
+    char* value7 = *reinterpret_cast<char**>((arOtherPair + 0x50));
+    *reinterpret_cast<char**>((self + 0x50)) = value7;
+    return self;
 }
 }   // namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu
 
@@ -6209,22 +6210,22 @@ namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2 {
 void BaseLoadedInventoryModel_ctor_WorkshopMenu(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2(char* arg0, char* arg1, char* arg2)
+char* BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2(char* self, char* arFirst, char* arSecond)
 {
-    BaseLoadedInventoryModel_ctor_WorkshopMenu(arg0);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x40));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x40)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x44));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x44)) = value3;
-    uint16_t value4 = *reinterpret_cast<uint16_t*>((arg1 + 0x48));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x48)) = value4;
-    uint16_t value5 = *reinterpret_cast<uint16_t*>((arg1 + 0x4A));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x4A)) = value5;
-    uint16_t value6 = *reinterpret_cast<uint16_t*>((arg1 + 0x4C));
-    *reinterpret_cast<uint16_t*>((arg0 + 0x4C)) = value6;
-    char* value7 = *reinterpret_cast<char**>(arg2);
-    *reinterpret_cast<char**>((arg0 + 0x50)) = value7;
-    return arg0;
+    BaseLoadedInventoryModel_ctor_WorkshopMenu(self);
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((arFirst + 0x40));
+    *reinterpret_cast<uint32_t*>((self + 0x40)) = value2;
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((arFirst + 0x44));
+    *reinterpret_cast<uint32_t*>((self + 0x44)) = value3;
+    uint16_t value4 = *reinterpret_cast<uint16_t*>((arFirst + 0x48));
+    *reinterpret_cast<uint16_t*>((self + 0x48)) = value4;
+    uint16_t value5 = *reinterpret_cast<uint16_t*>((arFirst + 0x4A));
+    *reinterpret_cast<uint16_t*>((self + 0x4A)) = value5;
+    uint16_t value6 = *reinterpret_cast<uint16_t*>((arFirst + 0x4C));
+    *reinterpret_cast<uint16_t*>((self + 0x4C)) = value6;
+    char* value7 = *reinterpret_cast<char**>(arSecond);
+    *reinterpret_cast<char**>((self + 0x50)) = value7;
+    return self;
 }
 }   // namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_ctor_WorkshopMenu_2
 
@@ -6338,33 +6339,33 @@ uint32_t Workshop_GetBedsRating(char*);
 uint32_t Workshop_GetHappinessTarget(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* HappinessBarData_ctor(char* arg0, char* arg1)
+char* HappinessBarData_ctor(char* self, char* arWorkshop)
 {
-    uint32_t result1 = Workshop_GetGeneratedPower(arg1);
-    *reinterpret_cast<uint32_t*>(arg0) = result1;
-    uint32_t result2 = Workshop_GetFood(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x4)) = result2;
-    uint32_t result3 = Workshop_GetWater(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = result3;
-    uint32_t result4 = Workshop_GetBeds(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0xC)) = result4;
-    uint32_t result5 = Workshop_GetSafety(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = result5;
-    uint32_t result6 = Workshop_GetPopulation(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x14)) = result6;
-    uint32_t result7 = Workshop_GetHappiness(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = result7;
-    uint32_t result8 = Workshop_GetFoodRating(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x1C)) = result8;
-    uint32_t result9 = Workshop_GetWaterRating(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x20)) = result9;
-    uint32_t result10 = Workshop_GetSafetyRating(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x24)) = result10;
-    uint32_t result11 = Workshop_GetBedsRating(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x2C)) = result11;
-    uint32_t result12 = Workshop_GetHappinessTarget(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = result12;
-    return arg0;
+    uint32_t result1 = Workshop_GetGeneratedPower(arWorkshop);
+    *reinterpret_cast<uint32_t*>(self) = result1;
+    uint32_t result2 = Workshop_GetFood(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x4)) = result2;
+    uint32_t result3 = Workshop_GetWater(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = result3;
+    uint32_t result4 = Workshop_GetBeds(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0xC)) = result4;
+    uint32_t result5 = Workshop_GetSafety(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x10)) = result5;
+    uint32_t result6 = Workshop_GetPopulation(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x14)) = result6;
+    uint32_t result7 = Workshop_GetHappiness(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = result7;
+    uint32_t result8 = Workshop_GetFoodRating(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = result8;
+    uint32_t result9 = Workshop_GetWaterRating(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x20)) = result9;
+    uint32_t result10 = Workshop_GetSafetyRating(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x24)) = result10;
+    uint32_t result11 = Workshop_GetBedsRating(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x2C)) = result11;
+    uint32_t result12 = Workshop_GetHappinessTarget(arWorkshop);
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = result12;
+    return self;
 }
 }   // namespace ns_HappinessBarData_ctor
 
@@ -6432,12 +6433,12 @@ uint64_t nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(float, uint64_t,
 extern unsigned char nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile[];
 extern unsigned char nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource[];
 
-uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, float arg6, uint64_t arg7)
+uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_ctor(uint64_t self, uint64_t apFormToLoad, uint64_t apBound, uint64_t apTempRef, uint64_t auiUniqueIndex, float afAlpha, uint64_t aCount)
 {
-    nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(arg6, arg2, arg3, arg4, static_cast<uint32_t>(arg5), arg6, static_cast<uint32_t>(arg7));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = reinterpret_cast<uintptr_t>(nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource);
-    return arg1;
+    nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(afAlpha, apFormToLoad, apBound, apTempRef, static_cast<uint32_t>(auiUniqueIndex), afAlpha, static_cast<uint32_t>(aCount));
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile);
+    *reinterpret_cast<uint64_t*>(self + 0x60) = reinterpret_cast<uintptr_t>(nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource);
+    return self;
 }
 }   // namespace ns_nsInventory3DManager_WorkshopMenuItemLoadTask_ctor
 
@@ -6635,9 +6636,9 @@ void BGSCreatedObjectManager_DecrementRef(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_TESForm(char* arg0)
+void BSTSmartPointer_dtor_TESForm(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
         uint8_t result2 = TESForm_IsCreated(value1);
         if (result2 != 0) {
@@ -7144,25 +7145,25 @@ namespace ns_WorkshopMenuGeometry_dtor {
 void SimpleAnimationGraphManagerHolder_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void WorkshopMenuGeometry_dtor(char* arg0)
+void WorkshopMenuGeometry_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x28));
+    char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
         }
     }
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x20));
+    char* value5 = *reinterpret_cast<char**>((self + 0x20));
     if (value5 != 0) {
-        long value6 = _InterlockedDecrement(reinterpret_cast<long*>((value5 + 0x8)));
-        if (value6 == 0) {
+        long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((value5 + 0x8)));
+        if (interlockedDecrement2 == 0) {
             char* value7 = *reinterpret_cast<char**>(value5);
             (*reinterpret_cast<void (***)(char*)>(value5))[1](value5);
         }
     }
-    SimpleAnimationGraphManagerHolder_dtor(arg0);
+    SimpleAnimationGraphManagerHolder_dtor(self);
 }
 }   // namespace ns_WorkshopMenuGeometry_dtor
 
@@ -7690,9 +7691,9 @@ struct Type3_0
 
 unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -8174,15 +8175,15 @@ void BGSCreatedObjectManager_DecrementRef(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release_TESForm(char* arg0)
+void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release_TESForm(char* apPtr)
 {
-    if (arg0 != 0) {
+    if (apPtr != 0) {
         uint8_t result1 = TESForm_IsCreated();
         if (result1 != 0) {
-            uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0x1A));
+            uint8_t value2 = *reinterpret_cast<uint8_t*>((apPtr + 0x1A));
             if (value2 == 0x30) {
                 char* value3 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-                BGSCreatedObjectManager_DecrementRef(value3, arg0);
+                BGSCreatedObjectManager_DecrementRef(value3, apPtr);
             }
         }
     }

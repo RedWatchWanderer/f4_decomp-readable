@@ -487,11 +487,11 @@ namespace ns_BSPointerHandleSmartPointer_ctor_Hazard {
 void BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(void*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSPointerHandleSmartPointer_ctor_Hazard(char* arg0, void* arg1)
+char* BSPointerHandleSmartPointer_ctor_Hazard(char* self, void* ahHandle)
 {
-    *reinterpret_cast<char**>(arg0) = 0;
-    BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(arg1, arg0);
-    return arg0;
+    *reinterpret_cast<char**>(self) = 0;
+    BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(ahHandle, self);
+    return self;
 }
 }   // namespace ns_BSPointerHandleSmartPointer_ctor_Hazard
 
@@ -809,8 +809,8 @@ unsigned char GuideEffect_CheckTarget(Object* apThis)
 	unsigned __int64 v0 = apThis->u0;
 	if (v0)
 	{
-	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(v0);
-	unsigned __int64 v1 = r0;
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 v1 = targetAsActor;
 	if (v1)
 	{
 	if (v1 == TESObjectREFR_pPlayerRefr)

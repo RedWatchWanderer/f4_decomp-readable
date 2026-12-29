@@ -1159,16 +1159,16 @@ uint64_t BSScript_Stack_DumpFrameDebugInfo(uint64_t, uint64_t, uint64_t, uint64_
 
 extern unsigned char str_empty_26[];
 
-uint64_t BSScript_Stack_DumpDebugInfo_BSScriptStack(uint64_t arg1, uint64_t arg2)
+uint64_t BSScript_Stack_DumpDebugInfo_BSScriptStack(uint64_t self, uint64_t arkErrorLogger)
 {
     const uint64_t callResult211 = BSScript_Stack_DumpBaseDebugInfo();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     if (value261 == 0) {
         return callResult211;
     } else {
         uint64_t loopValue1 = value261;
         for (;;) {
-            const uint64_t callResult691 = BSScript_Stack_DumpFrameDebugInfo(arg1, loopValue1, reinterpret_cast<uintptr_t>(str_empty_26), arg2, 1);
+            const uint64_t callResult691 = BSScript_Stack_DumpFrameDebugInfo(self, loopValue1, reinterpret_cast<uintptr_t>(str_empty_26), arkErrorLogger, 1);
             const uint64_t value741 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x8);
             loopValue1 = value741;
             if (loopValue1 != 0) {
@@ -2014,12 +2014,12 @@ void* BSTSmallArray_BSScript_Stack_MemoryPageData_3_ctor(Object* obj)
 namespace ns_BSTTuple_BSFixedString_BSScript_TypeInfo_ctor {
 uint64_t BSFixedString_ctor();
 
-uint64_t BSTTuple_BSFixedString_BSScript_TypeInfo_ctor(uint64_t arg1)
+uint64_t BSTTuple_BSFixedString_BSScript_TypeInfo_ctor(uint64_t self)
 {
     BSFixedString_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    return self;
 }
 }   // namespace ns_BSTTuple_BSFixedString_BSScript_TypeInfo_ctor
 
@@ -2928,13 +2928,13 @@ struct Tail {
     uint64_t data;
 };
 
-int64_t BSScript_StackFrame_GetVariable(Tail** arg1, uint32_t arg2, uint32_t arg3)
+int64_t BSScript_StackFrame_GetVariable(Tail** self, uint32_t auiVarIndex, uint32_t auiPageHint)
 {
-    Tail* value1 = *arg1;
+    Tail* value1 = *self;
     Tail* tail = (Tail*)((char*)value1 - 0x10);
     uint32_t value3 = 0;
-    uint32_t value4 = arg3;
-    BSScript_Stack_CalculateVariablePosition((uint64_t)value1, (uint64_t)arg1, (uint32_t)arg2, (uint64_t)&value4, (uint64_t)&value3);
+    uint32_t value4 = auiPageHint;
+    BSScript_Stack_CalculateVariablePosition((uint64_t)value1, (uint64_t)self, (uint32_t)auiVarIndex, (uint64_t)&value4, (uint64_t)&value3);
     int64_t value2 = (int64_t)value1 + 0x20;
     if ((tail->flags & 0x80000000) == 0)
         value2 = (int64_t)tail->data;
@@ -2969,20 +2969,20 @@ uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-void BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_InitialSetup(uint64_t arg1, uint32_t arg2, uint32_t arg3)
+void BSTArray_BSScript_StackFrame_BSScrapArrayAllocator_InitialSetup(uint64_t self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0;
+    localState1.value2 = self;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(arg1 + 0x18, reinterpret_cast<uintptr_t>(&localState1), (arg2 > arg3) ? arg2 : arg3, 8);
+    const uint64_t callResult1 = BSTArrayBase_InitialReserve(self + 0x18, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 8);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        if (!(arg3 == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x18) = arg3;
+        if (!(aiInitialSize == 0)) {
+            *reinterpret_cast<uint32_t*>(self + 0x18) = aiInitialSize;
             return;
         }
         return;

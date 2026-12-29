@@ -78,18 +78,18 @@ public:
 };
 uint64_t NiCapsuleBV_CalculateCapsule(uint64_t);
 
-uint64_t NiCapsuleBV_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
 {
     NiBoundingVolume_LoadBinary();
-    NiPoint3_LoadBinary(arg1 + 0x8, arg2);
-    NiPoint3_LoadBinary(arg1 + 0x14, arg2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_49*>(value4)->Invoke(arg1 + 0x20, 4);
+    NiPoint3_LoadBinary(self + 0x8, stream);
+    NiPoint3_LoadBinary(self + 0x14, stream);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_49*>(value4)->Invoke(self + 0x20, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult4);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_67*>(value8)->Invoke(arg1 + 0x3c, 4);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_67*>(value8)->Invoke(self + 0x3c, 4);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult5);
-    return NiCapsuleBV_CalculateCapsule(arg1);
+    return NiCapsuleBV_CalculateCapsule(self);
 }
 }   // namespace ns_NiCapsuleBV_LoadBinary
 

@@ -329,7 +329,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b55170
-bool BSFile::Open(bool a1, bool a2)
+bool BSFile::Open(bool self, bool a2)
 {
     if (systemFile.errorCode == 0 || systemFile.errorCode == 3) {
         return true;

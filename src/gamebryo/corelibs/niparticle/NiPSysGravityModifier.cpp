@@ -14,6 +14,7 @@
 #include "shared/VirtualObject.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/FixedString.h"
+#include "fields/NiPSysGravityModifier.h"
 
 // @f4 0x141c5eeb0
 namespace ns_NiPSysGravityModifier_CreateClone {
@@ -131,8 +132,8 @@ void NiPSysGravityModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u4c = apThis->u4c;
 	apArg1->u50 = apThis->u50;
 	apArg1->u54 = apThis->u54;
-	unsigned char v0 = apThis->u58;
-	apArg1->u58 = (unsigned char)v0;
+	unsigned char u582 = apThis->u58;
+	apArg1->u58 = (unsigned char)u582;
 }
 }   // namespace ns_NiPSysGravityModifier_CopyMembers
 
@@ -305,7 +306,7 @@ typedef uint64_t (*StoredCallback7)(uint64_t, uint64_t, uint64_t);
 void NiPSysModifier_SaveBinary();
 void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
-void NiPSysGravityModifier_SaveBinary(int64_t argument1,int64_t *argument2)
+void NiPSysGravityModifier_SaveBinary(int64_t self,int64_t *kStream)
 
 {
 
@@ -315,43 +316,43 @@ void NiPSysGravityModifier_SaveBinary(int64_t argument1,int64_t *argument2)
 
   NiPSysModifier_SaveBinary();
 
-  (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x58)))((uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0x30)));
+  (*reinterpret_cast<const StoredCallback1*>((*kStream + 0x58)))((uint64_t)(kStream), (uint64_t)(*(uint64_t *)&((fields::NiPSysGravityModifier *)self)->m_pkGravityObj));
 
-  NiPoint3_SaveBinary((uint64_t)(argument1 + 0x38),(uint64_t)(argument2));
+  NiPoint3_SaveBinary((uint64_t)(self + 0x38),(uint64_t)(kStream));
 
-  value1 = (int64_t *)argument2[0x74];
+  value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument1 + 0x44), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
-  value1 = (int64_t *)argument2[0x74];
-
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument1 + 0x48), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x44), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
-  value1 = (int64_t *)argument2[0x74];
+  value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument1 + 0x4c), (uint64_t)(4));
-
-  value1[1] = value1[1] + value2;
-
-  value1 = (int64_t *)argument2[0x74];
-
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument1 + 0x50), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x48), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
-  value1 = (int64_t *)argument2[0x74];
+  value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback6*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument1 + 0x54), (uint64_t)(4));
+  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x4c), (uint64_t)(4));
 
   value1[1] = value1[1] + value2;
 
-  value1 = (int64_t *)argument2[0x74];
+  value1 = (int64_t *)kStream[0x74];
 
-  value2 = (*reinterpret_cast<const StoredCallback7*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(argument1 + 0x58), (uint64_t)(1));
+  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x50), (uint64_t)(4));
+
+  value1[1] = value1[1] + value2;
+
+  value1 = (int64_t *)kStream[0x74];
+
+  value2 = (*reinterpret_cast<const StoredCallback6*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x54), (uint64_t)(4));
+
+  value1[1] = value1[1] + value2;
+
+  value1 = (int64_t *)kStream[0x74];
+
+  value2 = (*reinterpret_cast<const StoredCallback7*>((*value1 + 0x30)))((uint64_t)(value1), (uint64_t)(self + 0x58), (uint64_t)(1));
 
   value1[1] = value1[1] + value2;
 

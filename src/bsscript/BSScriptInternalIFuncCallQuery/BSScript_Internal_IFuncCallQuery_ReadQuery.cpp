@@ -35,9 +35,9 @@ class BSStorage
 {
 public:
     virtual void unk00();
-    virtual void GetSize();
-    virtual void GetPosition();
-    virtual void Seek();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
     virtual uint32_t Read(uint32_t size, void* out) const;
 };
 
@@ -96,9 +96,9 @@ namespace BSScript
     {
     public:
         virtual void unk00();
-        virtual void GetSize();
-        virtual void GetPosition();
-        virtual void Seek();
+        virtual void unk08();
+        virtual void unk10();
+        virtual void unk18();
         virtual void unk20();
         virtual void unk28();
         virtual void unk30();
@@ -123,9 +123,9 @@ namespace BSScript
     {
     public:
         virtual void unk00();
-        virtual void GetSize();
-        virtual void GetPosition();
-        virtual void Seek();
+        virtual void unk08();
+        virtual void unk10();
+        virtual void unk18();
         virtual void unk20();
         virtual void unk28();
         virtual void unk30();

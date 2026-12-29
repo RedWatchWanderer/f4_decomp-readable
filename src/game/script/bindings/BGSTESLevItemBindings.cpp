@@ -254,13 +254,13 @@ static inline void InitValue(ScriptValue* value)
     value->data = 0;
 }
 
-bool BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem(void* owner, FoundCallback callback, void* context, uint32_t arg0, uint32_t arg1, void* key,
+bool BSScript_NativeFunction3_StubHandler_CallStub_TESLevItem(void* owner, FoundCallback callback, void* context, uint32_t p2, uint32_t p3, void* key,
                    uint32_t keyArg, ScriptValue* result)
 {
     bool found = true;
     void* entry = BSScript_TypeTraits_TESLevItem_ExtractFromVariable(owner, key);
     if (entry) {
-        callback(key, keyArg, entry, context, arg0, arg1);
+        callback(key, keyArg, entry, context, p2, p3);
     } else {
         found = false;
     }

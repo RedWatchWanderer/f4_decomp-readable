@@ -169,15 +169,15 @@ void TaskQueueInterface_QueueKillHazard(unsigned __int64, Object*);
 
 void Hazard_HandleExpiredReference(Object* apThis)
 {
-	unsigned char r0 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->u14);
-	if ((unsigned char)r0)
+	unsigned char u142 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->u14);
+	if ((unsigned char)u142)
 	{
 	if (0.0f <= apThis->f120)
 	{
-	unsigned int v0 = apThis->u148;
-	if (!((unsigned char)(v0 >> 3) & 1))
+	unsigned int u1482 = apThis->u148;
+	if (!((unsigned char)(u1482 >> 3) & 1))
 	{
-	apThis->u148 = v0 | 8;
+	apThis->u148 = u1482 | 8;
 	TaskQueueInterface_QueueKillHazard(TaskQueueInterface_pInstance, apThis);
 	return;
 	}

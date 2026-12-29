@@ -183,7 +183,7 @@ struct SubObject {
     void** unk18;
 };
 
-extern "C" void PipboySpecialData_ForEachSpecial_lambda_6d65ffce(ObjectWithValue28* self, void* param_rdx)
+extern "C" void PipboySpecialData_ForEachSpecial_lambda_6d65ffce(ObjectWithValue28* self, void* arFunc)
 {
     uint32_t count = PipboyArray_GetSize(self->unkA0);
     uint32_t i = 0;
@@ -191,7 +191,7 @@ extern "C" void PipboySpecialData_ForEachSpecial_lambda_6d65ffce(ObjectWithValue
         do {
             SubObject* obj = static_cast<SubObject*>(self->unkA0);
             void* item = obj->unk18[i];
-            PipboySpecialMenu_lambda_6d65ffce_operator_call(param_rdx, item);
+            PipboySpecialMenu_lambda_6d65ffce_operator_call(arFunc, item);
             ++i;
         } while (i < PipboyArray_GetSize(self->unkA0));
     }

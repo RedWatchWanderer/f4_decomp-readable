@@ -1190,13 +1190,13 @@ void BSFixedString_ctor_char(uint64_t, uint64_t);
 uint64_t BSScriptLinkerProcessor_lambda_193429bc_operator_call(uint64_t *argument1,uint64_t argument2)
 
 {
-  uint64_t value1;
-  uint64_t value2;
+  uint64_t string;
+  uint64_t string2;
   uint8_t value3 [1024];
 
-  value1 = BSFixedString_QString((uint64_t)(argument1[1] + 0xc0));
-  value2 = BSFixedString_QString((uint64_t)(*argument1));
-  BSsprintf_char_uint64((uint64_t)(value3),(uint64_t)(0x400),(uint64_t)(str_s_on_object_s),(uint64_t)(value2),(uint64_t)(value1));
+  string = BSFixedString_QString((uint64_t)(argument1[1] + 0xc0));
+  string2 = BSFixedString_QString((uint64_t)(*argument1));
+  BSsprintf_char_uint64((uint64_t)(value3),(uint64_t)(0x400),(uint64_t)(str_s_on_object_s),(uint64_t)(string2),(uint64_t)(string));
   BSFixedString_ctor_char((uint64_t)(argument2),(uint64_t)(value3));
   return argument2;
 }
@@ -1270,19 +1270,19 @@ uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BSScriptLinkerProcessor_lambda_aff48f6c_operator_call(uint64_t *argument1,uint64_t argument2)
+void BSScriptLinkerProcessor_lambda_aff48f6c_operator_call(uint64_t *self,uint64_t arsError)
 
 {
-  uint64_t value1;
-  uint64_t value2;
-  uint64_t value3;
+  uint64_t string;
+  uint64_t string2;
+  uint64_t string3;
   uint8_t value4 [1024];
 
-  value1 = BSFixedString_QString((uint64_t)(*(int64_t *)argument1[2] + 0x20));
-  value2 = BSFixedString_QString((uint64_t)(argument1[1] + 0xc0));
-  value3 = BSFixedString_QString((uint64_t)(*argument1));
-  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Error_Auto_Property_s_on_object_s_uses_v),(uint64_t)(value3),(uint64_t)(value2),(uint64_t)(value1));
-  BSFixedString_operator_shl((uint64_t)(argument2),(uint64_t)(value4));
+  string = BSFixedString_QString((uint64_t)(*(int64_t *)self[2] + 0x20));
+  string2 = BSFixedString_QString((uint64_t)(self[1] + 0xc0));
+  string3 = BSFixedString_QString((uint64_t)(*self));
+  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Error_Auto_Property_s_on_object_s_uses_v),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(value4));
   return;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_aff48f6c_operator_call
@@ -1294,19 +1294,19 @@ uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BSScriptLinkerProcessor_lambda_22821478_operator_call(uint64_t *argument1,uint64_t argument2)
+void BSScriptLinkerProcessor_lambda_22821478_operator_call(uint64_t *self,uint64_t arsError)
 
 {
-  uint64_t value1;
-  uint64_t value2;
-  uint64_t value3;
+  uint64_t string;
+  uint64_t string2;
+  uint64_t string3;
   uint8_t value4 [1024];
 
-  value1 = BSFixedString_QString((uint64_t)(*(int64_t *)argument1[2] + 0x20));
-  value2 = BSFixedString_QString((uint64_t)(argument1[1] + 0xc0));
-  value3 = BSFixedString_QString((uint64_t)(*argument1));
-  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Error_Auto_Property_s_on_object_s_uses_v_2),(uint64_t)(value3),(uint64_t)(value2),(uint64_t)(value1));
-  BSFixedString_operator_shl((uint64_t)(argument2),(uint64_t)(value4));
+  string = BSFixedString_QString((uint64_t)(*(int64_t *)self[2] + 0x20));
+  string2 = BSFixedString_QString((uint64_t)(self[1] + 0xc0));
+  string3 = BSFixedString_QString((uint64_t)(*self));
+  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Error_Auto_Property_s_on_object_s_uses_v_2),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(value4));
   return;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_22821478_operator_call
@@ -1588,19 +1588,19 @@ uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BSScriptLinkerProcessor_lambda_86f5c463_operator_call(uint64_t *argument1,uint64_t argument2)
+void BSScriptLinkerProcessor_lambda_86f5c463_operator_call(uint64_t *self,uint64_t arsError)
 
 {
-  uint64_t value1;
-  uint64_t value2;
-  uint64_t value3;
+  uint64_t string;
+  uint64_t string2;
+  uint64_t string3;
   uint8_t value4 [1024];
 
-  value1 = BSFixedString_QString((uint64_t)(argument1[2] + 0xc0));
-  value2 = BSFixedString_QString((uint64_t)(argument1[1]));
-  value3 = BSFixedString_QString((uint64_t)(*argument1));
-  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Error_Unable_to_link_types_associated_wi_2),(uint64_t)(value3),(uint64_t)(value2),(uint64_t)(value1));
-  BSFixedString_operator_shl((uint64_t)(argument2),(uint64_t)(value4));
+  string = BSFixedString_QString((uint64_t)(self[2] + 0xc0));
+  string2 = BSFixedString_QString((uint64_t)(self[1]));
+  string3 = BSFixedString_QString((uint64_t)(*self));
+  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Error_Unable_to_link_types_associated_wi_2),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(value4));
   return;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_86f5c463_operator_call
@@ -1831,17 +1831,17 @@ uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BSScriptLinkerProcessor_lambda_4d412be8_operator_call(uint64_t *argument1,uint64_t argument2)
+void BSScriptLinkerProcessor_lambda_4d412be8_operator_call(uint64_t *self,uint64_t arsWarning)
 
 {
-  uint64_t value1;
-  uint64_t value2;
+  uint64_t string;
+  uint64_t string2;
   uint8_t value3 [1024];
 
-  value1 = BSFixedString_QString((uint64_t)(argument1[1] + 0xc0));
-  value2 = BSFixedString_QString((uint64_t)(*(int64_t *)*argument1 + 8));
-  BSsprintf_char_uint64((uint64_t)(value3),(uint64_t)(0x400),(uint64_t)(str_Warning_Property_group_s_in_object_s_is),(uint64_t)(value2),(uint64_t)(value1));
-  BSFixedString_operator_shl((uint64_t)(argument2),(uint64_t)(value3));
+  string = BSFixedString_QString((uint64_t)(self[1] + 0xc0));
+  string2 = BSFixedString_QString((uint64_t)(*(int64_t *)*self + 8));
+  BSsprintf_char_uint64((uint64_t)(value3),(uint64_t)(0x400),(uint64_t)(str_Warning_Property_group_s_in_object_s_is),(uint64_t)(string2),(uint64_t)(string));
+  BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(value3));
   return;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_4d412be8_operator_call
@@ -1877,19 +1877,19 @@ uint64_t BSFixedString_QString(uint64_t);
 void BSsprintf_char_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_operator_shl(uint64_t, uint64_t);
 
-void BSScriptLinkerProcessor_lambda_af63e1f7_operator_call(uint64_t *argument1,uint64_t argument2)
+void BSScriptLinkerProcessor_lambda_af63e1f7_operator_call(uint64_t *self,uint64_t arsWarning)
 
 {
-  uint64_t value1;
-  uint64_t value2;
-  uint64_t value3;
+  uint64_t string;
+  uint64_t string2;
+  uint64_t string3;
   uint8_t value4 [1024];
 
-  value1 = BSFixedString_QString((uint64_t)(argument1[2] + 0xc0));
-  value2 = BSFixedString_QString((uint64_t)(*(int64_t *)argument1[1] + 8));
-  value3 = BSFixedString_QString((uint64_t)(*argument1));
-  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Warning_Property_s_in_group_s_does_not_e),(uint64_t)(value3),(uint64_t)(value2),(uint64_t)(value1));
-  BSFixedString_operator_shl((uint64_t)(argument2),(uint64_t)(value4));
+  string = BSFixedString_QString((uint64_t)(self[2] + 0xc0));
+  string2 = BSFixedString_QString((uint64_t)(*(int64_t *)self[1] + 8));
+  string3 = BSFixedString_QString((uint64_t)(*self));
+  BSsprintf_char_uint64((uint64_t)(value4),(uint64_t)(0x400),(uint64_t)(str_Warning_Property_s_in_group_s_does_not_e),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
+  BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(value4));
   return;
 }
 }   // namespace ns_BSScriptLinkerProcessor_lambda_af63e1f7_operator_call
@@ -4876,11 +4876,11 @@ struct Entry {
     void* unk10;
 };
 
-extern "C" void BSTScatterTableBase_KillTable_BSTScrapHashMap_BSScript_IFunction_BSContainer(Cls* self, void* a2, uint8_t a3)
+extern "C" void BSTScatterTableBase_KillTable_BSTScrapHashMap_BSScript_IFunction_BSContainer(Cls* self, void* aFunctor, uint8_t abFreeMemory)
 {
     Entry* rbx = static_cast<Entry*>(self->unk20);
     uint32_t r14d = 0;
-    uint8_t r15b = a3;
+    uint8_t r15b = abFreeMemory;
     if (rbx != nullptr) {
         uint32_t edi = self->unk04;
         if (edi != 0) {
@@ -11925,12 +11925,12 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_PropertyTypeInfo {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo(uint64_t, uint64_t);
 
-void BSTScatterTableKernel_ConstructEntry_PropertyTypeInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_PropertyTypeInfo(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(arg1 == 0)) {
-        BSFixedString_ctor_2(arg1, arg3);
-        BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo(arg1 + 0x8, arg4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x48) = arg2;
+    if (!(apEntry == 0)) {
+        BSFixedString_ctor_2(apEntry, aKey);
+        BSScript_PropertyTypeInfo_ctor_BSScriptObjectTypeInfo(apEntry + 0x8, aValue);
+        *reinterpret_cast<uint64_t*>(apEntry + 0x48) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_PropertyTypeInfo
@@ -11945,14 +11945,14 @@ struct Pair
 
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-void BSTScatterTableKernel_ConstructEntry_TypeInfo(int64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t* arg4)
+void BSTScatterTableKernel_ConstructEntry_TypeInfo(int64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t* aValue)
 {
-    if (arg1 != 0) {
-        BSFixedString_ctor_2((uint64_t)(arg1), (uint64_t)(arg3));
+    if (apEntry != 0) {
+        BSFixedString_ctor_2((uint64_t)(apEntry), (uint64_t)(aKey));
         Pair tmp;
-        tmp.first = *arg4;
-        tmp.second = arg2;
-        *(Pair*)(arg1 + 8) = tmp;
+        tmp.first = *aValue;
+        tmp.second = apNext;
+        *(Pair*)(apEntry + 8) = tmp;
     }
     return;
 }
@@ -14178,12 +14178,12 @@ bool BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::En
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveLast {
 uint64_t BSFixedString_dtor(uint64_t, uint32_t);
 
-void BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveLast(uint64_t arg1)
+void BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveLast(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     BSFixedString_dtor(value2 + (static_cast<uint64_t>((value1 - 1)) * 8), (value1 - 1));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x18) - 1);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = (*reinterpret_cast<const uint32_t*>(self + 0x18) - 1);
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveLast
 

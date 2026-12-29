@@ -21,12 +21,12 @@ TESPatrolPackageData::TESPatrolPackageData() : m8(1), m9(0) {}
 namespace ns_TESPatrolPackageData_ctor_PACK_PATROL_DATA {
 extern unsigned char TESPatrolPackageData_vftable[];
 
-uint64_t TESPatrolPackageData_ctor_PACK_PATROL_DATA(uint64_t arg1, uint64_t arg2)
+uint64_t TESPatrolPackageData_ctor_PACK_PATROL_DATA(uint64_t self, uint64_t aPatrolData)
 {
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = static_cast<uint8_t>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESPatrolPackageData_vftable);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x9) = static_cast<uint8_t>((static_cast<uint16_t>(arg2) >> 8));
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(aPatrolData);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESPatrolPackageData_vftable);
+    *reinterpret_cast<uint8_t*>(self + 0x9) = static_cast<uint8_t>((static_cast<uint16_t>(aPatrolData) >> 8));
+    return self;
 }
 }   // namespace ns_TESPatrolPackageData_ctor_PACK_PATROL_DATA
 

@@ -4,6 +4,7 @@
 #include <memory>
 #include <string.h>
 #include "shared/AllocatorStub.h"
+#include "fields/BSGFxFunctionBase.h"
 
 // @f4 0x1420f0190
 namespace ns_BSGFxFunctionHandler_ctor {
@@ -292,7 +293,7 @@ struct Vol_0_uint64_t
     uint64_t volatile f;
 };
 
-uint64_t BSGFxFunctionBase_ctor(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3)
+uint64_t BSGFxFunctionBase_ctor(uint8_t* self, uint64_t arOwner, uint64_t arFuncName, uint64_t arFlashTarget)
 {
     uint64_t v0;
     uint64_t t0;
@@ -300,7 +301,7 @@ uint64_t BSGFxFunctionBase_ctor(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t 
     uint64_t r2;
     uint8_t* t3;
     uint64_t t4;
-    *(uint64_t*)(a0) = (uint64_t)BSGFxFunctionBase_vftable;
+    *(uint64_t*)(self) = (uint64_t)BSGFxFunctionBase_vftable;
     t0 = Scaleform_Memory_pGlobalHeap;
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
     r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, (0 + 0x60), 0);
@@ -319,12 +320,12 @@ uint64_t BSGFxFunctionBase_ctor(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t 
     } else {
         v0 = 0;
     }
-    *(uint64_t*)(a0 + 0x8) = v0;
-    BSFixedStringCS_ctor_2((a0 + 0x10), (uint8_t*)a2);
-    t4 = *(uint64_t*)(a0 + 0x8);
-    *(uint64_t*)(a0 + 0x18) = a1;
-    BSGFxFunctionHandler_InitFunctionHandler((uint8_t*)t4, a0, (uint8_t*)a2, (uint8_t*)a3);
-    return (uint64_t)a0;
+    *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject = v0;
+    BSFixedStringCS_ctor_2((self + 0x10), (uint8_t*)arFuncName);
+    t4 = *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->pHandler_pObject;
+    *(uint64_t *)&((fields::BSGFxFunctionBase *)self)->rOwner = arOwner;
+    BSGFxFunctionHandler_InitFunctionHandler((uint8_t*)t4, self, (uint8_t*)arFuncName, (uint8_t*)arFlashTarget);
+    return (uint64_t)self;
 }
 }   // namespace ns_BSGFxFunctionBase_ctor
 

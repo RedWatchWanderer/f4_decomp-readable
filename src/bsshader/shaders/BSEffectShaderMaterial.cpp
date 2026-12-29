@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "fields/BSEffectShaderMaterial.h"
 
 // @f4 0x142884610
 namespace ns_BSEffectShaderMaterial_ctor {
@@ -297,7 +298,7 @@ namespace ns_BSEffectShaderMaterial_CopyMembers {
 uint8_t* BSFixedString_operator_assign(uint8_t*, uint8_t*);
 void BSShaderMaterial_CopyMembers(uint8_t*, uint8_t*);
 
-void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* a1)
+void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
 {
     uint64_t v0;
     uint64_t v1;
@@ -306,22 +307,22 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* a1)
     uint64_t v4;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
+    int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
-    int32_t r5;
+    int32_t interlockedDecrement2;
     uint64_t t6;
     uint64_t t7;
-    int32_t r8;
+    int32_t interlockedDecrement3;
     uint64_t t9;
     uint64_t t10;
-    int32_t r11;
+    int32_t interlockedDecrement4;
     uint64_t t12;
     uint64_t t13;
-    int32_t r14;
-    BSShaderMaterial_CopyMembers(self, a1);
-    t0 = *(uint64_t*)(self + 0x58);
-    t1 = *(uint64_t*)(a1 + 0x58);
+    int32_t interlockedDecrement5;
+    BSShaderMaterial_CopyMembers(self, apSource);
+    t0 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spBaseTexture_m_pObject;
+    t1 = *(uint64_t*)(apSource + 0x58);
     if ((t0 != t1)) {
         if ((t1 != (uint64_t)0)) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
@@ -329,16 +330,16 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* a1)
         } else {
             v0 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x58) = v0;
+        *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spBaseTexture_m_pObject = v0;
         if ((t0 != (uint64_t)0)) {
-            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((r2 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
             }
         }
     }
-    t3 = *(uint64_t*)(self + 0x60);
-    t4 = *(uint64_t*)(a1 + 0x60);
+    t3 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spGrayscaleTexture_m_pObject;
+    t4 = *(uint64_t*)(apSource + 0x60);
     if ((t3 != t4)) {
         if ((t4 != (uint64_t)0)) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
@@ -346,16 +347,16 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* a1)
         } else {
             v1 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x60) = v1;
+        *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spGrayscaleTexture_m_pObject = v1;
         if ((t3 != (uint64_t)0)) {
-            r5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
-            if ((r5 == 0)) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+            if ((interlockedDecrement2 == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
             }
         }
     }
-    t6 = *(uint64_t*)(self + 0x68);
-    t7 = *(uint64_t*)(a1 + 0x68);
+    t6 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMap_m_pObject;
+    t7 = *(uint64_t*)(apSource + 0x68);
     if ((t6 != t7)) {
         if ((t7 != (uint64_t)0)) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
@@ -363,16 +364,16 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* a1)
         } else {
             v2 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x68) = v2;
+        *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMap_m_pObject = v2;
         if ((t6 != (uint64_t)0)) {
-            r8 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t6 + 0x8));
-            if ((r8 == 0)) {
+            interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t6 + 0x8));
+            if ((interlockedDecrement3 == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t6) + 0x8))();
             }
         }
     }
-    t9 = *(uint64_t*)(self + 0x70);
-    t10 = *(uint64_t*)(a1 + 0x70);
+    t9 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMapMask_m_pObject;
+    t10 = *(uint64_t*)(apSource + 0x70);
     if ((t9 != t10)) {
         if ((t10 != (uint64_t)0)) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t10 + 0x8));
@@ -380,16 +381,16 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* a1)
         } else {
             v3 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x70) = v3;
+        *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spEnvMapMask_m_pObject = v3;
         if ((t9 != (uint64_t)0)) {
-            r11 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t9 + 0x8));
-            if ((r11 == 0)) {
+            interlockedDecrement4 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t9 + 0x8));
+            if ((interlockedDecrement4 == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t9) + 0x8))();
             }
         }
     }
-    t12 = *(uint64_t*)(self + 0x78);
-    t13 = *(uint64_t*)(a1 + 0x78);
+    t12 = *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spNormalMap_m_pObject;
+    t13 = *(uint64_t*)(apSource + 0x78);
     if ((t12 != t13)) {
         if ((t13 != (uint64_t)0)) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t13 + 0x8));
@@ -397,33 +398,33 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* a1)
         } else {
             v4 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x78) = v4;
+        *(uint64_t *)&((fields::BSEffectShaderMaterial *)self)->spNormalMap_m_pObject = v4;
         if ((t12 != (uint64_t)0)) {
-            r14 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t12 + 0x8));
-            if ((r14 == 0)) {
+            interlockedDecrement5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t12 + 0x8));
+            if ((interlockedDecrement5 == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t12) + 0x8))();
             }
         }
     }
-    *(uint32_t*)(self + 0x38) = *(uint32_t*)(a1 + 0x38);
-    *(uint32_t*)(self + 0x3c) = *(uint32_t*)(a1 + 0x3c);
-    *(uint32_t*)(self + 0x40) = *(uint32_t*)(a1 + 0x40);
-    *(uint32_t*)(self + 0x44) = *(uint32_t*)(a1 + 0x44);
-    *(uint32_t*)(self + 0x80) = *(uint32_t*)(a1 + 0x80);
-    *(uint32_t*)(self + 0x48) = *(uint32_t*)(a1 + 0x48);
-    *(uint32_t*)(self + 0x4c) = *(uint32_t*)(a1 + 0x4c);
-    *(uint32_t*)(self + 0x50) = *(uint32_t*)(a1 + 0x50);
-    *(uint32_t*)(self + 0x54) = *(uint32_t*)(a1 + 0x54);
-    *(uint32_t*)(self + 0x84) = *(uint32_t*)(a1 + 0x84);
-    BSFixedString_operator_assign((self + 0x88), (a1 + 0x88));
-    BSFixedString_operator_assign((self + 0x90), (a1 + 0x90));
-    BSFixedString_operator_assign((self + 0x98), (a1 + 0x98));
-    BSFixedString_operator_assign((self + 0xa8), (a1 + 0xa8));
-    BSFixedString_operator_assign((self + 0xa0), (a1 + 0xa0));
-    *(uint8_t*)(self + 0xb4) = (uint8_t)*(uint8_t*)(a1 + 0xb4);
-    *(uint8_t*)(self + 0xb5) = (uint8_t)*(uint8_t*)(a1 + 0xb5);
-    *(uint8_t*)(self + 0xb6) = (uint8_t)*(uint8_t*)(a1 + 0xb6);
-    *(uint32_t*)(self + 0xb0) = *(uint32_t*)(a1 + 0xb0);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->kFalloffData_r = *(uint32_t*)(apSource + 0x38);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->kFalloffData_g = *(uint32_t*)(apSource + 0x3c);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->kFalloffData_b = *(uint32_t*)(apSource + 0x40);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->kFalloffData_a = *(uint32_t*)(apSource + 0x44);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->fSoftFalloffDepth = *(uint32_t*)(apSource + 0x80);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->kBaseColor_r = *(uint32_t*)(apSource + 0x48);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->kBaseColor_g = *(uint32_t*)(apSource + 0x4c);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->kBaseColor_b = *(uint32_t*)(apSource + 0x50);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->kBaseColor_a = *(uint32_t*)(apSource + 0x54);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->fBaseColorScale = *(uint32_t*)(apSource + 0x84);
+    BSFixedString_operator_assign((self + 0x88), (apSource + 0x88));
+    BSFixedString_operator_assign((self + 0x90), (apSource + 0x90));
+    BSFixedString_operator_assign((self + 0x98), (apSource + 0x98));
+    BSFixedString_operator_assign((self + 0xa8), (apSource + 0xa8));
+    BSFixedString_operator_assign((self + 0xa0), (apSource + 0xa0));
+    ((fields::BSEffectShaderMaterial *)self)->ucTextureClampMode = (uint8_t)*(uint8_t*)(apSource + 0xb4);
+    ((fields::BSEffectShaderMaterial *)self)->ucLightingInfluence = (uint8_t)*(uint8_t*)(apSource + 0xb5);
+    ((fields::BSEffectShaderMaterial *)self)->ucEnvmapMinLOD = (uint8_t)*(uint8_t*)(apSource + 0xb6);
+    *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->fEnvmapScale = *(uint32_t*)(apSource + 0xb0);
 }
 }   // namespace ns_BSEffectShaderMaterial_CopyMembers
 

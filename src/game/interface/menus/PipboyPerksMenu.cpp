@@ -306,7 +306,7 @@ struct SubObject {
     void** unk18;
 };
 
-extern "C" void PipboyPerksData_ForEachPerkChain_lambda_9e60007a(ObjectWithValue28* self, void* param_rdx)
+extern "C" void PipboyPerksData_ForEachPerkChain_lambda_9e60007a(ObjectWithValue28* self, void* arFunc)
 {
     uint32_t count = PipboyArray_GetSize(self->unkA0);
     uint32_t i = 0;
@@ -314,7 +314,7 @@ extern "C" void PipboyPerksData_ForEachPerkChain_lambda_9e60007a(ObjectWithValue
         do {
             SubObject* obj = static_cast<SubObject*>(self->unkA0);
             void* item = obj->unk18[i];
-            PipboyPerksMenu_lambda_9e60007a_operator_call(param_rdx, item);
+            PipboyPerksMenu_lambda_9e60007a_operator_call(arFunc, item);
             ++i;
         } while (i < PipboyArray_GetSize(self->unkA0));
     }

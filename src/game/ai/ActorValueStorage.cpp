@@ -244,21 +244,21 @@ extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void ActorValueStorage_dtor(int64_t *argument1)
+void ActorValueStorage_dtor(int64_t *self)
 {
   ActorValueStorage_ClearData();
-  if (argument1[3] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 3));
-    *(uint32_t *)(argument1 + 5) = 0;
+  if (self[3] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 3));
+    *(uint32_t *)(self + 5) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 5));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 3));
-  if (*argument1 != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 5));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 3));
+  if (*self != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_ActorValueStorage_dtor

@@ -23,6 +23,7 @@
 #include "shared/NiTObjectArray.h"
 #include "NiAVObject.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "fields/BSEffectShaderData.h"
 
 // @f4 0x1427cc240
 namespace ns_BSLightingShaderProperty_CopyMembers {
@@ -847,10 +848,10 @@ extern uint32_t NiColor_WHITE;
 extern uint32_t NiColor_WHITE_g;
 extern uint32_t NiColor_WHITE_b;
 
-uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t arg1)
+uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint8_t value211 = *reinterpret_cast<const uint8_t*>(arg1 + 0x30);
+    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x30);
     if (!((value211 & 1) > 0)) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value151 + 0x60);
         *reinterpret_cast<uint32_t*>(value151 + 0x8c) = 0;
@@ -870,13 +871,13 @@ uint64_t BSLightingShaderProperty_ClearUnusedMaterialValues(uint64_t arg1)
             }
         }
     }
-    const uint64_t value941 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value941 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!((value941 & 0x8000) > 0)) {
         if (!((static_cast<uint8_t>(value941) & 4) > 0)) {
             *reinterpret_cast<uint32_t*>(value151 + 0x84) = 0;
         }
     }
-    const uint8_t value1161 = *reinterpret_cast<const uint8_t*>(arg1 + 0x30);
+    const uint8_t value1161 = *reinterpret_cast<const uint8_t*>(self + 0x30);
     if (!((value1161 & 16) > 0)) {
         *reinterpret_cast<uint32_t*>(value151 + 0xb8) = 0;
     }
@@ -1627,9 +1628,9 @@ uint64_t BSShaderProperty_RenderPassArray_Clear(uint64_t);
 uint64_t BSRenderPass_dtor(uint64_t);
 uint64_t BSRenderPass_operator_delete(uint64_t, uint32_t);
 
-uint64_t BSLightingShaderProperty_DoClearRenderPasses(uint64_t arg1)
+uint64_t BSLightingShaderProperty_DoClearRenderPasses(uint64_t self)
 {
-    uint64_t loopValue1 = arg1 + 0x90;
+    uint64_t loopValue1 = self + 0x90;
     uint64_t loopValue2 = static_cast<uint64_t>(2);
     for (;;) {
         const uint64_t callResult351 = BSShaderProperty_RenderPassArray_Clear(loopValue1);
@@ -1638,14 +1639,14 @@ uint64_t BSLightingShaderProperty_DoClearRenderPasses(uint64_t arg1)
         if (loopValue2 != 0) {
             continue;
         } else {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg1 + 0xa8);
+            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0xa8);
             loopValue1 = value491;
             if (loopValue1 == 0) {
                 return callResult351;
             } else {
                 BSRenderPass_dtor(loopValue1);
                 const uint64_t callResult751 = BSRenderPass_operator_delete(loopValue1, static_cast<uint32_t>(loopValue2 + 0x58));
-                *reinterpret_cast<uint64_t*>(arg1 + 0xa8) = loopValue2;
+                *reinterpret_cast<uint64_t*>(self + 0xa8) = loopValue2;
                 return callResult751;
             }
         }
@@ -2228,7 +2229,7 @@ namespace ns_BSEffectShaderData_QPaletteTexture {
 // Returns the 8 bytes stored at offset 0x18 of the object passed in rcx.
 void * BSEffectShaderData_QPaletteTexture(void * object)
 {
-    return *(void **)((char *)object + 0x18);
+    return *(void * *)&((fields::BSEffectShaderData *)object)->spPaletteTexture_m_pObject;
 }
 }   // namespace ns_BSEffectShaderData_QPaletteTexture
 

@@ -98,17 +98,17 @@ void* BSScrapNavmeshInfoPath_ctor(Object* apArg1)
 namespace ns_FindTriangleForLocationTraversableFilter_ctor {
 extern unsigned char FindTriangleForLocationTraversableFilter_vftable[];
 
-uint64_t FindTriangleForLocationTraversableFilter_ctor(uint64_t arg1, uint64_t arg2, float arg3, float arg4)
+uint64_t FindTriangleForLocationTraversableFilter_ctor(uint64_t self, uint64_t aucTraversalFlags, float afMaxDistAbove, float afMaxDistBelow)
 {
-    *reinterpret_cast<float*>(arg1 + 0x8) = arg3;
-    *reinterpret_cast<float*>(arg1 + 0xc) = arg4;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(FindTriangleForLocationTraversableFilter_vftable);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x10) = static_cast<uint8_t>(arg2);
-    if ((static_cast<uint8_t>(arg2) & 8) == 0) {
-        return arg1;
+    *reinterpret_cast<float*>(self + 0x8) = afMaxDistAbove;
+    *reinterpret_cast<float*>(self + 0xc) = afMaxDistBelow;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(FindTriangleForLocationTraversableFilter_vftable);
+    *reinterpret_cast<uint8_t*>(self + 0x10) = static_cast<uint8_t>(aucTraversalFlags);
+    if ((static_cast<uint8_t>(aucTraversalFlags) & 8) == 0) {
+        return self;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0x7f7fffff;
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0x7f7fffff;
+    return self;
 }
 }   // namespace ns_FindTriangleForLocationTraversableFilter_ctor
 
@@ -1043,22 +1043,22 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 
 extern unsigned char TrianglePathWaterAndLedgeSplitter_vftable[];
 
-uint64_t TrianglePathWaterAndLedgeSplitter_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t TrianglePathWaterAndLedgeSplitter_ctor(uint64_t self, uint64_t arRequest)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TrianglePathWaterAndLedgeSplitter_vftable);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x14) - 0x4) = value3;
-    GenerateNodeForArcParameters_ctor((arg1 + 0x14));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = 0;
-    BSTArrayBase_ctor(arg1 + 0x40);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x58) = 0;
-    BSTArrayBase_ctor(arg1 + 0x60);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = arRequest;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrianglePathWaterAndLedgeSplitter_vftable);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arRequest + 0xc0);
+    *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = value3;
+    GenerateNodeForArcParameters_ctor((self + 0x14));
+    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = 0;
+    BSTArrayBase_ctor(self + 0x40);
+    *reinterpret_cast<uint64_t*>(self + 0x48) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x58) = 0;
+    BSTArrayBase_ctor(self + 0x60);
+    return self;
 }
 }   // namespace ns_TrianglePathWaterAndLedgeSplitter_ctor
 
@@ -1091,15 +1091,15 @@ uint64_t BSReadWriteLock_LockForRead(uint64_t);
 
 extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-void ExpiredNavmeshesReadLock_Lock(uint64_t arg1)
+void ExpiredNavmeshesReadLock_Lock(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self);
     if (value1 != 0) {
         return;
     }
     const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
     BSReadWriteLock_LockForRead((value2 + 0x30));
-    *reinterpret_cast<uint8_t*>(arg1) = 1;
+    *reinterpret_cast<uint8_t*>(self) = 1;
     return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Lock
@@ -1110,15 +1110,15 @@ uint64_t BSPathing_UnlockExpiredNavMeshesForRead(uint64_t);
 
 extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-void ExpiredNavmeshesReadLock_Unlock(uint64_t arg1)
+void ExpiredNavmeshesReadLock_Unlock(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self);
     if (value1 == 0) {
         return;
     }
     const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
     BSPathing_UnlockExpiredNavMeshesForRead(value2);
-    *reinterpret_cast<uint8_t*>(arg1) = 0;
+    *reinterpret_cast<uint8_t*>(self) = 0;
     return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Unlock
@@ -5005,26 +5005,26 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t)
 
 inline uint32_t acc_0x10_0(uint8_t *r) { return *(uint32_t *)(r + 0x10); }
 
-uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t *self, uint8_t *a1)
+uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t *self, uint8_t *aValue)
 {
-    uint32_t v1;
+    uint32_t addUninitialized;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     m_s18.f1 = self;
-    v1 = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x18),(uint8_t *)&m_s18.f0, acc_0x10_0((uint8_t *)(self)),0x30);
-    if ((v1 != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)v1 * 0x30 + *(int64_t *)(self + 8)), v2 != (uint64_t *)0x0)) {
-        *v2 = *(uint64_t *)a1;
-        *(uint16_t *)(v2 + 1) = *(uint16_t *)(a1 + 8);
-        *(uint32_t *)(v2 + 2) = *(uint32_t *)(a1 + 0x10);
-        *(uint32_t *)(v2 + 3) = *(uint32_t *)(a1 + 0x18);
-        *(uint32_t *)((int64_t)v2 + 0x1c) = *(uint32_t *)(a1 + 0x1c);
-        *(uint32_t *)(v2 + 4) = *(uint32_t *)(a1 + 0x20);
-        *(uint32_t *)(v2 + 5) = *(uint32_t *)(a1 + 0x28);
-        *(uint32_t *)((int64_t)v2 + 0x2c) = *(uint32_t *)(a1 + 0x2c);
+    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x18),(uint8_t *)&m_s18.f0, acc_0x10_0((uint8_t *)(self)),0x30);
+    if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)addUninitialized * 0x30 + *(int64_t *)(self + 8)), v2 != (uint64_t *)0x0)) {
+        *v2 = *(uint64_t *)aValue;
+        *(uint16_t *)(v2 + 1) = *(uint16_t *)(aValue + 8);
+        *(uint32_t *)(v2 + 2) = *(uint32_t *)(aValue + 0x10);
+        *(uint32_t *)(v2 + 3) = *(uint32_t *)(aValue + 0x18);
+        *(uint32_t *)((int64_t)v2 + 0x1c) = *(uint32_t *)(aValue + 0x1c);
+        *(uint32_t *)(v2 + 4) = *(uint32_t *)(aValue + 0x20);
+        *(uint32_t *)(v2 + 5) = *(uint32_t *)(aValue + 0x28);
+        *(uint32_t *)((int64_t)v2 + 0x2c) = *(uint32_t *)(aValue + 0x2c);
     }
-    return v1;
+    return addUninitialized;
 }
 }   // namespace ns_BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add
 
@@ -5066,15 +5066,15 @@ struct S_Functor {
     void* m_o8;
 };
 
-uint32_t BSTArray_TrianglePathSegment_BSScrapArrayAllocator_Add(S_Arr* a1) {
+uint32_t BSTArray_TrianglePathSegment_BSScrapArrayAllocator_Add(S_Arr* self) {
     S_Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.m_o8 = a1;
+    functor.m_o8 = self;
 
-    uint32_t idx = BSTArrayBase_AddUninitialized(a1->m_o18, &functor, a1->m_o10, 0x90);
+    uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x90);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xffffffff) {
-        S_Elem* elem = a1->m_o8 + idx;
+        S_Elem* elem = self->m_o8 + idx;
         if (elem) {
             elem->m_o20 = 0;
             elem->m_o48 = 0;
@@ -5271,11 +5271,11 @@ extern bool BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(Pair2* p, uint8_t
 extern void PathSmootherAddNodeForLargeZDeltaFunctor_GenerateLocationsAndTangents(uint8_t* b10);
 
 // src: reasoned from disassembly
-bool PathSmootherRayCastBuildNodesForLargeZDelta_CheckSegmentAgainstNavMesh(Obj* obj, void* a2, void* a3, void* a4, uint32_t* a5) {
-    *a5 = 0;
+bool PathSmootherRayCastBuildNodesForLargeZDelta_CheckSegmentAgainstNavMesh(Obj* obj, void* arStartLocation, void* arEndLocation, void* arReturnLocation, uint32_t* arfRetCost) {
+    *arfRetCost = 0;
     Pair2 p;
-    p.a = a2;
-    p.b = a3;
+    p.a = arStartLocation;
+    p.b = arEndLocation;
     Triple t;
     t.a = &obj->b09;
     t.b = &obj->b10;
@@ -6113,12 +6113,12 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* dest, uint32_t count, uint32_t typeSize, uint32_t moveCount, uint32_t unused);
 }
 
-void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rdx_dest = *(void**)((uint8_t*)param_rcx + 0x8);
-    BSTArrayBase* param_rcx_adj = (BSTArrayBase*)((uint8_t*)param_rcx + 0x18);
+    void* param_rdx_dest = *(void**)((uint8_t*)self + 0x8);
+    BSTArrayBase* param_rcx_adj = (BSTArrayBase*)((uint8_t*)self + 0x18);
 
-    BSTArrayBase_MoveItems(param_rcx_adj, param_rdx_dest, param_rdx, param_r8, param_r9, 0x20);
+    BSTArrayBase_MoveItems(param_rcx_adj, param_rdx_dest, aiDestIndex, aiSrcIndex, aiCount, 0x20);
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_MoveItems
 
@@ -6127,10 +6127,10 @@ namespace ns_BSTAlignedScrapArrayAllocator_Allocator_Reallocate {
 bool BSTAlignedScrapArrayAllocatorBase_Reallocate(void* a1, unsigned char a2, uint32_t a3, uint32_t a4,
                    uint32_t a5, uint32_t a6, uint32_t a7);
 
-bool BSTAlignedScrapArrayAllocator_Allocator_Reallocate(void* a1, uint32_t a2, uint32_t a3, uint32_t a4,
-                   uint32_t a5, uint32_t a6)
+bool BSTAlignedScrapArrayAllocator_Allocator_Reallocate(void* self, uint32_t aiMinNewSizeInItems, uint32_t aiFrontCopyCount, uint32_t aiShiftCount,
+                   uint32_t aiBackCopyCount, uint32_t auiElemSize)
 {
-    return BSTAlignedScrapArrayAllocatorBase_Reallocate(a1, 0x10, a2, a3, a4, a5, a6);
+    return BSTAlignedScrapArrayAllocatorBase_Reallocate(self, 0x10, aiMinNewSizeInItems, aiFrontCopyCount, aiShiftCount, aiBackCopyCount, auiElemSize);
 }
 }   // namespace ns_BSTAlignedScrapArrayAllocator_Allocator_Reallocate
 

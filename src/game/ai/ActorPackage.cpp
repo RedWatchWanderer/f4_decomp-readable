@@ -10,6 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
+#include "fields/ActorPackage.h"
 
 // @f4 0x140e21680
 namespace ns_ActorPackage_lambda_3917b636_operator_call {
@@ -158,52 +159,52 @@ void ActorPackage_NullOut(uint8_t* self)
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
+    int32_t interlockedDecrement;
     uint64_t t3;
-    bool r4;
+    bool isCreated;
     uint64_t t5;
     uint32_t t6;
     BSSpinLock_Lock(self, 0);
-    if ((*(uint64_t*)(self + 0x8) != (uint64_t)0)) {
+    if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage != (uint64_t)0)) {
         t0 = pPlayer_2;
         if ((t0 != (uint64_t)0)) {
-            if ((*(uint64_t*)(self + 0x8) == *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8))) {
+            if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage == *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8))) {
                 *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8) = (uint64_t)0;
             }
             v0 = t0;
         } else {
             v0 = (uint64_t)0;
         }
-        t1 = *(uint64_t*)(self + 0x8);
-        r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0xc4));
-        if ((r2 == 0)) {
-            t3 = *(uint64_t*)(self + 0x8);
-            r4 = TESPackage_GetIsCreated((uint8_t*)t3);
-            if (((uint8_t)r4 != (uint8_t)0x0)) {
-                t5 = *(uint64_t*)(self + 0x8);
-                *(uint64_t*)(self + 0x8) = (uint64_t)0;
+        t1 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
+        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0xc4));
+        if ((interlockedDecrement == 0)) {
+            t3 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
+            isCreated = TESPackage_GetIsCreated((uint8_t*)t3);
+            if (((uint8_t)isCreated != (uint8_t)0x0)) {
+                t5 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
+                *(uint64_t *)&((fields::ActorPackage *)self)->pPackage = (uint64_t)0;
                 if ((t5 != (uint64_t)0)) {
                     ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
                 }
             } else {
-                *(uint64_t*)(self + 0x8) = (uint64_t)0;
+                *(uint64_t *)&((fields::ActorPackage *)self)->pPackage = (uint64_t)0;
             }
         } else {
-            *(uint64_t*)(self + 0x8) = (uint64_t)0;
+            *(uint64_t *)&((fields::ActorPackage *)self)->pPackage = (uint64_t)0;
         }
     }
-    if ((*(uint64_t*)(self + 0x10) != (uint64_t)0)) {
-        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10))))(*(uint64_t*)(self + 0x10), 1);
+    if ((*(uint64_t *)&((fields::ActorPackage *)self)->pData != (uint64_t)0)) {
+        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorPackage *)self)->pData)))(*(uint64_t *)&((fields::ActorPackage *)self)->pData, 1);
     }
     ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
-    *(uint32_t*)(self + 0x20) = 0xbf800000u;
-    *(uint32_t*)(self + 0x1c) = 0xffffffffu;
+    *(uint32_t *)&((fields::ActorPackage *)self)->fPackageStartTime = 0xbf800000u;
+    *(uint32_t *)&((fields::ActorPackage *)self)->iCurrentProcedureIndex = 0xffffffffu;
     *(uint64_t*)(self + 0x24) = (uint64_t)0;
-    *(uint32_t*)(self + 0x18) = 0;
+    ((fields::ActorPackage *)self)->hTarget_iBits = 0;
     if ((((uint64_t*)(self + 0x10))[0] != (uint64_t)0)) {
-        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10)) + 0x20))(*(uint64_t*)(self + 0x10));
+        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorPackage *)self)->pData) + 0x20))(*(uint64_t *)&((fields::ActorPackage *)self)->pData);
     }
-    t6 = *(uint32_t*)(self + 0x4);
+    t6 = ((fields::ActorPackage *)self)->PackageLock_uiLockCount;
     if (((t6 + 0xffffffffu) == 0)) {
         *(uint32_t*)(self) = 0;
         _mm_mfence();
@@ -576,15 +577,15 @@ void ActorPackage_Revert(void)
 namespace ns_ActorPackage_ResetFlagsFromBasePackage {
 uint64_t TESPackage_QMaxSpeed(uint64_t);
 
-uint64_t ActorPackage_ResetFlagsFromBasePackage(uint64_t arg1)
+uint64_t ActorPackage_ResetFlagsFromBasePackage(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value2;
     const uint16_t value4 = *reinterpret_cast<const uint16_t*>(value1 + 0x28);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x28) = static_cast<uint16_t>(static_cast<uint32_t>(value4));
+    *reinterpret_cast<uint16_t*>(self + 0x28) = static_cast<uint16_t>(static_cast<uint32_t>(value4));
     const uint64_t callResult1 = TESPackage_QMaxSpeed(value1);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x2b) = static_cast<uint8_t>(callResult1);
+    *reinterpret_cast<uint8_t*>(self + 0x2b) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
 }   // namespace ns_ActorPackage_ResetFlagsFromBasePackage

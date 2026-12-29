@@ -138,7 +138,7 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* pPendingUnregistersA_pBuffer;
+    void* unk38;
     void* unk40;
     void* unk48;
     void* unk50;

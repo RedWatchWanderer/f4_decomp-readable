@@ -396,14 +396,14 @@ Scaleform::HeapPT::BinTNode const* Scaleform::HeapPT::TreeBin::FindExactSize(uin
 
 // @f4 0x1422f2540
 namespace ns_Scaleform_HeapPT_ListBin_GetAlignedPtr {
-uint64_t Scaleform_HeapPT_ListBin_GetAlignedPtr(int64_t argument1,uint64_t argument2)
+uint64_t Scaleform_HeapPT_ListBin_GetAlignedPtr(int64_t start,uint64_t alignMask)
 {
   uint64_t value1;
   uint64_t value2;
 
-  value2 = argument1 + argument2 & ~argument2;
-  for (value1 = value2 - argument1; (value1 != 0 && (value1 < 0x20)); value1 = value1 + argument2 + 1) {
-    value2 = value2 + argument2 + 1;
+  value2 = start + alignMask & ~alignMask;
+  for (value1 = value2 - start; (value1 != 0 && (value1 < 0x20)); value1 = value1 + alignMask + 1) {
+    value2 = value2 + alignMask + 1;
   }
   return value2;
 }

@@ -17,6 +17,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkbProjectData.h"
 #include "shared/hkArr.h"
+#include "fields/hkbBehaviorGraph.h"
 
 // @f4 0x14198e600
 namespace ns_hkbProjectAssetManager_ctor {
@@ -78,17 +79,17 @@ extern uint64_t hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(uint64_t
 extern uint64_t hkbCharacterSetup_getCharacterPropertyIdMap(uint64_t);
 extern void hkbBehaviorLinkingUtils_linkCharacterProperties(uint64_t, uint64_t);
 
-void hkbProjectAssetManager_linkCharacter(int64_t argument1,uint64_t argument2,int64_t argument3)
+void hkbProjectAssetManager_linkCharacter(int64_t self,uint64_t characterName,int64_t world)
 {
   uint64_t value1;
-  uint64_t *value2;
-  int64_t value3;
+  uint64_t *hkContainerHeapAllocator;
+  int64_t characterPropertyIdMap;
 
-  value2 = (uint64_t *)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((uint64_t)(argument1 + 0x40), (uint64_t)(argument2), (uint64_t)(0));
-  value1 = *value2;
-  value3 = hkbCharacterSetup_getCharacterPropertyIdMap((uint64_t)(value1));
-  if (value3 == 0) {
-    hkbBehaviorLinkingUtils_linkCharacterProperties((uint64_t)(value1), (uint64_t)(argument3 + 0xb8));
+  hkContainerHeapAllocator = (uint64_t *)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((uint64_t)(self + 0x40), (uint64_t)(characterName), (uint64_t)(0));
+  value1 = *hkContainerHeapAllocator;
+  characterPropertyIdMap = hkbCharacterSetup_getCharacterPropertyIdMap((uint64_t)(value1));
+  if (characterPropertyIdMap == 0) {
+    hkbBehaviorLinkingUtils_linkCharacterProperties((uint64_t)(value1), (uint64_t)(world + 0xb8));
   }
   return;
 }
@@ -222,9 +223,9 @@ void hkbProjectAssetManager::linkAll(hkbSymbolLinker *eventLinker, hkbSymbolLink
 namespace ns_hkbProjectAssetManager_linkAll_hkbWorld {
 extern void hkbProjectAssetManager_linkAll_hkbSymbolLinker(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbProjectAssetManager_linkAll_hkbWorld(uint64_t argument1,int64_t argument2)
+void hkbProjectAssetManager_linkAll_hkbWorld(uint64_t self,int64_t world)
 {
-  hkbProjectAssetManager_linkAll_hkbSymbolLinker((uint64_t)(argument1), (uint64_t)(argument2 + 0x40), (uint64_t)(argument2 + 0x68), (uint64_t)(argument2 + 0x90), (uint64_t)(argument2 + 0xb8));
+  hkbProjectAssetManager_linkAll_hkbSymbolLinker((uint64_t)(self), (uint64_t)(world + 0x40), (uint64_t)(world + 0x68), (uint64_t)(world + 0x90), (uint64_t)(world + 0xb8));
   return;
 }
 }   // namespace ns_hkbProjectAssetManager_linkAll_hkbWorld
@@ -813,16 +814,16 @@ namespace ns_hkbProjectAssetManager_unloadAnimations_2 {
 extern uint64_t hkbCharacter_accessAnimationBindingSet(uint64_t);
 extern void hkbProjectAssetManager_loadOrUnloadAnimationsInternal(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbProjectAssetManager_unloadAnimations(uint64_t argument1,int64_t argument2,uint64_t argument3,uint64_t argument4)
+void hkbProjectAssetManager_unloadAnimations(uint64_t self,int64_t character,uint64_t animationAssetsToUnload,uint64_t charactersToReactivate)
 {
   uint64_t value1;
   uint64_t value2;
-  uint64_t value3;
+  uint64_t accessAnimationBindingSet;
 
-  value1 = *(uint64_t *)(argument2 + 0x78);
-  value2 = *(uint64_t *)(argument2 + 0x88);
-  value3 = hkbCharacter_accessAnimationBindingSet((uint64_t)(argument2));
-  hkbProjectAssetManager_loadOrUnloadAnimationsInternal((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(value2), (uint64_t)(value1), (uint64_t)(value3), (uint64_t)(argument3), (uint64_t)(0), (uint64_t)(argument4));
+  value1 = *(uint64_t *)(character + 0x78);
+  value2 = *(uint64_t *)(character + 0x88);
+  accessAnimationBindingSet = hkbCharacter_accessAnimationBindingSet((uint64_t)(character));
+  hkbProjectAssetManager_loadOrUnloadAnimationsInternal((uint64_t)(self), (uint64_t)(0), (uint64_t)(value2), (uint64_t)(value1), (uint64_t)(accessAnimationBindingSet), (uint64_t)(animationAssetsToUnload), (uint64_t)(0), (uint64_t)(charactersToReactivate));
   return;
 }
 }   // namespace ns_hkbProjectAssetManager_unloadAnimations_2
@@ -1254,12 +1255,12 @@ void hkbProjectAssetManager_getAnimationBindingSetInfo(Object* apArg1, void* apA
 namespace ns_hkbProjectAssetManager_unlinkBehavior {
 extern void hkbBehaviorLinkingUtils_unlinkBehavior(uint64_t);
 
-void hkbProjectAssetManager_unlinkBehavior(uint64_t argument1,int64_t argument2)
+void hkbProjectAssetManager_unlinkBehavior(uint64_t self,int64_t rootBehaviorTemplate)
 {
-  if ((argument2 == 0) || (*(char *)(argument2 + 0x1ab) == '\0')) {
+  if ((rootBehaviorTemplate == 0) || (((fields::hkbBehaviorGraph *)rootBehaviorTemplate)->m_isLinked_m_bool == '\0')) {
     return;
   }
-  hkbBehaviorLinkingUtils_unlinkBehavior((uint64_t)(argument2));
+  hkbBehaviorLinkingUtils_unlinkBehavior((uint64_t)(rootBehaviorTemplate));
   return;
 }
 }   // namespace ns_hkbProjectAssetManager_unlinkBehavior

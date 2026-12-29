@@ -183,20 +183,20 @@ void hkBlockStreamBase_Writer_setToStartOfStream(hkBlockStreamBase::Writer* writ
 
 // @f4 0x14175e650
 namespace ns_hkBlockStreamBase_Writer_setToEndOfStream {
-void hkBlockStreamBase_Writer_setToEndOfStream(int64_t *argument1,int64_t argument2,int64_t argument3)
+void hkBlockStreamBase_Writer_setToEndOfStream(int64_t *self,int64_t allocator,int64_t blockStream)
 {
   uint16_t value1;
   uint16_t *value2;
 
-  value2 = *(uint16_t **)(*(int64_t *)(argument3 + 0x20) + -8 + (int64_t)*(int *)(argument3 + 0x28) * 8)
+  value2 = *(uint16_t **)(*(int64_t *)(blockStream + 0x20) + -8 + (int64_t)*(int *)(blockStream + 0x28) * 8)
   ;
-  argument1[3] = argument2;
-  *argument1 = argument3;
-  *(uint32_t *)(argument1 + 2) = (uint32_t)value2[1];
+  self[3] = allocator;
+  *self = blockStream;
+  *(uint32_t *)(self + 2) = (uint32_t)value2[1];
   value1 = *value2;
-  *(uint32_t *)((int64_t)argument1 + 0x14) = (uint32_t)value1;
-  *(int *)(argument3 + 8) = *(int *)(argument3 + 8) - (uint32_t)value1;
-  argument1[1] = (int64_t)value2;
+  *(uint32_t *)((int64_t)self + 0x14) = (uint32_t)value1;
+  *(int *)(blockStream + 8) = *(int *)(blockStream + 8) - (uint32_t)value1;
+  self[1] = (int64_t)value2;
   return;
 }
 }   // namespace ns_hkBlockStreamBase_Writer_setToEndOfStream
@@ -401,7 +401,7 @@ struct Target
 
 void hkBlockStreamBase_Reader_setToRange(Result* result, Source* source, Target* target, void* arg4);
 
-void hkBlockStreamBase_Consumer_setToRange(Result* result, void* arg2, Target* target, void* arg4, Source* __restrict source)
+void hkBlockStreamBase_Consumer_setToRange(Result* result, void* allocator, Target* target, void* streamPpu, Source* __restrict source)
 {
     if (source->count0c == 0)
     {
@@ -410,12 +410,12 @@ void hkBlockStreamBase_Consumer_setToRange(Result* result, void* arg2, Target* t
     }
 
     target->flag18 = 1;
-    hkBlockStreamBase_Reader_setToRange(result, source, target, arg4);
+    hkBlockStreamBase_Reader_setToRange(result, source, target, streamPpu);
 
     uint32_t value = result->value14;
     result->value20 = value;
     result->target18 = target;
-    result->arg28 = arg2;
+    result->arg28 = allocator;
 
     if (source->first00 == 0 || source->count0c == 0)
         result->value20 = 0;

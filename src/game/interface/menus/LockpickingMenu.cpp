@@ -519,7 +519,7 @@ extern char* uiUnlockDoorDelayTimer;
 extern uint32_t UserEvents_QCancel_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool LockpickingMenu_OnButtonEventRelease(char* arg0, char* arg1)
+bool LockpickingMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
     uint32_t value1 = UserEvents_QCancel_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -529,7 +529,7 @@ bool LockpickingMenu_OnButtonEventRelease(char* arg0, char* arg1)
         atexit_atonexit(atexit_UserEvents_QCancel_CancelStr);
     }
     char* value6 = UserEvents_QCancel_CancelStr;
-    char* value7 = *reinterpret_cast<char**>(arg1);
+    char* value7 = *reinterpret_cast<char**>(arEventName);
     if (value7 == value6) {
         char* value8 = uiUnlockDoorDelayTimer;
         if (value8 == 0) {
@@ -592,14 +592,14 @@ void LockpickingMenu_CleanupMenu(Object* apThis)
 	{
 	Rumble_ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
 	Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
-	unsigned __int64 r2 = HUDMode_QLockpickingMode();
-	SendHUDMessage_PopHudMode(r2);
+	unsigned __int64 lockpickingMode = HUDMode_QLockpickingMode();
+	SendHUDMessage_PopHudMode(lockpickingMode);
 	BSSoundHandle_Release(&apThis->k198, 1);
-	unsigned __int64 r5 = InterfaceStrings_QLockpickingMenu3D();
-	unsigned __int64 r6 = Interface3D_Renderer_GetByName(r5);
-	if (r6)
+	unsigned __int64 lockpickingMenu3D = InterfaceStrings_QLockpickingMenu3D();
+	unsigned __int64 byName = Interface3D_Renderer_GetByName(lockpickingMenu3D);
+	if (byName)
 	{
-	Interface3D_Renderer_Release(r6);
+	Interface3D_Renderer_Release(byName);
 	}
 	LockpickingMenu_eLockLevel_S = 9;
 	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&apThis->k170, 0);
@@ -651,16 +651,16 @@ extern float real_42c80000;
 extern float LockpickingMenu_fPickHealth_S;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LockpickingMenu_ResetLock(char* arg0)
+void LockpickingMenu_ResetLock(char* self)
 {
     float value1 = real_42c80000;
     LockpickingMenu_fPickHealth_S = value1;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x1B2)) = 0;
+    *reinterpret_cast<uint8_t*>((self + 0x1B2)) = 0;
     LockpickingMenu_PlayPickIntroAnimation(value1);
-    LockpickingMenu_UpdateAnimations(arg0);
-    float value4 = *reinterpret_cast<float*>((arg0 + 0x188));
-    LockpickingMenu_RotateLockpickModel(arg0, value4);
-    LockpickingMenu_SendLockInfoToMenu(arg0);
+    LockpickingMenu_UpdateAnimations(self);
+    float value4 = *reinterpret_cast<float*>((self + 0x188));
+    LockpickingMenu_RotateLockpickModel(self, value4);
+    LockpickingMenu_SendLockInfoToMenu(self);
 }
 }   // namespace ns_LockpickingMenu_ResetLock
 
@@ -1492,10 +1492,10 @@ void BSTArray_DestructItems_LocksPicked()
 namespace ns_BSGraphics_State_GetWideScreen {
 extern float real_3faaaaab;
 
-bool BSGraphics_State_GetWideScreen(uint64_t arg1)
+bool BSGraphics_State_GetWideScreen(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x78);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x7c);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x78);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x7c);
     const float value3 = real_3faaaaab;
     return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value1))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value2)))) > value3;
 }

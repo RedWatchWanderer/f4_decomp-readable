@@ -4243,9 +4243,9 @@ struct Elem2_8
 
 unsigned int BSTArray_BSTriShape_BSScrapArrayAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
@@ -5898,10 +5898,10 @@ uint64_t BGSTerrainManager_GetLODLandRoot()
 
 // @f4 0x14054f040
 namespace ns_BSTArray_GetLast_BSPointerHandle {
-uint64_t BSTArray_GetLast_BSPointerHandle(uint64_t arg1)
+uint64_t BSTArray_GetLast_BSPointerHandle(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     return value2 + (static_cast<uint64_t>((value1 - 1)) * 4);
 }
 }   // namespace ns_BSTArray_GetLast_BSPointerHandle
@@ -6831,10 +6831,10 @@ uint32_t BGSDialogueEvent_QIndex()
 
 // @f4 0x14054faa0
 namespace ns_BSScript_ObjectTypeInfo_QInitialValues {
-uint64_t BSScript_ObjectTypeInfo_QInitialValues(uint64_t arg1)
+uint64_t BSScript_ObjectTypeInfo_QInitialValues(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x40);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     return value2 + ((static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 8)) & 0x3ff)) + (static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 8)) & 0x3ff)) * 2) + static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 3)) & 0x1f))) * 8);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QInitialValues
@@ -7604,9 +7604,9 @@ unsigned __int64 BSScript_ObjectTypeInfo_QStaticFunctions(Object* apThis)
 namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_QString {
 extern unsigned char str_empty[];
 
-uint64_t BSStringT_char_512_FixedLengthMemoryManagementPol_QString(uint64_t arg1)
+uint64_t BSStringT_char_512_FixedLengthMemoryManagementPol_QString(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x200);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x200);
     return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty);
 }
 }   // namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_QString
@@ -7615,9 +7615,9 @@ uint64_t BSStringT_char_512_FixedLengthMemoryManagementPol_QString(uint64_t arg1
 namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString {
 extern unsigned char str_empty[];
 
-uint64_t BSStringT_char_1024_FixedLengthMemoryManagementPol_QString(uint64_t arg1)
+uint64_t BSStringT_char_1024_FixedLengthMemoryManagementPol_QString(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x400);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x400);
     return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty);
 }
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString
@@ -9228,14 +9228,14 @@ void BSTSetKeyValuePolicy_BSFixedString_BSFixedString_SetValue()
 namespace ns_ShadowSceneNode_SetWetnessLevel {
 extern uint8_t bEnableWetnessMaterials_uValue_str;
 
-void ShadowSceneNode_SetWetnessLevel(uint64_t arg1, float arg2)
+void ShadowSceneNode_SetWetnessLevel(uint64_t self, float afWetnessLevel)
 {
     const uint8_t value1 = bEnableWetnessMaterials_uValue_str;
     if (!(value1 == 0)) {
-        *reinterpret_cast<float*>(arg1 + 0x2f8) = arg2;
+        *reinterpret_cast<float*>(self + 0x2f8) = afWetnessLevel;
         return;
     }
-    *reinterpret_cast<float*>(arg1 + 0x2f8) = _mm_cvtss_f32(_mm_setzero_ps());
+    *reinterpret_cast<float*>(self + 0x2f8) = _mm_cvtss_f32(_mm_setzero_ps());
     return;
 }
 }   // namespace ns_ShadowSceneNode_SetWetnessLevel

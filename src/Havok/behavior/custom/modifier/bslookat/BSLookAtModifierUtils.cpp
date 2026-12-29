@@ -445,29 +445,29 @@ float GetVerticalPlaneAngleToTarget(const hkVector4f& arBoneUpMSC, const hkVecto
 
 // @f4 0x14200b890
 namespace ns_GetBoneParent {
-int64_t GetBoneParent(int64_t argument1,short *argument2)
+int64_t GetBoneParent(int64_t arModifierC,short *arBoneC)
 {
   int value1;
-  int value2;
-  int64_t value3;
+  int index;
+  int64_t index2;
 
   value1 = -1;
-  value2 = 0;
-  if (0 < *(int *)(argument1 + 0x278)) {
-    value3 = 0;
+  index = 0;
+  if (0 < *(int *)(arModifierC + 0x278)) {
+    index2 = 0;
     do {
       if (value1 != -1) break;
-      if (*(short *)(value3 + *(int64_t *)(argument1 + 0x270)) == *argument2) {
-        value1 = value2;
+      if (*(short *)(index2 + *(int64_t *)(arModifierC + 0x270)) == *arBoneC) {
+        value1 = index;
       }
-      value2 = value2 + 1;
-      value3 = value3 + 0x210;
-    } while (value2 < *(int *)(argument1 + 0x278));
+      index = index + 1;
+      index2 = index2 + 0x210;
+    } while (index < *(int *)(arModifierC + 0x278));
     if (value1 == 0) {
-      return argument1 + 0x60;
+      return arModifierC + 0x60;
     }
   }
-  return (int64_t)(value1 + -1) * 0x210 + *(int64_t *)(argument1 + 0x270);
+  return (int64_t)(value1 + -1) * 0x210 + *(int64_t *)(arModifierC + 0x270);
 }
 }   // namespace ns_GetBoneParent
 

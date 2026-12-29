@@ -97,9 +97,9 @@ extern "C" void* TES_GetGridCellCell(void* rcx, int edx, int r8d);
 extern "C" void* TESObjectCELL_GetLand(void* rcx);
 extern "C" bool TESObjectLAND_GetLandColor_NiPoint3(void* rcx, void* rdx, void* r8);
 
-bool TES_GetLandColorAtPosition(void* arg1, float* arg2, void* arg3)
+bool TES_GetLandColorAtPosition(void* self, float* acoord, void* acolor)
 {
-    float x = arg2[0];
+    float x = acoord[0];
     float one = real_3f800000;
     int xi = (int)x;
     float xf = (float)xi;
@@ -110,7 +110,7 @@ bool TES_GetLandColorAtPosition(void* arg1, float* arg2, void* arg3)
     int cellX = (int)xf;
     cellX = cellX >> 12;
 
-    float y = arg2[1];
+    float y = acoord[1];
     int yi = (int)y;
     float yf = (float)yi;
     float yfrac = y - yf;
@@ -120,12 +120,12 @@ bool TES_GetLandColorAtPosition(void* arg1, float* arg2, void* arg3)
     int cellY = (int)yf;
     cellY = cellY >> 12;
 
-    void* result = TES_GetGridCellCell(arg1, cellX, cellY);
+    void* result = TES_GetGridCellCell(self, cellX, cellY);
     if (result != 0) {
         int b = ((unsigned char*)result)[0x44];
         if (b >= 3 && b <= 8) {
             void* obj = TESObjectCELL_GetLand(result);
-            return TESObjectLAND_GetLandColor_NiPoint3(obj, arg2, arg3);
+            return TESObjectLAND_GetLandColor_NiPoint3(obj, acoord, acolor);
         }
     }
 

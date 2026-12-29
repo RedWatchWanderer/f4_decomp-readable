@@ -390,11 +390,11 @@ struct LocalP3 {
 extern void TESModelDB_QueueTextureSet(void*, void*, uint32_t);
 extern void* BSModelDB_QueuedHandles_AddRequest(void*, void*, void*);
 
-void* TESModelDB_TESQueuedHandles_AddRequest(void* p1, LocalP2* p2, LocalP3* p3)
+void* TESModelDB_TESQueuedHandles_AddRequest(void* self, LocalP2* apTESModel, LocalP3* arArgs)
 {
-    void* v = p2->Slot7();
-    TESModelDB_QueueTextureSet(p2, p1, p3->f4);
-    return BSModelDB_QueuedHandles_AddRequest(p1, v, p3);
+    void* v = apTESModel->Slot7();
+    TESModelDB_QueueTextureSet(apTESModel, self, arArgs->f4);
+    return BSModelDB_QueuedHandles_AddRequest(self, v, arArgs);
 }
 }   // namespace ns_TESModelDB_TESQueuedHandles_AddRequest
 
@@ -403,11 +403,11 @@ namespace ns_TESModelDB_TESQueuedHandles_AddRequest_char {
 extern "C" void TESModelDB_QueueTextureSet(void* self, void* arg2, uint32_t arg3);
 extern "C" void BSModelDB_QueuedHandles_AddRequest(void* self, void* arg2, void* arg3);
 
-extern "C" void TESModelDB_TESQueuedHandles_AddRequest_char(void* self, void* arg2, void* arg3, void* arg4)
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest_char(void* self, void* apTESModel, void* apAlternateName, void* arArgs)
 {
-    uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arg4) + 4);
-    TESModelDB_QueueTextureSet(arg2, self, count);
-    BSModelDB_QueuedHandles_AddRequest(self, arg3, arg4);
+    uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arArgs) + 4);
+    TESModelDB_QueueTextureSet(apTESModel, self, count);
+    BSModelDB_QueuedHandles_AddRequest(self, apAlternateName, arArgs);
 }
 }   // namespace ns_TESModelDB_TESQueuedHandles_AddRequest_char
 
@@ -538,8 +538,8 @@ unsigned __int64 BSResource_PrepareName(Object*, unsigned int, unsigned __int64,
 
 Object* BSResource_NameContext_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 r0 = BSResource_PrepareName(apThis, 0x104, auiArg1, auiArg2);
-	apThis->u108 = r0;
+	unsigned __int64 prepareName = BSResource_PrepareName(apThis, 0x104, auiArg1, auiArg2);
+	apThis->u108 = prepareName;
 	return apThis;
 }
 }   // namespace ns_BSResource_NameContext_ctor

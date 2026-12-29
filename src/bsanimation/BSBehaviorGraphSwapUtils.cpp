@@ -493,8 +493,8 @@ unsigned __int64 hkbStateMachine_dtor(void*);
 
 void StateMachineDefaultConstruction_dtor(Object* apThis)
 {
-	unsigned __int64 r0 = hkbGenerator_dtor(&apThis->k150);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k1502 = hkbGenerator_dtor(&apThis->k150);
+	unsigned __int64 v0 = k1502;
 	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->k8);
 	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
@@ -709,8 +709,8 @@ unsigned __int64 hkbStateMachine_dtor(void*);
 
 void BSTSingletonSDMOpStaticBuffer_StateMachineDefaultConstruction_Destroy(Object* apThis)
 {
-	unsigned __int64 r0 = hkbGenerator_dtor(&apThis->k150);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k1502 = hkbGenerator_dtor(&apThis->k150);
+	unsigned __int64 v0 = k1502;
 	unsigned __int64 r1 = hkbStateMachine_dtor(&apThis->k8);
 	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;

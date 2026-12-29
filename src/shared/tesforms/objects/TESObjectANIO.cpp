@@ -65,15 +65,15 @@ uint64_t TESForm_dtor(uint64_t);
 extern unsigned char TESObjectANIO_vftable_TESForm[];
 extern unsigned char TESObjectANIO_vftable_BGSModelMaterialSwap[];
 
-uint64_t TESObjectANIO_dtor(uint64_t arg1)
+uint64_t TESObjectANIO_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectANIO_vftable_TESForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESObjectANIO_vftable_BGSModelMaterialSwap);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectANIO_vftable_TESForm);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(TESObjectANIO_vftable_BGSModelMaterialSwap);
     TESForm_ClearData();
-    BSFixedString_dtor(arg1 + 0x68);
-    BSFixedString_dtor(arg1 + 0x60);
-    BGSModelMaterialSwap_dtor(arg1 + 0x20);
-    return TESForm_dtor(arg1);
+    BSFixedString_dtor(self + 0x68);
+    BSFixedString_dtor(self + 0x60);
+    BGSModelMaterialSwap_dtor(self + 0x20);
+    return TESForm_dtor(self);
 }
 }   // namespace ns_TESObjectANIO_dtor
 

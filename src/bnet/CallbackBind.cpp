@@ -2202,11 +2202,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_SessionAnonymousCreateFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_SessionAnonymousCreateFlow
 
@@ -2455,11 +2455,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_SessionQuickCreateFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_SessionQuickCreateFlow
 
@@ -2797,11 +2797,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_UserCredentialsAuthenticationFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_SessionAuthResult_UserCredentialsAuthenticationFlow
 
@@ -3263,11 +3263,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_SessionAuthResult_ExternalAuthenticationFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_SessionAuthResult_ExternalAuthenticationFlow
 
@@ -3708,11 +3708,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_GameCodeAuthenticationFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_GameCodeAuthenticationFlow
 
@@ -4423,11 +4423,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_GameAccountLinkFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_GameAccountLinkFlow
 
@@ -4676,11 +4676,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_GameAccountLinkConflictResolveFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_GameAccountLinkConflictResolveFlow
 
@@ -4970,11 +4970,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_GameAccountExternalLinkConflictResolveFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_GameAccountExternalLinkConflictResolveFlow
 
@@ -5319,11 +5319,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_GameAccountUserCredentialsAuthenticationFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
@@ -5706,11 +5706,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_SessionAuthResult_GameAccountExternalAuthenticationFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
@@ -6075,11 +6075,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_GameAccountExternalLinkFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_GameAccountExternalLinkFlow
 
@@ -6328,11 +6328,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_GameAccountGameCodeAuthenticationFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_GameAccountGameCodeAuthenticationFlow
 
@@ -6581,11 +6581,11 @@ struct Obj {
     int offE80;
 };
 void bnet_CallbackBind_Call_SessionResumeFlow(Obj* self) {
-    void* r9 = self->pA40;
+    void* pA402 = self->pA40;
     if (!self->flag10) {
         bnet_Callback_DefaultData_SessionAuthResult(self);
     }
-    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, r9, &self->uA48);
+    self->fn(self->pE70 + self->offE80, self->p08, &self->u18, pA402, &self->uA48);
 }
 }   // namespace ns_bnet_CallbackBind_Call_SessionResumeFlow
 

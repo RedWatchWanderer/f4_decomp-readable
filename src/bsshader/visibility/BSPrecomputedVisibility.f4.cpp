@@ -233,7 +233,7 @@ void BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery(NiCamera * ap
     bool v3;
     int v4;
     int64_t v5;
-    int64_t v7;
+    int64_t index;
 
     MemoryContextScope ctx0(0x27);
     v3 = BSPreCulledObjects::QEnabled();
@@ -243,12 +243,12 @@ void BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery(NiCamera * ap
             *(uint8_t **)(self + 0xd8) = v2;
             if (v2 != (uint8_t *)0x0) {
                 BSPrecomputedVisibility_DoorStateData_Update_Umbra_Tome(v2);
-                v7 = 0;
+                index = 0;
                 v5 = 4;
                 do {
-                    BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery_Umbra_Tome ((uint8_t *)(*(int64_t *)(self + 0x108) + v7),a1, *(uint8_t **)(self + 0xd8));
-                    BSJobs_JobList_AddJob(*(uint8_t **)(self + 0x48),(vfunc_t *)&BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn, (uint8_t *)(*(int64_t *)(self + 0x108) + v7),(char *)0x0);
-                    v7 = v7 + 0x19220;
+                    BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery_Umbra_Tome ((uint8_t *)(*(int64_t *)(self + 0x108) + index),a1, *(uint8_t **)(self + 0xd8));
+                    BSJobs_JobList_AddJob(*(uint8_t **)(self + 0x48),(vfunc_t *)&BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn, (uint8_t *)(*(int64_t *)(self + 0x108) + index),(char *)0x0);
+                    index = index + 0x19220;
                     v5 = v5 + -1;
                 } while (v5 != 0);
                 ((BSJobs::JobList *)(*(uint8_t **)(self + 0x48)))->Submit((BSJobs::JobList *)((uint8_t *)0x0), false);
@@ -257,12 +257,12 @@ void BSPrecomputedVisibility::MultiCellVisibilityData::LaunchQuery(NiCamera * ap
         }
         else if ((*(int64_t *)(self + 0xe0) != 0) && (v4 = Umbra_TomeCollection_getNumTomes(*(uint64_t *)(*(int64_t *)(self + 0xe0) + 8)), 0 < v4)) {
             BSPrecomputedVisibility_DoorStateData_Update_Umbra_TomeCollection(*(uint8_t **)(*(int64_t *)(self + 0xe0) + 8));
-            v7 = 0;
+            index = 0;
             v5 = 4;
             do {
-                BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery ((uint8_t *)(*(int64_t *)(self + 0x108) + v7),a1, *(uint8_t **)(*(int64_t *)(self + 0xe0) + 8));
-                BSJobs_JobList_AddJob(*(uint8_t **)(self + 0x48),(vfunc_t *)&BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn, (uint8_t *)(*(int64_t *)(self + 0x108) + v7),(char *)0x0);
-                v7 = v7 + 0x19220;
+                BSPrecomputedVisibility_BackgroundQuery_PrepareForQuery ((uint8_t *)(*(int64_t *)(self + 0x108) + index),a1, *(uint8_t **)(*(int64_t *)(self + 0xe0) + 8));
+                BSJobs_JobList_AddJob(*(uint8_t **)(self + 0x48),(vfunc_t *)&BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQueryFn, (uint8_t *)(*(int64_t *)(self + 0x108) + index),(char *)0x0);
+                index = index + 0x19220;
                 v5 = v5 + -1;
             } while (v5 != 0);
             ((BSJobs::JobList *)(*(uint8_t **)(self + 0x48)))->Submit((BSJobs::JobList *)((uint8_t *)0x0), false);

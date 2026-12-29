@@ -191,8 +191,8 @@ bool bhkCollisionQuery_CancelQuery(Handle* handle)
         result = true;
     }
 
-    uint64_t value2 = handle->value;
-    uint8_t type2 = (uint8_t)((value2 >> 0x3d) & 7);
+    uint64_t value3 = handle->value;
+    uint8_t type2 = (uint8_t)((value3 >> 0x3d) & 7);
     if (type2 == 1 && index >= ullShapeCastRequestedBegin && index <= ullShapeCastRequestedEnd)
     {
         uint8_t low = (uint8_t)index;

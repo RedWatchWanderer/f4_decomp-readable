@@ -60,6 +60,7 @@
 #include "shared/BSFastNavmeshTriHandle.h"
 #include "shared/NavMeshInfo.h"
 #include "shared/Form.h"
+#include "fields/Actor.h"
 
 // @f4 0x1410ae0e0
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -3122,8 +3123,8 @@ void CombatUtilities_CalculatePathingDistanceSquared(void*, unsigned __int64, fl
 
 void CombatUtilities_CalculatePathingDistanceSquared_Actor(Object* apThis, unsigned __int64 auiArg1, float afArg2)
 {
-	float r0 = Actor_GetHeight();
-	CombatUtilities_CalculatePathingDistanceSquared(&apThis->kd0, auiArg1, r0, afArg2);
+	float height = Actor_GetHeight();
+	CombatUtilities_CalculatePathingDistanceSquared(&apThis->kd0, auiArg1, height, afArg2);
 }
 }   // namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor
 
@@ -3168,7 +3169,7 @@ float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(uint8_t*, uint8_t*,
 uint64_t CalculateAnticipatedPathLocation(uint64_t, float, uint8_t*);
 void CombatUtilities_CalculateAnticipatedLocationSimple(uint8_t*, float, uint8_t*);
 
-float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* a0, uint8_t* a1, float a2)
+float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttacker, uint8_t* apTarget, float afTime)
 {
     uint64_t l38[2];
     uint64_t l28[2];
@@ -3181,39 +3182,39 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* a0, uint
     float t5;
     uint8_t t6;
     uint64_t r7;
-    float r8;
-    if (((uint64_t)a0 != (uint64_t)0)) {
-        if (((uint64_t)a1 != (uint64_t)0)) {
-            if (!(a2 >= fCombatAnticipatedLocationMinTime_uValue_str)) {
-                t0 = *(float*)(a0 + 0xd4);
-                *(float*)((uint8_t*)l28) = *(float*)(a0 + 0xd0);
-                t1 = *(float*)(a0 + 0xd8);
+    float niPoint;
+    if (((uint64_t)apAttacker != (uint64_t)0)) {
+        if (((uint64_t)apTarget != (uint64_t)0)) {
+            if (!(afTime >= fCombatAnticipatedLocationMinTime_uValue_str)) {
+                t0 = ((fields::Actor *)apAttacker)->data_Location_y;
+                *(float*)((uint8_t*)l28) = ((fields::Actor *)apAttacker)->data_Location_x;
+                t1 = ((fields::Actor *)apAttacker)->data_Location_z;
                 *(float*)((uint8_t*)l28 + 0x4) = t0;
                 *(float*)((uint8_t*)l28 + 0x8) = t1;
             } else {
-                t2 = *(uint8_t*)(a0 + 0x1a);
-                r3 = CalculateAnticipatedPathLocation(((t2 == (uint8_t)0x41) ? (uint64_t)a0 : (uint64_t)0), a2, ((uint8_t*)l28));
+                t2 = ((fields::Actor *)apAttacker)->cFormType;
+                r3 = CalculateAnticipatedPathLocation(((t2 == (uint8_t)0x41) ? (uint64_t)apAttacker : (uint64_t)0), afTime, ((uint8_t*)l28));
                 if (((uint8_t)r3 == (uint8_t)0x0)) {
-                    CombatUtilities_CalculateAnticipatedLocationSimple(a0, a2, ((uint8_t*)l28));
+                    CombatUtilities_CalculateAnticipatedLocationSimple(apAttacker, afTime, ((uint8_t*)l28));
                 }
             }
-            if (!(a2 >= fCombatAnticipatedLocationMinTime_uValue_str)) {
-                t4 = *(float*)(a1 + 0xd4);
-                *(float*)((uint8_t*)l38) = *(float*)(a1 + 0xd0);
-                t5 = *(float*)(a1 + 0xd8);
+            if (!(afTime >= fCombatAnticipatedLocationMinTime_uValue_str)) {
+                t4 = ((fields::Actor *)apTarget)->data_Location_y;
+                *(float*)((uint8_t*)l38) = ((fields::Actor *)apTarget)->data_Location_x;
+                t5 = ((fields::Actor *)apTarget)->data_Location_z;
                 *(float*)((uint8_t*)l38 + 0x4) = t4;
                 *(float*)((uint8_t*)l38 + 0x8) = t5;
                 v0 = 0;
             } else {
-                t6 = *(uint8_t*)(a1 + 0x1a);
-                r7 = CalculateAnticipatedPathLocation(((t6 == (uint8_t)0x41) ? (uint64_t)a1 : (uint64_t)0), a2, ((uint8_t*)l38));
+                t6 = ((fields::Actor *)apTarget)->cFormType;
+                r7 = CalculateAnticipatedPathLocation(((t6 == (uint8_t)0x41) ? (uint64_t)apTarget : (uint64_t)0), afTime, ((uint8_t*)l38));
                 if (((uint8_t)r7 == (uint8_t)0x0)) {
-                    CombatUtilities_CalculateAnticipatedLocationSimple(a1, a2, ((uint8_t*)l38));
+                    CombatUtilities_CalculateAnticipatedLocationSimple(apTarget, afTime, ((uint8_t*)l38));
                 }
-                v0 = ((t6 == (uint8_t)0x41) ? (uint64_t)a1 : (uint64_t)0);
+                v0 = ((t6 == (uint8_t)0x41) ? (uint64_t)apTarget : (uint64_t)0);
             }
-            r8 = CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(a0, ((uint8_t*)l28), a1, ((uint8_t*)l38));
-            return r8;
+            niPoint = CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(apAttacker, ((uint8_t*)l28), apTarget, ((uint8_t*)l38));
+            return niPoint;
         } else {
             return 0.0f;
         }
@@ -4643,13 +4644,13 @@ struct Point
 void BSUtilities_RotateVector(Point*, float, unsigned int);
 void ActorUtils_ApplyActorRotation(const Point*, Point*);
 
-Point* CombatUtilities_CalculateHeadingVector_3(float a0, float a1, const Point* actorRotation, Point* headingVector)
+Point* CombatUtilities_CalculateHeadingVector_3(float afAimHeadingAngle, float afAimLookingAngle, const Point* actorRotation, Point* headingVector)
 {
     headingVector->x = 0.0f;
     headingVector->y = 1.0f;
     headingVector->z = 0.0f;
-    BSUtilities_RotateVector(headingVector, -a1, 0);
-    BSUtilities_RotateVector(headingVector, -a0, 2);
+    BSUtilities_RotateVector(headingVector, -afAimLookingAngle, 0);
+    BSUtilities_RotateVector(headingVector, -afAimHeadingAngle, 2);
     ActorUtils_ApplyActorRotation(actorRotation, headingVector);
     return headingVector;
 }
@@ -5000,13 +5001,13 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 
 // @f4 0x1410b8260
 namespace ns_CombatUtilities_IsSecondaryItem {
-uint8_t CombatUtilities_IsSecondaryItem(uint64_t arg1)
+uint8_t CombatUtilities_IsSecondaryItem(uint64_t arItem)
 {
     uint8_t result;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arItem);
     const uint8_t value31 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
     if (!(value31 != 0x2b)) {
-        const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arItem + 0x8);
         if (!(value91 == 0)) {
             const uint32_t value181 = *reinterpret_cast<const uint32_t*>(value91 + 0x110);
             result = (static_cast<uint8_t>((value181 >> 0x17)) & 1);
@@ -5053,13 +5054,13 @@ struct Flag
 
 extern "C" float CalculateActorRange_lambda_303410dd_lambda_45b2f58a(void* self, void* arg2, Flag* flag, Value* value);
 
-float CombatUtilities_CalculateAccurateAttackRange(void* self, void* arg2)
+float CombatUtilities_CalculateAccurateAttackRange(void* self, void* apTarget)
 {
     Flag flag = Flag();
     Value value;
     value.m_pSelf = self;
-    value.m_ppArg2 = &arg2;
-    return CalculateActorRange_lambda_303410dd_lambda_45b2f58a(self, arg2, &flag, &value);
+    value.m_ppArg2 = &apTarget;
+    return CalculateActorRange_lambda_303410dd_lambda_45b2f58a(self, apTarget, &flag, &value);
 }
 }   // namespace ns_CombatUtilities_CalculateAccurateAttackRange
 
@@ -5076,11 +5077,11 @@ struct Flag
 
 // Runs the visitor with the parameter as its context.
 // src: reasoned name
-float CombatUtilities_CalculateMeleeAttackRange(void* self, void* a2)
+float CombatUtilities_CalculateMeleeAttackRange(void* self, void* apTarget)
 {
     Flag flag = Flag();
     void** p = &self;
-    return CalculateActorRange_lambda_5479c1d4_lambda_cb0c6d3a(self, a2, (unsigned char*)&flag, (void**)&p);
+    return CalculateActorRange_lambda_5479c1d4_lambda_cb0c6d3a(self, apTarget, (unsigned char*)&flag, (void**)&p);
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeAttackRange
 
@@ -5097,11 +5098,11 @@ struct Flag
 
 // Runs the visitor with the parameter as its context.
 // src: reasoned name
-float CombatUtilities_CalculatePhysicalAttackRange(void* self, void* a2)
+float CombatUtilities_CalculatePhysicalAttackRange(void* self, void* apTarget)
 {
     Flag flag = Flag();
     void** p = &self;
-    return CalculateActorRange_lambda_563a82c3_lambda_ba5e8452(self, a2, (unsigned char*)&flag, (void**)&p);
+    return CalculateActorRange_lambda_563a82c3_lambda_ba5e8452(self, apTarget, (unsigned char*)&flag, (void**)&p);
 }
 }   // namespace ns_CombatUtilities_CalculatePhysicalAttackRange
 
@@ -5118,11 +5119,11 @@ struct Flag
 
 // Runs the visitor with the parameter as its context.
 // src: reasoned name
-void CombatUtilities_CalculatePrimaryAttackRange(void* self, void* a2)
+void CombatUtilities_CalculatePrimaryAttackRange(void* self, void* apTarget)
 {
     Flag flag = Flag();
     void** p = &self;
-    CalculateActorRange_lambda_855d791c_lambda_e8bcdb62(self, a2, (unsigned char*)&flag, (void**)&p);
+    CalculateActorRange_lambda_855d791c_lambda_e8bcdb62(self, apTarget, (unsigned char*)&flag, (void**)&p);
 }
 }   // namespace ns_CombatUtilities_CalculatePrimaryAttackRange
 
@@ -5640,14 +5641,14 @@ uint64_t CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfS
 
 extern float real_7f7fffff;
 
-float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(uint64_t arStartLocation, uint64_t arEndLocation, uint64_t arIntersection)
 {
     const uint64_t callResult1 = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
     if (!(static_cast<uint8_t>(callResult1) != 0)) {
-        const float value2 = *reinterpret_cast<const float*>(arg1);
-        const float value3 = *reinterpret_cast<const float*>(arg1 + 0x4);
-        const float value4 = *reinterpret_cast<const float*>(arg3 + 0x4);
-        const float value5 = *reinterpret_cast<const float*>(arg3);
+        const float value2 = *reinterpret_cast<const float*>(arStartLocation);
+        const float value3 = *reinterpret_cast<const float*>(arStartLocation + 0x4);
+        const float value4 = *reinterpret_cast<const float*>(arIntersection + 0x4);
+        const float value5 = *reinterpret_cast<const float*>(arIntersection);
         return (((value3 - value4) * (value3 - value4)) + ((value2 - value5) * (value2 - value5)));
     }
     const float value2 = real_7f7fffff;
@@ -9302,16 +9303,16 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* arg);
 void* AIProcess_GetEquippedItemArray(void* arg);
 int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3ac6f6d(void* object, void* value);
 
-int AIProcess_ForEachEquippedItem_lambda_e3ac6f6d(void* arg1, void* arg2)
+int AIProcess_ForEachEquippedItem_lambda_e3ac6f6d(void* self, void* arFunctor)
 {
-    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(arg1);
+    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(self);
     if (lock)
         BSSpinLock_Lock(lock, 0);
 
-    void* object = AIProcess_GetEquippedItemArray(arg1);
+    void* object = AIProcess_GetEquippedItemArray(self);
     int result;
     if (object)
-        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3ac6f6d(object, arg2);
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3ac6f6d(object, arFunctor);
     else
         result = 1;
 
@@ -10166,9 +10167,9 @@ struct Elem2_8
 
 unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
@@ -10337,12 +10338,12 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* dest, uint32_t count, uint32_t typeSize, uint32_t moveCount, uint32_t unused);
 }
 
-void BSTArray_MoveItems_LineSegment(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_MoveItems_LineSegment(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rdx_dest = *(void**)((uint8_t*)param_rcx + 0x8);
-    BSTArrayBase* param_rcx_adj = (BSTArrayBase*)((uint8_t*)param_rcx + 0x18);
+    void* param_rdx_dest = *(void**)((uint8_t*)self + 0x8);
+    BSTArrayBase* param_rcx_adj = (BSTArrayBase*)((uint8_t*)self + 0x18);
 
-    BSTArrayBase_MoveItems(param_rcx_adj, param_rdx_dest, param_rdx, param_r8, param_r9, 0x20);
+    BSTArrayBase_MoveItems(param_rcx_adj, param_rdx_dest, aiDestIndex, aiSrcIndex, aiCount, 0x20);
 }
 }   // namespace ns_BSTArray_MoveItems_LineSegment
 

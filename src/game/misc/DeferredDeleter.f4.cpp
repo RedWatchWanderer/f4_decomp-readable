@@ -2160,13 +2160,13 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void CleanupQueue_CleanupNow_AnimationQueuePolicy(uint64_t a1,int64_t *a2)
+void CleanupQueue_CleanupNow_AnimationQueuePolicy(uint64_t self,int64_t *aItem)
 {
     int *v1;
     uint64_t *v3;
 
     MemoryContextScope ctx0(0x73);
-    v3 = (uint64_t *)*a2;
+    v3 = (uint64_t *)*aItem;
     if (v3 != (uint64_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 1));
         v1 = (int *)(v3 + 1);
@@ -2218,13 +2218,13 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void CleanupQueue_CleanupNow_QueuedFileQueuePolicy(uint64_t a1,int64_t *a2)
+void CleanupQueue_CleanupNow_QueuedFileQueuePolicy(uint64_t self,int64_t *aItem)
 {
     int *v1;
     uint64_t *v3;
 
     MemoryContextScope ctx0(0x56);
-    v3 = (uint64_t *)*a2;
+    v3 = (uint64_t *)*aItem;
     if (v3 != (uint64_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
         v1 = (int *)(v3 + 6);
@@ -2251,18 +2251,18 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void CleanupQueue_CleanupNow_ReferenceQueuePolicy(int64_t a1,uint64_t a2)
+void CleanupQueue_CleanupNow_ReferenceQueuePolicy(int64_t self,uint64_t aItem)
 {
     char v2;
     uint32_t home_8 [2];
 
     home_8[0] = 0;
     MemoryContextScope ctx0(0x56);
-    v2 = (char)((*(vfunc_t *)**(uint64_t **)(a1 + 0xe80)) ((uint64_t *)(a1 + 0xe80),a2,home_8));
+    v2 = (char)((*(vfunc_t *)**(uint64_t **)(self + 0xe80)) ((uint64_t *)(self + 0xe80),aItem,home_8));
     if (v2 != '\0') {
-        v2 = ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem(a1 + 0xe00,home_8);
+        v2 = ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem(self + 0xe00,home_8);
         if (v2 == '\0') {
-            QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR((uint8_t *)(a1 + 0x80), (uint8_t *)home_8);
+            QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR((uint8_t *)(self + 0x80), (uint8_t *)home_8);
         }
     }
     return;
@@ -4260,26 +4260,26 @@ MovieResource* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(void*);
 void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(void*, MovieResource*);
 Object* BSTObjectArenaHeapAlloc_Allocate(Container*, uint32_t);
 
-void CleanupQueue_PostCleanup_MovieResourceQueuePolicy(int64_t a0)
+void CleanupQueue_PostCleanup_MovieResourceQueuePolicy(int64_t self)
 {
     ContextScope scope(0x46);
     MovieResource item;
     item.pTextureSet = 0;
     item.uiQueueFrame = 0;
 
-    if (QueueWithOverflow_MovieResource_4_Pop(a0 + 0x700, &item) != 0)
+    if (QueueWithOverflow_MovieResource_4_Pop(self + 0x700, &item) != 0)
     {
         do
         {
-            MovieResource* slot = BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next((uint8_t*)a0 + 0x380);
+            MovieResource* slot = BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next((uint8_t*)self + 0x380);
             if (slot != 0)
             {
                 *slot = item;
-                BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add((uint8_t*)a0 + 0x100, slot);
+                BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add((uint8_t*)self + 0x100, slot);
             }
             else
             {
-                BSSpinLock* lock = (BSSpinLock*)((uint8_t*)a0 + 0x600);
+                BSSpinLock* lock = (BSSpinLock*)((uint8_t*)self + 0x600);
                 uint32_t threadId = GetCurrentThreadId();
 
                 if (lock->owningThread == threadId)
@@ -4305,7 +4305,7 @@ void CleanupQueue_PostCleanup_MovieResourceQueuePolicy(int64_t a0)
                     _mm_mfence();
                 }
 
-                struct { uint8_t* rz_v; } arena = { (uint8_t*)a0 + 0x608 };
+                struct { uint8_t* rz_v; } arena = { (uint8_t*)self + 0x608 };
                 uint8_t* block = *(uint8_t**)(arena.rz_v + 0x10);
                 if (block == 0 || *(uint8_t**)(arena.rz_v + 0x20) == block + 0x1000)
                 {
@@ -4347,7 +4347,7 @@ void CleanupQueue_PostCleanup_MovieResourceQueuePolicy(int64_t a0)
 
                 lock->Unlock();
             }
-        } while (QueueWithOverflow_MovieResource_4_Pop(a0 + 0x700, &item) != 0);
+        } while (QueueWithOverflow_MovieResource_4_Pop(self + 0x700, &item) != 0);
     }
 }
 }   // namespace ns_CleanupQueue_PostCleanup_MovieResourceQueuePolicy
@@ -5259,17 +5259,17 @@ struct S_140d33950 {
     void QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* a2);
 };
 
-void S_140d33950::QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* a2) {
+void S_140d33950::QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* self) {
     uint64_t* item = (uint64_t*)BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next((char*)this + 0x500);
     if (item) {
-        *item = *a2;
+        *item = *self;
         BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add((char*)this + 0x100, item);
         return;
     }
     LockGuard_140d33950 lock((BSSpinLock*)((char*)this + 0x900));
     item = (uint64_t*)BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve((char*)this + 0x908);
     if (item) {
-        *item = *a2;
+        *item = *self;
     }
 }
 }   // namespace ns_QueueWithOverflow_MuzzleFlash_32_Push
@@ -5318,16 +5318,16 @@ S140d33a00Node* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(uint64_
 void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(uint64_t* a1, S140d33a00Node* a2);
 S140d33a00Node* BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(uint64_t* a1);
 
-void QueueWithOverflow_MovieResource_4_Push(S140d33a00* a1, const S140d33a00Node* a2) {
-    S140d33a00Node* node = BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(&a1->m_o300);
+void QueueWithOverflow_MovieResource_4_Push(S140d33a00* self, const S140d33a00Node* aItem) {
+    S140d33a00Node* node = BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(&self->m_o300);
     if (node) {
-        *node = *a2;
-        BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(&a1->m_o80, node);
+        *node = *aItem;
+        BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(&self->m_o80, node);
     } else {
-        LockGuard guard(&a1->m_o580);
-        S140d33a00Node* node2 = BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(&a1->m_o588);
+        LockGuard guard(&self->m_o580);
+        S140d33a00Node* node2 = BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(&self->m_o588);
         if (node2) {
-            *node2 = *a2;
+            *node2 = *aItem;
         }
     }
 }

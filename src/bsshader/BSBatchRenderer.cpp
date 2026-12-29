@@ -1093,7 +1093,7 @@ extern "C" void BSGraphics_Renderer_DrawInstancedTriShape(void* sink, void* data
 
 // Rebinds the object to the current identity and reinitialises it.
 // src: reasoned name
-void BSBatchRenderer_RenderPassInstanceGroup(Object* self, uint32_t arg2)
+void BSBatchRenderer_RenderPassInstanceGroup(Object* self, uint32_t auiInstanceCount)
 {
     Impl* impl = self->impl;
 
@@ -1120,7 +1120,7 @@ void BSBatchRenderer_RenderPassInstanceGroup(Object* self, uint32_t arg2)
     uint32_t count = context->field160;
     void* data = context->field148;
     void* extra = BSGeometry_GetVertexDesc(context);
-    BSGraphics_Renderer_DrawInstancedTriShape(BSGraphics_gRenderer, data, 0, count, arg2, extra, 0);
+    BSGraphics_Renderer_DrawInstancedTriShape(BSGraphics_gRenderer, data, 0, count, auiInstanceCount, extra, 0);
 
     impl->slot40(self);
 }
@@ -1338,15 +1338,15 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t BSBatchRenderer_RenderPassImmediately_Custom(uint64_t arg1)
+uint64_t BSBatchRenderer_RenderPassImmediately_Custom(uint64_t apRenderPass)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(arg1);
-    const uint64_t callResult2 = BSRenderPass_GetAlphaProperty(arg1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x8);
+    reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(apRenderPass);
+    const uint64_t callResult2 = BSRenderPass_GetAlphaProperty(apRenderPass);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x10);
     BSShader_SetupGeometryAlphaBlending(value1, callResult2, value5);
-    BSBatchRenderer_Draw(arg1);
-    return reinterpret_cast<DispatchInterface_4f*>(value1)->Invoke(arg1);
+    BSBatchRenderer_Draw(apRenderPass);
+    return reinterpret_cast<DispatchInterface_4f*>(value1)->Invoke(apRenderPass);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImmediately_Custom
 
@@ -4486,8 +4486,8 @@ void BSBatchRenderer_ShaderSetup(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 r0 = apArg1->V7(apThis);
 	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSRenderPass_GetAlphaProperty(apThis);
-	BSShader_SetupGeometryAlphaBlending(apArg1, r1, apThis->u10);
+	unsigned __int64 alphaProperty = BSRenderPass_GetAlphaProperty(apThis);
+	BSShader_SetupGeometryAlphaBlending(apArg1, alphaProperty, apThis->u10);
 }
 }   // namespace ns_BSBatchRenderer_ShaderSetup
 

@@ -181,8 +181,8 @@ unsigned __int64 BGSScene_EndAllSceneDialogue(Arg2*);
 
 void GameScript_mem_Scene_Stop(void*, void*, Arg2* apArg2)
 {
-	unsigned __int64 r0 = BGSScene_EndAllSceneDialogue(apArg2);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 endAllSceneDialogue = BGSScene_EndAllSceneDialogue(apArg2);
+	unsigned __int64 v0 = endAllSceneDialogue;
 	apArg2->u28 = apArg2->u28 | 0x100000;
 }
 }   // namespace ns_GameScript_mem_Scene_Stop

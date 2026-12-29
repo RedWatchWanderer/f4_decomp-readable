@@ -38,18 +38,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiParticleMeshesData_LinkObject(uint64_t arg1, uint64_t arg2)
+uint64_t NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiParticlesData_LinkObject();
-    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arg2);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x90);
+    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x90);
     if (value291 == callResult241) {
         return callResult241;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x90) = callResult241;
+        *reinterpret_cast<uint64_t*>(self + 0x90) = callResult241;
         if (value291 == 0) {
             return callResult241;
         } else {
@@ -117,10 +117,10 @@ unsigned char NiParticlesData_RegisterStreamables();
 
 unsigned char NiParticleMeshesData_RegisterStreamables(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned char r0 = NiParticlesData_RegisterStreamables();
-	if (!(unsigned char)r0)
+	unsigned char registerStreamables = NiParticlesData_RegisterStreamables();
+	if (!(unsigned char)registerStreamables)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)registerStreamables;
 	}
 	apThis->p90->V29(auiArg1);
 	return 1;

@@ -23,12 +23,12 @@ struct WorkBuffer
 
 void hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(void* arg0, void* arg1, WorkBuffer* buffer);
 
-void hkcdSimdTree_aabbOverlaps_OutOfLine(void* arg0, void* arg1, CallbackTarget* target)
+void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, CallbackTarget* target)
 {
     WorkBuffer buffer;
     buffer.target = target;
     buffer.count = 0;
-    hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(arg0, arg1, &buffer);
+    hkcdSimdTree_aabbOverlaps_hkcdSimdTreeUtils_LeafCollectorQuery_hkAabb(self, aabb, &buffer);
     int32_t count = buffer.count;
     if (count > 0)
         buffer.target->unk08(&buffer, count);

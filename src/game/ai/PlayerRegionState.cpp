@@ -66,25 +66,25 @@ extern unsigned char BSTEventSink_BGSHotloadCompletedEvent_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern unsigned char BSTEventSink_BGSActorCellEvent_vftable[];
 
-uint64_t PlayerRegionState_dtor(uint64_t arg1)
+uint64_t PlayerRegionState_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSActorCellEvent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSHotloadCompletedEvent);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSActorCellEvent);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSHotloadCompletedEvent);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(value3, arg1 + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
+    BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(value3, self + 0x8);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x70);
     if (value5 == 0) {
-        const uint64_t callResult2 = PlayerRegionState_Data_dtor(arg1 + 0x18);
+        const uint64_t callResult2 = PlayerRegionState_Data_dtor(self + 0x18);
         BSTSingletonSDMBase_pinstanceS_PlayerRegionState = 0;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSHotloadCompletedEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSHotloadCompletedEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
         return reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
     }
-    const uint64_t callResult2 = BSTEventSource_BGSActorCellEvent_UnregisterSink(value5, arg1);
-    PlayerRegionState_Data_dtor(arg1 + 0x18);
+    const uint64_t callResult2 = BSTEventSource_BGSActorCellEvent_UnregisterSink(value5, self);
+    PlayerRegionState_Data_dtor(self + 0x18);
     BSTSingletonSDMBase_pinstanceS_PlayerRegionState = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSHotloadCompletedEvent_vftable);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSHotloadCompletedEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
     return reinterpret_cast<uintptr_t>(BSTEventSink_BGSActorCellEvent_vftable);
 }
 }   // namespace ns_PlayerRegionState_dtor

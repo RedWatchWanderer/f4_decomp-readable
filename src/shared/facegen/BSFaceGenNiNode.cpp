@@ -896,9 +896,9 @@ extern "C" bool BSFaceGenNiNode_QMorphLoaded(Cls_140685ed0* self, uint8_t a)
                 void** vtbl = *reinterpret_cast<void***>(ptr);
                 void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0xa])(ptr);
                 if (r != nullptr) {
-                    void* r2 = BSFaceGenUtils_GetFaceGenMorphDataHead(r);
-                    if (r2 != nullptr) {
-                        if (BSFaceGenMorphDataHead_MorphExists(r2, a)) {
+                    void* faceGenMorphDataHead = BSFaceGenUtils_GetFaceGenMorphDataHead(r);
+                    if (faceGenMorphDataHead != nullptr) {
+                        if (BSFaceGenMorphDataHead_MorphExists(faceGenMorphDataHead, a)) {
                             i = count;
                             found = true;
                         }
@@ -1493,10 +1493,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiAVObject_BSFaceGenNiNode(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_NiAVObject_BSTScatterTableScrapAllocator(table);
     }
 }

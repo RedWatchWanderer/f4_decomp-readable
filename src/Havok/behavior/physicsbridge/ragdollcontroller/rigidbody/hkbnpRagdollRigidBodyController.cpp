@@ -23,24 +23,24 @@ void hknpRagdollKeyFrameHierarchyUtility_initialize(int64_t * __restrict a1, uin
 uint64_t *
 hknpRagdollKeyFrameHierarchyController_ctor_bool(uint64_t * __restrict a1,uint64_t a2,uint64_t a3,uint8_t a4);
 
-uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *a1,int64_t a2)
+uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *self,int64_t ragdollInterface)
 {
   uint64_t l2;
   uint32_t i4;
   uint64_t u3;
   int i1;
   int i5;
-  int64_t l7;
+  int64_t physicsInterface;
   uint64_t *pu9;
   uint32_t u6;
   LPVOID pv8;
   uint8_t h8 [8];
 
-  *a1 = (uint64_t)(&PTR_hkbnpRagdollRigidBodyController_vftable);
-  *(uint32_t *)(1 + a1) = 0xffff0001;
-  l2 = *(int64_t *)(0x18 + a2);
-  l7 = hkbnpRagdollInterface_getPhysicsInterface(a2);
-  u3 = *(uint64_t *)(0x18 + l7);
+  *self = (uint64_t)(&PTR_hkbnpRagdollRigidBodyController_vftable);
+  *(uint32_t *)(1 + self) = 0xffff0001;
+  l2 = *(int64_t *)(0x18 + ragdollInterface);
+  physicsInterface = hkbnpRagdollInterface_getPhysicsInterface(ragdollInterface);
+  u3 = *(uint64_t *)(0x18 + physicsInterface);
   pv8 = (LPVOID)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
   pu9 = (uint64_t *) (**(code_t **)(**(int64_t **)(0x58 + (int64_t)pv8) + 8)) (*(uint64_t **)(0x58 + (int64_t)pv8),0xe0u);
   if (!((uint64_t *)0x0 == pu9)) {
@@ -49,7 +49,7 @@ uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *a1,int64_t a2)
   } else {
     pu9 = (uint64_t *)0x0;
   }
-  a1[2] = (int64_t)(pu9);
+  self[2] = (int64_t)(pu9);
   i1 = *(int *)(*(int64_t *)(l2 + 0x40) + 0x30);
   u6 = *(uint32_t *)(0xcc + (int64_t)pu9) & 0x3fffffff;
   if ((int)u6 < i1) {
@@ -61,10 +61,10 @@ uint64_t * hkbnpRagdollRigidBodyController_ctor(uint64_t *a1,int64_t a2)
     hkArrayUtil_reserve((uint64_t)(h8),(uint64_t)(&PTR_PTR),(int64_t)(0x18 + pu9),i4,0x40);
   }
   *(int32_t *)(pu9 + 25) = i1;
-  auto t1 = *(2 + a1);
+  auto t1 = *(2 + self);
   *(uint64_t *)(0xb8 + (t1)) = *(pu9 + 0x18);
-  hknpRagdollKeyFrameHierarchyUtility_initialize((int64_t *)(0x50 + a1[2]),pu9[0x18]);
-  return a1;
+  hknpRagdollKeyFrameHierarchyUtility_initialize((int64_t *)(0x50 + self[2]),pu9[0x18]);
+  return self;
 }
 }   // namespace ns_hkbnpRagdollRigidBodyController_ctor
 

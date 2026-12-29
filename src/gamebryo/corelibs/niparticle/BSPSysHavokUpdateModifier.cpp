@@ -60,19 +60,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSPSysHavokUpdateModifier_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSPSysHavokUpdateModifier_CopyMembers(uint64_t self, uint64_t apDest, uint64_t arCloning)
 {
     const uint64_t callResult241 = NiPSysMeshUpdateModifier_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (!(value291 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->Invoke(arg3);
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg2 + 0x50);
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->Invoke(arCloning);
+        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(apDest + 0x50);
         if (!(value501 == callResult441)) {
             if (!(callResult441 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg2 + 0x50) = callResult441;
+            *reinterpret_cast<uint64_t*>(apDest + 0x50) = callResult441;
             if (!(value501 == 0)) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
@@ -368,8 +368,8 @@ void NiPSysMeshUpdateModifier_ctor(Object*, unsigned __int64);
 
 Object* BSPSysHavokUpdateModifier_ctor(Object* apThis)
 {
-	unsigned __int64 r0 = BSFixedString_QString(BSPSysHavokUpdateModifier_HavokUpdateModTagS);
-	NiPSysMeshUpdateModifier_ctor(apThis, r0);
+	unsigned __int64 string = BSFixedString_QString(BSPSysHavokUpdateModifier_HavokUpdateModTagS);
+	NiPSysMeshUpdateModifier_ctor(apThis, string);
 	apThis->pVtable = BSPSysHavokUpdateModifier_vftable;
 	apThis->u48 = 0;
 	apThis->u50 = 0;
@@ -395,55 +395,55 @@ public:
 extern unsigned char BSPSysHavokUpdateModifier_vftable[];
 extern unsigned char NiTArray_vftable_NiAVObject_NiTNewInterface[];
 
-uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t arg1)
+uint64_t BSPSysHavokUpdateModifier_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSPSysHavokUpdateModifier_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSPSysHavokUpdateModifier_vftable);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (value2 == 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x50);
         if (value3 == 0) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+            *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
             const uint64_t callResult1 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value4);
-            return NiPSysModifier_dtor(arg1);
+            return NiPSysModifier_dtor(self);
         }
         const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
         if (atomicValue4 != 0) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
+            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+            *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
             const uint64_t callResult1 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value5);
-            return NiPSysModifier_dtor(arg1);
+            return NiPSysModifier_dtor(self);
         }
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_40*>(value3)->Invoke();
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+        *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value7);
-        return NiPSysModifier_dtor(arg1);
+        return NiPSysModifier_dtor(self);
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = 0;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value6 == 0) {
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+        *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value7);
-        return NiPSysModifier_dtor(arg1);
+        return NiPSysModifier_dtor(self);
     }
     const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue7 != 0) {
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
+        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+        *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
         const uint64_t callResult2 = NiTNewInterface_NiPointer_NiAVObject_Deallocate(value8);
-        return NiPSysModifier_dtor(arg1);
+        return NiPSysModifier_dtor(self);
     }
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_40*>(value6)->Invoke();
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiAVObject_NiTNewInterface);
     NiTNewInterface_NiPointer_NiAVObject_Deallocate(value10);
-    return NiPSysModifier_dtor(arg1);
+    return NiPSysModifier_dtor(self);
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_dtor
 
@@ -455,15 +455,15 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(uint64_t arg1, uint64_t arg2)
+void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(uint64_t self, uint64_t apHandler)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-    if (!(value131 == arg2)) {
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    if (!(value131 == apHandler)) {
         if (!(value131 == 0)) {
             const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_26*>(value131)->Invoke(1);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x48) = arg2;
+        *reinterpret_cast<uint64_t*>(self + 0x48) = apHandler;
     }
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_SetCollisionObjectHandler
@@ -937,14 +937,14 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t BSPSysHavokUpdateModifier_ProcessClone(uint64_t arg1, uint64_t arg2)
+uint64_t BSPSysHavokUpdateModifier_ProcessClone(uint64_t self, uint64_t arCloning)
 {
     const uint64_t callResult1 = NiPSysMeshUpdateModifier_ProcessClone();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value2 == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(arg2);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(arCloning);
     return callResult2;
 }
 }   // namespace ns_BSPSysHavokUpdateModifier_ProcessClone
@@ -999,7 +999,7 @@ void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(__int64)
 void BSTScatterTableBase_dtor_NiObject_bool_256(__int64);
 void NiPSysMeshUpdateModifier_SetMeshAt(__int64, int, __int64, __int64);
 
-void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 a0, __int64 a1)
+void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 self, __int64 arMeshModifier)
 {
     unsigned int v1008;
     struct { __int64 q[15]; } lframe;
@@ -1028,14 +1028,14 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 a0, __int64 a1)
 
     __int64 v1084;
 
-    v1008 = (unsigned int)(*(unsigned short*)((char*)((__int64)(a1)) + 0x42));
+    v1008 = (unsigned int)(*(unsigned short*)((char*)((__int64)(arMeshModifier)) + 0x42));
     v1009 = (unsigned int)((unsigned int)0);
     v1010 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256);
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1010);
     *(__int64*)((char*)((__int64)&lframe) + 12) = (__int64)(v1009);
     *(int*)((char*)((__int64)&lframe) + 20) = (int)((unsigned int)(v1009));
     v1011 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_bool_256);
-    v1012 = (__int64)((__int64)(a1));
+    v1012 = (__int64)((__int64)(arMeshModifier));
     *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1011);
     v1014 = (unsigned int)((int)(*(int*)NiObjectNET_ms_eCopyType));
     *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1009);
@@ -1062,7 +1062,7 @@ void BSPSysHavokUpdateModifier_CopyUpdateModifier(__int64 a0, __int64 a1)
                     v1027 = (__int64)((vc0*)(v1020))->s26((__int64)(v1022));
                     v1036 = (__int64)((__int64)&v_lh2);
                     v1037 = (unsigned int)(v1016);
-                    v1038 = (__int64)(((__int64)((__int64)(a0))));
+                    v1038 = (__int64)(((__int64)((__int64)(self))));
                     v1039 = (__int64)(v1027);
                     v_lh2.m_p = v1009;
                     NiPSysMeshUpdateModifier_SetMeshAt((__int64)(v1038), (int)((unsigned int)(v1037)), (__int64)(v1039), (__int64)&v_lh2);

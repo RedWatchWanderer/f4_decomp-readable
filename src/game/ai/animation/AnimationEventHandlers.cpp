@@ -1449,8 +1449,8 @@ unsigned char LeftHandSpellFireHandler_executeHandler(void*, Arg1* apArg1)
 	{
 	if (v0->u28)
 	{
-	unsigned char r1 = MagicCaster_ReleaseCast(v0, 0, 1);
-	unsigned __int64 v1 = r1;
+	unsigned char releaseCast = MagicCaster_ReleaseCast(v0, 0, 1);
+	unsigned __int64 v1 = releaseCast;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -1613,8 +1613,8 @@ unsigned char RightHandSpellFireHandler_executeHandler(void*, Arg1* apArg1)
 	{
 	if (v0->u28)
 	{
-	unsigned char r1 = MagicCaster_ReleaseCast(v0, 0, 1);
-	unsigned __int64 v1 = r1;
+	unsigned char releaseCast = MagicCaster_ReleaseCast(v0, 0, 1);
+	unsigned __int64 v1 = releaseCast;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -1896,9 +1896,9 @@ struct ObjVtbl
     Obj* (*m_pfn3e0)(Obj* aSelf, int aFlags);
 };
 
-bool LeftHandSpellCastHandler_executeHandler(void* self, Obj* a2)
+bool LeftHandSpellCastHandler_executeHandler(void* self, Obj* arActor)
 {
-    Obj* r = a2->m_pVtbl->m_pfn3e0(a2, 0);
+    Obj* r = arActor->m_pVtbl->m_pfn3e0(arActor, 0);
     if (r != NULL && r->m_u30 == 1)
     {
         MagicCaster_StartCharge(r);
@@ -3696,10 +3696,10 @@ uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint8_t FlightTakeOffHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t FlightTakeOffHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
     const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arg2, 1);
+    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 1);
     return 1;
 }
 }   // namespace ns_FlightTakeOffHandler_executeHandler
@@ -3710,10 +3710,10 @@ uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint8_t FlightCruisingHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t FlightCruisingHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
     const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arg2, 2);
+    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 2);
     return 1;
 }
 }   // namespace ns_FlightCruisingHandler_executeHandler
@@ -3724,10 +3724,10 @@ uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint8_t FlightHoveringHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t FlightHoveringHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
     const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arg2, 3);
+    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 3);
     return 1;
 }
 }   // namespace ns_FlightHoveringHandler_executeHandler
@@ -3738,10 +3738,10 @@ uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint8_t FlightLandingHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t FlightLandingHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
     const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arg2, 4);
+    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 4);
     return 1;
 }
 }   // namespace ns_FlightLandingHandler_executeHandler
@@ -3752,10 +3752,10 @@ uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint8_t FlightPerchingHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t FlightPerchingHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
     const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arg2, 5);
+    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 5);
     return 1;
 }
 }   // namespace ns_FlightPerchingHandler_executeHandler
@@ -3799,12 +3799,12 @@ uint64_t TaskQueueInterface_QueueActorSetFlyState(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint8_t FlightActionHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t FlightActionHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
     const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(value1, arg2, 1);
+    TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(value1, arActor, 1);
     const uint64_t value3 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value3, arg2, 6);
+    TaskQueueInterface_QueueActorSetFlyState(value3, arActor, 6);
     return 1;
 }
 }   // namespace ns_FlightActionHandler_executeHandler
@@ -4771,10 +4771,10 @@ bool ArrowDetachHandler::executeHandler(Actor& arActor, const BSFixedString& arP
 namespace ns_InterruptCastHandler_executeHandler {
 uint64_t Actor_InterruptCast(uint64_t, uint8_t);
 
-uint8_t InterruptCastHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t InterruptCastHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x134);
-    Actor_InterruptCast(arg2, ((~static_cast<uint8_t>((value1 >> 9))) & 1));
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arActor + 0x134);
+    Actor_InterruptCast(arActor, ((~static_cast<uint8_t>((value1 >> 9))) & 1));
     return 1;
 }
 }   // namespace ns_InterruptCastHandler_executeHandler
@@ -5152,29 +5152,29 @@ uint8_t * TESObjectREFR_GetHandle(uint8_t *, uint8_t *);
 void BGSSynchronizedAnimationManager_RemoveScenesContainingReference(uint8_t *, uint8_t);
 int Actor_GetProcessLevel(uint8_t *);
 
-bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *a1,uint8_t *a2)
+bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *arActor,uint8_t *a2)
 {
     uint8_t *this_00;
     uint8_t *v1;
     int v2;
     uint64_t home_10;
 
-    v2 = (*(int (**)(uint8_t *))(*(int64_t *)(a1 + 0x128) + 0x120))(a1 + 0x128);
+    v2 = (*(int (**)(uint8_t *))(*(int64_t *)(arActor + 0x128) + 0x120))(arActor + 0x128);
     if (v2 != 2) goto LocalLAB;
-    this_00 = *(uint8_t **)(a1 + 0x300);
+    this_00 = *(uint8_t **)(arActor + 0x300);
     if (this_00 != (uint8_t *)0x0) {
-        v2 = Actor_GetProcessLevel(a1);
+        v2 = Actor_GetProcessLevel(arActor);
         if (1 < v2) goto LAB;
-        ((AIProcess *)(this_00))->SetSitSleepState((Actor *)(a1), (SIT_SLEEP_STATE)(3));
+        ((AIProcess *)(this_00))->SetSitSleepState((Actor *)(arActor), (SIT_SLEEP_STATE)(3));
     }
     else {
 LAB:
-        (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)(a1 + 0x128) + 0x118))(a1 + 0x128,3);
+        (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)(arActor + 0x128) + 0x118))(arActor + 0x128,3);
     }
-    RefrInteraction::BeginInteractionFinalize(*(TESObjectREFR *)((uint8_t *)a1));
+    RefrInteraction::BeginInteractionFinalize(*(TESObjectREFR *)((uint8_t *)arActor));
 LocalLAB:
     v1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(v1,(uint8_t)((TESObjectREFR_GetHandle((uint8_t *)a1,(uint8_t *)(&home_10)))));
+    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(v1,(uint8_t)((TESObjectREFR_GetHandle((uint8_t *)arActor,(uint8_t *)(&home_10)))));
     return true;
 }
 }   // namespace ns_PairedStopHandler_executeHandler
@@ -5374,8 +5374,8 @@ unsigned char GetUpEndImpl(unsigned __int64);
 
 unsigned char RagdollAndGetUpHandler_executeHandler(void*, unsigned __int64 auiArg1, Arg2* apArg2)
 {
-	Result0* r0 = BSAnimationGraphEventUtils_QStateExitPayload();
-	if (apArg2->u0 == r0->u0)
+	Result0* stateExitPayload = BSAnimationGraphEventUtils_QStateExitPayload();
+	if (apArg2->u0 == stateExitPayload->u0)
 	{
 	return GetUpEndImpl(auiArg1);
 
@@ -5816,9 +5816,9 @@ bool ExecuteHandler(AnimationObjectDrawHandler* handler, Actor& actor, const BSF
 namespace ns_EnableCharacterPitchHandler_executeHandler {
 uint64_t Actor_GetCharController(uint64_t);
 
-uint8_t EnableCharacterPitchHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t EnableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t callResult1 = Actor_GetCharController(arg2);
+    const uint64_t callResult1 = Actor_GetCharController(arActor);
     if (callResult1 == 0) {
         return 1;
     }
@@ -5831,9 +5831,9 @@ uint8_t EnableCharacterPitchHandler_executeHandler(uint64_t arg1, uint64_t arg2)
 namespace ns_DisableCharacterPitchHandler_executeHandler {
 uint64_t Actor_GetCharController(uint64_t);
 
-uint8_t DisableCharacterPitchHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t DisableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t callResult1 = Actor_GetCharController(arg2);
+    const uint64_t callResult1 = Actor_GetCharController(arActor);
     if (callResult1 == 0) {
         return 1;
     }
@@ -7212,13 +7212,13 @@ extern "C" void** BSAnimationGraphEventUtils_QStateExitPayload(void* a1);
 
 // Selects the flag from the current pointer and applies it.
 // src: reasoned name
-bool SneakStateChangeHandler_executeHandler(void* self, Obj* a2, void** a3)
+bool SneakStateChangeHandler_executeHandler(void* self, Obj* arActor, void** arPayload)
 {
     void* p = *BSAnimationGraphEventUtils_QStateEnterPayload(self);
-    if (*a3 == p)
-        ((VTable*)a2->m_pVtable)->m_pVf900(a2, true);
-    else if (*a3 == *BSAnimationGraphEventUtils_QStateExitPayload(p))
-        ((VTable*)a2->m_pVtable)->m_pVf900(a2, false);
+    if (*arPayload == p)
+        ((VTable*)arActor->m_pVtable)->m_pVf900(arActor, true);
+    else if (*arPayload == *BSAnimationGraphEventUtils_QStateExitPayload(p))
+        ((VTable*)arActor->m_pVtable)->m_pVf900(arActor, false);
 
     return true;
 }
@@ -7719,11 +7719,11 @@ unsigned char AIProcess_SetWeaponBonesCulled(unsigned __int64, Arg1*, unsigned i
 
 unsigned char UncullWeaponsHandler_executeHandler(void*, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apArg1->u300;
-	if (v0)
+	unsigned __int64 u3002 = apArg1->u300;
+	if (u3002)
 	{
-	unsigned char r0 = AIProcess_SetWeaponBonesCulled(v0, apArg1, 0, 1);
-	unsigned __int64 v1 = r0;
+	unsigned char setWeaponBonesCulled = AIProcess_SetWeaponBonesCulled(u3002, apArg1, 0, 1);
+	unsigned __int64 v1 = setWeaponBonesCulled;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -7873,9 +7873,9 @@ bool PipboyBootSequenceHandler_executeHandler()
 namespace ns_FaceEmotionalIdleHandler_executeHandler {
 uint64_t AIProcess_TransitionToExpression(uint64_t);
 
-uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t arg1, uint64_t arg2)
+uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x300);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arActor + 0x300);
     if (!(value1 == 0)) {
         AIProcess_TransitionToExpression(value1);
         return 1;
@@ -7916,7 +7916,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
     __int64 ptr;
     __int64 value2;
     __int64 value3;
-    unsigned int value4;
+    unsigned int equipObject;
     __int64 ptr2;
     unsigned char result;
     __int64 ptr3;
@@ -7934,16 +7934,16 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
             if (value3 != 0) {
                 if (TESObjectREFR_HasObjectId(value3, (unsigned int)*(int*)((char*)ptr + 0x14), 0) != 0) {
                     BGSObjectInstance_ctor_TESForm((__int64)&locals, ptr, 0);
-                    value4 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, value3, (__int64)&locals, 0, 1, 0, 0, 1, 1, 0, 0);
+                    equipObject = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, value3, (__int64)&locals, 0, 1, 0, 0, 1, 1, 0, 0);
                     ptr2 = locals.second;
                     if (ptr2 != 0) {
-                        if ((unsigned int)(int)_InterlockedExchangeAdd((long*)((char*)ptr2 + 8), (long)(int)(value4 | -1)) - 1 == 0) {
+                        if ((unsigned int)(int)_InterlockedExchangeAdd((long*)((char*)ptr2 + 8), (long)(int)(equipObject | -1)) - 1 == 0) {
                             ((VObject*)ptr2)->Unk_00(1);
                         }
                     }
                     PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, 0);
                     result = 1;
-                    goto done;
+                    return result;
                 }
             }
             ptr3 = TESObjectREFR_HasObjectId(value, (unsigned int)*(int*)((char*)ptr + 0x14), 0);
@@ -7963,11 +7963,10 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
                 *(__int64*)((char*)ptr3 + 0x1b0) = 0;
             }
             result = 1;
-            goto done;
+            return result;
         }
     }
     result = 0;
-    done:
     return result;
 }
 }   // namespace ns_UseStealthBoyHandler_executeHandler
@@ -9458,8 +9457,8 @@ unsigned char MagicEventHelper_ReleaseCastForActor(Object* apThis, Arg1* apArg1)
 	{
 	if (v0->u28)
 	{
-	unsigned char r1 = MagicCaster_ReleaseCast(v0, 0, 1);
-	unsigned __int64 v1 = r1;
+	unsigned char releaseCast = MagicCaster_ReleaseCast(v0, 0, 1);
+	unsigned __int64 v1 = releaseCast;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -10054,41 +10053,41 @@ void Actor_PostReanimate(uint8_t*);
 void GetUpStartImpl(uint64_t);
 void bhkCharacterController_SetPosition_NiPoint3A(uint8_t*, uint8_t*);
 
-bool GetUpEndImpl(uint64_t a0)
+bool GetUpEndImpl(uint64_t arActor)
 {
     uint32_t h10;
     uint64_t t0;
     uint64_t r1;
-    uint8_t* r2;
-    uint8_t* r3;
+    uint8_t* charController;
+    uint8_t* root3D;
     if (((uint8_t)((uint8_t)(BGSSaveLoadGame_iThreadSpecificFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        if (((*(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x130) & 0x1e00000) != 0xc00000)) {
-            if (((uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x134) & (uint8_t)0x1) == (uint8_t)0x0)) {
-                GetUpStartImpl(a0);
+        if (((*(uint32_t*)((uint8_t*)(uint8_t*)arActor + 0x130) & 0x1e00000) != 0xc00000)) {
+            if (((uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)arActor + 0x134) & (uint8_t)0x1) == (uint8_t)0x0)) {
+                GetUpStartImpl(arActor);
             }
         }
-        ((void (*)(uint64_t, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x48) + 0xa0))((a0 + (uint64_t)0x48), FixedStrings_strGetUpType, (uint8_t*)&h10);
-        t0 = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-        r1 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x2d0))(a0);
+        ((void (*)(uint64_t, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)arActor + 0x48) + 0xa0))((arActor + (uint64_t)0x48), FixedStrings_strGetUpType, (uint8_t*)&h10);
+        t0 = *(uint64_t*)((uint8_t*)(uint8_t*)arActor);
+        r1 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x2d0))(arActor);
         if (((uint8_t)r1 != (uint8_t)0x0)) {
-            r2 = Actor_GetCharController((uint8_t*)a0);
-            if (((uint64_t)r2 != (uint64_t)0)) {
-                bhkCharacterController_SetPosition_NiPoint3A(r2, (uint8_t*)(a0 + (uint64_t)0xd0));
+            charController = Actor_GetCharController((uint8_t*)arActor);
+            if (((uint64_t)charController != (uint64_t)0)) {
+                bhkCharacterController_SetPosition_NiPoint3A(charController, (uint8_t*)(arActor + (uint64_t)0xd0));
             }
         }
-        r3 = Actor_GetRoot3D((uint8_t*)a0);
-        TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, r3);
+        root3D = Actor_GetRoot3D((uint8_t*)arActor);
+        TaskQueueInterface_QueueHavokRemove(TaskQueueInterface_pInstance, root3D);
         if ((h10 != 0)) {
             if (((h10 - 1) <= 1)) {
-                TaskQueueInterface_QueueActorClearKnock(TaskQueueInterface_pInstance, a0, (uint8_t)0x1);
+                TaskQueueInterface_QueueActorClearKnock(TaskQueueInterface_pInstance, arActor, (uint8_t)0x1);
                 return true;
             } else {
                 return true;
             }
         } else {
-            Actor_PostReanimate((uint8_t*)a0);
-            TaskQueueInterface_QueueHavokCollisionLayerChange(TaskQueueInterface_pInstance, r3, 8);
-            TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, r3, 2, 0);
+            Actor_PostReanimate((uint8_t*)arActor);
+            TaskQueueInterface_QueueHavokCollisionLayerChange(TaskQueueInterface_pInstance, root3D, 8);
+            TaskQueueInterface_QueueHavokMotionChange(TaskQueueInterface_pInstance, root3D, 2, 0);
             return true;
         }
     } else {
@@ -11388,9 +11387,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1dd05823(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_4ba64de5(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_4ba64de5(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -16239,8 +16238,8 @@ AutoRegisterCreator * __fastcall AutoRegisterCreator_ctor_GunDownStateChangeHand
 {
     *(const void **)pThis = AutoRegisterFactory_vftable_GunDownStateChangeHandler;
     AutoRegisterCreator *thisa = pThis;
-    void *v4 = BSTSingletonImplicit_QInstance_IHandlerFunctor();
-    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((void *)((uint64_t)v4 + 8), arIdentifier, (const void **)&thisa);
+    void *iHandlerFunctor = BSTSingletonImplicit_QInstance_IHandlerFunctor();
+    BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256((void *)((uint64_t)iHandlerFunctor + 8), arIdentifier, (const void **)&thisa);
     *(const void **)pThis = AutoRegisterCreator_vftable_GunDownStateChangeHandler;
     return pThis;
 }

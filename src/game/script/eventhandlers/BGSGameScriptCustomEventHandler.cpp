@@ -121,14 +121,14 @@ extern char GameScript_CustomEventHandler_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_CustomEventHandler_dtor(char* arg0)
+void GameScript_CustomEventHandler_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x28) - 0x28)) = GameScript_CustomEventHandler_vftable;
-    BSTScatterTableBase_dtor_CustomEventRelay((arg0 + 0x28));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
+    *reinterpret_cast<char**>(((self + 0x28) - 0x28)) = GameScript_CustomEventHandler_vftable;
+    BSTScatterTableBase_dtor_CustomEventRelay((self + 0x28));
+    char* value2 = *reinterpret_cast<char**>((self + 0x10));
     if (value2 != 0) {
-        long value3 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
-        if (value3 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value4 = *reinterpret_cast<char**>(value2);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
         }
@@ -726,7 +726,7 @@ void BSFixedString_ctor_char(void* object, const char* text);
 void atexit_atonexit(void* target);
 bool GameScript_CustomEventHandler_DumpInformationToLogImpl(void* object, bool flag, void* arg2, void* arg3, Object* name, void* arg4);
 
-bool GameScript_CustomEventHandler_DumpPersistenceInformationToLog(void* object, void* arg2, void* arg3, void* arg4)
+bool GameScript_CustomEventHandler_DumpPersistenceInformationToLog(void* object, void* apLinePrefix, void* aObject, void* arLogger)
 {
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     Object* name = &BSFixedString_QEmptyString_empty;
@@ -738,7 +738,7 @@ bool GameScript_CustomEventHandler_DumpPersistenceInformationToLog(void* object,
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 
-    return GameScript_CustomEventHandler_DumpInformationToLogImpl(object, true, arg2, arg3, name, arg4);
+    return GameScript_CustomEventHandler_DumpInformationToLogImpl(object, true, apLinePrefix, aObject, name, arLogger);
 }
 }   // namespace ns_GameScript_CustomEventHandler_DumpPersistenceInformationToLog
 
@@ -1284,16 +1284,16 @@ namespace ns_GameScript_Internal_CustomEventRelay_DumpReceiversToLog {
 void BSTScatterTableBase_ForEachImpl_lambda_d3568c71(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void GameScript_Internal_CustomEventRelay_DumpReceiversToLog(char* arg0, char* arg1, char* arg2)
+void GameScript_Internal_CustomEventRelay_DumpReceiversToLog(char* self, char* apLinePrefix, char* arLogger)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    out1.f0 = arg1;
-    out1.f8 = arg2;
-    BSTScatterTableBase_ForEachImpl_lambda_d3568c71((arg0 + 0x10), &out1);
+    out1.f0 = apLinePrefix;
+    out1.f8 = arLogger;
+    BSTScatterTableBase_ForEachImpl_lambda_d3568c71((self + 0x10), &out1);
 }
 }   // namespace ns_GameScript_Internal_CustomEventRelay_DumpReceiversToLog
 
@@ -1518,12 +1518,12 @@ namespace ns_BGSGameScriptCustomEventHandler_lambda_529dcc57_operator_call {
 void BSScript_Internal_WritableStringTable_AddToStringTable(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSGameScriptCustomEventHandler_lambda_529dcc57_operator_call(char* arg0, char* arg1)
+uint32_t BGSGameScriptCustomEventHandler_lambda_529dcc57_operator_call(char* self, char* asEventName)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
     char* result3 = (*reinterpret_cast<char* (***)(char*)>(value1))[20](value1);
-    BSScript_Internal_WritableStringTable_AddToStringTable(result3, arg1);
+    BSScript_Internal_WritableStringTable_AddToStringTable(result3, asEventName);
     return 1;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_529dcc57_operator_call
@@ -1784,7 +1784,7 @@ struct vc0 {
 
 int BSStorage_PrepareStreamBuffer(__int64, int);
 
-int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 a0, __int64 a1)
+int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, __int64 apObj)
 {
     __int64 v1004;
     __int64 v1005;
@@ -1797,7 +1797,7 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 a0, __
     __int64 v_lh0;
     unsigned int v1024;
     __int64 v1025;
-    unsigned int v1030;
+    unsigned int prepareStreamBuffer;
     __int64 v1039;
     __int64 v1040;
     __int64 v1041;
@@ -1811,12 +1811,12 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 a0, __
     __int64 v1062;
     unsigned int v1063;
     unsigned int v1064;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(a0));
+    v1006 = (__int64)((__int64)(self));
     if ((unsigned char)*(unsigned char*)((char*)(v1004)) != (unsigned char)(v1005)) {
-        v1007 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 16));
-        v1008 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
+        v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
+        v1008 = (__int64)(*(__int64*)((char*)((__int64)(apObj))));
         v1009 = (__int64)(*(__int64*)((char*)(v1007)));
         v1014 = (__int64)((vc0*)(v1007))->s8((__int64)(v1008));
         v1023 = (__int64)(*(__int64*)((char*)(v1006) + 8));
@@ -1825,8 +1825,8 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 a0, __
             if ((__int64)*(__int64*)((char*)(v1023) + 16) != v1005) {
                 v1024 = (unsigned int)((unsigned int)(v1005) + (unsigned int)8);
                 v1025 = (__int64)(v1023);
-                v1030 = (int)BSStorage_PrepareStreamBuffer((__int64)(v1025), (int)((int)(v1024)));
-                if (v1030 != (unsigned int)0) goto LocalL;
+                prepareStreamBuffer = (int)BSStorage_PrepareStreamBuffer((__int64)(v1025), (int)((int)(v1024)));
+                if (prepareStreamBuffer != (unsigned int)0) goto LocalL;
                 v1039 = (__int64)(*(__int64*)((char*)(v1023) + 16));
                 v1040 = (__int64)(v_lh0);
                 v1041 = (__int64)(*(__int64*)((char*)(v1039) + 16));
@@ -1888,7 +1888,7 @@ void FormatLabel(void*** a, void* dst) {
 namespace ns_BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call {
 uint64_t BSTScatterTableBase_ForEachImpl_lambda_6a5e608e(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t self, uint64_t aEventName, uint64_t aspTargets)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -1897,17 +1897,17 @@ uint32_t BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call(uint64_t 
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspTargets);
     if (value1 == 0) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    localState1.value3 = arg2;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    localState1.value3 = aEventName;
     localState1.value1 = value2;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     localState1.value2 = value5;
     localState2 = reinterpret_cast<uintptr_t>(&localState1);
-    BSTScatterTableBase_ForEachImpl_lambda_6a5e608e((value1 + 16), reinterpret_cast<uintptr_t>(&localState2), arg3, arg1);
+    BSTScatterTableBase_ForEachImpl_lambda_6a5e608e((value1 + 16), reinterpret_cast<uintptr_t>(&localState2), aspTargets, self);
     return 1;
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_d3568c71_operator_call
@@ -4871,15 +4871,15 @@ struct Result {
     void* unk10;
 };
 
-extern "C" Result* BSTScatterTableEntry_ctor_CustomEventTargets(Result* self, void* param_rdx, const void* param_r8, RefCounted** param_r9)
+extern "C" Result* BSTScatterTableEntry_ctor_CustomEventTargets(Result* self, void* apNext, const void* aKey, RefCounted** aValue)
 {
-    BSFixedString_ctor_2(&self->str, param_r8);
-    self->ref = *param_r9;
-    RefCounted* ref = *param_r9;
+    BSFixedString_ctor_2(&self->str, aKey);
+    self->ref = *aValue;
+    RefCounted* ref = *aValue;
     if (ref != nullptr) {
         _InterlockedIncrement(&ref->refCount);
     }
-    self->unk10 = param_rdx;
+    self->unk10 = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_CustomEventTargets
@@ -6136,14 +6136,14 @@ namespace ns_BSScript_TypeTraits_CreateVarFromValue_Variable {
 uint64_t BSScript_Variable_Assign();
 uint64_t BSScript_Variable_Cleanup(uint64_t);
 
-uint64_t BSScript_TypeTraits_CreateVarFromValue_Variable(uint64_t arg1, uint64_t arg2)
+uint64_t BSScript_TypeTraits_CreateVarFromValue_Variable(uint64_t akValue, uint64_t arg2)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(akValue) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(akValue) = 0;
+    *reinterpret_cast<uint64_t*>(akValue + 0x8) = static_cast<uint64_t>(0);
     BSScript_Variable_Assign();
     BSScript_Variable_Cleanup(arg2);
-    return arg1;
+    return akValue;
 }
 }   // namespace ns_BSScript_TypeTraits_CreateVarFromValue_Variable
 
@@ -7566,9 +7566,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_CustomEventRelay(void* param1, void* param2);
 }
 
-void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCustomEventHandler(void* param, void* param2) {
+void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCustomEventHandler(void* param, void* aRhs) {
     BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(param);
-    BSTSmartPointer_operator_assign_CustomEventRelay((uint8_t*)param + 8, (uint8_t*)param2 + 8);
+    BSTSmartPointer_operator_assign_CustomEventRelay((uint8_t*)param + 8, (uint8_t*)aRhs + 8);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCustomEventHandler
 
@@ -7579,9 +7579,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_CustomEventRelay(void* param1, void* param2);
 }
 
-void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCustomEventHandler_2(void* param_rcx, void* param_rdx, void* param_r8) {
-    void* rbx = param_rcx;
-    void* rdi = param_r8;
+void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCustomEventHandler_2(void* self, void* aKey, void* aValue) {
+    void* rbx = self;
+    void* rdi = aValue;
 
     BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(rbx);
 
@@ -7599,9 +7599,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_CustomEventTargets(void* param1, void* param2);
 }
 
-void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEventTargets_BGSGameScriptCustomEventH(void* param, void* param2) {
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEventTargets_BGSGameScriptCustomEventH(void* param, void* aRhs) {
     BSFixedString_operator_assign(param);
-    BSTSmartPointer_operator_assign_CustomEventTargets((uint8_t*)param + 8, (uint8_t*)param2 + 8);
+    BSTSmartPointer_operator_assign_CustomEventTargets((uint8_t*)param + 8, (uint8_t*)aRhs + 8);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEventTargets_BGSGameScriptCustomEventH
 
@@ -7612,9 +7612,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_CustomEventTargets(void* param1, void* param2);
 }
 
-void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEventTargets_BGSGameScriptCustomEventH_2(void* param_rcx, void* param_rdx, void* param_r8) {
-    void* rbx = param_rcx;
-    void* rdi = param_r8;
+void BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_CustomEventTargets_BGSGameScriptCustomEventH_2(void* self, void* aKey, void* aValue) {
+    void* rbx = self;
+    void* rdi = aValue;
 
     BSFixedString_operator_assign(rbx);
 

@@ -533,7 +533,7 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy(uint8_t*, uint8_t*);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue(uint8_t*, uint8_t*, uint8_t*);
 
-void hkTypeManager_renameClass(uint8_t* self, uint8_t* a1, uint8_t* a2)
+void hkTypeManager_renameClass(uint8_t* self, uint8_t* clsName, uint8_t* newName)
 {
     uint8_t h20;
     uint8_t* v0;
@@ -546,40 +546,40 @@ void hkTypeManager_renameClass(uint8_t* self, uint8_t* a1, uint8_t* a2)
     uint8_t* v7;
     uint8_t* r0;
     uint8_t* r1;
-    uint8_t* r2;
-    uint64_t r3;
-    uint8_t* r4;
-    uint8_t* r5;
-    uint64_t r6;
-    r0 = hkTypeManager_getClass(self, a1);
+    uint8_t* findKey;
+    uint64_t key;
+    uint8_t* findKey2;
+    uint8_t* hkMemoryAllocator;
+    uint64_t key2;
+    r0 = hkTypeManager_getClass(self, clsName);
     if (((uint64_t)r0 != (uint64_t)0)) {
-        r1 = hkTypeManager_getClass(self, a2);
+        r1 = hkTypeManager_getClass(self, newName);
         if (((uint64_t)r1 == (uint64_t)0)) {
-            r2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((self + 0x68), (uint64_t)a1);
-            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((self + 0x68), (uint8_t*)&h20, r2);
+            findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((self + 0x68), (uint64_t)clsName);
+            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((self + 0x68), (uint8_t*)&h20, findKey);
             if ((h20 != (uint8_t)0x0)) {
-                r3 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey((self + 0x68), r2);
-                hkString_strFree_hkMemoryAllocator((uint8_t*)r3, hkContainerHeapAllocator_s_alloc);
-                hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy((self + 0x68), r2);
+                key = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey((self + 0x68), findKey);
+                hkString_strFree_hkMemoryAllocator((uint8_t*)key, hkContainerHeapAllocator_s_alloc);
+                hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy((self + 0x68), findKey);
             }
-            r4 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((self + 0x68), (uint64_t)a2);
-            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((self + 0x68), (uint8_t*)&h20, r4);
+            findKey2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((self + 0x68), (uint64_t)newName);
+            hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((self + 0x68), (uint8_t*)&h20, findKey2);
             if ((h20 == (uint8_t)0x0)) {
-                r5 = hkString_strDup_hkMemoryAllocator(a2, hkContainerHeapAllocator_s_alloc);
-                hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((self + 0x68), (uint64_t)r5, (uint64_t)r0);
-                v0 = r5;
+                hkMemoryAllocator = hkString_strDup_hkMemoryAllocator(newName, hkContainerHeapAllocator_s_alloc);
+                hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((self + 0x68), (uint64_t)hkMemoryAllocator, (uint64_t)r0);
+                v0 = hkMemoryAllocator;
             } else {
-                r6 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey((self + 0x68), r4);
-                hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue((self + 0x68), r4, r0);
-                v0 = (uint8_t*)r6;
+                key2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey((self + 0x68), findKey2);
+                hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue((self + 0x68), findKey2, r0);
+                v0 = (uint8_t*)key2;
             }
             *(uint64_t*)(r0 + 0x10) = (uint64_t)v0;
-            v1 = r4;
+            v1 = findKey2;
             v2 = v0;
             v3 = (self + 0x68);
         } else {
-            v1 = a1;
-            v2 = a2;
+            v1 = clsName;
+            v2 = newName;
             v3 = self;
         }
         v4 = v1;
@@ -587,8 +587,8 @@ void hkTypeManager_renameClass(uint8_t* self, uint8_t* a1, uint8_t* a2)
         v6 = v3;
         v7 = r0;
     } else {
-        v4 = a1;
-        v5 = a2;
+        v4 = clsName;
+        v5 = newName;
         v6 = self;
         v7 = 0;
     }

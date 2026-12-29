@@ -20,6 +20,7 @@
 #include "BSFixedString.h"
 #include "shared/NiTMallocInterface.h"
 #include "shared/TargetStruct.h"
+#include "fields/BGSCameraPath.h"
 
 // @f4 0x14049f320
 namespace ns_BGSCameraPath_ctor {
@@ -1037,7 +1038,7 @@ namespace ns_BGSCameraPath_SetZoomDefault {
 
 void BGSCameraPath_SetZoomDefault(void* self)
 {
-    *(unsigned char*)((char*)self + 0x38) &= 0xfc;
+    ((fields::BGSCameraPath *)self)->data_cFlags &= 0xfc;
 }
 }   // namespace ns_BGSCameraPath_SetZoomDefault
 
@@ -1407,13 +1408,13 @@ namespace ns_BGSCameraPath_RemoveChild {
 uint64_t NiFormArray_GetIndexForForm(uint64_t);
 uint64_t BGSCameraPath_RemoveChildAtIndex(uint64_t, uint32_t);
 
-void BGSCameraPath_RemoveChild(uint64_t arg1, uint64_t arg2)
+void BGSCameraPath_RemoveChild(uint64_t self, uint64_t apChild)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    if (!(apChild == 0)) {
+        const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x40);
         if (!(value131 == 0)) {
             const uint64_t callResult221 = NiFormArray_GetIndexForForm(value131);
-            BGSCameraPath_RemoveChildAtIndex(arg1, static_cast<uint32_t>(callResult221));
+            BGSCameraPath_RemoveChildAtIndex(self, static_cast<uint32_t>(callResult221));
         }
     }
 }

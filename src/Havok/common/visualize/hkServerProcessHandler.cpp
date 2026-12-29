@@ -450,15 +450,15 @@ namespace ns_hkServerProcessHandler_getProcessByName {
 typedef uint64_t (*Callback0R)(void);
 extern uint64_t hkServerProcessHandler_findProcessByTag(uint64_t, uint32_t);
 
-uint64_t hkServerProcessHandler_getProcessByName(int64_t *argument1)
+uint64_t hkServerProcessHandler_getProcessByName(int64_t *self)
 {
   int value1;
 
-  value1 = (int32_t)(((Callback0R)(*(uint64_t *)(*argument1 + 0x10)))());
+  value1 = (int32_t)(((Callback0R)(*(uint64_t *)(*self + 0x10)))());
   if (value1 != -1) {
-    value1 = (int)hkServerProcessHandler_findProcessByTag((uint64_t)(argument1 + -2), (uint32_t)(value1));
+    value1 = (int)hkServerProcessHandler_findProcessByTag((uint64_t)(self + -2), (uint32_t)(value1));
     if (value1 != -1) {
-      return *(uint64_t *)(argument1[0xc] + (int64_t)value1 * 8);
+      return *(uint64_t *)(self[0xc] + (int64_t)value1 * 8);
     }
   }
   return 0;

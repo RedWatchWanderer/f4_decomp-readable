@@ -224,15 +224,15 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint32_t PathingRequestFlyOrbit_Read(uint64_t arg1, uint64_t arg2)
+uint32_t PathingRequestFlyOrbit_Read(uint64_t self, uint64_t arStream)
 {
     uint32_t outputValue1;
     PathingRequestFly_Read();
-    reinterpret_cast<DispatchInterface_22*>(arg2)->Invoke(arg1 + 0x160);
+    reinterpret_cast<DispatchInterface_22*>(arStream)->Invoke(self + 0x160);
     outputValue1 = 0;
-    reinterpret_cast<DispatchInterface_38*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    reinterpret_cast<DispatchInterface_38*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value7 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x164) = value7;
+    *reinterpret_cast<uint32_t*>(self + 0x164) = value7;
     return value7;
 }
 }   // namespace ns_PathingRequestFlyOrbit_Read

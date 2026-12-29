@@ -2344,10 +2344,10 @@ struct LocalS {
 
 void BSTArray_DestructItems_VATSCommand(void*, uint32_t, uint32_t);
 
-void VATS_RemoveLastCommand(LocalS* a1) {
-    LockGuard guard(&a1->m_od0);
-    BSTArray_DestructItems_VATSCommand(&a1->m_o28, a1->m_o38 - 1, 1);
-    --a1->m_o38;
+void VATS_RemoveLastCommand(LocalS* self) {
+    LockGuard guard(&self->m_od0);
+    BSTArray_DestructItems_VATSCommand(&self->m_o28, self->m_o38 - 1, 1);
+    --self->m_o38;
 }
 }   // namespace ns_VATS_RemoveLastCommand
 

@@ -753,10 +753,10 @@ namespace ns_CombatAIFormulas_CalcFlipThrowProbability {
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcFlipThrowProbability(void* p0)
+float CombatAIFormulas_CalcFlipThrowProbability(void* apActor)
 {
-    char* r1 = Actor_GetCombatStyle(p0);
-    float v2 = *reinterpret_cast<float*>((r1 + 0x90));
+    char* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = *reinterpret_cast<float*>((combatStyle + 0x90));
     return v2;
 }
 }   // namespace ns_CombatAIFormulas_CalcFlipThrowProbability
@@ -766,10 +766,10 @@ namespace ns_CombatAIFormulas_CalcSprintChargeProbability {
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcSprintChargeProbability(void* p0)
+float CombatAIFormulas_CalcSprintChargeProbability(void* apActor)
 {
-    char* r1 = Actor_GetCombatStyle(p0);
-    float v2 = *reinterpret_cast<float*>((r1 + 0x94));
+    char* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = *reinterpret_cast<float*>((combatStyle + 0x94));
     return v2;
 }
 }   // namespace ns_CombatAIFormulas_CalcSprintChargeProbability
@@ -779,10 +779,10 @@ namespace ns_CombatAIFormulas_CalcSideswipeProbability {
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcSideswipeProbability(void* p0)
+float CombatAIFormulas_CalcSideswipeProbability(void* apActor)
 {
-    char* r1 = Actor_GetCombatStyle(p0);
-    float v2 = *reinterpret_cast<float*>((r1 + 0x98));
+    char* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = *reinterpret_cast<float*>((combatStyle + 0x98));
     return v2;
 }
 }   // namespace ns_CombatAIFormulas_CalcSideswipeProbability
@@ -792,10 +792,10 @@ namespace ns_CombatAIFormulas_CalcDisengageProbability {
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcDisengageProbability(void* p0)
+float CombatAIFormulas_CalcDisengageProbability(void* apActor)
 {
-    char* r1 = Actor_GetCombatStyle(p0);
-    float v2 = *reinterpret_cast<float*>((r1 + 0x9C));
+    char* combatStyle = Actor_GetCombatStyle(apActor);
+    float v2 = *reinterpret_cast<float*>((combatStyle + 0x9C));
     return v2;
 }
 }   // namespace ns_CombatAIFormulas_CalcDisengageProbability
@@ -805,10 +805,10 @@ namespace ns_CombatAIFormulas_CalcThrowMaxTargets {
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t CombatAIFormulas_CalcThrowMaxTargets(void* p0)
+uint32_t CombatAIFormulas_CalcThrowMaxTargets(void* apActor)
 {
-    char* r1 = Actor_GetCombatStyle(p0);
-    uint32_t v2 = *reinterpret_cast<uint32_t*>((r1 + 0xA0));
+    char* combatStyle = Actor_GetCombatStyle(apActor);
+    uint32_t v2 = *reinterpret_cast<uint32_t*>((combatStyle + 0xA0));
     return v2;
 }
 }   // namespace ns_CombatAIFormulas_CalcThrowMaxTargets

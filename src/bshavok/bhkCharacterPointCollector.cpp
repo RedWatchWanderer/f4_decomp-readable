@@ -553,9 +553,9 @@ int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int6
     __int64 value3 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int value4 = BSTArrayBase_AddUninitialized(value3, value2, value, 8);
-    if (value4 != -1) {
-        ptr2 = *(__int64*)ptr + ((__int64)value4 << 3);
+    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(value3, value2, value, 8);
+    if (addUninitialized != -1) {
+        ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
             *(__int64*)ptr2 = *(__int64*)((char*)obj2 + 0x70);
             ptr3 = *(__int64*)((char*)obj2 + 0x70);
@@ -1276,11 +1276,10 @@ int64_t * BSTArray_RemoveAt_bhkCharacterPointCollector(int64_t *a1,int64_t *a2,i
     int64_t * ret_p2;
     if ((int)a1[2] == 0) {
       *a2 = 0;
-      { ret_p2 = a2; goto exit_p2; }
+      { ret_p2 = a2; return ret_p2; }
     }
     *a2 = (u1 & 0xffffffff) * 0x80 + *a1;
   ret_p2 = a2;
-  exit_p2:
   return ret_p2;
 }
 }   // namespace ns_BSTArray_RemoveAt_bhkCharacterPointCollector
@@ -1302,11 +1301,10 @@ int64_t * BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAligne
     int64_t * ret_p2;
     if ((int)a1[2] == 0) {
       *a2 = 0;
-      { ret_p2 = a2; goto exit_p2; }
+      { ret_p2 = a2; return ret_p2; }
     }
     *a2 = (u1 & 0xffffffff) * 0x80 + *a1;
   ret_p2 = a2;
-  exit_p2:
   return ret_p2;
 }
 }   // namespace ns_BSTArray_RemoveFast_bhkCharacterPointCollector_CollisionData_BSTAlignedHeapArrayAllocator_16_Allocator_BSTArrayIterator

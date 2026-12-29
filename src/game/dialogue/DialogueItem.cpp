@@ -138,14 +138,14 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, void* apQuest, void* apTo
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
                 void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
-                void* value10;
+                void* tESTopic;
                 if (result5 != 0)
                 {
-                    value10 = DialogueResponse_ctor_TESTopic(result5, apThis->pTopic, apInfo, apSpeaker, cur, apQuest);
+                    tESTopic = DialogueResponse_ctor_TESTopic(result5, apThis->pTopic, apInfo, apSpeaker, cur, apQuest);
                 }
                 else
                 {
-                    value10 = 0;
+                    tESTopic = 0;
                 }
                 functor.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 functor.m8 = apThis;
@@ -158,7 +158,7 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, void* apQuest, void* apTo
                     void** slot = &((void**)apThis->data)[pos];
                     if (slot != 0)
                     {
-                        *slot = value10;
+                        *slot = tESTopic;
                     }
                 }
                 cur = (Object3*)cur->m8;
@@ -896,7 +896,7 @@ struct ObjectHolder {
 
 // Registers the object with the global table when its category bits are one of
 // the two handled values, then reports the shared flags word was consulted.
-bool DialogueItem_lambda_792f130f_operator_call(void* arg1, ObjectHolder* holder)
+bool DialogueItem_lambda_792f130f_operator_call(void* self, ObjectHolder* holder)
 {
     FlagsObject* object = holder->object;
     void* table = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1115,16 +1115,16 @@ void BSFixedString_dtor(char*);
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSContainer_ArrayElementDeleter_DialogueResponse_operator_call(char* arg0, char* arg1)
+uint32_t BSContainer_ArrayElementDeleter_DialogueResponse_operator_call(char* self, char* apThing)
 {
-    if (arg1 != 0) {
-        BSFixedString_dtor((arg1 + 0x18));
-        BSFixedStringCS_dtor(arg1);
+    if (apThing != 0) {
+        BSFixedString_dtor((apThing + 0x18));
+        BSFixedStringCS_dtor(apThing);
         int value3 = MemoryManager_Instance_uiinitFence;
         if (value3 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Instance_cbuffer.Deallocate(arg1, false);
+        MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
     }
     return 1;
 }

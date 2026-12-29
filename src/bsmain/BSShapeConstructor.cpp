@@ -263,7 +263,7 @@ extern "C" int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 extern "C" unsigned char BSTArrayBase_SetAllocSize(__int64, __int64, int, int, int);
 extern "C" void BSSphereConstructor_CreateVertexArray();
 
-unsigned char BSSphereConstructor_CreateTriangleData(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
+unsigned char BSSphereConstructor_CreateTriangleData(__int64 self, __int64 arVertexArray, __int64 arColorArray, __int64 arIndicesArray)
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1007;
@@ -278,13 +278,13 @@ unsigned char BSSphereConstructor_CreateTriangleData(__int64 a0, __int64 a1, __i
     __int64 v1041;
     __int64 v1043;
     __int64 v1044;
-    uint32_t v1050;
+    uint32_t addUninitialized;
     __int64 v1059;
     __int64 v1060;
     unsigned char v1064;
     __int64 t11;
-    v1007 = (__int64)((__int64)(a3));
-    v1008 = (__int64)((__int64)(a1));
+    v1007 = (__int64)((__int64)(arIndicesArray));
+    v1008 = (__int64)((__int64)(arVertexArray));
     BSSphereConstructor_CreateVertexArray();
     v1022 = (uint32_t)(*(int*)((char*)(v1008) + 24));
     v1023 = (uint32_t)(*(int*)((char*)(v1007) + 16));
@@ -302,9 +302,9 @@ unsigned char BSSphereConstructor_CreateTriangleData(__int64 a0, __int64 a1, __i
             v1044 = (__int64)(v1007 + (__int64)24);
             *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1024);
             *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1007);
-            v1050 = BSTArrayBase_AddUninitialized((__int64)(v1044), (__int64)(v1043), (int)(*(int*)((char*)(v1026) - 8)), (int)2);
+            addUninitialized = BSTArrayBase_AddUninitialized((__int64)(v1044), (__int64)(v1043), (int)(*(int*)((char*)(v1026) - 8)), (int)2);
             *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1041);
-            v1059 = (uint32_t)(v1050);
+            v1059 = (uint32_t)(addUninitialized);
             v1031 = (__int64)(*(__int64*)((char*)(v1007) + 8));
             t11 = (__int64)(v1059 << (int)1);
             v1060 = (__int64)(v1031 + t11);
@@ -451,9 +451,9 @@ struct Elem1_8
 
 unsigned int BSTArray_NiPoint3_BSScrapArrayAllocator_Add_float_float_float(Object* apThis, float afArg1, float afArg2, float afArg3)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm48(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm48, v0, 0xc);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm48, capacity2, 0xc);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -535,21 +535,21 @@ uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint3
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-void AllocateSufficient_NiPoint3_BSScrapArrayAllocator(uint64_t arg1, uint64_t arg2)
+void AllocateSufficient_NiPoint3_BSScrapArrayAllocator(uint64_t arArray, uint64_t auiNumToAdd)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    if ((value1 + static_cast<uint32_t>(arg2)) <= value2) {
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arArray + 0x18);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arArray + 0x10);
+    if ((value1 + static_cast<uint32_t>(auiNumToAdd)) <= value2) {
         return;
     }
-    localState1.value2 = arg1;
+    localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    BSTArrayBase_SetAllocSize((arg1 + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(arg2)), 12);
+    BSTArrayBase_SetAllocSize((arArray + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(auiNumToAdd)), 12);
     return;
 }
 }   // namespace ns_AllocateSufficient_NiPoint3_BSScrapArrayAllocator

@@ -21,6 +21,7 @@
 #include "NiPointer.h"
 #include "shared/CombatBehaviorStack.h"
 #include "shared/IProcedureTreeExecState.h"
+#include "fields/CombatBehaviorAcquireResource.h"
 
 // @f4 0x1410c5770
 namespace ns_CombatBehaviorResource_lambda_3917b636_operator_call {
@@ -66,25 +67,25 @@ void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-void CombatBehaviorResource_dtor(uint64_t *argument1)
+void CombatBehaviorResource_dtor(uint64_t *self)
 
 {
-  *argument1 = (uint64_t)CombatBehaviorResource_vftable;
-  CombatBehaviorController_RemoveResource((uint64_t)(argument1[2]),(uint64_t)(argument1));
-  if (argument1[8] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 8));
-    *(uint32_t *)(argument1 + 10) = 0;
+  *self = (uint64_t)CombatBehaviorResource_vftable;
+  CombatBehaviorController_RemoveResource((uint64_t)(self[2]),(uint64_t)(self));
+  if (self[8] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 8));
+    *(uint32_t *)(self + 10) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 10));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 8));
-  if (argument1[5] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 5));
-    *(uint32_t *)(argument1 + 7) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 10));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 8));
+  if (self[5] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 5));
+    *(uint32_t *)(self + 7) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 7));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 5));
-  BSFixedString_dtor((uint64_t)(argument1 + 3));
-  *argument1 = (uint64_t)NiRefObject_vftable;
+  BSTArrayBase_dtor((uint64_t)(self + 7));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 5));
+  BSFixedString_dtor((uint64_t)(self + 3));
+  *self = (uint64_t)NiRefObject_vftable;
   _InterlockedDecrement((long *)(&NiRefObject_ms_uiObjects));
   return;
 }
@@ -1029,14 +1030,14 @@ namespace ns_CombatBehaviorAcquireResource_ctor_BSFixedString {
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 bool CombatBehaviorController_GetResource(uint8_t*, uint8_t*, uint8_t*);
 
-uint64_t CombatBehaviorAcquireResource_ctor_BSFixedString(uint8_t* a0, uint64_t a1, uint32_t a2, uint32_t a3)
+uint64_t CombatBehaviorAcquireResource_ctor_BSFixedString(uint8_t* self, uint64_t arResourceID, uint32_t auiPriority, uint32_t aFlags)
 {
-    *(uint64_t*)(a0) = (uint64_t)0;
-    ((uint32_t*)(a0 + 0x8))[0] = a2;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0xc) = a3;
-    CombatBehaviorController_GetResource((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)CombatBehaviorController_pCurrentThread + 0x158), (uint8_t*)a1, a0);
-    return (uint64_t)a0;
+    *(uint64_t*)(self) = (uint64_t)0;
+    ((uint32_t*)(self + 0x8))[0] = auiPriority;
+    *(uint64_t *)&((fields::CombatBehaviorAcquireResource *)self)->pChildThread = (uint64_t)0;
+    *(uint32_t *)&((fields::CombatBehaviorAcquireResource *)self)->Flags_Flags = aFlags;
+    CombatBehaviorController_GetResource((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)CombatBehaviorController_pCurrentThread + 0x158), (uint8_t*)arResourceID, self);
+    return (uint64_t)self;
 }
 }   // namespace ns_CombatBehaviorAcquireResource_ctor_BSFixedString
 
@@ -1425,13 +1426,13 @@ uint64_t CombatBehaviorController_GetResource(uint64_t, uint64_t, uint64_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-uint64_t CombatBehaviorResetResource_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorResetResource_ctor(uint64_t self, uint64_t arResourceID)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = 0;
+    *reinterpret_cast<uint64_t*>(self) = 0;
     const uint64_t value411 = CombatBehaviorController_pCurrentThread;
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value411 + 0x158);
-    CombatBehaviorController_GetResource(value481, arg2, arg1);
-    return arg1;
+    CombatBehaviorController_GetResource(value481, arResourceID, self);
+    return self;
 }
 }   // namespace ns_CombatBehaviorResetResource_ctor
 
@@ -1440,13 +1441,13 @@ namespace ns_CombatBehaviorResetResource_Enter {
 extern __declspec(thread) uint32_t CombatBehaviorController_pCurrentThread;
 extern bool CombatBehaviorResource_ResetResource(uint64_t, uint64_t);
 
-void CombatBehaviorResetResource_Enter(uint64_t *argument1)
+void CombatBehaviorResetResource_Enter(uint64_t *self)
 {
-  char value2;
+  char resetResource;
   uint32_t *value1;
 
-  value2 = (char)CombatBehaviorResource_ResetResource((uint64_t)(*argument1), (uint64_t)(*(int64_t *)&CombatBehaviorController_pCurrentThread));
-  if (value2 == '\0') {
+  resetResource = (char)CombatBehaviorResource_ResetResource((uint64_t)(*self), (uint64_t)(*(int64_t *)&CombatBehaviorController_pCurrentThread));
+  if (resetResource == '\0') {
     value1 = (uint32_t *)(*(int64_t *)&CombatBehaviorController_pCurrentThread + 0x150);
     *value1 = *value1 | 1;
   }
@@ -1489,8 +1490,8 @@ void BGSSaveGameBuffer_SaveString(unsigned __int64, unsigned __int64, unsigned i
 
 void CombatBehaviorResetResource_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = BSFixedString_QString(apThis->u0 + 0x18);
-	BGSSaveGameBuffer_SaveString(auiArg1, r0, 0);
+	unsigned __int64 string = BSFixedString_QString(apThis->u0 + 0x18);
+	BGSSaveGameBuffer_SaveString(auiArg1, string, 0);
 }
 }   // namespace ns_CombatBehaviorResetResource_SaveGame
 
@@ -1788,9 +1789,9 @@ struct Elem1_0
 
 unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

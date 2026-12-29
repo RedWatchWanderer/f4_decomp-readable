@@ -12,7 +12,7 @@ class GROUP_REACTION
 {
 public:
     TESForm* pForm;         // 0x00
-    uint32_t iReaction;         // 0x08
+    uint32_t unk08;         // 0x08
     int iFightReaction;     // 0x0C
 };
 
@@ -97,7 +97,7 @@ void TESReactionForm::SetFightReaction(TESForm* apForm, int aiFightReaction)
 
     GROUP_REACTION* pNewReaction = new GROUP_REACTION;
     pNewReaction->pForm = apForm;
-    pNewReaction->iReaction = 0;
+    pNewReaction->unk08 = 0;
     pNewReaction->iFightReaction = aiFightReaction;
 
     BSSimpleList<GROUP_REACTION*>* pTail = &m_reactionList;

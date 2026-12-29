@@ -456,7 +456,7 @@ void Umbra_RuntimeStructBuilder_init(int64_t *argument1,int64_t argument2)
 
 {
 
-  int64_t value1;
+  int64_t allocator;
 
   *argument1 = argument2;
 
@@ -464,9 +464,9 @@ void Umbra_RuntimeStructBuilder_init(int64_t *argument1,int64_t argument2)
 
   if (argument2 == 0) {
 
-    value1 = Umbra_getAllocator();
+    allocator = Umbra_getAllocator();
 
-    argument1[0x12] = value1;
+    argument1[0x12] = allocator;
 
   }
 

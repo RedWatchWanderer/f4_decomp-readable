@@ -41,9 +41,9 @@ struct LookupContext
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const char*,size_t,uint32_t);
 void Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle(void* arg1, void* arg2, LookupContext* arg3, uint64_t key);
 
-void Scaleform_HashSetBase_Add_FontHandle(void* arg1, void* arg2, LookupContext* arg3)
+void Scaleform_HashSetBase_Add_FontHandle(void* self, void* pmemAddr, LookupContext* key)
 {
-    StringNode* node = arg3->node;
+    StringNode* node = key->node;
     TaggedStringData* data = (TaggedStringData*)((uintptr_t)node->taggedPointer & ~(uintptr_t)3);
     const char* str;
     if ((0x7fffffffffffffffULL & data->header) == 0)
@@ -57,7 +57,7 @@ void Scaleform_HashSetBase_Add_FontHandle(void* arg1, void* arg2, LookupContext*
     uint32_t combined = (nodeFlags | providerFlags) & 3;
     size_t length = strlen(str);
     uint64_t hash = Scaleform_String_BernsteinHashFunctionCIS(str, length, 0x1505);
-    return Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle(arg1, arg2, arg3, (((uint64_t)combined | (uint64_t)providerFlags) & 3) ^ hash);
+    return Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_FontHandle(self, pmemAddr, key, (((uint64_t)combined | (uint64_t)providerFlags) & 3) ^ hash);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_FontHandle
 
@@ -95,9 +95,9 @@ struct LookupContext
 uint64_t Scaleform_String_BernsteinHashFunctionCIS(const char*,size_t,uint32_t);
 void Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_HashsetCachedEntry(void* arg1, void* arg2, LookupContext* arg3, uint64_t key);
 
-void Scaleform_HashSetBase_Add_FontManager_NodePtr(void* arg1, void* arg2, LookupContext* arg3)
+void Scaleform_HashSetBase_Add_FontManager_NodePtr(void* self, void* pmemAddr, LookupContext* key)
 {
-    StringNode* node = arg3->node;
+    StringNode* node = key->node;
     TaggedStringData* data = (TaggedStringData*)((uintptr_t)node->taggedPointer & ~(uintptr_t)3);
     const char* str;
     if ((0x7fffffffffffffffULL & data->header) == 0)
@@ -111,7 +111,7 @@ void Scaleform_HashSetBase_Add_FontManager_NodePtr(void* arg1, void* arg2, Looku
     uint32_t combined = (nodeFlags | providerFlags) & 3;
     size_t length = strlen(str);
     uint64_t hash = Scaleform_String_BernsteinHashFunctionCIS(str, length, 0x1505);
-    return Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_HashsetCachedEntry(arg1, arg2, arg3, (((uint64_t)combined | (uint64_t)providerFlags) & 3) ^ hash);
+    return Scaleform_HashSetBase_add_FontManager_NodePtr_NodePtrHashOp_HashsetCachedEntry(self, pmemAddr, key, (((uint64_t)combined | (uint64_t)providerFlags) & 3) ^ hash);
 }
 }   // namespace ns_Scaleform_HashSetBase_Add_FontManager_NodePtr
 
@@ -1328,20 +1328,20 @@ struct Vol_8_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager(uint8_t* a0, uint8_t* a1)
+uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager(uint8_t* self, uint8_t* a1)
 {
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    ((Vol_8_uint32_t*)(a0))->f = 1;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_Render_Text_FontHandle_vftable;
-    *(uint64_t*)((a0 + 0x20) - 0x10) = *(uint64_t*)(a1 + 0x10);
-    *(uint32_t*)((a0 + 0x20) - 0x8) = *(uint32_t*)(a1 + 0x18);
-    Scaleform_StringLH_CopyConstructHelper((a0 + 0x20), (a1 + 0x20));
-    *(uint32_t*)(a0 + 0x28) = *(uint32_t*)(a1 + 0x28);
+    *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    ((Vol_8_uint32_t*)(self))->f = 1;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_Render_Text_FontHandle_vftable;
+    *(uint64_t*)((self + 0x20) - 0x10) = *(uint64_t*)(a1 + 0x10);
+    *(uint32_t*)((self + 0x20) - 0x8) = *(uint32_t*)(a1 + 0x18);
+    Scaleform_StringLH_CopyConstructHelper((self + 0x20), (a1 + 0x20));
+    *(uint32_t*)(self + 0x28) = *(uint32_t*)(a1 + 0x28);
     if ((*(uint64_t*)(a1 + 0x30) != (uint64_t)0)) {
         Scaleform_RefCountImpl_AddRef((uint8_t*)*(uint64_t*)(a1 + 0x30));
     }
-    *(uint64_t*)(a0 + 0x30) = *(uint64_t*)(a1 + 0x30);
-    return (uint64_t)a0;
+    *(uint64_t*)(self + 0x30) = *(uint64_t*)(a1 + 0x30);
+    return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_Render_Text_FontHandle_ctor_GFx_FontManager
 
@@ -2736,26 +2736,26 @@ extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_
 extern void Scaleform_GFx_AddSearchInfo_GFx_FontManager_5(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_FontFlagsToString(uint64_t);
 
-void Scaleform_GFx_AddSearchInfo_GFx_FontManager(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6,uint32_t argument7)
+void Scaleform_GFx_AddSearchInfo_GFx_FontManager(int64_t psearchInfo,uint64_t str1,uint64_t str2,uint64_t str3, uint64_t str4,uint64_t str5,uint32_t flags)
 {
-  uint64_t value1;
+  uint64_t fontFlagsToString;
   uint8_t *value2;
   uint8_t *buffer38 [6];
 
-  if (argument1 != 0) {
+  if (psearchInfo != 0) {
     Scaleform_StringBuffer_ctor_SF_String_2((uint64_t)(buffer38), (uint64_t)(Scaleform_Memory_pGlobalHeap));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument2), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument3), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument4), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument5), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument6), (uint64_t)(0xffffffffffffffff));
-    value1 = Scaleform_GFx_FontFlagsToString((uint64_t)(argument7));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(value1), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str1), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str2), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str3), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str4), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str5), (uint64_t)(0xffffffffffffffff));
+    fontFlagsToString = Scaleform_GFx_FontFlagsToString((uint64_t)(flags));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(fontFlagsToString), (uint64_t)(0xffffffffffffffff));
     value2 = (uint8_t *)str_empty;
     if (buffer38[0] != (uint8_t *)0x0) {
       value2 = buffer38[0];
     }
-    Scaleform_GFx_AddSearchInfo_GFx_FontManager_5((uint64_t)(argument1), (uint64_t)(value2));
+    Scaleform_GFx_AddSearchInfo_GFx_FontManager_5((uint64_t)(psearchInfo), (uint64_t)(value2));
     Scaleform_StringBuffer_dtor((uint64_t)(buffer38));
   }
   return;
@@ -2771,21 +2771,21 @@ extern void Scaleform_StringBuffer_dtor(uint64_t);
 extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_GFx_AddSearchInfo_GFx_FontManager_5(uint64_t, uint64_t);
 
-void Scaleform_GFx_AddSearchInfo_GFx_FontManager_2(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+void Scaleform_GFx_AddSearchInfo_GFx_FontManager_2(int64_t psearchInfo,uint64_t str1,uint64_t str2,uint64_t str3)
 {
   uint8_t *value1;
   uint8_t *buffer38 [6];
 
-  if (argument1 != 0) {
+  if (psearchInfo != 0) {
     Scaleform_StringBuffer_ctor_SF_String_2((uint64_t)(buffer38), (uint64_t)(Scaleform_Memory_pGlobalHeap));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument2), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument3), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument4), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str1), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str2), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str3), (uint64_t)(0xffffffffffffffff));
     value1 = (uint8_t *)str_empty;
     if (buffer38[0] != (uint8_t *)0x0) {
       value1 = buffer38[0];
     }
-    Scaleform_GFx_AddSearchInfo_GFx_FontManager_5((uint64_t)(argument1), (uint64_t)(value1));
+    Scaleform_GFx_AddSearchInfo_GFx_FontManager_5((uint64_t)(psearchInfo), (uint64_t)(value1));
     Scaleform_StringBuffer_dtor((uint64_t)(buffer38));
   }
   return;
@@ -2802,29 +2802,29 @@ extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_
 extern void Scaleform_GFx_AddSearchInfo_GFx_FontManager_5(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_FontFlagsToString(uint64_t);
 
-void Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5,uint64_t argument6,uint64_t argument7,uint64_t argument8, uint32_t argument9)
+void Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(int64_t psearchInfo,uint64_t str1,uint64_t str2,uint64_t str3, uint32_t flags1,uint64_t str4,uint64_t str5,uint64_t str6, uint32_t flags2)
 {
-  uint64_t value1;
+  uint64_t fontFlagsToString;
   uint8_t *value2;
   uint8_t *buffer38 [6];
 
-  if (argument1 != 0) {
+  if (psearchInfo != 0) {
     Scaleform_StringBuffer_ctor_SF_String_2((uint64_t)(buffer38), (uint64_t)(Scaleform_Memory_pGlobalHeap));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument2), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument3), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument4), (uint64_t)(0xffffffffffffffff));
-    value1 = Scaleform_GFx_FontFlagsToString((uint64_t)(argument5));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(value1), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument6), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument7), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument8), (uint64_t)(0xffffffffffffffff));
-    value1 = Scaleform_GFx_FontFlagsToString((uint64_t)(argument9));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(value1), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str1), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str2), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str3), (uint64_t)(0xffffffffffffffff));
+    fontFlagsToString = Scaleform_GFx_FontFlagsToString((uint64_t)(flags1));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(fontFlagsToString), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str4), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str5), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str6), (uint64_t)(0xffffffffffffffff));
+    fontFlagsToString = Scaleform_GFx_FontFlagsToString((uint64_t)(flags2));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(fontFlagsToString), (uint64_t)(0xffffffffffffffff));
     value2 = (uint8_t *)str_empty;
     if (buffer38[0] != (uint8_t *)0x0) {
       value2 = buffer38[0];
     }
-    Scaleform_GFx_AddSearchInfo_GFx_FontManager_5((uint64_t)(argument1), (uint64_t)(value2));
+    Scaleform_GFx_AddSearchInfo_GFx_FontManager_5((uint64_t)(psearchInfo), (uint64_t)(value2));
     Scaleform_StringBuffer_dtor((uint64_t)(buffer38));
   }
   return;
@@ -2841,25 +2841,25 @@ extern void Scaleform_StringBuffer_AppendString_char(uint64_t, uint64_t, uint64_
 extern void Scaleform_GFx_AddSearchInfo_GFx_FontManager_5(uint64_t, uint64_t);
 extern uint64_t Scaleform_GFx_FontFlagsToString(uint64_t);
 
-void Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint32_t argument5,uint64_t argument6)
+void Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(int64_t psearchInfo,uint64_t str1,uint64_t str2,uint64_t str3, uint32_t flags,uint64_t str4)
 {
-  uint64_t value1;
+  uint64_t fontFlagsToString;
   uint8_t *value2;
   uint8_t *buffer38 [6];
 
-  if (argument1 != 0) {
+  if (psearchInfo != 0) {
     Scaleform_StringBuffer_ctor_SF_String_2((uint64_t)(buffer38), (uint64_t)(Scaleform_Memory_pGlobalHeap));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument2), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument3), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument4), (uint64_t)(0xffffffffffffffff));
-    value1 = Scaleform_GFx_FontFlagsToString((uint64_t)(argument5));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(value1), (uint64_t)(0xffffffffffffffff));
-    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(argument6), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str1), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str2), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str3), (uint64_t)(0xffffffffffffffff));
+    fontFlagsToString = Scaleform_GFx_FontFlagsToString((uint64_t)(flags));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(fontFlagsToString), (uint64_t)(0xffffffffffffffff));
+    Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str4), (uint64_t)(0xffffffffffffffff));
     value2 = (uint8_t *)str_empty;
     if (buffer38[0] != (uint8_t *)0x0) {
       value2 = buffer38[0];
     }
-    Scaleform_GFx_AddSearchInfo_GFx_FontManager_5((uint64_t)(argument1), (uint64_t)(value2));
+    Scaleform_GFx_AddSearchInfo_GFx_FontManager_5((uint64_t)(psearchInfo), (uint64_t)(value2));
     Scaleform_StringBuffer_dtor((uint64_t)(buffer38));
   }
   return;
@@ -3411,10 +3411,10 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_HashsetCachedEntry_Get
 namespace ns_Scaleform_GFx_FontManager_GetEmptyFont {
 extern void Scaleform_RefCountImpl_AddRef(uint64_t);
 
-uint64_t Scaleform_GFx_FontManager_GetEmptyFont(int64_t argument1)
+uint64_t Scaleform_GFx_FontManager_GetEmptyFont(int64_t self)
 {
-  Scaleform_RefCountImpl_AddRef((uint64_t)(*(uint64_t *)(argument1 + 0x48)));
-  return *(uint64_t *)(argument1 + 0x48);
+  Scaleform_RefCountImpl_AddRef((uint64_t)(*(uint64_t *)(self + 0x48)));
+  return *(uint64_t *)(self + 0x48);
 }
 }   // namespace ns_Scaleform_GFx_FontManager_GetEmptyFont
 
@@ -3485,11 +3485,11 @@ void* Scaleform_GFx_FontManagerStates_GetStateAddRef(Object* apArg1, int apArg2)
 namespace ns_Scaleform_GFx_FontManager_RemoveFontHandle {
 extern void Scaleform_HashSetBase_RemoveAlt_FontManager(uint64_t, uint64_t);
 
-void Scaleform_GFx_FontManager_RemoveFontHandle(int64_t argument1,int64_t argument2)
+void Scaleform_GFx_FontManager_RemoveFontHandle(int64_t self,int64_t phandle)
 {
 
-  if (argument2 != *(int64_t *)(argument1 + 0x48)) {
-    Scaleform_HashSetBase_RemoveAlt_FontManager((uint64_t)(argument1 + 0x10), (uint64_t)(&argument2));
+  if (phandle != *(int64_t *)(self + 0x48)) {
+    Scaleform_HashSetBase_RemoveAlt_FontManager((uint64_t)(self + 0x10), (uint64_t)(&phandle));
   }
   return;
 }

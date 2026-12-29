@@ -259,19 +259,19 @@ extern unsigned char BSPathingCellManager_vftable[];
 extern uint64_t BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
-uint64_t Pathing_dtor(uint64_t arg1)
+uint64_t Pathing_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Pathing_vftable_BSPathing);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = reinterpret_cast<uintptr_t>(Pathing_vftable_BSPathingCellManager);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = reinterpret_cast<uintptr_t>(Pathing_vftable_BSTEventSink);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Pathing_vftable_BSPathing);
+    *reinterpret_cast<uint64_t*>(self + 0x38) = reinterpret_cast<uintptr_t>(Pathing_vftable_BSPathingCellManager);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = reinterpret_cast<uintptr_t>(Pathing_vftable_BSTEventSink);
     BSPathingRequest_KillSDM();
-    BSTArray_dtor_PathingCell(arg1 + 0xc0);
-    BSTScatterTableBase_KillTable_PathingCellInfo(arg1 + 0x98, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_PathingCellInfo), 1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = reinterpret_cast<uintptr_t>(BSTEventSink_CellAttachDetachEvent_vftable);
-    MovementManager_dtor(arg1 + 0x50);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = reinterpret_cast<uintptr_t>(BSPathingCellManager_vftable);
+    BSTArray_dtor_PathingCell(self + 0xc0);
+    BSTScatterTableBase_KillTable_PathingCellInfo(self + 0x98, reinterpret_cast<uintptr_t>(BSTScatterTableKernel_NoOpFunctor_PathingCellInfo), 1);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = reinterpret_cast<uintptr_t>(BSTEventSink_CellAttachDetachEvent_vftable);
+    MovementManager_dtor(self + 0x50);
+    *reinterpret_cast<uint64_t*>(self + 0x38) = reinterpret_cast<uintptr_t>(BSPathingCellManager_vftable);
     BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS = 0;
-    const uint64_t callResult5 = BSPathing_dtor(arg1);
+    const uint64_t callResult5 = BSPathing_dtor(self);
     BSTSingletonSDMBase_pinstanceS_Pathing = 0;
     return callResult5;
 }
@@ -886,20 +886,20 @@ void NavMeshInfoMap_FindNavMeshInfoForCellKey(unsigned __int64, unsigned __int64
 
 void Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell(void*, Arg1* apArg1)
 {
-	unsigned __int64 r0 = PathingCell_GetInteriorCell(apArg1);
-	if (r0)
+	unsigned __int64 interiorCell = PathingCell_GetInteriorCell(apArg1);
+	if (interiorCell)
 	{
-	unsigned __int64 r1 = PathingCell_GetInteriorCell(apArg1);
-	unsigned __int64 v0 = r1;
-	unsigned __int64 r2 = TES_GetNavMeshInfoMap(tes_2);
-	NavMeshInfoMap_FindNavMeshInfoForCell(r2, v0);
+	unsigned __int64 interiorCell2 = PathingCell_GetInteriorCell(apArg1);
+	unsigned __int64 v0 = interiorCell2;
+	unsigned __int64 navMeshInfoMap = TES_GetNavMeshInfoMap(tes_2);
+	NavMeshInfoMap_FindNavMeshInfoForCell(navMeshInfoMap, v0);
 	return;
 	}
-	unsigned int v1 = apArg1->u14;
-	unsigned __int64 r4 = PathingCell_GetWorldSpace(apArg1);
-	unsigned __int64 v2 = r4;
-	unsigned __int64 r5 = TES_GetNavMeshInfoMap(tes_2);
-	NavMeshInfoMap_FindNavMeshInfoForCellKey(r5, v2, v1);
+	unsigned int u142 = apArg1->u14;
+	unsigned __int64 worldSpace = PathingCell_GetWorldSpace(apArg1);
+	unsigned __int64 v2 = worldSpace;
+	unsigned __int64 navMeshInfoMap2 = TES_GetNavMeshInfoMap(tes_2);
+	NavMeshInfoMap_FindNavMeshInfoForCellKey(navMeshInfoMap2, v2, u142);
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell
 
@@ -924,8 +924,8 @@ void NavMeshInfoMap_FindNavMeshInfoForCellKey(unsigned __int64, unsigned __int64
 
 void Pathing_GetPotentialNavMeshInfoForLocation_int(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	unsigned __int64 r0 = TES_GetNavMeshInfoMap(tes_2);
-	NavMeshInfoMap_FindNavMeshInfoForCellKey(r0, auiArg1, (unsigned int)auiArg2);
+	unsigned __int64 navMeshInfoMap = TES_GetNavMeshInfoMap(tes_2);
+	NavMeshInfoMap_FindNavMeshInfoForCellKey(navMeshInfoMap, auiArg1, (unsigned int)auiArg2);
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_int
 
@@ -1384,8 +1384,8 @@ unsigned char Pathing_GetNavMeshZForLocation(unsigned __int64 auiArg0, unsigned 
 	v0->V0(1);
 	}
 	}
-	unsigned char r3 = BSPathing_GetNavMeshZForLocation(auiArg0, &kLocalm48.k8, auiArg4);
-	unsigned int v1 = (unsigned char)r3;
+	unsigned char navMeshZForLocation = BSPathing_GetNavMeshZForLocation(auiArg0, &kLocalm48.k8, auiArg4);
+	unsigned int v1 = (unsigned char)navMeshZForLocation;
 	BSPathingLocation_dtor(&kLocalm48.k8);
 	return (unsigned char)v1;
 }
@@ -1605,35 +1605,35 @@ int PathingCell_GetClassType();
 
 uint8_t * BSPathingLocation_GetCell(uint8_t *);
 
-float Pathing_GetWaterHeight(uint8_t *self,uint8_t *a1)
+float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
 {
     uint8_t *v1;
     uint8_t *this_00;
     float v2;
     int v3;
-    int v4;
-    uint8_t *v5;
+    int classType;
+    uint8_t *cell;
     uint8_t *this_01;
     uint8_t *this_02;
     float home_18;
 
     home_18 = -3.402823466e+38f;
-    v5 = BSPathingLocation_GetCell(a1);
-    this_00 = *(uint8_t **)v5;
+    cell = BSPathingLocation_GetCell(arLocation);
+    this_00 = *(uint8_t **)cell;
     if (this_00 != (uint8_t *)0x0) {
         _InterlockedIncrement((long *)&*(int *)(this_00 + 8));
         if (this_00 > 0) {
             v3 = (*(int (**)(uint8_t *))(*(int64_t *)this_00 + 8))(this_00);
-            v4 = PathingCell_GetClassType();
-            if (v3 == v4) {
+            classType = PathingCell_GetClassType();
+            if (v3 == classType) {
                 this_01 = ((uint8_t *)(((PathingCell *)(this_00))->GetWorldSpace()));
                 if (this_01 != (uint8_t *)0x0) {
-                    ((TESWorldSpace *)(this_01))->GetWaterHeight(*(NiPoint3 const *)((uint8_t *)a1), *(float *)(&home_18));
+                    ((TESWorldSpace *)(this_01))->GetWaterHeight(*(NiPoint3 const *)((uint8_t *)arLocation), *(float *)(&home_18));
                 }
                 else {
                     this_02 = ((uint8_t *)(((PathingCell *)(this_00))->GetInteriorCell()));
                     if (this_02 != (uint8_t *)0x0) {
-                        TESObjectCELL_GetWaterHeight(this_02,(uint8_t *)a1,&home_18, (uint8_t *)0x0);
+                        TESObjectCELL_GetWaterHeight(this_02,(uint8_t *)arLocation,&home_18, (uint8_t *)0x0);
                     }
                 }
             }
@@ -1654,10 +1654,10 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *a1)
 namespace ns_Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer {
 void ForEachConnectedNavmesh_BSTArray(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer(void* arg0, void* arg1, void* arg2)
+void Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer(void* self, void* apNavmesh, void* arRetNavMeshes)
 {
-    void* local = arg2;
-    ForEachConnectedNavmesh_BSTArray(arg1, &local, arg2);
+    void* local = arRetNavMeshes;
+    ForEachConnectedNavmesh_BSTArray(apNavmesh, &local, arRetNavMeshes);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer
 
@@ -1665,10 +1665,10 @@ void Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer(void* arg0, void* a
 namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer {
 void ForEachConnectedNavmesh_BSScrapArray(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer(void* arg0, void* arg1, void* arg2)
+void Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer(void* self, void* apNavmesh, void* arRetNavMeshes)
 {
-    void* local = arg2;
-    ForEachConnectedNavmesh_BSScrapArray(arg1, &local, arg2);
+    void* local = arRetNavMeshes;
+    ForEachConnectedNavmesh_BSScrapArray(apNavmesh, &local, arRetNavMeshes);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer
 
@@ -1676,10 +1676,10 @@ void Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer(void* arg0, voi
 namespace ns_Pathing_FindConnectedNavmeshes_BSTObjectArena {
 void ForEachConnectedNavmesh_BSTObjectArena(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSTObjectArena(void* arg0, void* arg1, void* arg2)
+void Pathing_FindConnectedNavmeshes_BSTObjectArena(void* self, void* apNavmesh, void* arRetNavMeshes)
 {
-    void* local = arg2;
-    ForEachConnectedNavmesh_BSTObjectArena(arg1, &local, arg2);
+    void* local = arRetNavMeshes;
+    ForEachConnectedNavmesh_BSTObjectArena(apNavmesh, &local, arRetNavMeshes);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSTObjectArena
 
@@ -1687,10 +1687,10 @@ void Pathing_FindConnectedNavmeshes_BSTObjectArena(void* arg0, void* arg1, void*
 namespace ns_Pathing_FindConnectedNavmeshes_BSTArray {
 void ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSTArray(void* arg0, void* arg1, void* arg2)
+void Pathing_FindConnectedNavmeshes_BSTArray(void* self, void* apNavmesh, void* arRetNavMeshes)
 {
-    void* local = arg2;
-    ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(arg1, &local, arg2);
+    void* local = arRetNavMeshes;
+    ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(apNavmesh, &local, arRetNavMeshes);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSTArray
 
@@ -1698,10 +1698,10 @@ void Pathing_FindConnectedNavmeshes_BSTArray(void* arg0, void* arg1, void* arg2)
 namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray {
 void ForEachConnectedNavmesh_BSScrapArrayAllocator(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSScrapArray(void* arg0, void* arg1, void* arg2)
+void Pathing_FindConnectedNavmeshes_BSScrapArray(void* self, void* apNavmesh, void* arRetNavMeshes)
 {
-    void* local = arg2;
-    ForEachConnectedNavmesh_BSScrapArrayAllocator(arg1, &local, arg2);
+    void* local = arRetNavMeshes;
+    ForEachConnectedNavmesh_BSScrapArrayAllocator(apNavmesh, &local, arRetNavMeshes);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray
 
@@ -2044,8 +2044,8 @@ void Pathing_GetPathingCell_NiPoint3_TESWorldSpace(unsigned __int64 auiArg0, uns
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x47;
 	kLocal18.u0 = apArg2->u14;
-	unsigned int r0 = TESWorldSpace_GetKeyForWorldCoord(auiArg1);
-	kLocal18.u4 = (unsigned int)r0;
+	unsigned int keyForWorldCoord = TESWorldSpace_GetKeyForWorldCoord(auiArg1);
+	kLocal18.u4 = (unsigned int)keyForWorldCoord;
 	Pathing_GetPathingCell_PathingCellInfo(auiArg0, &kLocal18, auiArg3);
 	etMemContextS = v0;
 }
@@ -2452,7 +2452,7 @@ extern "C" void NavMeshSearchFitSphere_dtor(NavMeshSearchFitSphere* pSelf);
 
 // Builds the search object, runs it and destroys it.
 // src: RTTI (NavMeshSearchFitSphere)
-bool Pathing_FindClosestLocationForSphere(void* a1, void* pArg, float f3, float f4, uint64_t ui5,
+bool Pathing_FindClosestLocationForSphere(void* self, void* pArg, float f3, float f4, uint64_t ui5,
                    uint64_t ui6, uint8_t uc7, uint8_t uc8)
 {
     NavMeshSearchFitSphere search;
@@ -4525,19 +4525,19 @@ struct Box {
 bool BSPathingLocation_ResolveNavMeshInfo(Obj* a1);
 bool ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(void* a1, Box* a2, Box* a3, void* a4);
 
-bool ForEachConnectedNavmeshWithinRadius_BSTObjectArena(Obj* a1, float a2, void* a3)
+bool ForEachConnectedNavmeshWithinRadius_BSTObjectArena(Obj* aLocation, float afRadius, void* arFunctor)
 {
     Box lo;
     Box hi;
-    lo.x = a1->x - a2;
+    lo.x = aLocation->x - afRadius;
     lo.z = real_ff7fffff;
-    lo.y = a1->y - a2;
+    lo.y = aLocation->y - afRadius;
     hi.z = real_7f7fffff;
-    hi.x = a1->x + a2;
-    hi.y = a1->y + a2;
+    hi.x = aLocation->x + afRadius;
+    hi.y = aLocation->y + afRadius;
 
-    if (BSPathingLocation_ResolveNavMeshInfo(a1)) {
-        if (ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(a1->ptr, &lo, &hi, a3)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(aLocation)) {
+        if (ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(aLocation->ptr, &lo, &hi, arFunctor)) {
             return true;
         }
     }
@@ -5412,10 +5412,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_Pathfind(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_Pathfind(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_Pathfind(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_Pathfind(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_PathingCellInfo(table);
     }
 }
@@ -6158,12 +6158,12 @@ void BSPathfindingTemporary_PathingRequestClosePoint_dtor(Object* apThis)
 	apThis->pVtable = BSPathfindingTemporary_PathingRequestClosePoint_vftable;
 	_InterlockedDecrement(&apThis->u8);
 	BSPathingLocation_dtor(&apThis->k148);
-	Type1_140* v0 = apThis->p140;
-	if (v0)
+	Type1_140* p1402 = apThis->p140;
+	if (p1402)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p1402->u8))
 	{
-	v0->V0(1);
+	p1402->V0(1);
 	}
 	}
 	PathingRequest_dtor(apThis);
@@ -7294,9 +7294,9 @@ struct Elem2_8
 
 unsigned int BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{
@@ -8164,16 +8164,16 @@ struct FunctorF {
 
 extern bool BSTArrayBase_InitialReserve(Base*, FunctorF*, uint32_t, uint32_t);
 
-void Cls::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t a2, uint32_t a3)
+void Cls::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t self, uint32_t aiReserveSize)
 {
     FunctorF functor;
     functor.owner = this;
     f18.size = 0;
     functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t m = a2 > a3 ? a2 : a3;
+    uint32_t m = self > aiReserveSize ? self : aiReserveSize;
     bool ok = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (ok && a3 != 0) {
-        f18.size = a3;
+    if (ok && aiReserveSize != 0) {
+        f18.size = aiReserveSize;
     }
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup
@@ -8307,18 +8307,18 @@ uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-uint64_t BSTArray_float_BSScrapArrayAllocator_InsertUninitialized(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_float_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((arg1 + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(arg2), 4);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 4);
     return callResult1;
 }
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InsertUninitialized
@@ -8329,18 +8329,18 @@ uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-uint64_t BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((arg1 + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(arg2), 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
     return callResult1;
 }
 }   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized
@@ -8351,18 +8351,18 @@ uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-uint64_t BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((arg1 + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(arg2), 0x68);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 0x68);
     return callResult1;
 }
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized

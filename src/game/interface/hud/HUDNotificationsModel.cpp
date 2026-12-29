@@ -637,27 +637,27 @@ extern uint64_t HUDCRC32_HDT_QUEST_ADDED;
 extern uint64_t HUDCRC32_HDT_QUEST_COMPLETED;
 extern uint64_t HUDCRC32_HDT_QUEST_FAILED;
 
-uint64_t HUDNotificationsModel_UpdateQuestVignette(uint64_t arg1)
+uint64_t HUDNotificationsModel_UpdateQuestVignette(uint64_t self)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     BSFixedString_ctor_2(reinterpret_cast<uintptr_t>(&outputValue1), (value1 + 0x30));
     const uint64_t value3 = outputValue1;
     const uint64_t value4 = HUDCRC32_HDT_QUEST_ADDED;
     if (!(value3 != value4)) {
-        const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestAdded(arg1);
+        const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestAdded(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
     }
     const uint64_t value5 = HUDCRC32_HDT_QUEST_COMPLETED;
     if (!(value3 != value5)) {
-        const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestCompleted(arg1);
+        const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestCompleted(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
     }
     const uint64_t value6 = HUDCRC32_HDT_QUEST_FAILED;
     if (!(value3 != value6)) {
-        const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestFailed(arg1);
+        const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestFailed(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
     }
@@ -6975,13 +6975,13 @@ namespace ns_BSTOptional_HUDNotificationDisplayData_dtor {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTOptional_HUDNotificationDisplayData_dtor(char* arg0)
+void BSTOptional_HUDNotificationDisplayData_dtor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_dtor
@@ -7009,13 +7009,13 @@ namespace ns_BSTValueEvent_HUDNotificationDisplayData_dtor {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTValueEvent_HUDNotificationDisplayData_dtor(char* arg0)
+void BSTValueEvent_HUDNotificationDisplayData_dtor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_BSTValueEvent_HUDNotificationDisplayData_dtor
@@ -7640,13 +7640,13 @@ namespace ns_HUDNotificationDisplayEvent_dtor {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HUDNotificationDisplayEvent_dtor(char* arg0)
+void HUDNotificationDisplayEvent_dtor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_HUDNotificationDisplayEvent_dtor
@@ -7656,16 +7656,16 @@ namespace ns_HUDNotificationEvent_dtor {
 uint64_t BSFixedStringCS_dtor(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
 
-uint64_t HUDNotificationEvent_dtor(uint64_t arg1)
+uint64_t HUDNotificationEvent_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x38);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x38);
     if (value1 == 0) {
-        const uint64_t callResult1 = BSFixedStringCS_dtor((arg1 + 8));
-        return BSFixedString_dtor(arg1);
+        const uint64_t callResult1 = BSFixedStringCS_dtor((self + 8));
+        return BSFixedString_dtor(self);
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x38) = 0;
-    const uint64_t callResult1 = BSFixedStringCS_dtor((arg1 + 8));
-    return BSFixedString_dtor(arg1);
+    *reinterpret_cast<uint8_t*>(self + 0x38) = 0;
+    const uint64_t callResult1 = BSFixedStringCS_dtor((self + 8));
+    return BSFixedString_dtor(self);
 }
 }   // namespace ns_HUDNotificationEvent_dtor
 
@@ -10335,13 +10335,13 @@ namespace ns_BSTOptional_HUDNotificationDisplayData_ClearValue {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTOptional_HUDNotificationDisplayData_ClearValue(char* arg0)
+void BSTOptional_HUDNotificationDisplayData_ClearValue(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_ClearValue

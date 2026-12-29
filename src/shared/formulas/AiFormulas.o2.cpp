@@ -921,13 +921,12 @@ unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
     unsigned int remaining = 3;
     IntelligenceThreshold** entry = &pActorIntelligenceArray_3;
 loop:
-    if (level != 0) goto done;
+    if (level != 0) return level;
     IntelligenceThreshold* p = *entry;
     if (auiIntelligenceValue >= p->threshold) level = remaining;
     --entry;
     --remaining;
     if (remaining != 0) goto loop;
-done:
     return level;
 }
 }   // namespace ns_AiFormulas_GetIntelligenceLevel
@@ -1430,17 +1429,17 @@ public:
     Owner* BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t a2, uint32_t a3);
 };
 
-Owner* Owner::BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t a2, uint32_t a3)
+Owner* Owner::BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t self, uint32_t aiReserveSize)
 {
     f00 = 0;
     f08 = 0;
     f10 = 0;
     BSTArrayBase_ctor(&base);
-    uint32_t cap = a2 > a3 ? a2 : a3;
+    uint32_t cap = self > aiReserveSize ? self : aiReserveSize;
     base.size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     bool ok = BSTArrayBase_InitialReserve(&base, functor, cap, 0x18);
-    if (ok && a3 != 0) { base.size = a3; }
+    if (ok && aiReserveSize != 0) { base.size = aiReserveSize; }
     return this;
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_ctor
@@ -1570,16 +1569,16 @@ struct FunctorF {
 
 extern bool BSTArrayBase_InitialReserve(Base*, FunctorF*, uint32_t, uint32_t);
 
-void Cls::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup(uint32_t a2, uint32_t a3)
+void Cls::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup(uint32_t self, uint32_t aiReserveSize)
 {
     FunctorF functor;
     functor.owner = this;
     f18.size = 0;
     functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t m = a2 > a3 ? a2 : a3;
+    uint32_t m = self > aiReserveSize ? self : aiReserveSize;
     bool ok = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (ok && a3 != 0) {
-        f18.size = a3;
+    if (ok && aiReserveSize != 0) {
+        f18.size = aiReserveSize;
     }
 }
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup

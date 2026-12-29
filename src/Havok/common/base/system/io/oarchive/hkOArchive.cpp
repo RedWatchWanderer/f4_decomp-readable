@@ -12,6 +12,7 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/ThreadData.h"
 #include "havok_base.h"
+#include "fields/hkOArchive.h"
 
 // @f4 0x1417c5600
 namespace ns_hkOArchive_ctor_hkStreamWriter {
@@ -124,10 +125,10 @@ void hkOArchive::write8u(uint8_t u) {
 namespace ns_hkOArchive_write8u {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-void hkOArchive_write8u(int64_t argument1,uint8_t argument2)
+void hkOArchive_write8u(int64_t self,uint8_t u)
 {
 
-  ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x10) + 0x28)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), (uint64_t)(&argument2), (uint64_t)(1));
+  ((Callback3V)(*(uint64_t *)(**(int64_t * *)&((fields::hkOArchive *)self)->m_writer_m_pntr + 0x28)))((uint64_t)(*(int64_t * *)&((fields::hkOArchive *)self)->m_writer_m_pntr), (uint64_t)(&u), (uint64_t)(1));
   return;
 }
 }   // namespace ns_hkOArchive_write8u

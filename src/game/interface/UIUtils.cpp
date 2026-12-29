@@ -1110,16 +1110,16 @@ namespace ns_UIUtils_GetAllButtonsForUserEvent {
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ControlMap;
 uint64_t ControlMap_GetButtonNameFromUserEvent(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 
-void UIUtils_GetAllButtonsForUserEvent(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+void UIUtils_GetAllButtonsForUserEvent(uint64_t arEventName,uint64_t arOutPCKey,uint64_t arOutGamepadButton)
 
 {
-  char value1;
+  char buttonNameFromUserEvent;
 
-  value1 = (char)(ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(argument1),(uint64_t)(0),(uint32_t)(0xffffffff),(uint64_t)(argument2)));
-  if (value1 == '\0') {
-    ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(argument1),(uint64_t)(1),(uint32_t)(0xffffffff),(uint64_t)(argument2));
+  buttonNameFromUserEvent = (char)(ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(0),(uint32_t)(0xffffffff),(uint64_t)(arOutPCKey)));
+  if (buttonNameFromUserEvent == '\0') {
+    ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(1),(uint32_t)(0xffffffff),(uint64_t)(arOutPCKey));
   }
-  ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(argument1),(uint64_t)(2),(uint32_t)(0xffffffff),(uint64_t)(argument3));
+  ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(2),(uint32_t)(0xffffffff),(uint64_t)(arOutGamepadButton));
   return;
 }
 }   // namespace ns_UIUtils_GetAllButtonsForUserEvent
@@ -1493,7 +1493,7 @@ bool UIUtils_ShouldShowModSlot(const void* apKeyword, const void* apItem, const 
         } while (pMod != pModEnd);
         result = bretVal;
         if (result)
-            goto done;
+            return result;
     }
 
     captures.firstRef = (void*)&apStack;
@@ -1513,7 +1513,6 @@ bool UIUtils_ShouldShowModSlot(const void* apKeyword, const void* apItem, const 
         return bretVal;
     }
 
-done:
     return result;
 }
 }   // namespace ns_UIUtils_ShouldShowModSlot
@@ -1523,15 +1522,15 @@ namespace ns_UIUtils_lambda_a7279062_operator_call {
 uint8_t UIUtils_ShouldShowModSlot(char*, char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t UIUtils_lambda_a7279062_operator_call(char* arg0, char* arg1)
+uint32_t UIUtils_lambda_a7279062_operator_call(char* self, char* aKeyword)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
     char* value3 = *reinterpret_cast<char**>((value2 + 0x8));
-    uint8_t result4 = UIUtils_ShouldShowModSlot(arg1, value2, value3, value1);
-    char* value5 = *reinterpret_cast<char**>(arg0);
+    uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, value1);
+    char* value5 = *reinterpret_cast<char**>(self);
     *reinterpret_cast<uint8_t*>(value5) = result4;
-    char* value6 = *reinterpret_cast<char**>(arg0);
+    char* value6 = *reinterpret_cast<char**>(self);
     uint8_t value7 = *reinterpret_cast<uint8_t*>(value6);
     bool value8 = value7 == 0;
     return value8;
@@ -1608,37 +1607,37 @@ uint64_t HasNullMods(uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-bool UIUtils_lambda_d5ef2ffd_operator_call(uint64_t arg1, uint64_t arg2)
+bool UIUtils_lambda_d5ef2ffd_operator_call(uint64_t self, uint64_t arItem)
 {
     bool result;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arItem);
     const uint8_t value191 = *reinterpret_cast<const uint8_t*>(value101 + 0x1a);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint8_t*>(value231) = static_cast<uint8_t>(value191 == 0x2b);
-    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value331);
     if (!(value361 == 0)) {
-        const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arItem);
         const uint64_t callResult491 = TESForm_GetFormComponent_2(value411, 0x41505041, value191 == 0x2b);
         if (!(callResult491 == 0)) {
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(callResult491 + 0x10);
             if (!(value591 == 0)) {
-                const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+                const uint64_t value651 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint64_t value691 = pPlayer_2;
                 const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value651);
-                const uint64_t callResult851 = HasNullMods(value791, value691, arg2, callResult491);
-                const uint64_t value901 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t callResult851 = HasNullMods(value791, value691, arItem, callResult491);
+                const uint64_t value901 = *reinterpret_cast<const uint64_t*>(self);
                 *reinterpret_cast<uint8_t*>(value901) = static_cast<uint8_t>(callResult851);
             } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(self);
                 *reinterpret_cast<uint8_t*>(value971) = 0;
             }
         } else {
-            const uint64_t value971 = *reinterpret_cast<const uint64_t*>(arg1);
+            const uint64_t value971 = *reinterpret_cast<const uint64_t*>(self);
             *reinterpret_cast<uint8_t*>(value971) = 0;
         }
     }
-    const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value1131 = *reinterpret_cast<const uint8_t*>(value1031);
     result = value1131 == static_cast<uint8_t>(0);
     return result;
@@ -2039,14 +2038,14 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apAr
                 if ((void*)result == (void*)apArg1->m8->m0)
                 {
                     Object6* sub = (Object6*)&apArg2->m58;
-                    unsigned char value8 = 1;
+                    unsigned char trueForAllButFunction = 1;
                     if (sub->m0 != 0)
                     {
                         nsUIUtils_pModdedObject = apArg1->m10->m0->m0;
                         void* result2 = BGSInventoryItem_GetInstanceData(apArg1->m10->m0, 0);
                         nsUIUtils_pModdedInstanceData = result2;
                         ConditionCheckParams_ctor_TESForm(tmp, pPlayer_2, pPlayer_2, 0);
-                        value8 = TESCondition_IsTrueForAllButFunction(sub, tmp, 0x11c0);
+                        trueForAllButFunction = TESCondition_IsTrueForAllButFunction(sub, tmp, 0x11c0);
                         nsUIUtils_pModdedObject = 0;
                         nsUIUtils_pModdedInstanceData = 0;
                     }
@@ -2054,7 +2053,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apAr
                     unsigned char result5 = BGSMod_Attachment_Mod_CanBeUsedOnForm(value, apArg1->m10->m0->m0, hoist0);
                     Object10* result6 = (Object10*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
                     unsigned char result7 = BGSTypedKeywordValueArray_4_HasKeyword(&value->mb0, result6->mb18);
-                    if ((value8 != 0 && result5 != 0) && result7 == 0)
+                    if ((trueForAllButFunction != 0 && result5 != 0) && result7 == 0)
                     {
                         apArg1->m18->m0 = 1;
                     }
@@ -2923,13 +2922,13 @@ namespace ns_MagicTarget_ForEachActiveEffect_UpdateHPGainFunctor {
 void BSTArray_ForEach_UpdateHPGainFunctor(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicTarget_ForEachActiveEffect_UpdateHPGainFunctor(char* arg0, char* arg1)
+void MagicTarget_ForEachActiveEffect_UpdateHPGainFunctor(char* self, char* arFunc)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[7](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
     if (result2 != 0) {
         *reinterpret_cast<uint8_t*>((result2 + 0x18)) += 1;
-        BSTArray_ForEach_UpdateHPGainFunctor(result2, arg1);
+        BSTArray_ForEach_UpdateHPGainFunctor(result2, arFunc);
         *reinterpret_cast<uint8_t*>((result2 + 0x18)) -= 1;
     }
 }
@@ -3511,12 +3510,12 @@ namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor {
 void BSFixedStringCS_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor(char* p0, void* p1, char* p2)
+char* BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor(char* self, void* aKey, char* aValue)
 {
-    BSFixedStringCS_ctor_2(p0);
-    uint8_t v2 = *reinterpret_cast<uint8_t*>(p2);
-    *reinterpret_cast<uint8_t*>((p0 + 0x8)) = v2;
-    return p0;
+    BSFixedStringCS_ctor_2(self);
+    uint8_t v2 = *reinterpret_cast<uint8_t*>(aValue);
+    *reinterpret_cast<uint8_t*>((self + 0x8)) = v2;
+    return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor
 
@@ -3817,29 +3816,29 @@ int32_t UpdateHPGainFunctor_operator_call(uint8_t* self, uint8_t* a1)
     uint64_t v0;
     uint64_t v1;
     uint64_t t0;
-    bool r1;
+    bool tESObjectREFR;
     uint64_t t2;
     uint64_t t3;
-    bool r4;
+    bool checkConditions;
     uint64_t t5;
     uint64_t t6;
     float t7;
-    float r8;
+    float effectHPGain;
         v0 = (*(uint64_t*)(a1) != (uint64_t)0) ? ((const Acc50_uint64_t*)(*(uint64_t*)(a1)))->Get() : (uint64_t)0;
     if ((v0 != (uint64_t)0)) {
         if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0)) {
             t0 = pPlayer_2;
-            r1 = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
-            if (((uint8_t)r1 != (uint8_t)0x0)) {
+            tESObjectREFR = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
+            if (((uint8_t)tESObjectREFR != (uint8_t)0x0)) {
                 t2 = pPlayer_2;
                 t3 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10);
-                r4 = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);
-                if (((uint8_t)r4 != (uint8_t)0x0)) {
+                checkConditions = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);
+                if (((uint8_t)checkConditions != (uint8_t)0x0)) {
                     t5 = *(uint64_t*)(a1);
                     t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x48);
                     t7 = *(float*)((uint8_t*)(uint8_t*)t5 + 0x78);
-                    r8 = UIUtils_GetEffectHPGain((uint8_t*)t6, (uint8_t*)v0, t7);
-                    *(float*)(self) = (r8 + *(float*)(self));
+                    effectHPGain = UIUtils_GetEffectHPGain((uint8_t*)t6, (uint8_t*)v0, t7);
+                    *(float*)(self) = (effectHPGain + *(float*)(self));
                 }
             }
         }
@@ -4112,11 +4111,11 @@ namespace ns_Scaleform_UTF8Util_DecodeNextChar {
 uint32_t Scaleform_UTF8Util_DecodeNextChar_Advance0();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Scaleform_UTF8Util_DecodeNextChar(char* arg0)
+void Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
 {
     uint32_t result1 = Scaleform_UTF8Util_DecodeNextChar_Advance0();
     if (result1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg0) -= 1;
+        *reinterpret_cast<uint64_t*>(putf8Buffer) -= 1;
     }
 }
 }   // namespace ns_Scaleform_UTF8Util_DecodeNextChar

@@ -10,6 +10,7 @@
 #include "shared/hkSignal.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkProcessFactory.h"
 
 // @f4 0x1419d1020
 namespace ns_hkProcessFactory_getProcessName {
@@ -122,22 +123,22 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern uint64_t hkProcessFactory_getProcessId(uint64_t, uint64_t);
 extern uint64_t hkProcessFactory_createProcess_int(uint64_t, uint32_t, uint64_t);
 
-uint64_t hkProcessFactory_createProcess_char(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t hkProcessFactory_createProcess_char(int64_t self,uint64_t processName,uint64_t contexts)
 {
-  uint64_t value1;
-  int value2;
+  uint64_t criticalSection;
+  int processId;
   uint64_t value3;
 
-  value1 = *(uint64_t *)(argument1 + 0x28);
-  EnterCriticalSection((void *)(value1));
-  value2 = (int)hkProcessFactory_getProcessId((uint64_t)(argument1), (uint64_t)(argument2));
-  if (value2 < 0) {
+  criticalSection = *(uint64_t *)&((fields::hkProcessFactory *)self)->m_criticalSection;
+  EnterCriticalSection((void *)(criticalSection));
+  processId = (int)hkProcessFactory_getProcessId((uint64_t)(self), (uint64_t)(processName));
+  if (processId < 0) {
     value3 = 0;
   }
   else {
-    value3 = hkProcessFactory_createProcess_int((uint64_t)(argument1), (uint32_t)(value2), (uint64_t)(argument3));
+    value3 = hkProcessFactory_createProcess_int((uint64_t)(self), (uint32_t)(processId), (uint64_t)(contexts));
   }
-  LeaveCriticalSection((void *)(value1));
+  LeaveCriticalSection((void *)(criticalSection));
   return value3;
 }
 }   // namespace ns_hkProcessFactory_createProcess_char
@@ -148,15 +149,15 @@ typedef uint64_t (*Callback1R)(uint64_t);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-uint64_t hkProcessFactory_createProcess_int(int64_t argument1,int argument2,uint64_t argument3)
+uint64_t hkProcessFactory_createProcess_int(int64_t self,int tag,uint64_t contexts)
 {
-  uint64_t value1;
+  uint64_t criticalSection;
   uint64_t value2;
 
-  value1 = *(uint64_t *)(argument1 + 0x28);
-  EnterCriticalSection((void *)(value1));
-  value2 = ((Callback1R)(*(uint64_t *)(*(int64_t *)(argument1 + 0x18) + 8 + (int64_t)argument2 * 0x18)))((uint64_t)(argument3));
-  LeaveCriticalSection((void *)(value1));
+  criticalSection = *(uint64_t *)&((fields::hkProcessFactory *)self)->m_criticalSection;
+  EnterCriticalSection((void *)(criticalSection));
+  value2 = ((Callback1R)(*(uint64_t *)(*(int64_t *)&((fields::hkProcessFactory *)self)->m_name2creationFunction_m_data + 8 + (int64_t)tag * 0x18)))((uint64_t)(contexts));
+  LeaveCriticalSection((void *)(criticalSection));
   return value2;
 }
 }   // namespace ns_hkProcessFactory_createProcess_int

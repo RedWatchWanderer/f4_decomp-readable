@@ -138,44 +138,44 @@ namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter {
 uint64_t Scaleform_Render_Text_Highlighter_GetPosIterator(uint64_t, uint8_t*, uint64_t, uint64_t);
 void Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(uint8_t*);
 
-uint64_t Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter(uint8_t* a0, uint64_t a1, uint32_t a2, uint64_t a3, uint64_t a4, uint64_t a5)
+uint64_t Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter(uint8_t* self, uint64_t pglyphs, uint32_t glyphsCount, uint64_t pfmtData, uint64_t highlighter, uint64_t lineStartPos)
 {
     uint64_t l68[12];
-    uint64_t r0;
-    *(uint64_t*)(a0 + 0x30) = 0xffffffffffffffffull;
-    *(uint64_t*)(a0 + 0x40) = 0xffffffffffffffffull;
-    *(uint64_t*)(a0 + 0x38) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x48) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x50) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x58) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x60) = (uint64_t)0;
-    ((uint8_t*)(a0 + 0x68))[0] = (uint8_t)0x0;
-    *(uint64_t*)(a0 + 0x28) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x70) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x78) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x80) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x88) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x90) = (uint64_t)0;
-    r0 = Scaleform_Render_Text_Highlighter_GetPosIterator(a4, ((uint8_t*)l68), a5, 0xffffffffffffffffull);
-    *(uint64_t*)(a0 + 0x18) = *(uint64_t*)((uint8_t*)(uint8_t*)r0);
-    *(uint64_t*)(a0 + 0x20) = *(uint64_t*)((uint8_t*)(uint8_t*)r0 + 0x8);
-    *(uint64_t*)(a0 + 0x28) = *(uint64_t*)((uint8_t*)(uint8_t*)r0 + 0x10);
-    *(uint64_t*)(a0 + 0x30) = *(uint64_t*)((uint8_t*)(uint8_t*)r0 + 0x18);
-    *(uint64_t*)(a0 + 0x38) = *(uint64_t*)((uint8_t*)(uint8_t*)r0 + 0x20);
-    *(uint64_t*)(a0 + 0x40) = *(uint64_t*)((uint8_t*)(uint8_t*)r0 + 0x28);
-    *(uint64_t*)(a0 + 0x48) = *(uint64_t*)((uint8_t*)(uint8_t*)r0 + 0x30);
-    *(uint64_t*)(a0 + 0x50) = *(uint64_t*)((uint8_t*)(uint8_t*)r0 + 0x38);
-    *(uint32_t*)(a0 + 0x58) = *(uint32_t*)((uint8_t*)(uint8_t*)r0 + 0x40);
-    *(uint32_t*)(a0 + 0x5c) = *(uint32_t*)((uint8_t*)(uint8_t*)r0 + 0x44);
-    *(uint32_t*)(a0 + 0x60) = *(uint32_t*)((uint8_t*)(uint8_t*)r0 + 0x48);
-    *(uint32_t*)(a0 + 0x64) = *(uint32_t*)((uint8_t*)(uint8_t*)r0 + 0x4c);
-    ((uint8_t*)(a0 + 0x68))[0] = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)r0 + 0x50);
-    *(uint64_t*)(a0 + 0x8) = (a1 + ((uint64_t)a2 * (uint64_t)8));
-    *(uint64_t*)(a0) = a1;
-    *(uint64_t*)(a0 + 0x10) = a3;
-    Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(a0);
-    return (uint64_t)a0;
+    uint64_t posIterator;
+    *(uint64_t*)(self + 0x30) = 0xffffffffffffffffull;
+    *(uint64_t*)(self + 0x40) = 0xffffffffffffffffull;
+    *(uint64_t*)(self + 0x38) = (uint64_t)0;
+    *(uint64_t*)(self + 0x48) = (uint64_t)0;
+    *(uint64_t*)(self + 0x50) = (uint64_t)0;
+    *(uint64_t*)(self + 0x58) = (uint64_t)0;
+    *(uint64_t*)(self + 0x60) = (uint64_t)0;
+    ((uint8_t*)(self + 0x68))[0] = (uint8_t)0x0;
+    *(uint64_t*)(self + 0x28) = (uint64_t)0;
+    *(uint64_t*)(self + 0x20) = (uint64_t)0;
+    *(uint64_t*)(self + 0x70) = (uint64_t)0;
+    *(uint64_t*)(self + 0x78) = (uint64_t)0;
+    *(uint64_t*)(self + 0x80) = (uint64_t)0;
+    *(uint64_t*)(self + 0x88) = (uint64_t)0;
+    *(uint64_t*)(self + 0x90) = (uint64_t)0;
+    posIterator = Scaleform_Render_Text_Highlighter_GetPosIterator(highlighter, ((uint8_t*)l68), lineStartPos, 0xffffffffffffffffull);
+    *(uint64_t*)(self + 0x18) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator);
+    *(uint64_t*)(self + 0x20) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x8);
+    *(uint64_t*)(self + 0x28) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x10);
+    *(uint64_t*)(self + 0x30) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x18);
+    *(uint64_t*)(self + 0x38) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x20);
+    *(uint64_t*)(self + 0x40) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x28);
+    *(uint64_t*)(self + 0x48) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x30);
+    *(uint64_t*)(self + 0x50) = *(uint64_t*)((uint8_t*)(uint8_t*)posIterator + 0x38);
+    *(uint32_t*)(self + 0x58) = *(uint32_t*)((uint8_t*)(uint8_t*)posIterator + 0x40);
+    *(uint32_t*)(self + 0x5c) = *(uint32_t*)((uint8_t*)(uint8_t*)posIterator + 0x44);
+    *(uint32_t*)(self + 0x60) = *(uint32_t*)((uint8_t*)(uint8_t*)posIterator + 0x48);
+    *(uint32_t*)(self + 0x64) = *(uint32_t*)((uint8_t*)(uint8_t*)posIterator + 0x4c);
+    ((uint8_t*)(self + 0x68))[0] = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)posIterator + 0x50);
+    *(uint64_t*)(self + 0x8) = (pglyphs + ((uint64_t)glyphsCount * (uint64_t)8));
+    *(uint64_t*)(self) = pglyphs;
+    *(uint64_t*)(self + 0x10) = pfmtData;
+    Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(self);
+    return (uint64_t)self;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Highlighter
 
@@ -3013,14 +3013,14 @@ namespace ns_Scaleform_Render_Text_LineBuffer_ReleasePartOfLine {
 uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
-void Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_Render_Text_LineBuffer_ReleasePartOfLine(uint64_t pglyphs, uint64_t n, uint64_t pnextFormatData)
 {
-    if (static_cast<uint32_t>(arg2) == 0) {
+    if (static_cast<uint32_t>(n) == 0) {
         return;
     } else {
-        uint64_t loopValue1 = arg3;
-        uint64_t loopValue2 = arg1 + 0x6;
-        uint64_t loopValue3 = static_cast<uint64_t>(static_cast<uint32_t>(arg2));
+        uint64_t loopValue1 = pnextFormatData;
+        uint64_t loopValue2 = pglyphs + 0x6;
+        uint64_t loopValue3 = static_cast<uint64_t>(static_cast<uint32_t>(n));
         for (;;) {
             const uint16_t value321 = *reinterpret_cast<const uint16_t*>(loopValue2);
             if (!((static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value321)))) >> 14))) & 1) == 0)) {
@@ -3156,7 +3156,7 @@ struct vc0 {
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
 extern "C" void* memmove(void*, const void*, __int64);
 
-void Scaleform_ArrayBase_RemoveMultipleAt_Text(__int64 a0, __int64 a1, __int64 a2)
+void Scaleform_ArrayBase_RemoveMultipleAt_Text(__int64 self, __int64 index, __int64 num)
 {
     __int64 v1004;
     __int64 v1005;
@@ -3177,16 +3177,16 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(__int64 a0, __int64 a1, __int64 a
     __int64 t3;
     __int64 t10;
     __int64 t11;
-    v1004 = (__int64)((__int64)(a2));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
-    v1006 = (__int64)((__int64)(a1));
-    v1007 = (__int64)((__int64)(a0));
+    v1004 = (__int64)((__int64)(num));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
+    v1006 = (__int64)((__int64)(index));
+    v1007 = (__int64)((__int64)(self));
     if (v1005 == v1004) {
         v1008 = (unsigned int)((unsigned int)0);
         if (v1005 != (__int64)0) {
-            t3 = (__int64)((__int64)*(__int64*)((char*)((__int64)(a0)) + 16) & (__int64)(-2));
+            t3 = (__int64)((__int64)*(__int64*)((char*)((__int64)(self)) + 16) & (__int64)(-2));
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
-                v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+                v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
@@ -3202,9 +3202,9 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(__int64 a0, __int64 a1, __int64 a
         } while (v1004 != (__int64)0);
         return;
     }
-    v1026 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-    v1027 = (__int64)(v1005 - (__int64)(a1));
-    v1028 = (__int64)((__int64)(a1) + v1004);
+    v1026 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1027 = (__int64)(v1005 - (__int64)(index));
+    v1028 = (__int64)((__int64)(index) + v1004);
     t10 = (__int64)(v1028 << (int)3);
     v1029 = (__int64)(v1026 + t10);
     v1030 = (__int64)(v1027 - v1004);

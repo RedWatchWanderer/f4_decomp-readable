@@ -590,7 +590,7 @@ namespace ns_BGSMod_Container_Compare {
 uint64_t BGSMod_Container_GetData(uint64_t, uint64_t);
 uint64_t BGSMod_Container_Data_Compare(uint64_t, uint64_t);
 
-uint64_t BGSMod_Container_Compare(uint64_t arg1, uint64_t arg2)
+uint64_t BGSMod_Container_Compare(uint64_t self, uint64_t arComp)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -610,8 +610,8 @@ uint64_t BGSMod_Container_Compare(uint64_t arg1, uint64_t arg2)
     localState1.value1 = static_cast<uint64_t>(0);
     localState1.value2 = static_cast<uint64_t>(0);
     localState1.value3 = static_cast<uint64_t>(0);
-    const uint64_t callResult1 = BGSMod_Container_GetData(arg2, reinterpret_cast<uintptr_t>(&localState1));
-    const uint64_t callResult2 = BGSMod_Container_GetData(arg1, reinterpret_cast<uintptr_t>(&localState2));
+    const uint64_t callResult1 = BGSMod_Container_GetData(arComp, reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult2 = BGSMod_Container_GetData(self, reinterpret_cast<uintptr_t>(&localState2));
     const uint64_t callResult3 = BGSMod_Container_Data_Compare(callResult2, callResult1);
     return callResult3;
 }
@@ -1148,15 +1148,15 @@ namespace ns_BGSMod_Container_lambda_cb3a2497_operator_call {
 uint32_t BGSMod_Attachment_Mod_Data_GetSaveSize(uint8_t*);
 uint8_t* BGSMod_Container_GetData(uint8_t*, uint8_t*);
 
-uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t a0, uint8_t* a1)
+uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t self, uint8_t* arMod)
 {
     uint64_t l28[4];
     uint64_t v0;
     uint32_t v1;
     uint64_t t0;
     uint64_t t1;
-    uint32_t r2;
-    t0 = *(uint64_t*)(a1);
+    uint32_t saveSize;
+    t0 = *(uint64_t*)(arMod);
     *(uint64_t*)((uint8_t*)l28) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)0;
@@ -1169,13 +1169,13 @@ uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t a0, uint8_t* a1
         *(uint8_t*)((uint8_t*)l28 + 0x19) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3b);
         *(uint8_t*)((uint8_t*)l28 + 0x1a) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)0x88) + 0x3c);
         BGSMod_Container_GetData((uint8_t*)(t0 + (uint64_t)0x88), ((uint8_t*)l28));
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-        r2 = BGSMod_Attachment_Mod_Data_GetSaveSize(((uint8_t*)l28));
-        *(uint32_t*)((uint8_t*)(uint8_t*)t1) = (*(uint32_t*)((uint8_t*)(uint8_t*)t1) + r2);
+        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+        saveSize = BGSMod_Attachment_Mod_Data_GetSaveSize(((uint8_t*)l28));
+        *(uint32_t*)((uint8_t*)(uint8_t*)t1) = (*(uint32_t*)((uint8_t*)(uint8_t*)t1) + saveSize);
         v0 = t1;
-        v1 = r2;
+        v1 = saveSize;
     } else {
-        v0 = a0;
+        v0 = self;
         v1 = 0;
     }
     return 1;
@@ -3916,20 +3916,20 @@ Data& LocalContainer::BGSMod_Container_GetData(Data& arDest) const
 namespace ns_BGSMod_Attachment_Mod_GetData {
 uint64_t BGSMod_Container_GetData(uint64_t);
 
-uint64_t BGSMod_Attachment_Mod_GetData(uint64_t arg1, uint64_t arg2)
+uint64_t BGSMod_Attachment_Mod_GetData(uint64_t self, uint64_t arDest)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0xc6);
-    *reinterpret_cast<uint8_t*>(arg2 + 0x1b) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 1);
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>((arg1 + 0x88) + 0x3e);
-    *reinterpret_cast<uint8_t*>(arg2 + 0x1c) = ((static_cast<uint8_t>(static_cast<uint32_t>(value3)) >> 1) & 1);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>((arg1 + 0x88) + 0x3a);
-    *reinterpret_cast<uint8_t*>(arg2 + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>((arg1 + 0x88) + 0x3b);
-    *reinterpret_cast<uint8_t*>(arg2 + 0x19) = static_cast<uint8_t>(static_cast<uint32_t>(value7));
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>((arg1 + 0x88) + 0x3c);
-    *reinterpret_cast<uint8_t*>(arg2 + 0x1a) = static_cast<uint8_t>(static_cast<uint32_t>(value9));
-    BGSMod_Container_GetData((arg1 + 0x88));
-    return arg2;
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xc6);
+    *reinterpret_cast<uint8_t*>(arDest + 0x1b) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 1);
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>((self + 0x88) + 0x3e);
+    *reinterpret_cast<uint8_t*>(arDest + 0x1c) = ((static_cast<uint8_t>(static_cast<uint32_t>(value3)) >> 1) & 1);
+    const uint8_t value5 = *reinterpret_cast<const uint8_t*>((self + 0x88) + 0x3a);
+    *reinterpret_cast<uint8_t*>(arDest + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
+    const uint8_t value7 = *reinterpret_cast<const uint8_t*>((self + 0x88) + 0x3b);
+    *reinterpret_cast<uint8_t*>(arDest + 0x19) = static_cast<uint8_t>(static_cast<uint32_t>(value7));
+    const uint8_t value9 = *reinterpret_cast<const uint8_t*>((self + 0x88) + 0x3c);
+    *reinterpret_cast<uint8_t*>(arDest + 0x1a) = static_cast<uint8_t>(static_cast<uint32_t>(value9));
+    BGSMod_Container_GetData((self + 0x88));
+    return arDest;
 }
 }   // namespace ns_BGSMod_Attachment_Mod_GetData
 

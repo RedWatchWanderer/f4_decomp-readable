@@ -28,6 +28,7 @@
 #include "shared/SortList.h"
 #include "shared/Sorter.h"
 #include "shared/TableEntry.h"
+#include "fields/AnimationSpeedInformation.h"
 
 // @f4 0x1416eb4d0
 namespace ns_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
@@ -479,9 +480,9 @@ extern char BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointer
 void* AnimationSpeedInformation_ctor(void* rcx)
 {
     *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
-    *(uint32_t*)((uint8_t*)rcx + 0x14) = 0;
-    *(void**)((uint8_t*)rcx + 0x18) = (void*)&BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount;
-    *(uint64_t*)((uint8_t*)rcx + 0x28) = 0;
+    ((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_uiLastFree = 0;
+    *(void* *)&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTerminator = (void*)&BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount;
+    *(uint64_t *)&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTable = 0;
     return rcx;
 }
 }   // namespace ns_AnimationSpeedInformation_ctor
@@ -1744,7 +1745,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(Cls* self, void* a2, void** src)
+extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(Cls* self, void* aKey, void** src)
 {
     BSFixedString_ctor_2(self);
     self->ref = *src;
@@ -1775,16 +1776,16 @@ struct Target {
     void* unk10;
 };
 
-extern "C" Target* BSTScatterTableEntry_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(Target* self, void* param_rdx, const void* param_r8, RefCounted** param_r9)
+extern "C" Target* BSTScatterTableEntry_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(Target* self, void* apNext, const void* aKey, RefCounted** aValue)
 {
-    BSFixedString_ctor_2(&self->str, param_r8);
-    RefCounted* obj = *param_r9;
+    BSFixedString_ctor_2(&self->str, aKey);
+    RefCounted* obj = *aValue;
     self->ptr = obj;
-    RefCounted* obj2 = *param_r9;
+    RefCounted* obj2 = *aValue;
     if (obj2 != nullptr) {
         _InterlockedIncrement(&obj2->refCount);
     }
-    self->unk10 = param_rdx;
+    self->unk10 = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount

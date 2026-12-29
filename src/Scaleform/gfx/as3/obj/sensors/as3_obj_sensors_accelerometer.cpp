@@ -403,19 +403,19 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(Object*);
 
 void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_dtor(Object* apThis)
 {
-	Type1_40* v0 = apThis->p40;
+	Type1_40* p402 = apThis->p40;
 	apThis->p0 = Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_vftable;
-	if (!v0->u9)
+	if (!p402->u9)
 	{
-	if (!v0->p2d0)
+	if (!p402->p2d0)
 	{
 	Scaleform_GFx_AS3_MovieRoot_RemoveFromAccelerometers(0, apThis);
 	}
-	unsigned __int64 v1 = v0->p2d0->u10;
-	if (v1)
+	unsigned __int64 u102 = p402->p2d0->u10;
+	if (u102)
 	{
-	unsigned int v2 = apThis->u58;
-	Scaleform_GFx_MovieImpl_UnregisterAccelerometer(v1, apThis->u58);
+	unsigned int u582 = apThis->u58;
+	Scaleform_GFx_MovieImpl_UnregisterAccelerometer(u102, apThis->u58);
 	}
 	}
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
@@ -598,18 +598,18 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(Object*);
 
 Object* Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
 {
-	Type1_40* v0 = apThis->p40;
+	Type1_40* p402 = apThis->p40;
 	apThis->p0 = Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_vftable;
-	if (!v0->u9)
+	if (!p402->u9)
 	{
-	if (!v0->p2d0)
+	if (!p402->p2d0)
 	{
 	Scaleform_GFx_AS3_MovieRoot_RemoveFromAccelerometers(0, apThis);
 	}
-	unsigned __int64 v1 = v0->p2d0->u10;
-	if (v1)
+	unsigned __int64 u102 = p402->p2d0->u10;
+	if (u102)
 	{
-	Scaleform_GFx_MovieImpl_UnregisterAccelerometer(v1, apThis->u58);
+	Scaleform_GFx_MovieImpl_UnregisterAccelerometer(u102, apThis->u58);
 	}
 	}
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
@@ -692,18 +692,18 @@ void Scaleform_GFx_AS3_Value_Pick_Object(unsigned __int64, Result0*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeObject(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	Result0* r0 = Scaleform_GFx_AS3_Traits_Alloc(auiArg2);
+	Result0* alloc = Scaleform_GFx_AS3_Traits_Alloc(auiArg2);
 	Result0* v1;
-	if (r0)
+	if (alloc)
 	{
-	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(r0, auiArg2);
-	r0->p0 = Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_vftable;
-	r0->u58 = Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_AccelerometerIdCount;
+	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(alloc, auiArg2);
+	alloc->p0 = Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_vftable;
+	alloc->u58 = Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_AccelerometerIdCount;
 	++Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_AccelerometerIdCount;
-	Type1_40* v0 = r0->p40;
-	Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(v0->p2d0, r0);
-	Scaleform_GFx_MovieImpl_RegisterAccelerometer(v0->p2d0->u10, r0->u58);
-	v1 = r0;
+	Type1_40* p402 = alloc->p40;
+	Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(p402->p2d0, alloc);
+	Scaleform_GFx_MovieImpl_RegisterAccelerometer(p402->p2d0->u10, alloc->u58);
+	v1 = alloc;
 	}
 	else
 	{
@@ -765,14 +765,14 @@ void DisplayObject::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEven
 namespace ns_Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet {
 uint64_t Scaleform_GFx_MovieImpl_IsAccelerometerSupported(uint64_t);
 
-uint64_t Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x2d0);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x10);
     const uint64_t callResult1 = Scaleform_GFx_MovieImpl_IsAccelerometerSupported(value4);
-    *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(callResult1);
+    *reinterpret_cast<uint8_t*>(result) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet
@@ -811,9 +811,9 @@ unsigned char Scaleform_GFx_MovieImpl_IsAccelerometerMuted(unsigned __int64);
 
 void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_mutedGet(Object* apThis, Arg1* apArg1)
 {
-	Type1_40* v0 = apThis->p40;
-	unsigned char r0 = Scaleform_GFx_MovieImpl_IsAccelerometerMuted(apThis->p40->p2d0->u10);
-	unsigned __int64 v1 = r0;
+	Type1_40* p402 = apThis->p40;
+	unsigned char u102 = Scaleform_GFx_MovieImpl_IsAccelerometerMuted(apThis->p40->p2d0->u10);
+	unsigned __int64 v1 = u102;
 	apArg1->u0 = (unsigned char)v1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_mutedGet

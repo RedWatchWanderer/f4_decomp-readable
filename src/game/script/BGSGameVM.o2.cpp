@@ -237,13 +237,13 @@ struct SpinLockGuard {
 };
 
 
-void BaseCallbackAdapter_StartMultiDispatch(int64_t argument1)
+void BaseCallbackAdapter_StartMultiDispatch(int64_t self)
 {
   uint32_t *value1;
 
-  value1 = (uint32_t *)(argument1 + 0x10);
+  value1 = (uint32_t *)(self + 0x10);
   SpinLockGuard guard((BSSpinLock *)(value1));
-  *(int *)(argument1 + 0x18) = *(int *)(argument1 + 0x18) + 1;
+  *(int *)(self + 0x18) = *(int *)(self + 0x18) + 1;
 
   return;
 }
@@ -682,10 +682,10 @@ char* BSTObjectArena_Reserve_Object(char*);
 void BSScript_Object_IncRef(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t std_Func_impl_Do_call_lambda_f3f42e8e(char* arg0, char* arg1)
+uint32_t std_Func_impl_Do_call_lambda_f3f42e8e(char* self, char* _V0)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value2 = *reinterpret_cast<char**>(_V0);
     char* result3 = BSTObjectArena_Reserve_Object(value1);
     if (result3 != 0) {
         *reinterpret_cast<char**>(result3) = value2;

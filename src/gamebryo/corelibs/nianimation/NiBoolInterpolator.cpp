@@ -77,21 +77,21 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiBoolInterpolator_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiBoolInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult491 = reinterpret_cast<DispatchInterface_31*>(value261)->Invoke(arg1 + 0x18, 1);
+    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult491 = reinterpret_cast<DispatchInterface_31*>(value261)->Invoke(self + 0x18, 1);
     *reinterpret_cast<uint64_t*>(value261 + 0x8) = (*reinterpret_cast<const uint64_t*>(value261 + 0x8) + callResult491);
-    const uint64_t callResult591 = NiStream_ResolveLinkID(arg2);
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
+    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (value641 == callResult591) {
         return callResult591;
     } else {
         if (!(callResult591 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = callResult591;
+        *reinterpret_cast<uint64_t*>(self + 0x20) = callResult591;
         if (value641 == 0) {
             return callResult591;
         } else {
@@ -133,7 +133,7 @@ struct Object {
     void* unk20;
 };
 
-extern "C" bool NiBoolInterpolator_RegisterStreamables(Object* self, void* param_rdx)
+extern "C" bool NiBoolInterpolator_RegisterStreamables(Object* self, void* kStream)
 {
     if (!NiKeyBasedInterpolator_RegisterStreamables(self)) {
         return false;
@@ -143,7 +143,7 @@ extern "C" bool NiBoolInterpolator_RegisterStreamables(Object* self, void* param
         void** vtable = *reinterpret_cast<void***>(obj);
         FUN_VTABLE_FUNC func =
             reinterpret_cast<FUN_VTABLE_FUNC>(vtable[0x1d]);
-        func(obj, param_rdx);
+        func(obj, kStream);
     }
     return true;
 }
@@ -388,18 +388,18 @@ extern uint8_t NiInterpolator_INVALID_BOOL;
 extern uint8_t NiBoolInterpolator_vftable[];
 void NiKeyBasedInterpolator_ctor();
 
-uint64_t * NiBoolInterpolator_ctor_NiBoolData(uint64_t *argument1,int64_t argument2)
+uint64_t * NiBoolInterpolator_ctor_NiBoolData(uint64_t *self,int64_t pkBoolData)
 
 {
   NiKeyBasedInterpolator_ctor();
-  *argument1 = (uint64_t)NiBoolInterpolator_vftable;
-  *(uint8_t *)(argument1 + 3) = NiInterpolator_INVALID_BOOL;
-  argument1[4] = argument2;
-  if (argument2 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument2 + 8)));
+  *self = (uint64_t)NiBoolInterpolator_vftable;
+  *(uint8_t *)(self + 3) = NiInterpolator_INVALID_BOOL;
+  self[4] = pkBoolData;
+  if (pkBoolData != 0) {
+        _InterlockedIncrement((long *)((int *)(pkBoolData + 8)));
   }
-  *(uint32_t *)(argument1 + 5) = 0;
-  return argument1;
+  *(uint32_t *)(self + 5) = 0;
+  return self;
 }
 }   // namespace ns_NiBoolInterpolator_ctor_NiBoolData
 
@@ -453,21 +453,21 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void NiBoolInterpolator_SetPoseValue(uint64_t arg1, uint8_t arg2)
+void NiBoolInterpolator_SetPoseValue(uint64_t self, uint8_t bPoseValue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (value1 == 0) {
-        *reinterpret_cast<uint8_t*>(arg1 + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(arg2));
+        *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
     const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
-        *reinterpret_cast<uint8_t*>(arg1 + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(arg2));
+        *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
         return;
     }
     reinterpret_cast<DispatchInterface_2a*>(value1)->Invoke();
-    *reinterpret_cast<uint8_t*>(arg1 + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(arg2));
+    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
     return;
 }
 }   // namespace ns_NiBoolInterpolator_SetPoseValue

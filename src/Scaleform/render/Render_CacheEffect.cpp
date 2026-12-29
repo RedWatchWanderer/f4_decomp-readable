@@ -1866,40 +1866,40 @@ namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_ctor {
 extern uint8_t* Scaleform_Render_ProjectionMatrix3DEffect_vftable;
 uint64_t Scaleform_Render_SortKey_ctor_Matrix4x4Ref(uint8_t *, uint32_t, uint8_t *);
 
-uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3)
+uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *node,uint8_t *state, uint8_t *next)
 {
     int64_t *v1;
     uint64_t v2;
-    uint64_t *v3;
+    uint64_t *matrix4x4Ref;
     struct { int64_t *f0; uint64_t f1; } m_s18;
 
-    *(uint8_t **)(self + 8) = a3;
+    *(uint8_t **)(self + 8) = next;
     *(uint8_t ***)self = &Scaleform_Render_ProjectionMatrix3DEffect_vftable;
     *(uint32_t *)(self + 0x10) = 0;
-    v3 = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,0xc,*(uint8_t **)(a2 + 8));
+    matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,0xc,*(uint8_t **)(state + 8));
     *(uint64_t *)(self + 0x18) = 0;
     *(uint64_t *)(self + 0x20) = 0;
     *(uint32_t *)(self + 0x28) = 0;
-    v1 = (int64_t *)*v3;
+    v1 = (int64_t *)*matrix4x4Ref;
     *(int64_t **)(self + 0x30) = v1;
-    v2 = v3[1];
+    v2 = matrix4x4Ref[1];
     *(uint64_t *)(self + 0x38) = v2;
     (*(void (**)(int64_t *, uint64_t))(*v1 + 8))(v1,v2);
     *(uint64_t *)(self + 0x40) = 0;
-    *(uint8_t **)(self + 0x50) = a1;
+    *(uint8_t **)(self + 0x50) = node;
     self[0x48] = (uint8_t)0x0;
     (*(void (**)(int64_t *, uint64_t))(*m_s18.f0 + 0x10))(m_s18.f0,m_s18.f1);
-    v3 = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,0xd,(uint8_t *)0x0);
+    matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,0xd,(uint8_t *)0x0);
     *(uint64_t *)(self + 0x58) = 0;
     *(uint64_t *)(self + 0x60) = 0;
     *(uint32_t *)(self + 0x68) = 0;
-    v1 = (int64_t *)*v3;
+    v1 = (int64_t *)*matrix4x4Ref;
     *(int64_t **)(self + 0x70) = v1;
-    v2 = v3[1];
+    v2 = matrix4x4Ref[1];
     *(uint64_t *)(self + 0x78) = v2;
     (*(void (**)(int64_t *, uint64_t))(*v1 + 8))(v1,v2);
     *(uint64_t *)(self + 0x80) = 0;
-    *(uint8_t **)(self + 0x90) = a1;
+    *(uint8_t **)(self + 0x90) = node;
     self[0x88] = (uint8_t)0x0;
     (*(void (**)(int64_t *, uint64_t))(*m_s18.f0 + 0x10))(m_s18.f0,m_s18.f1);
     return self;
@@ -2434,7 +2434,7 @@ void FilterEffect::ChainNext(BundleEntryRange* chain, BundleEntryRange*)
 
 // @f4 0x14244f780
 namespace ns_Scaleform_Render_MaskEffect_ChainNext {
-void Scaleform_Render_MaskEffect_ChainNext(int64_t argument1,int64_t *argument2,uint64_t *argument3)
+void Scaleform_Render_MaskEffect_ChainNext(int64_t self,int64_t *chain,uint64_t *maskChain)
 
 {
 
@@ -2444,55 +2444,55 @@ void Scaleform_Render_MaskEffect_ChainNext(int64_t argument1,int64_t *argument2,
 
   int value3;
 
-  if (((*(int *)(argument1 + 0xd8) != 0) && (argument3 != (uint64_t *)0x0)) &&
+  if (((*(int *)(self + 0xd8) != 0) && (maskChain != (uint64_t *)0x0)) &&
 
-     ((*(uint32_t *)(argument3 + 2) & 0x7fffffff) != 0)) {
+     ((*(uint32_t *)(maskChain + 2) & 0x7fffffff) != 0)) {
 
-    value1 = *argument3;
+    value1 = *maskChain;
 
-    *(uint64_t *)(argument1 + 0x20) = 0;
+    *(uint64_t *)(self + 0x20) = 0;
 
-    *(uint16_t *)(argument1 + 0x28) = 0;
+    *(uint16_t *)(self + 0x28) = 0;
 
-    *(uint64_t *)(argument1 + 0x18) = value1;
+    *(uint64_t *)(self + 0x18) = value1;
 
-    *(int64_t **)argument3[1] = (int64_t *)(argument1 + 0x58);
+    *(int64_t **)maskChain[1] = (int64_t *)(self + 0x58);
 
-    value2 = *argument2;
+    value2 = *chain;
 
-    *(uint64_t *)(argument1 + 0x60) = 0;
+    *(uint64_t *)(self + 0x60) = 0;
 
-    *(uint16_t *)(argument1 + 0x68) = 0;
+    *(uint16_t *)(self + 0x68) = 0;
 
-    *(int64_t *)(argument1 + 0x58) = value2;
+    *(int64_t *)(self + 0x58) = value2;
 
-    *(int64_t *)argument2[1] = argument1 + 0x98;
+    *(int64_t *)chain[1] = self + 0x98;
 
-    *(uint64_t *)(argument1 + 0xa0) = 0;
+    *(uint64_t *)(self + 0xa0) = 0;
 
-    *(uint16_t *)(argument1 + 0xa8) = 0;
+    *(uint16_t *)(self + 0xa8) = 0;
 
-    value3 = (*(uint32_t *)(argument3 + 2) & 0x7fffffff) + 3 + (*(uint32_t *)(argument2 + 2) & 0x7fffffff);
+    value3 = (*(uint32_t *)(maskChain + 2) & 0x7fffffff) + 3 + (*(uint32_t *)(chain + 2) & 0x7fffffff);
 
-    *(int *)(argument1 + 0x10) = value3;
+    *(int *)(self + 0x10) = value3;
 
-    *argument2 = argument1 + 0x18;
+    *chain = self + 0x18;
 
-    argument2[1] = argument1 + 0x98;
+    chain[1] = self + 0x98;
 
-    *(int *)(argument2 + 2) = value3;
+    *(int *)(chain + 2) = value3;
 
     return;
 
   }
 
-  *(uint64_t *)(argument1 + 0x18) = 0;
+  *(uint64_t *)(self + 0x18) = 0;
 
-  *(int64_t *)(argument1 + 0x58) = *argument2;
+  *(int64_t *)(self + 0x58) = *chain;
 
-  *(int64_t *)(argument1 + 0x98) = argument2[1];
+  *(int64_t *)(self + 0x98) = chain[1];
 
-  *(uint32_t *)(argument1 + 0x10) = *(uint32_t *)(argument2 + 2) & 0x7fffffff;
+  *(uint32_t *)(self + 0x10) = *(uint32_t *)(chain + 2) & 0x7fffffff;
 
   return;
 
@@ -2739,31 +2739,31 @@ struct Arg1
 
 void Scaleform_Render_BlendModeEffect_GetRange(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->u10;
+	unsigned int u102 = apThis->u10;
 	apArg1->p0 = &apThis->k18;
-	apArg1->u10 = v0;
+	apArg1->u10 = u102;
 	apArg1->p8 = &apThis->k58;
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_GetRange
 
 // @f4 0x14244f9c0
 namespace ns_Scaleform_Render_FilterEffect_GetRange {
-uint64_t Scaleform_Render_FilterEffect_GetRange(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_FilterEffect_GetRange(uint64_t self, uint64_t result)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x18);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
     if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-        *reinterpret_cast<uint64_t*>(arg2) = arg1 + 0x20;
-        *reinterpret_cast<uint32_t*>(arg2 + 0x10) = value2;
-        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = arg1 + 0x60;
-        return arg1 + 0x60;
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+        *reinterpret_cast<uint64_t*>(result) = self + 0x20;
+        *reinterpret_cast<uint32_t*>(result + 0x10) = value2;
+        *reinterpret_cast<uint64_t*>(result + 0x8) = self + 0x60;
+        return self + 0x60;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg2) = value4;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = value2;
-    *reinterpret_cast<uint32_t*>(arg2 + 0x10) = value3;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    *reinterpret_cast<uint64_t*>(result) = value4;
+    *reinterpret_cast<uint64_t*>(result + 0x8) = value2;
+    *reinterpret_cast<uint32_t*>(result + 0x10) = value3;
     return value4;
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_GetRange
@@ -2892,12 +2892,12 @@ extern "C" {
     void Scaleform_Render_ProjectionMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* a1, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* a2);
 }
 
-void Scaleform_Render_ProjectionMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* a1, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* a2) {
-    uint32_t val = a1->unknown_10;
+void Scaleform_Render_ProjectionMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* self, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* result) {
+    uint32_t val = self->unknown_10;
 
-    a2->unknown_0 = (uint64_t)((uint8_t*)a1 + 0x18);
-    a2->unknown_8 = (uint64_t)((uint8_t*)a1 + 0x58);
-    a2->unknown_18 = val;
+    result->unknown_0 = (uint64_t)((uint8_t*)self + 0x18);
+    result->unknown_8 = (uint64_t)((uint8_t*)self + 0x58);
+    result->unknown_18 = val;
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DEffect_GetRange
 
@@ -2924,12 +2924,12 @@ extern "C" {
     void Scaleform_Render_UserDataEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* a1, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* a2);
 }
 
-void Scaleform_Render_UserDataEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* a1, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* a2) {
-    uint32_t val = a1->unknown_10;
+void Scaleform_Render_UserDataEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* self, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* result) {
+    uint32_t val = self->unknown_10;
 
-    a2->unknown_0 = (uint64_t)((uint8_t*)a1 + 0x18);
-    a2->unknown_8 = (uint64_t)((uint8_t*)a1 + 0x58);
-    a2->unknown_18 = val;
+    result->unknown_0 = (uint64_t)((uint8_t*)self + 0x18);
+    result->unknown_8 = (uint64_t)((uint8_t*)self + 0x58);
+    result->unknown_18 = val;
 }
 }   // namespace ns_Scaleform_Render_UserDataEffect_GetRange
 
@@ -2956,12 +2956,12 @@ extern "C" {
     void Scaleform_Render_ViewMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* a1, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* a2);
 }
 
-void Scaleform_Render_ViewMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* a1, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* a2) {
-    uint32_t val = a1->unknown_10;
+void Scaleform_Render_ViewMatrix3DEffect_GetRange(Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Param* self, Scaleform_Render_ProjectionMatrix3DEffect_GetRange_Out* result) {
+    uint32_t val = self->unknown_10;
 
-    a2->unknown_0 = (uint64_t)((uint8_t*)a1 + 0x18);
-    a2->unknown_8 = (uint64_t)((uint8_t*)a1 + 0x58);
-    a2->unknown_18 = val;
+    result->unknown_0 = (uint64_t)((uint8_t*)self + 0x18);
+    result->unknown_8 = (uint64_t)((uint8_t*)self + 0x58);
+    result->unknown_18 = val;
 }
 }   // namespace ns_Scaleform_Render_ViewMatrix3DEffect_GetRange
 
@@ -3527,9 +3527,9 @@ namespace Scaleform
 namespace ns_Scaleform_Render_BlendModeEffect_UpdateMatrix {
 extern "C" void Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D(void* param_rcx);
 
-bool Scaleform_Render_BlendModeEffect_UpdateMatrix(void* param_rcx)
+bool Scaleform_Render_BlendModeEffect_UpdateMatrix(void* self)
 {
-    Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D((uint8_t*)param_rcx + 0x98);
+    Scaleform_Render_MatrixPoolImpl_HMatrix_SetMatrix2D((uint8_t*)self + 0x98);
     return true;
 }
 }   // namespace ns_Scaleform_Render_BlendModeEffect_UpdateMatrix

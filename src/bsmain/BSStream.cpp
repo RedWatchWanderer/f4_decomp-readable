@@ -1180,7 +1180,7 @@ void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* out, void* source, uint32_
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(Owner* owner, void* unk20, uint32_t count, void* source, void* arg1, void* arg2);
 void BSTScatterTableBase_Rehash_NiObjectNET(Owner* owner);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream(Owner* owner, void* source, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream(Owner* owner, void* source, void* aValue, void* arPreviousValue)
 {
     uint32_t count;
     uint32_t* out = &count;
@@ -1188,7 +1188,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStre
 
     const uint32_t total = count;
     void* unk = owner->unk20;
-    bool ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, unk, total, source, arg1, arg2);
+    bool ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, unk, total, source, aValue, arPreviousValue);
 
     for (;;)
     {
@@ -1196,7 +1196,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStre
             return;
 
         BSTScatterTableBase_Rehash_NiObjectNET(owner);
-        ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, owner->unk20, total, source, arg1, arg2);
+        ok = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(owner, owner->unk20, total, source, aValue, arPreviousValue);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStream
@@ -1250,11 +1250,11 @@ struct Result
 
 // Resolves the value and fills the result.
 // src: reasoned name
-Result* BSStreamObjectRefMap_KVSPol_char_NiObjectNET_ctor(Result* result, void* a2, Owner* a3)
+Result* BSStreamObjectRefMap_KVSPol_char_NiObjectNET_ctor(Result* result, void* a2, Owner* aValue)
 {
-    void* value = BSFixedString_QString(a3->m_sub);
+    void* value = BSFixedString_QString(aValue->m_sub);
     result->m_p0 = value;
-    result->m_p8 = a3;
+    result->m_p8 = aValue;
     return result;
 }
 }   // namespace ns_BSStreamObjectRefMap_KVSPol_char_NiObjectNET_ctor
@@ -1467,18 +1467,18 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign(uint64_t arg1, uint64_t arg2)
+uint64_t BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign(uint64_t self, uint64_t apRhs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (arg2 == value1) {
-        return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    if (apRhs == value1) {
+        return self;
     }
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
+    *reinterpret_cast<uint64_t*>(self) = apRhs;
     if (value1 == 0) {
-        return arg1;
+        return self;
     }
     reinterpret_cast<DispatchInterface_21*>(value1)->Invoke(1);
-    return arg1;
+    return self;
 }
 }   // namespace ns_BSTSmartPointer_NiBinaryStream_BSTSmartPointerAutoPtr_operator_assign
 
@@ -1933,10 +1933,10 @@ const NiRTTI* BSReference_GetRTTI(const BSReference*)
 namespace ns_BSTScatterTableDefaultHashPolicy_char_Hash {
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint32_t BSTScatterTableDefaultHashPolicy_char_Hash(uint64_t arg1, uint64_t arg2)
+uint32_t BSTScatterTableDefaultHashPolicy_char_Hash(uint64_t self, uint64_t aKey)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, 0, 0);
     const uint32_t value3 = outputValue1;
     return value3;
@@ -2094,16 +2094,16 @@ namespace ns_BSTScatterTableBase_RemoveAtImpl_char {
 uint64_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BSTScatterTableKernel_ConditionalRemoveAt_char(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint64_t BSTScatterTableBase_RemoveAtImpl_char(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableBase_RemoveAtImpl_char(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
     uint64_t outputValue2;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&outputValue1), value1, 0, 0);
     const uint32_t value3 = outputValue1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    outputValue2 = arg3;
-    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_char(arg1, value4, value3, arg2, reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    outputValue2 = aValue;
+    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_char(self, value4, value3, aKey, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_char

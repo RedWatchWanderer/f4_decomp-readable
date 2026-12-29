@@ -298,13 +298,9 @@ TESNPC::TESNPC()
     : pHeadRelatedData(0), pFarSkin(0), pHeadPartsA(0), uiNumHeadParts(0), pMorphSliderValues(0)
 {
     formType = 0x2d;
-#ifdef __clang__
     // The reduced vtable omits slots before InitializeData. The game
     // calls the NPC initializer directly during construction.
     TESNPC::InitializeData();
-#else
-    InitializeData();
-#endif
     SetAggression(0, false);
     SetConfidence(2, false);
     SetEnergyLevel(50, false);

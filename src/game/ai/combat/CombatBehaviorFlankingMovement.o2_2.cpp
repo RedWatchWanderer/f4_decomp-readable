@@ -8,6 +8,7 @@
 #include "shared/IPathBuilderFactoryBase.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/CombatObjectBase.h"
+#include "fields/CombatBehaviorTreeNode.h"
 
 // @f4 0x14113a230
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyDistract {
@@ -373,14 +374,14 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement(void* self, void* other) { return *(int*)((char*)other + 0x20) == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextFlankingMovement
 
 // @f4 0x14113a4b0
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement {
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement(void* self, void* other) { return *(int*)((char*)other + 0x20) == 1; }
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextFlankingMovement
 
 // @f4 0x14113a4c0

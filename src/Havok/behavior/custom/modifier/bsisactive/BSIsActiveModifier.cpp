@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "havok_base.h"
+#include "fields/BSIsActiveModifier.h"
 
 // @f4 0x141f68ab0
 namespace ns_BSIsActiveModifier_ctor {
@@ -99,12 +100,12 @@ public:
 
 void BSIsActiveModifier_activate(Actor* actor)
 {
-    if (*(uint8_t*)((uint8_t*)actor + 0x50) != 0) {
-        *(uint8_t*)((uint8_t*)actor + 0x58) = actor->CheckCondition(0x59);
-        *(uint8_t*)((uint8_t*)actor + 0x5A) = actor->CheckCondition(0x5B);
-        *(uint8_t*)((uint8_t*)actor + 0x5C) = actor->CheckCondition(0x5D);
-        *(uint8_t*)((uint8_t*)actor + 0x5E) = actor->CheckCondition(0x5F);
-        *(uint8_t*)((uint8_t*)actor + 0x60) = actor->CheckCondition(0x61);
+    if (*(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_enable_m_bool != 0) {
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive0_m_bool = actor->CheckCondition(0x59);
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive1_m_bool = actor->CheckCondition(0x5B);
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive2_m_bool = actor->CheckCondition(0x5D);
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive3_m_bool = actor->CheckCondition(0x5F);
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive4_m_bool = actor->CheckCondition(0x61);
     }
 }
 }   // namespace ns_BSIsActiveModifier_activate
@@ -120,12 +121,12 @@ public:
 
 void BSIsActiveModifier_update(Actor* actor)
 {
-    if (*(uint8_t*)((uint8_t*)actor + 0x50) != 0) {
-        *(uint8_t*)((uint8_t*)actor + 0x58) = actor->CheckCondition(0x59);
-        *(uint8_t*)((uint8_t*)actor + 0x5A) = actor->CheckCondition(0x5B);
-        *(uint8_t*)((uint8_t*)actor + 0x5C) = actor->CheckCondition(0x5D);
-        *(uint8_t*)((uint8_t*)actor + 0x5E) = actor->CheckCondition(0x5F);
-        *(uint8_t*)((uint8_t*)actor + 0x60) = actor->CheckCondition(0x61);
+    if (*(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_enable_m_bool != 0) {
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive0_m_bool = actor->CheckCondition(0x59);
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive1_m_bool = actor->CheckCondition(0x5B);
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive2_m_bool = actor->CheckCondition(0x5D);
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive3_m_bool = actor->CheckCondition(0x5F);
+        *(uint8_t *)&((fields::BSIsActiveModifier *)actor)->m_bIsActive4_m_bool = actor->CheckCondition(0x61);
     }
 }
 }   // namespace ns_BSIsActiveModifier_update
@@ -240,9 +241,9 @@ Object* BSIsActiveModifier_ctor(Object* apThis, Arg1* apArg1)
 	apThis->u5e = (unsigned char)apArg1->u5e;
 	apThis->u5f = (unsigned char)apArg1->u5f;
 	apThis->u60 = (unsigned char)apArg1->u60;
-	unsigned char v0 = apArg1->u61;
+	unsigned char u612 = apArg1->u61;
 	apThis->u30 = apThis->u30 | 2;
-	apThis->u61 = (unsigned char)v0;
+	apThis->u61 = (unsigned char)u612;
 	return apThis;
 }
 }   // namespace ns_BSIsActiveModifier_ctor_2

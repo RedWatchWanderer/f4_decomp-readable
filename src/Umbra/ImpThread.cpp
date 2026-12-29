@@ -209,9 +209,9 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 unsigned char Umbra_ImpThread_waitToFinish(Object* apThis, unsigned int auiArg1)
 {
 	EnterCriticalSection((void*)apThis->u30);
-	unsigned int v0 = apThis->u20;
+	unsigned int u202 = apThis->u20;
 	LeaveCriticalSection((void*)apThis->u30);
-	if (v0 != 0xffffffff)
+	if (u202 != 0xffffffff)
 	{
 	unsigned int r2 = (unsigned int)WaitForSingleObject((void*)apThis->u0, (unsigned int)auiArg1);
 	if ((unsigned int)r2 == 0x102)

@@ -55,19 +55,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiPSysColliderManager_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiPSysColliderManager_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
     const uint64_t callResult241 = NiPSysModifier_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value291 == 0)) {
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(value291)->Invoke(arg3);
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(value291)->Invoke(kCloning);
+        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
         if (!(value501 == callResult441)) {
             if (!(callResult441 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg2 + 0x30) = callResult441;
+            *reinterpret_cast<uint64_t*>(pkDest + 0x30) = callResult441;
             if (!(value501 == 0)) {
                 const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
                 if (!(atomicValue771 != 0)) {
@@ -300,21 +300,21 @@ uint64_t BSFixedString_ctor_char(uint64_t);
 void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-uint64_t * NiPSysColliderManager_ctor_char(uint64_t *argument1,uint64_t argument2,int64_t argument3)
+uint64_t * NiPSysColliderManager_ctor_char(uint64_t *self,uint64_t pcName,int64_t pkColliders)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
   value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(5000));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(self),(uint64_t)(value1),(uint64_t)(5000));
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  *argument1 = (uint64_t)NiPSysColliderManager_vftable;
-  argument1[6] = argument3;
-  if (argument3 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument3 + 8)));
+  *self = (uint64_t)NiPSysColliderManager_vftable;
+  self[6] = pkColliders;
+  if (pkColliders != 0) {
+        _InterlockedIncrement((long *)((int *)(pkColliders + 8)));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_NiPSysColliderManager_ctor_char
 
@@ -487,14 +487,14 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t NiPSysColliderManager_ProcessClone(uint64_t arg1, uint64_t arg2)
+uint64_t NiPSysColliderManager_ProcessClone(uint64_t self, uint64_t kCloning)
 {
     const uint64_t callResult1 = NiPSysModifier_ProcessClone();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (value2 == 0) {
         return callResult1;
     }
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->Invoke(arg2);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->Invoke(kCloning);
     return callResult2;
 }
 }   // namespace ns_NiPSysColliderManager_ProcessClone

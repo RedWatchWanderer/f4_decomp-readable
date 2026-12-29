@@ -163,26 +163,26 @@ typedef uint64_t (*MemberCallback_6c)(uint64_t);
 extern unsigned char TESBoundObject_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void ContainerObject_InitItem(uint64_t arg1, uint64_t arg2)
+void ContainerObject_InitItem(uint64_t self, uint64_t apOwner)
 {
     uint32_t outputValue1;
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     outputValue1 = value101;
-    const uint64_t callResult291 = TESForm_GetFile(arg2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+    const uint64_t callResult291 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult291);
     const uint32_t value471 = outputValue1;
     const uint64_t callResult511 = TESForm_GetFormByNumericID(value471);
     const uint64_t callResult831 = RTDynamicCast(callResult511, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult831;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = callResult831;
     if (!(callResult831 != 0)) {
-        if (!(arg2 == 0)) {
-            const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(arg2);
-            (*reinterpret_cast<const MemberCallback_6c*>(value1021 + 0x1c8))(arg2);
+        if (!(apOwner == 0)) {
+            const uint64_t value1021 = *reinterpret_cast<const uint64_t*>(apOwner);
+            (*reinterpret_cast<const MemberCallback_6c*>(value1021 + 0x1c8))(apOwner);
         }
     }
-    const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value1141 == 0)) {
-        ContainerItemExtra_InitItem(value1141, arg2);
+        ContainerItemExtra_InitItem(value1141, apOwner);
     }
 }
 }   // namespace ns_ContainerObject_InitItem
@@ -225,10 +225,10 @@ unsigned char ContainerObject_Compare(Object* apThis, Arg1* apArg1)
 	{
 	return 1;
 	}
-	unsigned __int64 v0 = apThis->u10;
-	if (v0)
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	unsigned char r0 = ContainerItemExtra_IsDefault(v0);
+	unsigned char r0 = ContainerItemExtra_IsDefault(u102);
 	if (!(unsigned char)r0)
 	{
 	if (!apArg1->u10)
@@ -239,24 +239,24 @@ unsigned char ContainerObject_Compare(Object* apThis, Arg1* apArg1)
 	}
 	if (!apThis->u10)
 	{
-	unsigned __int64 v1 = apArg1->u10;
-	if (v1)
+	unsigned __int64 u103 = apArg1->u10;
+	if (u103)
 	{
-	unsigned char r1 = ContainerItemExtra_IsDefault(v1);
+	unsigned char r1 = ContainerItemExtra_IsDefault(u103);
 	if (!(unsigned char)r1)
 	{
 	return 1;
 	}
 	}
 	}
-	unsigned __int64 v2 = apThis->u10;
-	if (v2)
+	unsigned __int64 u104 = apThis->u10;
+	if (u104)
 	{
-	unsigned __int64 v3 = apArg1->u10;
-	if (v3)
+	unsigned __int64 u105 = apArg1->u10;
+	if (u105)
 	{
-	unsigned char r2 = ContainerItemExtra_Compare(v2, v3);
-	if ((unsigned char)r2)
+	unsigned char compare = ContainerItemExtra_Compare(u104, u105);
+	if ((unsigned char)compare)
 	{
 	return 1;
 	}

@@ -288,12 +288,12 @@ void PipboyDataGroup_UnlockDataGroup(char*);
 void PipboyStatsData_UpdateEntry(char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyStatsData_ProcessEvent_ActorValueEvents(char* arg0, char* arg1)
+uint32_t PipboyStatsData_ProcessEvent_ActorValueEvents(char* self, char* rEvent)
 {
-    PipboyDataGroup_LockDataGroup((arg0 - 0x98));
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    PipboyStatsData_UpdateEntry((arg0 - 0x98), value2);
-    PipboyDataGroup_UnlockDataGroup((arg0 - 0x98));
+    PipboyDataGroup_LockDataGroup((self - 0x98));
+    char* value2 = *reinterpret_cast<char**>(rEvent);
+    PipboyStatsData_UpdateEntry((self - 0x98), value2);
+    PipboyDataGroup_UnlockDataGroup((self - 0x98));
     return 0;
 }
 }   // namespace ns_PipboyStatsData_ProcessEvent_ActorValueEvents
@@ -674,7 +674,7 @@ void PipboyDataGroup_LockDataGroup(__int64);
 void PipboyDataGroup_UnlockDataGroup(__int64);
 __int64 PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(__int64, __int64);
 
-int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 a0, __int64 a1, __int64 a2)
+int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent, __int64 a2)
 {
     __int64 v1004;
     __int64 v1005;
@@ -688,21 +688,21 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 a0, __int64 a1, __int
     __int64 v1015;
     __int64 v1029;
     __int64 v1030;
-    __int64 v1035;
+    __int64 inventoryObjectCount;
     __int64 v1044;
     __int64 v1045;
     __int64 v1058;
     unsigned int v1059;
-    __int64 v1064;
+    __int64 pipboyInventoryData;
     __int64 v1073;
     __int64 v1074;
     __int64 v1088;
     unsigned int v1104;
     unsigned int v1106;
     v1004 = (__int64)((__int64)(*(__int64*)pPlayer_2));
-    v1005 = (__int64)((__int64)(a0));
-    if ((__int64)*(__int64*)((char*)((__int64)(a1)) + 8) == v1004) {
-        v1006 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
+    v1005 = (__int64)((__int64)(self));
+    if ((__int64)*(__int64*)((char*)((__int64)(arEvent)) + 8) == v1004) {
+        v1006 = (__int64)(*(__int64*)((char*)((__int64)(arEvent))));
         if (v1006 != (__int64)0) {
             v1007 = (__int64)((__int64)(*(__int64*)StimpakObject_pForm));
             if (v1007 != (__int64)0) {
@@ -731,25 +731,25 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 a0, __int64 a1, __int
                     return (int)((int)(v1012));
                 }
             }
-            v1015 = (__int64)((__int64)(a0) + (__int64)(-184));
+            v1015 = (__int64)((__int64)(self) + (__int64)(-184));
             PipboyDataGroup_LockDataGroup((__int64)(v1015));
             v1029 = (__int64)((__int64)(*(__int64*)pPlayer_2));
             if (v1009 != (unsigned char)0) {
                 v1030 = (__int64)((__int64)(*(__int64*)StimpakObject_pForm));
-                v1035 = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1030));
+                inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1030));
                 v1044 = (__int64)((__int64)PipboyStatsData_StimpakCountKeySC);
             } else {
                 v1045 = (__int64)((__int64)(*(__int64*)RadAwayObject_pForm));
-                v1035 = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1045));
+                inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1045));
                 v1044 = (__int64)((__int64)PipboyStatsData_RadawayCountKeySC);
             }
             v1058 = (__int64)(*(__int64*)((char*)(v1005) + 16));
-            v1059 = (unsigned int)((unsigned int)(v1035) + (unsigned int)(-1));
-            v1064 = (__int64)PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData((__int64)(v1058), (__int64)(v1044));
-            if ((int)*(int*)((char*)(v1064) + 24) != (int)(v1059)) {
-                v1073 = (__int64)(*(__int64*)((char*)(v1064)));
-                v1074 = (__int64)(v1064);
-                *(int*)((char*)(v1064) + 24) = (int)(v1059);
+            v1059 = (unsigned int)((unsigned int)(inventoryObjectCount) + (unsigned int)(-1));
+            pipboyInventoryData = (__int64)PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData((__int64)(v1058), (__int64)(v1044));
+            if ((int)*(int*)((char*)(pipboyInventoryData) + 24) != (int)(v1059)) {
+                v1073 = (__int64)(*(__int64*)((char*)(pipboyInventoryData)));
+                v1074 = (__int64)(pipboyInventoryData);
+                *(int*)((char*)(pipboyInventoryData) + 24) = (int)(v1059);
                 ((vc0*)(v1074))->s5();
             }
             v1088 = (__int64)(v1005 + (__int64)(-184));
@@ -1740,9 +1740,9 @@ unsigned char nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(Object
 	unsigned __int64 v0 = apThis->u0;
 	if (v0)
 	{
-	Result0* r0 = ActiveEffect_QEffectSetting(v0);
-	Result0* v1 = r0;
-	if (!((unsigned char)(r0->u70 >> 0xf) & 1))
+	Result0* effectSetting = ActiveEffect_QEffectSetting(v0);
+	Result0* v1 = effectSetting;
+	if (!((unsigned char)(effectSetting->u70 >> 0xf) & 1))
 	{
 	if ((unsigned int)auiArg1 != 0x3b)
 	{
@@ -1775,14 +1775,14 @@ Result1* ActiveEffect_QEffectSetting(unsigned __int64);
 
 unsigned char nsPipboyStatsData_ShouldStoreEffectData(Object* apThis)
 {
-	unsigned int r0 = nsPipboyStatsData_GetEffectIconID();
+	unsigned int effectIconID = nsPipboyStatsData_GetEffectIconID();
 	unsigned __int64 v0 = apThis->u0;
-	unsigned int v1 = (unsigned int)r0;
+	unsigned int v1 = (unsigned int)effectIconID;
 	if (v0)
 	{
-	Result1* r1 = ActiveEffect_QEffectSetting(v0);
-	Result1* v2 = r1;
-	if (!((unsigned char)(r1->u70 >> 0xf) & 1))
+	Result1* effectSetting = ActiveEffect_QEffectSetting(v0);
+	Result1* v2 = effectSetting;
+	if (!((unsigned char)(effectSetting->u70 >> 0xf) & 1))
 	{
 	if (v1 != 0x3b)
 	{
@@ -1813,13 +1813,13 @@ struct Self
     Obj* m_p0;
 };
 
-bool nsPipboyStatsData_ShouldDisplayEffect(Self* self, float a2)
+bool nsPipboyStatsData_ShouldDisplayEffect(Self* self, float aDuration)
 {
     Obj* p = self->m_p0;
     bool b = (p->m_u84 & 0x8000) == 0;
     if (b)
     {
-        if (p->m_i90 != 3 || a2 > 0.0f)
+        if (p->m_i90 != 3 || aDuration > 0.0f)
             return true;
         Obj* r = (Obj*)ActiveEffect_QEffectSetting(p);
         bool ok = (r->m_u70 >> 9) & 1;

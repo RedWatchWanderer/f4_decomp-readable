@@ -12,6 +12,7 @@
 #include "shared/NiColorA.h"
 #include "NiPoint2.h"
 #include "NiPointer.h"
+#include "fields/BSStripPSysData.h"
 
 // @f4 0x141c7d160
 namespace ns_BSStripPSysData_CopyMembers {
@@ -628,9 +629,9 @@ extern "C" void* NiColorA_WHITE;
 
 extern "C" void* BSStripPSysData_GetPointColor(void* self, uint16_t a, uint16_t b)
 {
-    if (*(void**)((uint8_t*)self + 0x40) != nullptr) {
+    if (*(void* *)&((fields::BSStripPSysData *)self)->pColors != nullptr) {
         uint64_t idx = (uint64_t)a + (uint64_t)a * 4;
-        uint8_t* base = *(uint8_t**)((uint8_t*)self + 0xB0);
+        uint8_t* base = *(uint8_t* *)&((fields::BSStripPSysData *)self)->pStripList;
         uint8_t* entry = *(uint8_t**)(base + idx * 8);
         uint64_t offset = (uint64_t)b * 0xB8 + 0x9C;
         return entry + offset;

@@ -164,8 +164,8 @@ void DualValueModifierEffect_AdjustForPerks(Object* apThis, unsigned __int64 aui
 	unsigned __int64 v0;
 	if (auiArg2)
 	{
-	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(auiArg2);
-	v0 = r0;
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(auiArg2);
+	v0 = targetAsActor;
 	}
 	else
 	{

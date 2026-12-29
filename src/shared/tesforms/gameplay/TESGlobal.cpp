@@ -11,22 +11,23 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "fields/TESGlobal.h"
 
 // @f4 0x1404def70
 namespace ns_TESGlobal_ctor {
 extern uint8_t TESGlobal_vftable[];
 void TESForm_ctor();
 
-uint64_t * TESGlobal_ctor(uint64_t *argument1)
+uint64_t * TESGlobal_ctor(uint64_t *self)
 
 {
   TESForm_ctor();
-  *argument1 = (uint64_t)TESGlobal_vftable;
-  argument1[4] = 0;
-  *(uint32_t *)(argument1 + 5) = 0;
-  *(uint32_t *)(argument1 + 6) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x1a) = 0xb;
-  return argument1;
+  *self = (uint64_t)TESGlobal_vftable;
+  self[4] = 0;
+  *(uint32_t *)(self + 5) = 0;
+  *(uint32_t *)(self + 6) = 0;
+  ((fields::TESGlobal *)self)->cFormType = 0xb;
+  return self;
 }
 }   // namespace ns_TESGlobal_ctor
 

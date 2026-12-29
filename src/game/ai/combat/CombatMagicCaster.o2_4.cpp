@@ -1838,9 +1838,9 @@ struct Something {
 
 // Deletes the carried object when one is present. The first parameter is part of the
 // caller's uniform signature and is not used here.
-void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterBoundItem(void* a1, Something* a2) {
-    if (a2 != 0) {
-        delete a2;
+void BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterBoundItem(void* self, Something* apCreatedObject) {
+    if (apCreatedObject != 0) {
+        delete apCreatedObject;
     }
 }
 }   // namespace ns_BSTDerivedCreator_Destroy_CombatInventoryItemPotion_CombatMagicCasterBoundItem

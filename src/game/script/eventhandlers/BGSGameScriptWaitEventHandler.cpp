@@ -140,30 +140,30 @@ extern unsigned char BSTEventSink_TESWaitStopEvent_vftable[];
 extern unsigned char BSTEventSink_TESWaitStartEvent_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 
-uint64_t GameScript_WaitEventHandler_dtor(uint64_t arg1)
+uint64_t GameScript_WaitEventHandler_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(GameScript_WaitEventHandler_vftable_TESWaitStartEvent);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x28) - 0x20) = reinterpret_cast<uintptr_t>(GameScript_WaitEventHandler_vftable_TESWaitStopEvent);
-    BSTArray_Clear_BSScript_Object((arg1 + 0x28), 1);
-    BSTArrayBase_dtor(arg1 + 0x38);
-    BSTArrayHeapAllocator_dtor(arg1 + 0x28);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(GameScript_WaitEventHandler_vftable_TESWaitStartEvent);
+    *reinterpret_cast<uint64_t*>((self + 0x28) - 0x20) = reinterpret_cast<uintptr_t>(GameScript_WaitEventHandler_vftable_TESWaitStopEvent);
+    BSTArray_Clear_BSScript_Object((self + 0x28), 1);
+    BSTArrayBase_dtor(self + 0x38);
+    BSTArrayHeapAllocator_dtor(self + 0x28);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value6 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
         BSTSingletonSDMBase_pinstanceS_WaitEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
     }
     const uint32_t atomicValue7 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value6 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue7 != 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
-        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
+        *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
         BSTSingletonSDMBase_pinstanceS_WaitEventHandler = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
     }
     reinterpret_cast<DispatchInterface_56*>(value6)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStopEvent_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
     BSTSingletonSDMBase_pinstanceS_WaitEventHandler = 0;
     return reinterpret_cast<uintptr_t>(BSTEventSink_TESWaitStartEvent_vftable);
 }
@@ -313,7 +313,7 @@ void BSScript_ICachedErrorMessage_ctor(uint8_t*);
 void BSScript_ICachedErrorMessage_dtor(uint8_t*);
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(uint8_t*, uint8_t*, int32_t);
 
-void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_t* a1, uint64_t a2, uint8_t* a3, uint8_t* a4)
+void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_t* apLinePrefix, uint64_t aObject, uint8_t* aScriptName, uint8_t* arLogger)
 {
     uint64_t l78[2];
     uint64_t l68[2];
@@ -321,16 +321,16 @@ void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_
     uint64_t h8;
     *(uint64_t*)((uint8_t*)l58 + 0x40) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l58 + 0x48) = 0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(((uint8_t*)l58), str_s_7, a1);
-    h8 = (uint64_t)a1;
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(((uint8_t*)l58), str_s_7, apLinePrefix);
+    h8 = (uint64_t)apLinePrefix;
     BSScript_ICachedErrorMessage_ctor(((uint8_t*)l78));
     *(uint64_t*)((uint8_t*)l78) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_vftable;
     *(uint64_t*)((uint8_t*)l78 + 0x8) = (uint64_t)(uint8_t*)&h8;
     BSFixedString_ctor(((uint8_t*)l68));
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t*)a4, ((uint8_t*)l78), 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t*)arLogger, ((uint8_t*)l78), 0);
     BSFixedString_dtor(((uint8_t*)l68));
     BSScript_ICachedErrorMessage_dtor(((uint8_t*)l78));
-    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x20), (uint8_t*)((*(uint64_t*)((uint8_t*)l58 + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)l58 + 0x40) : (uint64_t)str_empty), str_wait, a2, (uint8_t*)a3, (uint8_t*)a4);
+    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x20), (uint8_t*)((*(uint64_t*)((uint8_t*)l58 + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)l58 + 0x40) : (uint64_t)str_empty), str_wait, aObject, (uint8_t*)aScriptName, (uint8_t*)arLogger);
 }
 }   // namespace ns_GameScript_WaitEventHandler_DumpEventInformationToLog
 

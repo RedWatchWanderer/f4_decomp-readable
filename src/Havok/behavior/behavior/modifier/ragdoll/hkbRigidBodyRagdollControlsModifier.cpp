@@ -202,7 +202,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbRigidBodyRagdollControlsModifier_ctor(uint64_t, uint64_t);
 
-void hkbRigidBodyRagdollControlsModifier_cloneNode(uint64_t argument1)
+void hkbRigidBodyRagdollControlsModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -211,7 +211,7 @@ void hkbRigidBodyRagdollControlsModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbRigidBodyRagdollControlsModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbRigidBodyRagdollControlsModifier_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbRigidBodyRagdollControlsModifier_cloneNode

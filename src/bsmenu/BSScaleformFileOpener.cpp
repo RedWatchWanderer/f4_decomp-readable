@@ -221,15 +221,15 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ScaleformFile;
 extern void BSResource_IEntryDB_ExistsIn(uint64_t, uint64_t);
 extern uint64_t BSResource_ID_ctor_char_BSResourceID(uint64_t, uint64_t);
 
-void BSScaleformFileOpener_ExistsIn(uint64_t argument1)
+void BSScaleformFileOpener_ExistsIn(uint64_t apFilePath)
 {
   uint64_t value1;
-  uint64_t value2;
+  uint64_t bSResourceID;
   uint8_t buffer18 [16];
 
   value1 = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
-  value2 = BSResource_ID_ctor_char_BSResourceID((uint64_t)(buffer18), (uint64_t)(argument1));
-  BSResource_IEntryDB_ExistsIn((uint64_t)(value1), (uint64_t)(value2));
+  bSResourceID = BSResource_ID_ctor_char_BSResourceID((uint64_t)(buffer18), (uint64_t)(apFilePath));
+  BSResource_IEntryDB_ExistsIn((uint64_t)(value1), (uint64_t)(bSResourceID));
   return;
 }
 }   // namespace ns_BSScaleformFileOpener_ExistsIn
@@ -1436,17 +1436,17 @@ void BSTIntrusiveRBTree_Rotate_ScaleformFile_FileData_2_RightLeft(StreamRequestN
 namespace ns_BSTObjectArena_ctor_ScaleformFile {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 
-int64_t BSTObjectArena_ctor_ScaleformFile(int64_t argument1)
+int64_t BSTObjectArena_ctor_ScaleformFile(int64_t self)
 {
   BSTObjectArenaScrapAllocBase_ctor();
-  *(uint64_t *)(argument1 + 0x18) = 0;
-  *(uint64_t *)(argument1 + 0x20) = 0;
-  *(uint64_t *)(argument1 + 8) = 0;
-  *(uint64_t **)(argument1 + 0x10) = (uint64_t *)(argument1 + 8);
-  *(uint64_t *)(argument1 + 0x28) = 0;
-  *(uint64_t *)(argument1 + 0x30) = 0;
-  *(uint32_t *)(argument1 + 0x38) = 0;
-  return argument1;
+  *(uint64_t *)(self + 0x18) = 0;
+  *(uint64_t *)(self + 0x20) = 0;
+  *(uint64_t *)(self + 8) = 0;
+  *(uint64_t **)(self + 0x10) = (uint64_t *)(self + 8);
+  *(uint64_t *)(self + 0x28) = 0;
+  *(uint64_t *)(self + 0x30) = 0;
+  *(uint32_t *)(self + 0x38) = 0;
+  return self;
 }
 }   // namespace ns_BSTObjectArena_ctor_ScaleformFile
 
@@ -2199,14 +2199,14 @@ bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(__int64);
 void Scaleform_RefCountImplCore_dtor(__int64);
 void BSResource_EntryQueue_Push_ScaleformFile(__int64, __int64);
 
-void ScaleformFile_MemoryFile_dtor(__int64 a0)
+void ScaleformFile_MemoryFile_dtor(__int64 self)
 {
     __int64 v1004;
     __int64 v1005;
     __int64 v1006;
     __int64 v1007;
     __int64 v1008;
-    unsigned char v1013;
+    unsigned char releaseEntryAction;
     unsigned int v1022;
     __int64 v1023;
     unsigned int v1024;
@@ -2223,15 +2223,15 @@ void ScaleformFile_MemoryFile_dtor(__int64 a0)
     __int64 t5;
     __int64 t8;
     __int64 t10;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 48));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 48));
     v1005 = (__int64)((__int64)ScaleformFile_MemoryFile_vftable);
-    v1006 = (__int64)((__int64)(a0));
-    *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1005);
+    v1006 = (__int64)((__int64)(self));
+    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1005);
     if (v1004 != (__int64)0) {
         v1007 = (__int64)(v1004);
         v1008 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ScaleformFile));
-        v1013 = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1007));
-        if (v1013 != (unsigned char)0) {
+        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1007));
+        if (releaseEntryAction != (unsigned char)0) {
             v1022 = (unsigned int)(*(int*)((char*)(v1008) + 2480));
             v1023 = (__int64)(v1004);
             v1024 = (unsigned int)(v1022 + (unsigned int)1);
@@ -2840,15 +2840,15 @@ void* ScaleformFile_MemoryFile_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_BSResource_Streamer_AcquireEntry_ScaleformFile {
 extern void BSFixedString_operator_assign(uint64_t, uint64_t);
 
-uint64_t BSResource_Streamer_AcquireEntry_ScaleformFile(int64_t argument1,int64_t argument2,int64_t argument3)
+uint64_t BSResource_Streamer_AcquireEntry_ScaleformFile(int64_t self,int64_t apReq,int64_t arArgs)
 {
   uint64_t value1;
 
-  value1 = *(uint64_t *)(argument2 + 0x38);
-  argument1 = (((((argument2 - argument1) + -0x80) >> 6) & 0xffffffffU) + 0x60) * 0x10 + argument1;
-  BSFixedString_operator_assign((uint64_t)(argument3), (uint64_t)(argument1));
-  BSFixedString_operator_assign((uint64_t)(argument3 + 8), (uint64_t)(argument1 + 8));
-  *(uint64_t *)(argument2 + 0x38) = 0;
+  value1 = *(uint64_t *)(apReq + 0x38);
+  self = (((((apReq - self) + -0x80) >> 6) & 0xffffffffU) + 0x60) * 0x10 + self;
+  BSFixedString_operator_assign((uint64_t)(arArgs), (uint64_t)(self));
+  BSFixedString_operator_assign((uint64_t)(arArgs + 8), (uint64_t)(self + 8));
+  *(uint64_t *)(apReq + 0x38) = 0;
   return value1;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_ScaleformFile
@@ -4063,15 +4063,15 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 extern uint64_t ScaleformFile_FileData_QEmptyFileData(void);
 
-void ScaleformFile_DBTraits_Destroy(int64_t *argument1)
+void ScaleformFile_DBTraits_Destroy(int64_t *arpData)
 {
   int64_t value1;
-  int64_t value2;
+  int64_t emptyFileData;
 
-  value1 = *argument1;
-  *argument1 = 0;
-  value2 = ScaleformFile_FileData_QEmptyFileData();
-  if (value1 == value2) {
+  value1 = *arpData;
+  *arpData = 0;
+  emptyFileData = ScaleformFile_FileData_QEmptyFileData();
+  if (value1 == emptyFileData) {
     return;
   }
   if (value1 != 0) {
@@ -4225,29 +4225,29 @@ uint64_t BSResource_REntryCache_Acquire_lambda_7706abfa(uint8_t *, uint8_t *, ui
 uint8_t * BSResource_REntryCache_AcquireIfExist_ScaleformFile(uint8_t *, uint8_t *);
 void BSResource_REntryCache_NoOpFunctor_ScaleformFile(uint8_t *);
 
-bool BSResource_EntryDBBase_GetEntry_ScaleformFile(uint8_t *self,uint8_t *a1, uint8_t **a2,bool a3)
+bool BSResource_EntryDBBase_GetEntry_ScaleformFile(uint8_t *self,uint8_t *arNameID, uint8_t **arpEntry,bool abCreateIfNotExist)
 {
-    bool v1;
+    bool exists;
     uint8_t *v2;
     uint8_t *home_18;
     uint8_t **s18 [2];
 
-    if (a3) {
-        v2 = BSResource_REntryCache_Acquire_ScaleformFile_FileData ((uint8_t *)(self + 0x80),a1,(vfunc_t (__cdecl *))(BSResource_REntryCache_NoOpFunctor_ScaleformFile));
+    if (abCreateIfNotExist) {
+        v2 = BSResource_REntryCache_Acquire_ScaleformFile_FileData ((uint8_t *)(self + 0x80),arNameID,(vfunc_t (__cdecl *))(BSResource_REntryCache_NoOpFunctor_ScaleformFile));
     }
     else {
-        v2 = BSResource_REntryCache_AcquireIfExist_ScaleformFile((uint8_t *)(self + 0x80),a1);
+        v2 = BSResource_REntryCache_AcquireIfExist_ScaleformFile((uint8_t *)(self + 0x80),arNameID);
         if (v2 == (uint8_t *)0x0) {
             BSResource_SDirectory2_GetReader((uint8_t *)&home_18);
-            v1 = BSResource_SDirectory2_Exists(home_18,a1);
-            if (v1) {
+            exists = BSResource_SDirectory2_Exists(home_18,arNameID);
+            if (exists) {
                 s18[0] = &home_18;
-                v2 = (uint8_t *)BSResource_REntryCache_Acquire_lambda_7706abfa((uint8_t *)(self + 0x80),a1,s18);
+                v2 = (uint8_t *)BSResource_REntryCache_Acquire_lambda_7706abfa((uint8_t *)(self + 0x80),arNameID,s18);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader((uint8_t *)home_18);
         }
     }
-    *a2 = v2;
+    *arpEntry = v2;
     return v2 != (uint8_t *)0x0;
 }
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_ScaleformFile
@@ -4576,11 +4576,11 @@ __int64 Scaleform_MemoryFile_LGetLength(Obj* p)
 namespace ns_Scaleform_MemoryFile_LSeek {
 typedef uint64_t (*Callback0R)(void);
 
-int64_t Scaleform_MemoryFile_LSeek(int64_t *argument1)
+int64_t Scaleform_MemoryFile_LSeek(int64_t *self)
 {
   int value1;
 
-  value1 = (int32_t)(((Callback0R)(*(uint64_t *)(*argument1 + 0x70)))());
+  value1 = (int32_t)(((Callback0R)(*(uint64_t *)(*self + 0x70)))());
   return (int64_t)value1;
 }
 }   // namespace ns_Scaleform_MemoryFile_LSeek
@@ -6473,11 +6473,11 @@ void BSResource_Streamer_TableInsert_ScaleformFile(StreamSlotArray* object, Stre
 
 // @f4 0x14211a450
 namespace ns_BSResource_Streamer_TableRemove_ScaleformFile {
-void BSResource_Streamer_TableRemove_ScaleformFile(int64_t argument1,int64_t argument2)
+void BSResource_Streamer_TableRemove_ScaleformFile(int64_t self,int64_t apReq)
 {
-  **(uint64_t **)(argument2 + 0x30) = *(uint64_t *)(argument1 + 0x718);
-  *(uint64_t *)(argument2 + 0x30) = 0;
-  *(int *)(argument1 + 0x720) = *(int *)(argument1 + 0x720) + -1;
+  **(uint64_t **)(apReq + 0x30) = *(uint64_t *)(self + 0x718);
+  *(uint64_t *)(apReq + 0x30) = 0;
+  *(int *)(self + 0x720) = *(int *)(self + 0x720) + -1;
   return;
 }
 }   // namespace ns_BSResource_Streamer_TableRemove_ScaleformFile

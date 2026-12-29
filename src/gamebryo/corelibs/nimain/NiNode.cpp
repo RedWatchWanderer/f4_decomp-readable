@@ -653,9 +653,9 @@ void NiNode_dtor(Object* apThis)
 {
 	apThis->pVtable = NiNode_vftable;
 	NiNode_DetachAllChildren();
-	unsigned __int64 v0 = apThis->u128;
+	unsigned __int64 u1282 = apThis->u128;
 	apThis->pVtable120 = NiTArray_vftable_NiAVObject_NiTNewInterface;
-	NiTNewInterface_NiPointer_NiAVObject_Deallocate(v0);
+	NiTNewInterface_NiPointer_NiAVObject_Deallocate(u1282);
 	NiAVObject_dtor(apThis);
 }
 }   // namespace ns_NiNode_dtor
@@ -679,24 +679,24 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void NiNode_InsertChildAt(uint64_t arg1, uint32_t arg2, uint64_t arg3)
+void NiNode_InsertChildAt(uint64_t self, uint32_t i, uint64_t pkChild)
 {
     uint64_t outputValue1;
-    if (!(arg3 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value);
-        NiAVObject_AttachParent(arg3, arg1);
-        outputValue1 = arg3;
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value);
-        NiTArray_InsertAt(arg1 + 0x120, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
-        const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value));
+    if (!(pkChild == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value);
+        NiAVObject_AttachParent(pkChild, self);
+        outputValue1 = pkChild;
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value);
+        NiTArray_InsertAt(self + 0x120, i, reinterpret_cast<uintptr_t>(&outputValue1));
+        const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
         if (!(atomicValue721 != 0)) {
-            const uint64_t value781 = *reinterpret_cast<const uint64_t*>(arg3);
-            reinterpret_cast<DispatchInterface141b98ae0_54*>(arg3)->Invoke();
+            const uint64_t value781 = *reinterpret_cast<const uint64_t*>(pkChild);
+            reinterpret_cast<DispatchInterface141b98ae0_54*>(pkChild)->Invoke();
         }
-        const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value));
+        const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pkChild)->value));
         if (!(atomicValue871 != 0)) {
-            const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arg3);
-            reinterpret_cast<DispatchInterface141b98ae0_63*>(arg3)->Invoke();
+            const uint64_t value931 = *reinterpret_cast<const uint64_t*>(pkChild);
+            reinterpret_cast<DispatchInterface141b98ae0_63*>(pkChild)->Invoke();
         }
     }
 }
@@ -715,12 +715,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiNode_DetachChild(uint64_t arg1, uint64_t arg2)
+uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98b60_15*>(value41 + 0x1e0))(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98b60_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;
@@ -862,12 +862,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiNode_DetachChildAt(uint64_t arg1, uint64_t arg2)
+uint64_t NiNode_DetachChildAt(uint64_t self, uint64_t i)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98cb0_15*>(value41 + 0x1f0))(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98cb0_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;
@@ -998,12 +998,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiNode_SetAt(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98ea0_15*>(value41 + 0x200))(arg1, arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141b98ea0_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;

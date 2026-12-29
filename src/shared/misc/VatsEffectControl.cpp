@@ -600,7 +600,7 @@ void VatsEffectControl_ClearTargets(void)
     unsigned int value2;
     __int64 count2;
     __int64 ptr2;
-    int value4;
+    int interlockedDecrement;
     BSSpinLock_Lock((__int64)TargetArrayLock, 0);
     __int64 cursor = *(__int64*)VatsEffectControl_Targets;
     if (cursor != 0) {
@@ -610,8 +610,8 @@ void VatsEffectControl_ClearTargets(void)
             do {
                 ptr = *(__int64*)cursor;
                 if (ptr != 0) {
-                    value4 = _InterlockedDecrement((long*)ptr);
-                    if (value4 == 0) {
+                    interlockedDecrement = _InterlockedDecrement((long*)ptr);
+                    if (interlockedDecrement == 0) {
                         VatsEffectTarget_dtor(ptr);
                         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                             MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
@@ -660,11 +660,11 @@ void VatsEffectControl_ClearTargets(void)
 namespace ns_VatsEffectControl_FindAvailableParts {
 uint64_t BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(uint64_t, uint64_t);
 
-uint64_t VatsEffectControl_FindAvailableParts(uint64_t arg1, uint64_t arg2)
+uint64_t VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObject)
 {
     uint64_t outputValue1;
-    outputValue1 = arg1;
-    const uint64_t callResult1 = BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = auiParts_out;
+    const uint64_t callResult1 = BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(apObject, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_VatsEffectControl_FindAvailableParts
@@ -2020,22 +2020,22 @@ unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, Arg
 namespace ns_VatsEffectControl_lambda_b31e7909_operator_call {
 extern void BSGeometrySegmentFlagData_ApplyTo(uint64_t, uint64_t);
 
-uint64_t VatsEffectControl_lambda_b31e7909_operator_call(int64_t *argument1,int64_t *argument2)
+uint64_t VatsEffectControl_lambda_b31e7909_operator_call(int64_t *self,int64_t *arSegmentState)
 {
   int64_t value1;
   int value2;
 
-  if (*(char *)(*argument1 + 0xa0) != '\0') {
-    BSGeometrySegmentFlagData_ApplyTo((uint64_t)(argument2 + 1), (uint64_t)(*argument2));
+  if (*(char *)(*self + 0xa0) != '\0') {
+    BSGeometrySegmentFlagData_ApplyTo((uint64_t)(arSegmentState + 1), (uint64_t)(*arSegmentState));
   }
-  value1 = *argument2;
+  value1 = *arSegmentState;
   if ((*(char *)(value1 + 0x3d) != '\0') && (*(uint32_t *)(value1 + 0x34) > 0)) {
     value2 = 1;
   }
   else {
     value2 = *(int *)(value1 + 0x28);
   }
-  *(int *)argument1[1] = *(int *)argument1[1] + value2;
+  *(int *)self[1] = *(int *)self[1] + value2;
   return 1;
 }
 }   // namespace ns_VatsEffectControl_lambda_b31e7909_operator_call
@@ -2515,23 +2515,23 @@ int Find_uint_ArrayEqualFunctor(const Arr* self, const uint32_t* key, uint32_t s
 
 // @f4 0x1401eb410
 namespace ns_Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int {
-void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(int64_t *argument1,int *argument2)
+void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(int64_t *arArray,int *arValue)
 
 {
 
   uint32_t value1;
 
-  uint32_t value2;
+  uint32_t index;
 
-  int64_t value3;
+  int64_t index2;
 
   value1 = 0xffffffff;
 
-  value2 = 0;
+  index = 0;
 
-  if (*(uint32_t *)(argument1 + 2) != 0) {
+  if (*(uint32_t *)(arArray + 2) != 0) {
 
-    value3 = 0;
+    index2 = 0;
 
     do {
 
@@ -2541,17 +2541,17 @@ void Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(int64_t *argument1,int
 
       }
 
-      if (*(int *)(value3 + *argument1) == *argument2) {
+      if (*(int *)(index2 + *arArray) == *arValue) {
 
-        value1 = value2;
+        value1 = index;
 
       }
 
-      value2 = value2 + 1;
+      index = index + 1;
 
-      value3 = value3 + 4;
+      index2 = index2 + 4;
 
-    } while (value2 < *(uint32_t *)(argument1 + 2));
+    } while (index < *(uint32_t *)(arArray + 2));
 
   }
 
@@ -3974,10 +3974,10 @@ namespace ns_BSGeometrySegmentFlagData_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BSTScatterTableBase_dtor_uint_BSFixedString(uint64_t);
 
-uint64_t BSGeometrySegmentFlagData_dtor(uint64_t arg1)
+uint64_t BSGeometrySegmentFlagData_dtor(uint64_t self)
 {
-    BSFixedString_dtor((arg1 + 0x30));
-    return BSTScatterTableBase_dtor_uint_BSFixedString(arg1 + 0x8);
+    BSFixedString_dtor((self + 0x30));
+    return BSTScatterTableBase_dtor_uint_BSFixedString(self + 0x8);
 }
 }   // namespace ns_BSGeometrySegmentFlagData_dtor
 
@@ -3991,11 +3991,11 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t arg1)
+uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
 {
-    BSFixedString_dtor((arg1 + 0x38));
-    const uint64_t callResult2 = BSTScatterTableBase_dtor_uint_BSFixedString(arg1 + 0x10);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    BSFixedString_dtor((self + 0x38));
+    const uint64_t callResult2 = BSTScatterTableBase_dtor_uint_BSFixedString(self + 0x10);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (value3 == 0) {
         return callResult2;
     }
@@ -4987,8 +4987,8 @@ void VatsEffectTarget_HighlightPart_VatsEffectControl(Object* apThis, unsigned i
 	{
 	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->k38, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	}
-	unsigned __int64 r1 = BSGeometrySegmentFlagData_SetSegmentBoneName(&apThis->k38, (((unsigned char)((unsigned int)auiArg1) << 8) | (unsigned char)((unsigned int)auiArg2)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-	unsigned __int64 v0 = r1;
+	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&apThis->k38, (((unsigned char)((unsigned int)auiArg1) << 8) | (unsigned char)((unsigned int)auiArg2)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+	unsigned __int64 v0 = setSegmentBoneName;
 	apThis->ua0 = 1;
 }
 }   // namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl
@@ -5156,18 +5156,18 @@ void* BSTScatterTableEntry_QKey_uint_BSFixedString(void* self) { return self; }
 
 // @f4 0x1401ed4b0
 namespace ns_BSGeometrySegmentData_QNumDraws {
-uint32_t BSGeometrySegmentData_QNumDraws(uint64_t arg1)
+uint32_t BSGeometrySegmentData_QNumDraws(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x3d);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3d);
     if (value1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x28);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x28);
         return value2;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x34);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x34);
     if (value2 > 0) {
         return 1;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x28);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x28);
     return value3;
 }
 }   // namespace ns_BSGeometrySegmentData_QNumDraws
@@ -5200,8 +5200,8 @@ void operator_ne_BSFixedString_char(void*, unsigned __int64);
 
 void VatsEffectTarget_QPartLit(unsigned __int64 auiArg0, unsigned char auiArg1)
 {
-	unsigned __int64 r0 = BSGeometrySegmentFlagData_GetSegmentBoneName(auiArg0 + 0x38, ((unsigned char)auiArg1 << 0x10) | 0xff00);
-	operator_ne_BSFixedString_char(BSGeometrySegmentFlagData_SegmentBoneDisabledC, r0);
+	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(auiArg0 + 0x38, ((unsigned char)auiArg1 << 0x10) | 0xff00);
+	operator_ne_BSFixedString_char(BSGeometrySegmentFlagData_SegmentBoneDisabledC, segmentBoneName);
 }
 }   // namespace ns_VatsEffectTarget_QPartLit
 
@@ -5577,8 +5577,8 @@ unsigned __int64 BSGeometrySegmentFlagData_SetAllSegmentBoneNames(void*, void*);
 
 void VatsEffectTarget_UnhighlightAll(Object* apThis)
 {
-	unsigned __int64 r0 = BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->k38, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 setAllSegmentBoneNames = BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->k38, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+	unsigned __int64 v0 = setAllSegmentBoneNames;
 	apThis->ua0 = 0;
 }
 }   // namespace ns_VatsEffectTarget_UnhighlightAll

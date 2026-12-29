@@ -374,23 +374,23 @@ uint8_t* BSFixedStringCS_QString(uint8_t*);
 uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, uint8_t* a2)
 {
     uint16_t v0;
-    uint8_t* r0;
-    uint8_t* r1;
+    uint8_t* string;
+    uint8_t* string2;
     uint16_t t2;
     uint64_t t3;
     uint64_t t4;
-    bool r5;
+    bool setDisplayInfo;
     *(uint64_t*)(a0) = (uint64_t)0;
     *(uint32_t*)(a0 + 0x8) = 0;
-    r0 = BSFixedStringCS_QString((a2 + 0xe8));
-    r1 = BSFixedStringCS_QString((a2 + 0xe0));
-    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)*(uint64_t*)(a1), (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, r1, (uint8_t*)r0, (int32_t)*(uint32_t*)(a2 + 0xf0), (uint8_t*)(a2 + 0xf8));
+    string = BSFixedStringCS_QString((a2 + 0xe8));
+    string2 = BSFixedStringCS_QString((a2 + 0xe0));
+    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)*(uint64_t*)(a1), (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, (uint8_t*)string, (int32_t)*(uint32_t*)(a2 + 0xf0), (uint8_t*)(a2 + 0xf8));
     t2 = *(uint16_t*)(a2 + 0xd4);
     if (((uint16_t)0x0 != (uint16_t)((uint16_t)t2 & (uint16_t)0xfff))) {
         t3 = *(uint64_t*)(a0 + 0x10);
         t4 = *(uint64_t*)(a0);
-        r5 = Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo((uint8_t*)t4, (uint8_t*)t3, a2);
-        v0 = (uint16_t)r5;
+        setDisplayInfo = Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo((uint8_t*)t4, (uint8_t*)t3, a2);
+        v0 = (uint16_t)setDisplayInfo;
     } else {
         v0 = (uint16_t)((uint16_t)t2 & (uint16_t)0xfff);
     }
@@ -614,12 +614,12 @@ void* Object::BSGFxDisplayObject_GetDisplayObject() const
 namespace ns_BSGFxDisplayObject_GetAlphaNormalized {
 uint64_t Scaleform_GFx_DisplayObjectBase_GetCxform(uint64_t, uint64_t, uint64_t, uint64_t);
 
-float BSGFxDisplayObject_GetAlphaNormalized(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+float BSGFxDisplayObject_GetAlphaNormalized(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x60);
-    const uint64_t value3 = Scaleform_GFx_DisplayObjectBase_GetCxform(value2, arg2, arg3, arg4);
-    const float value4 = *reinterpret_cast<const float*>(value3 + 0xc);
+    const uint64_t cxform = Scaleform_GFx_DisplayObjectBase_GetCxform(value2, arg2, arg3, arg4);
+    const float value4 = *reinterpret_cast<const float*>(cxform + 0xc);
     return value4;
 }
 }   // namespace ns_BSGFxDisplayObject_GetAlphaNormalized
@@ -785,16 +785,16 @@ BSGFxDisplayObjectScopedUpdate::BSGFxDisplayObjectScopedUpdate(BSGFxDisplayObjec
 namespace ns_BSGFxDisplayObjectScopedUpdate_dtor {
 uint64_t Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(uint64_t, uint64_t, uint64_t);
 
-void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t arg1)
+void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg1 + 0x1c4);
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x1c4);
     if (static_cast<uint16_t>(0) == (static_cast<uint16_t>(static_cast<uint32_t>(value1)) & static_cast<uint16_t>(0xfff))) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(value4, value3, (arg1 + 0xf0));
+    Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(value4, value3, (self + 0xf0));
     return;
 }
 }   // namespace ns_BSGFxDisplayObjectScopedUpdate_dtor

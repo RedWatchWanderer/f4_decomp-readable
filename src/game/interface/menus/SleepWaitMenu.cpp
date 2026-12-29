@@ -92,7 +92,7 @@ extern uint32_t UserEvents_QActivate_local_static_guard;
 extern uint32_t UserEvents_QAccept_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool SleepWaitMenu_OnButtonEventRelease(char* arg0, char* arg1)
+bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
     uint32_t value1 = UserEvents_QAccept_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -102,7 +102,7 @@ bool SleepWaitMenu_OnButtonEventRelease(char* arg0, char* arg1)
         atexit_atonexit(atexit_UserEvents_QAccept_AcceptStr);
     }
     char* value6 = UserEvents_QAccept_AcceptStr;
-    char* value7 = *reinterpret_cast<char**>(arg1);
+    char* value7 = *reinterpret_cast<char**>(arEventName);
     if (value7 != value6) {
         uint32_t value8 = UserEvents_QActivate_local_static_guard;
         if ((value8 & 1) == 0) {
@@ -112,11 +112,11 @@ bool SleepWaitMenu_OnButtonEventRelease(char* arg0, char* arg1)
             atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
         }
         char* value13 = UserEvents_QActivate_ActivateStr;
-        char* value14 = *reinterpret_cast<char**>(arg1);
+        char* value14 = *reinterpret_cast<char**>(arEventName);
         if (value14 != value13) {
             char* result16 = UserEvents_QCancel();
             char* value17 = *reinterpret_cast<char**>(result16);
-            char* value18 = *reinterpret_cast<char**>(arg1);
+            char* value18 = *reinterpret_cast<char**>(arEventName);
             if (value18 == value17) {
                 char* value19 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 char* result20 = InterfaceStrings_QSleepWaitMenu(value17);
@@ -125,10 +125,10 @@ bool SleepWaitMenu_OnButtonEventRelease(char* arg0, char* arg1)
             }
             return false;
         }
-        SleepWaitMenu_OnAccept(arg0);
+        SleepWaitMenu_OnAccept(self);
         return true;
     }
-    SleepWaitMenu_OnAccept(arg0);
+    SleepWaitMenu_OnAccept(self);
     return true;
 }
 }   // namespace ns_SleepWaitMenu_OnButtonEventRelease
@@ -341,10 +341,10 @@ char* HoursPassed_QEventSource();
 void BSTEventSource_HoursPassed_Event_Notify(char*, uint8_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HoursPassed_NotifyOfHoursPassed(uint8_t arg0)
+void HoursPassed_NotifyOfHoursPassed(uint8_t abSleeping)
 {
     uint8_t out1;
-    out1 = arg0;
+    out1 = abSleeping;
     char* result1 = HoursPassed_QEventSource();
     BSTEventSource_HoursPassed_Event_Notify(result1, &out1);
 }

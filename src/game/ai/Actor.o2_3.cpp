@@ -35,6 +35,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "fields/Actor.h"
 
 // @f4 0x140dde260
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -4166,17 +4167,17 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 
-uint64_t BSTScatterTableDefaultKVStorage_ctor_BSResponse(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableDefaultKVStorage_ctor_BSResponse(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aValue);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(aValue);
     if (value4 == 0) {
-        return arg1;
+        return self;
     }
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value4)->value);
-    return arg1;
+    return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSResponse
 
@@ -4192,16 +4193,16 @@ struct Target {
     void* unk10;
 };
 
-extern "C" Target* BSTScatterTableEntry_ctor_BSResponse(Target* self, void* param_rdx, const void* param_r8, RefCounted** param_r9)
+extern "C" Target* BSTScatterTableEntry_ctor_BSResponse(Target* self, void* apNext, const void* aKey, RefCounted** aValue)
 {
-    BSFixedString_ctor_2(&self->str, param_r8);
-    RefCounted* obj = *param_r9;
+    BSFixedString_ctor_2(&self->str, aKey);
+    RefCounted* obj = *aValue;
     self->ptr = obj;
-    RefCounted* obj2 = *param_r9;
+    RefCounted* obj2 = *aValue;
     if (obj2 != nullptr) {
         _InterlockedIncrement(&obj2->refCount);
     }
-    self->unk10 = param_rdx;
+    self->unk10 = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSResponse
@@ -4380,12 +4381,12 @@ InitRecord* ActorMovementData_ctor(InitRecord* self)
 // @f4 0x140de1bb0
 namespace ns_ActorStance_ctor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ActorStance_ctor(char* p0, uint8_t p1, uint8_t p2, uint8_t p3)
+char* ActorStance_ctor(char* self, uint8_t aeStance, uint8_t aeStanceModifier, uint8_t abMirrored)
 {
-    *reinterpret_cast<uint8_t*>(p0) = p1;
-    *reinterpret_cast<uint8_t*>((p0 + 0x1)) = p2;
-    *reinterpret_cast<uint8_t*>((p0 + 0x2)) = p3;
-    return p0;
+    *reinterpret_cast<uint8_t*>(self) = aeStance;
+    *reinterpret_cast<uint8_t*>((self + 0x1)) = aeStanceModifier;
+    *reinterpret_cast<uint8_t*>((self + 0x2)) = abMirrored;
+    return self;
 }
 }   // namespace ns_ActorStance_ctor
 
@@ -4405,13 +4406,13 @@ namespace ns_AliasAddPackagesToListFunc_ctor {
 extern char AliasAddPackagesToListFunc_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* AliasAddPackagesToListFunc_ctor(char* p0, char* p1, char* p2)
+char* AliasAddPackagesToListFunc_ctor(char* self, char* arListA, char* arCurrentPackage)
 {
-    *reinterpret_cast<char**>((p0 + 0x8)) = p1;
-    *reinterpret_cast<char**>((p0 + 0x10)) = p2;
-    *reinterpret_cast<char**>(p0) = AliasAddPackagesToListFunc_vftable;
-    *reinterpret_cast<uint8_t*>((p0 + 0x18)) = 0x0;
-    return p0;
+    *reinterpret_cast<char**>((self + 0x8)) = arListA;
+    *reinterpret_cast<char**>((self + 0x10)) = arCurrentPackage;
+    *reinterpret_cast<char**>(self) = AliasAddPackagesToListFunc_vftable;
+    *reinterpret_cast<uint8_t*>((self + 0x18)) = 0x0;
+    return self;
 }
 }   // namespace ns_AliasAddPackagesToListFunc_ctor
 
@@ -4488,12 +4489,12 @@ namespace ns_BGSFootstepEvent_ctor {
 void BSFixedString_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BGSFootstepEvent_ctor(char* p0, void* p1, char* p2)
+char* BGSFootstepEvent_ctor(char* self, void* arTag, char* arActor)
 {
-    uint32_t v1 = *reinterpret_cast<uint32_t*>(p2);
-    *reinterpret_cast<uint32_t*>(((p0 + 0x8) - 0x8)) = v1;
-    BSFixedString_ctor_2((p0 + 0x8));
-    return p0;
+    uint32_t v1 = *reinterpret_cast<uint32_t*>(arActor);
+    *reinterpret_cast<uint32_t*>(((self + 0x8) - 0x8)) = v1;
+    BSFixedString_ctor_2((self + 0x8));
+    return self;
 }
 }   // namespace ns_BGSFootstepEvent_ctor
 
@@ -4758,88 +4759,88 @@ DefaultMessageMap::DefaultMessageMap() {
 // @f4 0x140de2200
 namespace ns_DetectionData_ctor_Actor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* DetectionData_ctor_Actor(char* arg0, char* arg1)
+char* DetectionData_ctor_Actor(char* self, char* arg1)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
-    *reinterpret_cast<uint32_t*>(arg0) = value1;
+    *reinterpret_cast<uint32_t*>(self) = value1;
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x4));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x4)) = value2;
+    *reinterpret_cast<uint32_t*>((self + 0x4)) = value2;
     uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = value3;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = value3;
     uint32_t value4 = *reinterpret_cast<uint32_t*>((arg1 + 0xC));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xC)) = value4;
+    *reinterpret_cast<uint32_t*>((self + 0xC)) = value4;
     uint32_t value5 = *reinterpret_cast<uint32_t*>((arg1 + 0x10));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = value5;
+    *reinterpret_cast<uint32_t*>((self + 0x10)) = value5;
     uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x14));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x14)) = value6;
+    *reinterpret_cast<uint32_t*>((self + 0x14)) = value6;
     uint32_t value7 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = value7;
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = value7;
     uint32_t value8 = *reinterpret_cast<uint32_t*>((arg1 + 0x1C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x1C)) = value8;
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value8;
     uint32_t value9 = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x20)) = value9;
+    *reinterpret_cast<uint32_t*>((self + 0x20)) = value9;
     uint32_t value10 = *reinterpret_cast<uint32_t*>((arg1 + 0x24));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x24)) = value10;
+    *reinterpret_cast<uint32_t*>((self + 0x24)) = value10;
     uint32_t value11 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = value11;
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = value11;
     uint32_t value12 = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x2C)) = value12;
+    *reinterpret_cast<uint32_t*>((self + 0x2C)) = value12;
     uint32_t value13 = *reinterpret_cast<uint32_t*>((arg1 + 0x30));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = value13;
+    *reinterpret_cast<uint32_t*>((self + 0x30)) = value13;
     uint32_t value14 = *reinterpret_cast<uint32_t*>((arg1 + 0x34));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x34)) = value14;
+    *reinterpret_cast<uint32_t*>((self + 0x34)) = value14;
     uint32_t value15 = *reinterpret_cast<uint32_t*>((arg1 + 0x38));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x38)) = value15;
+    *reinterpret_cast<uint32_t*>((self + 0x38)) = value15;
     uint32_t value16 = *reinterpret_cast<uint32_t*>((arg1 + 0x3C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x3C)) = value16;
+    *reinterpret_cast<uint32_t*>((self + 0x3C)) = value16;
     uint32_t value17 = *reinterpret_cast<uint32_t*>((arg1 + 0x40));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x40)) = value17;
+    *reinterpret_cast<uint32_t*>((self + 0x40)) = value17;
     uint32_t value18 = *reinterpret_cast<uint32_t*>((arg1 + 0x44));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x44)) = value18;
+    *reinterpret_cast<uint32_t*>((self + 0x44)) = value18;
     uint32_t value19 = *reinterpret_cast<uint32_t*>((arg1 + 0x48));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x48)) = value19;
+    *reinterpret_cast<uint32_t*>((self + 0x48)) = value19;
     uint32_t value20 = *reinterpret_cast<uint32_t*>((arg1 + 0x4C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x4C)) = value20;
+    *reinterpret_cast<uint32_t*>((self + 0x4C)) = value20;
     uint32_t value21 = *reinterpret_cast<uint32_t*>((arg1 + 0x50));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x50)) = value21;
+    *reinterpret_cast<uint32_t*>((self + 0x50)) = value21;
     uint32_t value22 = *reinterpret_cast<uint32_t*>((arg1 + 0x54));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x54)) = value22;
+    *reinterpret_cast<uint32_t*>((self + 0x54)) = value22;
     uint32_t value23 = *reinterpret_cast<uint32_t*>((arg1 + 0x58));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x58)) = value23;
+    *reinterpret_cast<uint32_t*>((self + 0x58)) = value23;
     uint32_t value24 = *reinterpret_cast<uint32_t*>((arg1 + 0x5C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x5C)) = value24;
+    *reinterpret_cast<uint32_t*>((self + 0x5C)) = value24;
     uint32_t value25 = *reinterpret_cast<uint32_t*>((arg1 + 0x60));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x60)) = value25;
+    *reinterpret_cast<uint32_t*>((self + 0x60)) = value25;
     uint32_t value26 = *reinterpret_cast<uint32_t*>((arg1 + 0x64));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x64)) = value26;
+    *reinterpret_cast<uint32_t*>((self + 0x64)) = value26;
     uint32_t value27 = *reinterpret_cast<uint32_t*>((arg1 + 0x68));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x68)) = value27;
+    *reinterpret_cast<uint32_t*>((self + 0x68)) = value27;
     uint32_t value28 = *reinterpret_cast<uint32_t*>((arg1 + 0x6C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x6C)) = value28;
+    *reinterpret_cast<uint32_t*>((self + 0x6C)) = value28;
     uint32_t value29 = *reinterpret_cast<uint32_t*>((arg1 + 0x70));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x70)) = value29;
+    *reinterpret_cast<uint32_t*>((self + 0x70)) = value29;
     uint32_t value30 = *reinterpret_cast<uint32_t*>((arg1 + 0x74));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x74)) = value30;
+    *reinterpret_cast<uint32_t*>((self + 0x74)) = value30;
     uint32_t value31 = *reinterpret_cast<uint32_t*>((arg1 + 0x78));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x78)) = value31;
+    *reinterpret_cast<uint32_t*>((self + 0x78)) = value31;
     uint32_t value32 = *reinterpret_cast<uint32_t*>((arg1 + 0x7C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x7C)) = value32;
+    *reinterpret_cast<uint32_t*>((self + 0x7C)) = value32;
     uint32_t value33 = *reinterpret_cast<uint32_t*>((arg1 + 0x80));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x80)) = value33;
+    *reinterpret_cast<uint32_t*>((self + 0x80)) = value33;
     uint32_t value34 = *reinterpret_cast<uint32_t*>((arg1 + 0x84));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x84)) = value34;
-    return arg0;
+    *reinterpret_cast<uint32_t*>((self + 0x84)) = value34;
+    return self;
 }
 }   // namespace ns_DetectionData_ctor_Actor
 
 // @f4 0x140de22e0
 namespace ns_DetectionLevels_ctor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* DetectionLevels_ctor(char* p0, uint16_t p1, uint16_t p2)
+char* DetectionLevels_ctor(char* self, uint16_t aiVisualLevel, uint16_t aiSoundLevel)
 {
-    *reinterpret_cast<uint16_t*>(p0) = p1;
-    *reinterpret_cast<uint16_t*>((p0 + 0x2)) = p2;
-    return p0;
+    *reinterpret_cast<uint16_t*>(self) = aiVisualLevel;
+    *reinterpret_cast<uint16_t*>((self + 0x2)) = aiSoundLevel;
+    return self;
 }
 }   // namespace ns_DetectionLevels_ctor
 
@@ -4866,9 +4867,9 @@ struct EquipActorOutfitItemsFunctor {
     uint8_t unk40;
 };
 
-extern "C" EquipActorOutfitItemsFunctor* EquipActorOutfitItemsFunctor_ctor(EquipActorOutfitItemsFunctor* self, uint32_t a2, uint32_t a3, uint8_t a4)
+extern "C" EquipActorOutfitItemsFunctor* EquipActorOutfitItemsFunctor_ctor(EquipActorOutfitItemsFunctor* self, uint32_t auiOutfitID, uint32_t arInventoryOwner, uint8_t abQueueItem)
 {
-    uint8_t flag = a4;
+    uint8_t flag = abQueueItem;
     EquipActorOutfitItemsFunctor* obj = self;
     TESObjectREFR_HandleOutfitItemsFunctor_ctor(obj);
     obj->vtable = &EquipActorOutfitItemsFunctor_vftable;
@@ -4883,19 +4884,19 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* p0, char* p1, char* p2)
+char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutActorArray, char* arCrime)
 {
     uint32_t l30;
-    *reinterpret_cast<char**>(p0) = p1;
-    uint32_t v1 = *reinterpret_cast<uint32_t*>((p2 + 0xC));
+    *reinterpret_cast<char**>(self) = arOutActorArray;
+    uint32_t v1 = *reinterpret_cast<uint32_t*>((arCrime + 0xC));
     l30 = v1;
-    *reinterpret_cast<char**>((p0 + 0x8)) = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&l30, (p0 + 0x8));
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p2 + 0x8));
+    *reinterpret_cast<char**>((self + 0x8)) = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&l30, (self + 0x8));
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arCrime + 0x8));
     l30 = v3;
-    *reinterpret_cast<char**>((p0 + 0x10)) = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&l30, (p0 + 0x10));
-    return p0;
+    *reinterpret_cast<char**>((self + 0x10)) = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&l30, (self + 0x10));
+    return self;
 }
 }   // namespace ns_FindActorsToRespondToCrimeinHighListVisitor_ctor
 
@@ -4904,13 +4905,13 @@ namespace ns_InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR {
 void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* arg0, char* arg1)
+char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner)
 {
     uint32_t out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     out1 = value1;
-    InventoryInterface_Handle_ConstructHandle(arg0, &out1);
-    return arg0;
+    InventoryInterface_Handle_ConstructHandle(self, &out1);
+    return self;
 }
 }   // namespace ns_InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR
 
@@ -4998,12 +4999,12 @@ void IdleMovementData_ctor_Actor(char*);
 void BSFixedString_ctor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* IdleResultMovementData_ctor_Actor(char* p0)
+char* IdleResultMovementData_ctor_Actor(char* self)
 {
-    IdleMovementData_ctor_Actor(p0);
-    BSFixedString_ctor((p0 + 0xD0));
-    *reinterpret_cast<uint32_t*>((p0 + 0xD8)) = 0x0;
-    return p0;
+    IdleMovementData_ctor_Actor(self);
+    BSFixedString_ctor((self + 0xD0));
+    *reinterpret_cast<uint32_t*>((self + 0xD8)) = 0x0;
+    return self;
 }
 }   // namespace ns_IdleResultMovementData_ctor_Actor
 
@@ -5049,22 +5050,22 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 
 extern __declspec(thread) uint64_t PathingStreamScrapMaps_pInstance;
 
-uint64_t PathingStreamScrapMaps_ctor(uint64_t arg1)
+uint64_t PathingStreamScrapMaps_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x18) - 0x8) = 0;
-    BSTArrayBase_ctor((arg1 + 0x18));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 0;
-    BSTArrayBase_ctor(arg1 + 0x38);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = 0;
-    BSTArrayBase_ctor(arg1 + 0x58);
-    PathingStreamScrapMaps_pInstance = arg1;
-    return arg1;
+    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>((self + 0x18) - 0x8) = 0;
+    BSTArrayBase_ctor((self + 0x18));
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    BSTArrayBase_ctor(self + 0x38);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x48) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
+    BSTArrayBase_ctor(self + 0x58);
+    PathingStreamScrapMaps_pInstance = self;
+    return self;
 }
 }   // namespace ns_PathingStreamScrapMaps_ctor
 
@@ -5072,12 +5073,12 @@ uint64_t PathingStreamScrapMaps_ctor(uint64_t arg1)
 namespace ns_SetSubGraphFloatVariableFunctor_ctor {
 uint64_t BSFixedString_ctor_2();
 
-uint64_t SetSubGraphFloatVariableFunctor_ctor(uint64_t arg1, uint64_t arg2, float arg3)
+uint64_t SetSubGraphFloatVariableFunctor_ctor(uint64_t self, uint64_t arVariableName, float afVal)
 {
     BSFixedString_ctor_2();
-    *reinterpret_cast<uint8_t*>(arg1 + 0xc) = 1;
-    *reinterpret_cast<float*>(arg1 + 0x8) = arg3;
-    return arg1;
+    *reinterpret_cast<uint8_t*>(self + 0xc) = 1;
+    *reinterpret_cast<float*>(self + 0x8) = afVal;
+    return self;
 }
 }   // namespace ns_SetSubGraphFloatVariableFunctor_ctor
 
@@ -5198,10 +5199,10 @@ void BSTScatterTableBase_dtor_BSTFreeListElem(char*);
 extern char BSTFreeList_vftable_ActorMovementMessageMap[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ActorMovementMessageMap_16_dtor(char* p0)
+void ActorMovementMessageMap_16_dtor(char* self)
 {
-    BSTScatterTableBase_dtor_BSTFreeListElem((p0 + 0x220));
-    *reinterpret_cast<char**>(p0) = BSTFreeList_vftable_ActorMovementMessageMap;
+    BSTScatterTableBase_dtor_BSTFreeListElem((self + 0x220));
+    *reinterpret_cast<char**>(self) = BSTFreeList_vftable_ActorMovementMessageMap;
 }
 }   // namespace ns_ActorMovementMessageMap_16_dtor
 
@@ -5720,17 +5721,17 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSTArray_dtor_IMovementPlayIdleResult(int64_t argument1)
+void BSTArray_dtor_IMovementPlayIdleResult(int64_t self)
 {
   int64_t *value1;
   int value2;
   uint64_t value3;
   int64_t *value4;
 
-  if (*(int64_t *)(argument1 + 8) != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value4 = (int64_t *)(*(int64_t *)(argument1 + 8) + 8);
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+  if (*(int64_t *)(self + 8) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value4 = (int64_t *)(*(int64_t *)(self + 8) + 8);
+      value3 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         value1 = (int64_t *)*value4;
         if ((value1 != (int64_t *)0x0) &&
@@ -5741,10 +5742,10 @@ void BSTArray_dtor_IMovementPlayIdleResult(int64_t argument1)
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    BSScrapArrayAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 0x18) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x18));
+  BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
 }   // namespace ns_BSTArray_dtor_IMovementPlayIdleResult
@@ -6938,9 +6939,9 @@ void SmallArray::BSTSmallArray_SpellItem_1_dtor()
 // @f4 0x140de46a0
 namespace ns_BSTSmartPointer_dtor_IMovementPlayIdleResult {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* arg0)
+void BSTSmartPointer_dtor_IMovementPlayIdleResult(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*)>(value1))[3](value1);
@@ -6995,9 +6996,9 @@ void BSTTuple_dtor_BSPathingSolution(Reference* reference)
 // @f4 0x140de4780
 namespace ns_BSTTuple_dtor_IMovementPlayIdleResult {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTTuple_dtor_IMovementPlayIdleResult(char* arg0)
+void BSTTuple_dtor_IMovementPlayIdleResult(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*)>(value1))[3](value1);
@@ -7016,11 +7017,11 @@ void BSFixedString_dtor(char*);
 extern char CombatQueuedEvent_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void CombatQueuedEventT_CombatAnimationEvent_dtor(char* p0)
+void CombatQueuedEventT_CombatAnimationEvent_dtor(char* self)
 {
-    BSFixedString_dtor((p0 + 0x18));
-    BSFixedString_dtor((p0 + 0x10));
-    *reinterpret_cast<char**>(p0) = CombatQueuedEvent_vftable;
+    BSFixedString_dtor((self + 0x18));
+    BSFixedString_dtor((self + 0x10));
+    *reinterpret_cast<char**>(self) = CombatQueuedEvent_vftable;
 }
 }   // namespace ns_CombatQueuedEventT_CombatAnimationEvent_dtor
 
@@ -7094,12 +7095,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSPathingSolution_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CombatPathStartedEvent_dtor(char* arg0)
+void CombatPathStartedEvent_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSPathingSolution_dtor(value1);
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {
@@ -7119,11 +7120,11 @@ extern char BSTFreeList_vftable_ActorMovementMessageMap[];
 extern char* BSTSingletonSDMBase_pinstanceS_DefaultMessageMap;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void DefaultMessageMap_dtor(char* p0)
+void DefaultMessageMap_dtor(char* self)
 {
     BSTSingletonSDMBase_pinstanceS_DefaultMessageMap = 0;
-    BSTScatterTableBase_dtor_BSTFreeListElem((p0 + 0x220));
-    *reinterpret_cast<char**>(p0) = BSTFreeList_vftable_ActorMovementMessageMap;
+    BSTScatterTableBase_dtor_BSTFreeListElem((self + 0x220));
+    *reinterpret_cast<char**>(self) = BSTFreeList_vftable_ActorMovementMessageMap;
 }
 }   // namespace ns_DefaultMessageMap_dtor
 
@@ -8074,8 +8075,8 @@ unsigned char AddLevItemToActor(unsigned __int64, unsigned __int64);
 
 unsigned int DeathItemAdder_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = BGSRefAlias_GetDeathItem(auiArg1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 deathItem = BGSRefAlias_GetDeathItem(auiArg1);
+	unsigned __int64 v0 = deathItem;
 	unsigned char r1 = AddLevItemToActor(v0, apThis->u8);
 	apThis->u10 = apThis->u10 | (unsigned char)r1;
 	return 1;
@@ -11600,19 +11601,19 @@ namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Add {
 char* BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Add(char* arg0, char* arg1)
+uint32_t BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Add(char* self, char* arElem)
 {
     char* result1 = BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Reserve();
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
+        char* value2 = *reinterpret_cast<char**>(arElem);
         *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arg1);
+        char* value3 = *reinterpret_cast<char**>(arElem);
         if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x28)));
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x28)));
         }
         *reinterpret_cast<char**>(result1) = value3;
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x38));
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((self + 0x38));
     uint32_t value6 = value5 - 1;
     return value6;
 }
@@ -12469,7 +12470,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(Owner* self);
 
 // Releases every tracked object and optionally frees the array.
 // src: reasoned name
-void BSTArray_Clear_BSPathingRequest(Owner* self, bool a2)
+void BSTArray_Clear_BSPathingRequest(Owner* self, bool abFreeMemory)
 {
     if (self->slots != NULL)
     {
@@ -12482,7 +12483,7 @@ void BSTArray_Clear_BSPathingRequest(Owner* self, bool a2)
                 object->Delete(1);
         }
 
-        if (a2)
+        if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(self);
 
         self->count = 0;
@@ -13115,11 +13116,11 @@ namespace ns_AIProcess_ClearArchetypeChangeType {
 void AIProcess_SetArchetypeChangeType(void*, uint8_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void AIProcess_ClearArchetypeChangeType(void* p0)
+void AIProcess_ClearArchetypeChangeType(void* self)
 {
     uint8_t l38;
     l38 = 0x0;
-    AIProcess_SetArchetypeChangeType(p0, &l38);
+    AIProcess_SetArchetypeChangeType(self, &l38);
 }
 }   // namespace ns_AIProcess_ClearArchetypeChangeType
 
@@ -13421,11 +13422,11 @@ extern char BSTFreeList_vftable_ActorMovementMessageMap[];
 extern char* BSTSingletonSDMBase_pinstanceS_DefaultMessageMap;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BSTSingletonSDMOpStaticBuffer_DefaultMessageMap_Destroy(char* p0)
+void BSTSingletonSDMOpStaticBuffer_DefaultMessageMap_Destroy(char* apPtr)
 {
     BSTSingletonSDMBase_pinstanceS_DefaultMessageMap = 0;
-    BSTScatterTableBase_dtor_BSTFreeListElem((p0 + 0x220));
-    *reinterpret_cast<char**>(p0) = BSTFreeList_vftable_ActorMovementMessageMap;
+    BSTScatterTableBase_dtor_BSTFreeListElem((apPtr + 0x220));
+    *reinterpret_cast<char**>(apPtr) = BSTFreeList_vftable_ActorMovementMessageMap;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_DefaultMessageMap_Destroy
 
@@ -13951,7 +13952,7 @@ extern "C" {
 }
 
 void Actor_GetActorLevel(void* rcx) {
-    void* rcx_ptr = *(void**)((uint8_t*)rcx + 0xe0);
+    void* rcx_ptr = *(void* *)&((fields::Actor *)rcx)->data_pObjectReference;
     void* target_rcx = (void*)((uintptr_t)rcx_ptr + 0x68);
 
     TESActorBaseData_GetLevel(target_rcx);

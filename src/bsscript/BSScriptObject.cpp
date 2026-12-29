@@ -307,25 +307,25 @@ uint64_t BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(uint6
 uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
 uint64_t BSScript_Variable_PreSave(uint64_t, uint64_t);
 
-uint64_t BSScript_Object_PreSave(uint64_t arg1, uint64_t arg2)
+uint64_t BSScript_Object_PreSave(uint64_t self, uint64_t akSaveLoadInterface)
 {
-    const uint64_t callResult271 = reinterpret_cast<DispatchInterface_1b*>(arg2)->Invoke();
-    BSScript_Internal_WritableStringTable_AddToStringTable(callResult271, arg1 + 0x10);
-    const uint64_t callResult511 = reinterpret_cast<DispatchInterface_33*>(arg2)->Invoke();
-    const uint64_t callResult671 = BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(callResult511, arg1 + 0x8, arg2);
-    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(arg1);
+    const uint64_t callResult271 = reinterpret_cast<DispatchInterface_1b*>(akSaveLoadInterface)->Invoke();
+    BSScript_Internal_WritableStringTable_AddToStringTable(callResult271, self + 0x10);
+    const uint64_t callResult511 = reinterpret_cast<DispatchInterface_33*>(akSaveLoadInterface)->Invoke();
+    const uint64_t callResult671 = BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo(callResult511, self + 0x8, akSaveLoadInterface);
+    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(self);
     if ((value721 & 1) == 0) {
         return callResult671;
     } else {
-        const uint64_t value771 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value771 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t callResult811 = BSScript_ObjectTypeInfo_GetVariableCount(value771);
         if (static_cast<uint32_t>(callResult811) == 0) {
             return callResult811;
         } else {
-            uint64_t loopValue1 = (arg1 + 0x30);
+            uint64_t loopValue1 = (self + 0x30);
             uint64_t loopValue2 = static_cast<uint64_t>(static_cast<uint32_t>(callResult811));
             for (;;) {
-                const uint64_t callResult1021 = BSScript_Variable_PreSave(loopValue1, arg2);
+                const uint64_t callResult1021 = BSScript_Variable_PreSave(loopValue1, akSaveLoadInterface);
                 loopValue1 = (loopValue1 + 16);
                 loopValue2 = (loopValue2 - 1);
                 if (loopValue2 != 0) {
@@ -855,28 +855,28 @@ uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
 void BSScript_Variable_Cleanup(uint64_t);
 void BSScript_Object_Construct(uint64_t);
 
-void BSScript_Object_Reset(uint32_t *argument1,int argument2)
+void BSScript_Object_Reset(uint32_t *self,int auiRemainingPropsToInit)
 
 {
-  uint32_t value1;
+  uint32_t variableCount;
   uint32_t *value2;
   uint64_t value3;
 
-  if ((*argument1 & 1) != 0) {
-    value1 = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount((uint64_t)(*(uint64_t *)(argument1 + 2))));
-    if (value1 != 0) {
-      value3 = (uint64_t)value1;
-      value2 = argument1 + 0xc;
+  if ((*self & 1) != 0) {
+    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount((uint64_t)(*(uint64_t *)(self + 2))));
+    if (variableCount != 0) {
+      value3 = (uint64_t)variableCount;
+      value2 = self + 0xc;
       do {
         BSScript_Variable_Cleanup((uint64_t)(value2));
         value2 = value2 + 4;
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    *argument1 = *argument1 & 0xfffffffc;
+    *self = *self & 0xfffffffc;
   }
-  BSScript_Object_Construct((uint64_t)(argument1));
-  *argument1 = *argument1 & 7 | argument2 * 8;
+  BSScript_Object_Construct((uint64_t)(self));
+  *self = *self & 7 | auiRemainingPropsToInit * 8;
   return;
 }
 }   // namespace ns_BSScript_Object_Reset
@@ -961,17 +961,17 @@ struct Walker {
     WorkItem items[1];        // 0x30
 };
 
-int BSScript_Object_CountRefsToRef(Walker* self, void* arg2, void* arg3, uint32_t arg4)
+int BSScript_Object_CountRefsToRef(Walker* self, void* auiRef, void* arCountedRefs, uint32_t auiRecursionLeft)
 {
     int total = 0;
-    if ((self->enabled & 1) && arg4 != 0) {
-        if (self == arg2 || self->tag == BSScript_Object_pHandlePolicy->versionTag()) {
+    if ((self->enabled & 1) && auiRecursionLeft != 0) {
+        if (self == auiRef || self->tag == BSScript_Object_pHandlePolicy->versionTag()) {
             int n = BSScript_ObjectTypeInfo_GetVariableCount(self->source);
             if (n != 0) {
                 uint64_t remaining = (uint32_t)n;
                 WorkItem* item = self->items;
                 do {
-                    total += BSScript_Variable_CountRefsToRef(item, arg2, arg3, arg4 - 1);
+                    total += BSScript_Variable_CountRefsToRef(item, auiRef, arCountedRefs, auiRecursionLeft - 1);
                     ++item;
                 } while (--remaining != 0);
             }
@@ -986,21 +986,21 @@ namespace ns_BSScript_Object_ClearCircularRefsToSelf {
 uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
 uint64_t BSScript_Variable_ClearIfRefTo(uint64_t, uint64_t);
 
-void BSScript_Object_ClearCircularRefsToSelf(uint64_t arg1)
+void BSScript_Object_ClearCircularRefsToSelf(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1);
+    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self);
     if ((value61 & 1) == 0) {
         return;
     } else {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t callResult181 = BSScript_ObjectTypeInfo_GetVariableCount(value141);
         if (static_cast<uint32_t>(callResult181) == 0) {
             return;
         } else {
-            uint64_t loopValue1 = arg1 + 0x30;
+            uint64_t loopValue1 = self + 0x30;
             uint64_t loopValue2 = static_cast<uint64_t>(static_cast<uint32_t>(callResult181));
             for (;;) {
-                BSScript_Variable_ClearIfRefTo(loopValue1, arg1);
+                BSScript_Variable_ClearIfRefTo(loopValue1, self);
                 loopValue1 = (loopValue1 + 16);
                 loopValue2 = (loopValue2 - 1);
                 if (loopValue2 != 0) {

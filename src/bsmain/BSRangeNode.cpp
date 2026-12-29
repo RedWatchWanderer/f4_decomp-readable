@@ -113,25 +113,25 @@ public:
 };
 uint64_t BSRangeNode_SetCurrent(uint64_t, uint32_t);
 
-uint64_t BSRangeNode_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSRangeNode_LoadBinary(uint64_t self, uint64_t arStream)
 {
     uint8_t outputValue1;
     NiNode_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_32*>(value2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint8_t value6 = outputValue1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x142) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    *reinterpret_cast<uint8_t*>(self + 0x142) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5c*>(value8)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult3);
     const uint8_t value12 = outputValue1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x143) = static_cast<uint8_t>(static_cast<uint32_t>(value12));
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+    *reinterpret_cast<uint8_t*>(self + 0x143) = static_cast<uint8_t>(static_cast<uint32_t>(value12));
+    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_86*>(value14)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult4);
     const uint8_t value18 = outputValue1;
-    const uint64_t callResult5 = BSRangeNode_SetCurrent(arg1, static_cast<uint32_t>(value18));
+    const uint64_t callResult5 = BSRangeNode_SetCurrent(self, static_cast<uint32_t>(value18));
     return callResult5;
 }
 }   // namespace ns_BSRangeNode_LoadBinary
@@ -312,12 +312,12 @@ uint64_t BSNiNode_ctor_NiNode(uint64_t, uint64_t, uint8_t);
 
 extern unsigned char BSRangeNode_vftable[];
 
-uint64_t BSRangeNode_ctor_NiNode(uint64_t arg1, uint64_t arg2)
+uint64_t BSRangeNode_ctor_NiNode(uint64_t self, uint64_t apNode)
 {
-    BSNiNode_ctor_NiNode(arg1, arg2, 1);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x140) = 0xff000001u;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSRangeNode_vftable);
-    return arg1;
+    BSNiNode_ctor_NiNode(self, apNode, 1);
+    *reinterpret_cast<uint32_t*>(self + 0x140) = 0xff000001u;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSRangeNode_vftable);
+    return self;
 }
 }   // namespace ns_BSRangeNode_ctor_NiNode
 

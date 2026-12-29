@@ -45,11 +45,11 @@ void cleanupLoadedObjecthkpWheelFrictionConstraintDataRuntime() {
 
 // @f4 0x141df3390
 namespace ns_finishLoadedObjecthkpWheelFrictionConstraintDataAtoms {
-void finishLoadedObjecthkpWheelFrictionConstraintDataAtoms(int64_t argument1,int argument2)
+void finishLoadedObjecthkpWheelFrictionConstraintDataAtoms(int64_t p,int finishing)
 {
-  if ((argument1 != 0) && (argument2 != 0)) {
-    *(uint64_t *)(argument1 + 0xa4) = 0;
-    *(uint64_t *)(argument1 + 0xac) = 0;
+  if ((p != 0) && (finishing != 0)) {
+    *(uint64_t *)(p + 0xa4) = 0;
+    *(uint64_t *)(p + 0xac) = 0;
   }
   return;
 }
@@ -67,14 +67,14 @@ namespace ns_finishLoadedObjecthkpWheelFrictionConstraintData {
 extern uint8_t hkpWheelFrictionConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
-void finishLoadedObjecthkpWheelFrictionConstraintData(uint64_t *argument1,int argument2)
+void finishLoadedObjecthkpWheelFrictionConstraintData(uint64_t *p,int finishing)
 {
-  if (argument1 != (uint64_t *)0x0) {
+  if (p != (uint64_t *)0x0) {
     hkpConstraintData_ctor();
-    *argument1 = reinterpret_cast<uint64_t>(hkpWheelFrictionConstraintData_vftable);
-    if (argument2 != 0) {
-      *(uint64_t *)((int64_t)argument1 + 0xc4) = 0;
-      *(uint64_t *)((int64_t)argument1 + 0xcc) = 0;
+    *p = reinterpret_cast<uint64_t>(hkpWheelFrictionConstraintData_vftable);
+    if (finishing != 0) {
+      *(uint64_t *)((int64_t)p + 0xc4) = 0;
+      *(uint64_t *)((int64_t)p + 0xcc) = 0;
     }
   }
   return;

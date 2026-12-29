@@ -298,7 +298,7 @@ void hk1AxisSweep::collide(const AabbInt* pa, int numA, const AabbInt* pb, int n
 
 // @f4 0x141984bb0
 namespace ns_hk1AxisSweep_collide_hkPadSpu_2 {
-int64_t hk1AxisSweep_collide(int64_t argument1,int argument2,int *argument3,int argument4,int *argument5)
+int64_t hk1AxisSweep_collide(int64_t pa,int numA,int *pairsOut,int maxNumPairs,int *numPairsSkipped)
 {
   uint32_t *value1;
   int *value2;
@@ -315,12 +315,12 @@ int64_t hk1AxisSweep_collide(int64_t argument1,int argument2,int *argument3,int 
   uint32_t value13;
   uint32_t value14;
 
-  argument2 = argument2 + -1;
-  value2 = argument3 + (int64_t)argument4 * 2;
-  *argument5 = 0;
-  value8 = argument3;
-  if (0 < argument2) {
-    value9 = (int *)(argument1 + 0x18);
+  numA = numA + -1;
+  value2 = pairsOut + (int64_t)maxNumPairs * 2;
+  *numPairsSkipped = 0;
+  value8 = pairsOut;
+  if (0 < numA) {
+    value9 = (int *)(pa + 0x18);
     do {
       value3 = value9[-2];
       if ((uint32_t)value9[2] <= value3) {
@@ -346,7 +346,7 @@ int64_t hk1AxisSweep_collide(int64_t argument1,int argument2,int *argument3,int 
                 value8 = value8 + 2;
               }
               else {
-                *argument5 = *argument5 + 1;
+                *numPairsSkipped = *numPairsSkipped + 1;
               }
             }
             if ((value13 == 0) && ((uint32_t)value11[-1] <= value3)) {
@@ -356,7 +356,7 @@ int64_t hk1AxisSweep_collide(int64_t argument1,int argument2,int *argument3,int 
                 value8 = value8 + 2;
               }
               else {
-                *argument5 = *argument5 + 1;
+                *numPairsSkipped = *numPairsSkipped + 1;
               }
             }
             if ((value12 == 0) && ((uint32_t)value11[7] <= value3)) {
@@ -366,7 +366,7 @@ int64_t hk1AxisSweep_collide(int64_t argument1,int argument2,int *argument3,int 
                 value8 = value8 + 2;
               }
               else {
-                *argument5 = *argument5 + 1;
+                *numPairsSkipped = *numPairsSkipped + 1;
               }
             }
             if ((value14 == 0) && ((uint32_t)value11[0xf] <= value3)) {
@@ -376,7 +376,7 @@ int64_t hk1AxisSweep_collide(int64_t argument1,int argument2,int *argument3,int 
                 value8 = value8 + 2;
               }
               else {
-                *argument5 = *argument5 + 1;
+                *numPairsSkipped = *numPairsSkipped + 1;
               }
             }
           }
@@ -384,11 +384,11 @@ int64_t hk1AxisSweep_collide(int64_t argument1,int argument2,int *argument3,int 
           value1 = (uint32_t *)(value11 - 9);
         } while (*value1 <= value3);
       }
-      argument2 = argument2 + -1;
+      numA = numA + -1;
       value9 = value9 + 8;
-    } while (0 < argument2);
+    } while (0 < numA);
   }
-  return ((int64_t)value8 - (int64_t)argument3) >> 3;
+  return ((int64_t)value8 - (int64_t)pairsOut) >> 3;
 }
 }   // namespace ns_hk1AxisSweep_collide_hkPadSpu_2
 
@@ -554,17 +554,17 @@ namespace ns_hk1AxisSweep_arrayAppendPair_1 {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hk1AxisSweep_arrayAppendPair_1(int64_t argument1,int64_t argument2,int64_t *argument3)
+void hk1AxisSweep_arrayAppendPair_1(int64_t aabb0,int64_t aabb1,int64_t *pairsOut)
 {
   uint32_t *value1;
 
-  if (*(uint32_t *)(argument3 + 1) == (*(uint32_t *)((int64_t)argument3 + 0xc) & 0x3fffffff)) {
-    hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument3), (uint64_t)(8));
+  if (*(uint32_t *)(pairsOut + 1) == (*(uint32_t *)((int64_t)pairsOut + 0xc) & 0x3fffffff)) {
+    hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(pairsOut), (uint64_t)(8));
   }
-  value1 = (uint32_t *)(*argument3 + (int64_t)(int)argument3[1] * 8);
-  *(int *)(argument3 + 1) = (int)argument3[1] + 1;
-  *value1 = *(uint32_t *)(argument2 + 0xc);
-  value1[1] = *(uint32_t *)(argument1 + 0xc);
+  value1 = (uint32_t *)(*pairsOut + (int64_t)(int)pairsOut[1] * 8);
+  *(int *)(pairsOut + 1) = (int)pairsOut[1] + 1;
+  *value1 = *(uint32_t *)(aabb1 + 0xc);
+  value1[1] = *(uint32_t *)(aabb0 + 0xc);
   return;
 }
 }   // namespace ns_hk1AxisSweep_arrayAppendPair_1
@@ -574,17 +574,17 @@ namespace ns_hk1AxisSweep_arrayAppendPair_0 {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hk1AxisSweep_arrayAppendPair_0(int64_t argument1,int64_t argument2,int64_t *argument3)
+void hk1AxisSweep_arrayAppendPair_0(int64_t aabb0,int64_t aabb1,int64_t *pairsOut)
 {
   uint32_t *value1;
 
-  if (*(uint32_t *)(argument3 + 1) == (*(uint32_t *)((int64_t)argument3 + 0xc) & 0x3fffffff)) {
-    hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument3), (uint64_t)(8));
+  if (*(uint32_t *)(pairsOut + 1) == (*(uint32_t *)((int64_t)pairsOut + 0xc) & 0x3fffffff)) {
+    hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(pairsOut), (uint64_t)(8));
   }
-  value1 = (uint32_t *)(*argument3 + (int64_t)(int)argument3[1] * 8);
-  *(int *)(argument3 + 1) = (int)argument3[1] + 1;
-  *value1 = *(uint32_t *)(argument1 + 0xc);
-  value1[1] = *(uint32_t *)(argument2 + 0xc);
+  value1 = (uint32_t *)(*pairsOut + (int64_t)(int)pairsOut[1] * 8);
+  *(int *)(pairsOut + 1) = (int)pairsOut[1] + 1;
+  *value1 = *(uint32_t *)(aabb0 + 0xc);
+  value1[1] = *(uint32_t *)(aabb1 + 0xc);
   return;
 }
 }   // namespace ns_hk1AxisSweep_arrayAppendPair_0

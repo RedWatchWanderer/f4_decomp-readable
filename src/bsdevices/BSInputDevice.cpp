@@ -337,8 +337,8 @@ unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, uns
 	if (auiArg1)
 	{
 	BSResourceNiBinaryStream_ctor_char(&kLocalm38, auiArg1, 0, 0, 0);
-	unsigned char r1 = BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(auiArg0, &kLocalm38);
-	unsigned int v0 = (unsigned char)r1;
+	unsigned char niBinaryStream = BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(auiArg0, &kLocalm38);
+	unsigned int v0 = (unsigned char)niBinaryStream;
 	BSResourceNiBinaryStream_dtor(&kLocalm38);
 	return (unsigned char)(unsigned char)v0;
 	}
@@ -1090,13 +1090,13 @@ void* BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_BSInputDevice(ArrayA
 namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint {
 uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
-void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(arg1 == 0)) {
-        BSFixedStringCS_ctor_2(arg1, arg3);
-        const uint32_t value371 = *reinterpret_cast<const uint32_t*>(arg4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value371;
+    if (!(apEntry == 0)) {
+        BSFixedStringCS_ctor_2(apEntry, aKey);
+        const uint32_t value371 = *reinterpret_cast<const uint32_t*>(aValue);
+        *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
+        *reinterpret_cast<uint32_t*>(apEntry + 0x8) = value371;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_uint

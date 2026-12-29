@@ -83,43 +83,43 @@ extern "C" void DetectionLevels_LoadGame(void* self, void* dst)
 
 // @f4 0x140f5f570
 namespace ns_DetectionFormulaData_ctor {
-uint32_t * DetectionFormulaData_ctor(uint32_t *argument1)
+uint32_t * DetectionFormulaData_ctor(uint32_t *self)
 
 {
 
-  *argument1 = 0;
+  *self = 0;
 
-  argument1[1] = 0xff7fffff;
+  self[1] = 0xff7fffff;
 
-  *(uint64_t *)(argument1 + 2) = 0;
+  *(uint64_t *)(self + 2) = 0;
 
-  *(uint64_t *)(argument1 + 4) = 0;
+  *(uint64_t *)(self + 4) = 0;
 
-  *(uint64_t *)(argument1 + 6) = 0;
+  *(uint64_t *)(self + 6) = 0;
 
-  *(uint64_t *)(argument1 + 8) = 0;
+  *(uint64_t *)(self + 8) = 0;
 
-  *(uint64_t *)(argument1 + 10) = 0;
+  *(uint64_t *)(self + 10) = 0;
 
-  *(uint64_t *)(argument1 + 0xc) = 0;
+  *(uint64_t *)(self + 0xc) = 0;
 
-  *(uint64_t *)(argument1 + 0xe) = 0;
+  *(uint64_t *)(self + 0xe) = 0;
 
-  *(uint64_t *)(argument1 + 0x10) = 0;
+  *(uint64_t *)(self + 0x10) = 0;
 
-  *(uint64_t *)(argument1 + 0x12) = 0;
+  *(uint64_t *)(self + 0x12) = 0;
 
-  *(uint64_t *)(argument1 + 0x14) = 0;
+  *(uint64_t *)(self + 0x14) = 0;
 
-  *(uint64_t *)(argument1 + 0x18) = 0;
+  *(uint64_t *)(self + 0x18) = 0;
 
-  *(uint64_t *)(argument1 + 0x1a) = 0;
+  *(uint64_t *)(self + 0x1a) = 0;
 
-  *(uint16_t *)(argument1 + 0x1c) = 0;
+  *(uint16_t *)(self + 0x1c) = 0;
 
-  *(uint64_t *)(argument1 + 0x16) = 0x3f800000;
+  *(uint64_t *)(self + 0x16) = 0x3f800000;
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_DetectionFormulaData_ctor

@@ -12,6 +12,7 @@
 #include <string.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "fields/hknpVehicleLinearCastWheelCollide.h"
 
 // @f4 0x141f9be40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -141,18 +142,18 @@ void hknpVehicleLinearCastWheelCollide::setWheelShapes(hknpVehicleInstance const
 namespace ns_hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection {
 extern void hknpVehicleLinearCastWheelCollide_updateWheelState(uint64_t, uint64_t, uint64_t);
 
-void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t argument1,uint64_t argument2)
+void hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection(int64_t self,uint64_t vehicle)
 {
-  int value1;
-  uint8_t value2;
+  int wheelStates_m_size;
+  uint8_t index;
 
-  value1 = *(int *)(argument1 + 0x20);
-  value2 = 0;
-  if (0 < value1) {
+  wheelStates_m_size = ((fields::hknpVehicleLinearCastWheelCollide *)self)->m_wheelStates_m_size;
+  index = 0;
+  if (0 < wheelStates_m_size) {
     do {
-      hknpVehicleLinearCastWheelCollide_updateWheelState((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value2));
-      value2 = value2 + 1;
-    } while ((int)(uint32_t)value2 < value1);
+      hknpVehicleLinearCastWheelCollide_updateWheelState((uint64_t)(self), (uint64_t)(vehicle), (uint64_t)(index));
+      index = index + 1;
+    } while ((int)(uint32_t)index < wheelStates_m_size);
   }
   return;
 }

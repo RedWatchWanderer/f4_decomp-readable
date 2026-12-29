@@ -557,15 +557,15 @@ bool ControlMap::IsEventDefined(const BSFixedString& arSearchString) {
 
 // @f4 0x141b28970
 namespace ns_ControlMap_SetTextEntryMode {
-void ControlMap_SetTextEntryMode(uint64_t arg1, uint64_t arg2)
+void ControlMap_SetTextEntryMode(uint64_t self, uint64_t abAllow)
 {
-    if (!(static_cast<uint8_t>(arg2) == 0)) {
-        *reinterpret_cast<uint8_t*>(arg1 + 0x140) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x140) + 1);
+    if (!(static_cast<uint8_t>(abAllow) == 0)) {
+        *reinterpret_cast<uint8_t*>(self + 0x140) = (*reinterpret_cast<const uint8_t*>(self + 0x140) + 1);
         return;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x140);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x140);
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(value1)) == 0)) {
-        *reinterpret_cast<uint8_t*>(arg1 + 0x140) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) - 1);
+        *reinterpret_cast<uint8_t*>(self + 0x140) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) - 1);
         return;
     }
     return;
@@ -793,7 +793,7 @@ extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void ControlMap_InputContext_dtor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void ControlMap_ClearControlMap(int64_t argument1)
+void ControlMap_ClearControlMap(int64_t self)
 {
   int64_t *value1;
   int64_t value2;
@@ -802,7 +802,7 @@ void ControlMap_ClearControlMap(int64_t argument1)
   int64_t *value5;
 
   value3 = 0x21;
-  value5 = (int64_t *)(argument1 + 8);
+  value5 = (int64_t *)(self + 8);
   do {
     value1 = (int64_t *)*value5;
     if (value1 != (int64_t *)0x0) {
@@ -831,7 +831,7 @@ void ControlMap_ClearControlMap(int64_t argument1)
     value5 = value5 + 1;
     value3 = value3 + -1;
   } while (value3 != 0);
-  memset((void *)((int64_t *)(argument1 + 8)), (int)(0), (size_t)(0x108));
+  memset((void *)((int64_t *)(self + 8)), (int)(0), (size_t)(0x108));
   return;
 }
 }   // namespace ns_ControlMap_ClearControlMap
@@ -1828,16 +1828,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 0x18));
         BSFixedString_dtor((uint64_t)(value1));
@@ -1845,11 +1845,11 @@ void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor(int64_t *argum
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor

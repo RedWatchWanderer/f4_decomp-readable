@@ -739,7 +739,7 @@ uint64_t * Umbra_Transformer_getNearPlaneQuad(uint64_t argument1,uint64_t *argum
 
 {
 
-  uint32_t *value1;
+  uint32_t *frustumCorner;
 
   uint8_t value2 [16];
 
@@ -755,37 +755,37 @@ uint64_t * Umbra_Transformer_getNearPlaneQuad(uint64_t argument1,uint64_t *argum
 
   argument2[5] = 0;
 
-  value1 = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(0));
+  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(0));
 
-  *(uint32_t *)argument2 = *value1;
+  *(uint32_t *)argument2 = *frustumCorner;
 
-  *(uint32_t *)((int64_t)argument2 + 4) = value1[1];
+  *(uint32_t *)((int64_t)argument2 + 4) = frustumCorner[1];
 
-  *(uint32_t *)(argument2 + 1) = value1[2];
+  *(uint32_t *)(argument2 + 1) = frustumCorner[2];
 
-  value1 = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(1));
+  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(1));
 
-  *(uint32_t *)((int64_t)argument2 + 0xc) = *value1;
+  *(uint32_t *)((int64_t)argument2 + 0xc) = *frustumCorner;
 
-  *(uint32_t *)(argument2 + 2) = value1[1];
+  *(uint32_t *)(argument2 + 2) = frustumCorner[1];
 
-  *(uint32_t *)((int64_t)argument2 + 0x14) = value1[2];
+  *(uint32_t *)((int64_t)argument2 + 0x14) = frustumCorner[2];
 
-  value1 = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(3));
+  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(3));
 
-  *(uint32_t *)(argument2 + 3) = *value1;
+  *(uint32_t *)(argument2 + 3) = *frustumCorner;
 
-  *(uint32_t *)((int64_t)argument2 + 0x1c) = value1[1];
+  *(uint32_t *)((int64_t)argument2 + 0x1c) = frustumCorner[1];
 
-  *(uint32_t *)(argument2 + 4) = value1[2];
+  *(uint32_t *)(argument2 + 4) = frustumCorner[2];
 
-  value1 = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(2));
+  frustumCorner = (uint32_t *)Umbra_Transformer_getFrustumCorner((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(2));
 
-  *(uint32_t *)((int64_t)argument2 + 0x24) = *value1;
+  *(uint32_t *)((int64_t)argument2 + 0x24) = *frustumCorner;
 
-  *(uint32_t *)(argument2 + 5) = value1[1];
+  *(uint32_t *)(argument2 + 5) = frustumCorner[1];
 
-  *(uint32_t *)((int64_t)argument2 + 0x2c) = value1[2];
+  *(uint32_t *)((int64_t)argument2 + 0x2c) = frustumCorner[2];
 
   return argument2;
 

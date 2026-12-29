@@ -331,8 +331,8 @@ void NiBSplineBasisData_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u20 = apThis->u20;
 	apArg1->u24 = apThis->u24;
 	apArg1->u28 = apThis->u28;
-	unsigned int v0 = apThis->u2c;
-	apArg1->u2c = v0;
+	unsigned int u2c2 = apThis->u2c;
+	apArg1->u2c = u2c2;
 }
 }   // namespace ns_NiBSplineBasisData_CopyMembers
 
@@ -495,10 +495,10 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t self, uint64_t kStream)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>(value1)->Invoke(arg1, 4);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>(value1)->Invoke(self, 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
     return callResult1;
 }

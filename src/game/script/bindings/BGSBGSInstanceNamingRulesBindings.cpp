@@ -517,7 +517,7 @@ extern char* BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNamingRulesBindings(char* arg0, char* arg1)
+void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNamingRulesBindings(char* self, char* arMessage)
 {
     uint32_t value1 = BSFixedString_QEmptyString_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -527,12 +527,12 @@ void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNam
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     char* value6 = BSFixedString_QEmptyString_empty;
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value7 = *reinterpret_cast<char**>((self + 0x10));
     if (value7 == value6) {
-        char* value8 = *reinterpret_cast<char**>((arg0 + 0x8));
-        BSFixedString_operator_shl((arg0 + 0x10), value8);
+        char* value8 = *reinterpret_cast<char**>((self + 0x8));
+        BSFixedString_operator_shl((self + 0x10), value8);
     }
-    BSFixedString_operator_assign(arg1, (arg0 + 0x10));
+    BSFixedString_operator_assign(arMessage, (self + 0x10));
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNamingRulesBindings
 

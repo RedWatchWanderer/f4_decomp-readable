@@ -10,6 +10,7 @@
 #include "shared/MatchContext.h"
 #include "shared/PointerList.h"
 #include "shared/MagicItemTraversalFunctor.h"
+#include "fields/BGSEquipSlot.h"
 
 // @f4 0x14007b8a0
 namespace ns_MagicSystem_SetShowMagicStats {
@@ -365,7 +366,7 @@ int CompareNested(void* self, void* other)
 {
     void* p = *(void**)self;
     p = *(void**)p;
-    return *(void**)((char*)other + 0x40) != p;
+    return *(void* *)&((fields::BGSEquipSlot *)other)->pConditionActorValue != p;
 }
 }   // namespace ns_MagicSystem_lambda_37dac662_operator_call
 
@@ -669,10 +670,10 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* a1)
     uint64_t t1;
     uint64_t t2;
     uint64_t t3;
-    uint8_t* r4;
+    uint8_t* assign;
     uint64_t t5;
     uint64_t t6;
-    uint8_t* r7;
+    uint8_t* assign2;
     uint64_t t8;
     t0 = real_7f7fffff;
     t1 = *(uint64_t*)(self + 0x20);
@@ -692,16 +693,16 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* a1)
     if (((uint32_t)v1 != 0)) {
         if ((*(uint8_t*)(self + 0x28) != (uint8_t)0x0)) {
             t3 = *(uint64_t*)(self + 0x10);
-            r4 = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t3, str_empty_11);
-            v2 = r4;
+            assign = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t3, str_empty_11);
+            v2 = assign;
         } else {
             v2 = (uint8_t*)v1;
         }
         t5 = *(uint64_t*)((uint8_t*)l18);
         t6 = *(uint64_t*)(self + 0x10);
-        r7 = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t6, (uint8_t*)((t5 != (uint64_t)0) ? t5 : (uint64_t)str_empty));
+        assign2 = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t6, (uint8_t*)((t5 != (uint64_t)0) ? t5 : (uint64_t)str_empty));
         *(uint8_t*)(self + 0x28) = (uint8_t)0x1;
-        v3 = r7;
+        v3 = assign2;
     } else {
         v3 = 0;
     }

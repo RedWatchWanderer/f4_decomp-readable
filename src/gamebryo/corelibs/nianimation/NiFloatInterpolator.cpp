@@ -75,21 +75,21 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiFloatInterpolator_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiFloatInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult491 = reinterpret_cast<DispatchInterface141c1dc50_31*>(value261)->Invoke(arg1 + 0x18, 4);
+    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult491 = reinterpret_cast<DispatchInterface141c1dc50_31*>(value261)->Invoke(self + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value261 + 0x8) = (*reinterpret_cast<const uint64_t*>(value261 + 0x8) + callResult491);
-    const uint64_t callResult591 = NiStream_ResolveLinkID(arg2);
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
+    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (value641 == callResult591) {
         return callResult591;
     } else {
         if (!(callResult591 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = callResult591;
+        *reinterpret_cast<uint64_t*>(self + 0x20) = callResult591;
         if (value641 == 0) {
             return callResult591;
         } else {

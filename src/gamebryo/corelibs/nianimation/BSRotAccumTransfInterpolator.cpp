@@ -6,6 +6,7 @@
 #include "shared/PoolState.h"
 #include "NiRefObject.h"
 #include "shared/NiQuaternion.h"
+#include "fields/BSRotAccumTransfInterpolator.h"
 
 // @f4 0x141c49290
 namespace ns_BSRotAccumTransfInterpolator_LoadBinary {
@@ -26,16 +27,16 @@ __int64 BSRotAccumTransfInterpolator_LinkObject(__int64 obj)
 {
     __int64 ptr2;
     __int64 result = NiTransformInterpolator_LinkObject();
-    __int64 ptr = *(__int64*)((char*)obj + 0x38);
+    __int64 ptr = *(__int64 *)&((fields::BSRotAccumTransfInterpolator *)obj)->m_spData_m_pObject;
     if (ptr != 0) {
         result = (unsigned int)*(unsigned short*)((char*)ptr + 0x10);
         ptr2 = *(__int64*)((char*)ptr + 0x28);
         if ((unsigned int)result != 0) {
-            *(int*)((char*)obj + 0x48) = (unsigned int)*(int*)((char*)ptr2 + 4);
-            *(int*)((char*)obj + 0x4c) = (unsigned int)*(int*)((char*)ptr2 + 8);
-            *(int*)((char*)obj + 0x50) = (unsigned int)*(int*)((char*)ptr2 + 0xc);
+            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fW = (unsigned int)*(int*)((char*)ptr2 + 4);
+            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fX = (unsigned int)*(int*)((char*)ptr2 + 8);
+            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fY = (unsigned int)*(int*)((char*)ptr2 + 0xc);
             result = (unsigned int)*(int*)((char*)ptr2 + 0x10);
-            *(int*)((char*)obj + 0x54) = (unsigned int)result;
+            *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fZ = (unsigned int)result;
         }
     }
     return result;
@@ -222,8 +223,8 @@ void BSRotAccumTransfInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u48 = apThis->u48;
 	apArg1->u4c = apThis->u4c;
 	apArg1->u50 = apThis->u50;
-	unsigned int v0 = apThis->u54;
-	apArg1->u54 = v0;
+	unsigned int u542 = apThis->u54;
+	apArg1->u54 = u542;
 }
 }   // namespace ns_BSRotAccumTransfInterpolator_CopyMembers
 

@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
+#include "fields/TESForm.h"
 
 // @f4 0x140138930
 namespace ns_BGSBipedObjectForm_lambda_3917b636_operator_call {
@@ -117,14 +118,14 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSBipedObjectForm_RTTI_Type_Descriptor[];
 extern unsigned char BaseFormComponent_RTTI_Type_Descriptor[];
 
-void BGSBipedObjectForm_CopyComponent(uint64_t arg1, uint64_t arg2)
+void BGSBipedObjectForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSBipedObjectForm_RTTI_Type_Descriptor), 0);
+    const uint64_t callResult1 = RTDynamicCast(apCopyFC, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSBipedObjectForm_RTTI_Type_Descriptor), 0);
     if (callResult1 == 0) {
         return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
     return;
 }
 }   // namespace ns_BGSBipedObjectForm_CopyComponent
@@ -218,7 +219,7 @@ void* BGSBipedObjectForm_GetFormAsBipedObject_2(void* self)
 {
     void* result = 0;
     if (self) {
-        unsigned int kind = *(unsigned char*)((char*)self + 0x1a);
+        unsigned int kind = ((fields::TESForm *)self)->cFormType;
         switch (kind) {
         case 0x1d:
             result = (char*)self + 0x1e0;

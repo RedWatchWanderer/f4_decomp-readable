@@ -30,6 +30,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/TableEntry.h"
 #include "BSTSingletonImplicit.h"
+#include "fields/TESFurniture.h"
 
 // @f4 0x140314140
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -922,15 +923,15 @@ void TESFurniture_SetMarkerActorMustHaveKeyword_Table::TESFurniture_SetMarkerAct
 
 // @f4 0x140315440
 namespace ns_TESFurniture_GetEntryPointFlags {
-uint32_t TESFurniture_GetEntryPointFlags(int64_t argument1,int argument2)
+uint32_t TESFurniture_GetEntryPointFlags(int64_t self,int auiEntryPoint)
 
 {
 
   bool value1;
 
-  uint32_t value2;
+  uint32_t index;
 
-  int64_t value3;
+  int64_t index2;
 
   uint32_t value4;
 
@@ -938,11 +939,11 @@ uint32_t TESFurniture_GetEntryPointFlags(int64_t argument1,int argument2)
 
   value1 = false;
 
-  value2 = 0;
+  index = 0;
 
-  if (*(uint32_t *)(argument1 + 0x158) != 0) {
+  if (((fields::TESFurniture *)self)->EntryPointDataArray_iSize != 0) {
 
-    value3 = 0;
+    index2 = 0;
 
     do {
 
@@ -952,19 +953,19 @@ uint32_t TESFurniture_GetEntryPointFlags(int64_t argument1,int argument2)
 
       }
 
-      if (*(int *)(*(int64_t *)(argument1 + 0x148) + value3) == argument2) {
+      if (*(int *)(*(int64_t *)&((fields::TESFurniture *)self)->EntryPointDataArray_pBuffer + index2) == auiEntryPoint) {
 
-        value4 = *(uint32_t *)(*(int64_t *)(argument1 + 0x148) + 4 + value3);
+        value4 = *(uint32_t *)(*(int64_t *)&((fields::TESFurniture *)self)->EntryPointDataArray_pBuffer + 4 + index2);
 
         value1 = true;
 
       }
 
-      value2 = value2 + 1;
+      index = index + 1;
 
-      value3 = value3 + 8;
+      index2 = index2 + 8;
 
-    } while (value2 < *(uint32_t *)(argument1 + 0x158));
+    } while (index < ((fields::TESFurniture *)self)->EntryPointDataArray_iSize);
 
   }
 
@@ -1464,19 +1465,19 @@ namespace ns_TESFurniture_SetupSpecial {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-void TESFurniture_SetupSpecial(int64_t argument1)
+void TESFurniture_SetupSpecial(int64_t self)
 
 {
-  int64_t value1;
+  int64_t instance;
   char value2;
 
-  value1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  value2 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(argument1 + 0xd8) + 8)))((uint64_t)((int64_t *)(argument1 + 0xd8)), (uint64_t)(*(uint64_t *)(value1 + 0x708)), (uint64_t)(0)));
+  instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+  value2 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(self + 0xd8) + 8)))((uint64_t)((int64_t *)(self + 0xd8)), (uint64_t)(*(uint64_t *)(instance + 0x708)), (uint64_t)(0)));
   if (value2 != '\0') {
-    *(uint32_t *)(argument1 + 0x17c) = *(uint32_t *)(argument1 + 0x17c) | 0x20000000;
+    ((fields::TESFurniture *)self)->iFurnFlags = ((fields::TESFurniture *)self)->iFurnFlags | 0x20000000;
     return;
   }
-  *(uint32_t *)(argument1 + 0x17c) = *(uint32_t *)(argument1 + 0x17c) & 0xdfffffff;
+  ((fields::TESFurniture *)self)->iFurnFlags = ((fields::TESFurniture *)self)->iFurnFlags & 0xdfffffff;
   return;
 }
 }   // namespace ns_TESFurniture_SetupSpecial
@@ -1531,10 +1532,10 @@ extern "C" Record* TESForm_GetFormByEditorID_BSFixedString(BSFixedString& aName)
 
 // Looks up the named record and keeps it only when it has the wanted type.
 // src: reasoned name
-Record* LookupKeyword(const char* a1)
+Record* LookupKeyword(const char* apKeywordName)
 {
     Record* result = NULL;
-    Record* r = TESForm_GetFormByEditorID_BSFixedString(BSFixedString(a1));
+    Record* r = TESForm_GetFormByEditorID_BSFixedString(BSFixedString(apKeywordName));
     if (r != NULL && r->m_type == 4)
         result = r;
     return result;
@@ -1652,26 +1653,26 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSKeyword_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint32_t TESFurniture_lambda_cfdfa0f9_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESFurniture_lambda_cfdfa0f9_operator_call(uint64_t self, uint64_t arMarker)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arMarker + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint32_t*>(value2) = static_cast<uint32_t>(value1);
     if (!(static_cast<uint32_t>(value1) == 0)) {
         if (!(value3 == 0)) {
-            const uint64_t callResult1 = TESForm_GetFile(value3, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+            const uint64_t callResult1 = TESForm_GetFile(value3, (static_cast<uint32_t>(arMarker) | 0xffffffffu));
             TESForm_AddCompileIndex(value2, callResult1);
             const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value2);
             const uint64_t callResult3 = TESForm_GetFormByNumericID(value7);
             const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSKeyword_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(arg2 + 0x10) = callResult4;
+            *reinterpret_cast<uint64_t*>(arMarker + 0x10) = callResult4;
             return 1;
         }
-        *reinterpret_cast<uint64_t*>(arg2 + 0x10) = value1;
+        *reinterpret_cast<uint64_t*>(arMarker + 0x10) = value1;
         return 1;
     }
-    *reinterpret_cast<uint64_t*>(arg2 + 0x10) = value1;
+    *reinterpret_cast<uint64_t*>(arMarker + 0x10) = value1;
     return 1;
 }
 }   // namespace ns_TESFurniture_lambda_cfdfa0f9_operator_call
@@ -3493,12 +3494,12 @@ bool BGSMod_Property_Bridge_Entry_operator_eq_TESFurniture(const void *object, c
 
 // @f4 0x140319100
 namespace ns_BGSMod_Property_Bridge_Entry_operator_call_TESFurniture {
-extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESFurniture(void* self, void* a2, void* a3, void* a4, uint8_t a5)
+extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESFurniture(void* self, void* arData, void* arMod, void* apObj, uint8_t acRank)
 {
     typedef void (*TargetFn)(void*, void*, void*, uint8_t);
     TargetFn fn = *reinterpret_cast<TargetFn*>(self);
     if (fn != nullptr) {
-        fn(a2, a3, a4, a5);
+        fn(arData, arMod, apObj, acRank);
     }
 }
 }   // namespace ns_BGSMod_Property_Bridge_Entry_operator_call_TESFurniture
@@ -4842,16 +4843,16 @@ struct FunctorF {
 
 extern bool BSTArrayBase_InitialReserve(Base*, FunctorF*, uint32_t, uint32_t);
 
-void Cls::BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup(uint32_t a2, uint32_t a3)
+void Cls::BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup(uint32_t self, uint32_t aiReserveSize)
 {
     FunctorF functor;
     functor.owner = this;
     f18.size = 0;
     functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t m = a2 > a3 ? a2 : a3;
+    uint32_t m = self > aiReserveSize ? self : aiReserveSize;
     bool ok = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (ok && a3 != 0) {
-        f18.size = a3;
+    if (ok && aiReserveSize != 0) {
+        f18.size = aiReserveSize;
     }
 }
 }   // namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup
@@ -4913,18 +4914,18 @@ uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-uint64_t BSTArray_char_BSScrapArrayAllocator_InsertUninitialized(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_char_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((arg1 + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(arg2), 1);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 1);
     return callResult1;
 }
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_InsertUninitialized

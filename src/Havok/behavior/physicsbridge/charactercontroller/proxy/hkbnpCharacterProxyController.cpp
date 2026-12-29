@@ -639,7 +639,7 @@ static inline Allocator* GlobalAllocator()
     return reinterpret_cast<Allocator*>(hkContainerHeapAllocator_s_alloc);
 }
 
-void hknpCharacterProxy_checkSupport(void* arg1, void* arg2, void* arg3)
+void hknpCharacterProxy_checkSupport(void* self, void* direction, void* ground)
 {
     hknpAllHitsCollector collector;
     Hit hits[10];
@@ -674,7 +674,7 @@ void hknpCharacterProxy_checkSupport(void* arg1, void* arg2, void* arg3)
 
     collector.filter = g_vectorfConstants_34_m128_f32_0;
     collector.size = 0;
-    hknpCharacterProxy_checkSupportWithCollector(arg1, arg2, arg3, &collector);
+    hknpCharacterProxy_checkSupportWithCollector(self, direction, ground, &collector);
 
     uint32_t capacity = collector.capacity;
     *vptrSlot = hknpAllHitsCollector_vftable;

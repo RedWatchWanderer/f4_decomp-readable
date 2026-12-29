@@ -98,15 +98,15 @@ extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 extern void hkMapBase_insert_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t hkTrackerLayoutCalculator_createClassLayout(uint64_t, uint64_t);
 
-int64_t hkTrackerLayoutCalculator_getLayout(int64_t argument1,uint64_t argument2)
+int64_t hkTrackerLayoutCalculator_getLayout(int64_t self,uint64_t type)
 {
   int64_t value1;
 
-  value1 = hkMapBase_getWithDefault_uint64((uint64_t)(argument1 + 0x10), (uint64_t)(argument2), (uint64_t)(0));
+  value1 = hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x10), (uint64_t)(type), (uint64_t)(0));
   if (value1 == 0) {
-    value1 = hkTrackerLayoutCalculator_createClassLayout((uint64_t)(argument1), (uint64_t)(argument2));
+    value1 = hkTrackerLayoutCalculator_createClassLayout((uint64_t)(self), (uint64_t)(type));
     if (value1 != 0) {
-      hkMapBase_insert_uint64((uint64_t)(argument1 + 0x10), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument2), (uint64_t)(value1));
+      hkMapBase_insert_uint64((uint64_t)(self + 0x10), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(type), (uint64_t)(value1));
     }
   }
   return value1;
@@ -781,7 +781,7 @@ extern uint64_t hkMemoryTracker_getInstance(void);
 uint8_t * hkTrackerLayoutCalculator_isDerived(uint64_t argument1,uint8_t *argument2,uint64_t argument3,uint64_t argument4)
 {
   char *value1;
-  uint64_t value2;
+  uint64_t instance;
   int64_t value3;
   uint8_t buffer18 [16];
 
@@ -790,10 +790,10 @@ uint8_t * hkTrackerLayoutCalculator_isDerived(uint64_t argument1,uint8_t *argume
     *argument2 = 1;
     return argument2;
   }
-  value2 = hkMemoryTracker_getInstance();
-  for (value3 = hkMemoryTracker_findClassDefinition_hkSubString((uint64_t)(value2), (uint64_t)(argument3));
+  instance = hkMemoryTracker_getInstance();
+  for (value3 = hkMemoryTracker_findClassDefinition_hkSubString((uint64_t)(instance), (uint64_t)(argument3));
       (value3 != 0 && (value3 = *(int64_t *)(value3 + 0x20), value3 != 0));
-      value3 = hkMemoryTracker_findClassDefinition_char((uint64_t)(value2), (uint64_t)(value3))) {
+      value3 = hkMemoryTracker_findClassDefinition_char((uint64_t)(instance), (uint64_t)(value3))) {
     value1 = (char *)hkSubString_operator_eq_char((uint64_t)(argument4), (uint64_t)(buffer18), (uint64_t)(value3));
     if (*value1 != '\0') {
       *argument2 = 1;

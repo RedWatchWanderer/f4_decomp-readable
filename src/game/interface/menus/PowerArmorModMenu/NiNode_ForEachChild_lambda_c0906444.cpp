@@ -159,7 +159,7 @@ public:
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t unk100;
     uint32_t uiFlags;
     uint32_t unk10C;
 };
@@ -170,7 +170,7 @@ public:
     template <class T>
     BSContainer::ForEachResult ForEachChild(const T& aFunctor) const;
 
-    uint64_t uiUserData;
+    uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
     NiAVObject** ppChildren;

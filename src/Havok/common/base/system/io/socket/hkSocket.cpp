@@ -14,10 +14,10 @@ namespace ns_hkSocket_getAddress {
 typedef void (*Callback1V)(uint64_t);
 extern uint64_t hkSocket_s_platformGetAddressString;
 
-void hkSocket_getAddress(uint64_t argument1,uint64_t argument2,uint32_t *argument3)
+void hkSocket_getAddress(uint64_t self,uint64_t hostOut,uint32_t *portOut)
 {
-  ((Callback1V)(hkSocket_s_platformGetAddressString))((uint64_t)(argument2));
-  *argument3 = 0xffffffff;
+  ((Callback1V)(hkSocket_s_platformGetAddressString))((uint64_t)(hostOut));
+  *portOut = 0xffffffff;
   return;
 }
 }   // namespace ns_hkSocket_getAddress

@@ -31,7 +31,7 @@
 namespace ns_ResponseDefinitionMissPolicy_OnMiss {
 extern "C" void LoadResponseDefinition_ActorAnimationResponseDictionaryLookup(__int64, __int64);
 
-void ResponseDefinitionMissPolicy_OnMiss(__int64 a0, __int64 a1, __int64 a2)
+void ResponseDefinitionMissPolicy_OnMiss(__int64 self, __int64 arsIdentifier, __int64 arspReturnedObject)
 {
 
     {
@@ -41,7 +41,7 @@ void ResponseDefinitionMissPolicy_OnMiss(__int64 a0, __int64 a1, __int64 a2)
         __int64 v_lh3;
         v1002 = (__int64)((__int64)&v_lh3);
       }
-      LoadResponseDefinition_ActorAnimationResponseDictionaryLookup((__int64)((((__int64)(a1)))), (__int64)(v1002));
+      LoadResponseDefinition_ActorAnimationResponseDictionaryLookup((__int64)((((__int64)(arsIdentifier)))), (__int64)(v1002));
     }
     return;
 }
@@ -863,19 +863,19 @@ struct InterlockedWord4At8 {
     volatile long value;
 };
 
-uint64_t BSTScatterTableEntry_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSTScatterTableEntry_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    BSFixedString_ctor_2(arg1, arg3);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg4);
+    BSFixedString_ctor_2(self, aKey);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aValue);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(aValue);
     if (value4 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
-        return arg1;
+        *reinterpret_cast<uint64_t*>(self + 0x10) = apNext;
+        return self;
     }
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value4)->value);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount
 
@@ -1003,18 +1003,18 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor(uint64_t arg1)
+uint64_t BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value1 == 0) {
-        return BSFixedString_dtor(arg1);
+        return BSFixedString_dtor(self);
     }
     const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue2 != 0) {
-        return BSFixedString_dtor(arg1);
+        return BSFixedString_dtor(self);
     }
     reinterpret_cast<DispatchInterface_20*>(value1)->Invoke(1);
-    return BSFixedString_dtor(arg1);
+    return BSFixedString_dtor(self);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor
 

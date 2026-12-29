@@ -518,35 +518,35 @@ struct Arg2
     void* unk20;
 };
 
-extern "C" void PowerArmor_HandleAddWornItem(Arg0* arg0, Arg1* arg1, Arg2* arg2)
+extern "C" void PowerArmor_HandleAddWornItem(Arg0* arWearer, Arg1* arArmor, Arg2* arExtra)
 {
-    void* handle = GetPowerArmorConditionProtectedByArmor(arg0);
+    void* handle = GetPowerArmorConditionProtectedByArmor(arWearer);
     if (!handle)
         return;
 
-    Inner* inner = &arg1->inner;
-    bool accepted = inner->unk08(PowerArmor_GetArmorKeyword(), ExtraDataList_GetInstanceData(arg2));
+    Inner* inner = &arArmor->inner;
+    bool accepted = inner->unk08(PowerArmor_GetArmorKeyword(), ExtraDataList_GetInstanceData(arExtra));
 
     float value2;
     if (accepted)
     {
-        void* slot = &arg2->unk20;
+        void* slot = &arExtra->unk20;
         BSReadWriteLock_LockForRead(slot);
-        bool flag = BaseExtraList_HasExtra(&arg2->unk08, 0x25);
+        bool flag = BaseExtraList_HasExtra(&arExtra->unk08, 0x25);
         if (slot)
             BSReadWriteLock_UnlockRead(slot);
         float value;
         if (flag)
-            value = ExtraDataList_GetHealthPerc(arg2) * real_42c80000;
+            value = ExtraDataList_GetHealthPerc(arExtra) * real_42c80000;
         else
             value = real_42c80000;
         value2 = value;
-        arg0->target.unk48(handle, value2);
+        arWearer->target.unk48(handle, value2);
     }
     else
     {
         value2 = 0.0f;
-        arg0->target.unk48(handle, value2);
+        arWearer->target.unk48(handle, value2);
     }
 }
 }   // namespace ns_PowerArmor_HandleAddWornItem
@@ -4273,9 +4273,9 @@ uint32_t AddUnique_NiAVObject_BSScrapArrayAllocator(uint8_t*, uint8_t*);
 uint8_t* BGSObjectInstanceExtra_GetModFromID(uint32_t);
 uint8_t* NiObjectNET_GetExtraData(uint8_t*, uint8_t*);
 
-uint32_t PowerArmor_lambda_0c6a0be4_operator_call(uint64_t a0, uint64_t a1)
+uint32_t PowerArmor_lambda_0c6a0be4_operator_call(uint64_t self, uint64_t pobj)
 {
-    uint8_t* a1_in = (uint8_t*)a1;
+    uint8_t* a1_in = (uint8_t*)pobj;
     uint64_t v0;
     uint64_t v1;
     uint8_t* v2;
@@ -4287,50 +4287,50 @@ uint32_t PowerArmor_lambda_0c6a0be4_operator_call(uint64_t a0, uint64_t a1)
     uint8_t* v8;
     uint64_t t0;
     uint64_t r1;
-    uint8_t* r2;
+    uint8_t* extraData;
     uint32_t t3;
-    uint8_t* r4;
+    uint8_t* modFromID;
     uint64_t t5;
-    uint32_t r6;
+    uint32_t bSScrapArrayAllocator;
     uint64_t t7;
     uint64_t t8;
-    uint32_t r9;
-    a1 = (uint64_t)a1_in;
+    uint32_t bSScrapArrayAllocator2;
+    pobj = (uint64_t)a1_in;
     if (((uint64_t)a1_in != (uint64_t)0)) {
         t0 = *(uint64_t*)(a1_in);
         r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40))(a1_in);
         if ((r1 != (uint64_t)0)) {
-            r2 = NiObjectNET_GetExtraData(a1_in, BSConnectPoint_ChildOrigin_TagS);
-            if (((uint64_t)r2 != (uint64_t)0)) {
-                t3 = *(uint32_t*)(r2 + 0x28);
+            extraData = NiObjectNET_GetExtraData(a1_in, BSConnectPoint_ChildOrigin_TagS);
+            if (((uint64_t)extraData != (uint64_t)0)) {
+                t3 = *(uint32_t*)(extraData + 0x28);
                 if ((t3 != 0)) {
-                    r4 = BGSObjectInstanceExtra_GetModFromID(t3);
-                    if (((uint64_t)r4 == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0)))) {
-                        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x8);
-                        r6 = AddUnique_NiAVObject_BSScrapArrayAllocator((uint8_t*)t5, (uint8_t*)&a1);
-                        if ((*(uint8_t*)(r2 + 0x2d) != (uint8_t)0x0)) {
-                            t7 = *(uint64_t*)(r2 + 0x20);
-                            a1 = t7;
+                    modFromID = BGSObjectInstanceExtra_GetModFromID(t3);
+                    if (((uint64_t)modFromID == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self)))) {
+                        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8);
+                        bSScrapArrayAllocator = AddUnique_NiAVObject_BSScrapArrayAllocator((uint8_t*)t5, (uint8_t*)&pobj);
+                        if ((*(uint8_t*)(extraData + 0x2d) != (uint8_t)0x0)) {
+                            t7 = *(uint64_t*)(extraData + 0x20);
+                            pobj = t7;
                             if ((t7 != (uint64_t)0)) {
-                                t8 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x8);
-                                r9 = AddUnique_NiAVObject_BSScrapArrayAllocator((uint8_t*)t8, (uint8_t*)&a1);
-                                v0 = (uint64_t)r9;
+                                t8 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8);
+                                bSScrapArrayAllocator2 = AddUnique_NiAVObject_BSScrapArrayAllocator((uint8_t*)t8, (uint8_t*)&pobj);
+                                v0 = (uint64_t)bSScrapArrayAllocator2;
                             } else {
                                 v0 = (uint64_t)0;
                             }
                             v1 = v0;
                         } else {
-                            v1 = (uint64_t)r6;
+                            v1 = (uint64_t)bSScrapArrayAllocator;
                         }
                         v2 = (uint8_t*)v1;
                     } else {
-                        v2 = r4;
+                        v2 = modFromID;
                     }
                     v3 = v2;
                 } else {
-                    v3 = r2;
+                    v3 = extraData;
                 }
-                v4 = r2;
+                v4 = extraData;
                 v5 = v3;
             } else {
                 v4 = 0;
@@ -4367,18 +4367,18 @@ public:
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint32_t PowerArmor_lambda_e17eb040_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t PowerArmor_lambda_e17eb040_operator_call(uint64_t self, uint64_t apNodeToRemove)
 {
     uint64_t outputValue1;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_18*>(value101 + 0x168))(arg2, 1);
-    outputValue1 = arg2;
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2)->value);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(apNodeToRemove);
+    (*reinterpret_cast<const MemberCallback_18*>(value101 + 0x168))(apNodeToRemove, 1);
+    outputValue1 = apNodeToRemove;
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apNodeToRemove)->value);
+    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value391);
     BGSMod_DetachParentsAddedByNode(reinterpret_cast<uintptr_t>(&outputValue1), value471);
     const uint64_t value551 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueNodeDetach(value551, arg2);
+    TaskQueueInterface_QueueNodeDetach(value551, apNodeToRemove);
     const uint64_t value701 = outputValue1;
     if (!(value701 == 0)) {
         const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
@@ -4461,35 +4461,35 @@ extern uint64_t BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(uint64_t, uint64_t);
 extern uint64_t BGSBodyPartData_GetBodyPart_ActorValueInfo(uint64_t, uint64_t);
 extern uint64_t TESRace_GetBodyPartData(uint64_t);
 
-int64_t GetPowerArmorConditionProtectedByArmor(int64_t *argument1,uint64_t argument2)
+int64_t GetPowerArmorConditionProtectedByArmor(int64_t *arWearer,uint64_t arArmor)
 {
   char value1;
   uint64_t value2;
-  uint64_t value3;
+  uint64_t bodyPartData;
   int64_t value4;
   int64_t *value5;
   int64_t value6;
-  uint32_t value7;
+  uint32_t index;
 
   value6 = 0;
-  value2 = ((Callback0R)(*(uint64_t *)(*argument1 + 0x488)))();
+  value2 = ((Callback0R)(*(uint64_t *)(*arWearer + 0x488)))();
   value2 = TESRace_GetBodyPartData((uint64_t)(value2));
-  value3 = TESRace_GetBodyPartData((uint64_t)(argument1[0x83]));
-  value7 = 0;
+  bodyPartData = TESRace_GetBodyPartData((uint64_t)(arWearer[0x83]));
+  index = 0;
   value5 = (int64_t *)pModLimbConditionActorValuesA;
   do {
     if (value6 != 0) {
       return value6;
     }
     value4 = BGSBodyPartData_GetBodyPart_ActorValueInfo((uint64_t)(value2), (uint64_t)(*value5));
-    value4 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs((uint64_t)(value3), (uint64_t)(*(uint8_t *)(value4 + 0x115)));
+    value4 = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs((uint64_t)(bodyPartData), (uint64_t)(*(uint8_t *)(value4 + 0x115)));
     if ((value4 != 0) &&
-       (value1 = (char)(TESObjectARMO_Protects((uint64_t)(argument2), (uint64_t)(*(uint64_t *)(value4 + 0x100)), (uint64_t)(0))), value1 != '\0')) {
+       (value1 = (char)(TESObjectARMO_Protects((uint64_t)(arArmor), (uint64_t)(*(uint64_t *)(value4 + 0x100)), (uint64_t)(0))), value1 != '\0')) {
       value6 = *value5;
     }
-    value7 = value7 + 1;
+    index = index + 1;
     value5 = value5 + 1;
-  } while (value7 < 6);
+  } while (index < 6);
   return value6;
 }
 }   // namespace ns_GetPowerArmorConditionProtectedByArmor
@@ -4650,21 +4650,21 @@ namespace ns_PowerArmor_lambda_b13e0143_operator_call {
 extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 
-uint32_t PowerArmor_lambda_b13e0143_operator_call(uint8_t* a0, uint8_t* a1)
+uint32_t PowerArmor_lambda_b13e0143_operator_call(uint8_t* self, uint8_t* arMod)
 {
     uint64_t l18[2];
     uint64_t t0;
     uint32_t t1;
-    uint32_t r2;
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0)) + 0x60) != (uint64_t)0)) {
-        if ((*(uint32_t*)(a1 + 0x14) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0)) + 0x60) + 0x14))) {
-            t0 = *(uint64_t*)(a0 + 0x8);
+    uint32_t addUninitialized;
+    if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self)) + 0x60) != (uint64_t)0)) {
+        if ((*(uint32_t*)(arMod + 0x14) == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self)) + 0x60) + 0x14))) {
+            t0 = *(uint64_t*)(self + 0x8);
             t1 = *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
             *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = t0;
-            r2 = BSTArrayBase_AddUninitialized((uint8_t*)(t0 + (uint64_t)0x18), ((uint8_t*)l18), t1, 8);
-            if (((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + ((uint64_t)r2 * (uint64_t)8)) != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + ((uint64_t)r2 * (uint64_t)8))) = (uint64_t)a1;
+            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t0 + (uint64_t)0x18), ((uint8_t*)l18), t1, 8);
+            if (((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)arMod;
             }
             return 0;
         } else {
@@ -5595,11 +5595,11 @@ unsigned int PowerArmor_lambda_e35733d4_operator_call(Object* apThis, Arg1* apAr
 	unsigned __int64 r0 = apArg1->V8();
 	if (r0)
 	{
-	Result1* r1 = NiObjectNET_GetExtraData(apArg1, BSConnectPoint_ChildOrigin_TagS);
-	if (r1)
+	Result1* extraData = NiObjectNET_GetExtraData(apArg1, BSConnectPoint_ChildOrigin_TagS);
+	if (extraData)
 	{
 	Type3_0* v0 = (Type3_0*)apThis->p0->p0;
-	if (r1->u28 == apThis->p0->p0->u14)
+	if (extraData->u28 == apThis->p0->p0->u14)
 	{
 	apArg1->V45(1);
 	}
@@ -5668,18 +5668,18 @@ public:
 };
 uint64_t BipedAnim_RemovePart_BIPED_OBJECT(uint64_t, uint32_t, uint8_t);
 
-void RemoveArmorFromBiped(uint64_t arg1, uint64_t arg2)
+void RemoveArmorFromBiped(uint64_t arArmor, uint64_t arspBiped)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arspBiped);
     if (value61 == 0) {
         return;
     } else {
         uint32_t loopValue1 = 0;
         for (;;) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1e0);
-            const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(arg1 + 0x1e0)->Invoke(loopValue1);
+            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arArmor + 0x1e0);
+            const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(arArmor + 0x1e0)->Invoke(loopValue1);
             if (!(static_cast<uint8_t>(callResult421) == 0)) {
-                const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg2);
+                const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arspBiped);
                 BipedAnim_RemovePart_BIPED_OBJECT(value491, loopValue1, 1);
             }
             loopValue1 = (loopValue1 + 1);
@@ -6447,9 +6447,9 @@ uint32_t PowerArmor_lambda_725ad6b9_operator_call(VisitedItem* const* const& hol
 namespace ns_PowerArmor_lambda_41933b2e_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int PowerArmor_lambda_e1854635_operator_call(void*, void*);
-int PowerArmor_lambda_41933b2e_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return PowerArmor_lambda_e1854635_operator_call(*self, arg2);
+int PowerArmor_lambda_41933b2e_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return PowerArmor_lambda_e1854635_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -6459,9 +6459,9 @@ int PowerArmor_lambda_41933b2e_operator_call(void** self, void* arg2) {
 namespace ns_PowerArmor_lambda_cbfb5b95_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int PowerArmor_lambda_24d552ec_operator_call(void*, void*);
-int PowerArmor_lambda_cbfb5b95_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return PowerArmor_lambda_24d552ec_operator_call(*self, arg2);
+int PowerArmor_lambda_cbfb5b95_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return PowerArmor_lambda_24d552ec_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -6553,9 +6553,9 @@ __int64 __fastcall PowerArmor_lambda_fdcdf72a_operator_call(const BGSInventoryIt
 namespace ns_PowerArmor_lambda_76959bb4_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int FindPowerArmorUnwearablesConditionFunctor_operator_call(void*, void*);
-int PowerArmor_lambda_76959bb4_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return FindPowerArmorUnwearablesConditionFunctor_operator_call(*self, arg2);
+int PowerArmor_lambda_76959bb4_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return FindPowerArmorUnwearablesConditionFunctor_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -7222,7 +7222,7 @@ struct Functor {
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_Add_PowerArmor(void* pThis, void* a2, void* a3) {
+uint32_t __fastcall BSTArray_Add_PowerArmor(void* pThis, void* aP0, void* aP1) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
@@ -7231,7 +7231,7 @@ uint32_t __fastcall BSTArray_Add_PowerArmor(void* pThis, void* a2, void* a3) {
     if (idx != static_cast<uint32_t>(-1)) {
         uint8_t* elem = *reinterpret_cast<uint8_t**>(pThis) + static_cast<uint64_t>(idx) * 0x10;
         if (elem) {
-            BGSInventoryItem_ctor_Stack(elem, a2, a3);
+            BGSInventoryItem_ctor_Stack(elem, aP0, aP1);
         }
     }
     return idx;
@@ -7371,12 +7371,12 @@ struct ItemArrayOwner {
     Item16* items;
 };
 
-void BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor(ItemArrayOwner* owner, uint32_t startIndex, uint32_t count, void* arg1, void* arg2)
+void BSTArray_ConstructItems_BGSInventoryItem_TESBoundObject_PowerArmor(ItemArrayOwner* owner, uint32_t startIndex, uint32_t count, void* aP0, void* aP1)
 {
     Item16* item = &owner->items[startIndex];
     for (uint32_t i = 0; i < count; ++i) {
         if (item != 0) {
-            BGSInventoryItem_ctor_Stack(item, arg1, arg2);
+            BGSInventoryItem_ctor_Stack(item, aP0, aP1);
         }
         ++item;
     }
@@ -10218,7 +10218,7 @@ uint64_t BSReadWriteLock_LockForRead(uint64_t);
 uint64_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(uint64_t, uint64_t);
 uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 
-void ForEachArmorAddonToBeReequipped_QueueAddonsFunctor(uint64_t arg1, uint64_t arg2)
+void ForEachArmorAddonToBeReequipped_QueueAddonsFunctor(uint64_t arWearer, uint64_t functor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -10226,8 +10226,8 @@ void ForEachArmorAddonToBeReequipped_QueueAddonsFunctor(uint64_t arg1, uint64_t 
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xf8);
-    localState2 = arg2;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arWearer + 0xf8);
+    localState2 = functor;
     if (!(value1 == 0)) {
         const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
         const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState2));
@@ -10258,7 +10258,7 @@ uint64_t BSReadWriteLock_LockForRead(uint64_t);
 uint64_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(uint64_t, uint64_t);
 uint64_t BSReadWriteLock_UnlockRead(uint64_t);
 
-void ForEachArmorAddonToBeReequipped_SetAddonTextureDegradeFunctor(uint64_t arg1, uint64_t arg2)
+void ForEachArmorAddonToBeReequipped_SetAddonTextureDegradeFunctor(uint64_t arWearer, uint64_t functor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -10266,8 +10266,8 @@ void ForEachArmorAddonToBeReequipped_SetAddonTextureDegradeFunctor(uint64_t arg1
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xf8);
-    localState2 = arg2;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arWearer + 0xf8);
+    localState2 = functor;
     if (!(value1 == 0)) {
         const uint64_t callResult1 = BSReadWriteLock_LockForRead(value1 + 0x78);
         const uint64_t callResult2 = BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_58ed5df1(value1 + 0x58, reinterpret_cast<uintptr_t>(&localState2));
@@ -13269,7 +13269,7 @@ void* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
 uint32_t PowerArmor_lambda_1574ab7f_operator_call(void* sink, void* object, uint8_t type);
 }
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(void* owner, void* arg2)
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ae2713e4(void* owner, void* arFunctor)
 {
     Table* table = *reinterpret_cast<Table**>(reinterpret_cast<uint8_t*>(owner) + 0x18);
     if (!table)
@@ -13314,7 +13314,7 @@ found:
         void* object = BGSObjectInstanceExtra_GetModFromID(e->id);
         if (!object)
             continue;
-        Holder* holder = *reinterpret_cast<Holder**>(arg2);
+        Holder* holder = *reinterpret_cast<Holder**>(arFunctor);
         if (e->flags != 0)
             continue;
         if (holder->inner->enabled)
@@ -15210,9 +15210,9 @@ struct Elem2_8
 
 unsigned int BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_PowerArmor(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{

@@ -39,6 +39,7 @@
 #include "NiPointer.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/SmartPtr.h"
+#include "fields/BGSEquipSlot.h"
 
 // @f4 0x1404c6d20
 namespace ns_TESConditionFunctions_lambda_3917b636_operator_call {
@@ -191,10 +192,10 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern "C" void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
 // Logs the weapon-health percentage when debug output is enabled.  src: reasoned name
-bool Script_GetWeaponHealthPercConditionFunction(void* a1, void* a2, void* a3, float* a4)
+bool Script_GetWeaponHealthPercConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     if (Script_m_bSystemOutput)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetWeaponHealthPerc >> %0.2f", *a4);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetWeaponHealthPerc >> %0.2f", *afReturnValue);
 
     return true;
 }
@@ -369,7 +370,7 @@ public:
 };
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
-bool Script::GetIsAlignmentConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Script::GetIsAlignmentConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
 {
     result = 0.0f;
     return true;
@@ -585,10 +586,10 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: PC_PDB_2019 0x1404c7480
-bool Script::GetVelocityConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Script::GetVelocityConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
 {
     result = 0;
-    const char axis = (char)(intptr_t)param1;
+    const char axis = (char)(intptr_t)apParam1;
     Actor* actor = 0;
     if (params.m_actionRef)
         actor = params.m_actionRef->AsActor();
@@ -3384,21 +3385,21 @@ bool Cmd_HasVMScript_Eval(ConditionCheckParams& params, void* param1, void* para
 namespace ns_Script_GetVMScriptVariableConditionFunction {
 uint64_t FindPapyrusObjectOnRef(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint8_t Script_GetVMScriptVariableConditionFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Script_GetVMScriptVariableConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
-    *reinterpret_cast<uint32_t*>(arg4) = 0;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arData);
     if (value2 == 0) {
         return 1;
     }
-    if (arg2 == 0) {
+    if (apParam1 == 0) {
         return 1;
     }
-    if (arg3 == 0) {
+    if (apParam2 == 0) {
         return 1;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    FindPapyrusObjectOnRef(value2, value3, arg2, arg3, arg4);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
+    FindPapyrusObjectOnRef(value2, value3, apParam1, apParam2, afReturnValue);
     return 1;
 }
 }   // namespace ns_Script_GetVMScriptVariableConditionFunction
@@ -3977,9 +3978,9 @@ extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
 
 // Reports the current weather percentage.
 // src: reasoned name
-bool Script_GetWeatherPercentConditionFunction(void* a1, void* a2, void* a3, float* aResult)
+bool Script_GetWeatherPercentConditionFunction(void* arData, void* apParam1, void* apParam2, float* aResult)
 {
-    void* weather = Sky_GetInstance(a1, a2, a3);
+    void* weather = Sky_GetInstance(arData, apParam1, apParam2);
     float value = *(float*)((char*)weather + 0x360);
     *aResult = value;
 
@@ -5444,12 +5445,12 @@ public:
     bool Script_GetIsIDConditionFunction(ObjW50* p2, int p3, float* out);
 };
 
-bool ClsW50::Script_GetIsIDConditionFunction(ObjW50* p2, int p3, float* out)
+bool ClsW50::Script_GetIsIDConditionFunction(ObjW50* arData, int apParam1, float* out)
 {
     *out = 0.0f;
     void* sel = 0;
-    if (p2 != 0 && p2->Check()) {
-        sel = p2;
+    if (arData != 0 && arData->Check()) {
+        sel = arData;
     }
     if (f00 != 0 && sel != 0) {
         void* x;
@@ -7054,7 +7055,7 @@ struct TESForm {
 bool Actor_IsWaiting(TESForm* actor);
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
-bool Script_IsWaitingConditionFunction(TESForm** subject, void* param2, void* param3, float* result)
+bool Script_IsWaitingConditionFunction(TESForm** subject, void* apParam1, void* apParam2, float* result)
 {
     *(uint32_t*)result = 0;
     TESForm* form = *subject;
@@ -8675,7 +8676,7 @@ extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
 
 // Reports the amount the player has stolen and sold.
 // src: reasoned name
-bool Script_GetAmountStolenSoldConditionFunction(void* a1, void* a2, void* a3, float* aResult)
+bool Script_GetAmountStolenSoldConditionFunction(void* arData, void* apParam1, void* apParam2, float* aResult)
 {
     *aResult = 0.0f;
 
@@ -8972,8 +8973,8 @@ unsigned char Script_GetDefaultOpenConditionFunction(Object* apThis, void*, void
 	return 0;
 	}
 	apArg3->u0 = 0;
-	unsigned char r0 = TESObjectREFR_GetAction(apThis->u0, 8);
-	unsigned __int64 v0 = r0;
+	unsigned char action = TESObjectREFR_GetAction(apThis->u0, 8);
+	unsigned __int64 v0 = action;
 	if ((unsigned char)v0)
 	{
 	apArg3->u0 = 0x3f800000;
@@ -9266,19 +9267,19 @@ bool Script_GetVATSQueuedTargetCountUniqueConditionFunction(void* unk1, void* un
 
 // @f4 0x1404cdf70
 namespace ns_Script_GetTargetHeightConditionFunction {
-uint8_t Script_GetTargetHeightConditionFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Script_GetTargetHeightConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
-    *reinterpret_cast<uint32_t*>(arg4) = 0;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arData);
     if (value2 == 0) {
         return 1;
     }
-    if (arg2 == 0) {
+    if (apParam1 == 0) {
         return 1;
     }
-    const float value3 = *reinterpret_cast<const float*>(arg2 + 0xd8);
+    const float value3 = *reinterpret_cast<const float*>(apParam1 + 0xd8);
     const float value4 = *reinterpret_cast<const float*>(value2 + 0xd8);
-    *reinterpret_cast<float*>(arg4) = (value3 - value4);
+    *reinterpret_cast<float*>(afReturnValue) = (value3 - value4);
     return 1;
 }
 }   // namespace ns_Script_GetTargetHeightConditionFunction
@@ -9295,7 +9296,7 @@ public:
 };
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
-bool Script::GetPersuasionNumberConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Script::GetPersuasionNumberConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
 {
     result = 0.0f;
     return true;
@@ -9314,7 +9315,7 @@ public:
 };
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
-bool Script::GetTotalPersuasionNumberConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Script::GetTotalPersuasionNumberConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
 {
     result = 0.0f;
     return true;
@@ -10400,7 +10401,7 @@ public:
 };
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
-bool Script::IsHorseStolenConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Script::IsHorseStolenConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
 {
     result = 0.0f;
     return true;
@@ -10471,7 +10472,7 @@ public:
 };
 
 // A condition that always evaluates to 0.  src: modding community (Buffout 4 PDB)
-bool Script::IsActorUsingATorchConditionFunction(ConditionCheckParams& params, void* param1, void* param2, float& result)
+bool Script::IsActorUsingATorchConditionFunction(ConditionCheckParams& params, void* apParam1, void* apParam2, float& result)
 {
     result = 0.0f;
     return true;
@@ -10665,7 +10666,7 @@ struct ConditionCheckParams
 
 bool Actor_HasNoRumors(TESForm* actor);
 
-bool Script_GetNoRumorsConditionFunction(ConditionCheckParams* params, void* param1, void* param2, float* result)
+bool Script_GetNoRumorsConditionFunction(ConditionCheckParams* params, void* apParam1, void* apParam2, float* result)
 {
     *(unsigned int*)result = 0;
     TESForm* subject = params->subject;
@@ -10700,7 +10701,7 @@ struct ConditionCheckParams
 
 bool Actor_IsSeatedOnMount(TESForm* actor);
 
-bool Script_IsActorRidingMountConditionFunction(ConditionCheckParams* params, void* param1, void* param2, float* result)
+bool Script_IsActorRidingMountConditionFunction(ConditionCheckParams* params, void* apParam1, void* apParam2, float* result)
 {
     *(unsigned int*)result = 0;
     TESForm* subject = params->subject;
@@ -10735,7 +10736,7 @@ struct ConditionCheckParams
 
 bool Actor_IsBeingRidden(TESForm* actor);
 
-bool Script_IsActorBeingRiddenConditionFunction(ConditionCheckParams* params, void* param1, void* param2, float* result)
+bool Script_IsActorBeingRiddenConditionFunction(ConditionCheckParams* params, void* apParam1, void* apParam2, float* result)
 {
     *(unsigned int*)result = 0;
     TESForm* subject = params->subject;
@@ -10843,15 +10844,15 @@ bool Cmd_IsInDangerousWater_Eval(ConditionCheckParams& params, void* param1, voi
 
 // @f4 0x1404cf9c0
 namespace ns_Script_GetIgnoreFriendlyHitsConditionFunction {
-uint8_t Script_GetIgnoreFriendlyHitsConditionFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Script_GetIgnoreFriendlyHitsConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint32_t*>(arg4) = 0;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arData);
+    *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
     if ((1 & static_cast<uint8_t>((value3 >> 0x14))) == 0) {
         return 1;
     }
-    *reinterpret_cast<uint32_t*>(arg4) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
     return 1;
 }
 }   // namespace ns_Script_GetIgnoreFriendlyHitsConditionFunction
@@ -11299,20 +11300,20 @@ bool FormHolder::Script_IsActorConditionFunction(void* a, void* b, float* result
 namespace ns_Script_IsPlayerMovingIntoNewSpaceConditionFunction {
 extern uint64_t pPlayer_2;
 
-uint8_t Script_IsPlayerMovingIntoNewSpaceConditionFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Script_IsPlayerMovingIntoNewSpaceConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
-    *reinterpret_cast<uint32_t*>(arg4) = 0;
+    *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     const uint64_t value2 = pPlayer_2;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0xdff);
     if ((value3 & 16) != 0) {
-        *reinterpret_cast<uint32_t*>(arg4) = 0x3f800000;
+        *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
         return 1;
     }
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value2 + 0xdfc);
     if ((value4 & 8) == 0) {
         return 1;
     }
-    *reinterpret_cast<uint32_t*>(arg4) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
     return 1;
 }
 }   // namespace ns_Script_IsPlayerMovingIntoNewSpaceConditionFunction
@@ -11367,7 +11368,7 @@ extern "C" int PlayerCharacter_GetRecentAction(void* aSettings);
 
 // Converts the current level to a float.
 // src: reasoned name
-bool Script_GetLastPlayerActionConditionFunction(void* a1, void* a2, void* a3, float* out)
+bool Script_GetLastPlayerActionConditionFunction(void* arData, void* apParam1, void* apParam2, float* out)
 {
     *out = 0.0f;
     int level = PlayerCharacter_GetRecentAction(pPlayer_2);
@@ -11794,7 +11795,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) char Script_m_bSystemOutput_global;
 
 // Reasoned name from the debug string "Last hit limb is >> %0.0f" (src: a string in the executable).
-bool Script_GetKillingBlowLimbConditionFunction(HitContext* ctx, void* a2, void* a3, float* out)
+bool Script_GetKillingBlowLimbConditionFunction(HitContext* ctx, void* apParam1, void* apParam2, float* out)
 {
     // Write the IEEE-754 bit pattern of -1.0f as an integer word.
     *(uint32_t*)out = 0xbf800000u;
@@ -12465,7 +12466,7 @@ __forceinline TESObjectREFR* AsActor(TESObjectREFR* ref) {
 }
 
 // Script condition: the subject actor's level.
-bool Script_GetGroupMemberCountConditionFunction(TESObjectREFR* const& subject, void* param1, void* param2, float& result) {
+bool Script_GetGroupMemberCountConditionFunction(TESObjectREFR* const& subject, void* apParam1, void* apParam2, float& result) {
     result = 0;
     TESObjectREFR* actor = subject ? AsActor(subject) : 0;
     if (actor) {
@@ -13434,7 +13435,7 @@ struct TargetOwner
     TargetSource* m_pSource;  // +0x00
 };
 
-bool Script_GetVATSBackRightTargetVisibleConditionFunction(TargetOwner* self, void* a2, void* a3, float* out)
+bool Script_GetVATSBackRightTargetVisibleConditionFunction(TargetOwner* self, void* apParam1, void* apParam2, float* out)
 {
     *(int*)out = 0;
 
@@ -13445,7 +13446,7 @@ bool Script_GetVATSBackRightTargetVisibleConditionFunction(TargetOwner* self, vo
         if (match)
         {
             float limit = DEG_180_TESConditionFunctions - real_41a00000 * DEG_TO_RAD_TESConditionFunctions;
-            *out = Actor_GetVATSTargetVisible(source, a2, limit);
+            *out = Actor_GetVATSTargetVisible(source, apParam1, limit);
         }
     }
 
@@ -14643,7 +14644,7 @@ static __forceinline void Help_2(__int64& t11, __int64& v1064, int& t13, __int64
     v1064 = (__int64)(v_lh3);
 }
 
-unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
+unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 arData, __int64 apParam1, __int64 apParam2, __int64 afReturnValue)
 {
     unsigned int v1007;
     __int64 v1008;
@@ -14668,11 +14669,11 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 a0, __int64 
     __int64 v1065;
 
     unsigned int v1067;
-    unsigned int v1069;
+    unsigned int interlockedDecrement;
     __int64 v1070;
     __int64 v1084;
     unsigned int v1085;
-    unsigned int v1087;
+    unsigned int interlockedDecrement2;
     __int64 v1088;
     __int64 v1102;
     __int64 v1104;
@@ -14685,7 +14686,7 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 a0, __int64 
     __int64 v1121;
     double v1122;
     __int64 v1136;
-    unsigned int v1138;
+    unsigned int interlockedDecrement3;
     __int64 v1139;
     unsigned char v1152;
     int v_lh1;
@@ -14697,18 +14698,18 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 a0, __int64 
 
     __int64 t35;
     unsigned int t37;
-    *(int*)((char*)((__int64)(a3))) = (int)((int)0);
+    *(int*)((char*)((__int64)(afReturnValue))) = (int)((int)0);
     v1007 = (unsigned int)((int)(*(int*)BSUntypedPointerHandle_21_5_hNull));
-    v1008 = (__int64)((__int64)(a1));
+    v1008 = (__int64)((__int64)(apParam1));
     __int64 v1009;
-    v1009 = (__int64)((__int64)(a0));
+    v1009 = (__int64)((__int64)(arData));
     {
       __int64 v_lh2;
     v1010 = (__int64)((__int64)&v_lh2);
     v1011 = (__int64)((__int64)&v_lh0);
     v_lh0 = (int)(v1007);
-    v1012 = (__int64)((__int64)(a3));
-    v1013 = (__int64)((__int64)(a2));
+    v1012 = (__int64)((__int64)(afReturnValue));
+    v1013 = (__int64)((__int64)(apParam2));
     v_lh2 = (__int64)((__int64)0);
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1011), (__int64)(v1010));
     v1029 = (unsigned int)((int)2128);
@@ -14741,8 +14742,8 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 a0, __int64 
                 v1066 = (__int64)(v1065 + (__int64)32);
                 v1067 = (unsigned int)(v1030);
                 t15 = (__int64)((__int64)&*(int*)((char*)(v1066) + 8));
-                v1069 = (int)_InterlockedDecrement((long*)(t15));
-                t17 = (unsigned int)(v1069 & (unsigned int)1023);
+                interlockedDecrement = (int)_InterlockedDecrement((long*)(t15));
+                t17 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                 if (t17 == (unsigned int)0) {
                     v1070 = (__int64)(*(__int64*)((char*)(v1066)));
                     ((vc0*)(v1066))->s1();
@@ -14756,8 +14757,8 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 a0, __int64 
         v1084 = (__int64)(v1064 + (__int64)32);
         v1085 = (unsigned int)(v1030);
         t21 = (__int64)((__int64)&*(int*)((char*)(v1084) + 8));
-        v1087 = (int)_InterlockedDecrement((long*)(t21));
-        t23 = (unsigned int)(v1087 & (unsigned int)1023);
+        interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t21));
+        t23 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
         if (t23 == (unsigned int)0) {
             v1088 = (__int64)(*(__int64*)((char*)(v1084)));
             ((vc1*)(v1084))->s1();
@@ -14784,8 +14785,8 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(__int64 a0, __int64 
     if (v1063 != (__int64)0) {
         v1136 = (__int64)(v1063 + (__int64)32);
         t35 = (__int64)((__int64)&*(int*)((char*)(v1136) + 8));
-        v1138 = (int)_InterlockedDecrement((long*)(t35));
-        t37 = (unsigned int)(v1138 & (unsigned int)1023);
+        interlockedDecrement3 = (int)_InterlockedDecrement((long*)(t35));
+        t37 = (unsigned int)(interlockedDecrement3 & (unsigned int)1023);
         if (t37 == (unsigned int)0) {
             v1139 = (__int64)(*(__int64*)((char*)(v1136)));
             v1118 = (unsigned char)((vc2*)(v1136))->s1();
@@ -14855,7 +14856,7 @@ static __forceinline void Help_2(__int64& t11, __int64& v1064, int& t13, __int64
     v1064 = (__int64)(v_lh3);
 }
 
-unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
+unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 arData, __int64 apParam1, __int64 apParam2, __int64 afReturnValue)
 {
     unsigned int v1007;
     __int64 v1008;
@@ -14880,11 +14881,11 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 a0, __in
     __int64 v1065;
 
     unsigned int v1067;
-    unsigned int v1069;
+    unsigned int interlockedDecrement;
     __int64 v1070;
     __int64 v1084;
     unsigned int v1085;
-    unsigned int v1087;
+    unsigned int interlockedDecrement2;
     __int64 v1088;
     __int64 v1102;
     __int64 v1104;
@@ -14897,7 +14898,7 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 a0, __in
     __int64 v1121;
     double v1122;
     __int64 v1136;
-    unsigned int v1138;
+    unsigned int interlockedDecrement3;
     __int64 v1139;
     unsigned char v1152;
     int v_lh1;
@@ -14909,18 +14910,18 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 a0, __in
 
     __int64 t35;
     unsigned int t37;
-    *(int*)((char*)((__int64)(a3))) = (int)((int)0);
+    *(int*)((char*)((__int64)(afReturnValue))) = (int)((int)0);
     v1007 = (unsigned int)((int)(*(int*)BSUntypedPointerHandle_21_5_hNull));
-    v1008 = (__int64)((__int64)(a1));
+    v1008 = (__int64)((__int64)(apParam1));
     __int64 v1009;
-    v1009 = (__int64)((__int64)(a0));
+    v1009 = (__int64)((__int64)(arData));
     {
       __int64 v_lh2;
     v1010 = (__int64)((__int64)&v_lh2);
     v1011 = (__int64)((__int64)&v_lh0);
     v_lh0 = (int)(v1007);
-    v1012 = (__int64)((__int64)(a3));
-    v1013 = (__int64)((__int64)(a2));
+    v1012 = (__int64)((__int64)(afReturnValue));
+    v1013 = (__int64)((__int64)(apParam2));
     v_lh2 = (__int64)((__int64)0);
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1011), (__int64)(v1010));
     v1029 = (unsigned int)((int)2128);
@@ -14953,8 +14954,8 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 a0, __in
                 v1066 = (__int64)(v1065 + (__int64)32);
                 v1067 = (unsigned int)(v1030);
                 t15 = (__int64)((__int64)&*(int*)((char*)(v1066) + 8));
-                v1069 = (int)_InterlockedDecrement((long*)(t15));
-                t17 = (unsigned int)(v1069 & (unsigned int)1023);
+                interlockedDecrement = (int)_InterlockedDecrement((long*)(t15));
+                t17 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                 if (t17 == (unsigned int)0) {
                     v1070 = (__int64)(*(__int64*)((char*)(v1066)));
                     ((vc0*)(v1066))->s1();
@@ -14968,8 +14969,8 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 a0, __in
         v1084 = (__int64)(v1064 + (__int64)32);
         v1085 = (unsigned int)(v1030);
         t21 = (__int64)((__int64)&*(int*)((char*)(v1084) + 8));
-        v1087 = (int)_InterlockedDecrement((long*)(t21));
-        t23 = (unsigned int)(v1087 & (unsigned int)1023);
+        interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t21));
+        t23 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
         if (t23 == (unsigned int)0) {
             v1088 = (__int64)(*(__int64*)((char*)(v1084)));
             ((vc1*)(v1084))->s1();
@@ -14996,8 +14997,8 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(__int64 a0, __in
     if (v1063 != (__int64)0) {
         v1136 = (__int64)(v1063 + (__int64)32);
         t35 = (__int64)((__int64)&*(int*)((char*)(v1136) + 8));
-        v1138 = (int)_InterlockedDecrement((long*)(t35));
-        t37 = (unsigned int)(v1138 & (unsigned int)1023);
+        interlockedDecrement3 = (int)_InterlockedDecrement((long*)(t35));
+        t37 = (unsigned int)(interlockedDecrement3 & (unsigned int)1023);
         if (t37 == (unsigned int)0) {
             v1139 = (__int64)(*(__int64*)((char*)(v1136)));
             v1118 = (unsigned char)((vc2*)(v1136))->s1();
@@ -16318,7 +16319,7 @@ extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
 
 // Reports whether an event camera is being found or played.
 // src: reasoned name
-bool Script_IsTryingEventCameraConditionFunction(void* a1, void* a2, void* a3, float* aResult)
+bool Script_IsTryingEventCameraConditionFunction(void* arData, void* a2, void* a3, float* aResult)
 {
     *aResult = 0.0f;
 
@@ -18639,7 +18640,7 @@ struct ConditionCheckParams
 
 bool Actor_GetTurning(TESForm* actor);
 
-bool Script_IsRotatingConditionFunction(ConditionCheckParams* params, void* param1, void* param2, float* result)
+bool Script_IsRotatingConditionFunction(ConditionCheckParams* params, void* apParam1, void* apParam2, float* result)
 {
     *(unsigned int*)result = 0;
     TESForm* subject = params->subject;
@@ -18749,7 +18750,7 @@ struct QuerySubject {
 bool Actor_IsPowerAttacking(Actor* actor);
 
 // Writes 1.0 when the subject is an actor for which Actor_IsPowerAttacking holds, otherwise 0.0; always succeeds.
-bool Script_IsPowerAttackingConditionFunction(QuerySubject* subject, void* param1, void* param2, float* result)
+bool Script_IsPowerAttackingConditionFunction(QuerySubject* subject, void* apParam1, void* apParam2, float* result)
 {
     *(uint32_t*)result = 0;
     TESForm* form = subject->form;
@@ -18778,11 +18779,11 @@ struct TaggedNodeList {
     TaggedNode* head;
 };
 
-bool Script_IsMeleeAttackingConditionFunction(TaggedNodeList* a1, void* a2, void* a3, float* out) {
+bool Script_IsMeleeAttackingConditionFunction(TaggedNodeList* arData, void* apParam1, void* apParam2, float* out) {
     float value = 0.0f;
     *out = value;
-    if (a1->head) {
-        TaggedNode* node = a1->head;
+    if (arData->head) {
+        TaggedNode* node = arData->head;
         TaggedNode* tagged = (node->typeTag == 'A') ? node : nullptr;
         if (!tagged)
             return true;
@@ -18832,7 +18833,7 @@ struct ConditionSubject {
 bool Actor_ShouldAttackKillActor(Actor* actor, Actor* other) throw();
 
 // Condition function: 1 when the subject and the target are both actors and Actor_ShouldAttackKillActor holds for them.
-bool Script_ShouldAttackKillConditionFunction(ConditionSubject* subject, TESForm* target, void* param2, ConditionResult* result)
+bool Script_ShouldAttackKillConditionFunction(ConditionSubject* subject, TESForm* target, void* apParam2, ConditionResult* result)
 {
     result->bits = 0;
     Actor* actor = AsActor(subject->reference);
@@ -19360,17 +19361,17 @@ namespace ns_Script_EPAlchemy_GetMakingPoisonConditionFunction {
 extern uint64_t pPlayer_2;
 extern float real_3f800000;
 
-uint8_t Script_EPAlchemy_GetMakingPoisonConditionFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Script_EPAlchemy_GetMakingPoisonConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
-    *reinterpret_cast<uint32_t*>(arg4) = 0;
+    *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     const uint64_t value2 = pPlayer_2;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0xdff);
     if (!((value3 & 8) == 0)) {
         const float value4 = real_3f800000;
-        *reinterpret_cast<float*>(arg4) = value4;
+        *reinterpret_cast<float*>(afReturnValue) = value4;
         return 1;
     }
-    *reinterpret_cast<float*>(arg4) = _mm_cvtss_f32(_mm_setzero_ps());
+    *reinterpret_cast<float*>(afReturnValue) = _mm_cvtss_f32(_mm_setzero_ps());
     return 1;
 }
 }   // namespace ns_Script_EPAlchemy_GetMakingPoisonConditionFunction
@@ -21108,17 +21109,17 @@ bool GetPlayerActivated(TESObjectREFR** subject, void*, void*, ConditionValue* r
 namespace ns_Script_ObjectTemplateItemHasKeywordConditionFunction {
 uint64_t BGSMod_Template_Item_HasNameKeyword(uint64_t);
 
-uint8_t Script_ObjectTemplateItemHasKeywordConditionFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Script_ObjectTemplateItemHasKeywordConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
-    *reinterpret_cast<uint32_t*>(arg4) = 0;
-    if (!(arg2 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
+    if (!(apParam1 == 0)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arData + 0x30);
         if (!(value2 == 0)) {
             const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x34);
             if (!(value3 == 0)) {
                 const uint64_t callResult1 = BGSMod_Template_Item_HasNameKeyword(value2);
                 if (!(static_cast<uint8_t>(callResult1) == 0)) {
-                    *reinterpret_cast<uint32_t*>(arg4) = 0x3f800000;
+                    *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                     return 1;
                 }
                 return 1;
@@ -21135,10 +21136,10 @@ uint8_t Script_ObjectTemplateItemHasKeywordConditionFunction(uint64_t arg1, uint
 namespace ns_Script_ObjectTemplateItemCheckNameConditionFunction {
 extern "C" bool BGSMod_Template_Item_HasNameKeyword(void* self);
 
-extern "C" bool Script_ObjectTemplateItemCheckNameConditionFunction(void* self, void* arg2, uint32_t arg3, uint32_t* out)
+extern "C" bool Script_ObjectTemplateItemCheckNameConditionFunction(void* self, void* apParam1, uint32_t apParam2, uint32_t* out)
 {
     *out = 0;
-    if (arg2 != nullptr) {
+    if (apParam1 != nullptr) {
         void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x30);
         if (p != nullptr) {
             if (BGSMod_Template_Item_HasNameKeyword(p)) {
@@ -21400,13 +21401,13 @@ bool Script_GetActionDataFlagConditionFunction(void* a_subject, unsigned int a_b
 namespace ns_Script_GetModdedItemHasKeywordConditionFunction {
 uint64_t ExamineMenu_ModdedItemHasKeyword(uint64_t);
 
-uint8_t Script_GetModdedItemHasKeywordConditionFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Script_GetModdedItemHasKeywordConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
-    *reinterpret_cast<uint32_t*>(arg4) = 0;
-    if (!(arg2 == 0)) {
-        const uint64_t callResult1 = ExamineMenu_ModdedItemHasKeyword(arg2);
+    *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
+    if (!(apParam1 == 0)) {
+        const uint64_t callResult1 = ExamineMenu_ModdedItemHasKeyword(apParam1);
         if (!(static_cast<uint8_t>(callResult1) == 0)) {
-            *reinterpret_cast<uint32_t*>(arg4) = 0x3f800000;
+            *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
             return 1;
         }
         return 1;
@@ -22242,21 +22243,21 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 __int64 BGSScene_GetLastTarget(__int64, __int64);
 unsigned char ConsoleLog_PrintLine(__int64, __int64, ...);
 
-unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
+unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __int64 apParam1, __int64 apParam2, __int64 afReturnValue)
 {
     struct { __int64 q[1]; } lframe;
     __int64 v1003;
     __int64 v1010;
     __int64 v1019;
     __int64 v1020;
-    __int64 v1025;
+    __int64 lastTarget;
     __int64 v1034;
     __int64 v1035;
     __int64 v1036;
     __int64 v1050;
     __int64 v1051;
     __int64 v1052;
-    unsigned int v1055;
+    unsigned int interlockedDecrement;
     float v1075;
     __int64 v1076;
     __int64 v1077;
@@ -22265,28 +22266,28 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 a0, __int6
     char v_lh0;
     __int64 t10;
     unsigned int t12;
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    v1003 = (__int64)(*(__int64*)((char*)((__int64)(arData))));
     (*(__int64*)((char*)(v1003)));
     v1010 = (__int64)((vc0*)(v1003))->s92();
     if (v1010 != (__int64)0) {
         v1019 = (__int64)((__int64)&v_lh0);
         v1020 = (__int64)(v1010);
-        v1025 = (__int64)BGSScene_GetLastTarget((__int64)(v1020), (__int64)(v1019));
+        lastTarget = (__int64)BGSScene_GetLastTarget((__int64)(v1020), (__int64)(v1019));
         v1034 = (__int64)((__int64)&lframe);
         v1035 = (unsigned int)((unsigned int)0);
-        v1036 = (__int64)(v1025);
+        v1036 = (__int64)(lastTarget);
         *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1035);
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1036), (__int64)(v1034));
         v1050 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
         if (v1050 != (__int64)0) {
             v1051 = (__int64)(((unsigned char)*(unsigned char*)((char*)(v1050) + 26) == (unsigned char)65) ? v1050 : v1035);
             if (v1051 != (__int64)0) {
-                *(int*)((char*)(a3)) = (int)((int)1065353216);
+                *(int*)((char*)(afReturnValue)) = (int)((int)1065353216);
             }
             v1052 = (__int64)(v1050 + (__int64)32);
             t10 = (__int64)((__int64)&*(int*)((char*)(v1052) + 8));
-            v1055 = (int)_InterlockedDecrement((long*)(t10));
-            t12 = (unsigned int)(v1055 & (unsigned int)1023);
+            interlockedDecrement = (int)_InterlockedDecrement((long*)(t10));
+            t12 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
             if (t12 == (unsigned int)0) {
                 (*(__int64*)((char*)(v1052)));
                 ((vc1*)(v1052))->s1();
@@ -22294,7 +22295,7 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 a0, __int6
         }
     }
     if ((unsigned char)(*(unsigned char*)Script_m_bSystemOutput) != (unsigned char)0) {
-        v1075 = (float)(*(float*)((char*)(a3)));
+        v1075 = (float)(*(float*)((char*)(afReturnValue)));
         v1076 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog));
         v1077 = (__int64)((__int64)str_Is_Current_Target_actor_0_f);
         v1078 = (double)(v1075);
@@ -22333,29 +22334,29 @@ static __forceinline void DecRefCount(uint8_t *obj)
     }
 }
 
-bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *a1,uint8_t *a2,uint8_t *a3,float *a4)
+bool Script_GetDialogueTargetDistanceConditionFunction(uint8_t *arData,uint8_t *apParam1,uint8_t *apParam2,float *afReturnValue)
 {
     uint8_t *v2;
     uint8_t *self;
-    uint8_t *v4;
+    uint8_t *lastTarget;
     float v5;
     uint64_t home_8;
     uint8_t *s18 [2];
 
-    self = (uint8_t *)(*(uint64_t (**)(int64_t *))(**(int64_t **)a1 + 0x2e0))(*(int64_t **)a1);
+    self = (uint8_t *)(*(uint64_t (**)(int64_t *))(**(int64_t **)arData + 0x2e0))(*(int64_t **)arData);
     if (self != (uint8_t *)0x0) {
-        v4 = BGSScene_GetLastTarget(self,(uint8_t *)(&home_8));
+        lastTarget = BGSScene_GetLastTarget(self,(uint8_t *)(&home_8));
         s18[0] = (uint8_t *)0x0;
-        ResolveHandle((unsigned int const *)((uint32_t *)v4), *(SmartPtr *)((uint8_t *)s18));
+        ResolveHandle((unsigned int const *)((uint32_t *)lastTarget), *(SmartPtr *)((uint8_t *)s18));
         v2 = s18[0];
         if (s18[0] != (uint8_t *)0x0) {
-            v5 = ((TESObjectREFR *)(*(uint8_t **)a1))->GetDistanceFromReference((TESObjectREFR const *)(s18[0]), false, false);
-            *a4 = v5;
+            v5 = ((TESObjectREFR *)(*(uint8_t **)arData))->GetDistanceFromReference((TESObjectREFR const *)(s18[0]), false, false);
+            *afReturnValue = v5;
             DecRefCount(v2 + 0x20);
         }
     }
     if (Script_m_bSystemOutput != '\0') {
-        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("Distance to current target: %0.f"), (double)*a4);
+        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("Distance to current target: %0.f"), (double)*afReturnValue);
     }
     return true;
 }
@@ -23691,7 +23692,7 @@ int TESConditionFunctions_lambda_c8ef73ce_operator_call(void* self, void* other)
 {
     void* p = *(void**)self;
     p = *(void**)p;
-    return *(void**)((char*)other + 0x40) != p;
+    return *(void* *)&((fields::BGSEquipSlot *)other)->pConditionActorValue != p;
 }
 }   // namespace ns_TESConditionFunctions_lambda_c8ef73ce_operator_call
 

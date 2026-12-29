@@ -1159,13 +1159,13 @@ namespace ns_BSTOptional_HUDSubtitleDisplayData_dtor {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTOptional_HUDSubtitleDisplayData_dtor(char* arg0)
+void BSTOptional_HUDSubtitleDisplayData_dtor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_BSTOptional_HUDSubtitleDisplayData_dtor
@@ -1375,13 +1375,13 @@ namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent(char* arg0)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDSubtitleDisplayEvent
@@ -1968,13 +1968,13 @@ namespace ns_BSTOptional_HUDSubtitleDisplayData_ClearValue {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTOptional_HUDSubtitleDisplayData_ClearValue(char* arg0)
+void BSTOptional_HUDSubtitleDisplayData_ClearValue(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_BSTOptional_HUDSubtitleDisplayData_ClearValue

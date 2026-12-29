@@ -124,13 +124,13 @@ void BSScript_Internal_VDescTable_dtor(void*);
 
 void BSScript_Internal_ScriptFunction_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u78;
+	unsigned __int64 u782 = apThis->u78;
 	apThis->pVtable = BSScript_Internal_ScriptFunction_vftable;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u782, false);
 	apThis->k68.~BSFixedString();
 	apThis->k60.~BSFixedString();
 	BSScript_ByteCode_PackedInstructionStream_dtor(&apThis->k48);

@@ -300,14 +300,14 @@ struct Owner
 };
 
 // Under the lock (and with the thread-local state set to 0x12), forwards a non-null key and the arguments to the map.
-void Owner::GameScript_CombatEventHandler_RegisterForHitEvent(void** key, void* arg3, void* arg4, void* arg5, void* arg6, void* arg7, void* arg8, void* arg9, void* arg10, void* arg11)
+void Owner::GameScript_CombatEventHandler_RegisterForHitEvent(void** key, void* apObject, void* ahTarget, void* ahCauseFilter, void* apSourceFilter, void* apProjectileFilter, void* aePowerHitFilter, void* aeSneakHitFilter, void* aeBashHitFilter, void* aeBlockHitFilter)
 {
     if (*key)
     {
         StateScope state(0x12);
         LocalBSAutoLock guard(&lock);
-        Arguments arguments = { key, &arg4, &arg5, &arg6, &arg7, &arg8, &arg9, &arg10, &arg11 };
-        GameScript_AddToMapAndCall_HitRegistrationList((Map*)map, &arg3, &arguments);
+        Arguments arguments = { key, &ahTarget, &ahCauseFilter, &apSourceFilter, &apProjectileFilter, &aePowerHitFilter, &aeSneakHitFilter, &aeBashHitFilter, &aeBlockHitFilter };
+        GameScript_AddToMapAndCall_HitRegistrationList((Map*)map, &apObject, &arguments);
     }
 }
 }   // namespace ns_GameScript_CombatEventHandler_RegisterForHitEvent
@@ -348,9 +348,9 @@ struct CombatEventHandler {
 
 // src: PC_PDB_2019 0x1412eac80
 void CombatEventHandler::UnregisterForHitEvent(
-    uint64_t* pHandle, uint64_t a3, uint64_t a4,
-    uint64_t a5, uint64_t a6, uint64_t a7, uint64_t a8,
-    uint64_t a9, uint64_t a10, uint64_t a11) {
+    uint64_t* pHandle, uint64_t apObject, uint64_t ahTarget,
+    uint64_t ahCauseFilter, uint64_t apSourceFilter, uint64_t apProjectileFilter, uint64_t aePowerHitFilter,
+    uint64_t aeSneakHitFilter, uint64_t aeBashHitFilter, uint64_t aeBlockHitFilter) {
     if (*pHandle == 0) {
         return;
     }
@@ -358,15 +358,15 @@ void CombatEventHandler::UnregisterForHitEvent(
     BSAutoLock<BSSpinLock> guard(m_28);
     HitFilter filter;
     filter.ptrs[0] = pHandle;
-    filter.ptrs[1] = &a4;
-    filter.ptrs[2] = &a5;
-    filter.ptrs[3] = &a6;
-    filter.ptrs[4] = &a7;
-    filter.ptrs[5] = &a8;
-    filter.ptrs[6] = &a9;
-    filter.ptrs[7] = &a10;
-    filter.ptrs[8] = &a11;
-    GameScript_GetFromMapCallAndClear_lambda_4bdb1f7d(m_30, &a3, &filter);
+    filter.ptrs[1] = &ahTarget;
+    filter.ptrs[2] = &ahCauseFilter;
+    filter.ptrs[3] = &apSourceFilter;
+    filter.ptrs[4] = &apProjectileFilter;
+    filter.ptrs[5] = &aePowerHitFilter;
+    filter.ptrs[6] = &aeSneakHitFilter;
+    filter.ptrs[7] = &aeBashHitFilter;
+    filter.ptrs[8] = &aeBlockHitFilter;
+    GameScript_GetFromMapCallAndClear_lambda_4bdb1f7d(m_30, &apObject, &filter);
 }
 }   // namespace ns_GameScript_CombatEventHandler_UnregisterForHitEvent
 

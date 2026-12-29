@@ -205,17 +205,17 @@ struct A { void* ptr; };
 
 extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(void* p, A* a);
 
-uint32_t BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles(void* p1, void* p2, void* p3, uint8_t p4)
+uint32_t BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles(void* self, void* arQueue, void* arArgs, uint8_t aForPlayer)
 {
     uint32_t result = 0;
     A a;
     B bb;
     bb.p0 = &result;
-    bb.p1 = p2;
-    bb.p2 = p3;
-    bb.p3 = &p4;
+    bb.p1 = arQueue;
+    bb.p2 = arArgs;
+    bb.p3 = &aForPlayer;
     a.ptr = &bb;
-    BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(p1, &a);
+    BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(self, &a);
     return result;
 }
 }   // namespace ns_BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles
@@ -1719,7 +1719,7 @@ int BGSObjectInstanceExtra_lambda_66d0205d_operator_call(Self* self, void* p, Fl
 {
     uint8_t flag = f->flag;
     void* f8 = self->field8;
-    int r8 = 0;
+    int loadData = 0;
     if (p)
     {
         char buf[8];
@@ -1729,9 +1729,9 @@ int BGSObjectInstanceExtra_lambda_66d0205d_operator_call(Self* self, void* p, Fl
             FormatTextBuffer(buf, 8, str_u, flag);
             text = buf;
         }
-        r8 = BGSMod_Attachment_Mod_Attach3D_LoadData(p, f8, text);
+        loadData = BGSMod_Attachment_Mod_Attach3D_LoadData(p, f8, text);
     }
-    *self->counter += r8;
+    *self->counter += loadData;
     return 1;
 }
 }   // namespace ns_BGSObjectInstanceExtra_lambda_66d0205d_operator_call
@@ -2161,25 +2161,25 @@ int BGSObjectInstanceExtra_lambda_fec9d5bb_operator_call(CallbackOwner* self, vo
 namespace ns_BGSObjectInstanceExtra_lambda_400aa30d_operator_call {
 uint64_t TESForm_GetFormByNumericID(uint32_t);
 
-uint32_t BGSObjectInstanceExtra_lambda_400aa30d_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSObjectInstanceExtra_lambda_400aa30d_operator_call(uint64_t self, uint64_t arData)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arData);
     const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
     if (!(callResult1 == 0)) {
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
         if (!(value3 != 0x90)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
             const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
             if (!(value5 == 0)) {
                 const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
                 if (!((static_cast<uint8_t>((value6 >> 7)) & 1) != 0)) {
-                    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+                    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                     *reinterpret_cast<uint32_t*>(value7) = (*reinterpret_cast<const uint32_t*>(value7) + 1);
                     return 1;
                 }
                 return 1;
             }
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             *reinterpret_cast<uint32_t*>(value6) = (*reinterpret_cast<const uint32_t*>(value6) + 1);
             return 1;
         }
@@ -3133,9 +3133,9 @@ struct Self {
     Inner* inner;
 };
 
-int BGSObjectInstanceExtra_lambda_16ba4b32_operator_call(Self* self, uint32_t* arg2)
+int BGSObjectInstanceExtra_lambda_16ba4b32_operator_call(Self* self, uint32_t* arData)
 {
-    Obj1* obj = (Obj1*)TESForm_GetFormByNumericID(*arg2);
+    Obj1* obj = (Obj1*)TESForm_GetFormByNumericID(*arData);
     if (obj && obj->flag1a == 0x90) {
         Inner* in = self->inner;
         void* p2 = obj->sub.vf7();
@@ -3699,10 +3699,10 @@ uint32_t BSCRC32_CRC_BGSKeyword_BGSObjectInstanceExtra(uint64_t* value, uint32_t
 // @f4 0x14003fcd0
 namespace ns_BSCRC32_CRC_BGSKeyword_BSIntToType_BGSObjectInstanceExtra {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t*, void*, uint32_t);
-uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType_BGSObjectInstanceExtra(void** a1, uint32_t a2, uint32_t a3)
+uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType_BGSObjectInstanceExtra(void** aData, uint32_t aInitialValue, uint32_t a3)
 {
     uint32_t out;
-    BSCRC32_GenerateCRC_uint64(&out, *a1, a2);
+    BSCRC32_GenerateCRC_uint64(&out, *aData, aInitialValue);
     return out;
 }
 }   // namespace ns_BSCRC32_CRC_BGSKeyword_BSIntToType_BGSObjectInstanceExtra
@@ -4427,7 +4427,7 @@ __int64 BGSKeyword_GetTypedKeywordByIndex(int, int);
 void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 
-void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 a0, __int64 a1)
+void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 self, __int64 aFunc)
 {
     __int64 lframe[2];
     unsigned int v1010;
@@ -4436,7 +4436,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 a0, __in
     __int64 v1015;
     unsigned int v1016;
     unsigned int v1017;
-    __int64 v1022;
+    __int64 typedKeywordByIndex;
     __int64 v1031;
     __int64 v_lh3;
     __int64 v1032;
@@ -4444,14 +4444,14 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 a0, __in
     unsigned int v1034;
     unsigned int v1035;
     __int64 v1036;
-    unsigned int v1041;
+    unsigned int addUninitialized;
     __int64 v1050;
     __int64 v1051;
     __int64 v1052;
     __int64 v1053;
     __int64 v1054;
     __int64 v1055;
-    unsigned int v1060;
+    unsigned int parentGroupNumber;
     __int64 v1069;
     __int64 v1070;
     __int64 v1071;
@@ -4465,41 +4465,41 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 a0, __in
     __int64 v1091;
     unsigned int v1092;
     __int64 v1093;
-    __int64 v1098;
+    __int64 bGSObjectInstanceExtra;
     __int64 v1107;
     __int64 v1121;
     __int64 v1122;
     __int64 v1123;
     unsigned int v1124;
     __int64 v1125;
-    unsigned char v1130;
+    unsigned char bGSObjectInstanceExtra2;
     unsigned char v_lh0;
     __int64 t10;
     v1010 = (unsigned int)((unsigned int)0);
     ;
     ;
-    if ((unsigned int)*(int*)((char*)((__int64)(a0)) + 8) > (unsigned int)(v1010)) {
+    if ((unsigned int)*(int*)((char*)((__int64)(self)) + 8) > (unsigned int)(v1010)) {
         v1013 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable);
         v1014 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
         do {
-            v1015 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(a0)))))));
+            v1015 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(self)))))));
             v1016 = (unsigned int)((int)2);
             v1017 = (unsigned int)(*(unsigned short*)((char*)(v1015) + (unsigned __int64)(v1010)*2));
-            v1022 = (__int64)BGSKeyword_GetTypedKeywordByIndex((int)((int)(v1016)), (int)((int)(v1017)));
-            v1031 = (__int64)(v1022);
-            v_lh3 = (__int64)(v1022);
-            if (v1022 != (__int64)0) {
-                v1032 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(a1)))))));
+            typedKeywordByIndex = (__int64)BGSKeyword_GetTypedKeywordByIndex((int)((int)(v1016)), (int)((int)(v1017)));
+            v1031 = (__int64)(typedKeywordByIndex);
+            v_lh3 = (__int64)(typedKeywordByIndex);
+            if (typedKeywordByIndex != (__int64)0) {
+                v1032 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(aFunc)))))));
                 v1033 = (__int64)((__int64)&lframe);
                 v1034 = (unsigned int)((int)8);
                 v1035 = (unsigned int)(((int*)(v1032))[4]);
                 v1036 = (__int64)(v1032 + (__int64)24);
                 lframe[0] = (__int64)(v1014);
                 lframe[1] = (__int64)(v1032);
-                v1041 = (int)BSTArrayBase_AddUninitialized((__int64)(v1036), (__int64)(v1033), (int)((int)(v1035)), (int)((int)(v1034)));
+                addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1036), (__int64)(v1033), (int)((int)(v1035)), (int)((int)(v1034)));
                 lframe[0] = (__int64)(v1013);
-                if (v1041 != (unsigned int)(-1)) {
-                    v1050 = (unsigned int)(v1041);
+                if (addUninitialized != (unsigned int)(-1)) {
+                    v1050 = (unsigned int)(addUninitialized);
                     v1051 = (__int64)(((__int64*)(v1032))[1]);
                     t10 = (__int64)(v1050 << (int)3);
                     v1052 = (__int64)(v1051 + t10);
@@ -4507,14 +4507,14 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 a0, __in
                         *(__int64*)((char*)(v1052)) = (__int64)(v1031);
                     }
                 }
-                v1053 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(a1))))) + 8));
+                v1053 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(aFunc))))) + 8));
                 v1054 = (__int64)(*(__int64*)((char*)(v1053)));
                 if (v1054 != (__int64)0) {
                     v1055 = (__int64)(v1031);
-                    v1060 = (int)BGSAttachParentArray_GetParentGroupNumber((__int64)(v1054), (__int64)(v1055));
-                    if (v1060 != (unsigned int)0) {
-                        v1069 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(a1))))) + 16));
-                        v1070 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(a1))))) + 8));
+                    parentGroupNumber = (int)BGSAttachParentArray_GetParentGroupNumber((__int64)(v1054), (__int64)(v1055));
+                    if (parentGroupNumber != (unsigned int)0) {
+                        v1069 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(aFunc))))) + 16));
+                        v1070 = (__int64)(*(__int64*)((char*)(((__int64)((__int64)((__int64)(aFunc))))) + 8));
                         v1071 = (__int64)((__int64)&v_lh2);
                         v1072 = (unsigned int)((unsigned int)0);
                         v1073 = (__int64)(v1031);
@@ -4526,8 +4526,8 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 a0, __in
                         v1091 = (__int64)((__int64)&v_lh3);
                         v1092 = (unsigned int)(v1088);
                         v1093 = (__int64)(v1074);
-                        v1098 = (__int64)BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra((__int64)(v1093), (__int64)(v1089), (int)((int)(v1092)), (__int64)(v1091), (__int64)(v1070), (__int64)(v1090));
-                        if ((unsigned char)(v1098) == (unsigned char)0) {
+                        bGSObjectInstanceExtra = (__int64)BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra((__int64)(v1093), (__int64)(v1089), (int)((int)(v1092)), (__int64)(v1091), (__int64)(v1070), (__int64)(v1090));
+                        if ((unsigned char)(bGSObjectInstanceExtra) == (unsigned char)0) {
                             do {
                                 v1107 = (__int64)(v1074);
                                 BSTScatterTableBase_Rehash_BGSKeyword_BGSAttachParentArray((__int64)(v1107));
@@ -4536,14 +4536,14 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c646a596(__int64 a0, __in
                                 v1123 = (__int64)((__int64)&v_lh3);
                                 v1124 = (unsigned int)(v1088);
                                 v1125 = (__int64)(v1074);
-                                v1130 = (unsigned char)BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra((__int64)(v1125), (__int64)(v1121), (int)((int)(v1124)), (__int64)(v1123), (__int64)(v1070), (__int64)(v1122));
-                            } while (v1130 == (unsigned char)0);
+                                bGSObjectInstanceExtra2 = (unsigned char)BSTScatterTableKernel_SetAt_BGSObjectInstanceExtra((__int64)(v1125), (__int64)(v1121), (int)((int)(v1124)), (__int64)(v1123), (__int64)(v1070), (__int64)(v1122));
+                            } while (bGSObjectInstanceExtra2 == (unsigned char)0);
                         }
                     }
                 }
             }
             v1010++;
-        } while ((unsigned int)(v1010) < (unsigned int)*(int*)((char*)(((__int64)((__int64)((__int64)(a0))))) + 8));
+        } while ((unsigned int)(v1010) < (unsigned int)*(int*)((char*)(((__int64)((__int64)((__int64)(self))))) + 8));
     }
     return;
 }
@@ -8276,17 +8276,17 @@ uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-uint64_t BSTArray_BGSKeyword_BSScrapArrayAllocator_AddUninitialized_BGSObjectInstanceExtra(uint64_t arg1)
+uint64_t BSTArray_BGSKeyword_BSScrapArrayAllocator_AddUninitialized_BGSObjectInstanceExtra(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((arg1 + 0x18), reinterpret_cast<uintptr_t>(&localState1), value1, 8);
+    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value1, 8);
     return callResult1;
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_AddUninitialized_BGSObjectInstanceExtra
@@ -9695,17 +9695,17 @@ struct Arr { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(Arr* self, uint32_t n);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(Arr* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer_SaveData_ushort(Arr* self, void* arg2, uint32_t type, uint32_t arg5)
+void BGSSaveGameBuffer_SaveData_ushort(Arr* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
 {
     if (type == 2) {
-        uint16_t value = *(uint16_t*)arg2;
+        uint16_t value = *(uint16_t*)apData;
         uint32_t n = self->pos + type;
         if (n > self->cap)
             BGSSaveGameBuffer_ExpandBuffer(self, n);
         *(uint16_t*)(self->data + self->pos) = value;
         self->pos = n;
     } else {
-        BGSSaveGameBuffer_SaveDataEndian(self, arg2, type, 2, arg5);
+        BGSSaveGameBuffer_SaveDataEndian(self, apData, type, 2, aiUnusuedMetaDataArg);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_ushort
@@ -9717,17 +9717,17 @@ struct Arr { char pad[8]; char* data; uint32_t cap; uint32_t pos; };
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(Arr* self, uint32_t n);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(Arr* self, void* arg2, uint32_t type, uint32_t n, uint32_t arg5);
 
-void BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra(Arr* self, void* arg2, uint32_t type, uint32_t arg5)
+void BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra(Arr* self, void* apData, uint32_t type, uint32_t aiUnusuedMetaDataArg)
 {
     if (type == 4) {
-        uint32_t value = *(uint32_t*)arg2;
+        uint32_t value = *(uint32_t*)apData;
         uint32_t n = self->pos + type;
         if (n > self->cap)
             BGSSaveGameBuffer_ExpandBuffer(self, n);
         *(uint32_t*)(self->data + self->pos) = value;
         self->pos = n;
     } else {
-        BGSSaveGameBuffer_SaveDataEndian(self, arg2, type, 4, arg5);
+        BGSSaveGameBuffer_SaveDataEndian(self, apData, type, 4, aiUnusuedMetaDataArg);
     }
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_BGSObjectInstanceExtra

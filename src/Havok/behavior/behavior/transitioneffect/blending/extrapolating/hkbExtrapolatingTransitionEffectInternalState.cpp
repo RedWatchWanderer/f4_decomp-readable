@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "fields/hkbExtrapolatingTransitionEffectInternalState.h"
 
 // @f4 0x141ed6da0
 namespace ns_hkbExtrapolatingTransitionEffect_createInternalState {
@@ -160,22 +161,22 @@ extern uint8_t hkbExtrapolatingTransitionEffectInternalState_vftable[];
 extern void hkbGeneratorPartitionInfo_ctor(uint64_t);
 extern void hkbGeneratorSyncInfo_ctor(uint64_t);
 
-uint64_t * hkbExtrapolatingTransitionEffectInternalState_ctor(uint64_t *argument1)
+uint64_t * hkbExtrapolatingTransitionEffectInternalState_ctor(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(hkbExtrapolatingTransitionEffectInternalState_vftable);
-  hkbGeneratorSyncInfo_ctor((uint64_t)(argument1 + 2));
-  hkbGeneratorPartitionInfo_ctor((uint64_t)(argument1 + 0x17));
-  *(uint32_t *)((int64_t)argument1 + 0x14c) = 0x80000000;
-  argument1[0x28] = 0;
-  *(uint32_t *)(argument1 + 0x29) = 0;
-  argument1[0x2a] = 0;
-  *(uint32_t *)(argument1 + 0x2b) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x15c) = 0x80000000;
-  argument1[0x2c] = 0;
-  *(uint32_t *)(argument1 + 0x2d) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x16c) = 0x80000000;
-  return argument1;
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *self = reinterpret_cast<uint64_t>(hkbExtrapolatingTransitionEffectInternalState_vftable);
+  hkbGeneratorSyncInfo_ctor((uint64_t)(self + 2));
+  hkbGeneratorPartitionInfo_ctor((uint64_t)(self + 0x17));
+  *(uint32_t *)&((fields::hkbExtrapolatingTransitionEffectInternalState *)self)->m_pose_m_capacityAndFlags = 0x80000000;
+  self[0x28] = 0;
+  *(uint32_t *)(self + 0x29) = 0;
+  self[0x2a] = 0;
+  *(uint32_t *)(self + 0x2b) = 0;
+  *(uint32_t *)&((fields::hkbExtrapolatingTransitionEffectInternalState *)self)->m_additivePose_m_capacityAndFlags = 0x80000000;
+  self[0x2c] = 0;
+  *(uint32_t *)(self + 0x2d) = 0;
+  *(uint32_t *)&((fields::hkbExtrapolatingTransitionEffectInternalState *)self)->m_boneWeights_m_capacityAndFlags = 0x80000000;
+  return self;
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffectInternalState_ctor
 

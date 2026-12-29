@@ -15,7 +15,6 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <intrin.h>
-#include "shared/BGSSaveGameBuffer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -179,38 +178,38 @@ public:
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
-    uint64_t pAddonsA;
+    uint64_t unk098;
     uint64_t unk0a0;
     uint64_t unk0a8;
     uint64_t unk0b0;
     uint64_t unk0b8;
     uint64_t unk0c0;
     uint64_t unk0c8;
-    uint64_t pFormEnchanting;
+    uint64_t unk0d0;
     uint64_t unk0d8;
     uint64_t unk0e0;
-    uint64_t pData;
+    uint64_t unk0e8;
     uint64_t unk0f0;
-    uint64_t pEquipSlot;
+    uint64_t unk0f8;
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t Icon_TextureName_pData;
+    uint64_t unk118;
     uint64_t unk120;
-    uint64_t pPickupSound;
-    uint64_t pPutdownSound;
+    uint64_t unk128;
+    uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
-    uint64_t pAltBlockMaterialType;
+    uint64_t unk148;
     uint64_t unk150;
     uint64_t unk158;
-    uint64_t pKeywordsA;
+    uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t pInstanceNamingRules;
+    uint64_t unk190;
     WeaponData Data;                        // +0x198
 };
 
@@ -406,6 +405,7 @@ public:
 class NiAVObject;
 class BGSProjectile;
 class TESAmmo;
+class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatController;
 
@@ -556,7 +556,7 @@ public:
     ActorHandle hAttacker;                           // +0x068
     ActorHandle hTarget;                             // +0x06c
     ActorHandle hLastTarget;                         // +0x070
-    unsigned int eCurrentStance;
+    unsigned int unk074;
     uint64_t unk078[31];                             // +0x078
     unsigned int uiCacheCount;                       // +0x170
     unsigned int unk174;

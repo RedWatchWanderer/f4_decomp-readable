@@ -893,10 +893,10 @@ FanFgResidualS& FanFgResidualS::operator=(FanFgResidualS const& __that)
 namespace ns_std_Fill_n_uchar {
 uint64_t memset_2(uint64_t, uint32_t, uint64_t);
 
-uint64_t std_Fill_n_uchar(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t std_Fill_n_uchar(uint64_t _Dest, uint64_t _Count, uint64_t _Val)
 {
-    memset_2(arg1, static_cast<uint32_t>(static_cast<uint8_t>(arg3)), arg2);
-    return arg1 + arg2;
+    memset_2(_Dest, static_cast<uint32_t>(static_cast<uint8_t>(_Val)), _Count);
+    return _Dest + _Count;
 }
 }   // namespace ns_std_Fill_n_uchar
 

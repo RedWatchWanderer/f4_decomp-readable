@@ -80,8 +80,8 @@ void BSPSysSimpleColorModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u68 = apThis->u68;
 	apArg1->u6c = apThis->u6c;
 	apArg1->u70 = apThis->u70;
-	unsigned int v0 = apThis->u74;
-	apArg1->u74 = v0;
+	unsigned int u742 = apThis->u74;
+	apArg1->u74 = u742;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_CopyMembers
 

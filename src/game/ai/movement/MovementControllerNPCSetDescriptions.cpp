@@ -2431,18 +2431,18 @@ struct Functor {
     void* allocator;
 };
 
-uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Add(void* a1, const void* a2) {
+uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_24_Add(void* self, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
-    functor.allocator = a1;
-    uint32_t cap = *reinterpret_cast<uint32_t*>(a1) & 0x7FFFFFFF;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(a1) + 0x20, &functor, cap, 8);
+    functor.allocator = self;
+    uint32_t cap = *reinterpret_cast<uint32_t*>(self) & 0x7FFFFFFF;
+    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x20, &functor, cap, 8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFF) {
-        char* base = (*reinterpret_cast<uint32_t*>(a1) & 0x80000000) ? (static_cast<char*>(a1) + 8) : *reinterpret_cast<char**>(static_cast<char*>(a1) + 8);
+        char* base = (*reinterpret_cast<uint32_t*>(self) & 0x80000000) ? (static_cast<char*>(self) + 8) : *reinterpret_cast<char**>(static_cast<char*>(self) + 8);
         char* elem = base + static_cast<uint64_t>(idx) * 8;
         if (elem) {
-            BSFixedString_ctor_2(elem, a2);
+            BSFixedString_ctor_2(elem, aValue);
         }
     }
     return idx;

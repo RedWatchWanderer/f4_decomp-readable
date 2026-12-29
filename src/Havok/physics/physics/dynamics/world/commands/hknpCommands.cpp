@@ -7,6 +7,24 @@
 #include <xmmintrin.h>
 #include "shared/hknpApiCommand.h"
 #include "hknpCollisionTypes.h"
+#include "fields/hknpAttachBodyCommand.h"
+#include "fields/hknpDestroyBodyCommand.h"
+#include "fields/hknpEnableBodyDeactivationCommand.h"
+#include "fields/hknpRebuildBodyCollisionCachesCommand.h"
+#include "fields/hknpRemoveBodyCommand.h"
+#include "fields/hknpReserved1VelocityCommand.h"
+#include "fields/hknpReserved2VelocityCommand.h"
+#include "fields/hknpReserved3VelocityCommand.h"
+#include "fields/hknpReserved4VelocityCommand.h"
+#include "fields/hknpReserved5VelocityCommand.h"
+#include "fields/hknpReserved6VelocityCommand.h"
+#include "fields/hknpReserved7VelocityCommand.h"
+#include "fields/hknpReserved8VelocityCommand.h"
+#include "fields/hknpReserved9VelocityCommand.h"
+#include "fields/hknpSetBodyCollisionFilterInfoCommand.h"
+#include "fields/hknpSetBodyMotionCommand.h"
+#include "fields/hknpSetBodyShapeCommand.h"
+#include "fields/hknpUpdateBodyCollisionCachesCommand.h"
 
 // @f4 0x14176fd80
 namespace ns_hknpApiCommandProcessor_print {
@@ -708,20 +726,20 @@ extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_int(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpAttachBodyCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpAttachBodyCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
-  uint32_t value2;
+  uint32_t compoundBodyId_m_value;
+  uint32_t bodyId_m_value;
   uint64_t value3;
 
-  value1 = *(uint32_t *)(argument1 + 0xc);
-  value2 = *(uint32_t *)(argument1 + 8);
-  value3 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("atachBody Id="));
-  value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value2));
+  compoundBodyId_m_value = ((fields::hknpAttachBodyCommand *)self)->m_compoundBodyId_m_value;
+  bodyId_m_value = ((fields::hknpAttachBodyCommand *)self)->m_bodyId_m_value;
+  value3 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("atachBody Id="));
+  value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(bodyId_m_value));
   value3 = hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(str_to));
-  value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value1));
+  value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(compoundBodyId_m_value));
   value3 = hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(" updateInertia="));
-  hkOstream_operator_shl_int((uint64_t)(value3), (uint64_t)(*(uint32_t *)(argument1 + 0x10)));
+  hkOstream_operator_shl_int((uint64_t)(value3), (uint64_t)(*(uint32_t *)&((fields::hknpAttachBodyCommand *)self)->m_updateInertia));
   return;
 }
 }   // namespace ns_hknpAttachBodyCommand_printCommand
@@ -755,14 +773,14 @@ namespace ns_hknpDestroyBodyCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpDestroyBodyCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpDestroyBodyCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("destroyBody Id="));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpDestroyBodyCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("destroyBody Id="));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpDestroyBodyCommand_printCommand
@@ -796,16 +814,16 @@ extern void hkOstream_operator_shl_hkBool(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpEnableBodyDeactivationCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpEnableBodyDeactivationCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("enableBodyDeactivationCommand Id="));
-  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpEnableBodyDeactivationCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("enableBodyDeactivationCommand Id="));
+  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)("value="));
-  hkOstream_operator_shl_hkBool((uint64_t)(value2), (uint64_t)(*(uint8_t *)(argument1 + 0xc)));
+  hkOstream_operator_shl_hkBool((uint64_t)(value2), (uint64_t)(*(uint8_t *)&((fields::hknpEnableBodyDeactivationCommand *)self)->m_enableDeactivation_m_bool));
   return;
 }
 }   // namespace ns_hknpEnableBodyDeactivationCommand_printCommand
@@ -815,14 +833,14 @@ namespace ns_hknpRebuildBodyCollisionCachesCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpRebuildBodyCollisionCachesCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpRebuildBodyCollisionCachesCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("rebuildBodyCollisionCaches Id="));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpRebuildBodyCollisionCachesCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("rebuildBodyCollisionCaches Id="));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpRebuildBodyCollisionCachesCommand_printCommand
@@ -858,16 +876,16 @@ extern void hkOstream_operator_shl_hkBool(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpRemoveBodyCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpRemoveBodyCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("removeBody Id="));
-  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpRemoveBodyCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("removeBody Id="));
+  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(" isLastInBatch="));
-  hkOstream_operator_shl_hkBool((uint64_t)(value2), (uint64_t)(*(uint8_t *)(argument1 + 0xc)));
+  hkOstream_operator_shl_hkBool((uint64_t)(value2), (uint64_t)(*(uint8_t *)&((fields::hknpRemoveBodyCommand *)self)->m_isLastInBatch_m_bool));
   return;
 }
 }   // namespace ns_hknpRemoveBodyCommand_printCommand
@@ -877,14 +895,14 @@ namespace ns_hknpReserved1VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpReserved1VelocityCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpReserved1VelocityCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("Reserved "));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpReserved1VelocityCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("Reserved "));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpReserved1VelocityCommand_printCommand
@@ -894,14 +912,14 @@ namespace ns_hknpReserved2VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpReserved2VelocityCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpReserved2VelocityCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("Reserved "));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpReserved2VelocityCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("Reserved "));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpReserved2VelocityCommand_printCommand
@@ -911,14 +929,14 @@ namespace ns_hknpReserved3VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpReserved3VelocityCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpReserved3VelocityCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("Reserved "));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpReserved3VelocityCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("Reserved "));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpReserved3VelocityCommand_printCommand
@@ -928,14 +946,14 @@ namespace ns_hknpReserved4VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpReserved4VelocityCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpReserved4VelocityCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("Reserved "));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpReserved4VelocityCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("Reserved "));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpReserved4VelocityCommand_printCommand
@@ -945,14 +963,14 @@ namespace ns_hknpReserved5VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpReserved5VelocityCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpReserved5VelocityCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("Reserved "));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpReserved5VelocityCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("Reserved "));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpReserved5VelocityCommand_printCommand
@@ -962,14 +980,14 @@ namespace ns_hknpReserved6VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpReserved6VelocityCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpReserved6VelocityCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("Reserved "));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpReserved6VelocityCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("Reserved "));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpReserved6VelocityCommand_printCommand
@@ -979,14 +997,14 @@ namespace ns_hknpReserved7VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpReserved7VelocityCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpReserved7VelocityCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("Reserved "));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpReserved7VelocityCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("Reserved "));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpReserved7VelocityCommand_printCommand
@@ -996,14 +1014,14 @@ namespace ns_hknpReserved8VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpReserved8VelocityCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpReserved8VelocityCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("Reserved "));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpReserved8VelocityCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("Reserved "));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpReserved8VelocityCommand_printCommand
@@ -1013,14 +1031,14 @@ namespace ns_hknpReserved9VelocityCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpReserved9VelocityCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpReserved9VelocityCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("Reserved "));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpReserved9VelocityCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("Reserved "));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpReserved9VelocityCommand_printCommand
@@ -1080,16 +1098,16 @@ namespace ns_hknpSetBodyCollisionFilterInfoCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpSetBodyCollisionFilterInfoCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpSetBodyCollisionFilterInfoCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("setBodyCollisionFilterInfo Id="));
-  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpSetBodyCollisionFilterInfoCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("setBodyCollisionFilterInfo Id="));
+  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(" filterInfo="));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(*(uint32_t *)(argument1 + 0xc)));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(((fields::hknpSetBodyCollisionFilterInfoCommand *)self)->m_collisionFilterInfo));
   return;
 }
 }   // namespace ns_hknpSetBodyCollisionFilterInfoCommand_printCommand
@@ -1218,18 +1236,18 @@ namespace ns_hknpSetBodyMotionCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpSetBodyMotionCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpSetBodyMotionCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
-  uint32_t value2;
+  uint32_t motionId_m_value;
+  uint32_t bodyId_m_value;
   uint64_t value3;
 
-  value1 = *(uint32_t *)(argument1 + 0xc);
-  value2 = *(uint32_t *)(argument1 + 8);
-  value3 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("setBodyMotion Id="));
-  value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value2));
+  motionId_m_value = ((fields::hknpSetBodyMotionCommand *)self)->m_motionId_m_value;
+  bodyId_m_value = ((fields::hknpSetBodyMotionCommand *)self)->m_bodyId_m_value;
+  value3 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("setBodyMotion Id="));
+  value3 = hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(bodyId_m_value));
   value3 = hkOstream_operator_shl_char_2((uint64_t)(value3), (uint64_t)(" motionId="));
-  hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(value1));
+  hkOstream_operator_shl_uint((uint64_t)(value3), (uint64_t)(motionId_m_value));
   return;
 }
 }   // namespace ns_hknpSetBodyMotionCommand_printCommand
@@ -1377,16 +1395,16 @@ extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_int(uint64_t, uint64_t);
 extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpSetBodyShapeCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpSetBodyShapeCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("setBodyShape Id="));
-  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpSetBodyShapeCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("setBodyShape Id="));
+  value2 = hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(" shape="));
-  hkOstream_operator_shl_int((uint64_t)(value2), (uint64_t)(*(uint32_t *)(argument1 + 0x10)));
+  hkOstream_operator_shl_int((uint64_t)(value2), (uint64_t)(*(uint32_t *)(self + 0x10)));
   return;
 }
 }   // namespace ns_hknpSetBodyShapeCommand_printCommand
@@ -1624,14 +1642,14 @@ namespace ns_hknpUpdateBodyCollisionCachesCommand_printCommand {
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
-void hknpUpdateBodyCollisionCachesCommand_printCommand(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpUpdateBodyCollisionCachesCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t value1;
+  uint32_t bodyId_m_value;
   uint64_t value2;
 
-  value1 = *(uint32_t *)(argument1 + 8);
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(argument3), (uint64_t)("updateBodyCollisionCaches Id="));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(value1));
+  bodyId_m_value = ((fields::hknpUpdateBodyCollisionCachesCommand *)self)->m_bodyId_m_value;
+  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("updateBodyCollisionCaches Id="));
+  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
   return;
 }
 }   // namespace ns_hknpUpdateBodyCollisionCachesCommand_printCommand

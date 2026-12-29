@@ -27,6 +27,7 @@
 #include "shared/BSPathingSolution.h"
 #include "shared/ScatterEntry.h"
 #include "BSFixedString.h"
+#include "fields/BSPathingSolution.h"
 
 // @f4 0x14249c410
 namespace ns_BSPathingSolution_ctor {
@@ -446,8 +447,8 @@ namespace ns_BSPathingSolution_SetLoadedVirtualNodeIndices {
 // src: reasoned - stores two dwords at +0x88/+0x8c
 void BSPathingSolution_SetLoadedVirtualNodeIndices(void* self, unsigned int a, unsigned int b)
 {
-    *(unsigned int*)((char*)self + 0x88) = a;
-    *(unsigned int*)((char*)self + 0x8c) = b;
+    *(unsigned int *)&((fields::BSPathingSolution *)self)->iFirstLoadedVirtualNodeIndex = a;
+    *(unsigned int *)&((fields::BSPathingSolution *)self)->iLastLoadedVirtualNodeIndex = b;
 }
 }   // namespace ns_BSPathingSolution_SetLoadedVirtualNodeIndices
 
@@ -997,12 +998,12 @@ uint64_t BSPathingSolution_IterateOverPathTangentAndAcceleration(float, uint64_t
 
 extern float real_7f7fffff;
 
-float BSPathingSolution_FindMinimumTurnRadius(uint64_t arg1, float arg2, float arg3)
+float BSPathingSolution_FindMinimumTurnRadius(uint64_t self, float afParameter, float afMaxLookAheadDistance)
 {
     float outputValue1;
     const float value1 = real_7f7fffff;
     outputValue1 = value1;
-    BSPathingSolution_IterateOverPathTangentAndAcceleration(value1, reinterpret_cast<uintptr_t>(&outputValue1), arg2, arg3);
+    BSPathingSolution_IterateOverPathTangentAndAcceleration(value1, reinterpret_cast<uintptr_t>(&outputValue1), afParameter, afMaxLookAheadDistance);
     const float value4 = outputValue1;
     return value4;
 }
@@ -1766,11 +1767,11 @@ struct Obj {
 extern void BSPathingNode_Write(Item48* it, Obj* obj);
 
 // src: reasoned from disassembly
-bool BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSScrapArrayAllocator(Obj* obj, Arg2* a2) {
-    uint32_t n = a2->count;
+bool BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSScrapArrayAllocator(Obj* obj, Arg2* arVal) {
+    uint32_t n = arVal->count;
     obj->vfn4(n);
     for (uint32_t i = 0; i < n; ++i) {
-        BSPathingNode_Write(&a2->items[i], obj);
+        BSPathingNode_Write(&arVal->items[i], obj);
     }
     return true;
 }
@@ -3370,11 +3371,11 @@ struct Obj {
 extern void BSPathingNode_Write(Item48* it, Obj* obj);
 
 // src: reasoned from disassembly
-bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Write(Obj* obj, Arg2* a2) {
-    uint32_t n = a2->count;
+bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Write(Obj* obj, Arg2* arVal) {
+    uint32_t n = arVal->count;
     obj->vfn4(n);
     for (uint32_t i = 0; i < n; ++i) {
-        BSPathingNode_Write(&a2->items[i], obj);
+        BSPathingNode_Write(&arVal->items[i], obj);
     }
     return true;
 }

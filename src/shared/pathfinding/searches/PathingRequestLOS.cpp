@@ -63,11 +63,11 @@ PathingRequestLOS* PathingRequestLOS::PathingRequestLOS_ctor_2(const PathingRequ
     __m128 v0 = _mm_load_ss(&aRequest.SearchCenter.x);
     __m128 v1 = _mm_load_ss(&aRequest.SearchCenter.y);
     __m128 v2 = _mm_load_ss(&aRequest.SearchCenter.z);
-    __m128 v3 = _mm_load_ss(&aRequest.fSearchCenterRadius);
+    __m128 fSearchCenterRadius2 = _mm_load_ss(&aRequest.fSearchCenterRadius);
     _mm_store_ss(&this->SearchCenter.x, v0);
     _mm_store_ss(&this->SearchCenter.y, v1);
     _mm_store_ss(&this->SearchCenter.z, v2);
-    _mm_store_ss(&this->fSearchCenterRadius, v3);
+    _mm_store_ss(&this->fSearchCenterRadius, fSearchCenterRadius2);
     return this;
 }
 }   // namespace ns_PathingRequestLOS_ctor_2
@@ -269,20 +269,20 @@ public:
     virtual uint64_t Invoke(float) = 0;
 };
 
-uint64_t PathingRequestLOS_Write(uint64_t arg1, uint64_t arg2)
+uint64_t PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
-    BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(arg2, arg1 + 0x148);
-    const float value4 = *reinterpret_cast<const float*>(arg1 + 0x160);
-    reinterpret_cast<DispatchInterface_32*>(arg2)->Invoke(value4);
-    const float value7 = *reinterpret_cast<const float*>(arg1 + 0x164);
-    reinterpret_cast<DispatchInterface_43*>(arg2)->Invoke(value7);
-    const float value10 = *reinterpret_cast<const float*>(arg1 + 0x168);
-    reinterpret_cast<DispatchInterface_54*>(arg2)->Invoke(value10);
-    const float value13 = *reinterpret_cast<const float*>(arg1 + 0x16c);
-    reinterpret_cast<DispatchInterface_65*>(arg2)->Invoke(value13);
-    const float value16 = *reinterpret_cast<const float*>(arg1 + 0x170);
-    return reinterpret_cast<DispatchInterface_80*>(arg2)->Invoke(value16);
+    BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(arStream, self + 0x148);
+    const float value4 = *reinterpret_cast<const float*>(self + 0x160);
+    reinterpret_cast<DispatchInterface_32*>(arStream)->Invoke(value4);
+    const float value7 = *reinterpret_cast<const float*>(self + 0x164);
+    reinterpret_cast<DispatchInterface_43*>(arStream)->Invoke(value7);
+    const float value10 = *reinterpret_cast<const float*>(self + 0x168);
+    reinterpret_cast<DispatchInterface_54*>(arStream)->Invoke(value10);
+    const float value13 = *reinterpret_cast<const float*>(self + 0x16c);
+    reinterpret_cast<DispatchInterface_65*>(arStream)->Invoke(value13);
+    const float value16 = *reinterpret_cast<const float*>(self + 0x170);
+    return reinterpret_cast<DispatchInterface_80*>(arStream)->Invoke(value16);
 }
 }   // namespace ns_PathingRequestLOS_Write
 

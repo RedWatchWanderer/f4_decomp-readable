@@ -58,6 +58,11 @@
 #include "shared/Form.h"
 #include "shared/ArrayQuickSortFunctor.h"
 #include "hknpCollisionTypes.h"
+#include "fields/TESForm.h"
+#include "fields/ExtraFurnitureEntryData.h"
+#include "fields/ExtraInstanceData.h"
+#include "fields/ExtraOcclusionShape.h"
+#include "fields/ExtraPortal.h"
 
 // @f4 0x1400b9d40
 namespace ns_ExtraLocationRefType_ctor {
@@ -1068,9 +1073,9 @@ void ExtraInvestedGold_SaveGame(uint32_t* src, S* arr)
 namespace ns_ExtraInvestedGold_LoadGame {
 void BGSLoadGameBuffer_LoadDataEndian(void* a1, void* a2, uint32_t a3, uint32_t a4);
 
-void ExtraInvestedGold_LoadGame(char* a1, void* a2)
+void ExtraInvestedGold_LoadGame(char* self, void* apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(a2, a1 + 0x18, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, 4, 4);
 }
 }   // namespace ns_ExtraInvestedGold_LoadGame
 
@@ -1099,15 +1104,15 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSVoiceType_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t ExtraVoiceType_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
-    BGSLoadGameBuffer_LoadFormID(arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSVoiceType_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult3;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = callResult3;
     return callResult3;
 }
 }   // namespace ns_ExtraVoiceType_LoadGame
@@ -1854,14 +1859,14 @@ extern int BSFixedString_QLength(void*);
 extern void BSTArray_ForEach_BSMagicShaderParticles(void*, void*);
 extern void BSTSmallArray_BSMagicShaderParticles_5_scalar_deleting_dtor(void*, int);
 
-int ExtraDataObjects_lambda_843c60b0_helper_func_cdecl(void* p1, void* p2)
+int ExtraDataObjects_lambda_843c60b0_helper_func_cdecl(void* apMaterialType, void* apMaterialTypeFXA)
 {
-    if (p1 && p2) {
-        int v = BSFixedString_QLength(BGSMaterialType_GetModelForBreakableFX(p1));
+    if (apMaterialType && apMaterialTypeFXA) {
+        int v = BSFixedString_QLength(BGSMaterialType_GetModelForBreakableFX(apMaterialType));
         if (v) {
             uint64_t out;
-            BSTArray_ForEach_BSMagicShaderParticles(p2, &out);
-            BSTSmallArray_BSMagicShaderParticles_5_scalar_deleting_dtor(p2, 1);
+            BSTArray_ForEach_BSMagicShaderParticles(apMaterialTypeFXA, &out);
+            BSTSmallArray_BSMagicShaderParticles_5_scalar_deleting_dtor(apMaterialTypeFXA, 1);
         }
     }
     return 1;
@@ -2299,16 +2304,16 @@ namespace ns_ExtraDataObjects_lambda_a9e2bb6b_operator_call {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t);
 void InteractionUtils_CollectQualifyingSubgraphsForRace(uint64_t, uint32_t, uint8_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *argument1,int64_t *argument2)
+uint64_t ExtraDataObjects_lambda_a9e2bb6b_operator_call(uint64_t *self,int64_t *apRace)
 
 {
   char value1;
 
-  if ((argument2 != (int64_t *)0x0) && (*(char *)((int64_t)argument2 + 0x1a) == '\x11')) {
-    InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(argument2),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),(uint64_t)(*argument1),(uint64_t)(argument1[1]));
-    value1 = (char)((*reinterpret_cast<const StoredCallback1*>((*argument2 + 0xe8)))((uint64_t)(argument2), (uint64_t)(0)));
+  if ((apRace != (int64_t *)0x0) && (*(char *)&((fields::TESForm *)apRace)->cFormType == '\x11')) {
+    InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(0),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
+    value1 = (char)((*reinterpret_cast<const StoredCallback1*>((*apRace + 0xe8)))((uint64_t)(apRace), (uint64_t)(0)));
     if (value1 != '\0') {
-      InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(argument2),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),(uint64_t)(*argument1),(uint64_t)(argument1[1]));
+      InteractionUtils_CollectQualifyingSubgraphsForRace((uint64_t)(apRace),(uint32_t)(2),(uint8_t)(1),(uint64_t)(0),(uint64_t)(*self),(uint64_t)(self[1]));
     }
   }
   return 1;
@@ -2576,9 +2581,9 @@ struct Elem1_0
 
 unsigned int BSTArray_Add_ExtraPowerLinks_Element_int(Object* apThis, unsigned int auiArg1, unsigned int auiArg2)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -2699,9 +2704,9 @@ struct Elem1_0
 
 unsigned int BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add_TESFaction_char(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -8662,15 +8667,15 @@ namespace ns_BSScrapArray_BSStaticStringT_260_dtor {
 extern void BSTArrayBase_dtor(uint64_t);
 extern void BSScrapArrayAllocator_Deallocate(uint64_t);
 
-void BSScrapArray_BSStaticStringT_260_dtor(int64_t argument1)
+void BSScrapArray_BSStaticStringT_260_dtor(int64_t self)
 {
   int64_t *value1;
   uint64_t value2;
 
-  if (*(int64_t *)(argument1 + 8) != 0) {
-    if (*(uint32_t *)(argument1 + 0x18) != 0) {
-      value1 = (int64_t *)(*(int64_t *)(argument1 + 8) + 0x108);
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 0x18);
+  if (*(int64_t *)(self + 8) != 0) {
+    if (*(uint32_t *)(self + 0x18) != 0) {
+      value1 = (int64_t *)(*(int64_t *)(self + 8) + 0x108);
+      value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
         if (*value1 != 0) {
           *value1 = 0;
@@ -8679,10 +8684,10 @@ void BSScrapArray_BSStaticStringT_260_dtor(int64_t argument1)
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSScrapArrayAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 0x18) = 0;
+    BSScrapArrayAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 0x18) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x18));
+  BSTArrayBase_dtor((uint64_t)(self + 0x18));
   return;
 }
 }   // namespace ns_BSScrapArray_BSStaticStringT_260_dtor
@@ -10004,7 +10009,7 @@ namespace ns_ExtraFurnitureEntryData_dtor {
 struct R { char pad[0x30]; long refs; };
 void ExtraFurnitureEntryData_dtor(char* self)
 {
-    R* p = *(R**)(self + 0x18);
+    R* p = *(R* *)&((fields::ExtraFurnitureEntryData *)self)->spFurnitureTextData_pPtr;
     if (p) {
         if (_InterlockedDecrement(&p->refs) == 0) {
             void** vt = *(void***)p;
@@ -10045,17 +10050,17 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void ExtraInputEnableLayer_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u18;
-	if (v0)
+	unsigned __int64 u182 = apThis->u18;
+	if (u182)
 	{
-	unsigned int r0 = BSInputEnableLayer_DecRef(v0);
-	if (!(unsigned int)r0)
+	unsigned int decRef = BSInputEnableLayer_DecRef(u182);
+	if (!(unsigned int)decRef)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
 	}
 	apThis->pVtable = BSExtraData_vftable;
 	return;
@@ -10069,7 +10074,7 @@ namespace ns_ExtraInstanceData_dtor {
 struct R { void* vt; long refs; };
 void ExtraInstanceData_dtor(char* self)
 {
-    R* p = *(R**)(self + 0x20);
+    R* p = *(R* *)&((fields::ExtraInstanceData *)self)->spData_pPtr;
     if (p) {
         if (_InterlockedDecrement(&p->refs) == 0) {
             void** vt = *(void***)p;
@@ -10138,7 +10143,7 @@ namespace ns_ExtraOcclusionShape_dtor {
 struct R { void* vt; long refs; };
 void ExtraOcclusionShape_dtor(char* self)
 {
-    R* p = *(R**)(self + 0x18);
+    R* p = *(R* *)&((fields::ExtraOcclusionShape *)self)->spShape_m_pObject;
     if (p) {
         if (_InterlockedDecrement(&p->refs) == 0) {
             void** vt = (void**)p->vt;
@@ -10154,7 +10159,7 @@ namespace ns_ExtraPortal_dtor {
 struct R { void* vt; long refs; };
 void ExtraPortal_dtor(char* self)
 {
-    R* p = *(R**)(self + 0x18);
+    R* p = *(R* *)&((fields::ExtraPortal *)self)->spPortal_m_pObject;
     if (p) {
         if (_InterlockedDecrement(&p->refs) == 0) {
             void** vt = (void**)p->vt;
@@ -14421,18 +14426,18 @@ struct Functor {
     void* allocator;
 };
 
-uint32_t BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_Add(void* a1, const void* a2) {
+uint32_t BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_Add(void* self, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
-    functor.allocator = a1;
-    uint32_t cap = *reinterpret_cast<uint32_t*>(a1) & 0x7FFFFFFF;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(a1) + 0x78, &functor, cap, 0x70);
+    functor.allocator = self;
+    uint32_t cap = *reinterpret_cast<uint32_t*>(self) & 0x7FFFFFFF;
+    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x78, &functor, cap, 0x70);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFF) {
-        char* base = (*reinterpret_cast<uint32_t*>(a1) & 0x80000000) ? (static_cast<char*>(a1) + 8) : *reinterpret_cast<char**>(static_cast<char*>(a1) + 8);
+        char* base = (*reinterpret_cast<uint32_t*>(self) & 0x80000000) ? (static_cast<char*>(self) + 8) : *reinterpret_cast<char**>(static_cast<char*>(self) + 8);
         char* elem = base + static_cast<uint64_t>(idx) * 0x70;
         if (elem) {
-            SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(elem, a2);
+            SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(elem, aValue);
         }
     }
     return idx;

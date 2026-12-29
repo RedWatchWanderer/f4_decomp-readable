@@ -74,19 +74,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiQuaternionInterpolator_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiQuaternionInterpolator_LoadBinary(uint64_t self, uint64_t kStream)
 {
     NiKeyBasedInterpolator_LoadBinary();
-    NiQuaternion_LoadBinary(arg1 + 0x18, arg2);
-    const uint64_t callResult361 = NiStream_ResolveLinkID(arg2);
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    NiQuaternion_LoadBinary(self + 0x18, kStream);
+    const uint64_t callResult361 = NiStream_ResolveLinkID(kStream);
+    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value411 == callResult361) {
         return callResult361;
     } else {
         if (!(callResult361 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult361)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = callResult361;
+        *reinterpret_cast<uint64_t*>(self + 0x28) = callResult361;
         if (value411 == 0) {
             return callResult361;
         } else {
@@ -438,25 +438,25 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t NiQuaternionInterpolator_SetPoseValue(uint64_t arg1, uint64_t arg2)
+uint32_t NiQuaternionInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value131 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
         const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue331 != 0)) {
             const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_2a*>(value131)->Invoke();
         }
     }
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value451;
-    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value501;
-    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value561;
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value621;
+    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
+    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
+    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
+    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
     return value621;
 }
 }   // namespace ns_NiQuaternionInterpolator_SetPoseValue
@@ -473,9 +473,9 @@ unsigned int NiQuaternionInterpolator_GetKeyChannelCount(const NiQuaternionInter
 
 // @f4 0x141c43a90
 namespace ns_NiQuaternionInterpolator_GetKeyCount {
-uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t arg1)
+uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value1 != 0)) {
         return value1;
     }
@@ -486,9 +486,9 @@ uint64_t NiQuaternionInterpolator_GetKeyCount(uint64_t arg1)
 
 // @f4 0x141c43ab0
 namespace ns_NiQuaternionInterpolator_GetKeyType {
-uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t arg1)
+uint64_t NiQuaternionInterpolator_GetKeyType(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value1 != 0)) {
         return value1;
     }
@@ -509,9 +509,9 @@ unsigned int NiQuaternionInterpolator_GetKeyContent(const NiQuaternionInterpolat
 
 // @f4 0x141c43ae0
 namespace ns_NiQuaternionInterpolator_GetKeyArray {
-uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t arg1)
+uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value1 != 0)) {
         return value1;
     }
@@ -522,9 +522,9 @@ uint64_t NiQuaternionInterpolator_GetKeyArray(uint64_t arg1)
 
 // @f4 0x141c43b00
 namespace ns_NiQuaternionInterpolator_GetKeyStride {
-uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t arg1)
+uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value1 != 0)) {
         return value1;
     }

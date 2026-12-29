@@ -26,6 +26,7 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "NiAVObject.h"
+#include "fields/MissileProjectile.h"
 
 // @f4 0x140fc3090
 namespace ns_MissileProjectile_lambda_3917b636_operator_call {
@@ -628,12 +629,12 @@ unsigned char Projectile_GetAllowMovement();
 
 unsigned char MissileProjectile_GetAllowMovement(Object* apThis)
 {
-	unsigned char r0 = Projectile_GetAllowMovement();
-	if (!(unsigned char)r0)
+	unsigned char allowMovement = Projectile_GetAllowMovement();
+	if (!(unsigned char)allowMovement)
 	{
 	if (apThis->u2b8 != 3)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)allowMovement;
 	}
 	}
 	return 1;
@@ -642,10 +643,10 @@ unsigned char MissileProjectile_GetAllowMovement(Object* apThis)
 
 // @f4 0x140fc46c0
 namespace ns_MissileProjectile_Handle3DLoaded {
-uint64_t MissileProjectile_Handle3DLoaded(uint64_t arg1)
+uint64_t MissileProjectile_Handle3DLoaded(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x260);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x260) = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x260);
+    *reinterpret_cast<uint64_t*>(self + 0x260) = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
     return ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
 }
 }   // namespace ns_MissileProjectile_Handle3DLoaded
@@ -948,7 +949,7 @@ extern uint8_t FixedStrings_strPinnedLimb[];
 uint8_t* BSUtilities_GetObjectByName(uint8_t*, uint8_t*, bool, bool);
 void Projectile_Revert(uint8_t*, uint8_t*);
 
-void MissileProjectile_Revert(uint8_t* self, uint8_t* a1)
+void MissileProjectile_Revert(uint8_t* self, uint8_t* apLoadGameBuffer)
 {
     uint64_t t0;
     uint64_t r1;
@@ -958,10 +959,10 @@ void MissileProjectile_Revert(uint8_t* self, uint8_t* a1)
     uint64_t t5;
     uint64_t r6;
     uint8_t* t7;
-    uint8_t* r8;
-    Projectile_Revert(self, a1);
+    uint8_t* objectByName;
+    Projectile_Revert(self, apLoadGameBuffer);
     t0 = *(uint64_t*)(self);
-    *(uint32_t*)(self + 0x2b8) = 0;
+    *(uint32_t *)&((fields::MissileProjectile *)self)->eImpactResult = 0;
     r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x460))(self);
     if ((r1 != (uint64_t)0)) {
         t2 = *(uint64_t*)(self);
@@ -971,9 +972,9 @@ void MissileProjectile_Revert(uint8_t* self, uint8_t* a1)
         r6 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20))(r3);
         t7 = *(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20);
         if ((r6 != (uint64_t)0)) {
-            r8 = BSUtilities_GetObjectByName((uint8_t*)r6, FixedStrings_strPinnedLimb, true, true);
-            if (((uint64_t)r8 != (uint64_t)0)) {
-                ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r6) + 0x1e8))(r6, r8);
+            objectByName = BSUtilities_GetObjectByName((uint8_t*)r6, FixedStrings_strPinnedLimb, true, true);
+            if (((uint64_t)objectByName != (uint64_t)0)) {
+                ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r6) + 0x1e8))(r6, objectByName);
                 return;
             } else {
                 return;

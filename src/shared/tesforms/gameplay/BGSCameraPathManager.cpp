@@ -800,11 +800,11 @@ extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(
         uint16_t r8w = di;
         if (di < dx) {
             do {
-                void** r9 = self->data;
-                void* rdx = r9[cx];
+                void** data2 = self->data;
+                void* rdx = data2[cx];
                 if (rdx != nullptr) {
-                    if (r9[r8w] != rdx) {
-                        r9[r8w] = rdx;
+                    if (data2[r8w] != rdx) {
+                        data2[r8w] = rdx;
                     }
                     ++r8w;
                 }

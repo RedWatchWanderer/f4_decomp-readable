@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "fields/hkParserBuffer.h"
 
 // @f4 0x1419419e0
 namespace ns_hkParserBuffer_dtor {
@@ -295,21 +296,21 @@ void hkParserBuffer_lexemeCommit(BufferState* state)
 namespace ns_hkParserBuffer_bufferCommit {
 extern void hkString_memMove(uint64_t, uint64_t, uint32_t);
 
-void hkParserBuffer_bufferCommit(int64_t argument1)
+void hkParserBuffer_bufferCommit(int64_t self)
 {
   int value1;
 
-  value1 = *(int *)(argument1 + 0x14);
-  *(int *)(argument1 + 0x10) = value1;
+  value1 = ((fields::hkParserBuffer *)self)->m_lexemeStart;
+  ((fields::hkParserBuffer *)self)->m_bufferStart = value1;
   if (0x400 < value1) {
-    hkString_memMove((uint64_t)(*(int64_t *)(argument1 + 0x20)), (uint64_t)(*(int64_t *)(argument1 + 0x20) + (int64_t)value1), (uint32_t)(*(int *)(argument1 + 0x28) - value1));
-    value1 = *(int *)(argument1 + 0x28) - *(int *)(argument1 + 0x10);
-    *(int *)(argument1 + 0x28) = value1;
-    *(uint8_t *)((int64_t)value1 + *(int64_t *)(argument1 + 0x20)) = 0;
-    value1 = *(int *)(argument1 + 0x10);
-    *(uint32_t *)(argument1 + 0x10) = 0;
-    *(int64_t *)(argument1 + 0x18) = *(int64_t *)(argument1 + 0x18) - (int64_t)value1;
-    *(int *)(argument1 + 0x14) = *(int *)(argument1 + 0x14) - value1;
+    hkString_memMove((uint64_t)(*(int64_t *)&((fields::hkParserBuffer *)self)->m_buffer_m_data), (uint64_t)(*(int64_t *)&((fields::hkParserBuffer *)self)->m_buffer_m_data + (int64_t)value1), (uint32_t)(((fields::hkParserBuffer *)self)->m_buffer_m_size - value1));
+    value1 = ((fields::hkParserBuffer *)self)->m_buffer_m_size - ((fields::hkParserBuffer *)self)->m_bufferStart;
+    ((fields::hkParserBuffer *)self)->m_buffer_m_size = value1;
+    *(uint8_t *)((int64_t)value1 + *(int64_t *)&((fields::hkParserBuffer *)self)->m_buffer_m_data) = 0;
+    value1 = ((fields::hkParserBuffer *)self)->m_bufferStart;
+    *(uint32_t *)&((fields::hkParserBuffer *)self)->m_bufferStart = 0;
+    *(int64_t *)&((fields::hkParserBuffer *)self)->m_pos = *(int64_t *)&((fields::hkParserBuffer *)self)->m_pos - (int64_t)value1;
+    ((fields::hkParserBuffer *)self)->m_lexemeStart = ((fields::hkParserBuffer *)self)->m_lexemeStart - value1;
   }
   return;
 }

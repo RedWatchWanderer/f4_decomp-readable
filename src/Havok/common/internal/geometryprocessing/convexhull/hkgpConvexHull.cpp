@@ -26,6 +26,7 @@
 #include "hkbGeneratorOutput.h"
 #include "shared/Less.h"
 #include "shared/hkArr.h"
+#include "fields/hkgpConvexHull.h"
 
 // @f4 0x141811850
 namespace ns_hkgpConvexHull_BuildConfig_ctor {
@@ -182,7 +183,7 @@ extern uint8_t hkgpConvexHull_vftable[];
 extern "C" __declspec(dllimport) uint64_t __stdcall TlsGetValue(uint32_t);
 uint8_t* hkgpConvexHullImpl_ctor(uint8_t*);
 
-uint64_t hkgpConvexHull_ctor(uint8_t* a0)
+uint64_t hkgpConvexHull_ctor(uint8_t* self)
 {
     uint8_t* v0;
     uint32_t t0;
@@ -192,8 +193,8 @@ uint64_t hkgpConvexHull_ctor(uint8_t* a0)
     uint64_t r4;
     uint8_t* t5;
     uint8_t* r6;
-    *(uint32_t*)(a0 + 0x8) = 0xffff0001u;
-    *(uint64_t*)(a0) = (uint64_t)hkgpConvexHull_vftable;
+    ((fields::hkgpConvexHull *)self)->m_memSizeAndRefCount = 0xffff0001u;
+    *(uint64_t*)(self) = (uint64_t)hkgpConvexHull_vftable;
     t0 = hkMemoryRouter_s_memoryRouter;
     r1 = TlsGetValue(t0);
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)r1 + 0x58);
@@ -206,11 +207,11 @@ uint64_t hkgpConvexHull_ctor(uint8_t* a0)
     } else {
         v0 = 0;
     }
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)v0;
-    *(uint64_t*)(v0 + 0x10) = (uint64_t)a0;
-    *(uint64_t*)(a0 + 0x18) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    return (uint64_t)a0;
+    *(uint64_t *)&((fields::hkgpConvexHull *)self)->m_data = (uint64_t)v0;
+    *(uint64_t*)(v0 + 0x10) = (uint64_t)self;
+    *(uint64_t *)&((fields::hkgpConvexHull *)self)->m_userData = (uint64_t)0;
+    *(uint64_t *)&((fields::hkgpConvexHull *)self)->m_userObject = (uint64_t)0;
+    return (uint64_t)self;
 }
 }   // namespace ns_hkgpConvexHull_ctor
 
@@ -224,20 +225,20 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkgpConvexHull_deleteUserObject(uint64_t);
 extern void hkgpConvexHullImpl_dtor(uint64_t);
 
-void hkgpConvexHull_dtor(uint64_t *argument1)
+void hkgpConvexHull_dtor(uint64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value1 = argument1[2];
-  *argument1 = reinterpret_cast<uint64_t>(hkgpConvexHull_vftable);
+  value1 = self[2];
+  *self = reinterpret_cast<uint64_t>(hkgpConvexHull_vftable);
   if (value1 != 0) {
     hkgpConvexHullImpl_dtor((uint64_t)(value1));
     value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value2 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value2 + 0x58)), (uint64_t)(value1), (uint64_t)(0x1f0));
   }
-  hkgpConvexHull_deleteUserObject((uint64_t)(argument1));
-  *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
+  hkgpConvexHull_deleteUserObject((uint64_t)(self));
+  *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   return;
 }
 }   // namespace ns_hkgpConvexHull_dtor
@@ -365,15 +366,15 @@ Object3* hkgpConvexHull::clone() const
 namespace ns_hkgpConvexHull_deleteUserObject {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
-void hkgpConvexHull_deleteUserObject(int64_t argument1)
+void hkgpConvexHull_deleteUserObject(int64_t self)
 {
-  uint64_t *value1;
+  uint64_t *userObject;
 
-  value1 = *(uint64_t **)(argument1 + 0x20);
-  if (value1 != (uint64_t *)0x0) {
-    ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
+  userObject = *(uint64_t * *)&((fields::hkgpConvexHull *)self)->m_userObject;
+  if (userObject != (uint64_t *)0x0) {
+    ((Callback2V)(*(uint64_t *)*userObject))((uint64_t)(userObject), (uint64_t)(1));
   }
-  *(uint64_t *)(argument1 + 0x20) = 0;
+  *(uint64_t *)&((fields::hkgpConvexHull *)self)->m_userObject = 0;
   return;
 }
 }   // namespace ns_hkgpConvexHull_deleteUserObject
@@ -382,16 +383,16 @@ void hkgpConvexHull_deleteUserObject(int64_t argument1)
 namespace ns_hkgpConvexHull_build_hkVector4f {
 extern void hkgpConvexHullImpl_build(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkgpConvexHull_build_hkVector4f(int64_t argument1,uint64_t argument2,uint64_t argument3,uint32_t *argument4)
+void hkgpConvexHull_build_hkVector4f(int64_t self,uint64_t points,uint64_t numPoints,uint32_t *config)
 {
   uint32_t *value1;
 
-  value1 = *(uint32_t **)(argument1 + 0x10);
-  *value1 = *argument4;
-  value1[1] = argument4[1];
-  value1[2] = argument4[2];
-  value1[3] = argument4[3];
-  hkgpConvexHullImpl_build((uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(0), (uint64_t)(0));
+  value1 = *(uint32_t * *)&((fields::hkgpConvexHull *)self)->m_data;
+  *value1 = *config;
+  value1[1] = config[1];
+  value1[2] = config[2];
+  value1[3] = config[3];
+  hkgpConvexHullImpl_build((uint64_t)(*(uint64_t *)&((fields::hkgpConvexHull *)self)->m_data), (uint64_t)(points), (uint64_t)(numPoints), (uint64_t)(0), (uint64_t)(0));
   return;
 }
 }   // namespace ns_hkgpConvexHull_build_hkVector4f
@@ -454,12 +455,12 @@ struct RootObject
 
 void hkgpConvexHullImpl_build(TargetObject* target, void* arg2, void* arg3, bool flag, void* extra);
 
-void hkgpConvexHull_buildPlanar_int(RootObject* root, void* arg2, void* arg3,
-                   __m128* arg4, Vec4* arg5)
+void hkgpConvexHull_buildPlanar_int(RootObject* root, void* points, void* numPoints,
+                   __m128* plane, Vec4* config)
 {
-    root->target->vec00 = *arg5;
-    root->target->vec100 = *arg4;
-    hkgpConvexHullImpl_build(root->target, arg2, arg3, true, 0);
+    root->target->vec00 = *config;
+    root->target->vec100 = *plane;
+    hkgpConvexHullImpl_build(root->target, points, numPoints, true, 0);
 }
 }   // namespace ns_hkgpConvexHull_buildPlanar_int
 
@@ -9035,46 +9036,46 @@ namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triang
 
 uint8_t* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(uint8_t*);
 
-uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHull(uint8_t* self, uint8_t* a1)
+uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHull(uint8_t* self, uint8_t* value)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint64_t v2;
     uint64_t t0;
-    uint8_t* r1;
-    uint8_t* r2;
+    uint8_t* triangle;
+    uint8_t* triangle2;
     uint64_t t3;
     uint64_t t4;
     t0 = *(uint64_t*)(self);
     if ((t0 != (uint64_t)0)) {
         if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x1000) == (uint64_t)0)) {
-            r1 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(self);
-            v0 = r1;
+            triangle = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(self);
+            v0 = triangle;
         } else {
             v0 = (uint8_t*)t0;
         }
         v1 = v0;
     } else {
-        r2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(self);
-        v1 = r2;
+        triangle2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(self);
+        v1 = triangle2;
     }
     if (((uint64_t)v1 != (uint64_t)0)) {
         t3 = *(uint64_t*)(v1 + 0x1000);
         *(uint64_t*)(v1 + 0x1000) = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x70) = (uint64_t)v1;
         *(uint32_t*)(v1 + 0x1018) = (*(uint32_t*)(v1 + 0x1018) + 1);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x10) = *(uint64_t*)(a1 + 0x10);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x18) = *(uint64_t*)(a1 + 0x18);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x20) = *(uint64_t*)(a1 + 0x20);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x28) = *(uint64_t*)(a1 + 0x28);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) = *(uint64_t*)(a1 + 0x30);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x38) = *(uint64_t*)(a1 + 0x38);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x40) = *(uint64_t*)(a1 + 0x40);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x48) = *(uint64_t*)(a1 + 0x48);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x50) = *(uint64_t*)(a1 + 0x50);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x58) = *(uint64_t*)(a1 + 0x58);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x60) = *(uint32_t*)(a1 + 0x60);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x64) = *(uint32_t*)(a1 + 0x64);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x10) = *(uint64_t*)(value + 0x10);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x18) = *(uint64_t*)(value + 0x18);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x20) = *(uint64_t*)(value + 0x20);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x28) = *(uint64_t*)(value + 0x28);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) = *(uint64_t*)(value + 0x30);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x38) = *(uint64_t*)(value + 0x38);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x40) = *(uint64_t*)(value + 0x40);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x48) = *(uint64_t*)(value + 0x48);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x50) = *(uint64_t*)(value + 0x50);
+        *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x58) = *(uint64_t*)(value + 0x58);
+        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x60) = *(uint32_t*)(value + 0x60);
+        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x64) = *(uint32_t*)(value + 0x64);
         ((uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8))[0] = (uint64_t)0;
         *(uint64_t*)((uint8_t*)(uint8_t*)t3) = *(uint64_t*)(self + 0x8);
         t4 = *(uint64_t*)(self + 0x8);
@@ -9099,41 +9100,41 @@ namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpCo
 
 uint8_t* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex(uint8_t*);
 
-uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHull(uint8_t* self, uint8_t* a1)
+uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHull(uint8_t* self, uint8_t* value)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint64_t v2;
     uint64_t t0;
-    uint8_t* r1;
-    uint8_t* r2;
+    uint8_t* vertex;
+    uint8_t* vertex2;
     uint64_t t3;
     uint64_t t4;
     t0 = *(uint64_t*)(self);
     if ((t0 != (uint64_t)0)) {
         if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0xa00) == (uint64_t)0)) {
-            r1 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex(self);
-            v0 = r1;
+            vertex = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex(self);
+            v0 = vertex;
         } else {
             v0 = (uint8_t*)t0;
         }
         v1 = v0;
     } else {
-        r2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex(self);
-        v1 = r2;
+        vertex2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex(self);
+        v1 = vertex2;
     }
     if (((uint64_t)v1 != (uint64_t)0)) {
         t3 = *(uint64_t*)(v1 + 0xa00);
         *(uint64_t*)(v1 + 0xa00) = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x40) = (uint64_t)v1;
         *(uint32_t*)(v1 + 0xa18) = (*(uint32_t*)(v1 + 0xa18) + 1);
-        _mm_storeu_ps((float*)((uint8_t*)(uint8_t*)t3 + 0x10), *(__m128*)(a1 + 0x10));
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x20) = *(uint32_t*)(a1 + 0x20);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x24) = *(uint32_t*)(a1 + 0x24);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x28) = *(uint32_t*)(a1 + 0x28);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x2c) = *(uint32_t*)(a1 + 0x2c);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x30) = *(uint32_t*)(a1 + 0x30);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x34) = *(uint32_t*)(a1 + 0x34);
+        _mm_storeu_ps((float*)((uint8_t*)(uint8_t*)t3 + 0x10), *(__m128*)(value + 0x10));
+        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x20) = *(uint32_t*)(value + 0x20);
+        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x24) = *(uint32_t*)(value + 0x24);
+        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x28) = *(uint32_t*)(value + 0x28);
+        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x2c) = *(uint32_t*)(value + 0x2c);
+        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x30) = *(uint32_t*)(value + 0x30);
+        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x34) = *(uint32_t*)(value + 0x34);
         ((uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8))[0] = (uint64_t)0;
         *(uint64_t*)((uint8_t*)(uint8_t*)t3) = *(uint64_t*)(self + 0x8);
         t4 = *(uint64_t*)(self + 0x8);

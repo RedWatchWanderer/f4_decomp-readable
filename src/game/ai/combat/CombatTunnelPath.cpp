@@ -33,6 +33,7 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "shared/CombatObjectBase.h"
 #include "BSTArray_inst.h"
+#include "fields/CombatTunnelPathController.h"
 
 // @f4 0x1409b94a0
 namespace ns_CombatTunnelPath_lambda_3917b636_operator_call {
@@ -172,23 +173,23 @@ extern uint8_t CombatTunnelPathController_vftable[];
 extern uint32_t NiRefObject_ms_uiObjects;
 void Actor_GetActorHandle(uint64_t, uint64_t);
 
-uint64_t * CombatTunnelPathController_ctor(uint64_t *argument1,uint64_t argument2)
+uint64_t * CombatTunnelPathController_ctor(uint64_t *self,uint64_t apActor)
 
 {
-  *argument1 = (uint64_t)NiRefObject_vftable;
-  *(uint32_t *)(argument1 + 1) = 0;
+  *self = (uint64_t)NiRefObject_vftable;
+  *(uint32_t *)(self + 1) = 0;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
-  argument1[2] = 0;
-  *argument1 = (uint64_t)CombatTunnelPathController_vftable;
-  Actor_GetActorHandle((uint64_t)(argument2),(uint64_t)(argument1 + 3));
-  *(uint32_t *)(argument1 + 6) = 0xff7fffff;
-  *(uint32_t *)((int64_t)argument1 + 0x34) = 0xff7fffff;
-  argument1[4] = 0;
-  *(uint32_t *)(argument1 + 7) = 0xff7fffff;
-  *(uint32_t *)((int64_t)argument1 + 0x3c) = 0xff7fffff;
-  argument1[5] = 0;
-  *(uint32_t *)(argument1 + 8) = 0;
-  return argument1;
+  self[2] = 0;
+  *self = (uint64_t)CombatTunnelPathController_vftable;
+  Actor_GetActorHandle((uint64_t)(apActor),(uint64_t)(self + 3));
+  *(uint32_t *)(self + 6) = 0xff7fffff;
+  *(uint32_t *)&((fields::CombatTunnelPathController *)self)->TunnelTimer_fTargetTime = 0xff7fffff;
+  self[4] = 0;
+  *(uint32_t *)(self + 7) = 0xff7fffff;
+  *(uint32_t *)&((fields::CombatTunnelPathController *)self)->UpdateTimer_fTargetTime = 0xff7fffff;
+  self[5] = 0;
+  *(uint32_t *)(self + 8) = 0;
+  return self;
 }
 }   // namespace ns_CombatTunnelPathController_ctor
 
@@ -216,16 +217,16 @@ void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void* __res
     {
         uint32_t handle;
         SmartPtr spactor;
-        handle = *(uint32_t*)((uint8_t*)ctrl + 0x18);
+        handle = ((fields::CombatTunnelPathController *)ctrl)->hActor_iBits;
         spactor.ptr = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spactor);
         spactorValue = (uint64_t)spactor.ptr;
     }
     if (spactorValue != 0)
     {
-        if (-3.402823466e+38f >= *(float*)((uint8_t*)ctrl + 0x34))
+        if (-3.402823466e+38f >= ((fields::CombatTunnelPathController *)ctrl)->TunnelTimer_fTargetTime)
         {
-            *(uint32_t*)((uint8_t*)ctrl + 0x3c) = 0xbf800000;
+            *(uint32_t *)&((fields::CombatTunnelPathController *)ctrl)->UpdateTimer_fTargetTime = 0xbf800000;
         }
         RefCounted* ref = (RefCounted*)((uint8_t*)spactorValue + 0x20);
         long oldCount = _InterlockedExchangeAdd(&ref->refCount, -1);

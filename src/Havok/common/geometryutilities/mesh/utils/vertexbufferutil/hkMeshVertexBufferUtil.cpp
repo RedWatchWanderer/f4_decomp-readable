@@ -1972,16 +1972,16 @@ void hkMeshVertexBufferUtil::mergeVertexFormat(hkVertexFormat& dstFmt, const hkV
 namespace ns_hkMeshVertexBufferUtil_computeMostFittingVertexFormat {
 extern void hkMeshVertexBufferUtil_mergeVertexFormat(uint64_t, uint64_t);
 
-void hkMeshVertexBufferUtil_computeMostFittingVertexFormat(int64_t argument1,int64_t argument2,uint32_t argument3)
+void hkMeshVertexBufferUtil_computeMostFittingVertexFormat(int64_t dstFormat,int64_t srcFormats,uint32_t numSourceFormats)
 {
   uint64_t value1;
 
-  *(uint32_t *)(argument1 + 0x100) = 0;
-  if (0 < (int)argument3) {
-    value1 = (uint64_t)argument3;
+  *(uint32_t *)(dstFormat + 0x100) = 0;
+  if (0 < (int)numSourceFormats) {
+    value1 = (uint64_t)numSourceFormats;
     do {
-      hkMeshVertexBufferUtil_mergeVertexFormat((uint64_t)(argument1), (uint64_t)(argument2));
-      argument2 = argument2 + 0x104;
+      hkMeshVertexBufferUtil_mergeVertexFormat((uint64_t)(dstFormat), (uint64_t)(srcFormats));
+      srcFormats = srcFormats + 0x104;
       value1 = value1 - 1;
     } while (value1 != 0);
   }
@@ -1997,17 +1997,17 @@ typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern void hkVertexFormat_ctor_hkMeshVertexBuffer(uint64_t);
 extern void hkMeshVertexBufferUtil_convert(uint64_t, uint64_t);
 
-uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *argument1,int64_t *argument2)
+uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
 {
   uint32_t value1;
   uint64_t value2;
   uint8_t buffer118 [272];
 
   hkVertexFormat_ctor_hkMeshVertexBuffer((uint64_t)(buffer118));
-  ((Callback2V)(*(uint64_t *)(*argument2 + 0x30)))((uint64_t)(argument2), (uint64_t)(buffer118));
-  value1 = (uint32_t)(((Callback1R)(*(uint64_t *)(*argument2 + 0x38)))((uint64_t)(argument2)));
-  value2 = ((Callback3R)(*(uint64_t *)(*argument1 + 0x50)))((uint64_t)(argument1), (uint64_t)(buffer118), (uint64_t)(value1));
-  hkMeshVertexBufferUtil_convert((uint64_t)(argument2), (uint64_t)(value2));
+  ((Callback2V)(*(uint64_t *)(*srcVb + 0x30)))((uint64_t)(srcVb), (uint64_t)(buffer118));
+  value1 = (uint32_t)(((Callback1R)(*(uint64_t *)(*srcVb + 0x38)))((uint64_t)(srcVb)));
+  value2 = ((Callback3R)(*(uint64_t *)(*meshSystem + 0x50)))((uint64_t)(meshSystem), (uint64_t)(buffer118), (uint64_t)(value1));
+  hkMeshVertexBufferUtil_convert((uint64_t)(srcVb), (uint64_t)(value2));
   return value2;
 }
 }   // namespace ns_hkMeshVertexBufferUtil_cloneBuffer

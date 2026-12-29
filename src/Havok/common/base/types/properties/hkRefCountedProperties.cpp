@@ -242,7 +242,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkRefCountedProperties_replaceProperty(int64_t *a1,short a2,int64_t a3)
+void hkRefCountedProperties_replaceProperty(int64_t *self,short propertyKey,int64_t newPropertyObject)
 {
 
   int64_t l2;
@@ -255,21 +255,21 @@ void hkRefCountedProperties_replaceProperty(int64_t *a1,short a2,int64_t a3)
   uint8_t s238 [32];
   uint8_t s218 [512];
 
-  i4 = (int)a1[1] + -1;
+  i4 = (int)self[1] + -1;
   l6 = (int64_t)i4;
   if (i4 >= 0) {
     l7 = l6 << 4;
     do {
-      l2 = *a1;
-      if (*(short *)(l2 + 8 + l7) == a2) {
-        if ((a3 != 0)) {
-          HkAddReference((void *)a3);
+      l2 = *self;
+      if (*(short *)(l2 + 8 + l7) == propertyKey) {
+        if ((newPropertyObject != 0)) {
+          HkAddReference((void *)newPropertyObject);
         }
         pl3 = *(int64_t **)(l2 + l7);
         if ((pl3 != (int64_t *)0x0)) {
           HkRemoveReference((void *)pl3);
         }
-        *(int64_t *)(l2 + l7) = a3;
+        *(int64_t *)(l2 + l7) = newPropertyObject;
       }
       l7 = l7 + -0x10;
       l6 = l6 + -1;
@@ -277,7 +277,7 @@ void hkRefCountedProperties_replaceProperty(int64_t *a1,short a2,int64_t a3)
   }
   hkErrStream_ctor((uint64_t *)(s238),(int64_t)(s218),0x200);
   u5 = hkOstream_operator_shl_char_2((int64_t)(s238),(uint64_t)("Failed to locate key "));
-  u5 = hkOstream_operator_shl_ushort(u5,a2);
+  u5 = hkOstream_operator_shl_ushort(u5,propertyKey);
   hkOstream_operator_shl_char_2(u5,(uint64_t)(" among the existing properties!"));
   hkError_messageWarning(0x1d11daed,(uint64_t)(s218),(uint64_t)("Types\\Properties\\hkRefCountedProperties.cpp"),0x70);
 

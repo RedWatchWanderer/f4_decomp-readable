@@ -164,22 +164,22 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
     uint8_t* v1;
     uint64_t v2;
     uint64_t t0;
-    uint8_t* r1;
-    uint8_t* r2;
+    uint8_t* triangle;
+    uint8_t* triangle2;
     uint64_t t3;
     uint64_t t4;
     t0 = *(uint64_t*)(self);
     if ((t0 != (uint64_t)0)) {
         if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x1000) == (uint64_t)0)) {
-            r1 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(self);
-            v0 = r1;
+            triangle = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(self);
+            v0 = triangle;
         } else {
             v0 = (uint8_t*)t0;
         }
         v1 = v0;
     } else {
-        r2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(self);
-        v1 = r2;
+        triangle2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(self);
+        v1 = triangle2;
     }
     if (((uint64_t)v1 != (uint64_t)0)) {
         t3 = *(uint64_t*)(v1 + 0x1000);
@@ -220,14 +220,14 @@ void Help_1(int64_t * pl1, int64_t * a1)
     *(a1 + 1) = (int64_t)pl1;
 }
 
-int64_t * hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHullInternals(int64_t *a1)
+int64_t * hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHullInternals(int64_t *self)
 {
     int64_t * __restrict ret_p2;
 
     {
       int64_t l2;
 
-      l2 = *a1;
+      l2 = *self;
       if ((l2 == 0) || (*(int64_t *)(0xa00 + l2) == 0)) {
           l2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex();
       }
@@ -240,7 +240,7 @@ int64_t * hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConve
           *(uint32_t *)((bool *)pl1 + 0x2c) = 0;
           *(uint32_t *)((char *)pl1 + 0x34) = 0xffffffff;
           (&*(1 + pl1))[0] = 0;
-          Help_1(pl1, a1);
+          Help_1(pl1, self);
           { ret_p2 = pl1; goto exit_p2; }
       }
     }
@@ -1216,20 +1216,20 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
 
 // @f4 0x141984230
 namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap {
-void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap

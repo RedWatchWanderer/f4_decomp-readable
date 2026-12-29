@@ -44,6 +44,7 @@
 #include "shared/CombatBehaviorContextBase.h"
 #include "shared/CombatBehaviorStaticBlackboardBase.h"
 #include "BSTSingletonImplicit.h"
+#include "fields/CombatMovementRequestFollowActor.h"
 
 // @f4 0x140882380
 namespace ns_CombatBehaviorMovementRequest_lambda_3763db3e_ctor {
@@ -806,20 +807,20 @@ extern uint8_t CombatMovementRequestFollowActor_vftable[];
 extern uint32_t NiRefObject_ms_uiObjects;
 
 uint64_t *
-CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest(uint64_t *argument1,uint32_t *argument2,uint32_t *argument3,float argument4,
-             int argument5)
+CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest(uint64_t *self,uint32_t *ahActor,uint32_t *ahTarget,float afDistance,
+             int aePriority)
 
 {
-  *argument1 = (uint64_t)NiRefObject_vftable;
-  *(uint32_t *)(argument1 + 1) = 0;
+  *self = (uint64_t)NiRefObject_vftable;
+  *(uint32_t *)(self + 1) = 0;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
-  *(int *)(argument1 + 2) = argument5 << 0x1b;
-  *argument1 = (uint64_t)CombatMovementRequestFollowActor_vftable;
-  argument1[3] = 0;
-  *(uint32_t *)(argument1 + 4) = *argument2;
-  *(uint32_t *)((int64_t)argument1 + 0x24) = *argument3;
-  *(float *)(argument1 + 5) = argument4;
-  return argument1;
+  *(int *)(self + 2) = aePriority << 0x1b;
+  *self = (uint64_t)CombatMovementRequestFollowActor_vftable;
+  self[3] = 0;
+  *(uint32_t *)(self + 4) = *ahActor;
+  ((fields::CombatMovementRequestFollowActor *)self)->hTarget_iBits = *ahTarget;
+  *(float *)(self + 5) = afDistance;
+  return self;
 }
 }   // namespace ns_CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest
 
@@ -834,29 +835,29 @@ extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 extern unsigned char CombatMovementRequestFollowActor_vftable[];
 
-uint64_t CombatMovementRequestFollowActor_ctor_CombatPath(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4, uint64_t arg5, uint64_t arg6)
+uint64_t CombatMovementRequestFollowActor_ctor_CombatPath(uint64_t self, uint64_t ahActor, uint64_t ahTarget, float afDistance, uint64_t apPath, uint64_t aePriority)
 {
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (static_cast<uint32_t>(arg6) << 0x1b);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CombatMovementRequestFollowActor_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg5;
-    if (arg5 == 0) {
-        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value7;
-        const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg3);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value9;
-        *reinterpret_cast<float*>(arg1 + 0x28) = arg4;
-        return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = (static_cast<uint32_t>(aePriority) << 0x1b);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatMovementRequestFollowActor_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = apPath;
+    if (apPath == 0) {
+        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(ahActor);
+        *reinterpret_cast<uint32_t*>(self + 0x20) = value7;
+        const uint32_t value9 = *reinterpret_cast<const uint32_t*>(ahTarget);
+        *reinterpret_cast<uint32_t*>(self + 0x24) = value9;
+        *reinterpret_cast<float*>(self + 0x28) = afDistance;
+        return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg5)->value);
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value8;
-    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(arg3);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value10;
-    *reinterpret_cast<float*>(arg1 + 0x28) = arg4;
-    return arg1;
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apPath)->value);
+    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(ahActor);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = value8;
+    const uint32_t value10 = *reinterpret_cast<const uint32_t*>(ahTarget);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value10;
+    *reinterpret_cast<float*>(self + 0x28) = afDistance;
+    return self;
 }
 }   // namespace ns_CombatMovementRequestFollowActor_ctor_CombatPath
 
@@ -1857,7 +1858,7 @@ uint64_t MemoryManager_Allocate(uint64_t, uint32_t, uint64_t, uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t * CombatBehaviorTree_CreateObject_CombatBehaviorMovementRequest(uint64_t arg1,uint32_t *arg2)
+uint64_t * CombatBehaviorTree_CreateObject_CombatBehaviorMovementRequest(uint64_t arData1,uint32_t *arData2)
 {
   uint64_t *value1;
 
@@ -1868,8 +1869,8 @@ uint64_t * CombatBehaviorTree_CreateObject_CombatBehaviorMovementRequest(uint64_
   if (value1 != (uint64_t *)0x0) {
     CombatBehaviorTreeNode_ctor((uint64_t)(value1));
     *value1 = (uint64_t)CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorAcquireResource;
-    BSFixedString_ctor_2((uint64_t)(value1 + 5), (uint64_t)(arg1));
-    *(uint32_t *)(value1 + 6) = *arg2;
+    BSFixedString_ctor_2((uint64_t)(value1 + 5), (uint64_t)(arData1));
+    *(uint32_t *)(value1 + 6) = *arData2;
     return value1;
   }
   return (uint64_t *)0x0;
@@ -4042,7 +4043,7 @@ bool CombatBehaviorContextMovementRequest_ClearRequest(uint8_t* self)
     uint32_t v0;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
+    int32_t interlockedExchangeAdd;
     t0 = *(uint64_t*)(self);
     if ((t0 != (uint64_t)0)) {
         if (((((uint32_t)((int32_t)((Vol_10_uint32_t*)((uint8_t*)(uint8_t*)t0))->f >> (int8_t)0x1d) & 7) - 2) <= 1)) {
@@ -4057,8 +4058,8 @@ bool CombatBehaviorContextMovementRequest_ClearRequest(uint8_t* self)
     t1 = *(uint64_t*)(self);
     if ((t1 != (uint64_t)0)) {
         *(uint64_t*)(self) = (uint64_t)0;
-        r2 = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t1 + 0x8), -1);
-        if ((((uint32_t)r2 - 1) == 0)) {
+        interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t1 + 0x8), -1);
+        if ((((uint32_t)interlockedExchangeAdd - 1) == 0)) {
             ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))(t1);
         }
     }
@@ -5232,18 +5233,18 @@ struct Context {
     void CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(void* arg2);
 };
 
-void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(void* arg2)
+void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(void* self)
 {
     void* arg1 = this;
     uint64_t local;
     ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextMovementRequest(arg1);
-    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
+    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(self);
     if (num == 0) return;
 
     uint64_t count = num;
     do {
         BSFixedString_ctor(&local);
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(arg2, &local);
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(self, &local);
 
         uint32_t n = list->count;
         uint32_t index = 0xffffffff;
@@ -5258,16 +5259,16 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementReque
         else
             item = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
-        uint32_t oldVal = ((ShapeOwner*)arg2)->value;
+        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(self);
+        uint32_t oldVal = ((ShapeOwner*)self)->value;
         if (item) {
             void** vt = *(void***)item;
             uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, arg2, off);
+            ((void(*)(void*, void*, uintptr_t))vt[7])(item, self, off);
         }
         uint32_t total = oldVal + newVal;
-        if (((ShapeOwner*)arg2)->value < total)
-            ((ShapeOwner*)arg2)->value = total;
+        if (((ShapeOwner*)self)->value < total)
+            ((ShapeOwner*)self)->value = total;
 
         BSFixedString_dtor(&local);
     } while (--count != 0);

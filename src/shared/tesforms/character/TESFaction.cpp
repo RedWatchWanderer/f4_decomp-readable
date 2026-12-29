@@ -396,30 +396,30 @@ void BSTScatterTableBase_dtor_TESNPC_uint(void*);
 void TESFaction_ClearData(Object* apThis)
 {
 	TESFaction_ClearRankDataList();
-	Type1_b8* v0 = apThis->pb8;
-	if (v0)
+	Type1_b8* pb82 = apThis->pb8;
+	if (pb82)
 	{
-	v0->V0(1);
+	pb82->V0(1);
 	}
-	unsigned __int64 v1 = apThis->uc0;
-	if (v1)
+	unsigned __int64 uc02 = apThis->uc0;
+	if (uc02)
 	{
-	TESCondition_dtor(v1);
+	TESCondition_dtor(uc02);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)uc02, false);
 	}
-	Type2_50* v2 = apThis->p50;
-	if (v2)
+	Type2_50* p502 = apThis->p50;
+	if (p502)
 	{
-	BSTScatterTableBase_dtor_TESNPC_uint(&v2->k8);
+	BSTScatterTableBase_dtor_TESNPC_uint(&p502->k8);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v2, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p502, false);
 	}
 }
 }   // namespace ns_TESFaction_ClearData
@@ -1045,8 +1045,8 @@ void TESFaction_SetPCAnEnemy(Object* apThis, unsigned char auiArg1, unsigned cha
 	apThis->V13(2);
 	if ((unsigned char)((unsigned char)auiArg1))
 	{
-	float r1 = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
-	apThis->ffc = r1 * 24.0f;
+	float daysPassedExact = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar);
+	apThis->ffc = daysPassedExact * 24.0f;
 	apThis->V13(0x80000000);
 	}
 	else
@@ -2804,19 +2804,19 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSOutfit_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-bool TESForm_InitItemTT_BGSOutfit_TESForm_DefaultFormIDResolver_BGSOutfit(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+bool TESForm_InitItemTT_BGSOutfit_TESForm_DefaultFormIDResolver_BGSOutfit(uint64_t apData, uint64_t auiID, uint64_t apOwner)
 {
     bool result;
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2) = value101;
+    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(apData);
+    *reinterpret_cast<uint32_t*>(auiID) = value101;
     if (!(value101 == 0)) {
-        if (!(arg3 == 0)) {
-            const uint64_t callResult351 = TESForm_GetFile(arg3, (static_cast<uint32_t>(arg2) | 0xffffffffu));
-            TESForm_AddCompileIndex(arg2, callResult351);
-            const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg2);
+        if (!(apOwner == 0)) {
+            const uint64_t callResult351 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(auiID) | 0xffffffffu));
+            TESForm_AddCompileIndex(auiID, callResult351);
+            const uint32_t value511 = *reinterpret_cast<const uint32_t*>(auiID);
             const uint64_t callResult531 = TESForm_GetFormByNumericID(value511);
             const uint64_t callResult851 = RTDynamicCast(callResult531, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSOutfit_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(arg1) = callResult851;
+            *reinterpret_cast<uint64_t*>(apData) = callResult851;
             result = callResult851 != 0;
         } else {
             result = static_cast<bool>(1);

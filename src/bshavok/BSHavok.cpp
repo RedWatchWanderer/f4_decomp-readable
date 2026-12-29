@@ -1033,14 +1033,14 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BSThread {
 uint64_t BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint32_t);
 uint64_t BSTScatterTableKernel_GetAt_BSThread(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint64_t BSTScatterTableBase_GetAtImpl_BSThread(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableBase_GetAtImpl_BSThread(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
     BSCRC32_GenerateCRC_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value1, 0);
     const uint32_t value3 = outputValue1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1018);
-    const uint64_t callResult2 = BSTScatterTableKernel_GetAt_BSThread(arg1, value4, value3, arg2, arg3);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x1018);
+    const uint64_t callResult2 = BSTScatterTableKernel_GetAt_BSThread(self, value4, value3, aKey, aValue);
     return callResult2;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSThread
@@ -1304,7 +1304,7 @@ namespace ns_BSTScatterTableBase_RemoveAtImpl_BSThread {
 void BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
 void BSTScatterTableKernel_ConditionalRemoveAt_BSThread(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void BSTScatterTableBase_RemoveAtImpl_BSThread(int64_t argument1,uint64_t *argument2,uint64_t argument3)
+void BSTScatterTableBase_RemoveAtImpl_BSThread(int64_t self,uint64_t *aKey,uint64_t aValue)
 
 {
 
@@ -1312,11 +1312,11 @@ void BSTScatterTableBase_RemoveAtImpl_BSThread(int64_t argument1,uint64_t *argum
 
   uint64_t uStackX_18;
 
-  BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*argument2),(uint64_t)(0));
+  BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*aKey),(uint64_t)(0));
 
-  uStackX_18 = argument3;
+  uStackX_18 = aValue;
 
-  BSTScatterTableKernel_ConditionalRemoveAt_BSThread((uint64_t)(argument1),(uint64_t)(*(uint64_t *)(argument1 + 0x1018)),(uint64_t)(auStackX_8[0]),(uint64_t)(argument2),(uint64_t)(&uStackX_18));
+  BSTScatterTableKernel_ConditionalRemoveAt_BSThread((uint64_t)(self),(uint64_t)(*(uint64_t *)(self + 0x1018)),(uint64_t)(auStackX_8[0]),(uint64_t)(aKey),(uint64_t)(&uStackX_18));
 
   return;
 

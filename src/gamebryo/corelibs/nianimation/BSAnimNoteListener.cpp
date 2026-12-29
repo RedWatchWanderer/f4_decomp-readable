@@ -7,6 +7,7 @@
 #include <float.h>
 #include <atomic>
 #include "shared/NiTMallocInterface.h"
+#include "fields/BSAnimNoteListener.h"
 
 // @f4 0x141c26e00
 namespace ns_BSAnimNoteListener_ctor {
@@ -78,22 +79,22 @@ void BSAnimNoteListener_dtor(__int64 obj)
     __int64 value4;
     __int64 ptr;
     __int64 value5;
-    value = *(unsigned short*)((char*)obj + 0x12);
+    value = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
     if (value != 0) {
         count = value;
         do {
-            value2 = *(unsigned short*)((char*)obj + 0x12);
+            value2 = *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
             if ((unsigned short)value2 == 0) {
                 value3 = 0;
                 goto done;
             }
             value4 = (unsigned int)(unsigned short)((unsigned short)value2 - 1);
-            ptr = *(__int64*)((char*)obj + 8);
-            *(unsigned short*)((char*)obj + 0x12) = (unsigned short)value4;
+            ptr = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
+            *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize = (unsigned short)value4;
             value3 = *(__int64*)((char*)ptr + value4 * 8);
             *(__int64*)((char*)ptr + value4 * 8) = 0;
             if (value3 != 0) {
-                *(unsigned short*)((char*)obj + 0x14) += (unsigned short)65535;
+                *(unsigned short *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usESize += (unsigned short)65535;
             }
             done:
             if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
@@ -103,7 +104,7 @@ void BSAnimNoteListener_dtor(__int64 obj)
             --count;
         } while (count != 0);
     }
-    value5 = *(__int64*)((char*)obj + 8);
+    value5 = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
     *(__int64*)obj = (__int64)NiTArray_vftable_BSAnimNoteListener;
     NiFree_NiMemoryDefines(value5);
 }
@@ -374,24 +375,24 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-void BSAnimNoteListener_Update(uint64_t arg1, uint64_t arg2)
+void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
 {
-    const uint16_t value231 = *reinterpret_cast<const uint16_t*>(arg1 + 0x12);
+    const uint16_t value231 = *reinterpret_cast<const uint16_t*>(self + 0x12);
     if (static_cast<uint16_t>(0) >= value231) {
         return;
     } else {
         uint32_t loopValue1 = 0;
         for (;;) {
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
-            const uint32_t value401 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+            const uint32_t value401 = *reinterpret_cast<const uint32_t*>(apNote + 0x10);
             const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361);
             if (!(value431 != value401)) {
                 const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value361 + 0x8);
                 const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value471);
-                reinterpret_cast<DispatchInterface_39*>(value471)->Invoke(arg2);
+                reinterpret_cast<DispatchInterface_39*>(value471)->Invoke(apNote);
             }
-            const uint16_t value601 = *reinterpret_cast<const uint16_t*>(arg1 + 0x12);
+            const uint16_t value601 = *reinterpret_cast<const uint16_t*>(self + 0x12);
             loopValue1 = (loopValue1 + 1);
             if (loopValue1 < static_cast<uint32_t>(value601)) {
                 continue;

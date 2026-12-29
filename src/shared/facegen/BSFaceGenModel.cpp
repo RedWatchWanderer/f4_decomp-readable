@@ -83,16 +83,16 @@ extern uint8_t NiRefObject_vftable[];
 extern uint8_t BSFaceGenModel_vftable[];
 extern uint32_t NiRefObject_ms_uiObjects;
 
-uint64_t * BSFaceGenModel_ctor(uint64_t *argument1)
+uint64_t * BSFaceGenModel_ctor(uint64_t *self)
 
 {
-  *argument1 = (uint64_t)NiRefObject_vftable;
-  *(uint32_t *)(argument1 + 1) = 0;
+  *self = (uint64_t)NiRefObject_vftable;
+  *(uint32_t *)(self + 1) = 0;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
-  *argument1 = (uint64_t)BSFaceGenModel_vftable;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  return argument1;
+  *self = (uint64_t)BSFaceGenModel_vftable;
+  self[2] = 0;
+  *(uint32_t *)(self + 3) = 0;
+  return self;
 }
 }   // namespace ns_BSFaceGenModel_ctor
 

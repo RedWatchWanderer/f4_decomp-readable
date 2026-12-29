@@ -37,13 +37,13 @@ struct Obj {
 };
 
 // Applies the argument to every element of the block.  src: reasoned name
-bool NiTextKeyExtraData_RegisterStreamables(Obj* self, void* arg2)
+bool NiTextKeyExtraData_RegisterStreamables(Obj* self, void* stream)
 {
-    if (!NiExtraData_RegisterStreamables(self, arg2))
+    if (!NiExtraData_RegisterStreamables(self, stream))
         return false;
 
     for (uint32_t i = 0; i < self->count; ++i)
-        NiTextKey_RegisterStreamables(&self->data[i], arg2);
+        NiTextKey_RegisterStreamables(&self->data[i], stream);
     return true;
 }
 }   // namespace ns_NiTextKeyExtraData_RegisterStreamables

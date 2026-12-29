@@ -10646,15 +10646,15 @@ struct BSSpinLockGuard {
 
 extern uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c(void* a1, Pair16* a2);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_92ca0823(LocalS* a1, bool a2, void* a3) {
-    BSSpinLock* lock = a1->m_o8 ? reinterpret_cast<BSSpinLock*>(reinterpret_cast<uint8_t*>(a1->m_o8) + 0x280) : NULL;
+uint32_t AIProcess_ForEachEquippedItem_lambda_92ca0823(LocalS* self, bool aeFormType, void* arFunctor) {
+    BSSpinLock* lock = self->m_o8 ? reinterpret_cast<BSSpinLock*>(reinterpret_cast<uint8_t*>(self->m_o8) + 0x280) : NULL;
     BSSpinLockGuard guard(lock);
-    void* inner = a1->m_o8 ? (reinterpret_cast<uint8_t*>(a1->m_o8) + 0x288) : NULL;
+    void* inner = self->m_o8 ? (reinterpret_cast<uint8_t*>(self->m_o8) + 0x288) : NULL;
     uint32_t res;
     if (inner) {
         Pair16 pair;
-        pair.m_o0 = &a2;
-        pair.m_o8 = a3;
+        pair.m_o0 = &aeFormType;
+        pair.m_o8 = arFunctor;
         res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c(inner, &pair);
     } else {
         res = 1;

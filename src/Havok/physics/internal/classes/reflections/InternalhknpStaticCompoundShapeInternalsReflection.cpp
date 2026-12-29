@@ -479,7 +479,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_InternalhknpStaticCompoundShapeInternals(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -504,7 +504,7 @@ void hknpClosestPointFuncs_externMeshVsShape_InternalhknpStaticCompoundShapeInte
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_InternalhknpStaticCompoundShapeInternals
@@ -1270,11 +1270,11 @@ namespace ns_finishLoadedObjecthknpStaticCompoundShapeInternals {
 extern uint8_t hknpStaticCompoundShapeInternals_vftable[];
 extern void hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(void);
 
-void finishLoadedObjecthknpStaticCompoundShapeInternals(uint64_t *argument1)
+void finishLoadedObjecthknpStaticCompoundShapeInternals(uint64_t *p)
 {
-  if (argument1 != (uint64_t *)0x0) {
+  if (p != (uint64_t *)0x0) {
     hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag();
-    *argument1 = reinterpret_cast<uint64_t>(hknpStaticCompoundShapeInternals_vftable);
+    *p = reinterpret_cast<uint64_t>(hknpStaticCompoundShapeInternals_vftable);
   }
   return;
 }

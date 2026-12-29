@@ -200,14 +200,14 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString();
 
 extern float real_ff7fffff;
 
-float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t arg1)
+float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t self)
 {
     const float callResult91 = NiControllerSequence_GetKeyTimeAt_BSFixedString();
     const float value141 = real_ff7fffff;
     if (!(callResult91 != value141)) {
         return value141;
     } else {
-        const float value361 = *reinterpret_cast<const float*>(arg1 + 0x44);
+        const float value361 = *reinterpret_cast<const float*>(self + 0x44);
         return (callResult91 / value361);
     }
 }

@@ -402,23 +402,23 @@ void LocalMapCamera::SetZRotation(float afRot)
 namespace ns_LocalMapCamera_SetExtents {
 extern float fMapLocalHeight_G_uValue_str;
 
-uint32_t LocalMapCamera_SetExtents(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t LocalMapCamera_SetExtents(uint64_t self, uint64_t arMaxExtent, uint64_t arMinExtent)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x40) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg3);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x44) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg3 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x48) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg3 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4c) = value11;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arMaxExtent);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arMaxExtent + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = value3;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arMaxExtent + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x40) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arMinExtent);
+    *reinterpret_cast<uint32_t*>(self + 0x44) = value7;
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arMinExtent + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x48) = value9;
+    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arMinExtent + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x4c) = value11;
     const float value13 = fMapLocalHeight_G_uValue_str;
-    const float value14 = *reinterpret_cast<const float*>(arg1 + 0x40);
-    *reinterpret_cast<float*>(arg1 + 0x40) = (value13 + value14);
+    const float value14 = *reinterpret_cast<const float*>(self + 0x40);
+    *reinterpret_cast<float*>(self + 0x40) = (value13 + value14);
     return value11;
 }
 }   // namespace ns_LocalMapCamera_SetExtents
@@ -443,9 +443,9 @@ struct Type1_50
 
 void LocalMapCamera_SetMinFrustum(Object* apThis, float afArg1, float afArg2)
 {
-	Type1_50* v0 = apThis->p50;
+	Type1_50* p502 = apThis->p50;
 	apThis->p50->f44 = afArg1 * 0.5f;
-	v0->f48 = afArg2 * 0.5f;
+	p502->f48 = afArg2 * 0.5f;
 }
 }   // namespace ns_LocalMapCamera_SetMinFrustum
 
@@ -1520,23 +1520,23 @@ namespace ns_AccumulateSceneFunctor_ctor {
 extern uint64_t tes_2;
 uint64_t TES_GetWorldSpace(uint64_t);
 
-uint64_t * AccumulateSceneFunctor_ctor(uint64_t *argument1,uint64_t argument2)
+uint64_t * AccumulateSceneFunctor_ctor(uint64_t *self,uint64_t arRenderer)
 
 {
-  int64_t value1;
+  int64_t worldSpace;
 
-  *argument1 = argument2;
-  *(uint8_t *)(argument1 + 1) = 1;
-  value1 = TES_GetWorldSpace((uint64_t)(tes_2));
-  if (value1 != 0) {
-    value1 = TES_GetWorldSpace((uint64_t)(tes_2));
-    if ((*(uint8_t *)(value1 + 0x88) & 0x40) != 0) {
-      *(uint8_t *)(argument1 + 1) = 0;
-      return argument1;
+  *self = arRenderer;
+  *(uint8_t *)(self + 1) = 1;
+  worldSpace = TES_GetWorldSpace((uint64_t)(tes_2));
+  if (worldSpace != 0) {
+    worldSpace = TES_GetWorldSpace((uint64_t)(tes_2));
+    if ((*(uint8_t *)(worldSpace + 0x88) & 0x40) != 0) {
+      *(uint8_t *)(self + 1) = 0;
+      return self;
     }
   }
-  *(uint8_t *)(argument1 + 1) = 1;
-  return argument1;
+  *(uint8_t *)(self + 1) = 1;
+  return self;
 }
 }   // namespace ns_AccumulateSceneFunctor_ctor
 
@@ -1680,22 +1680,22 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void ScopedCull_dtor(uint64_t arg1)
+void ScopedCull_dtor(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value131);
-    const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arg1);
+    const uint8_t value201 = *reinterpret_cast<const uint8_t*>(self);
     (*reinterpret_cast<const MemberCallback_17*>(value171 + 0x168))(value131, static_cast<uint32_t>(value201));
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value291 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
         if (!(atomicValue461 != 0)) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value291);
             reinterpret_cast<DispatchInterface_37*>(value291)->Invoke();
         }
     }
-    const uint64_t value581 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value581 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value581 == 0)) {
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
         if (!(atomicValue671 != 0)) {
@@ -2221,13 +2221,13 @@ __forceinline Obj* GetSettings()
 
 // Sets the mode on the current object, marking it dirty.
 // src: reasoned name
-void BSGraphics_Renderer_AlphaBlendStateSetWriteMode(void* self, int a2)
+void BSGraphics_Renderer_AlphaBlendStateSetWriteMode(void* self, int aeMode)
 {
     Obj* s = GetSettings();
-    if (s->m_iMode != a2)
+    if (s->m_iMode != aeMode)
     {
         s->m_uFlags |= 0x10;
-        s->m_iMode = a2;
+        s->m_iMode = aeMode;
     }
 }
 }   // namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode
@@ -3091,16 +3091,16 @@ extern "C" void TESCameraState_SaveGame(TESCameraState*, BGSSaveFormBuffer*)
 
 // @f4 0x1401e0e20
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColor {
-uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(uint64_t arg1, uint64_t arg2)
+uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(uint64_t self, uint64_t aBaseColor)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(aBaseColor);
     *reinterpret_cast<uint32_t*>(value1 + 0x48) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
     *reinterpret_cast<uint32_t*>(value4 + 0x4c) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
     *reinterpret_cast<uint32_t*>(value7 + 0x50) = value8;
     return value8;
 }
@@ -3683,11 +3683,11 @@ float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t
 {
     const float value1 = real_400ccccd;
     const float value2 = real_3f000000;
-    const float value3 = powf_2(value2, value1, arg3, arg4);
-    BackgroundColor = value3;
-    BackgroundColor_g = value3;
-    BackgroundColor_b = value3;
-    return value3;
+    const float powf = powf_2(value2, value1, arg3, arg4);
+    BackgroundColor = powf;
+    BackgroundColor_g = powf;
+    BackgroundColor_b = powf;
+    return powf;
 }
 }   // namespace ns_init_BackgroundColor
 

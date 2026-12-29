@@ -216,11 +216,11 @@ uint64_t BSScript_TypeInfo_GetRawType();
 
 extern unsigned char pInvalidObjValueC[];
 
-uint64_t BSScript_Variable_AsObjectReference(uint64_t arg1)
+uint64_t BSScript_Variable_AsObjectReference(uint64_t self)
 {
     const uint64_t callResult1 = BSScript_TypeInfo_GetRawType();
     if (static_cast<uint32_t>(callResult1) == 1) {
-        return arg1 + 0x8;
+        return self + 0x8;
     }
     return reinterpret_cast<uintptr_t>(pInvalidObjValueC);
 }
@@ -281,11 +281,11 @@ uint64_t BSScript_TypeInfo_GetRawType();
 
 extern unsigned char pInvalidStructValueC[];
 
-uint64_t BSScript_Variable_AsStructReference(uint64_t arg1)
+uint64_t BSScript_Variable_AsStructReference(uint64_t self)
 {
     const uint64_t callResult1 = BSScript_TypeInfo_GetRawType();
     if (static_cast<uint32_t>(callResult1) == 7) {
-        return arg1 + 0x8;
+        return self + 0x8;
     }
     return reinterpret_cast<uintptr_t>(pInvalidStructValueC);
 }
@@ -377,19 +377,19 @@ ResultInfo* BSScript_Variable_AsVar(SourceInfo* source, ResultInfo* result) {
 namespace ns_BSScript_Variable_AsArrayReference {
 extern unsigned char pInvalidArrayValueC[];
 
-uint64_t BSScript_Variable_AsArrayReference(uint64_t arg1)
+uint64_t BSScript_Variable_AsArrayReference(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self);
     if (!(static_cast<uint32_t>(static_cast<uint64_t>(value1) - 0xb) <= 6)) {
         if (!(value1 < 0x12)) {
             if (!((static_cast<uint8_t>(value1) & 1) != 0)) {
                 return reinterpret_cast<uintptr_t>(pInvalidArrayValueC);
             }
-            return arg1 + 0x8;
+            return self + 0x8;
         }
         return reinterpret_cast<uintptr_t>(pInvalidArrayValueC);
     }
-    return arg1 + 0x8;
+    return self + 0x8;
 }
 }   // namespace ns_BSScript_Variable_AsArrayReference
 
@@ -819,12 +819,12 @@ struct BSScriptVariable_lambda_4db643e3_operator_call_Struct
     void* unk00;
 };
 
-extern "C" void* BSScriptVariable_lambda_4db643e3_operator_call(BSScriptVariable_lambda_4db643e3_operator_call_Struct* self, void* param_rdx)
+extern "C" void* BSScriptVariable_lambda_4db643e3_operator_call(BSScriptVariable_lambda_4db643e3_operator_call_Struct* self, void* arsError)
 {
     char buffer[0x400];
     void* name = BSFixedString_QString(self->unk00);
     BSsprintf_char_uint64(buffer, 0x400, str_Variable_struct_type_s_is_unknown_data_w, name);
-    return BSFixedString_operator_shl(param_rdx, buffer);
+    return BSFixedString_operator_shl(arsError, buffer);
 }
 }   // namespace ns_BSScriptVariable_lambda_4db643e3_operator_call
 
@@ -1108,16 +1108,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_uint64_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *pp;
     LocalA a;
     a.f8 = 0;
     int status = 0;
     LocalS s;
-    s.f0 = p5;
+    s.f0 = arPreviousValue;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_uint64_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {

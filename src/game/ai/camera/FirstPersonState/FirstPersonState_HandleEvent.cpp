@@ -83,17 +83,17 @@ class PlayerControls
 {
 public:
     uint8_t unk00[0x8b];
-    bool Data_bVanityModeEnabled;
+    bool unk8b;
 };
 
 class PipboyManager
 {
 public:
     uint8_t unk00[0x1a8];
-    uint32_t eLoweringReason;
+    uint32_t unk1a8;
     uint8_t unk1ac[0x1a];
-    bool bPipboyOpening;
-    bool bPipboyClosing;
+    bool unk1c6;
+    bool unk1c7;
 };
 
 class UI
@@ -152,7 +152,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
     if (event->getName()->unk00 != UserEvents_QTogglePOV_TogglePOVStr.unk00)
         goto done;
 
-    if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->Data_bVanityModeEnabled)
+    if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->unk8b)
         goto done;
 
     if ((0.0f != event->fValue && 0.0f == event->fHeldDownSecs) || !povFlag)
@@ -164,7 +164,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
     if (ui->GetMenuOpen(InterfaceStrings::QScopeMenu()))
         goto checkFlag;
 
-    if (BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyClosing || BSTSingletonSDMBase_pinstanceS_PipboyManager->eLoweringReason != 0)
+    if (BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1c6 || BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1c7 || BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1a8 != 0)
         goto checkFlag;
 
     if (0.0f == event->fValue && fTogglePOVDelay_uValue_str <= event->fHeldDownSecs)

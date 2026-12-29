@@ -42,6 +42,7 @@
 #include "TESObjectREFR.h"
 #include "CHUNK_ID.h"
 #include "shared/TESCondition.h"
+#include "fields/TESTopic.h"
 
 // @f4 0x140618860
 namespace ns_TESTopic_lambda_3917b636_operator_call {
@@ -1197,11 +1198,11 @@ bool TESTopic_IsFormTypeDialogueChild(unsigned char value)
 namespace ns_TESTopic_GetMatchingInfo {
 uint64_t TESTopic_GetMatchingInfo_TESTopicInfo(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t TESTopic_GetMatchingInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t TESTopic_GetMatchingInfo(uint64_t self, uint64_t apSpeaker, uint64_t apTarget)
 {
     uint8_t outputValue1;
     outputValue1 = 0;
-    const uint64_t callResult1 = TESTopic_GetMatchingInfo_TESTopicInfo(arg1, reinterpret_cast<uintptr_t>(&outputValue1), arg2, arg3, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
+    const uint64_t callResult1 = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&outputValue1), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
     const uint8_t value3 = outputValue1;
     return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : callResult1;
 }
@@ -1623,31 +1624,31 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 uint64_t MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t TESTopic_InfoTree_ctor(uint64_t, uint64_t, uint64_t);
 
-void TESTopic_InitInfoTree(int64_t argument1)
+void TESTopic_InitInfoTree(int64_t self)
 
 {
-  uint32_t value1;
+  uint32_t uiNumTopicInfos2;
   int64_t value2;
-  uint64_t value3;
+  uint64_t uiNumTopicInfos3;
 
-  value2 = *(int64_t *)(argument1 + 0x58);
+  value2 = *(int64_t *)&((fields::TESTopic *)self)->pInfoTree;
   if (value2 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
   }
-  value1 = *(uint32_t *)(argument1 + 0x60);
+  uiNumTopicInfos2 = ((fields::TESTopic *)self)->uiNumTopicInfos;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  value2 = MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)((uint64_t)value1 * 4 + 4),(uint64_t)(0),(uint64_t)(0));
+  value2 = MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)((uint64_t)uiNumTopicInfos2 * 4 + 4),(uint64_t)(0),(uint64_t)(0));
   if (value2 != 0) {
-    value3 = TESTopic_InfoTree_ctor((uint64_t)(value2),(uint64_t)(*(uint64_t *)(argument1 + 0x50)),(uint64_t)(*(uint32_t *)(argument1 + 0x60)));
-    *(uint64_t *)(argument1 + 0x58) = value3;
+    uiNumTopicInfos3 = TESTopic_InfoTree_ctor((uint64_t)(value2),(uint64_t)(*(uint64_t *)&((fields::TESTopic *)self)->pTopicInfosA),(uint64_t)(((fields::TESTopic *)self)->uiNumTopicInfos));
+    *(uint64_t *)&((fields::TESTopic *)self)->pInfoTree = uiNumTopicInfos3;
     return;
   }
-  *(uint64_t *)(argument1 + 0x58) = 0;
+  *(uint64_t *)&((fields::TESTopic *)self)->pInfoTree = 0;
   return;
 }
 }   // namespace ns_TESTopic_InitInfoTree
@@ -3409,26 +3410,26 @@ uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-void DialogueItem_InsertResponse(uint64_t arg1, uint64_t arg2)
+void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, 0, 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, 0, 8);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
     if (value6 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(value6) = arg2;
+    *reinterpret_cast<uint64_t*>(value6) = apResponse;
     return;
 }
 }   // namespace ns_DialogueItem_InsertResponse

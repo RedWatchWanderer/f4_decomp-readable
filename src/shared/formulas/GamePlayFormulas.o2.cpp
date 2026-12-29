@@ -873,8 +873,8 @@ namespace ns_GamePlayFormulas_GetSneakPerSecondSkillUsage {
 extern int iSkillUsageSneakFullDetection_uValue_str;
 extern float fSkillUsageSneakPerSecond_uValue_str;
 
-float GamePlayFormulas_GetSneakPerSecondSkillUsage(int a1) {
-    if (a1 == 0 || a1 >= iSkillUsageSneakFullDetection_uValue_str || a1 == -1000)
+float GamePlayFormulas_GetSneakPerSecondSkillUsage(int aiDetectionLevel) {
+    if (aiDetectionLevel == 0 || aiDetectionLevel >= iSkillUsageSneakFullDetection_uValue_str || aiDetectionLevel == -1000)
         return 0.0f;
     return fSkillUsageSneakPerSecond_uValue_str;
 }

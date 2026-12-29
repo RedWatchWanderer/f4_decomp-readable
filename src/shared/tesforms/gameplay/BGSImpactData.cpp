@@ -13,6 +13,7 @@
 #include "Setting.h"
 #include "shared/IFormFactory.h"
 #include "shared/TESModel.h"
+#include "fields/BGSImpactData.h"
 
 // @f4 0x1404ab820
 namespace ns_BGSImpactData_lambda_b4f61d57_operator_call {
@@ -82,31 +83,31 @@ void TESForm_ctor();
 void TESModel_ctor(uint64_t);
 void DecalData_ctor(uint64_t);
 
-uint64_t * BGSImpactData_ctor(uint64_t *argument1)
+uint64_t * BGSImpactData_ctor(uint64_t *self)
 
 {
   TESForm_ctor();
-  TESModel_ctor((uint64_t)(argument1 + 4));
-  *argument1 = (uint64_t)BGSImpactData_vftable_TESForm;
-  argument1[4] = (uint64_t)BGSImpactData_vftable_TESModel;
-  DecalData_ctor((uint64_t)(argument1 + 0x13));
-  *(uint8_t *)((int64_t)argument1 + 0x1a) = 0x67;
-  argument1[10] = 0;
-  argument1[0xb] = 0;
-  argument1[0xc] = 0;
-  argument1[0xd] = 0;
-  argument1[0xe] = 0;
-  argument1[0xf] = 0;
-  argument1[0x10] = 0;
-  argument1[0x11] = 0;
-  argument1[0x12] = 0;
-  *(uint32_t *)((int64_t)argument1 + 0xbc) = 0;
-  *(uint32_t *)(argument1 + 10) = 0x3e800000;
-  *(uint32_t *)((int64_t)argument1 + 0x54) = 2;
-  *(uint32_t *)(argument1 + 0xb) = 0x41700000;
-  *(uint32_t *)((int64_t)argument1 + 0x5c) = 0x41800000;
-  *(uint32_t *)(argument1 + 0xc) = 1;
-  return argument1;
+  TESModel_ctor((uint64_t)(self + 4));
+  *self = (uint64_t)BGSImpactData_vftable_TESForm;
+  self[4] = (uint64_t)BGSImpactData_vftable_TESModel;
+  DecalData_ctor((uint64_t)(self + 0x13));
+  ((fields::BGSImpactData *)self)->cFormType = 0x67;
+  self[10] = 0;
+  self[0xb] = 0;
+  self[0xc] = 0;
+  self[0xd] = 0;
+  self[0xe] = 0;
+  self[0xf] = 0;
+  self[0x10] = 0;
+  self[0x11] = 0;
+  self[0x12] = 0;
+  *(uint32_t *)&((fields::BGSImpactData *)self)->MaxFootstepParticleDist = 0;
+  *(uint32_t *)(self + 10) = 0x3e800000;
+  *(uint32_t *)&((fields::BGSImpactData *)self)->Data_eOrient = 2;
+  *(uint32_t *)(self + 0xb) = 0x41700000;
+  *(uint32_t *)&((fields::BGSImpactData *)self)->Data_fPlacementRadius = 0x41800000;
+  *(uint32_t *)(self + 0xc) = 1;
+  return self;
 }
 }   // namespace ns_BGSImpactData_ctor
 

@@ -488,8 +488,8 @@ void LipSynchAnimDB_DBTraits_Create(unsigned __int64 auiArg0, void*, void*, Arg3
 {
 	Localm28 kLocalm28;
 	BSIStream_ctor_BSTSmartPointer(&kLocalm28, auiArg0, 1);
-	unsigned __int64 r1 = LipSynchAnim_LoadFromStream(&kLocalm28);
-	apArg3->u0 = r1;
+	unsigned __int64 loadFromStream = LipSynchAnim_LoadFromStream(&kLocalm28);
+	apArg3->u0 = loadFromStream;
 	BSIStream_dtor(&kLocalm28);
 }
 }   // namespace ns_LipSynchAnimDB_DBTraits_Create
@@ -4721,7 +4721,7 @@ struct Owner
 	int BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(void* a2, void* key, NodeSlot* slot, bool create, int a6, void* a7);
 };
 
-int Owner::BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(void* a2, void* key, NodeSlot* slot, bool create, int a6, void* a7)
+int Owner::BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(void* self, void* key, NodeSlot* slot, bool create, int abCreateIfNotExist, void* aPriority)
 {
 	Node* node;
 	if (create)
@@ -4748,7 +4748,7 @@ int Owner::BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(vo
 		return 1;
 	if (slot->node == node)
 		slot->BSResource_RHandleType_operator_assign_LipSynchAnim(0);
-	return BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB(a2, node, slot, a6, a7);
+	return BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB(self, node, slot, abCreateIfNotExist, aPriority);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim
 

@@ -3412,26 +3412,26 @@ public:
 };
 uint64_t memcpy_2(uint64_t, uint64_t, uint64_t, uint32_t);
 
-void Scaleform_Render_MeshVertexOutput_SetIndices(uint64_t arg1, uint32_t arg2, uint32_t arg3, uint64_t arg4, uint32_t arg5)
+void Scaleform_Render_MeshVertexOutput_SetIndices(uint64_t self, uint32_t fillIndex, uint32_t indexOffset, uint64_t indices, uint32_t indexCount)
 {
-    if (!(arg2 != 0)) {
-        const uint32_t value91 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    if (!(fillIndex != 0)) {
+        const uint32_t value91 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         if (!(static_cast<int32_t>(value91) > static_cast<int32_t>(1))) {
-            const uint8_t value241 = *reinterpret_cast<const uint8_t*>(arg1 + 0x38);
+            const uint8_t value241 = *reinterpret_cast<const uint8_t*>(self + 0x38);
             if (!((value241 & 1) != 0)) {
-                const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-                const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+                const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x18);
                 const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value301 + 0x68);
                 const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value341 + 0x38);
-                memcpy_2((value431 + value501) + (static_cast<uint64_t>(arg3) * 2), arg4, (static_cast<uint64_t>(arg5) + static_cast<uint64_t>(arg5)), arg3);
+                memcpy_2((value431 + value501) + (static_cast<uint64_t>(indexOffset) * 2), indices, (static_cast<uint64_t>(indexCount) + static_cast<uint64_t>(indexCount)), indexOffset);
             } else {
-                const uint64_t value711 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-                const uint64_t value791 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+                const uint64_t value711 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                const uint64_t value791 = *reinterpret_cast<const uint64_t*>(self + 0x20);
                 const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value751);
-                const uint64_t value861 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
-                const uint64_t value951 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-                reinterpret_cast<DispatchInterface_75*>(value751)->Invoke(value861, value791, arg3, arg4, arg5, value951, value711);
+                const uint64_t value861 = *reinterpret_cast<const uint64_t*>(self + 0x50);
+                const uint64_t value951 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+                reinterpret_cast<DispatchInterface_75*>(value751)->Invoke(value861, value791, indexOffset, indices, indexCount, value951, value711);
             }
         }
     }
@@ -3442,9 +3442,9 @@ void Scaleform_Render_MeshVertexOutput_SetIndices(uint64_t arg1, uint32_t arg2, 
 namespace ns_Scaleform_Render_MeshCache_SetLargeMeshIndices {
 uint64_t memcpy_2(uint64_t, uint64_t, uint64_t);
 
-uint8_t Scaleform_Render_MeshCache_SetLargeMeshIndices(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7, uint64_t arg8)
+uint8_t Scaleform_Render_MeshCache_SetLargeMeshIndices(uint64_t self, uint64_t pcacheItem, uint64_t pSourceFormat, uint64_t indexOffset, uint64_t pindices, uint64_t indexCount, uint64_t pDestFormat, uint64_t pdestIndex)
 {
-    memcpy_2(arg8 + (arg4 * 2), arg5, (static_cast<uint64_t>(static_cast<uint32_t>(arg6)) + static_cast<uint64_t>(static_cast<uint32_t>(arg6))));
+    memcpy_2(pdestIndex + (indexOffset * 2), pindices, (static_cast<uint64_t>(static_cast<uint32_t>(indexCount)) + static_cast<uint64_t>(static_cast<uint32_t>(indexCount))));
     return 1;
 }
 }   // namespace ns_Scaleform_Render_MeshCache_SetLargeMeshIndices
@@ -3453,10 +3453,10 @@ uint8_t Scaleform_Render_MeshCache_SetLargeMeshIndices(uint64_t arg1, uint64_t a
 namespace ns_Scaleform_Render_MeshCache_SetLargeMeshVertices {
 uint64_t Scaleform_Render_ConvertVertices_Buffered_Render_Vertex(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t, uint64_t);
 
-uint8_t Scaleform_Render_MeshCache_SetLargeMeshVertices(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7, uint64_t arg8)
+uint8_t Scaleform_Render_MeshCache_SetLargeMeshVertices(uint64_t self, uint64_t pcacheItem, uint64_t pSourceFormat, uint64_t vertexOffset, uint64_t pvertices, uint64_t vertexCount, uint64_t pDestFormat, uint64_t pdestStart)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg7);
-    Scaleform_Render_ConvertVertices_Buffered_Render_Vertex(arg3, arg5, arg7, ((arg4 * static_cast<uint64_t>(value1)) + arg8), static_cast<uint32_t>(arg6), 0);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(pDestFormat);
+    Scaleform_Render_ConvertVertices_Buffered_Render_Vertex(pSourceFormat, pvertices, pDestFormat, ((vertexOffset * static_cast<uint64_t>(value1)) + pdestStart), static_cast<uint32_t>(vertexCount), 0);
     return 1;
 }
 }   // namespace ns_Scaleform_Render_MeshCache_SetLargeMeshVertices
@@ -3510,40 +3510,40 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void Scaleform_Render_MeshCache_SetRQCacheInterface(uint64_t arg1, uint64_t arg2)
+void Scaleform_Render_MeshCache_SetRQCacheInterface(uint64_t self, uint64_t rqCaches)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    if (value1 == arg2) {
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (value1 == rqCaches) {
         return;
     }
     if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
-        if (arg2 == 0) {
+        *reinterpret_cast<uint64_t*>(self + 0x18) = rqCaches;
+        if (rqCaches == 0) {
             return;
         }
-        *reinterpret_cast<uint64_t*>(arg2) = arg1;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(arg1)->Invoke();
+        *reinterpret_cast<uint64_t*>(rqCaches) = self;
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->Invoke();
         if (static_cast<uint8_t>(callResult1) == 0) {
             return;
         }
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         *reinterpret_cast<uint32_t*>(value6 + 0x10) = (*reinterpret_cast<const uint32_t*>(value6 + 0x10) | 1);
         return;
     }
     *reinterpret_cast<uint32_t*>(value1 + 0x10) = (*reinterpret_cast<const uint32_t*>(value1 + 0x10) & 0xfffffffeu);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(value3) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
-    if (arg2 == 0) {
+    *reinterpret_cast<uint64_t*>(self + 0x18) = rqCaches;
+    if (rqCaches == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg2) = arg1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(arg1)->Invoke();
+    *reinterpret_cast<uint64_t*>(rqCaches) = self;
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_35*>(self)->Invoke();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint32_t*>(value9 + 0x10) = (*reinterpret_cast<const uint32_t*>(value9 + 0x10) | 1);
     return;
 }
@@ -3620,28 +3620,28 @@ public:
 };
 uint64_t memcpy_2(uint64_t, uint64_t, uint32_t, uint32_t);
 
-void Scaleform_Render_MeshVertexOutput_SetVertices(uint64_t arg1, uint32_t arg2, uint32_t arg3, uint64_t arg4, uint32_t arg5)
+void Scaleform_Render_MeshVertexOutput_SetVertices(uint64_t self, uint32_t fillIndex, uint32_t vertexOffset, uint64_t vertices, uint32_t vertexCount)
 {
-    if (!(arg2 != 0)) {
-        const uint32_t value131 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    if (!(fillIndex != 0)) {
+        const uint32_t value131 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         if (!(static_cast<int32_t>(value131) > static_cast<int32_t>(1))) {
-            const uint8_t value281 = *reinterpret_cast<const uint8_t*>(arg1 + 0x38);
+            const uint8_t value281 = *reinterpret_cast<const uint8_t*>(self + 0x38);
             if (!((value281 & 1) != 0)) {
-                const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+                const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x20);
                 const uint32_t value381 = *reinterpret_cast<const uint32_t*>(value341);
-                const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+                const uint64_t value401 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value401 + 0x68);
-                const uint64_t value661 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+                const uint64_t value661 = *reinterpret_cast<const uint64_t*>(self + 0x18);
                 const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value661 + 0x30);
-                memcpy_2(((static_cast<uint64_t>((value381 * arg3)) + value621) + value701), arg4, (value381 * arg5), arg3);
+                memcpy_2(((static_cast<uint64_t>((value381 * vertexOffset)) + value621) + value701), vertices, (value381 * vertexCount), vertexOffset);
             } else {
-                const uint64_t value841 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-                const uint64_t value881 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-                const uint64_t value921 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+                const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x40);
+                const uint64_t value881 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                const uint64_t value921 = *reinterpret_cast<const uint64_t*>(self + 0x20);
                 const uint64_t value961 = *reinterpret_cast<const uint64_t*>(value881);
-                const uint64_t value991 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
-                const uint64_t value1081 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-                reinterpret_cast<DispatchInterface_82*>(value881)->Invoke(value991, value921, arg3, arg4, arg5, value1081, value841);
+                const uint64_t value991 = *reinterpret_cast<const uint64_t*>(self + 0x50);
+                const uint64_t value1081 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+                reinterpret_cast<DispatchInterface_82*>(value881)->Invoke(value991, value921, vertexOffset, vertices, vertexCount, value1081, value841);
             }
         }
     }
@@ -3658,18 +3658,18 @@ void Scaleform_Render_MeshCache_UnlockBuffers()
 
 // @f4 0x14243e0b0
 namespace ns_Scaleform_Render_MeshStagingBuffer_UnpinMesh {
-void Scaleform_Render_MeshStagingBuffer_UnpinMesh(uint64_t arg1, uint64_t arg2)
+void Scaleform_Render_MeshStagingBuffer_UnpinMesh(uint64_t self, uint64_t pmesh)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x40);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(pmesh + 0x40);
     if (value1 == 0) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg2 + 0x40) = (value1 - 1);
+    *reinterpret_cast<uint32_t*>(pmesh + 0x40) = (value1 - 1);
     if ((value1 - 1) != 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x10) - value3);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(pmesh + 0x28);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) - value3);
     return;
 }
 }   // namespace ns_Scaleform_Render_MeshStagingBuffer_UnpinMesh
@@ -3679,17 +3679,17 @@ namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_MeshCacheItem {
 typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_MeshCacheItem(uint64_t argument1,uint64_t argument2,int64_t argument3,uint64_t argument4, int64_t argument5)
+int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_MeshCacheItem(uint64_t self,uint64_t index,int64_t source,uint64_t size, int64_t allocSize)
 {
   int64_t value1;
 
-  value1 = ((Callback4R)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x70)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1), (uint64_t)(argument5 * 8), (uint64_t)(0));
+  value1 = ((Callback4R)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x70)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self), (uint64_t)(allocSize * 8), (uint64_t)(0));
   if (value1 != 0) {
-    if (argument2 != 0) {
-      memcpy((void *)(value1), (const void *)(argument3), (size_t)(argument2 * 8));
+    if (index != 0) {
+      memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));
     }
-    if (argument2 < argument4) {
-      memcpy((void *)(value1 + (argument2 + 1) * 8), (const void *)(argument3 + argument2 * 8), (size_t)((argument4 - argument2) * 8));
+    if (index < size) {
+      memcpy((void *)(value1 + (index + 1) * 8), (const void *)(source + index * 8), (size_t)((size - index) * 8));
     }
   }
   return value1;

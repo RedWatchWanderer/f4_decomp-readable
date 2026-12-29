@@ -501,9 +501,9 @@ extern __m128 g_vectorfConstants_4_m128_f32_0;
 hkSimdFloat32 *offDiagNormSqr(hkSimdFloat32 *result, const hkMatrix3f *M) // src: PDB 1.10.155
 {
     __m128 v4 = _mm_shuffle_ps(M->m_col1.m_quad, M->m_col1.m_quad, 0);
-    __m128 v2 = M->m_col2.m_quad;
-    __m128 v5 = _mm_shuffle_ps(v2, v2, 0);
-    __m128 v6 = _mm_shuffle_ps(v2, v2, 0x55);
+    __m128 quad = M->m_col2.m_quad;
+    __m128 v5 = _mm_shuffle_ps(quad, quad, 0);
+    __m128 v6 = _mm_shuffle_ps(quad, quad, 0x55);
     v4 = _mm_mul_ps(v4, v4);
     v5 = _mm_mul_ps(v5, v5);
     v6 = _mm_mul_ps(v6, v6);

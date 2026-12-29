@@ -1312,17 +1312,17 @@ struct LocalRef {
 };
 
 void GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl(Container* container, FuncObject* func,
-                   void* arg3, void* arg4, uint8_t arg5)
+                   void* aViewer, void* aTarget, uint8_t aeType)
 {
-    if (arg5 >= 2)
+    if (aeType >= 2)
         return;
 
     bool handled = false;
     CallArgs args;
     args.func = func;
-    args.arg3 = &arg3;
-    args.arg4 = &arg4;
-    args.arg5 = &arg5;
+    args.arg3 = &aViewer;
+    args.arg4 = &aTarget;
+    args.arg5 = &aeType;
     args.handled = &handled;
 
     ArrayHolder* holder = &container->holder;
@@ -1334,7 +1334,7 @@ void GameScript_LOSEventHandler_RegisterForDetectLOSEventsImpl(Container* contai
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
-    FuncObject* created = memory ? GameScript_Internal_LOSDetectionEventData_ctor(memory, func, arg3, arg4, arg5) : 0;
+    FuncObject* created = memory ? GameScript_Internal_LOSDetectionEventData_ctor(memory, func, aViewer, aTarget, aeType) : 0;
     LocalRef localRef(created);
 
     AllocatorFunctor functor;

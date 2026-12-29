@@ -32,8 +32,8 @@ void NiBSplineFloatInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiBSplineInterpolator_CopyMembers();
 	apArg1->u30 = apThis->u30;
-	unsigned int v0 = apThis->u34;
-	apArg1->u34 = v0;
+	unsigned int u342 = apThis->u34;
+	apArg1->u34 = u342;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_CopyMembers
 

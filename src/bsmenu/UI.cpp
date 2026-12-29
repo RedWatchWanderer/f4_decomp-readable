@@ -2157,17 +2157,17 @@ namespace
 namespace ns_UI_lambda_714bde53_operator_call {
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 
-uint64_t UI_lambda_714bde53_operator_call(uint64_t *argument1,int64_t *argument2)
+uint64_t UI_lambda_714bde53_operator_call(uint64_t *self,int64_t *arMenu)
 
 {
 
-  if (argument2[10] == *(int64_t *)*argument1) {
+  if (arMenu[10] == *(int64_t *)*self) {
 
-    *(uint8_t *)argument1[1] = 1;
+    *(uint8_t *)self[1] = 1;
 
   }
 
-  (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x48)))((uint64_t)(argument2), (uint64_t)(*argument1), (uint64_t)(*(uint8_t *)argument1[1]));
+  (*reinterpret_cast<const StoredCallback1*>((*arMenu + 0x48)))((uint64_t)(arMenu), (uint64_t)(*self), (uint64_t)(*(uint8_t *)self[1]));
 
   return 1;
 
@@ -2185,7 +2185,7 @@ struct TargetObject {
     VFn callback;
 };
 
-int32_t UI_lambda_9d0c2f59_operator_call(void* param_rcx, void* param_rdx, TargetObject* self) {
+int32_t UI_lambda_9d0c2f59_operator_call(void* param_rcx, void* parameter0, TargetObject* self) {
     if (self->callback != nullptr) {
         self->callback();
     }
@@ -2205,7 +2205,7 @@ struct TargetObject {
     VFn func;
 };
 
-int32_t UI_lambda_9d0c2f59_helper_func_cdecl(void* param_rcx, TargetObject* self) {
+int32_t UI_lambda_9d0c2f59_helper_func_cdecl(void* parameter0, TargetObject* self) {
     if (self->func != nullptr) {
         self->func();
     }
@@ -2317,18 +2317,18 @@ public:
 };
 uint64_t IMenu_IsMenuDisplayEnabled(uint64_t);
 
-bool UI_lambda_b5de1dde_operator_call(uint64_t arg1, uint64_t arg2)
+bool UI_lambda_b5de1dde_operator_call(uint64_t self, uint64_t arMenu)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t callResult311 = reinterpret_cast<DispatchInterface_1f*>(arg2)->Invoke(4, value131);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t callResult311 = reinterpret_cast<DispatchInterface_1f*>(arMenu)->Invoke(4, value131);
     if (!(static_cast<uint8_t>(callResult311) == 0)) {
-        const uint64_t callResult411 = IMenu_IsMenuDisplayEnabled(arg2);
+        const uint64_t callResult411 = IMenu_IsMenuDisplayEnabled(arMenu);
         if (!(static_cast<uint8_t>(callResult411) == 0)) {
-            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg1);
+            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self);
             *reinterpret_cast<uint8_t*>(value501) = 1;
         }
     }
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value661 = *reinterpret_cast<const uint8_t*>(value561);
     return value661 == static_cast<uint8_t>(0);
 }
@@ -5046,14 +5046,14 @@ namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
-uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_dtor(uint64_t arg1)
+uint64_t BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value1 == 0) {
-        return BSFixedString_dtor(arg1);
+        return BSFixedString_dtor(self);
     }
     Scaleform_RefCountImpl_Release(value1);
-    return BSFixedString_dtor(arg1);
+    return BSFixedString_dtor(self);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_dtor
 
@@ -5179,7 +5179,7 @@ uint64_t CloseAllMenusFunctor_operator_call(uint64_t *argument1,int64_t *argumen
 {
   char value1;
   int64_t *value2;
-  uint64_t value3;
+  uint64_t closingAllMenus;
 
   value2 = (int64_t *)InterfaceStrings_QHUDMenu();
   if ((((*argument2 != *value2) && (value2 = (int64_t *)InterfaceStrings_QPowerArmorHUDMenu(), *argument2 != *value2)) &&
@@ -5190,8 +5190,8 @@ uint64_t CloseAllMenusFunctor_operator_call(uint64_t *argument1,int64_t *argumen
     if ((value1 == '\0') && (value1 = (char)(UIMessageQueue_HasMessage((uint64_t)(BSTSingletonSDMBase_pinstanceS_UIMessageQueue), (uint64_t)(argument2), (uint64_t)(1))), value1 == '\0')) {
       return 1;
     }
-    value3 = InterfaceStrings_QClosingAllMenus();
-    BSUIMessageData_SendUIStringMessage((uint64_t)(argument2), (uint64_t)(3), (uint64_t)(value3));
+    closingAllMenus = InterfaceStrings_QClosingAllMenus();
+    BSUIMessageData_SendUIStringMessage((uint64_t)(argument2), (uint64_t)(3), (uint64_t)(closingAllMenus));
   }
   return 1;
 }
@@ -5360,9 +5360,9 @@ void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
 unsigned int BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -5407,9 +5407,9 @@ void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
 unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{

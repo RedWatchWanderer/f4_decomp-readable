@@ -12,15 +12,15 @@ uint64_t hkStringBuf_printf(uint64_t, uint64_t, uint64_t, uint32_t, uint64_t, ui
 extern unsigned char lambda_1472f570_operator_call_helper[];
 extern unsigned char str_s_i_s_i[];
 
-void hkVertexFormat_Element_getText(uint64_t arg1, uint64_t arg2)
+void hkVertexFormat_Element_getText(uint64_t self, uint64_t buf)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1);
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x2);
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x3);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self);
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x2);
+    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x3);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(value3)) * 8) + 0x2e08f60);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(lambda_1472f570_operator_call_helper) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 8) + 0x2e08f00);
-    hkStringBuf_printf(arg2, reinterpret_cast<uintptr_t>(str_s_i_s_i), value5, static_cast<uint32_t>(value4), value6, static_cast<uint32_t>(value1));
+    hkStringBuf_printf(buf, reinterpret_cast<uintptr_t>(str_s_i_s_i), value5, static_cast<uint32_t>(value4), value6, static_cast<uint32_t>(value1));
 }
 }   // namespace ns_hkVertexFormat_Element_getText
 

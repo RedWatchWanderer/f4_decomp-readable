@@ -104,18 +104,18 @@ namespace ns_NiPSysMeshEmitter_CopyMembers {
 uint64_t NiPSysEmitter_CopyMembers();
 uint64_t NiTArray_SetSize_BSTriShape(uint64_t, uint32_t);
 
-uint32_t NiPSysMeshEmitter_CopyMembers(uint64_t arg1, uint64_t arg2)
+uint32_t NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiPSysEmitter_CopyMembers();
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(arg1 + 0xc2);
-    NiTArray_SetSize_BSTriShape(arg2 + 0xb0, static_cast<uint32_t>(value2));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0xe0);
-    *reinterpret_cast<uint32_t*>(arg2 + 0xe0) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0xe4);
-    *reinterpret_cast<uint32_t*>(arg2 + 0xe4) = value6;
-    const __m128 value8 = _mm_load_ps(reinterpret_cast<const float*>(arg1 + 0xf0));
-    _mm_store_ps(reinterpret_cast<float*>(arg2 + 0xf0), value8);
-    *reinterpret_cast<uint8_t*>(arg2 + 0xa0) = 1;
+    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0xc2);
+    NiTArray_SetSize_BSTriShape(pkDest + 0xb0, static_cast<uint32_t>(value2));
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0xe0);
+    *reinterpret_cast<uint32_t*>(pkDest + 0xe0) = value4;
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0xe4);
+    *reinterpret_cast<uint32_t*>(pkDest + 0xe4) = value6;
+    const __m128 value8 = _mm_load_ps(reinterpret_cast<const float*>(self + 0xf0));
+    _mm_store_ps(reinterpret_cast<float*>(pkDest + 0xf0), value8);
+    *reinterpret_cast<uint8_t*>(pkDest + 0xa0) = 1;
     return value6;
 }
 }   // namespace ns_NiPSysMeshEmitter_CopyMembers
@@ -1821,17 +1821,17 @@ void ArraySlotArray::ConstructRange(uint32_t index, uint32_t count) { ArraySlot2
 namespace ns_ConvertHALFToNiPoint3 {
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
-float ConvertHALFToNiPoint3(uint64_t arg1, uint64_t arg2)
+float ConvertHALFToNiPoint3(uint64_t aPoint, uint64_t apHalfs)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg2);
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(apHalfs);
     const float callResult1 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value1));
-    *reinterpret_cast<float*>(arg1) = callResult1;
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arg2 + 0x2);
+    *reinterpret_cast<float*>(aPoint) = callResult1;
+    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(apHalfs + 0x2);
     const float callResult2 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value4));
-    *reinterpret_cast<float*>(arg1 + 0x4) = callResult2;
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(arg2 + 0x4);
+    *reinterpret_cast<float*>(aPoint + 0x4) = callResult2;
+    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(apHalfs + 0x4);
     const float callResult3 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value7));
-    *reinterpret_cast<float*>(arg1 + 0x8) = callResult3;
+    *reinterpret_cast<float*>(aPoint + 0x8) = callResult3;
     return callResult3;
 }
 }   // namespace ns_ConvertHALFToNiPoint3

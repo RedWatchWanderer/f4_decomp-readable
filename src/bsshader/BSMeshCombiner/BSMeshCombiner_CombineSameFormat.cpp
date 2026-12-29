@@ -326,7 +326,7 @@ public:
     uint64_t unkA8;
     uint64_t unkB0;
     float fLookupScale;  // B8
-    uint32_t LoadTextureSetLock_uiLock;
+    uint32_t unkBC;
     uint32_t unkC0;
 };
 
@@ -340,7 +340,7 @@ public:
     void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique);
 
     float fAlpha;                 // 28
-    uint32_t iLastRenderPassState;
+    uint32_t unk2C;
     unsigned __int64 ulFlags;     // 30
     uint64_t unk38;
     uint64_t unk40;
@@ -391,12 +391,12 @@ public:
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t unk100;
     NiTFlags<unsigned __int64, NiAVObject> m_uFlags;  // 108
-    uint64_t uiUserData;
-    uint32_t fFadeAmount;
+    uint64_t unk110;
+    uint32_t unk118;
     uint16_t unk11C;
-    uint8_t ucCurrentMeshLODLevel;
+    uint8_t unk11E;
 };
 
 class BSGeometry : public NiAVObject
@@ -440,7 +440,7 @@ public:
 
     NiBound kModelBound;                    // 120
     NiPointer<NiProperty> spProperties[2];  // 130
-    uint64_t spSkinInstance_m_pObject;
+    uint64_t unk140;
     void* pRendererData;                    // 148
     unsigned __int64 uiVertexDesc;          // 150
     unsigned char ucType;                   // 158

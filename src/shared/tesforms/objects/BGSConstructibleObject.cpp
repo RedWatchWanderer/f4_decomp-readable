@@ -1852,23 +1852,23 @@ uint32_t ComponentCheckClosure::BGSConstructibleObject_lambda_b5ffa131_operator_
 namespace ns_BGSConstructibleObject_lambda_aa5ef523_operator_call {
 uint32_t BGSTypedFormValuePair_GetFormValue(uint8_t *, uint8_t *);
 
-int BGSConstructibleObject_lambda_aa5ef523_operator_call(uint64_t *a1,int64_t *a2)
+int BGSConstructibleObject_lambda_aa5ef523_operator_call(uint64_t *self,int64_t *arPair)
 {
     int64_t v1;
     int *v2;
 
-    v1 = *a2;
+    v1 = *arPair;
     if ((v1 != 0) && (*(char *)(v1 + 0x1a) == '#')) {
-        v2 = (int *)*a1;
-        *v2 = *v2 + (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(v1 + 0x158),*(uint8_t **)a1[1])) * (int)a2[1];
-        if (*(uint32_t *)*a1 >= *(uint32_t *)a1[2]) {
-            *(uint8_t *)a1[3] = 1;
-            if (*(uint32_t **)a1[4] != (uint32_t *)0x0) {
-                **(uint32_t **)a1[4] = 0;
+        v2 = (int *)*self;
+        *v2 = *v2 + (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(v1 + 0x158),*(uint8_t **)self[1])) * (int)arPair[1];
+        if (*(uint32_t *)*self >= *(uint32_t *)self[2]) {
+            *(uint8_t *)self[3] = 1;
+            if (*(uint32_t **)self[4] != (uint32_t *)0x0) {
+                **(uint32_t **)self[4] = 0;
             }
         }
     }
-    return *(char *)a1[3] == '\0';
+    return *(char *)self[3] == '\0';
 }
 }   // namespace ns_BGSConstructibleObject_lambda_aa5ef523_operator_call
 

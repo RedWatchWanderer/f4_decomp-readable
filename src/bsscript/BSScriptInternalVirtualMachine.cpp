@@ -52,26 +52,26 @@ uint64_t BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap(uint64_
 
 extern unsigned char BSTScatterTableKernel_deadbeef_ScriptNode[];
 
-uint64_t BSScript_Internal_BuildReloadListFunctor_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSScript_Internal_BuildReloadListFunctor_ctor(uint64_t self, uint64_t akVM, uint64_t akScriptSet, uint64_t arkOutScriptList)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg4;
-    BSTObjectArenaScrapAllocBase_ctor((arg1 + 0x18));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 6;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
-    const uint64_t callResult2 = BSTObjectArenaScrapAlloc_Allocate(arg1 + 0x18, 0x80);
+    *reinterpret_cast<uint64_t*>(self) = akVM;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = akScriptSet;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = arkOutScriptList;
+    BSTObjectArenaScrapAllocBase_ctor((self + 0x18));
+    *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = 6;
+    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
+    const uint64_t callResult2 = BSTObjectArenaScrapAlloc_Allocate(self + 0x18, 0x80);
     *reinterpret_cast<uint32_t*>(callResult2 + 0x68) = 0;
     *reinterpret_cast<uint64_t*>(callResult2 + 0x30) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = callResult2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x44) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4c) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(BSTScatterTableKernel_deadbeef_ScriptNode);
-    BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap(arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x28) = callResult2;
+    *reinterpret_cast<uint64_t*>(self + 0x44) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x4c) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x60) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(BSTScatterTableKernel_deadbeef_ScriptNode);
+    BSScript_Internal_BuildReloadListFunctor_BuildChildReferenceMap(self);
+    return self;
 }
 }   // namespace ns_BSScript_Internal_BuildReloadListFunctor_ctor
 
@@ -258,7 +258,7 @@ struct QueryObject
 
 QueryObject* BSScript_Internal_RawFuncCallQuery_ctor(QueryObject* object, uint32_t value,
                                      RefCounted** source, uint64_t name,
-                                     uint64_t arg5, uint64_t arg6)
+                                     uint64_t akSelf, uint64_t akArgs)
 {
     uint32_t* zeroSlot = &object->unk08;
     void** vtableSlot = &object->vtable;
@@ -277,8 +277,8 @@ QueryObject* BSScript_Internal_RawFuncCallQuery_ctor(QueryObject* object, uint32
     *sub = 0;
     *(uint32_t*)sub = 0;
     sub[1] = 0;
-    BSScript_Variable_Assign((uint64_t)sub, arg5);
-    BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor((uint64_t)&object->unk38, arg6);
+    BSScript_Variable_Assign((uint64_t)sub, akSelf);
+    BSTArray_BSScript_Variable_BSTArrayHeapAllocator_ctor((uint64_t)&object->unk38, akArgs);
     return object;
 }
 }   // namespace ns_BSScript_Internal_RawFuncCallQuery_ctor
@@ -590,27 +590,27 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_dtor_ScriptNode(int64_t *argument1)
+void BSTArray_dtor_ScriptNode(int64_t *self)
 
 {
   uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)*argument1;
+  value1 = (uint64_t *)*self;
   if (value1 != (uint64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release((uint64_t)(*value1));
         value1 = value1 + 1;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_dtor_ScriptNode
@@ -2789,12 +2789,12 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BSScript_Internal_FunctionMessage_dtor(Object* apThis)
 {
-	Type1_10* v0 = apThis->p10;
-	if (v0)
+	Type1_10* p102 = apThis->p10;
+	if (p102)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p102->u8))
 	{
-	v0->V0(1);
+	p102->V0(1);
 	}
 	}
 	Type2_8* v1 = apThis->p8;
@@ -7751,9 +7751,9 @@ struct Type4_10
 
 unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	unsigned int v1 = (unsigned int)r0;
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
 	if (v2)
@@ -7766,10 +7766,10 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 	_InterlockedIncrement(&v3->u0);
 	}
 	v2->p10 = apArg1->p10;
-	Type4_10* v4 = (Type4_10*)apArg1->p10;
-	if (v4)
+	Type4_10* p102 = (Type4_10*)apArg1->p10;
+	if (p102)
 	{
-	_InterlockedIncrement(&v4->u8);
+	_InterlockedIncrement(&p102->u8);
 	}
 	}
 	return v1;
@@ -7861,9 +7861,9 @@ void BSScript_Object_IncRef(unsigned __int64);
 
 unsigned int BSTArray_Add_QueuedUnbindRefs(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	unsigned int v2 = (unsigned int)r0;
 	if (v1)
@@ -7919,9 +7919,9 @@ struct Type4_8
 
 unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -7985,9 +7985,9 @@ struct Type4_8
 
 unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	unsigned int v2 = (unsigned int)r0;
 	if (v1)
@@ -9371,7 +9371,7 @@ namespace ns_BSTArray_Clear_ScriptNode {
 void BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_Clear_ScriptNode(int64_t *argument1,char argument2)
+void BSTArray_Clear_ScriptNode(int64_t *self,char abFreeMemory)
 
 {
 
@@ -9379,13 +9379,13 @@ void BSTArray_Clear_ScriptNode(int64_t *argument1,char argument2)
 
   uint64_t value2;
 
-  value1 = (uint64_t *)*argument1;
+  value1 = (uint64_t *)*self;
 
   if (value1 != (uint64_t *)0x0) {
 
-    if (*(uint32_t *)(argument1 + 2) != 0) {
+    if (*(uint32_t *)(self + 2) != 0) {
 
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
 
       do {
 
@@ -9399,13 +9399,13 @@ void BSTArray_Clear_ScriptNode(int64_t *argument1,char argument2)
 
     }
 
-    if (argument2 != '\0') {
+    if (abFreeMemory != '\0') {
 
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
 
     }
 
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
 
   }
 
@@ -12776,8 +12776,8 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_65ce5eb2_GetErrorMsg(Cached
         v6.sLen = 0u;
 
         BSStringPool::Entry* pTypeName = *self->Functor;
-        BSStringPool::Entry* v5 = BSFixedString_QString(pTypeName);
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, str_Unable_to_re_create_a_s_object_which_is, v5);
+        BSStringPool::Entry* string = BSFixedString_QString(pTypeName);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&v6, str_Unable_to_re_create_a_s_object_which_is, string);
 
         if (v6.pString != nullptr)
             pString = v6.pString;
@@ -13702,7 +13702,7 @@ struct Cls {
     uint8_t unk38[8];
 };
 
-extern "C" bool BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo(Cls* self, uint32_t* out, void** slot, void* a4, void* a5, void* a6)
+extern "C" bool BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo(Cls* self, uint32_t* out, void** slot, void* arsName, void* arkSelf, void* arkArguments)
 {
     *out = self->unk10;
     void* rax = self->unk18;
@@ -13719,9 +13719,9 @@ extern "C" bool BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo(Cls* self
             }
         }
     }
-    BSFixedString_operator_assign(a4, &self->unk20);
-    BSScript_Variable_Assign(a5, &self->unk28);
-    BSTArray_CopyTo_BSScriptInternalVirtualMachine(&self->unk38, a6);
+    BSFixedString_operator_assign(arsName, &self->unk20);
+    BSScript_Variable_Assign(arkSelf, &self->unk28);
+    BSTArray_CopyTo_BSScriptInternalVirtualMachine(&self->unk38, arkArguments);
     return true;
 }
 }   // namespace ns_BSScript_Internal_RawFuncCallQuery_GetFunctionCallInfo

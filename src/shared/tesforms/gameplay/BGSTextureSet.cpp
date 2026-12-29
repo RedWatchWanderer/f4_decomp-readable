@@ -15,6 +15,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/VtableObject.h"
 #include "shared/TESModel.h"
+#include "fields/BGSTextureSet.h"
 
 // @f4 0x1404c2cc0
 namespace ns_BGSTextureSet_lambda_3917b636_ctor {
@@ -127,7 +128,7 @@ void BGSTextureSet_dtor(Object* apArg1)
 namespace ns_BGSTextureSet_InitializeData {
 typedef void (*StoredCallback1)(uint64_t);
 
-void BGSTextureSet_InitializeData(int64_t argument1)
+void BGSTextureSet_InitializeData(int64_t self)
 
 {
 
@@ -137,7 +138,7 @@ void BGSTextureSet_InitializeData(int64_t argument1)
 
   int64_t *value3;
 
-  value1 = (int64_t *)(argument1 + 0x80);
+  value1 = (int64_t *)(self + 0x80);
 
   value2 = 8;
 
@@ -155,9 +156,9 @@ void BGSTextureSet_InitializeData(int64_t argument1)
 
   } while (value2 != 0);
 
-  *(uint64_t *)(argument1 + 0x100) = 0;
+  *(uint64_t *)&((fields::BGSTextureSet *)self)->pDecalData = 0;
 
-  *(uint16_t *)(argument1 + 0x108) = 0;
+  ((fields::BGSTextureSet *)self)->iFlags = 0;
 
   return;
 
@@ -551,10 +552,10 @@ void BGSTextureSet_UnClone3D(Form* form, Reference* reference)
 
 // @f4 0x1404c35b0
 namespace ns_BGSTextureSet_GetTESTexture {
-uint64_t BGSTextureSet_GetTESTexture(uint64_t arg1, uint64_t arg2)
+uint64_t BGSTextureSet_GetTESTexture(uint64_t self, uint64_t aeType)
 {
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(arg2)) >= static_cast<int32_t>(8))) {
-        return (((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) + 8) << 4) + arg1);
+    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeType)) >= static_cast<int32_t>(8))) {
+        return (((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeType)))) + 8) << 4) + self);
     }
     return static_cast<uint64_t>(0);
 }

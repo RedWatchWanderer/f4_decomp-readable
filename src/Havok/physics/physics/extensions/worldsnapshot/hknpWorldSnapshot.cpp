@@ -300,17 +300,17 @@ void synchronizeMotion( const hknpMotion& sourceMotion, hknpMotion& destMotion )
 
 // @f4 0x141dd8890
 namespace ns_hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry {
-void hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry(uint64_t *argument1,int argument2,uint64_t *argument3)
+void hkArrayUtil_constructWithCopy_ObjectConverter_ReplacedGeometry(uint64_t *t,int n,uint64_t *tcopy)
 {
   int64_t value1;
 
-  value1 = (int64_t)argument2;
-  if (0 < argument2) {
+  value1 = (int64_t)n;
+  if (0 < n) {
     do {
-      *argument1 = *argument3;
-      argument1[1] = argument3[1];
+      *t = *tcopy;
+      t[1] = tcopy[1];
       value1 = value1 + -1;
-      argument1 = argument1 + 2;
+      t = t + 2;
     } while (value1 != 0);
   }
   return;

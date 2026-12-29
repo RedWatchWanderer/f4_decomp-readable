@@ -45,7 +45,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     int numBones;
-    int m_bones_m_capacityAndFlags;
+    int unk34;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -213,10 +213,10 @@ public:
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t m_numBonesPerLod_m_data;
+    uint64_t unk80;
     uint64_t unk88;
-    uint64_t m_characterPropertyValues_m_pntr;
-    uint64_t m_footIkDriverInfo_m_pntr;
+    uint64_t unk90;
+    uint64_t unk98;
     const hkbHandIkDriverInfo* handIk;
 };
 class hkbCharacterSetup

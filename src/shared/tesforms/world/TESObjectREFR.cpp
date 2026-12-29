@@ -82,6 +82,8 @@
 #include "AIProcess.h"
 #include "shared/ProcessLists.h"
 #include "NiPoint4.h"
+#include "fields/TESObjectREFR.h"
+#include "fields/NiNode.h"
 
 // @f4 0x1403eb0c0
 namespace ns_TESObjectREFR_lambda_3917b636_operator_call {
@@ -1490,11 +1492,11 @@ void* TESObjectREFR_SetLastFinishedSequence(Owner* owner, void* arg)
 
 // @f4 0x1403edee0
 namespace ns_TESObjectREFR_SetNoCollision {
-void TESObjectREFR_SetNoCollision(uint64_t arg1, uint64_t arg2)
+void TESObjectREFR_SetNoCollision(uint64_t self, uint64_t abNoCollide)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xf0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xf0);
     if (!(value1 == 0)) {
-        if (!(static_cast<uint8_t>(arg2) == 0)) {
+        if (!(static_cast<uint8_t>(abNoCollide) == 0)) {
             *reinterpret_cast<uint16_t*>(value1 + 0x20) = (*reinterpret_cast<const uint16_t*>(value1 + 0x20) | static_cast<uint16_t>(0x800));
             return;
         }
@@ -2477,7 +2479,7 @@ struct LocalArg {
     uint16_t unk04;
 };
 
-void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool arg3, bool arg4) // src: PC_PDB_2019 0x1403eef10
+void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool apGreetTopic, bool abForceSubtitle) // src: PC_PDB_2019 0x1403eef10
 {
     TESObjectREFR* actor = (this->formType == 0x41) ? this : 0;
     if (actor != 0)
@@ -2496,7 +2498,7 @@ void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool arg3, 
             }
             if (queued)
             {
-                AIProcess_ProcessGreet_TESTopic(actor->aiProcess, actor, topic, item.unk18, arg3, true, true, false);
+                AIProcess_ProcessGreet_TESTopic(actor->aiProcess, actor, topic, item.unk18, apGreetTopic, true, true, false);
                 DialogueItem_FirstResponse(&item);
                 DialogueItem_RunResult(&item, 0, false);
                 DialogueItem_RunResult(&item, 1, false);
@@ -2744,7 +2746,7 @@ struct TESObjectREFR_SaveInventory_Struct
     uint64_t unkF8;
 };
 
-extern "C" void TESObjectREFR_SaveInventory(TESObjectREFR_SaveInventory_Struct* self, void* param_rdx)
+extern "C" void TESObjectREFR_SaveInventory(TESObjectREFR_SaveInventory_Struct* self, void* apSaveGameBuffer)
 {
     if (self->unkF8 == 0)
     {
@@ -2765,7 +2767,7 @@ extern "C" void TESObjectREFR_SaveInventory(TESObjectREFR_SaveInventory_Struct* 
     void* target = (void*)self->unkF8;
     if (target != nullptr)
     {
-        BGSInventoryList_SaveGame(target, param_rdx);
+        BGSInventoryList_SaveGame(target, apSaveGameBuffer);
     }
 }
 }   // namespace ns_TESObjectREFR_SaveInventory
@@ -3040,11 +3042,11 @@ void TESObjectREFR::ResetAnimation() throw() {
 
 // @f4 0x1403f33f0
 namespace ns_TESObjectREFR_GetPreviousDynamicIdleCRCS {
-void TESObjectREFR_GetPreviousDynamicIdleCRCS(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void TESObjectREFR_GetPreviousDynamicIdleCRCS(uint64_t self, uint64_t apCRCA, uint64_t auiRequestSize)
 {
-    if (!(arg2 == 0)) {
-        if (!(static_cast<uint32_t>(arg3) == 0)) {
-            __stosd(reinterpret_cast<unsigned long*>(arg2), static_cast<unsigned long>(0), static_cast<uint64_t>(static_cast<uint32_t>(arg3)));
+    if (!(apCRCA == 0)) {
+        if (!(static_cast<uint32_t>(auiRequestSize) == 0)) {
+            __stosd(reinterpret_cast<unsigned long*>(apCRCA), static_cast<unsigned long>(0), static_cast<uint64_t>(static_cast<uint32_t>(auiRequestSize)));
         }
     }
 }
@@ -3674,16 +3676,16 @@ bool TESObjectREFR_GetNeverFades(const TESForm* reference)
 
 // @f4 0x1403f3a10
 namespace ns_TESObjectREFR_SetNeverFades {
-uint64_t TESObjectREFR_SetNeverFades(uint64_t arg1, uint64_t arg2)
+uint64_t TESObjectREFR_SetNeverFades(uint64_t self, uint64_t abVal)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
     if (!(value2 != 0x22)) {
-        if (!(static_cast<uint8_t>(arg2) == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) | 0x10000);
+        if (!(static_cast<uint8_t>(abVal) == 0)) {
+            *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) | 0x10000);
             return value1;
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) & 0xfffeffffu);
+        *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) & 0xfffeffffu);
         return value1;
     }
     return value1;
@@ -3720,16 +3722,16 @@ bool TESObjectREFR_GetVolumetric_Ref::TESObjectREFR_GetVolumetric() const
 
 // @f4 0x1403f3a60
 namespace ns_TESObjectREFR_SetVolumetric {
-uint64_t TESObjectREFR_SetVolumetric(uint64_t arg1, uint64_t arg2)
+uint64_t TESObjectREFR_SetVolumetric(uint64_t self, uint64_t abVal)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
     if (!(value2 != 0x22)) {
-        if (!(static_cast<uint8_t>(arg2) == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) | 0x40000);
+        if (!(static_cast<uint8_t>(abVal) == 0)) {
+            *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) | 0x40000);
             return value1;
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) & 0xfffbffffu);
+        *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) & 0xfffbffffu);
         return value1;
     }
     return value1;
@@ -3794,16 +3796,16 @@ bool TESObjectREFR_GetMotionBlur(const Reference* reference)
 
 // @f4 0x1403f3ab0
 namespace ns_TESObjectREFR_SetMotionBlur {
-uint64_t TESObjectREFR_SetMotionBlur(uint64_t arg1, uint64_t arg2)
+uint64_t TESObjectREFR_SetMotionBlur(uint64_t self, uint64_t abVal)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
     if (!(value2 != 0x26)) {
-        if (!(static_cast<uint8_t>(arg2) == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) | 0x200);
+        if (!(static_cast<uint8_t>(abVal) == 0)) {
+            *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) | 0x200);
             return value1;
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) & 0xfffffdffu);
+        *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) & 0xfffffdffu);
         return value1;
     }
     return value1;
@@ -3915,19 +3917,19 @@ void TESObjectREFR_SetEditorUnconscious_Form::TESObjectREFR_SetEditorUnconscious
 
 // @f4 0x1403f3b80
 namespace ns_TESObjectREFR_GetFullLODRef {
-uint8_t TESObjectREFR_GetFullLODRef(uint64_t arg1)
+uint8_t TESObjectREFR_GetFullLODRef(uint64_t self)
 {
     uint8_t result;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint8_t value71 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(value71)) != 0x22)) {
-        const uint32_t value161 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+        const uint32_t value161 = *reinterpret_cast<const uint32_t*>(self + 0x10);
         result = (static_cast<uint8_t>((value161 >> 2)) & 1);
     } else {
-        const uint8_t value271 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
-        if (!((value271 == 0x41) ? arg1 : static_cast<uint64_t>(0) != 0)) {
+        const uint8_t value271 = *reinterpret_cast<const uint8_t*>(self + 0x1a);
+        if (!((value271 == 0x41) ? self : static_cast<uint64_t>(0) != 0)) {
             if (!(static_cast<uint8_t>(static_cast<uint32_t>(value71)) == 0x1f)) {
-                const uint8_t value451 = *reinterpret_cast<const uint8_t*>(arg1 + 0x12);
+                const uint8_t value451 = *reinterpret_cast<const uint8_t*>(self + 0x12);
                 result = (static_cast<uint8_t>(static_cast<uint32_t>(value451)) & 1);
             } else {
                 result = 0;
@@ -4569,12 +4571,12 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t TESObjectREFR_IsCurrentRecipient(uint64_t arg1)
+uint64_t TESObjectREFR_IsCurrentRecipient(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult121 = (*reinterpret_cast<const MemberCallback1403f4090_c*>(value61 + 0x188))();
     if (!(static_cast<uint8_t>(callResult121) != 0)) {
-        const uint64_t value221 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+        const uint64_t value221 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
         if (!(value221 == 0)) {
             const uint8_t value341 = *reinterpret_cast<const uint8_t*>(value221 + 0x1a);
             if (!(((static_cast<uint32_t>(value341) + 0xffffffdcu) & 0xfffffffdu) != 0)) {
@@ -5100,16 +5102,16 @@ bool TESObjectREFR_GetIsHiddenDoor_Ref::TESObjectREFR_GetIsHiddenDoor() const
 
 // @f4 0x1403f4b10
 namespace ns_TESObjectREFR_SetIsHiddenDoor {
-uint64_t TESObjectREFR_SetIsHiddenDoor(uint64_t arg1, uint64_t arg2)
+uint64_t TESObjectREFR_SetIsHiddenDoor(uint64_t self, uint64_t abVal)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
     if (!(value2 != 0x20)) {
-        if (!(static_cast<uint8_t>(arg2) == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) | 0x40);
+        if (!(static_cast<uint8_t>(abVal) == 0)) {
+            *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) | 0x40);
             return value1;
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) & 0xffffffbfu);
+        *reinterpret_cast<uint32_t*>(self + 0x10) = (*reinterpret_cast<const uint32_t*>(self + 0x10) & 0xffffffbfu);
         return value1;
     }
     return value1;
@@ -5341,10 +5343,10 @@ unsigned char TESObjectREFR_GetVisibleDistant(Object* apThis)
 	{
 	return 1;
 	}
-	Type1_e0* v0 = apThis->pe0;
-	if (v0)
+	Type1_e0* pe02 = apThis->pe0;
+	if (pe02)
 	{
-	unsigned int v1 = v0->u10 >> 0xf;
+	unsigned int v1 = pe02->u10 >> 0xf;
 	if (((unsigned char)(v1) & 1))
 	{
 	return 1;
@@ -5389,11 +5391,11 @@ struct Type1_e0
 
 unsigned char TESObjectREFR_GetMinUseDoor(Object* apThis)
 {
-	Type1_e0* v0 = apThis->pe0;
-	if (v0->u1a == 0x20)
+	Type1_e0* pe02 = apThis->pe0;
+	if (pe02->u1a == 0x20)
 	{
 	unsigned int v1 = apThis->u10 >> 2;
-	if (((unsigned char)(v1) & 1) || (v0->u130 & 8))
+	if (((unsigned char)(v1) & 1) || (pe02->u130 & 8))
 	{
 	return 1;
 	}
@@ -7662,7 +7664,7 @@ uint8_t ExtraDataList_HasQuestObjectAlias(void* extraData);
 // Queries the extra-data list owned by this reference.
 uint8_t TESObjectREFR_GetQuestObject(void* self)
 {
-    return ExtraDataList_HasQuestObjectAlias(*(void**)((uint8_t*)self + 0x100));
+    return ExtraDataList_HasQuestObjectAlias(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
 }
 }   // namespace ns_TESObjectREFR_GetQuestObject
 
@@ -7739,9 +7741,9 @@ bool Reference::HasActiveExtra()
 
 // @f4 0x1403f5f00
 namespace ns_TESObjectREFR_GetShieldObject {
-uint32_t TESObjectREFR_GetShieldObject(uint64_t arg1)
+uint32_t TESObjectREFR_GetShieldObject(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     if (!(value1 == 0)) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
         if (!(value2 != 0x2d)) {
@@ -7760,9 +7762,9 @@ uint32_t TESObjectREFR_GetShieldObject(uint64_t arg1)
 
 // @f4 0x1403f5f30
 namespace ns_TESObjectREFR_GetPipboyObject {
-uint32_t TESObjectREFR_GetPipboyObject(uint64_t arg1)
+uint32_t TESObjectREFR_GetPipboyObject(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     if (!(value1 == 0)) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
         if (!(value2 != 0x2d)) {
@@ -8143,21 +8145,21 @@ extern uint64_t BSValueNode_ms_RTTI;
 typedef void* (__fastcall *VFuncT)(void*);
 typedef void (__fastcall *VFuncIT)(void*, int);
 
-void TESObjectREFR_DetachAddonNodes(int64_t *a1)
+void TESObjectREFR_DetachAddonNodes(int64_t *apNode)
 {
   ListNode *p;
   int64_t *child;
 
-  if (a1 == 0) return;
-  for (uint32_t i = 0; i < (uint32_t)*(uint16_t*)((uint8_t*)a1 + 0x132); i++) {
-     int64_t **arr = *(int64_t***)((uint8_t*)a1 + 0x128);
+  if (apNode == 0) return;
+  for (uint32_t i = 0; i < (uint32_t)((fields::NiNode *)apNode)->m_kChildren_m_usSize; i++) {
+     int64_t **arr = *(int64_t** *)&((fields::NiNode *)apNode)->m_kChildren_m_pBase;
      int64_t *node = arr[i];
      if (node != 0) {
         child = (int64_t*)(*(VFuncT**)node)[4](node);
         if (child != 0) {
            for (p = (ListNode*)(*(VFuncT**)child)[2](child); p != 0; p = p->next) {
               if (p == (ListNode*)&BSValueNode_ms_RTTI) {
-                 (*(VFuncIT**)a1)[0x3f](a1, (int)i);
+                 (*(VFuncIT**)apNode)[0x3f](apNode, (int)i);
                  i--;
                  goto next_iteration;
               }
@@ -8303,8 +8305,8 @@ Result0* BSXFlags_Find();
 
 unsigned char TESObjectREFR_HasAddonFlags()
 {
-	Result0* r0 = BSXFlags_Find();
-	Result0* v0 = r0;
+	Result0* find = BSXFlags_Find();
+	Result0* v0 = find;
 	if (v0)
 	{
 	unsigned int v1 = v0->u18 >> 4;
@@ -8638,14 +8640,14 @@ extern uint64_t WNPC_Command_KW_pForm;
 extern uint64_t WNPC_Caravan_KW_pForm;
 extern uint64_t WNPC_Move_KW_pForm;
 
-uint8_t TESObjectREFR_IsWorkshopNPC(int64_t argument1)
+uint8_t TESObjectREFR_IsWorkshopNPC(int64_t self)
 
 {
   int64_t *value1;
   char value2;
 
-  value1 = (int64_t *)(argument1 + 0x50);
-  value2 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(argument1 + 0x50) + 8)))((uint64_t)(value1), (uint64_t)(WNPC_Command_KW_pForm), (uint64_t)(0)));
+  value1 = (int64_t *)(self + 0x50);
+  value2 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(self + 0x50) + 8)))((uint64_t)(value1), (uint64_t)(WNPC_Command_KW_pForm), (uint64_t)(0)));
   if (value2 == '\0') {
     value2 = (char)((*reinterpret_cast<const StoredCallback2*>((*value1 + 8)))((uint64_t)(value1), (uint64_t)(WNPC_Caravan_KW_pForm), (uint64_t)(0)));
     if (value2 == '\0') {
@@ -9114,9 +9116,9 @@ extern "C" bool TESObjectREFR_IsFlightAvoidanceArea(OtherStruct* self) {
 namespace ns_TESObjectREFR_IsDragonLandMarker {
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-bool TESObjectREFR_IsDragonLandMarker(uint64_t arg1)
+bool TESObjectREFR_IsDragonLandMarker(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint64_t callResult1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0xd8);
     return value1 == value3;
@@ -9127,9 +9129,9 @@ bool TESObjectREFR_IsDragonLandMarker(uint64_t arg1)
 namespace ns_TESObjectREFR_IsDragonCrashMarker {
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-bool TESObjectREFR_IsDragonCrashMarker(uint64_t arg1)
+bool TESObjectREFR_IsDragonCrashMarker(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint64_t callResult1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0xe0);
     return value1 == value3;
@@ -9150,11 +9152,11 @@ bool TESObjectREFR_DoesFloat(const TESObjectREFR*)
 namespace ns_TESObjectREFR_GetInteraction {
 uint64_t ExtraDataList_GetInteraction(uint64_t);
 
-bool TESObjectREFR_GetInteraction(uint64_t arg1, uint64_t arg2)
+bool TESObjectREFR_GetInteraction(uint64_t self, uint64_t arspOut)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
     ExtraDataList_GetInteraction(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arspOut);
     return value3 != static_cast<uint64_t>(0);
 }
 }   // namespace ns_TESObjectREFR_GetInteraction
@@ -9532,7 +9534,7 @@ void* ExtraDataList_GetSceneExtra(void* extraData);
 // Reads one extra-data entry from the list owned by this reference.
 void* TESObjectREFR_GetCurrentScene(void* self)
 {
-    return ExtraDataList_GetSceneExtra(*(void**)((uint8_t*)self + 0x100));
+    return ExtraDataList_GetSceneExtra(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
 }
 }   // namespace ns_TESObjectREFR_GetCurrentScene
 
@@ -9864,14 +9866,14 @@ TESTopicInfo* ReferenceWithExtra::TESObjectREFR_GetExclusiveBranch()
 namespace ns_TESObjectREFR_SetExclusiveBranch {
 uint64_t ExtraDataList_GetSayToExtra(uint64_t);
 
-void TESObjectREFR_SetExclusiveBranch(uint64_t arg1, uint64_t arg2)
+void TESObjectREFR_SetExclusiveBranch(uint64_t self, uint64_t apExclusiveBranch)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
     const uint64_t callResult1 = ExtraDataList_GetSayToExtra(value1);
     if (callResult1 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x28) = arg2;
+    *reinterpret_cast<uint64_t*>(callResult1 + 0x28) = apExclusiveBranch;
     return;
 }
 }   // namespace ns_TESObjectREFR_SetExclusiveBranch
@@ -10770,7 +10772,7 @@ uint8_t ExtraDataList_GetLight(void* extraData, void* functor);
 // Forwards the functor to the extra-data list owned by this reference.
 uint8_t TESObjectREFR_GetLight(void* self, void* functor)
 {
-    return ExtraDataList_GetLight(*(void**)((uint8_t*)self + 0x100), functor);
+    return ExtraDataList_GetLight(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
 }
 }   // namespace ns_TESObjectREFR_GetLight
 
@@ -11009,7 +11011,7 @@ uint8_t ExtraDataList_GetSpellEffectLight(void* extraData, void* functor);
 // Forwards the functor to the extra-data list owned by this reference.
 uint8_t TESObjectREFR_GetSpellEffectLight(void* self, void* functor)
 {
-    return ExtraDataList_GetSpellEffectLight(*(void**)((uint8_t*)self + 0x100), functor);
+    return ExtraDataList_GetSpellEffectLight(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
 }
 }   // namespace ns_TESObjectREFR_GetSpellEffectLight
 
@@ -11620,7 +11622,7 @@ uint8_t ExtraDataList_GetActionFlag(void* extraData);
 // Reads the extra-data list owned by this reference and forwards to the list.
 uint8_t TESObjectREFR_GetActionFlag(void* self)
 {
-    void* extraData = *(void**)((uint8_t*)self + 0x100);
+    void* extraData = *(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr;
     return ExtraDataList_GetActionFlag(extraData);
 }
 }   // namespace ns_TESObjectREFR_GetActionFlag
@@ -11633,7 +11635,7 @@ uint8_t ExtraDataList_GetAction(void* extraData, int mask);
 // Reads the extra-data list owned by this reference and forwards the mask to it.
 uint8_t TESObjectREFR_GetAction(void* self, int mask)
 {
-    void* extraData = *(void**)((uint8_t*)self + 0x100);
+    void* extraData = *(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr;
     return ExtraDataList_GetAction(extraData, mask);
 }
 }   // namespace ns_TESObjectREFR_GetAction
@@ -11646,7 +11648,7 @@ void ExtraDataList_SetActionFlag(void* extraData, void* functor);
 // Forwards the functor to the extra-data list owned by this reference.
 void TESObjectREFR_SetActionFlag(void* self, void* functor)
 {
-    ExtraDataList_SetActionFlag(*(void**)((uint8_t*)self + 0x100), functor);
+    ExtraDataList_SetActionFlag(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
 }
 }   // namespace ns_TESObjectREFR_SetActionFlag
 
@@ -11728,23 +11730,23 @@ bool BGSSaveLoadGame_GetChange(void* global, GameObject* object, uint32_t flags)
 bool ExtraDataList_GetAction(void* field, uint32_t value);
 void ExtraDataList_ClearAction(void* field, uint32_t value);
 
-void TESObjectREFR_ClearAction(GameObject* object, uint32_t arg2)
+void TESObjectREFR_ClearAction(GameObject* object, uint32_t type)
 {
-    if (arg2 == 4)
+    if (type == 4)
     {
         bool valid = BGSSaveLoadGame_GetChange(pSaveLoadGame, object, 0x400000);
         bool apply;
         if (valid)
-            apply = !ExtraDataList_GetAction(object->unk100, arg2 + 4);
+            apply = !ExtraDataList_GetAction(object->unk100, type + 4);
         else
-            apply = ExtraDataList_GetAction(object->unk100, arg2 + 4);
+            apply = ExtraDataList_GetAction(object->unk100, type + 4);
 
         if (apply)
             object->unk68(0x800000);
         else
             object->unk70(0x800000);
     }
-    ExtraDataList_ClearAction(object->unk100, arg2);
+    ExtraDataList_ClearAction(object->unk100, type);
 }
 }   // namespace ns_TESObjectREFR_ClearAction
 
@@ -11756,7 +11758,7 @@ void ExtraDataList_SetActionRef(void* extraData, void* functor);
 // Forwards the functor to the extra-data list owned by this reference.
 void TESObjectREFR_SetActionRef(void* self, void* functor)
 {
-    ExtraDataList_SetActionRef(*(void**)((uint8_t*)self + 0x100), functor);
+    ExtraDataList_SetActionRef(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
 }
 }   // namespace ns_TESObjectREFR_SetActionRef
 
@@ -11821,7 +11823,7 @@ void* ExtraDataList_GetActionRef(void* extraData);
 // Reads one extra-data entry from the list owned by this reference.
 void* TESObjectREFR_GetActionRef(void* self)
 {
-    return ExtraDataList_GetActionRef(*(void**)((uint8_t*)self + 0x100));
+    return ExtraDataList_GetActionRef(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
 }
 }   // namespace ns_TESObjectREFR_GetActionRef
 
@@ -12822,7 +12824,7 @@ struct TESObjectREFR_SaveInventory_Struct
     uint64_t unkF8;
 };
 
-extern "C" void TESObjectREFR_RegisterInventoryEventSink(TESObjectREFR_SaveInventory_Struct* self, void* param_rdx)
+extern "C" void TESObjectREFR_RegisterInventoryEventSink(TESObjectREFR_SaveInventory_Struct* self, void* apSink)
 {
     if (self->unkF8 == 0)
     {
@@ -12843,7 +12845,7 @@ extern "C" void TESObjectREFR_RegisterInventoryEventSink(TESObjectREFR_SaveInven
     void* target = (void*)self->unkF8;
     if (target != nullptr)
     {
-        BSTEventSource_BGSInventoryListEvent_Event_RegisterSink(target, param_rdx);
+        BSTEventSource_BGSInventoryListEvent_Event_RegisterSink(target, apSink);
     }
 }
 }   // namespace ns_TESObjectREFR_RegisterInventoryEventSink
@@ -12952,10 +12954,10 @@ extern "C" void BGSInventoryList_FindAndWriteStackDataForItem(void* component, v
 
 // Forwards the call to the wrapped component when there is one.
 // src: reasoned name
-void TESObjectREFR_FindAndWriteStackDataForInventoryItem(ComponentHolder* self, void* a2, void* a3, bool a4)
+void TESObjectREFR_FindAndWriteStackDataForInventoryItem(ComponentHolder* self, void* arCompareFunc, void* arWriteFunc, bool abAlwaysContinue)
 {
     if (self->m_pComponent != NULL)
-        BGSInventoryList_FindAndWriteStackDataForItem(self->m_pComponent, a2, a3, a4);
+        BGSInventoryList_FindAndWriteStackDataForItem(self->m_pComponent, arCompareFunc, arWriteFunc, abAlwaysContinue);
 }
 }   // namespace ns_TESObjectREFR_FindAndWriteStackDataForInventoryItem
 
@@ -13045,15 +13047,15 @@ int TESObjectREFR_GetInventoryCount(TESObjectREFR* apThis, unsigned char abPlaya
         if (result != 0)
         {
             tmp.md = abEquippedCount;
-            Object2* value2 = apThis->pInventoryList;
+            Object2* pInventoryList2 = apThis->pInventoryList;
             tmp.m0 = 0;
             tmp.m8 = 0;
             tmp.mc = abPlayableCount;
-            if (value2 != 0)
+            if (pInventoryList2 != 0)
             {
-                void* lock = &value2->m78;
+                void* lock = &pInventoryList2->m78;
                 BSReadWriteLock_LockForRead(lock);
-                BSTArray_ForEach_CountInventoryFunctor(&value2->m58, &tmp);
+                BSTArray_ForEach_CountInventoryFunctor(&pInventoryList2->m58, &tmp);
                 if (lock != 0)
                 {
                     BSReadWriteLock_UnlockRead(lock);
@@ -13168,7 +13170,7 @@ bool TESObjectREFR_CanUnequipObject(void* out, RefCounted** slot, void* ctx)
 namespace ns_TESObjectREFR_IsObjectStackEquipped {
 uint64_t TESObjectREFR_ForEachEquippedItem_IsObjectStackEquippedFunctor(uint64_t, uint64_t);
 
-uint32_t TESObjectREFR_IsObjectStackEquipped(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t TESObjectREFR_IsObjectStackEquipped(uint64_t self, uint64_t apObject, uint64_t auiStackID)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -13176,12 +13178,12 @@ uint32_t TESObjectREFR_IsObjectStackEquipped(uint64_t arg1, uint64_t arg2, uint6
         uint8_t value3;
     };
     LocalHelperState1 localState1;
-    localState1.value1 = arg2;
-    localState1.value2 = static_cast<uint32_t>(arg3);
+    localState1.value1 = apObject;
+    localState1.value2 = static_cast<uint32_t>(auiStackID);
     localState1.value3 = 0;
-    TESObjectREFR_ForEachEquippedItem_IsObjectStackEquippedFunctor(arg1, reinterpret_cast<uintptr_t>(&localState1));
-    const uint8_t value5 = localState1.value3;
-    return static_cast<uint32_t>(value5);
+    TESObjectREFR_ForEachEquippedItem_IsObjectStackEquippedFunctor(self, reinterpret_cast<uintptr_t>(&localState1));
+    const uint8_t value32 = localState1.value3;
+    return static_cast<uint32_t>(value32);
 }
 }   // namespace ns_TESObjectREFR_IsObjectStackEquipped
 
@@ -14396,14 +14398,14 @@ void DispatchToOptionalChild_1403fded0(void* const* fields, void* key, uint32_t 
 namespace ns_TESObjectREFR_SetItemOriginalReference {
 uint64_t BGSInventoryList_SetItemOriginalReference(uint64_t, uint64_t);
 
-void TESObjectREFR_SetItemOriginalReference(uint64_t arg1, uint64_t arg2)
+void TESObjectREFR_SetItemOriginalReference(uint64_t self, uint64_t ahOriginalRef)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xf8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xf8);
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(ahOriginalRef);
     outputValue1 = value2;
     BGSInventoryList_SetItemOriginalReference(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return;
@@ -14416,7 +14418,7 @@ extern "C" uint32_t BGSInventoryList_FindItemIndex(void* rcx);
 
 extern "C" uint32_t TESObjectREFR_FindInventoryItemIndex(void* self)
 {
-    void* ptr = *(void**)((uint8_t*)self + 0xf8);
+    void* ptr = *(void* *)&((fields::TESObjectREFR *)self)->pInventoryList;
     if (ptr != nullptr)
     {
         return BGSInventoryList_FindItemIndex(ptr);
@@ -14427,14 +14429,14 @@ extern "C" uint32_t TESObjectREFR_FindInventoryItemIndex(void* self)
 
 // @f4 0x1403fdf40
 namespace ns_TESObjectREFR_GetInventoryItemAt {
-uint64_t TESObjectREFR_GetInventoryItemAt(uint64_t arg1, uint64_t arg2)
+uint64_t TESObjectREFR_GetInventoryItemAt(uint64_t self, uint64_t auiIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xf8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xf8);
     if (!(value1 == 0)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x68);
-        if (!(static_cast<uint32_t>(arg2) >= value2)) {
+        if (!(static_cast<uint32_t>(auiIndex) >= value2)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
-            return ((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) << 4) + value3);
+            return ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) << 4) + value3);
         }
         return static_cast<uint64_t>(0);
     }
@@ -15380,9 +15382,9 @@ void DispatchToOptionalChild(void* const* fields, float value) {
 namespace ns_TESObjectREFR_WornHasKeyword {
 uint64_t TESObjectREFR_GetKeywordItemCount(uint64_t, uint64_t, uint32_t, uint8_t, uint64_t);
 
-bool TESObjectREFR_WornHasKeyword(uint64_t arg1, uint64_t arg2)
+bool TESObjectREFR_WornHasKeyword(uint64_t self, uint64_t apKeyword)
 {
-    const uint64_t callResult1 = TESObjectREFR_GetKeywordItemCount(arg1, arg2, 0, 1, static_cast<uint64_t>(0));
+    const uint64_t callResult1 = TESObjectREFR_GetKeywordItemCount(self, apKeyword, 0, 1, static_cast<uint64_t>(0));
     return static_cast<uint32_t>(callResult1) != 0;
 }
 }   // namespace ns_TESObjectREFR_WornHasKeyword
@@ -15588,20 +15590,20 @@ public:
 };
 uint64_t BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(uint64_t, uint64_t);
 
-uint64_t TESObjectREFR_SetBaseActorValue(uint64_t arg1, uint64_t arg2, float arg3)
+uint64_t TESObjectREFR_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t callResult1 = CreateActorValueStorage(arg1 - 0x58);
-    ActorValueStorage_SetBaseActorValue(callResult1, arg2, arg3);
-    TESObjectREFR_CheckActorValueStorage(arg1 - 0x58, arg2);
-    reinterpret_cast<DispatchInterface_4d*>(arg1 - 0x58)->Invoke(0x80000000u);
-    localState1.value1 = arg2;
-    localState1.value2 = arg1 - 0x58;
-    const uint64_t callResult5 = BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(arg1 + 0x8, reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult1 = CreateActorValueStorage(self - 0x58);
+    ActorValueStorage_SetBaseActorValue(callResult1, arInfo, afValue);
+    TESObjectREFR_CheckActorValueStorage(self - 0x58, arInfo);
+    reinterpret_cast<DispatchInterface_4d*>(self - 0x58)->Invoke(0x80000000u);
+    localState1.value1 = arInfo;
+    localState1.value2 = self - 0x58;
+    const uint64_t callResult5 = BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(self + 0x8, reinterpret_cast<uintptr_t>(&localState1));
     return callResult5;
 }
 }   // namespace ns_TESObjectREFR_SetBaseActorValue
@@ -16989,18 +16991,18 @@ uint64_t ActiveTriggers_GetNumRefsInTrigger(uint64_t);
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-uint64_t TESObjectREFR_GetObjectsInZone(uint64_t arg1)
+uint64_t TESObjectREFR_GetObjectsInZone(uint64_t self)
 {
     uint32_t outputValue1;
     const uint64_t callResult91 = TESTrapListener_GetListener();
     if (!(callResult91 == 0)) {
-        if ((!(arg1 == 0)) && (!(((*reinterpret_cast<const uint32_t*>(arg1 + 0x28)) & 0x3ff) != 0))) {
+        if ((!(self == 0)) && (!(((*reinterpret_cast<const uint32_t*>(self + 0x28)) & 0x3ff) != 0))) {
             const uint32_t value331 = BSUntypedPointerHandle_21_5_hNull;
             outputValue1 = value331;
             const uint64_t callResult481 = ActiveTriggers_GetNumRefsInTrigger(reinterpret_cast<uintptr_t>(&outputValue1));
             return callResult481;
         } else {
-            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1), arg1);
+            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1), self);
             const uint64_t callResult771 = ActiveTriggers_GetNumRefsInTrigger(reinterpret_cast<uintptr_t>(&outputValue1));
             return callResult771;
         }
@@ -18638,14 +18640,14 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint8_t TESObjectREFR_GetHasMandatoryAnimUpdate(uint64_t arg1)
+uint8_t TESObjectREFR_GetHasMandatoryAnimUpdate(uint64_t self)
 {
     uint8_t result;
-    const uint64_t callResult121 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const uint64_t callResult121 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
     if (!(static_cast<uint8_t>(callResult121) == 0)) {
         result = 1;
     } else {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
         const uint8_t value371 = *reinterpret_cast<const uint8_t*>(value301 + 0x1a);
         if (!(value371 != 0x20)) {
             const uint8_t value431 = *reinterpret_cast<const uint8_t*>(value301 + 0x130);
@@ -19212,9 +19214,9 @@ TESModel* TESObjectREFR::GetTESModel() const
 
 // @f4 0x140408550
 namespace ns_TESObjectREFR_GetVisualsRace {
-uint64_t TESObjectREFR_GetVisualsRace(uint64_t arg1)
+uint64_t TESObjectREFR_GetVisualsRace(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     if (!(value1 == 0)) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
         if (!(value2 != 0x2d)) {
@@ -19656,17 +19658,17 @@ namespace ns_TESObjectREFR_GetTransform {
 uint64_t TESObjectREFR_GetOrientation();
 float TESObjectREFR_GetScale(uint64_t);
 
-float TESObjectREFR_GetTransform(uint64_t arg1, uint64_t arg2)
+float TESObjectREFR_GetTransform(uint64_t self, uint64_t arOutTransform)
 {
     TESObjectREFR_GetOrientation();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0xd0);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x30) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0xd4);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x34) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0xd8);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x38) = value6;
-    const float callResult2 = TESObjectREFR_GetScale(arg1);
-    *reinterpret_cast<float*>(arg2 + 0x3c) = callResult2;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xd0);
+    *reinterpret_cast<uint32_t*>(arOutTransform + 0x30) = value2;
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0xd4);
+    *reinterpret_cast<uint32_t*>(arOutTransform + 0x34) = value4;
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0xd8);
+    *reinterpret_cast<uint32_t*>(arOutTransform + 0x38) = value6;
+    const float callResult2 = TESObjectREFR_GetScale(self);
+    *reinterpret_cast<float*>(arOutTransform + 0x3c) = callResult2;
     return callResult2;
 }
 }   // namespace ns_TESObjectREFR_GetTransform
@@ -21610,9 +21612,9 @@ bool TESObjectREFR_GetDismembermentAppliedTo3D(Owner* self, int32_t part)
 namespace ns_TESObjectREFR_GetCauseofDeath {
 uint64_t ExtraDataList_GetDismembermentExtra(uint64_t);
 
-uint32_t TESObjectREFR_GetCauseofDeath(uint64_t arg1)
+uint32_t TESObjectREFR_GetCauseofDeath(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
     const uint64_t callResult1 = ExtraDataList_GetDismembermentExtra(value1);
     if (!(callResult1 == 0)) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x40);
@@ -21656,9 +21658,9 @@ DismemberedLimbData* ReferenceWithExtra::TESObjectREFR_GetDeathObject()
 namespace ns_TESObjectREFR_GetLastHitLimb {
 uint64_t ExtraDataList_GetDismembermentExtra(uint64_t);
 
-uint32_t TESObjectREFR_GetLastHitLimb(uint64_t arg1)
+uint32_t TESObjectREFR_GetLastHitLimb(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x100);
     const uint64_t callResult1 = ExtraDataList_GetDismembermentExtra(value1);
     if (!(callResult1 == 0)) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x44);
@@ -21847,7 +21849,7 @@ void TESObjectREFR_CreateInventoryList(Object* apArg1, void* apArg2)
     if (result != 0)
     {
         int tmp;
-        if (!(apArg1 != 0 && ((*(int*)((uint8_t*)apArg1 + 0x28)) & 0x3ff) == 0))
+        if (!(apArg1 != 0 && ((*(int *)&((fields::TESObjectREFR *)apArg1)->m_uiRefCount) & 0x3ff) == 0))
         {
             BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&tmp, apArg1);
             void* result5 = BGSInventoryList_ctor(result, apArg2, &tmp);
@@ -22224,10 +22226,10 @@ unsigned __int64 ExtraDataList_GetLevCreaTemplate(unsigned __int64, unsigned int
 
 unsigned char TESObjectREFR_GetIsOfType(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = ExtraDataList_GetLevCreaOriginalBase(apThis->u100);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = ExtraDataList_GetLevCreaTemplate(apThis->u100, 0);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 u1002 = ExtraDataList_GetLevCreaOriginalBase(apThis->u100);
+	unsigned __int64 v0 = u1002;
+	unsigned __int64 levCreaTemplate = ExtraDataList_GetLevCreaTemplate(apThis->u100, 0);
+	unsigned __int64 v1 = levCreaTemplate;
 	if (apThis->ue0 != auiArg1)
 	{
 	if (v0 != auiArg1)
@@ -24249,7 +24251,7 @@ BGSLocation* TESObjectREFR::GetCurrentLocation() const
 namespace ns_TESObjectREFR_GetSpace {
 uint64_t ExtraDataList_GetPersistentCell(uint64_t);
 
-int64_t TESObjectREFR_GetSpace(int64_t argument1)
+int64_t TESObjectREFR_GetSpace(int64_t self)
 
 {
 
@@ -24257,7 +24259,7 @@ int64_t TESObjectREFR_GetSpace(int64_t argument1)
 
   int64_t value2;
 
-  value1 = *(int64_t *)(argument1 + 0xb8);
+  value1 = *(int64_t *)&((fields::TESObjectREFR *)self)->pParentCell;
 
   if (value1 != 0) {
 
@@ -24273,7 +24275,7 @@ int64_t TESObjectREFR_GetSpace(int64_t argument1)
 
   }
 
-  value1 = ExtraDataList_GetPersistentCell((uint64_t)(*(uint64_t *)(argument1 + 0x100)));
+  value1 = ExtraDataList_GetPersistentCell((uint64_t)(*(uint64_t *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr));
 
   if ((value1 != 0) && ((*(uint8_t *)(value1 + 0x40) & 1) == 0)) {
 
@@ -24375,34 +24377,34 @@ TESWorldSpace* TESObjectREFR::GetWorldspace()
 namespace ns_TESObjectREFR_GetSaveParentCell {
 uint64_t ExtraDataList_GetPersistentCell(uint64_t, uint32_t, uint32_t, uint64_t);
 
-uint64_t TESObjectREFR_GetSaveParentCell(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t TESObjectREFR_GetSaveParentCell(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0xb8);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
     if ((static_cast<uint8_t>((value1 >> 10)) & 1) != 0) {
         if (value2 == 0) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x100);
             return ExtraDataList_GetPersistentCell(value3, (value1 >> 10), value1, arg4);
         }
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x40);
         if ((value3 & 1) != 0) {
             return value2;
         }
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x100);
         return ExtraDataList_GetPersistentCell(value4, (value1 >> 10), value1, arg4);
     }
     if ((static_cast<uint8_t>((value1 >> 14)) & 1) == 0) {
         return value2;
     }
     if (value2 == 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x100);
         return ExtraDataList_GetPersistentCell(value3, (value1 >> 10), (value1 >> 14), arg4);
     }
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x40);
     if ((value3 & 1) != 0) {
         return value2;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x100);
     return ExtraDataList_GetPersistentCell(value4, (value1 >> 10), (value1 >> 14), arg4);
 }
 }   // namespace ns_TESObjectREFR_GetSaveParentCell
@@ -24820,9 +24822,9 @@ NiPoint3 TESObjectREFR::GetDeltaForAngle(float afAngle)
 namespace ns_TESObjectREFR_BeginDeferredTransChangeCallback {
 extern __declspec(thread) uint64_t DeferTransChange_pCallbackCmdA;
 
-void TESObjectREFR_BeginDeferredTransChangeCallback(uint64_t arg1)
+void TESObjectREFR_BeginDeferredTransChangeCallback(uint64_t arDeferredCallbacksA)
 {
-    DeferTransChange_pCallbackCmdA = arg1;
+    DeferTransChange_pCallbackCmdA = arDeferredCallbacksA;
 }
 }   // namespace ns_TESObjectREFR_BeginDeferredTransChangeCallback
 
@@ -25121,12 +25123,12 @@ struct Object
 
 unsigned char TESObjectREFR_ShouldPlaySound(Object* apThis)
 {
-	unsigned int v0 = apThis->u10;
-	if (!((unsigned char)(v0 >> 0xb) & 1))
+	unsigned int u102 = apThis->u10;
+	if (!((unsigned char)(u102 >> 0xb) & 1))
 	{
-	if (!((unsigned char)(v0 >> 5) & 1))
+	if (!((unsigned char)(u102 >> 5) & 1))
 	{
-	if (!((unsigned char)(v0 >> 0x17) & 1))
+	if (!((unsigned char)(u102 >> 0x17) & 1))
 	{
 	return 1;
 	}
@@ -26698,15 +26700,15 @@ void TESObjectREFR_FreeLoadedData(uint8_t* self)
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
+    int32_t interlockedDecrement;
     uint64_t t3;
-    uint8_t* r4;
-    t0 = *(uint64_t*)(self + 0xf0);
+    uint8_t* sayToExtra;
+    t0 = *(uint64_t *)&((fields::TESObjectREFR *)self)->pLoadedData;
     if ((t0 != (uint64_t)0)) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
         if ((t1 != (uint64_t)0)) {
-            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-            if ((r2 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
             }
         }
@@ -26715,14 +26717,14 @@ void TESObjectREFR_FreeLoadedData(uint8_t* self)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t0, false);
-        *(uint64_t*)(self + 0xf0) = (uint64_t)0;
+        *(uint64_t *)&((fields::TESObjectREFR *)self)->pLoadedData = (uint64_t)0;
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
     }
-    t3 = *(uint64_t*)(self + 0x100);
-    r4 = ExtraDataList_GetSayToExtra((uint8_t*)t3);
-    if (((uint64_t)r4 != (uint64_t)0)) {
+    t3 = *(uint64_t *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr;
+    sayToExtra = ExtraDataList_GetSayToExtra((uint8_t*)t3);
+    if (((uint64_t)sayToExtra != (uint64_t)0)) {
         ((void (*)(uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x308))(self, (uint8_t)0x1);
     }
 }
@@ -27945,7 +27947,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_TESObjectREFR(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -27970,7 +27972,7 @@ void hknpClosestPointFuncs_externMeshVsShape_TESObjectREFR(Walker* walker, const
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_TESObjectREFR

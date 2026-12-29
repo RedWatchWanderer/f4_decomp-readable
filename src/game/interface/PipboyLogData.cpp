@@ -18,6 +18,7 @@
 #include "shared/TableEntry.h"
 #include "shared/PipboyDataGroup.h"
 #include "BSTEventSink.h"
+#include "fields/PipboyLogData.h"
 
 // @f4 0x140c1db40
 namespace ns_PipboyLogData_ctor {
@@ -29,17 +30,17 @@ extern uint64_t PTR_PipboyLogData_vftable_PipboyDataGroup;
 extern uint64_t PTR_PipboyLogData_vftable_BSTEventSink;
 uint64_t * PipboyDataGroup_ctor(void);
 
-uint64_t * PipboyLogData_ctor(uint64_t *a1,uint64_t a2,uint64_t a3)
+uint64_t * PipboyLogData_ctor(uint64_t *self,uint64_t arThrottleManager,uint64_t arStatTypeList)
 {
   PipboyDataGroup_ctor();
-  *(0x14 + a1) = a3;
-  *a1 = (uint64_t)(&PTR_PipboyLogData_vftable_PipboyDataGroup);
-  a1[0x13] = (uint64_t)(&PTR_PipboyLogData_vftable_BSTEventSink);
-  *(uint64_t *)((int64_t)a1 + 0xb4) = 0;
-  a1[0x18] = (uint64_t)(&BSTScatterTableKernel_deadbeef_BSFixedString_PipboyObject);
-  *(uint32_t *)((int64_t)a1 + 0xbc) = 0;
-  a1[0x1a] = 0;
-  return a1;
+  *(0x14 + self) = arStatTypeList;
+  *self = (uint64_t)(&PTR_PipboyLogData_vftable_PipboyDataGroup);
+  self[0x13] = (uint64_t)(&PTR_PipboyLogData_vftable_BSTEventSink);
+  *(uint64_t *)((int64_t)self + 0xb4) = 0;
+  self[0x18] = (uint64_t)(&BSTScatterTableKernel_deadbeef_BSFixedString_PipboyObject);
+  ((fields::PipboyLogData *)self)->StatMap_uiLastFree = 0;
+  self[0x1a] = 0;
+  return self;
 }
 }   // namespace ns_PipboyLogData_ctor
 
@@ -278,12 +279,12 @@ namespace ns_PipboyLogData_DoClearSink {
 uint32_t TESObjectREFR_Events_UnregisterForTrackedStatsEvent(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyLogData_DoClearSink(char* arg0)
+uint32_t PipboyLogData_DoClearSink(char* self)
 {
-    if (arg0 != 0) {
-        return TESObjectREFR_Events_UnregisterForTrackedStatsEvent((arg0 + 0x98));
+    if (self != 0) {
+        return TESObjectREFR_Events_UnregisterForTrackedStatsEvent((self + 0x98));
     }
-    return TESObjectREFR_Events_UnregisterForTrackedStatsEvent(arg0);
+    return TESObjectREFR_Events_UnregisterForTrackedStatsEvent(self);
 }
 }   // namespace ns_PipboyLogData_DoClearSink
 
@@ -292,10 +293,10 @@ namespace ns_PipboyLogData_ProcessEvent {
 void PipboyLogData_UpdateStat(char*, char*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t PipboyLogData_ProcessEvent(char* arg0, char* arg1)
+uint32_t PipboyLogData_ProcessEvent(char* self, char* evt)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    PipboyLogData_UpdateStat((arg0 - 0x98), arg1, value1);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((evt + 0x8));
+    PipboyLogData_UpdateStat((self - 0x98), evt, value1);
     return 0;
 }
 }   // namespace ns_PipboyLogData_ProcessEvent

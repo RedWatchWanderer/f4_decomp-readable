@@ -931,15 +931,15 @@ extern uint8_t str_Origin_s[];
 extern uint8_t str_Destination_s[];
 void BSPathingLocation_PrintDebugText(uint64_t, uint64_t, uint64_t);
 
-void BSPathingRequest_PrintDebugText(int64_t argument1,int64_t *argument2)
+void BSPathingRequest_PrintDebugText(int64_t self,int64_t *apDebugText)
 
 {
   uint8_t value1 [272];
 
-  BSPathingLocation_PrintDebugText((uint64_t)(argument1 + 0x10),(uint64_t)(value1),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x30)))((uint64_t)(argument2), (uint64_t)(0), (uint64_t)(1), (uint64_t)(str_Origin_s), (uint64_t)(value1));
-  BSPathingLocation_PrintDebugText((uint64_t)(argument1 + 0x58),(uint64_t)(value1),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback2*>((*argument2 + 0x30)))((uint64_t)(argument2), (uint64_t)(0), (uint64_t)(1), (uint64_t)(str_Destination_s), (uint64_t)(value1));
+  BSPathingLocation_PrintDebugText((uint64_t)(self + 0x10),(uint64_t)(value1),(uint64_t)(0x104));
+  (*reinterpret_cast<const StoredCallback1*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)(str_Origin_s), (uint64_t)(value1));
+  BSPathingLocation_PrintDebugText((uint64_t)(self + 0x58),(uint64_t)(value1),(uint64_t)(0x104));
+  (*reinterpret_cast<const StoredCallback2*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)(str_Destination_s), (uint64_t)(value1));
   return;
 }
 }   // namespace ns_BSPathingRequest_PrintDebugText

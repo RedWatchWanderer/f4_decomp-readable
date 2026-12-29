@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "fields/hkObjectResource.h"
 
 // @f4 0x141940b70
 namespace ns_hkObjectResource_getName {
@@ -87,25 +88,25 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkClass_getName(uint64_t);
 extern uint64_t hkClass_isSuperClass(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkObjectResource_getContentsPointer(int64_t argument1,int64_t argument2)
+uint64_t hkObjectResource_getContentsPointer(int64_t self,int64_t typeName)
 {
-  int64_t *value1;
+  int64_t *classRegistry_m_pntr;
   uint64_t value2;
   uint64_t value3;
-  char *value4;
+  char *isSuperClass;
   uint8_t buffer10 [8];
 
-  if (argument2 != 0) {
-    value1 = *(int64_t **)(argument1 + 0x20);
-    value2 = hkClass_getName((uint64_t)(*(uint64_t *)(argument1 + 0x18)));
-    value2 = ((Callback2R)(*(uint64_t *)(*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(value2));
-    value3 = ((Callback2R)(*(uint64_t *)(*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument2));
-    value4 = (char *)hkClass_isSuperClass((uint64_t)(value3), (uint64_t)(buffer10), (uint64_t)(value2));
-    if (*value4 == '\0') {
+  if (typeName != 0) {
+    classRegistry_m_pntr = *(int64_t * *)&((fields::hkObjectResource *)self)->m_classRegistry_m_pntr;
+    value2 = hkClass_getName((uint64_t)(*(uint64_t *)&((fields::hkObjectResource *)self)->m_topLevelObject_m_class));
+    value2 = ((Callback2R)(*(uint64_t *)(*classRegistry_m_pntr + 0x28)))((uint64_t)(classRegistry_m_pntr), (uint64_t)(value2));
+    value3 = ((Callback2R)(*(uint64_t *)(*classRegistry_m_pntr + 0x28)))((uint64_t)(classRegistry_m_pntr), (uint64_t)(typeName));
+    isSuperClass = (char *)hkClass_isSuperClass((uint64_t)(value3), (uint64_t)(buffer10), (uint64_t)(value2));
+    if (*isSuperClass == '\0') {
       return 0;
     }
   }
-  return *(uint64_t *)(argument1 + 0x10);
+  return *(uint64_t *)&((fields::hkObjectResource *)self)->m_topLevelObject_m_object;
 }
 }   // namespace ns_hkObjectResource_getContentsPointer
 
@@ -323,12 +324,12 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkMemHeapBlockFree_void(uint64_t argument1,uint32_t argument2)
+void hkMemHeapBlockFree_void(uint64_t t,uint32_t n)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(argument2));
+                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(t), (uint64_t)(n));
   return;
 }
 }   // namespace ns_hkMemHeapBlockFree_void

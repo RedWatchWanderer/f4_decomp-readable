@@ -446,19 +446,19 @@ namespace ns_BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call {
 int BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(uint8_t *, char *, uint64_t, uint64_t, ...);
 uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
-void BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call(uint64_t *a1,uint8_t *a2)
+void BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call(uint64_t *self,uint8_t *arsError)
 {
     char *v1;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } m_s418;
 
     m_s418.f1 = (char *)0x0;
     m_s418.f2 = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(m_s418.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *(uint64_t *)*a1,*(uint64_t *)a1[1]);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(m_s418.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *(uint64_t *)*self,*(uint64_t *)self[1]);
     v1 = "";
     if (m_s418.f1 != (char *)0x0) {
         v1 = m_s418.f1;
     }
-    BSFixedString_operator_shl(a2,v1);
+    BSFixedString_operator_shl(arsError,v1);
     return;
 }
 }   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call
@@ -468,16 +468,16 @@ namespace ns_BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call {
 extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call(char* arg0, char* arg1)
+uint32_t BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call(char* self, char* apObject)
 {
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x12;
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value2 = *reinterpret_cast<char**>(self);
+    char* value3 = *reinterpret_cast<char**>((self + 0x18));
     char* value4 = *reinterpret_cast<char**>(value2);
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value6 = *reinterpret_cast<char**>((arg0 + 0x8));
-    (*reinterpret_cast<void (***)(char*, char*, char*, char*, char*)>(value2))[45](value2, arg1, value6, value5, value3);
+    char* value5 = *reinterpret_cast<char**>((self + 0x10));
+    char* value6 = *reinterpret_cast<char**>((self + 0x8));
+    (*reinterpret_cast<void (***)(char*, char*, char*, char*, char*)>(value2))[45](value2, apObject, value6, value5, value3);
     etMemContextS = value1;
     return 1;
 }
@@ -1108,20 +1108,20 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor(CachedErrorM
 // @f4 0x1412e9b70
 namespace ns_BSScript_AutoMultiDispatchCallback_ctor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSScript_AutoMultiDispatchCallback_ctor(char* arg0, char* arg1)
+char* BSScript_AutoMultiDispatchCallback_ctor(char* self, char* aspCallback)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(arg0) = value1;
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(aspCallback);
+    *reinterpret_cast<char**>(self) = value1;
+    char* value2 = *reinterpret_cast<char**>(aspCallback);
     if (value2 != 0) {
-        long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
     }
-    char* value4 = *reinterpret_cast<char**>(arg0);
+    char* value4 = *reinterpret_cast<char**>(self);
     if (value4 != 0) {
         char* value5 = *reinterpret_cast<char**>(value4);
         (*reinterpret_cast<void (***)(char*)>(value4))[3](value4);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_BSScript_AutoMultiDispatchCallback_ctor
 
@@ -1192,17 +1192,17 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_dtor(CachedErrorMe
 // @f4 0x1412e9c30
 namespace ns_BSScript_AutoMultiDispatchCallback_dtor {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSScript_AutoMultiDispatchCallback_dtor(char* arg0)
+void BSScript_AutoMultiDispatchCallback_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         (*reinterpret_cast<void (***)(char*)>(value1))[4](value1);
     }
-    char* value4 = *reinterpret_cast<char**>(arg0);
+    char* value4 = *reinterpret_cast<char**>(self);
     if (value4 != 0) {
-        long value5 = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
-        if (value5 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value6 = *reinterpret_cast<char**>(value4);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[0](value4, 1);
         }
@@ -1382,17 +1382,17 @@ extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSScript_Object_dtor(uint64_t);
 extern uint64_t BSScript_Object_DecRef(uint64_t);
 
-void BSTArray_Clear_BSScript_Object(int64_t *argument1,char argument2)
+void BSTArray_Clear_BSScript_Object(int64_t *self,char abFreeMemory)
 {
   int64_t value1;
   int value2;
   uint64_t value3;
   int64_t *value4;
 
-  value4 = (int64_t *)*argument1;
+  value4 = (int64_t *)*self;
   if (value4 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value3 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value3 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *value4;
         if ((value1 != 0) && (value2 = (int)BSScript_Object_DecRef((uint64_t)(value1)), value2 == 0)) {
@@ -1406,10 +1406,10 @@ void BSTArray_Clear_BSScript_Object(int64_t *argument1,char argument2)
         value3 = value3 - 1;
       } while (value3 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }

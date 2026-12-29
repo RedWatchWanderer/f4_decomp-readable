@@ -29,11 +29,11 @@ uint64_t BSFixedString_ctor_char(uint64_t);
 
 extern unsigned char CombatBlackboardMemberBase_vftable[];
 
-uint64_t CombatBlackboardMemberBase_ctor(uint64_t arg1)
+uint64_t CombatBlackboardMemberBase_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(CombatBlackboardMemberBase_vftable);
-    BSFixedString_ctor_char((arg1 + 8));
-    return arg1;
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(CombatBlackboardMemberBase_vftable);
+    BSFixedString_ctor_char((self + 8));
+    return self;
 }
 }   // namespace ns_CombatBlackboardMemberBase_ctor
 
@@ -43,10 +43,10 @@ uint64_t BSFixedString_dtor(uint64_t, uint64_t, uint64_t, uint64_t);
 
 extern unsigned char CombatBlackboardMemberBase_vftable[];
 
-uint64_t CombatBlackboardMemberBase_dtor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t CombatBlackboardMemberBase_dtor(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(CombatBlackboardMemberBase_vftable);
-    return BSFixedString_dtor((arg1 + 8), arg2, arg3, arg4);
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(CombatBlackboardMemberBase_vftable);
+    return BSFixedString_dtor((self + 8), arg2, arg3, arg4);
 }
 }   // namespace ns_CombatBlackboardMemberBase_dtor
 

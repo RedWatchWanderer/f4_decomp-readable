@@ -560,19 +560,19 @@ void Actor_SetCurrentWeaponEnchantment(uint64_t, uint64_t, uint64_t);
 uint64_t Actor_GetMagicCastingSource_BGSEquipIndex(uint64_t, uint64_t);
 void Actor_SetSelectedSpell(uint64_t, uint64_t, uint64_t);
 
-uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(int64_t *argument1,int64_t argument2)
+uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(int64_t *self,int64_t arEquippedItem)
 
 {
   uint64_t *value1;
-  uint32_t value2;
-  int64_t value3;
+  uint32_t bGSEquipIndex;
+  int64_t currentWeaponEnchantment;
 
-  value1 = (uint64_t *)*argument1;
-  value3 = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)*value1),(uint64_t)(*(uint32_t *)(argument2 + 0x18)));
-  if (value3 == *(int64_t *)value1[1]) {
-    Actor_SetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)*value1),(uint64_t)(0),(uint64_t)(*(uint32_t *)(argument2 + 0x18)));
-    value2 = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex((uint64_t)(*(uint64_t *)*value1),(uint64_t)(*(uint32_t *)(argument2 + 0x18))));
-    Actor_SetSelectedSpell((uint64_t)(*(uint64_t *)*value1),(uint64_t)(value2),(uint64_t)(0));
+  value1 = (uint64_t *)*self;
+  currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)*value1),(uint64_t)(*(uint32_t *)(arEquippedItem + 0x18)));
+  if (currentWeaponEnchantment == *(int64_t *)value1[1]) {
+    Actor_SetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)*value1),(uint64_t)(0),(uint64_t)(*(uint32_t *)(arEquippedItem + 0x18)));
+    bGSEquipIndex = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex((uint64_t)(*(uint64_t *)*value1),(uint64_t)(*(uint32_t *)(arEquippedItem + 0x18))));
+    Actor_SetSelectedSpell((uint64_t)(*(uint64_t *)*value1),(uint64_t)(bGSEquipIndex),(uint64_t)(0));
   }
   return 1;
 }
@@ -582,19 +582,19 @@ uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(int64_t *argument1,in
 namespace ns_EnhanceWeaponEffect_lambda_24ea6ca6_operator_call {
 uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
 
-bool EnhanceWeaponEffect_lambda_24ea6ca6_operator_call(uint64_t *argument1,int64_t argument2)
+bool EnhanceWeaponEffect_lambda_24ea6ca6_operator_call(uint64_t *self,int64_t arEquippedItem)
 
 {
 
-  int64_t value1;
+  int64_t currentWeaponEnchantment;
 
-  argument1 = (uint64_t *)*argument1;
+  self = (uint64_t *)*self;
 
-  value1 = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)argument1[1]),(uint64_t)(*(uint32_t *)(argument2 + 0x18)));
+  currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)self[1]),(uint64_t)(*(uint32_t *)(arEquippedItem + 0x18)));
 
-  *(bool *)*argument1 = value1 == 0;
+  *(bool *)*self = currentWeaponEnchantment == 0;
 
-  return *(char *)*argument1 == '\0';
+  return *(char *)*self == '\0';
 
 }
 }   // namespace ns_EnhanceWeaponEffect_lambda_24ea6ca6_operator_call
@@ -627,15 +627,15 @@ uint32_t EnhanceWeaponEffect_lambda_fe513496_operator_call(Functor* self, Form**
 namespace ns_EnhanceWeaponEffect_lambda_56082231_operator_call {
 extern uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint32_t);
 
-int EnhanceWeaponEffect_lambda_56082231_operator_call(uint64_t *argument1,int64_t *argument2)
+int EnhanceWeaponEffect_lambda_56082231_operator_call(uint64_t *self,int64_t *arEquippedItem)
 {
   uint64_t *value1;
-  int64_t value2;
+  int64_t currentWeaponEnchantment;
 
-  if (*(char *)(*argument2 + 0x1a) == *(char *)*argument1) {
-    value1 = *(uint64_t **)argument1[1];
-    value2 = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1[1]), (uint32_t)((int)argument2[3]));
-    *(bool *)*value1 = value2 != 0;
+  if (*(char *)(*arEquippedItem + 0x1a) == *(char *)*self) {
+    value1 = *(uint64_t **)self[1];
+    currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1[1]), (uint32_t)((int)arEquippedItem[3]));
+    *(bool *)*value1 = currentWeaponEnchantment != 0;
     *(uint8_t *)value1[2] = 1;
     return *(char *)*value1 != '\0';
   }
@@ -1200,9 +1200,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_76cad91b(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_76cad91b(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -1245,9 +1245,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_83504d80(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_83504d80(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -1290,9 +1290,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -1797,16 +1797,16 @@ void* EnhanceWeaponEffect_GetAdditionalActorValue(Obj* self) { return self->m_va
 namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment {
 uint64_t ActiveEffect_QEffectSetting(uint64_t);
 
-uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t arg1)
+uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 {
-    const uint64_t callResult91 = ActiveEffect_QEffectSetting(arg1);
+    const uint64_t callResult91 = ActiveEffect_QEffectSetting(self);
     const uint64_t value141 = *reinterpret_cast<const uint64_t*>(callResult91 + 0x78);
     if (!(value141 == 0)) {
-        const uint64_t callResult241 = ActiveEffect_QEffectSetting(arg1);
+        const uint64_t callResult241 = ActiveEffect_QEffectSetting(self);
         const uint64_t value291 = *reinterpret_cast<const uint64_t*>(callResult241 + 0x78);
         const uint8_t value331 = *reinterpret_cast<const uint8_t*>(value291 + 0x1a);
         if (!(value331 != 0x18)) {
-            const uint64_t callResult421 = ActiveEffect_QEffectSetting(arg1);
+            const uint64_t callResult421 = ActiveEffect_QEffectSetting(self);
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(callResult421 + 0x78);
             return value471;
         } else {

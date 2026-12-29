@@ -185,9 +185,9 @@ Object* BSGetTimeStepModifier_ctor_2(Object* apThis, Arg1* apArg1)
 	apThis->pVtable = hkbModifier_vftable;
 	apThis->u50 = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSGetTimeStepModifier_vftable;
-	unsigned int v0 = apArg1->u58;
+	unsigned int u582 = apArg1->u58;
 	apThis->u30 = apThis->u30 | 2;
-	apThis->u58 = v0;
+	apThis->u58 = u582;
 	return apThis;
 }
 }   // namespace ns_BSGetTimeStepModifier_ctor_2

@@ -72,11 +72,11 @@ void* ExperienceModelData_ctor(ExperienceModelData* apThis, Object* arData)
     result = GamePlayFormulas_GetRequiredExperiencePoints(apThis->m0);
     apThis->CurrentLevelThreshhold = result;
     float result2 = GamePlayFormulas_GetRequiredExperiencePoints((apThis->m0 + 1));
-    float value5 = apThis->CurrentLevelThreshhold;
+    float currentLevelThreshhold = apThis->CurrentLevelThreshhold;
     apThis->NextLevelThresshold = result2;
-    apThis->PointsInThisLevel = result2 - value5;
-    apThis->InitialLevelProgress = (((*(float*)&apThis->m4) - value5) * (1.0f / (result2 - value5)));
-    apThis->FinalLevelProgress = (1.0f / (result2 - value5)) * ((apThis->FinalExperiencePoints) - value5);
+    apThis->PointsInThisLevel = result2 - currentLevelThreshhold;
+    apThis->InitialLevelProgress = (((*(float*)&apThis->m4) - currentLevelThreshhold) * (1.0f / (result2 - currentLevelThreshhold)));
+    apThis->FinalLevelProgress = (1.0f / (result2 - currentLevelThreshhold)) * ((apThis->FinalExperiencePoints) - currentLevelThreshhold);
     return apThis;
 }
 }   // namespace ns_ExperienceModelData_ctor

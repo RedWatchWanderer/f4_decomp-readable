@@ -91,17 +91,17 @@ namespace ns_hknpContactJacobianUtil_getShapeKeyB {
 extern uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 extern uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
-uint32_t hknpContactJacobianUtil_getShapeKeyB(int argument1,int64_t argument2)
+uint32_t hknpContactJacobianUtil_getShapeKeyB(int solverType,int64_t jac)
 {
-  uint64_t value1;
-  int64_t value2;
+  uint64_t jacModHdr;
+  int64_t jacModMfoldData;
 
-  if (argument1 == 1) {
-    return *(uint32_t *)(argument2 + 0x14);
+  if (solverType == 1) {
+    return *(uint32_t *)(jac + 0x14);
   }
-  value1 = hknpStreamContactJacobianUtil_getJacModHdr((uint64_t)(argument2));
-  value2 = hknpStreamContactJacobianUtil_getJacModMfoldData((uint64_t)(value1));
-  return *(uint32_t *)(value2 + 4);
+  jacModHdr = hknpStreamContactJacobianUtil_getJacModHdr((uint64_t)(jac));
+  jacModMfoldData = hknpStreamContactJacobianUtil_getJacModMfoldData((uint64_t)(jacModHdr));
+  return *(uint32_t *)(jacModMfoldData + 4);
 }
 }   // namespace ns_hknpContactJacobianUtil_getShapeKeyB
 
@@ -230,13 +230,13 @@ namespace ns_hknpContactJacobianUtil_disableContacts {
 extern void hknpStreamContactJacobianUtil_disableContact(uint64_t);
 extern void hknpMxContactJacobianUtil_disableContacts(uint64_t, uint64_t);
 
-void hknpContactJacobianUtil_disableContacts(int argument1,uint64_t argument2)
+void hknpContactJacobianUtil_disableContacts(int solverType,uint64_t jac)
 {
-  if (argument1 == 1) {
-    hknpMxContactJacobianUtil_disableContacts((uint64_t)(argument2), (uint64_t)(0));
+  if (solverType == 1) {
+    hknpMxContactJacobianUtil_disableContacts((uint64_t)(jac), (uint64_t)(0));
     return;
   }
-  hknpStreamContactJacobianUtil_disableContact((uint64_t)(argument2));
+  hknpStreamContactJacobianUtil_disableContact((uint64_t)(jac));
   return;
 }
 }   // namespace ns_hknpContactJacobianUtil_disableContacts
@@ -561,13 +561,13 @@ namespace ns_hknpContactJacobianUtil_calculateContactPointsPosition {
 void hknpMxContactJacobianUtil_calculateContactPointsPosition(void* first, void* second, void* third, void* fourth, void* fifth);
 void hknpStreamContactJacobianUtil_calculateContactPointsPosition(void* first, void* second, void* third, void* fourth, void* fifth);
 
-void hknpContactJacobianUtil_calculateContactPointsPosition(int mode, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6)
+void hknpContactJacobianUtil_calculateContactPointsPosition(int mode, void* jac, void* solverInfo, void* motionA, void* motionB, void* manifoldOut)
 {
     if (mode == 1) {
-        hknpMxContactJacobianUtil_calculateContactPointsPosition(arg3, arg2, arg4, arg5, arg6);
+        hknpMxContactJacobianUtil_calculateContactPointsPosition(solverInfo, jac, motionA, motionB, manifoldOut);
         return;
     }
-    hknpStreamContactJacobianUtil_calculateContactPointsPosition(arg3, arg2, arg4, arg5, arg6);
+    hknpStreamContactJacobianUtil_calculateContactPointsPosition(solverInfo, jac, motionA, motionB, manifoldOut);
 }
 }   // namespace ns_hknpContactJacobianUtil_calculateContactPointsPosition
 

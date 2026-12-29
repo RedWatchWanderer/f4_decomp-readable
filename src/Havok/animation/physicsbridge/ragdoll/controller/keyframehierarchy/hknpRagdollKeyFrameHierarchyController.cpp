@@ -303,9 +303,9 @@ struct Self
 void hknpRagdollController_ctor(void* self, void* arg, bool flag);
 void hknpRagdollKeyFrameHierarchyController_init(void* self, void* a, void* b, bool flag);
 
-Self* hknpRagdollKeyFrameHierarchyController_ctor_bool(Self* self, void* arg2, void* arg3, bool flag)
+Self* hknpRagdollKeyFrameHierarchyController_ctor_bool(Self* self, void* ragdoll, void* world, bool flag)
 {
-    hknpRagdollController_ctor(self, arg2, flag);
+    hknpRagdollController_ctor(self, ragdoll, flag);
 
     self->m_vtbl = hknpRagdollKeyFrameHierarchyController_vftable;
     self->m_i4c = 0x80000000;
@@ -320,7 +320,7 @@ Self* hknpRagdollKeyFrameHierarchyController_ctor_bool(Self* self, void* arg2, v
     self->m_pd0 = 0;
     self->m_id8 = 0;
 
-    hknpRagdollKeyFrameHierarchyController_init(self, arg2, arg3, flag);
+    hknpRagdollKeyFrameHierarchyController_init(self, ragdoll, world, flag);
     return self;
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_bool

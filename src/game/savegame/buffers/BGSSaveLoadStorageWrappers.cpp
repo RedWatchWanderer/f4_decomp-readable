@@ -261,8 +261,8 @@ unsigned int BGSSaveLoadFile_GetFilePosition(unsigned __int64);
 
 unsigned int LoadStorageWrapper_GetPosition(Object* apThis)
 {
-	unsigned int r0 = BGSSaveLoadFile_GetFilePosition(apThis->u20);
-	return (unsigned int)r0 - apThis->u28;
+	unsigned int u202 = BGSSaveLoadFile_GetFilePosition(apThis->u20);
+	return (unsigned int)u202 - apThis->u28;
 }
 }   // namespace ns_LoadStorageWrapper_GetPosition
 
@@ -281,11 +281,11 @@ namespace ns_LoadStorageWrapper_Read {
 char* BGSSaveLoadFile_Read(char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t LoadStorageWrapper_Read(char* arg0, char* arg1, char* arg2)
+uint32_t LoadStorageWrapper_Read(char* self, char* auiNumBytes, char* aucBytes)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x20));
-    char* result2 = BGSSaveLoadFile_Read(value1, arg2, arg1);
-    bool value3 = result2 != arg1;
+    char* value1 = *reinterpret_cast<char**>((self + 0x20));
+    char* result2 = BGSSaveLoadFile_Read(value1, aucBytes, auiNumBytes);
+    bool value3 = result2 != auiNumBytes;
     return value3;
 }
 }   // namespace ns_LoadStorageWrapper_Read
@@ -326,14 +326,14 @@ namespace ns_BSStorageDefs_StreamBuffer_ctor {
 void MemoryManager_AutoScrapBuffer_ctor_uint64(uint64_t, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSStorageDefs_StreamBuffer_ctor(char* arg0, char* arg1)
+char* BSStorageDefs_StreamBuffer_ctor(char* self, char* aCapacity)
 {
-    *reinterpret_cast<char**>(arg0) = arg1;
-    uint64_t value1 = reinterpret_cast<uint64_t>(arg0) + 8;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(value1, arg1, 8);
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = value3;
-    return arg0;
+    *reinterpret_cast<char**>(self) = aCapacity;
+    uint64_t value1 = reinterpret_cast<uint64_t>(self) + 8;
+    MemoryManager_AutoScrapBuffer_ctor_uint64(value1, aCapacity, 8);
+    char* value3 = *reinterpret_cast<char**>((self + 0x8));
+    *reinterpret_cast<char**>((self + 0x10)) = value3;
+    return self;
 }
 }   // namespace ns_BSStorageDefs_StreamBuffer_ctor
 
@@ -342,14 +342,14 @@ namespace ns_std_unique_ptr_operator_assign_BSStorageDefs {
 void std_unique_ptr_reset_BSStorageDefs(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* std_unique_ptr_operator_assign_BSStorageDefs(char* arg0, char* arg1)
+char* std_unique_ptr_operator_assign_BSStorageDefs(char* self, char* _Right)
 {
-    if (arg0 != arg1) {
-        char* value1 = *reinterpret_cast<char**>(arg1);
-        *reinterpret_cast<char**>(arg1) = 0;
-        std_unique_ptr_reset_BSStorageDefs(arg0, value1);
+    if (self != _Right) {
+        char* value1 = *reinterpret_cast<char**>(_Right);
+        *reinterpret_cast<char**>(_Right) = 0;
+        std_unique_ptr_reset_BSStorageDefs(self, value1);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_std_unique_ptr_operator_assign_BSStorageDefs
 
@@ -444,10 +444,10 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void MemoryManager_AutoScrapBuffer_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_reset_BSStorageDefs(char* arg0, char* arg1)
+void std_unique_ptr_reset_BSStorageDefs(char* self, char* _Ptr)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    if (arg1 != value1) {
+    char* value1 = *reinterpret_cast<char**>(self);
+    if (_Ptr != value1) {
         if (value1 != 0) {
             MemoryManager_AutoScrapBuffer_dtor((value1 + 0x8));
             int value3 = MemoryManager_Instance_uiinitFence;
@@ -456,7 +456,7 @@ void std_unique_ptr_reset_BSStorageDefs(char* arg0, char* arg1)
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
         }
-        *reinterpret_cast<char**>(arg0) = arg1;
+        *reinterpret_cast<char**>(self) = _Ptr;
     }
 }
 }   // namespace ns_std_unique_ptr_reset_BSStorageDefs

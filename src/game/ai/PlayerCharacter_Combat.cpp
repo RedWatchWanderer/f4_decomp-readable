@@ -31,6 +31,7 @@
 #include "BSTEventSource.h"
 #include "shared/IMovementPlayerControlsFilter.h"
 #include "shared/BGSEquipIndex.h"
+#include "fields/CombatManager.h"
 
 // @f4 0x140efaff0
 namespace ns_PlayerCharacter_Combat_lambda_3763db3e_ctor {
@@ -2161,9 +2162,9 @@ extern "C" {
     extern float real_3f800000;
 }
 
-extern "C" bool CheckLineOfFire(void* param_rcx, void* param_rdx)
+extern "C" bool CheckLineOfFire(void* arLocation, void* arVector)
 {
-    float result = CalculatePickHitFraction(param_rcx, param_rdx, 1);
+    float result = CalculatePickHitFraction(arLocation, arVector, 1);
     return (result >= real_3f800000) != 0;
 }
 }   // namespace ns_CheckLineOfFire
@@ -3003,15 +3004,15 @@ static inline bool AcceptGroup(__int64 a1, __int64 group)
     return *(uint32_t*)((char*)group + 0x98) <= 0;
 }
 
-void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 a0, __int64 a1)
+void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 self, __int64 arFunctor)
 {
     uint32_t i = 0;
-    if (0 < *(uint16_t*)((char*)a0 + 0x1a)) {
+    if (0 < ((fields::CombatManager *)self)->CombatGroups_m_usSize) {
         do {
-            __int64* arr = *(__int64**)((char*)a0 + 0x10);
+            __int64* arr = *(__int64* *)&((fields::CombatManager *)self)->CombatGroups_m_pBase;
             __int64 group = arr[i];
             if (group != 0) {
-                if (AcceptGroup(a1, group)) {
+                if (AcceptGroup(arFunctor, group)) {
                     uint32_t j = 0;
                     if (*(uint32_t*)((char*)group + 0x30) > j) {
                         do {
@@ -3019,7 +3020,7 @@ void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 
                             uint32_t handle = *(uint32_t*)((char*)members + (__int64)j * 0x18);
                             int64_t spmember = GetSmartPointer(handle);
                             if (spmember != 0) {
-                                PlayerEvaluateCombatFunctor_operator_call_Actor((void*)a1, (void*)spmember);
+                                PlayerEvaluateCombatFunctor_operator_call_Actor((void*)arFunctor, (void*)spmember);
                                 __int64 ref = spmember + 0x20;
                                 long n = _InterlockedDecrement((long*)((char*)ref + 8));
                                 if ((n & 0x3ff) == 0) {
@@ -3032,7 +3033,7 @@ void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 
                 }
             }
             i++;
-        } while (i < *(uint16_t*)((char*)a0 + 0x1a));
+        } while (i < ((fields::CombatManager *)self)->CombatGroups_m_usSize);
     }
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor
@@ -3150,11 +3151,11 @@ unsigned char CombatGroup_IsTarget(Arg1*, unsigned __int64);
 
 unsigned char PlayerEvaluateCombatFunctor_operator_call_CombatGroup(Object* apThis, Arg1* apArg1)
 {
-	unsigned char r0 = CombatGroup_IsTarget(apArg1, pPlayer_2);
-	if ((unsigned char)r0)
+	unsigned char target = CombatGroup_IsTarget(apArg1, pPlayer_2);
+	if ((unsigned char)target)
 	{
-	unsigned int v0 = apArg1->u30;
-	apThis->u4 = apThis->u4 + v0;
+	unsigned int u302 = apArg1->u30;
+	apThis->u4 = apThis->u4 + u302;
 	return apArg1->u98 <= 0;
 	}
 	return 0;

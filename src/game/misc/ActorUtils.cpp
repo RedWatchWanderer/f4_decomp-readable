@@ -167,19 +167,19 @@ extern uint64_t KeywordPlayerCanStimpak_pForm;
 uint64_t ExtraDataList_GetInstanceData(uint64_t);
 uint64_t ActorUtils_IsRobot(uint64_t);
 
-uint8_t ActorUtils_PlayerCanStimpak(int64_t argument1)
+uint8_t ActorUtils_PlayerCanStimpak(int64_t arActor)
 
 {
-  uint64_t value1;
+  uint64_t instanceData;
   int64_t value2;
   char value3;
 
   value2 = KeywordPlayerCanStimpak_pForm;
   if (KeywordPlayerCanStimpak_pForm != 0) {
-    value1 = ExtraDataList_GetInstanceData((uint64_t)(*(uint64_t *)(argument1 + 0x100)));
-    value3 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(argument1 + 0x50) + 8)))((uint64_t)(argument1 + 0x50), (uint64_t)(value2), (uint64_t)(value1)));
+    instanceData = ExtraDataList_GetInstanceData((uint64_t)(*(uint64_t *)(arActor + 0x100)));
+    value3 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(arActor + 0x50) + 8)))((uint64_t)(arActor + 0x50), (uint64_t)(value2), (uint64_t)(instanceData)));
     if (value3 != '\0') {
-      value3 = (char)(ActorUtils_IsRobot((uint64_t)(argument1)));
+      value3 = (char)(ActorUtils_IsRobot((uint64_t)(arActor)));
       if (value3 == '\0') {
         return 1;
       }
@@ -195,18 +195,18 @@ typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 uint64_t ExtraDataList_GetInstanceData(uint64_t);
 
-uint8_t ActorUtils_IsRobot(int64_t argument1)
+uint8_t ActorUtils_IsRobot(int64_t arActor)
 
 {
   int64_t value1;
-  uint64_t value2;
+  uint64_t instanceData;
   char value3;
 
   value1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
   value1 = *(int64_t *)(value1 + 0x850);
   if (value1 != 0) {
-    value2 = ExtraDataList_GetInstanceData((uint64_t)(*(uint64_t *)(argument1 + 0x100)));
-    value3 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(argument1 + 0x50) + 8)))((uint64_t)(argument1 + 0x50), (uint64_t)(value1), (uint64_t)(value2)));
+    instanceData = ExtraDataList_GetInstanceData((uint64_t)(*(uint64_t *)(arActor + 0x100)));
+    value3 = (char)((*reinterpret_cast<const StoredCallback1*>((*(int64_t *)(arActor + 0x50) + 8)))((uint64_t)(arActor + 0x50), (uint64_t)(value1), (uint64_t)(instanceData)));
     if (value3 != '\0') {
       return 1;
     }
@@ -806,13 +806,13 @@ char* Actor_GetBodyPartData(char*);
 void ActorUtils_GetBodyPart3D_BGSBodyPartData(char*, char*, char*, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActorUtils_GetBodyPart3D_Actor(char* arg0, char* arg1, uint8_t arg2, uint8_t arg3)
+void ActorUtils_GetBodyPart3D_Actor(char* arActor, char* arePart, uint8_t abCheckFirst, uint8_t abTarget)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*, uint8_t)>(arg0))[139](arg0, arg2);
+    char* value1 = *reinterpret_cast<char**>(arActor);
+    char* result2 = (*reinterpret_cast<char* (***)(char*, uint8_t)>(arActor))[139](arActor, abCheckFirst);
     if (result2 != 0) {
-        char* result3 = Actor_GetBodyPartData(arg0);
-        ActorUtils_GetBodyPart3D_BGSBodyPartData(result3, result2, arg1, arg3);
+        char* result3 = Actor_GetBodyPartData(arActor);
+        ActorUtils_GetBodyPart3D_BGSBodyPartData(result3, result2, arePart, abTarget);
     }
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_Actor
@@ -822,10 +822,10 @@ namespace ns_ActorUtils_GetBodyPart3D_Actor_NiAVObject {
 extern "C" void* Actor_GetBodyPartData(void* self);
 extern "C" void ActorUtils_GetBodyPart3D_BGSBodyPartData(void* a, void* b, void* c, uint8_t d);
 
-extern "C" void ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* self, void* a2, void* a3, uint8_t a4)
+extern "C" void ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* self, void* ar3D, void* arePart, uint8_t abTarget)
 {
     void* r = Actor_GetBodyPartData(self);
-    ActorUtils_GetBodyPart3D_BGSBodyPartData(r, a2, a3, a4);
+    ActorUtils_GetBodyPart3D_BGSBodyPartData(r, ar3D, arePart, abTarget);
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_Actor_NiAVObject
 
@@ -2038,22 +2038,22 @@ int ActorUtils_lambda_fb3c1545_operator_call(Target** slot)
 // @f4 0x140ca73b0
 namespace ns_ActorUtils_lambda_006c0694_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t ActorUtils_lambda_006c0694_operator_call(char* arg0, char* arg1)
+uint32_t ActorUtils_lambda_006c0694_operator_call(char* self, char* apKeyword)
 {
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg1);
-        char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg1))[58](arg1);
+    if (apKeyword != 0) {
+        char* value1 = *reinterpret_cast<char**>(apKeyword);
+        char* result2 = (*reinterpret_cast<char* (***)(char*)>(apKeyword))[58](apKeyword);
         if (result2 != 0) {
-            char* value3 = *reinterpret_cast<char**>(arg0);
+            char* value3 = *reinterpret_cast<char**>(self);
             char* value4 = *reinterpret_cast<char**>((value3 + 0x50));
-            uint8_t result5 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value3 + 0x50)))[1]((value3 + 0x50), arg1, 0);
+            uint8_t result5 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value3 + 0x50)))[1]((value3 + 0x50), apKeyword, 0);
             if (result5 != 0) {
-                char* value6 = *reinterpret_cast<char**>((arg0 + 0x8));
-                *reinterpret_cast<char**>(value6) = arg1;
+                char* value6 = *reinterpret_cast<char**>((self + 0x8));
+                *reinterpret_cast<char**>(value6) = apKeyword;
             }
         }
     }
-    char* value9 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value9 = *reinterpret_cast<char**>((self + 0x8));
     char* value10 = *reinterpret_cast<char**>(value9);
     bool value11 = value10 == 0;
     return value11;
@@ -2111,11 +2111,11 @@ int Owner::operator()(Source* apDamageType, int aiValue)
 // @f4 0x140ca75b0
 namespace ns_ActorUtils_lambda_27bc849b_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t ActorUtils_lambda_27bc849b_operator_call(char* arg0, char* arg1, void* arg2, void* arg3)
+uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void* arg2, void* arg3)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    float value2 = *reinterpret_cast<float*>((arg1 + 0x8));
-    char* value3 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    float value2 = *reinterpret_cast<float*>((arData + 0x8));
+    char* value3 = *reinterpret_cast<char**>(arData);
     char* value4 = *reinterpret_cast<char**>((value1 + 0x58));
     (*reinterpret_cast<void (***)(char*, char*, float, void*)>((value1 + 0x58)))[5]((value1 + 0x58), value3, value2, arg3);
     return 1;
@@ -2464,16 +2464,16 @@ uint64_t BGSInventoryItem_GetInstanceData(uint64_t, uint32_t);
 uint64_t BGSTypedFormValuePair_ForEachPair_ResistanceCollection(uint64_t, uint64_t);
 typedef uint64_t (*MemberCallback_49)(uint64_t);
 
-uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t self, uint64_t arItem)
 {
-    const uint64_t callResult211 = BGSInventoryItem_IsEquipped_uint(arg2, 0);
+    const uint64_t callResult211 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
     if (!(static_cast<uint8_t>(callResult211) == 0)) {
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(arItem);
         if (!(value381 == 0)) {
             const uint8_t value461 = *reinterpret_cast<const uint8_t*>(value381 + 0x1a);
             if (!(value461 != 0x1d)) {
-                const uint64_t callResult571 = BGSInventoryItem_GetInstanceData(arg2, 0);
+                const uint64_t callResult571 = BGSInventoryItem_GetInstanceData(arItem, 0);
                 if (callResult571 != 0) {
                     const uint64_t value841 = *reinterpret_cast<const uint64_t*>(callResult571 + 0x30);
                     const uint64_t callResult911 = BGSTypedFormValuePair_ForEachPair_ResistanceCollection(value301, value841);
@@ -2496,9 +2496,9 @@ uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t arg1, uint64_t arg2)
 namespace ns_ActorUtils_lambda_bfa7a2eb_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int DamageResistanceCollector_operator_call(void*, void*);
-int ActorUtils_lambda_bfa7a2eb_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return DamageResistanceCollector_operator_call(*self, arg2);
+int ActorUtils_lambda_bfa7a2eb_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return DamageResistanceCollector_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -2592,9 +2592,9 @@ extern "C" int32_t ActorUtils_lambda_acc8e3ff_operator_call(ActorUtils_lambda_a2
 namespace ns_ActorUtils_lambda_ba723688_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int ActorUtils_lambda_1d0727b0_operator_call(void*, void*);
-int ActorUtils_lambda_ba723688_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return ActorUtils_lambda_1d0727b0_operator_call(*self, arg2);
+int ActorUtils_lambda_ba723688_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return ActorUtils_lambda_1d0727b0_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -3840,15 +3840,15 @@ extern "C" void BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(void* aContext
 
 // Runs the visitor with the argument as its context.
 // src: reasoned name
-void ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData(void* a1, void* a2, unsigned char a3)
+void ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData(void* arActor, void* apInstanceData, unsigned char abEquip)
 {
-    if (a2 == NULL)
+    if (apInstanceData == NULL)
         return;
 
     void* context[2];
-    context[0] = a1;
-    context[1] = (void*)&a3;
-    BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(context, *(void**)((char*)a2 + 0x38));
+    context[0] = arActor;
+    context[1] = (void*)&abEquip;
+    BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(context, *(void**)((char*)apInstanceData + 0x38));
 }
 }   // namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectARMO_InstanceData
 
@@ -3868,14 +3868,14 @@ struct Ctx
 
 extern "C" void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(void* ctx, void* arg);
 
-void ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData(void* a1, A2* a2, uint8_t a3)
+void ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData(void* arActor, A2* apInstanceData, uint8_t abEquip)
 {
-    if (!a2)
+    if (!apInstanceData)
         return;
     Ctx ctx;
-    ctx.m_pA1 = a1;
-    ctx.m_pA3 = &a3;
-    BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(&ctx, a2->m_pFieldB8);
+    ctx.m_pA1 = arActor;
+    ctx.m_pA3 = &abEquip;
+    BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(&ctx, apInstanceData->m_pFieldB8);
 }
 }   // namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData
 
@@ -4161,15 +4161,15 @@ namespace ns_DamageResistanceCollector_ctor {
 void TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* DamageResistanceCollector_ctor(char* arg0, char* arg1, char* arg2)
+char* DamageResistanceCollector_ctor(char* self, char* arActor, char* arInfo)
 {
-    *reinterpret_cast<char**>(arg0) = arg2;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = 0;
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x300));
+    *reinterpret_cast<char**>(self) = arInfo;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = 0;
+    char* value1 = *reinterpret_cast<char**>((arActor + 0x300));
     if (value1 != 0) {
-        TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(arg1, arg0);
+        TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(arActor, self);
     }
-    return arg0;
+    return self;
 }
 }   // namespace ns_DamageResistanceCollector_ctor
 

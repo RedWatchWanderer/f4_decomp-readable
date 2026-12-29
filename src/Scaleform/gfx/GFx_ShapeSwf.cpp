@@ -16,7 +16,7 @@
 namespace ns_Scaleform_HashSet_Add_FixedSizeHash {
 extern void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_HashSet_Add_FixedSizeHash(uint64_t argument1,int64_t argument2)
+void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
 {
   int64_t value1;
   int64_t value2;
@@ -27,9 +27,9 @@ void Scaleform_HashSet_Add_FixedSizeHash(uint64_t argument1,int64_t argument2)
   do {
     value1 = value2 + -1;
     value2 = value2 + -1;
-    value3 = value3 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + argument2);
+    value3 = value3 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + key);
   } while (value2 != 0);
-  Scaleform_HashSetBase_add_uint_HashsetCachedEntry((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value3));
+  Scaleform_HashSetBase_add_uint_HashsetCachedEntry((uint64_t)(self), (uint64_t)(self), (uint64_t)(key), (uint64_t)(value3));
   return;
 }
 }   // namespace ns_Scaleform_HashSet_Add_FixedSizeHash
@@ -69,18 +69,18 @@ uint64_t Scaleform_Render_ComputeBoundsFill_Scaleform_Render_Matrix2x4_float(uin
 namespace ns_Scaleform_Construct_Scaleform_Render_FillStyleType {
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
-uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t p, uint64_t source)
 {
-    if (!(arg1 == 0)) {
-        const uint32_t value211 = *reinterpret_cast<const uint32_t*>(arg2);
-        *reinterpret_cast<uint32_t*>(arg1) = value211;
-        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    if (!(p == 0)) {
+        const uint32_t value211 = *reinterpret_cast<const uint32_t*>(source);
+        *reinterpret_cast<uint32_t*>(p) = value211;
+        const uint64_t value251 = *reinterpret_cast<const uint64_t*>(source + 0x8);
         if (!(value251 == 0)) {
             Scaleform_RefCountImpl_AddRef(value251);
         }
-        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value391;
-        return arg1;
+        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(source + 0x8);
+        *reinterpret_cast<uint64_t*>(p + 0x8) = value391;
+        return p;
     } else {
         return static_cast<uint64_t>(0);
     }
@@ -263,27 +263,27 @@ struct Vol142318bc0_8_uint32_t
     uint32_t volatile f;
 };
 
-uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint8_t* a0, uint8_t* a1)
+uint8_t* Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint8_t* self, uint8_t* o)
 {
     uint8_t t0;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-    ((Vol142318bc0_8_uint32_t*)(a0))->f = 1;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_GFx_ShapeDataBase_vftable;
-    *(uint64_t*)(a0 + 0x10) = *(uint64_t*)(a1 + 0x10);
-    t0 = *(uint8_t*)(a1 + 0x18);
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    *(uint8_t*)(a0 + 0x18) = (uint8_t)t0;
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_GFx_ConstShapeWithStyles_vftable;
-    ((uint64_t*)(a0 + 0x30))[0] = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x38) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x40) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x48) = (uint64_t)0;
-    Scaleform_GFx_ConstShapeWithStyles_SetStyles(a0, *(uint32_t*)(a1 + 0x28), (uint8_t*)*(uint64_t*)(a1 + 0x20), *(uint32_t*)(a1 + 0x2c), (uint8_t*)(((uint64_t)*(uint32_t*)(a1 + 0x28) << (uint8_t)0x4) + *(uint64_t*)(a1 + 0x20)));
-    *(uint64_t*)(a0 + 0x40) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x48) = (uint64_t)0;
-    ((uint64_t*)(a0 + 0x30))[0] = (uint64_t)0;
-    ((uint64_t*)(a0 + 0x38))[0] = (uint64_t)0;
-    return a0;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+    ((Vol142318bc0_8_uint32_t*)(self))->f = 1;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ShapeDataBase_vftable;
+    *(uint64_t*)(self + 0x10) = *(uint64_t*)(o + 0x10);
+    t0 = *(uint8_t*)(o + 0x18);
+    *(uint64_t*)(self + 0x20) = (uint64_t)0;
+    *(uint8_t*)(self + 0x18) = (uint8_t)t0;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ConstShapeWithStyles_vftable;
+    ((uint64_t*)(self + 0x30))[0] = (uint64_t)0;
+    *(uint64_t*)(self + 0x38) = (uint64_t)0;
+    *(uint64_t*)(self + 0x40) = (uint64_t)0;
+    *(uint64_t*)(self + 0x48) = (uint64_t)0;
+    Scaleform_GFx_ConstShapeWithStyles_SetStyles(self, *(uint32_t*)(o + 0x28), (uint8_t*)*(uint64_t*)(o + 0x20), *(uint32_t*)(o + 0x2c), (uint8_t*)(((uint64_t)*(uint32_t*)(o + 0x28) << (uint8_t)0x4) + *(uint64_t*)(o + 0x20)));
+    *(uint64_t*)(self + 0x40) = (uint64_t)0;
+    *(uint64_t*)(self + 0x48) = (uint64_t)0;
+    ((uint64_t*)(self + 0x30))[0] = (uint64_t)0;
+    ((uint64_t*)(self + 0x38))[0] = (uint64_t)0;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf
 
@@ -940,15 +940,15 @@ typedef uint64_t (*MemberCallback_24)(uint64_t);
 extern unsigned char Scaleform_GFx_ShapeBaseCharacterDef_vftable[];
 extern unsigned char Scaleform_GFx_Resource_vftable[];
 
-uint64_t Scaleform_GFx_ShapeBaseCharacterDef_dtor(uint64_t arg1)
+uint64_t Scaleform_GFx_ShapeBaseCharacterDef_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_ShapeBaseCharacterDef_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_ShapeBaseCharacterDef_vftable);
+    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (!(value191 == 0)) {
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value191 + 0x10);
         (*reinterpret_cast<const MemberCallback_24*>(value281 + 0x10))((value191 + 16));
     }
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
 }
 }   // namespace ns_Scaleform_GFx_ShapeBaseCharacterDef_dtor
@@ -1200,12 +1200,12 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_AllocatorBaseGH_259_Alloc(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t Scaleform_AllocatorBaseGH_259_Alloc(uint64_t arg1, uint64_t size, uint64_t arg3, uint64_t arg4)
 {
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x103;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(value1)->Invoke(arg2, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(value1)->Invoke(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_259_Alloc
@@ -1416,14 +1416,14 @@ uint64_t Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(uint64_t, uint64_t
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_GFx_ConstShapeWithStyles_Clone(uint64_t arg1)
+uint64_t Scaleform_GFx_ConstShapeWithStyles_Clone(uint64_t self)
 {
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x47;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_29*>(value1)->Invoke(arg1, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_29*>(value1)->Invoke(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
     if (!(callResult1 == 0)) {
-        const uint64_t callResult2 = Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(callResult1, arg1);
+        const uint64_t callResult2 = Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(callResult1, self);
         return callResult2;
     }
     return callResult1;
@@ -1841,11 +1841,11 @@ struct Type2_18
 
 unsigned char Scaleform_GFx_StrokeStyleSwfReader_HasTextureFill(Object* apThis)
 {
-	Type2_18* v0 = apThis->p0->p18;
+	Type2_18* p182 = apThis->p0->p18;
 	Type1_0* v1 = apThis->p0;
-	if (v0)
+	if (p182)
 	{
-	if (v0->u10 || v0->u44 != 0xffffffff)
+	if (p182->u10 || p182->u44 != 0xffffffff)
 	{
 	return 1;
 	}
@@ -1953,11 +1953,11 @@ struct Type2_18
 
 unsigned char Scaleform_GFx_StrokeStyleSwfReader_NeedsResolving(Object* apThis)
 {
-	Type2_18* v0 = apThis->p0->p18;
+	Type2_18* p182 = apThis->p0->p18;
 	Type1_0* v1 = apThis->p0;
-	if (v0)
+	if (p182)
 	{
-	if (v0->u44 != 0xffffffff)
+	if (p182->u44 != 0xffffffff)
 	{
 	return 1;
 	}
@@ -2036,18 +2036,18 @@ void Scaleform_ArrayDataBase_dtor_FillStyleType_259(void*);
 unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
 {
 	Localm48 kLocalm48;
-	Type1_38* v0 = (Type1_38*)apArg1->p38;
+	Type1_38* p382 = (Type1_38*)apArg1->p38;
 	kLocalm48.u0 = auiArg0;
-	unsigned __int64 v1 = v0->u30;
+	unsigned __int64 u302 = p382->u30;
 	kLocalm48.u10 = 0;
 	kLocalm48.u18 = 0;
 	kLocalm48.u20 = 0;
 	kLocalm48.u28 = 0;
 	kLocalm48.u30 = 0;
 	kLocalm48.u38 = 0;
-	kLocalm48.u8 = (unsigned __int64)v1;
-	unsigned char r0 = Scaleform_GFx_ShapeSwfReader_Read(&kLocalm48, apArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4));
-	unsigned int v2 = (unsigned char)r0;
+	kLocalm48.u8 = (unsigned __int64)u302;
+	unsigned char read = Scaleform_GFx_ShapeSwfReader_Read(&kLocalm48, apArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4));
+	unsigned int v2 = (unsigned char)read;
 	Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(&kLocalm48.u28);
 	Scaleform_ArrayDataBase_dtor_FillStyleType_259(&kLocalm48.u10);
 	return (unsigned char)v2;

@@ -52,6 +52,7 @@
 #include "havok_base.h"
 #include "BSScrapArray.h"
 #include "shared/StringHandle.h"
+#include "fields/Actor.h"
 
 // @f4 0x140dfc920
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
@@ -419,14 +420,14 @@ void Actor_RestoreFullHealthAndConditions(Object* self);
 
 void Actor_SetNoBleedoutRecovery(Object* self, uint8_t enable)
 {
-    uint32_t flags = *(uint32_t*)((uint8_t*)self + 0x43c);
+    uint32_t flags = ((fields::Actor *)self)->uiFlags;
     uint8_t wasSet = (uint8_t)((flags >> 5) & 1);
 
     if (enable)
         flags |= 0x20;
     else
         flags &= 0xFFFFFFDF;
-    *(uint32_t*)((uint8_t*)self + 0x43c) = flags;
+    ((fields::Actor *)self)->uiFlags = flags;
 
     if (wasSet && !enable)
     {
@@ -625,13 +626,13 @@ void ExtraDataList_SetCombatStyle(char*);
 void CombatController_UpdateCurrentCombatStyle(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_SetCombatStyle(char* arg0)
+void Actor_SetCombatStyle(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x100));
+    char* value1 = *reinterpret_cast<char**>((self + 0x100));
     ExtraDataList_SetCombatStyle(value1);
-    char* value3 = *reinterpret_cast<char**>(arg0);
-    (*reinterpret_cast<void (***)(char*, uint32_t)>(arg0))[13](arg0, 0x80000000);
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x328));
+    char* value3 = *reinterpret_cast<char**>(self);
+    (*reinterpret_cast<void (***)(char*, uint32_t)>(self))[13](self, 0x80000000);
+    char* value5 = *reinterpret_cast<char**>((self + 0x328));
     if (value5 != 0) {
         CombatController_UpdateCurrentCombatStyle(value5);
     }
@@ -1067,11 +1068,11 @@ struct Cls {
     void* f300;             // +0x300
 };
 
-void Actor_InterruptAttack(Cls* p1)
+void Actor_InterruptAttack(Cls* self)
 {
-    if (p1->f300) {
-        Cls* v = p1;
-        Actor_ForEachAttackState_lambda_7ef71a16(p1, &v);
+    if (self->f300) {
+        Cls* v = self;
+        Actor_ForEachAttackState_lambda_7ef71a16(self, &v);
     }
 }
 }   // namespace ns_Actor_InterruptAttack
@@ -1126,10 +1127,10 @@ namespace ns_Actor_IsInCombatWithGuard {
 void CombatGroup_IsInCombatWithGuard(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_IsInCombatWithGuard(char* arg0)
+void Actor_IsInCombatWithGuard(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[242](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[242](self);
     if (result2 != 0) {
         CombatGroup_IsInCombatWithGuard(result2);
     }
@@ -1838,22 +1839,22 @@ uint8_t AIProcess_GetIgnoringCombat(char*);
 bool CombatController_CheckValidTarget(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Actor_CheckValidTarget(char* arg0, char* arg1)
+bool Actor_CheckValidTarget(char* self, char* arRef)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[254](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[254](self);
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>((arg0 + 0x300));
+        char* value3 = *reinterpret_cast<char**>((self + 0x300));
         if (value3 != 0) {
             uint8_t result4 = AIProcess_GetIgnoringCombat(value3);
             if (result4 == 0) {
-                char* value5 = *reinterpret_cast<char**>((arg0 + 0x328));
-                return CombatController_CheckValidTarget(value5, arg1);
+                char* value5 = *reinterpret_cast<char**>((self + 0x328));
+                return CombatController_CheckValidTarget(value5, arRef);
             }
             return true;
         }
-        char* value6 = *reinterpret_cast<char**>((arg0 + 0x328));
-        return CombatController_CheckValidTarget(value6, arg1);
+        char* value6 = *reinterpret_cast<char**>((self + 0x328));
+        return CombatController_CheckValidTarget(value6, arRef);
     }
     return true;
 }
@@ -1920,10 +1921,10 @@ extern "C" {
     bool AIProcess_GetIgnoringCombat(void* param_rcx);
 }
 
-bool Actor_IsIgnoringCombat(void* param_rcx)
+bool Actor_IsIgnoringCombat(void* self)
 {
 
-    void* ptr = *(void**)((uint8_t*)param_rcx + 0x300);
+    void* ptr = *(void* *)&((fields::Actor *)self)->pCurrentProcess;
 
     if (ptr != nullptr)
     {
@@ -1944,26 +1945,26 @@ namespace ns_Actor_HandleCombatProcessLevelChange {
 extern uint64_t pSaveLoadGame;
 void CombatController_ChangeProcessLevel(uint8_t*, int32_t, int32_t);
 
-void Actor_HandleCombatProcessLevelChange(uint8_t* self, int32_t a1, int32_t a2)
+void Actor_HandleCombatProcessLevelChange(uint8_t* self, int32_t aeOldLevel, int32_t aeNewLevel)
 {
     uint64_t t0;
     if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)pSaveLoadGame + 0x360) >> (uint8_t)0x1) & (uint8_t)0x1) != (uint8_t)0x0)) {
         if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)pSaveLoadGame + 0x360) >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            if ((*(uint64_t*)(self + 0x328) == (uint64_t)0)) {
+            if ((*(uint64_t *)&((fields::Actor *)self)->pCombatController == (uint64_t)0)) {
                 return;
             } else {
-                CombatController_ChangeProcessLevel((uint8_t*)*(uint64_t*)(self + 0x328), a1, a2);
+                CombatController_ChangeProcessLevel((uint8_t*)*(uint64_t *)&((fields::Actor *)self)->pCombatController, aeOldLevel, aeNewLevel);
                 return;
             }
         } else {
             return;
         }
     } else {
-        t0 = *(uint64_t*)(self + 0x328);
+        t0 = *(uint64_t *)&((fields::Actor *)self)->pCombatController;
         if ((t0 == (uint64_t)0)) {
             return;
         } else {
-            CombatController_ChangeProcessLevel((uint8_t*)t0, a1, a2);
+            CombatController_ChangeProcessLevel((uint8_t*)t0, aeOldLevel, aeNewLevel);
             return;
         }
     }
@@ -2054,12 +2055,12 @@ namespace ns_Actor_IsInCombatWithActor {
 void CombatGroup_IsTarget(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_IsInCombatWithActor(char* arg0, char* arg1)
+void Actor_IsInCombatWithActor(char* self, char* apActor)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[242](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[242](self);
     if (result2 != 0) {
-        CombatGroup_IsTarget(result2, arg1);
+        CombatGroup_IsTarget(result2, apActor);
     }
 }
 }   // namespace ns_Actor_IsInCombatWithActor
@@ -4476,13 +4477,13 @@ float Actor_CalculateDamagePerSecond(Object*, unsigned int);
 
 void Actor_CalculateCachedDPS(Object* apThis)
 {
-	float r0 = Actor_CalculateDamagePerSecond(apThis, 0);
-	Type1_300* v0 = (Type1_300*)apThis->p300;
-	Type2_58* v1 = v0 ? (Type2_58*)v0->p58 : 0;
+	float calculateDamagePerSecond = Actor_CalculateDamagePerSecond(apThis, 0);
+	Type1_300* p3002 = (Type1_300*)apThis->p300;
+	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
 	v1->u2c = v1->u2c | 8;
-	v1->f10 = r0;
+	v1->f10 = calculateDamagePerSecond;
 	}
 }
 }   // namespace ns_Actor_CalculateCachedDPS
@@ -6310,14 +6311,14 @@ void Actor_SetBleedoutMaxHealth(Owner* owner)
 namespace ns_Actor_SetBleedoutAttacker {
 uint64_t AIProcess_SetBleedoutAttacker(uint64_t, uint64_t);
 
-void Actor_SetBleedoutAttacker(uint64_t arg1, uint64_t arg2)
+void Actor_SetBleedoutAttacker(uint64_t self, uint64_t ahAttacker)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x300);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x300);
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(ahAttacker);
     outputValue1 = value2;
     AIProcess_SetBleedoutAttacker(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return;
@@ -7009,15 +7010,15 @@ extern "C" void ReviveEssentialActor(Obj* self)
 namespace ns_Actor_Combat_lambda_2ed18b72_operator_call {
 uint64_t BGSObjectInstance_operator_assign(uint64_t, uint64_t, uint32_t);
 
-bool Actor_Combat_lambda_2ed18b72_operator_call(uint64_t arg1, uint64_t arg2)
+bool Actor_Combat_lambda_2ed18b72_operator_call(uint64_t self, uint64_t arEquippedWeapon)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arEquippedWeapon + 0x20);
     const uint32_t value131 = *reinterpret_cast<const uint32_t*>(value61 + 0x38);
     if (!((value131 - 1) > 5)) {
-        const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1);
-        BGSObjectInstance_operator_assign(value261, arg2, (value131 - 1));
+        const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
+        BGSObjectInstance_operator_assign(value261, arEquippedWeapon, (value131 - 1));
     }
-    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value341);
     return value391 == static_cast<uint64_t>(0);
 }
@@ -7443,10 +7444,10 @@ int Actor_Combat_lambda_b3304082_operator_call(void* apArg1)
 namespace ns_Actor_Combat_lambda_de5c96e4_operator_call {
 uint64_t BGSObjectInstance_operator_assign(uint64_t);
 
-bool Actor_Combat_lambda_de5c96e4_operator_call(uint64_t arg1, uint64_t arg2)
+bool Actor_Combat_lambda_de5c96e4_operator_call(uint64_t self, uint64_t arEquippedItem)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x20);
     const uint32_t value131 = *reinterpret_cast<const uint32_t*>(value91 + 0x38);
     if (!((value131 - 1) > 5)) {
         const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value61);
@@ -7463,16 +7464,16 @@ namespace ns_Actor_Combat_lambda_e687dbce_operator_call {
 uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t);
 uint64_t BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(uint64_t, uint64_t);
 
-uint32_t Actor_Combat_lambda_e687dbce_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t Actor_Combat_lambda_e687dbce_operator_call(uint64_t self, uint64_t arItem)
 {
-    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arg2, 0);
+    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arItem);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
         if (!(value2 == 0)) {
             const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
             if (!(value4 != 0x2b)) {
-                BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(arg2, value3);
+                BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(arItem, value3);
                 const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value3 + 0x14);
                 return value6;
             }
@@ -9862,20 +9863,20 @@ public:
     InstancePtr instanceData;
 };
 
-uint32_t Actor_ForEachAttackState_lambda_f8e9fa3a(uint8_t* a0, uint64_t a1)
+uint32_t Actor_ForEachAttackState_lambda_f8e9fa3a(uint8_t* self, uint64_t arFunctor)
 {
     uint64_t l28[2];
     uint8_t h8;
     uint64_t h10;
     uint64_t t0;
     uint32_t result;
-    t0 = *(uint64_t*)(a0 + 0x300);
+    t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
     *(uint64_t*)((uint8_t*)l28) = (uint64_t)(uint8_t*)&h8;
-    *(uint64_t*)((uint8_t*)l28 + 0x8) = a1;
+    *(uint64_t*)((uint8_t*)l28 + 0x8) = arFunctor;
     h10 = (uint64_t)((uint8_t*)l28);
     h8 = (uint8_t)0x0;
     result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_be16747a(t0, (uint8_t)0x2b, (uint8_t*)&h10);
-    if (result == 1 && h8 == 0 && (*(uint32_t*)(a0 + 0x130) & 0xe000000) != 0) {
+    if (result == 1 && h8 == 0 && (*(uint32_t*)(self + 0x130) & 0xe000000) != 0) {
         BGSObjectInstance inst(0, 0);
         result = 0;
     }
@@ -10290,9 +10291,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ebd7a76d(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_02a0ea38(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_02a0ea38(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -10348,9 +10349,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e04f3046(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_18455ea0(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_18455ea0(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -10393,9 +10394,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ec6ee90b(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_2ed18b72(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_2ed18b72(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -10438,9 +10439,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6eaaeefb(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_442f7f95(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_442f7f95(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -10483,9 +10484,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6d3f1e98(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_55489624(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_55489624(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -10528,9 +10529,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_8b7375a5(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_8b7375a5(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -10586,9 +10587,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a2b391e2(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_9b50db13(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_9b50db13(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -10631,9 +10632,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_d1f1d820(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_ec6e9f4f(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_ec6e9f4f(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -10676,9 +10677,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7fbd6c2a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_eebc0212(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_eebc0212(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -10721,9 +10722,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_edd8ca52(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_fae163dd(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_fae163dd(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -11063,9 +11064,9 @@ Object* SweepAttackFunctor_ctor(Object* apThis, unsigned __int64 auiArg1, unsign
 	apThis->u10 = auiArg3;
 	apThis->u18 = (unsigned int)auiArg4;
 	Actor_GetCurrentItem_TESObjectWEAP_43(auiArg1, &kLocalm18, (unsigned int)auiArg4);
-	float r1 = Actor_GetAttackReach(apThis->u0, &kLocalm18);
+	float attackReach = Actor_GetAttackReach(apThis->u0, &kLocalm18);
 	Type2_8* v0 = kLocalm18.p8;
-	apThis->f1c = r1;
+	apThis->f1c = attackReach;
 	if (v0)
 	{
 	if (!_InterlockedDecrement(&v0->u8))
@@ -12650,8 +12651,8 @@ extern "C" uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, Functor* f, u
 extern "C" void BSTArray_BSTEventSink_Bleedout_Event_BSTArrayHeapAllocator_RemoveFast(Arr* arr, uint32_t idx, uint32_t n);
 extern "C" void BSTArrayBase_MoveItems(uint32_t* count, void** items, uint32_t idx, uint32_t newCount, uint32_t cnt, uint32_t elemSize);
 
-void BSTEventSource_Bleedout_Event_UnregisterSink(Obj* self, void* arg2) {
-    if (!arg2) {
+void BSTEventSource_Bleedout_Event_UnregisterSink(Obj* self, void* pSink) {
+    if (!pSink) {
         return;
     }
     self->lock.Lock();
@@ -12663,7 +12664,7 @@ void BSTEventSource_Bleedout_Event_UnregisterSink(Obj* self, void* arg2) {
             if (idx != (uint32_t)-1) {
                 goto found_or_remove;
             }
-            if (a->items[i] == arg2) {
+            if (a->items[i] == pSink) {
                 idx = i;
             }
         }
@@ -12677,7 +12678,7 @@ void BSTEventSource_Bleedout_Event_UnregisterSink(Obj* self, void* arg2) {
         if (pos != (uint32_t)-1) {
             void** slot = &a->items[pos];
             if (slot) {
-                *slot = arg2;
+                *slot = pSink;
             }
         }
     } else {
@@ -12688,7 +12689,7 @@ void BSTEventSource_Bleedout_Event_UnregisterSink(Obj* self, void* arg2) {
             if (idx != (uint32_t)-1) {
                 break;
             }
-            if (a->items[i] == arg2) {
+            if (a->items[i] == pSink) {
                 idx = i;
             }
         }
@@ -12703,7 +12704,7 @@ found_or_remove:
         if (idx2 != (uint32_t)-1) {
             break;
         }
-        if (self->arr20.items[i] == arg2) {
+        if (self->arr20.items[i] == pSink) {
             idx2 = i;
         }
     }
@@ -12744,8 +12745,8 @@ extern "C" uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, Functor* f, u
 extern "C" void BSTArray_RemoveFast_ContractedDisease(Arr* arr, uint32_t idx, uint32_t n);
 extern "C" void BSTArrayBase_MoveItems(uint32_t* count, void** items, uint32_t idx, uint32_t newCount, uint32_t cnt, uint32_t elemSize);
 
-void BSTEventSource_ContractedDisease_Event_UnregisterSink(Obj* self, void* arg2) {
-    if (!arg2) {
+void BSTEventSource_ContractedDisease_Event_UnregisterSink(Obj* self, void* pSink) {
+    if (!pSink) {
         return;
     }
     self->lock.Lock();
@@ -12757,7 +12758,7 @@ void BSTEventSource_ContractedDisease_Event_UnregisterSink(Obj* self, void* arg2
             if (idx != (uint32_t)-1) {
                 goto found_or_remove;
             }
-            if (a->items[i] == arg2) {
+            if (a->items[i] == pSink) {
                 idx = i;
             }
         }
@@ -12771,7 +12772,7 @@ void BSTEventSource_ContractedDisease_Event_UnregisterSink(Obj* self, void* arg2
         if (pos != (uint32_t)-1) {
             void** slot = &a->items[pos];
             if (slot) {
-                *slot = arg2;
+                *slot = pSink;
             }
         }
     } else {
@@ -12782,7 +12783,7 @@ void BSTEventSource_ContractedDisease_Event_UnregisterSink(Obj* self, void* arg2
             if (idx != (uint32_t)-1) {
                 break;
             }
-            if (a->items[i] == arg2) {
+            if (a->items[i] == pSink) {
                 idx = i;
             }
         }
@@ -12797,7 +12798,7 @@ found_or_remove:
         if (idx2 != (uint32_t)-1) {
             break;
         }
-        if (self->arr20.items[i] == arg2) {
+        if (self->arr20.items[i] == pSink) {
             idx2 = i;
         }
     }

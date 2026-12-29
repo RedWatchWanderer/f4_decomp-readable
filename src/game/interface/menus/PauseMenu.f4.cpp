@@ -15,6 +15,7 @@
 #include "shared/NiColor.h"
 #include "BSTEventSink.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "fields/PauseMenu.h"
 
 // @f4 0x140b7e6d0
 #pragma push_macro("SF_INLINE")
@@ -1243,9 +1244,9 @@ void PauseMenu_OnBackOutFromLoadGame(void* self, bool aToMainState)
     IMenu_SetMenuCanBeVisible(self, 1);
     *((uint8_t*)self + 0x261) = 1;
     SendUIMessage_StartLoadingScreenFade(false, fLoadGameFadeSecs_uValue_str, (void*)0, 0.0f);
-    const uint32_t& flags = *(uint32_t*)((uint8_t*)self + 0x28);
+    const uint32_t& flags = *(uint32_t *)&((fields::PauseMenu *)self)->MenuObj_Type;
     void* obj30 = *(void**)((uint8_t*)self + 0x30);
-    void* movie = *(void**)((uint8_t*)self + 0x20);
+    void* movie = *(void* *)&((fields::PauseMenu *)self)->MenuObj_pObjectInterface;
     if (aToMainState)
         Scaleform_GFx_Value_ObjectInterface_Invoke(movie, obj30, (void*)0, "ReturnToMainState", (void*)0, 0,
                       (uint8_t)((flags & 0x8f) == 0xa));

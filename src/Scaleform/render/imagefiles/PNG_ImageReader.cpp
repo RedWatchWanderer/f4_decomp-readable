@@ -189,9 +189,9 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_Render_PNG_MemoryBufferImage_dtor(uint64_t arg1)
+uint64_t Scaleform_Render_PNG_MemoryBufferImage_dtor(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     const uint32_t atomicValue171 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value61 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
     if (!(atomicValue171 != 0)) {
         const uint64_t value231 = Scaleform_Memory_pGlobalHeap;
@@ -199,9 +199,9 @@ uint64_t Scaleform_Render_PNG_MemoryBufferImage_dtor(uint64_t arg1)
         reinterpret_cast<DispatchInterface_21*>(value231)->Invoke((value61 & 0xfffffffffffffffcULL));
     }
     const uint64_t value361 = Scaleform_Memory_pGlobalHeap;
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     reinterpret_cast<DispatchInterface_32*>(value361)->Invoke(value431);
-    return Scaleform_Render_Image_dtor(arg1);
+    return Scaleform_Render_Image_dtor(self);
 }
 }   // namespace ns_Scaleform_Render_PNG_MemoryBufferImage_dtor
 
@@ -230,10 +230,10 @@ void Scaleform_Render_FileImageSource_dtor(Object*);
 void Scaleform_Render_PNG_PNGFileImageSource_dtor(Object* apThis)
 {
 	apThis->p0 = Scaleform_Render_PNG_PNGFileImageSource_vftable;
-	Type1_40* v0 = apThis->p40;
-	if (v0)
+	Type1_40* p402 = apThis->p40;
+	if (p402)
 	{
-	v0->V0(1);
+	p402->V0(1);
 	}
 	Scaleform_Render_FileImageSource_dtor(apThis);
 }
@@ -377,10 +377,10 @@ Object* Scaleform_Render_PNG_LibPNGInput_scalar_deleting_dtor(Object* apThis, un
 	{
 	png_destroy_read_struct(&apThis->k8, &apThis->k10, 0);
 	}
-	unsigned __int64 v0 = apThis->u198;
-	if (v0)
+	unsigned __int64 u1982 = apThis->u198;
+	if (u1982)
 	{
-	Scaleform_RefCountImpl_Release(v0);
+	Scaleform_RefCountImpl_Release(u1982);
 	}
 	apThis->p0 = Scaleform_Render_PNG_Input_vftable;
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
@@ -514,12 +514,12 @@ struct SomeClass {
     void* Scaleform_Render_PNG_FileReader_CreateInput(ArgType* arg2);
 };
 
-void* SomeClass::Scaleform_Render_PNG_FileReader_CreateInput(ArgType* arg2) {
-    if (!arg2) return nullptr;
-    if (!arg2->vf02()) return nullptr;
+void* SomeClass::Scaleform_Render_PNG_FileReader_CreateInput(ArgType* self) {
+    if (!self) return nullptr;
+    if (!self->vf02()) return nullptr;
     void* ptr = Scaleform_Memory_pGlobalHeap->Allocate(0x1a8, 0);
     if (!ptr) return nullptr;
-    void* result = Scaleform_Render_PNG_LibPNGInput_ctor(ptr, arg2);
+    void* result = Scaleform_Render_PNG_LibPNGInput_ctor(ptr, self);
     if (!result) return nullptr;
     if (*(uint8_t*)((char*)result + 0x1a0) != 0) return result;
     ((ResultVft*)result)->vf00(1);
@@ -552,10 +552,10 @@ public:
 
 unsigned char Scaleform_Render_PNG_PNGFileImageSource_Decode(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	Type1_40* v0 = apThis->p40;
-	if (v0)
+	Type1_40* p402 = apThis->p40;
+	if (p402)
 	{
-	unsigned char r0 = v0->V3(apThis->u10, auiArg1, auiArg2, auiArg3);
+	unsigned char r0 = p402->V3(apThis->u10, auiArg1, auiArg2, auiArg3);
 	return (unsigned char)r0;
 	}
 	return 0;

@@ -783,14 +783,14 @@ struct ObservedLayout1 {
     uint64_t field30;
 };
 
-void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t arg2)
+void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
 {
     const uint64_t value131 = typed1->field0;
-    if (!(value131 == arg2)) {
-        if (!(arg2 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2)->value);
+    if (!(value131 == pObject)) {
+        if (!(pObject == 0)) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pObject)->value);
         }
-        typed1->field0 = arg2;
+        typed1->field0 = pObject;
         if (!(value131 == 0)) {
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
             if (!(atomicValue381 != 0)) {

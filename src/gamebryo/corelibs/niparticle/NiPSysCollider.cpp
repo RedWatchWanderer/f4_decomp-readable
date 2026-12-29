@@ -48,25 +48,25 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void NiPSysCollider_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
     NiObject_CopyMembers();
-    const uint32_t value291 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x10) = value291;
-    const uint8_t value351 = *reinterpret_cast<const uint8_t*>(arg1 + 0x14);
-    *reinterpret_cast<uint8_t*>(arg2 + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(value351));
-    const uint8_t value421 = *reinterpret_cast<const uint8_t*>(arg1 + 0x15);
-    *reinterpret_cast<uint8_t*>(arg2 + 0x15) = static_cast<uint8_t>(static_cast<uint32_t>(value421));
-    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint32_t value291 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    *reinterpret_cast<uint32_t*>(pkDest + 0x10) = value291;
+    const uint8_t value351 = *reinterpret_cast<const uint8_t*>(self + 0x14);
+    *reinterpret_cast<uint8_t*>(pkDest + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(value351));
+    const uint8_t value421 = *reinterpret_cast<const uint8_t*>(self + 0x15);
+    *reinterpret_cast<uint8_t*>(pkDest + 0x15) = static_cast<uint8_t>(static_cast<uint32_t>(value421));
+    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (!(value491 == 0)) {
         const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491);
-        const uint64_t callResult641 = reinterpret_cast<DispatchInterface_40*>(value491)->Invoke(arg3);
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arg2 + 0x38);
+        const uint64_t callResult641 = reinterpret_cast<DispatchInterface_40*>(value491)->Invoke(kCloning);
+        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(pkDest + 0x38);
         if (!(value701 == callResult641)) {
             if (!(callResult641 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult641)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg2 + 0x38) = callResult641;
+            *reinterpret_cast<uint64_t*>(pkDest + 0x38) = callResult641;
             if (!(value701 == 0)) {
                 const uint32_t atomicValue971 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
                 if (!(atomicValue971 != 0)) {
@@ -151,22 +151,22 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiPSysCollider_LinkObject(uint64_t arg1, uint64_t arg2)
+uint64_t NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiObject_LinkObject();
-    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arg2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult241;
-    const uint64_t callResult361 = NiStream_GetObjectFromLinkID(arg2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = callResult361;
-    const uint64_t callResult481 = NiStream_GetObjectFromLinkID(arg2);
-    const uint64_t value531 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = callResult241;
+    const uint64_t callResult361 = NiStream_GetObjectFromLinkID(kStream);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = callResult361;
+    const uint64_t callResult481 = NiStream_GetObjectFromLinkID(kStream);
+    const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value531 == callResult481) {
         return callResult481;
     } else {
         if (!(callResult481 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult481)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x38) = callResult481;
+        *reinterpret_cast<uint64_t*>(self + 0x38) = callResult481;
         if (value531 == 0) {
             return callResult481;
         } else {

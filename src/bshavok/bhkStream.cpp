@@ -145,32 +145,32 @@ int LoadBinary(NiStream& arStream, hkArray<hkVector4f, hkContainerHeapAllocator>
 namespace ns_bhkStream_SaveBinary_uint {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
-int bhkStream_SaveBinary_hkArray(int64_t argument1,int64_t *argument2)
+int bhkStream_SaveBinary_hkArray(int64_t arStream,int64_t *arArray)
 {
   int value1;
   int64_t *value2;
   int64_t value3;
   int64_t value4;
-  int value5;
+  int index;
   int buffer8 [2];
   uint32_t buffer10 [2];
 
-  buffer8[0] = (int)argument2[1];
-  value2 = *(int64_t **)(argument1 + 0x3a0);
+  buffer8[0] = (int)arArray[1];
+  value2 = *(int64_t **)(arStream + 0x3a0);
   value3 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(buffer8), (uint64_t)(4));
-  value5 = 0;
+  index = 0;
   value2[1] = value2[1] + value3;
   value1 = buffer8[0] * 4;
   if (0 < buffer8[0]) {
     value3 = 0;
     do {
-      value2 = *(int64_t **)(argument1 + 0x3a0);
-      buffer10[0] = *(uint32_t *)(value3 + *argument2);
+      value2 = *(int64_t **)(arStream + 0x3a0);
+      buffer10[0] = *(uint32_t *)(value3 + *arArray);
       value4 = ((Callback3R)(*(uint64_t *)(*value2 + 0x30)))((uint64_t)(value2), (uint64_t)(buffer10), (uint64_t)(4));
-      value5 = value5 + 1;
+      index = index + 1;
       value3 = value3 + 4;
       value2[1] = value2[1] + value4;
-    } while (value5 < buffer8[0]);
+    } while (index < buffer8[0]);
   }
   return value1;
 }
@@ -487,37 +487,37 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t bhkStream_SaveBinary_hkQsTransformf(uint64_t arg1, uint64_t arg2)
+uint64_t bhkStream_SaveBinary_hkQsTransformf(uint64_t arStream, uint64_t arTransf)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_28*>(value1)->Invoke(arg2, 4);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_28*>(value1)->Invoke(arTransf, 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_46*>(value5)->Invoke(arg2 + 0x4, 4);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_46*>(value5)->Invoke(arTransf + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_64*>(value9)->Invoke(arg2 + 0x8, 4);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_64*>(value9)->Invoke(arTransf + 0x8, 4);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_82*>(value13)->Invoke(arg2 + 0x10, 4);
+    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_82*>(value13)->Invoke(arTransf + 0x10, 4);
     *reinterpret_cast<uint64_t*>(value13 + 0x8) = (*reinterpret_cast<const uint64_t*>(value13 + 0x8) + callResult4);
-    const uint64_t value17 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_a0*>(value17)->Invoke(arg2 + 0x14, 4);
+    const uint64_t value17 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_a0*>(value17)->Invoke(arTransf + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value17 + 0x8) = (*reinterpret_cast<const uint64_t*>(value17 + 0x8) + callResult5);
-    const uint64_t value21 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value21)->Invoke(arg2 + 0x18, 4);
+    const uint64_t value21 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value21)->Invoke(arTransf + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value21 + 0x8) = (*reinterpret_cast<const uint64_t*>(value21 + 0x8) + callResult6);
-    const uint64_t value25 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_dc*>(value25)->Invoke(arg2 + 0x1c, 4);
+    const uint64_t value25 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult7 = reinterpret_cast<DispatchInterface_dc*>(value25)->Invoke(arTransf + 0x1c, 4);
     *reinterpret_cast<uint64_t*>(value25 + 0x8) = (*reinterpret_cast<const uint64_t*>(value25 + 0x8) + callResult7);
-    const uint64_t value29 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult8 = reinterpret_cast<DispatchInterface_fa*>(value29)->Invoke(arg2 + 0x20, 4);
+    const uint64_t value29 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult8 = reinterpret_cast<DispatchInterface_fa*>(value29)->Invoke(arTransf + 0x20, 4);
     *reinterpret_cast<uint64_t*>(value29 + 0x8) = (*reinterpret_cast<const uint64_t*>(value29 + 0x8) + callResult8);
-    const uint64_t value33 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult9 = reinterpret_cast<DispatchInterface_118*>(value33)->Invoke(arg2 + 0x24, 4);
+    const uint64_t value33 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult9 = reinterpret_cast<DispatchInterface_118*>(value33)->Invoke(arTransf + 0x24, 4);
     *reinterpret_cast<uint64_t*>(value33 + 0x8) = (*reinterpret_cast<const uint64_t*>(value33 + 0x8) + callResult9);
-    const uint64_t value37 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
-    const uint64_t callResult10 = reinterpret_cast<DispatchInterface_136*>(value37)->Invoke(arg2 + 0x28, 4);
+    const uint64_t value37 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
+    const uint64_t callResult10 = reinterpret_cast<DispatchInterface_136*>(value37)->Invoke(arTransf + 0x28, 4);
     *reinterpret_cast<uint64_t*>(value37 + 0x8) = (*reinterpret_cast<const uint64_t*>(value37 + 0x8) + callResult10);
     return callResult10;
 }
@@ -656,15 +656,15 @@ typedef uint64_t (*HelperCallback_4e)(uint64_t, uint64_t, uint64_t);
 
 extern uint64_t hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-void hkObjectResource_stealContents_hkRootLevelContainer(uint64_t arg1)
+void hkObjectResource_stealContents_hkRootLevelContainer(uint64_t self)
 {
     const uint64_t value1 = hkSingleton_hkBuiltinTypeRegistry_s_instance;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1c*>(value1)->Invoke();
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult2 = hkRootLevelContainer_staticClass();
     const uint64_t callResult3 = hkClass_getName(callResult2);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value4 + 0x48);
-    reinterpret_cast<HelperCallback_4e>(value7)(arg1, callResult3, callResult1);
+    reinterpret_cast<HelperCallback_4e>(value7)(self, callResult3, callResult1);
     return;
 }
 }   // namespace ns_hkObjectResource_stealContents_hkRootLevelContainer

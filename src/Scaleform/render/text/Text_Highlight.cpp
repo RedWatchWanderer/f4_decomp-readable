@@ -3049,15 +3049,15 @@ namespace ns_Scaleform_Render_Text_Highlighter_SetHighlighter {
 
 uint8_t* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(uint8_t*, uint32_t);
 
-bool Scaleform_Render_Text_Highlighter_SetHighlighter(uint8_t* self, uint32_t a1, uint8_t* a2)
+bool Scaleform_Render_Text_Highlighter_SetHighlighter(uint8_t* self, uint32_t id, uint8_t* info)
 {
-    uint8_t* r0;
-    r0 = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(self, a1);
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        *(uint32_t*)(r0 + 0x2c) = *(uint32_t*)(a2);
-        *(uint32_t*)(r0 + 0x30) = *(uint32_t*)(a2 + 0x4);
-        *(uint32_t*)(r0 + 0x34) = *(uint32_t*)(a2 + 0x8);
-        *(uint8_t*)(r0 + 0x38) = (uint8_t)*(uint8_t*)(a2 + 0xc);
+    uint8_t* highlighterPtr;
+    highlighterPtr = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(self, id);
+    if (((uint64_t)highlighterPtr != (uint64_t)0)) {
+        *(uint32_t*)(highlighterPtr + 0x2c) = *(uint32_t*)(info);
+        *(uint32_t*)(highlighterPtr + 0x30) = *(uint32_t*)(info + 0x4);
+        *(uint32_t*)(highlighterPtr + 0x34) = *(uint32_t*)(info + 0x8);
+        *(uint8_t*)(highlighterPtr + 0x38) = (uint8_t)*(uint8_t*)(info + 0xc);
         *(uint8_t*)(self + 0x30) = (uint8_t)0x0; *(uint8_t*)((self + 0x30) + 1) = (uint8_t)0x0;
         return true;
     } else {

@@ -68,17 +68,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void Perks_dtor(int64_t *argument1)
+void Perks_dtor(int64_t *self)
 
 {
   int64_t *value1;
 
-  value1 = (int64_t *)*argument1;
+  value1 = (int64_t *)*self;
   if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
-  value1 = (int64_t *)*argument1;
+  value1 = (int64_t *)*self;
   if (value1 != (int64_t *)0x0) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -91,12 +91,12 @@ void Perks_dtor(int64_t *argument1)
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
-  value1 = (int64_t *)argument1[2];
+  value1 = (int64_t *)self[2];
   if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
-  value1 = (int64_t *)argument1[2];
+  value1 = (int64_t *)self[2];
   if (value1 != (int64_t *)0x0) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -109,12 +109,12 @@ void Perks_dtor(int64_t *argument1)
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
-  value1 = (int64_t *)argument1[1];
+  value1 = (int64_t *)self[1];
   if ((value1 != (int64_t *)0x0) && (*value1 != 0)) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
     *(uint32_t *)(value1 + 2) = 0;
   }
-  value1 = (int64_t *)argument1[1];
+  value1 = (int64_t *)self[1];
   if (value1 != (int64_t *)0x0) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -240,26 +240,26 @@ struct Obj {
     Node* unk10;
 };
 
-extern "C" void Perks_RemovePerk(Obj* self, void* a2, void* a3)
+extern "C" void Perks_RemovePerk(Obj* self, void* arOwner, void* apPerk)
 {
-    if (a3 == nullptr) {
+    if (apPerk == nullptr) {
         return;
     }
     Node* n = self->unk00;
     if (n != nullptr && n->unk10 != 0) {
-        TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, a2, a3, 0);
+        TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, arOwner, apPerk, 0);
         return;
     }
     n = self->unk08;
     if (n != nullptr && n->unk10 != 0) {
-        TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, a2, a3, 0);
+        TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, arOwner, apPerk, 0);
         return;
     }
     n = self->unk10;
     if (n == nullptr || n->unk10 == 0) {
         return;
     }
-    TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, a2, a3, 0);
+    TaskQueueInterface_QueueRemovePerk(TaskQueueInterface_pInstance, arOwner, apPerk, 0);
 }
 }   // namespace ns_Perks_RemovePerk
 
@@ -1224,9 +1224,9 @@ struct Elem1_0
 
 unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

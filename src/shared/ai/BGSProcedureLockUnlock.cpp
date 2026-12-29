@@ -209,14 +209,14 @@ namespace ns_BGSProcedureLock_InitExecState {
 uint64_t BGSProcedureBase_AllocateLocation(uint64_t, uint64_t, uint32_t, uint64_t);
 uint64_t BGSProcedureBase_ParameterArray_GetParam_2(uint64_t, uint32_t, uint64_t);
 
-void BGSProcedureLock_InitExecState(uint64_t arg1, uint64_t arg2)
+void BGSProcedureLock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    BGSProcedureBase_AllocateLocation(arg1, arg2, 0, value1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    BGSProcedureBase_AllocateLocation(self, arContext, 0, value1 + 0x8);
     *reinterpret_cast<uint8_t*>(value1 + 0x10) = 1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arContext);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);
-    const uint64_t callResult2 = BGSProcedureBase_ParameterArray_GetParam_2(arg1 + 0x8, 1, value5);
+    const uint64_t callResult2 = BGSProcedureBase_ParameterArray_GetParam_2(self + 0x8, 1, value5);
     if (!(callResult2 == 0)) {
         const uint8_t value7 = *reinterpret_cast<const uint8_t*>(callResult2 + 0x8);
         *reinterpret_cast<uint8_t*>(value1 + 0x12) = ((static_cast<uint8_t>(static_cast<uint32_t>(value7)) >> 1) & 1);
@@ -504,10 +504,10 @@ uint32_t BGSProcedureUnlock::GetNumParamsExpected()
 namespace ns_BGSProcedureUnlock_InitExecState {
 uint64_t BGSProcedureBase_AllocateLocation(uint64_t, uint64_t, uint32_t, uint64_t);
 
-uint64_t BGSProcedureUnlock_InitExecState(uint64_t arg1, uint64_t arg2)
+uint64_t BGSProcedureUnlock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    const uint64_t callResult1 = BGSProcedureBase_AllocateLocation(arg1, arg2, 0, value1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t callResult1 = BGSProcedureBase_AllocateLocation(self, arContext, 0, value1 + 0x8);
     *reinterpret_cast<uint8_t*>(value1 + 0x10) = 0;
     *reinterpret_cast<uint8_t*>(value1 + 0x12) = 0;
     return callResult1;

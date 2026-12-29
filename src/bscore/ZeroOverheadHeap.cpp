@@ -259,21 +259,21 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t arg1, uint64_t arg2)
+uint32_t ZeroOverheadHeap_GetMemoryStats(uint64_t self, uint64_t apStats)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141b1ac40_13*>(arg1)->Invoke();
-    *reinterpret_cast<uint64_t*>(arg2) = callResult1;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = static_cast<uint64_t>((value4 - value5));
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x10) = static_cast<uint64_t>(value7);
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x20) = 0x38;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x18) = static_cast<uint64_t>(value9);
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x28) = static_cast<uint64_t>((value12 - value13));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface141b1ac40_13*>(self)->Invoke();
+    *reinterpret_cast<uint64_t*>(apStats) = callResult1;
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x20);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x18);
+    *reinterpret_cast<uint64_t*>(apStats + 0x8) = static_cast<uint64_t>((value4 - value5));
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(apStats + 0x10) = static_cast<uint64_t>(value7);
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    *reinterpret_cast<uint32_t*>(apStats + 0x20) = 0x38;
+    *reinterpret_cast<uint64_t*>(apStats + 0x18) = static_cast<uint64_t>(value9);
+    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(apStats + 0x8);
+    *reinterpret_cast<uint64_t*>(apStats + 0x28) = static_cast<uint64_t>((value12 - value13));
     return (value12 - value13);
 }
 }   // namespace ns_ZeroOverheadHeap_GetMemoryStats

@@ -650,22 +650,22 @@ void BSSoundHandle_Release(void*, unsigned char);
 
 void BSTempEffectParticle_StopSounds(Object* apThis)
 {
-	unsigned char r0 = BSSoundHandle_IsValid(&apThis->kf0);
-	if ((unsigned char)r0)
+	unsigned char kf02 = BSSoundHandle_IsValid(&apThis->kf0);
+	if ((unsigned char)kf02)
 	{
 	BSSoundHandle_Stop(&apThis->kf0);
-	unsigned char r2 = BSSoundHandle_IsValid(&apThis->kf0);
-	if ((unsigned char)r2)
+	unsigned char kf03 = BSSoundHandle_IsValid(&apThis->kf0);
+	if ((unsigned char)kf03)
 	{
 	BSSoundHandle_Release(&apThis->kf0, 1);
 	}
 	}
-	unsigned char r4 = BSSoundHandle_IsValid(&apThis->kf8);
-	if ((unsigned char)r4)
+	unsigned char kf82 = BSSoundHandle_IsValid(&apThis->kf8);
+	if ((unsigned char)kf82)
 	{
 	BSSoundHandle_Stop(&apThis->kf8);
-	unsigned char r6 = BSSoundHandle_IsValid(&apThis->kf8);
-	if ((unsigned char)r6)
+	unsigned char kf83 = BSSoundHandle_IsValid(&apThis->kf8);
+	if ((unsigned char)kf83)
 	{
 	BSSoundHandle_Release(&apThis->kf8, 1);
 	}
@@ -2156,16 +2156,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_NiAVObject_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *pp;
     LocalA a;
     a.f8 = 0;
     int status = 0;
     LocalS s;
-    s.f0 = p5;
+    s.f0 = arPreviousValue;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_NiAVObject_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -2366,20 +2366,20 @@ namespace ns_BGSParticleObjectCloneTask_ctor {
 extern uint8_t BGSParticleObjectCloneTask_vftable[];
 void IOTask_ctor(uint64_t, uint64_t, uint8_t);
 
-uint64_t * BGSParticleObjectCloneTask_ctor(uint64_t *argument1,uint64_t *argument2,uint32_t argument3)
+uint64_t * BGSParticleObjectCloneTask_ctor(uint64_t *self,uint64_t *arHandle,uint32_t auiFlags)
 
 {
   uint64_t value1;
 
-  IOTask_ctor((uint64_t)(argument1),(uint64_t)(1),(uint8_t)(1));
-  *argument1 = (uint64_t)BGSParticleObjectCloneTask_vftable;
-  value1 = *argument2;
-  *argument2 = 0;
-  argument1[8] = value1;
-  *(uint32_t *)(argument1 + 9) = argument3;
-  argument1[10] = 0;
-  *(uint32_t *)(argument1 + 0xb) = 0;
-  return argument1;
+  IOTask_ctor((uint64_t)(self),(uint64_t)(1),(uint8_t)(1));
+  *self = (uint64_t)BGSParticleObjectCloneTask_vftable;
+  value1 = *arHandle;
+  *arHandle = 0;
+  self[8] = value1;
+  *(uint32_t *)(self + 9) = auiFlags;
+  self[10] = 0;
+  *(uint32_t *)(self + 0xb) = 0;
+  return self;
 }
 }   // namespace ns_BGSParticleObjectCloneTask_ctor
 

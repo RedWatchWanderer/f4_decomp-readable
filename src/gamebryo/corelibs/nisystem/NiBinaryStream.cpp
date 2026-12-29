@@ -108,7 +108,7 @@ size_t NiBinaryStream::GetLine(char* pBuffer, size_t uiMaxBytes)
 namespace ns_NiBinaryStream_PutS {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 
-int64_t NiBinaryStream_PutS(int64_t *argument1,char *argument2)
+int64_t NiBinaryStream_PutS(int64_t *self,char *pBuffer)
 
 {
 
@@ -116,35 +116,35 @@ int64_t NiBinaryStream_PutS(int64_t *argument1,char *argument2)
 
   int64_t value2;
 
-  int64_t value3;
+  int64_t index;
 
-  value3 = 0;
+  index = 0;
 
-  value1 = *argument2;
+  value1 = *pBuffer;
 
   while( true ) {
 
     if (value1 == '\0') {
 
-      return value3;
+      return index;
 
     }
 
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x30)))((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(1));
+    value2 = (*reinterpret_cast<const StoredCallback1*>((*self + 0x30)))((uint64_t)(self), (uint64_t)(pBuffer), (uint64_t)(1));
 
-    argument2 = argument2 + 1;
+    pBuffer = pBuffer + 1;
 
-    argument1[1] = argument1[1] + value2;
+    self[1] = self[1] + value2;
 
     if (value2 != 1) break;
 
-    value3 = value3 + 1;
+    index = index + 1;
 
-    value1 = *argument2;
+    value1 = *pBuffer;
 
   }
 
-  return value3;
+  return index;
 
 }
 }   // namespace ns_NiBinaryStream_PutS

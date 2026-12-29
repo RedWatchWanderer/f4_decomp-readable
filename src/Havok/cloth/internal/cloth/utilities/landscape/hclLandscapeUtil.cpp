@@ -354,7 +354,7 @@ static inline void Help_1(__int64& v1012, __int64& v1008, __int64& a1)
     v1012 = (__int64)(v1008 - (__int64)(a1));
 }
 
-void hclLandscapeUtil_computeContactPlanesEnd(__int64 a0, __int64 a1)
+void hclLandscapeUtil_computeContactPlanesEnd(__int64 simClothInstance, __int64 contactPlanes)
 {
     __int64 v1006;
     __int64 v1007;
@@ -412,9 +412,9 @@ void hclLandscapeUtil_computeContactPlanesEnd(__int64 a0, __int64 a1)
     __m128 v1058;
     __m128 v1059;
     __m128 v1060;
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 16));
-    v1007 = (__int64)(*(int*)((char*)((__int64)(a0)) + 32));
-    v1008 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 24));
+    v1006 = (__int64)(*(__int64*)((char*)((__int64)(simClothInstance)) + 16));
+    v1007 = (__int64)(*(int*)((char*)((__int64)(simClothInstance)) + 32));
+    v1008 = (__int64)(*(__int64*)((char*)((__int64)(simClothInstance)) + 24));
     v1009 = (float)(*(float*)((char*)(v1006) + 308));
     t5001 = _mm_set1_ps(v1009);
     v1010 = (__m128)(t5001);
@@ -423,13 +423,13 @@ void hclLandscapeUtil_computeContactPlanesEnd(__int64 a0, __int64 a1)
         {
             __int64& v1012_in1 = v1012;
             __int64& v1008_in1 = v1008;
-            __int64& a1_in1 = a1;
+            __int64& a1_in1 = contactPlanes;
             v1012_in1 = (__int64)(v1008_in1 - (__int64)(a1_in1));
         }
         v1013 = hkMath_hkSse_floatHalf;
         v1014 = hkMath_hkSse_floatThree;
         do {
-            v1015 = (__m128)(*(__m128*)((char*)((__int64)(a1))));
+            v1015 = (__m128)(*(__m128*)((char*)((__int64)(contactPlanes))));
             v1016 = (__m128)(v1011);
             v1017 = (__m128)(v1015);
             v1018 = _mm_mul_ps(v1015, v1017);
@@ -460,7 +460,7 @@ void hclLandscapeUtil_computeContactPlanesEnd(__int64 a0, __int64 a1)
             v1042 = _mm_and_ps(v1041, v1031);
             v1043 = _mm_or_ps(v1042, v1039);
             if ((unsigned int)(v1006) != (unsigned int)0) {
-                v1044 = (__m128)(*(__m128*)((char*)(v1012) + (__int64)(a1)));
+                v1044 = (__m128)(*(__m128*)((char*)(v1012) + (__int64)(contactPlanes)));
                 v1045 = _mm_mul_ps(v1044, v1043);
                 v1046 = (__m128)(v1045);
                 v1047 = _mm_unpackhi_ps(v1046, v1043);
@@ -477,9 +477,9 @@ void hclLandscapeUtil_computeContactPlanesEnd(__int64 a0, __int64 a1)
                 v1058 = (__m128)(v1043);
                 v1059 = _mm_unpackhi_ps(v1058, v1057);
                 v1060 = _mm_shuffle_ps(v1043, v1059, (int)196);
-                *(__m128*)((char*)((__int64)(a1))) = (__m128)(v1060);
+                *(__m128*)((char*)((__int64)(contactPlanes))) = (__m128)(v1060);
             }
-            a1 = (__int64)((__int64)(a1) + (__int64)16);
+            contactPlanes = (__int64)((__int64)(contactPlanes) + (__int64)16);
             v1007 = (__int64)(v1007 - (__int64)1);
         } while (v1007 != (__int64)0);
         (__int64)(v1006);
@@ -1393,7 +1393,7 @@ void LocalUInt16Array::hkLocalBuffer_unsigned_short_dtor()
 
 // @f4 0x141fbd6c0
 namespace ns_IteratorAB_next {
-__int64 IteratorAB_next(__int64 a0)
+__int64 IteratorAB_next(__int64 self)
 {
     unsigned int v1004;
     __int64 v1003;
@@ -1415,12 +1415,12 @@ __int64 IteratorAB_next(__int64 a0)
     unsigned int v1020;
     unsigned int v1021;
     unsigned int t2;
-    *(__int64*)((char*)((__int64)(a0)) + 16) += (__int64)16;
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
-    v1004 = (unsigned int)(*(int*)((char*)((__int64)(a0))));
+    *(__int64*)((char*)((__int64)(self)) + 16) += (__int64)16;
+    v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
+    v1004 = (unsigned int)(*(int*)((char*)((__int64)(self))));
     __int64 v1005;
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 16));
-    v1006 = (__int64)((__int64)(a0));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
+    v1006 = (__int64)((__int64)(self));
     do {
         v1007 = (unsigned int)(*(unsigned short*)((char*)(v1003) + 8));
         v1008 = (unsigned int)(*(unsigned short*)((char*)(v1005)));

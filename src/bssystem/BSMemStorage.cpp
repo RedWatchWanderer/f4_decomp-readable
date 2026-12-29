@@ -10755,12 +10755,12 @@ extern void MemoryManager_AutoScrapBuffer_dtor(uint64_t);
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void BSStorage_dtor(uint64_t *argument1)
+void BSStorage_dtor(uint64_t *self)
 {
   int64_t value1;
 
-  *argument1 = reinterpret_cast<uint64_t>(BSStorage_vftable);
-  value1 = argument1[2];
+  *self = reinterpret_cast<uint64_t>(BSStorage_vftable);
+  value1 = self[2];
   if (value1 == 0) {
     return;
   }

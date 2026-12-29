@@ -64,21 +64,21 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSTransform_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void BGSPreviewTransform_InitComponent(uint64_t arg1, uint64_t arg2)
+void BGSPreviewTransform_InitComponent(uint64_t self, uint64_t apForm)
 {
     uint32_t outputValue1;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value61 == 0)) {
-        if (!(arg2 == 0)) {
-            const uint32_t value241 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+        if (!(apForm == 0)) {
+            const uint32_t value241 = *reinterpret_cast<const uint32_t*>(self + 0x8);
             outputValue1 = value241;
             if (!(value241 == 0)) {
-                const uint64_t callResult411 = TESForm_GetFile(arg2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+                const uint64_t callResult411 = TESForm_GetFile(apForm, (static_cast<uint32_t>(apForm) | 0xffffffffu));
                 TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult411);
                 const uint32_t value591 = outputValue1;
                 const uint64_t callResult631 = TESForm_GetFormByNumericID(value591);
                 const uint64_t callResult951 = RTDynamicCast(callResult631, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSTransform_RTTI_Type_Descriptor), 0);
-                *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult951;
+                *reinterpret_cast<uint64_t*>(self + 0x8) = callResult951;
             }
         }
     }

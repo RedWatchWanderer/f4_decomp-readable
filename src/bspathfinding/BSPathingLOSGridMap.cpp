@@ -672,15 +672,15 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(uint64_t arg1, uint64_t arg2)
+uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(uint64_t self, uint64_t apNavMeshInfo)
 {
     uint64_t outputValue1;
     uint64_t result;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = arg2;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = apNavMeshInfo;
     outputValue1 = 0;
-    const uint64_t callResult331 = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult331 = BSNavmeshInfo_GetNavMesh_BSTSmartPointer(apNavMeshInfo, reinterpret_cast<uintptr_t>(&outputValue1));
     if (!(static_cast<uint8_t>(callResult331) != 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
         const uint64_t value651 = outputValue1;
         if (!(value651 == 0)) {
             const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
@@ -695,7 +695,7 @@ uint64_t BSPathingLOSGrid_Setup_BSNavmeshInfo(uint64_t arg1, uint64_t arg2)
             result = callResult331;
         }
     } else {
-        const uint64_t callResult601 = BSPathingLOSGrid_Setup_BSTSmartPointer(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+        const uint64_t callResult601 = BSPathingLOSGrid_Setup_BSTSmartPointer(self, reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value651 = outputValue1;
         if (!(value651 == 0)) {
             const uint32_t atomicValue751 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value651 + 0x8)->fetch_sub(1) - 1);
@@ -2687,10 +2687,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_char_Read(__int64 a0)
+void BSPathingStream_Trait_char_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s9();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_char_Read

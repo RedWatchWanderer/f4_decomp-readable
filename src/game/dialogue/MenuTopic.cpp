@@ -215,17 +215,17 @@ void MenuTopicManager_dtor(Object* apThis)
 	apThis->pVtable8 = MenuTopicManager_vftable_PositionPlayerEvent;
 	MenuTopicManager_ClearData();
 	BSTEventSource_MenuOpenCloseEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->k18, apThis);
-	unsigned __int64 v0 = apThis->u20;
-	if (v0)
+	unsigned __int64 u202 = apThis->u20;
+	if (u202)
 	{
-	unsigned int r2 = BSInputEnableLayer_DecRef(v0);
-	if (!(unsigned int)r2)
+	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
+	if (!(unsigned int)decRef)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u202, false);
 	}
 	}
 	apThis->pVtable8 = BSTEventSink_PositionPlayerEvent_vftable;
@@ -820,36 +820,36 @@ unsigned __int64 InterfaceStrings_QWorkshop_CaravanMenu();
 unsigned char MenuTopicManager_IsCraftingMenuOpen()
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r0 = InterfaceStrings_QWorkshopMenu();
-	unsigned char r1 = UI_GetMenuOpen_BSFixedString(v0, r0);
-	if (!(unsigned char)r1)
+	unsigned __int64 workshopMenu = InterfaceStrings_QWorkshopMenu();
+	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, workshopMenu);
+	if (!(unsigned char)bSFixedString)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r2 = InterfaceStrings_QCookingMenu();
-	unsigned char r3 = UI_GetMenuOpen_BSFixedString(v1, r2);
-	if (!(unsigned char)r3)
+	unsigned __int64 cookingMenu = InterfaceStrings_QCookingMenu();
+	unsigned char bSFixedString2 = UI_GetMenuOpen_BSFixedString(v1, cookingMenu);
+	if (!(unsigned char)bSFixedString2)
 	{
 	unsigned __int64 v2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r4 = InterfaceStrings_QCraftingMenu();
-	unsigned char r5 = UI_GetMenuOpen_BSFixedString(v2, r4);
-	if (!(unsigned char)r5)
+	unsigned __int64 craftingMenu = InterfaceStrings_QCraftingMenu();
+	unsigned char bSFixedString3 = UI_GetMenuOpen_BSFixedString(v2, craftingMenu);
+	if (!(unsigned char)bSFixedString3)
 	{
 	unsigned __int64 v3 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r6 = InterfaceStrings_QExamineMenu();
-	unsigned char r7 = UI_GetMenuOpen_BSFixedString(v3, r6);
-	if (!(unsigned char)r7)
+	unsigned __int64 examineMenu = InterfaceStrings_QExamineMenu();
+	unsigned char bSFixedString4 = UI_GetMenuOpen_BSFixedString(v3, examineMenu);
+	if (!(unsigned char)bSFixedString4)
 	{
 	unsigned __int64 v4 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r8 = InterfaceStrings_QPowerArmorModMenu();
-	unsigned char r9 = UI_GetMenuOpen_BSFixedString(v4, r8);
-	if (!(unsigned char)r9)
+	unsigned __int64 powerArmorModMenu = InterfaceStrings_QPowerArmorModMenu();
+	unsigned char bSFixedString5 = UI_GetMenuOpen_BSFixedString(v4, powerArmorModMenu);
+	if (!(unsigned char)bSFixedString5)
 	{
 	unsigned __int64 v5 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r10 = InterfaceStrings_QWorkshop_CaravanMenu();
-	unsigned char r11 = UI_GetMenuOpen_BSFixedString(v5, r10);
-	if (!(unsigned char)r11)
+	unsigned __int64 caravanMenu = InterfaceStrings_QWorkshop_CaravanMenu();
+	unsigned char bSFixedString6 = UI_GetMenuOpen_BSFixedString(v5, caravanMenu);
+	if (!(unsigned char)bSFixedString6)
 	{
-	return (unsigned char)r11;
+	return (unsigned char)bSFixedString6;
 	}
 	}
 	}
@@ -958,17 +958,17 @@ char* TESObjectREFR_GetHandle(char*, uint64_t*);
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MenuTopicManager_SetLastSpeaker(char* arg0, char* arg1)
+void MenuTopicManager_SetLastSpeaker(char* self, char* apActor)
 {
     uint64_t out1;
-    if (arg1 != 0) {
-        char* result2 = TESObjectREFR_GetHandle(arg1, &out1);
+    if (apActor != 0) {
+        char* result2 = TESObjectREFR_GetHandle(apActor, &out1);
         uint32_t value3 = *reinterpret_cast<uint32_t*>(result2);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = value3;
+        *reinterpret_cast<uint32_t*>((self + 0x18)) = value3;
         return;
     }
     uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = value1;
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = value1;
 }
 }   // namespace ns_MenuTopicManager_SetLastSpeaker
 
@@ -1368,11 +1368,11 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 uint32_t BSInputEnableLayer_DecRef(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MenuTopicManager_ResetInputLayer(char* arg0)
+void MenuTopicManager_ResetInputLayer(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x20));
+    char* value1 = *reinterpret_cast<char**>((self + 0x20));
     if (value1 != 0) {
-        *reinterpret_cast<char**>((arg0 + 0x20)) = 0;
+        *reinterpret_cast<char**>((self + 0x20)) = 0;
         uint32_t result2 = BSInputEnableLayer_DecRef(value1);
         if (result2 == 0) {
             int value3 = MemoryManager_Instance_uiinitFence;

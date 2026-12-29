@@ -236,11 +236,11 @@ unsigned int BGSTerrainChunk_GetTexture(unsigned __int64, unsigned int);
 
 unsigned int BGSTerrainManager_GetNormalTextureForPoint(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u10;
-	if (v0)
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	unsigned __int64 r0 = BGSTerrainNode_GetChunkForPoint(v0, auiArg1, 0);
-	unsigned __int64 v1 = r0;
+	unsigned __int64 chunkForPoint = BGSTerrainNode_GetChunkForPoint(u102, auiArg1, 0);
+	unsigned __int64 v1 = chunkForPoint;
 	if (v1)
 	{
 	return BGSTerrainChunk_GetTexture(v1, 1);
@@ -290,10 +290,10 @@ unsigned int BGSTerrainNode_GetNodeForPoint(unsigned __int64, unsigned __int64, 
 
 unsigned int BGSTerrainManager_GetNodeForPoint(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
 {
-	unsigned __int64 v0 = apThis->u10;
-	if (v0)
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	return BGSTerrainNode_GetNodeForPoint(v0, auiArg1, apArg2->u0);
+	return BGSTerrainNode_GetNodeForPoint(u102, auiArg1, apArg2->u0);
 
 	}
 	return 0;
@@ -444,8 +444,8 @@ void BSCullingProcess_dtor(void*);
 void BGSTerrainManager_UpdateMultiBoundVisibility(Object* apThis, Arg1* apArg1)
 {
 	Localm1a8 kLocalm1a8;
-	unsigned char r0 = BSPreCulledObjects_QEnabled();
-	if (!(unsigned char)r0)
+	unsigned char enabled = BSPreCulledObjects_QEnabled();
+	if (!(unsigned char)enabled)
 	{
 	if (apThis->u10)
 	{
@@ -620,9 +620,9 @@ void BGSTerrainManager_Hide()
 	v1->V45(1);
 	}
 	BGSTerrainChunk_AttachWater(0);
-	Result3* r3 = BSDistantObjectInstanceRenderer_QInstance();
-	Result3* v2 = r3;
-	r3->u70 = 0;
+	Result3* instance = BSDistantObjectInstanceRenderer_QInstance();
+	Result3* v2 = instance;
+	instance->u70 = 0;
 	BGSTerrainManager_bDegradeLODTextures = 1;
 }
 }   // namespace ns_BGSTerrainManager_Hide
@@ -648,13 +648,13 @@ uint64_t TESWorldSpace_GetTerrainManager(uint64_t, uint64_t);
 uint8_t BGSTerrainManager_GetCurrentWorldHasLOD(void)
 
 {
-  int64_t value1;
+  int64_t terrainManager;
   int64_t value2;
 
   value2 = TES_GetWorldSpace((uint64_t)(tes_2));
   if (value2 != 0) {
-    value1 = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
-    if (value1 != 0) {
+    terrainManager = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
+    if (terrainManager != 0) {
       value2 = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
       if (*(char *)(value2 + 0x3d) != '\0') {
         return 1;
@@ -672,19 +672,19 @@ uint64_t BGSTerrainNode_SetMapMode(uint64_t);
 
 extern uint8_t BSSubIndexTriShape_bDisableSegmentedTriShapes;
 
-void BGSTerrainManager_SetMapMode(uint64_t arg1, uint64_t arg2)
+void BGSTerrainManager_SetMapMode(uint64_t self, uint64_t abValue)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x3d);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3d);
     if (!(value1 == 0)) {
-        *reinterpret_cast<uint8_t*>(arg1) = static_cast<uint8_t>(arg2);
-        if (!(static_cast<uint8_t>(arg2) == 0)) {
+        *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(abValue);
+        if (!(static_cast<uint8_t>(abValue) == 0)) {
             BSSubIndexTriShape_bDisableSegmentedTriShapes = 1;
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
             BGSTerrainNode_SetMapMode(value4);
             return;
         }
         BSSubIndexTriShape_bDisableSegmentedTriShapes = 0;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         BGSTerrainNode_LeaveMapMode(value4);
         return;
     }
@@ -709,12 +709,12 @@ void BGSTerrainNode_LoadMapData(unsigned __int64);
 void BGSTerrainManager_LoadMap(Object* apThis)
 {
 	BGSTerrainNode_RefreshSettings();
-	unsigned __int64 r1 = BGSTerrainChunk_AllocateStaticData();
-	unsigned __int64 v0 = apThis->u10;
-	if (v0)
+	unsigned __int64 allocateStaticData = BGSTerrainChunk_AllocateStaticData();
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	unsigned __int64 v1 = r1;
-	BGSTerrainNode_LoadMapData(v0);
+	unsigned __int64 v1 = allocateStaticData;
+	BGSTerrainNode_LoadMapData(u102);
 	return;
 	}
 }
@@ -898,26 +898,26 @@ void FrustumFootprint::BGSTerrainManager_RecomputeQuickCullData(const NiCamera* 
 
 // @f4 0x1407c2d50
 namespace ns_BGSTerrainManager_SetCullState {
-uint32_t BGSTerrainManager_SetCullState(uint64_t arg1, uint64_t arg2)
+uint32_t BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x3a);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3a);
     if (value1 != 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x35) = value2;
-        const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg2 + 0x4);
-        *reinterpret_cast<uint8_t*>(arg1 + 0x3a) = 1;
-        *reinterpret_cast<uint8_t*>(arg1 + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arCullState);
+        *reinterpret_cast<uint32_t*>(self + 0x35) = value2;
+        const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
+        *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;
+        *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
         return static_cast<uint32_t>(value4);
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x35);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = value2;
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg1 + 0x39);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x35) = value6;
-    const uint8_t value8 = *reinterpret_cast<const uint8_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x3a) = 1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x35);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = value2;
+    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x39);
+    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arCullState);
+    *reinterpret_cast<uint32_t*>(self + 0x35) = value6;
+    const uint8_t value8 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
+    *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;
+    *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
     return static_cast<uint32_t>(value8);
 }
 }   // namespace ns_BGSTerrainManager_SetCullState
@@ -944,9 +944,9 @@ void BGSTerrainManager_RestoreCullState(Object* apThis)
 {
 	apThis->u35 = apThis->u30;
 	apThis->u39 = (unsigned char)apThis->u34;
-	unsigned char v0 = apThis->u34;
-	unsigned __int64 r0 = BGSTerrainManager_SetupActiveCullState();
-	unsigned __int64 v1 = r0;
+	unsigned char u342 = apThis->u34;
+	unsigned __int64 setupActiveCullState = BGSTerrainManager_SetupActiveCullState();
+	unsigned __int64 v1 = setupActiveCullState;
 	apThis->u3a = 0;
 }
 }   // namespace ns_BGSTerrainManager_RestoreCullState
@@ -1585,17 +1585,17 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBttDB;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
-uint64_t BGSTerrainManager_RunUpdate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t BGSTerrainManager_RunUpdate(uint64_t self, uint64_t apNode, uint64_t aViewPos, uint64_t apCurrentCell, uint64_t abUpdateVisibility)
 {
-    BGSTerrainNode_Update(arg2, arg3, arg4, (static_cast<uint8_t>(arg5) != 0) ? 0xa7 : 0x87);
+    BGSTerrainNode_Update(apNode, aViewPos, apCurrentCell, (static_cast<uint8_t>(abUpdateVisibility) != 0) ? 0xa7 : 0x87);
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     reinterpret_cast<DispatchInterface_42*>(value2)->Invoke();
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSBttDB;
     reinterpret_cast<DispatchInterface_4f*>(value5)->Invoke();
     const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     reinterpret_cast<DispatchInterface_5c*>(value8)->Invoke();
-    const uint64_t callResult5 = BGSTerrainManager_SetupActiveCullState(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x40) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x40) & 0xffffefffu);
+    const uint64_t callResult5 = BGSTerrainManager_SetupActiveCullState(self);
+    *reinterpret_cast<uint32_t*>(apNode + 0x40) = (*reinterpret_cast<const uint32_t*>(apNode + 0x40) & 0xffffefffu);
     return callResult5;
 }
 }   // namespace ns_BGSTerrainManager_RunUpdate
@@ -1608,13 +1608,13 @@ uint64_t TES_InitDistantTextureBlending(uint64_t);
 extern uint8_t BGSTerrainManager_bLoadScreen;
 extern uint64_t tes_2;
 
-uint64_t BGSTerrainManager_RunUpdate_CellGridShift(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BGSTerrainManager_RunUpdate_CellGridShift(uint64_t self, uint64_t apNode, uint64_t aViewPos, uint64_t apCurrentCell)
 {
     const uint8_t value1 = BGSTerrainManager_bLoadScreen;
     if (value1 != 0) {
-        return arg4;
+        return apCurrentCell;
     }
-    BGSTerrainNode_Update(arg2, arg3, arg4, 0xe2);
+    BGSTerrainNode_Update(apNode, aViewPos, apCurrentCell, 0xe2);
     const uint64_t value3 = tes_2;
     return TES_InitDistantTextureBlending(value3);
 }
@@ -1624,11 +1624,11 @@ uint64_t BGSTerrainManager_RunUpdate_CellGridShift(uint64_t arg1, uint64_t arg2,
 namespace ns_BGSTerrainManager_lambda_03b557a2_operator_call {
 uint64_t BGSTerrainNode_UpdateFade(uint64_t);
 
-uint32_t BGSTerrainManager_lambda_03b557a2_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BGSTerrainManager_lambda_03b557a2_operator_call(uint64_t self, uint64_t apNode, uint64_t arRemove)
 {
-    BGSTerrainNode_UpdateFade(arg2);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint8_t*>(arg3) = static_cast<uint8_t>((value2 & 0x38000) == 0);
+    BGSTerrainNode_UpdateFade(apNode);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apNode + 0x40);
+    *reinterpret_cast<uint8_t*>(arRemove) = static_cast<uint8_t>((value2 & 0x38000) == 0);
     return 1;
 }
 }   // namespace ns_BGSTerrainManager_lambda_03b557a2_operator_call
@@ -1637,11 +1637,11 @@ uint32_t BGSTerrainManager_lambda_03b557a2_operator_call(uint64_t arg1, uint64_t
 namespace ns_BGSTerrainManager_lambda_03b557a2_helper_func_cdecl {
 uint64_t BGSTerrainNode_UpdateFade();
 
-uint32_t BGSTerrainManager_lambda_03b557a2_helper_func_cdecl(uint64_t arg1, uint64_t arg2)
+uint32_t BGSTerrainManager_lambda_03b557a2_helper_func_cdecl(uint64_t apNode, uint64_t arRemove)
 {
     BGSTerrainNode_UpdateFade();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
-    *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>((value2 & 0x38000) == 0);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apNode + 0x40);
+    *reinterpret_cast<uint8_t*>(arRemove) = static_cast<uint8_t>((value2 & 0x38000) == 0);
     return 1;
 }
 }   // namespace ns_BGSTerrainManager_lambda_03b557a2_helper_func_cdecl

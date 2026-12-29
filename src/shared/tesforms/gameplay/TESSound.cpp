@@ -606,22 +606,22 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSSoundDescriptorForm_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void TESSound_InitItemImpl(uint64_t arg1, uint64_t arg2)
+void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
-        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg1 + 0x68);
+        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x68);
         outputValue1 = value191;
         if (!(value191 == 0)) {
-            const uint64_t callResult331 = TESForm_GetFile(arg1, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+            const uint64_t callResult331 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult331);
             const uint32_t value511 = outputValue1;
             const uint64_t callResult551 = TESForm_GetFormByNumericID(value511);
             const uint64_t callResult871 = RTDynamicCast(callResult551, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSSoundDescriptorForm_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x68) = callResult871;
+            *reinterpret_cast<uint64_t*>(self + 0x68) = callResult871;
         }
-        TESForm_SetInitialized(arg1, 1);
+        TESForm_SetInitialized(self, 1);
     }
 }
 }   // namespace ns_TESSound_InitItemImpl
@@ -731,10 +731,10 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
     }
-    __int64 value2 = (__int64)(MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, 448, 16, 1));
+    __int64 allocate = (__int64)(MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, 448, 16, 1));
     __int64 ptr2 = 0;
-    if (value2 != 0) {
-        ptr2 = BSFadeNode_ctor(value2);
+    if (allocate != 0) {
+        ptr2 = BSFadeNode_ctor(allocate);
     }
     __int64 ptr3 = arsp3d.ptr;
     if (ptr3 != ptr2) {

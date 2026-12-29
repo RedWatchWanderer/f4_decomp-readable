@@ -352,14 +352,14 @@ extern uint64_t sBloodSplatterAlpha01OPTFilename_uValue_str;
 extern uint64_t sBloodSplatterColor01OPTFilename_uValue_str;
 extern uint64_t sBloodSplatterFlare01Filename_uValue_str;
 
-uint64_t ScreenSplatterTextureManager_Begin(uint64_t arg1)
+uint64_t ScreenSplatterTextureManager_Begin(uint64_t self)
 {
     const uint64_t value1 = sBloodSplatterAlpha01OPTFilename_uValue_str;
-    BSTextureDB_Request_char(value1, arg1 + 0x8, 1, 0, 0, 0, 0, 0, 1);
+    BSTextureDB_Request_char(value1, self + 0x8, 1, 0, 0, 0, 0, 0, 1);
     const uint64_t value3 = sBloodSplatterColor01OPTFilename_uValue_str;
-    BSTextureDB_Request_char(value3, arg1, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    BSTextureDB_Request_char(value3, self, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
     const uint64_t value5 = sBloodSplatterFlare01Filename_uValue_str;
-    const uint64_t callResult3 = BSTextureDB_Request_char(value5, arg1 + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    const uint64_t callResult3 = BSTextureDB_Request_char(value5, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
     return callResult3;
 }
 }   // namespace ns_ScreenSplatterTextureManager_Begin
@@ -455,20 +455,20 @@ uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-void BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup(uint64_t arg1, uint32_t arg2, uint32_t arg3)
+void BSTArray_unsigned_short_BSTArrayHeapAllocator_InitialSetup(uint64_t self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+    localState1.value2 = self;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(arg1 + 0x10, reinterpret_cast<uintptr_t>(&localState1), (arg2 > arg3) ? arg2 : arg3, 2);
+    const uint64_t callResult1 = BSTArrayBase_InitialReserve(self + 0x10, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 2);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        if (!(arg3 == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x10) = arg3;
+        if (!(aiInitialSize == 0)) {
+            *reinterpret_cast<uint32_t*>(self + 0x10) = aiInitialSize;
             return;
         }
         return;

@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "NiPoint2.h"
 #include "NiPoint4.h"
+#include "stddef.h"
 
 // @f4 0x141cca4e0
 namespace ns_BSOcclusionPlane_WithinFrustum {
@@ -50,12 +51,10 @@ public:
 
 // src: PC_PDB_2019 0x141cca4e0
 bool BSOcclusionPlane::WithinFrustum(const NiFrustumPlanes &aPlanes, bool abViewHitPlane, const NiPoint3 &akViewIntersection) throw() {
-#if defined(__clang__) && defined(_WIN32)
-  static_assert(__builtin_offsetof(BSOcclusionPlane, kCenter) == 0x10, "center");
-  static_assert(__builtin_offsetof(BSOcclusionPlane, kHalfExtents) == 0x60, "extents");
-  static_assert(__builtin_offsetof(BSOcclusionPlane, kCachedVertices) == 0xd8, "vertices");
-  static_assert(__builtin_offsetof(BSOcclusionPlane, bDisabledPlanes) == 0x108, "planes");
-#endif
+  static_assert(offsetof(BSOcclusionPlane, kCenter) == 0x10, "center");
+  static_assert(offsetof(BSOcclusionPlane, kHalfExtents) == 0x60, "extents");
+  static_assert(offsetof(BSOcclusionPlane, kCachedVertices) == 0xd8, "vertices");
+  static_assert(offsetof(BSOcclusionPlane, bDisabledPlanes) == 0x108, "planes");
   UpdateVertices();
   NiPoint3 kpoints[4];
   memcpy_s(kpoints, sizeof(kpoints), kCachedVertices, sizeof(kpoints));

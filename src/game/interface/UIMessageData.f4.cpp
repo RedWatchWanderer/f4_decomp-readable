@@ -777,7 +777,7 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void DialogueMenuUtils_SetButtonText(uint8_t a1,uint8_t *a2,uint8_t a3, bool a4)
+void DialogueMenuUtils_SetButtonText(uint8_t byButtonID,uint8_t *astrButtonText,uint8_t abyChallengeValue, bool abAlreadySaid)
 {
     struct { uint8_t *v; } w_self;
     uint64_t *v2;
@@ -786,19 +786,19 @@ void DialogueMenuUtils_SetButtonText(uint8_t a1,uint8_t *a2,uint8_t a3, bool a4)
     uint64_t *s28 [2];
 
     MemoryContextScope ctx0(0x42);
-    if ((a1 < 4) && (a3 < 8)) {
+    if ((byButtonID < 4) && (abyChallengeValue < 8)) {
         UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData ((uint8_t *)s28);
         v2 = s28[0];
         v4 = "";
-        if (*(char **)a2 != (char *)0x0) {
-            v4 = *(char **)a2;
+        if (*(char **)astrButtonText != (char *)0x0) {
+            v4 = *(char **)astrButtonText;
         }
         ((BSString *)((uint8_t *)(s28[0] + 4)))->Set((char const *)(v4), 0);
-        *(uint8_t *)(v2 + 3) = a1;
+        *(uint8_t *)(v2 + 3) = byButtonID;
         v3 = ((uint8_t *)&(InterfaceStrings::QDialogueSetButtonText()));
         BSFixedString_operator_assign((uint8_t *)(v2 + 6),v3);
-        *(uint8_t *)(v2 + 7) = a3;
-        *(bool *)((int64_t)v2 + 0x39) = a4;
+        *(uint8_t *)(v2 + 7) = abyChallengeValue;
+        *(bool *)((int64_t)v2 + 0x39) = abAlreadySaid;
         w_self.v = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         v3 = ((uint8_t *)&(InterfaceStrings::QDialogueMenu()));
         UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData (w_self.v,v3,6, (uint8_t *)s28);

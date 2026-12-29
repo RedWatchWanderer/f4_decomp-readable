@@ -223,12 +223,12 @@ void* hkpConstraintData_getSolverResults(unsigned __int64 size, void* p)
 namespace ns_hkpConstraintData_addInstance {
 extern void hkString_memSet(uint64_t, uint64_t);
 
-void hkpConstraintData_addInstance(uint64_t argument1,int64_t argument2)
+void hkpConstraintData_addInstance(uint64_t self,int64_t runtime)
 {
-  if (argument2 == 0) {
+  if (runtime == 0) {
     return;
   }
-  hkString_memSet((uint64_t)(argument2), (uint64_t)(0));
+  hkString_memSet((uint64_t)(runtime), (uint64_t)(0));
   return;
 }
 }   // namespace ns_hkpConstraintData_addInstance
@@ -1448,8 +1448,8 @@ struct hkpConstraintAtom * hkpSetupStabilizationAtom::next() const
 // @f4 0x1419c8a10
 namespace ns_hkpStiffSpringConstraintAtom_next {
 // Returns a pointer to the member at offset 0xC of the supplied object.
-void* hkpStiffSpringConstraintAtom_next(void* a1) {
-    return (char*)a1 + 0xC;
+void* hkpStiffSpringConstraintAtom_next(void* self) {
+    return (char*)self + 0xC;
 }
 }   // namespace ns_hkpStiffSpringConstraintAtom_next
 

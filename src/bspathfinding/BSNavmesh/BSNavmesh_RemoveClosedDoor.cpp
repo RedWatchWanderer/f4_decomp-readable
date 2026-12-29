@@ -476,10 +476,10 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
-    uint64_t ExtraEdgeInfo_pBuffer;
+    uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t DoorPortals_pBuffer;
+    uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     BSTArray<BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator> ClosedDoors;

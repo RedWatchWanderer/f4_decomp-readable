@@ -416,16 +416,16 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint8_t* BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create(uint8_t* self)
 {
-    uint8_t* r0;
+    uint8_t* allocate;
     if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    r0 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x140, 0, false);
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        PathingRequest_ctor(r0);
-        *(uint64_t*)(r0) = (uint64_t)PathingRequestRotate_vftable;
-        *(uint32_t*)(r0 + 0xd8) = (((uint32_t*)(r0 + 0xd8))[0] | 0x200);
-        return r0;
+    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x140, 0, false);
+    if (((uint64_t)allocate != (uint64_t)0)) {
+        PathingRequest_ctor(allocate);
+        *(uint64_t*)(allocate) = (uint64_t)PathingRequestRotate_vftable;
+        *(uint32_t*)(allocate + 0xd8) = (((uint32_t*)(allocate + 0xd8))[0] | 0x200);
+        return allocate;
     } else {
         return 0;
     }

@@ -586,12 +586,12 @@ struct SinkRecord
 
 // Registers a sink that points at the owner's sub-object.
 // src: reasoned name
-void BSBoneMap_CreateBoneMap(void* self, void* a2)
+void BSBoneMap_CreateBoneMap(void* self, void* ap3D)
 {
     SinkRecord record;
     record.m_pOwner = (char*)self + 0x18;
     record.m_bEnd = 0;
-    BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(a2, &record);
+    BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(ap3D, &record);
 }
 }   // namespace ns_BSBoneMap_CreateBoneMap
 
@@ -870,7 +870,7 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 a1)
     __int64 v1021;
     __int64 v1022;
     __int64 v1023;
-    unsigned char v1028;
+    unsigned char niAVObject;
     __int64 v1037;
     __int64 v1038;
     __int64 v1039;
@@ -889,7 +889,7 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 a1)
     __int64 v1060;
     unsigned int v1061;
     __int64 v1062;
-    unsigned char v1067;
+    unsigned char noOpPreviousValueFunctor;
     __int64 v1076;
     __int64 v1090;
     __int64 v1091;
@@ -897,7 +897,7 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 a1)
     __int64 v1093;
     unsigned int v1094;
     __int64 v1095;
-    unsigned char v1100;
+    unsigned char noOpPreviousValueFunctor2;
     unsigned int v1110;
     __int64 v_lh2;
     v1004 = (__int64)((__int64)(a1));
@@ -911,8 +911,8 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 a1)
                 v1021 = (__int64)(*(__int64*)((char*)(v1005)));
                 v1022 = (__int64)(v1004 + (__int64)16);
                 v1023 = (__int64)(v1021 + (__int64)8);
-                v1028 = (unsigned char)BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject((__int64)(v1023), (__int64)(v1022));
-                if (v1028 != (unsigned char)0) goto LocalL;
+                niAVObject = (unsigned char)BSTScatterTableBase_QContainsKeyImpl_BSFixedString_NiAVObject((__int64)(v1023), (__int64)(v1022));
+                if (niAVObject != (unsigned char)0) goto LocalL;
             }
             v1037 = (__int64)(*(__int64*)((char*)(v1004) + 16));
             v1038 = (__int64)(v1004 + (__int64)16);
@@ -928,8 +928,8 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 a1)
             v1060 = (__int64)((__int64)&a1);
             v1061 = (unsigned int)(v1056);
             v1062 = (__int64)(v1042);
-            v1067 = (unsigned char)BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1057), (int)((int)(v1061)), (__int64)(v1059), (__int64)(v1060), (__int64)(v1058));
-            if (v1067 == (unsigned char)0) {
+            noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor((__int64)(v1062), (__int64)(v1057), (int)((int)(v1061)), (__int64)(v1059), (__int64)(v1060), (__int64)(v1058));
+            if (noOpPreviousValueFunctor == (unsigned char)0) {
                 do {
                     v1076 = (__int64)(v1042);
                     BSTScatterTableBase_Rehash_BSFixedString_NiAVObject((__int64)(v1076));
@@ -939,8 +939,8 @@ int FillBoneMapFunctor_operator_call(__int64 a0, __int64 a1)
                     v1093 = (__int64)(v1038);
                     v1094 = (unsigned int)(v1056);
                     v1095 = (__int64)(v1042);
-                    v1100 = (unsigned char)BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor((__int64)(v1095), (__int64)(v1090), (int)((int)(v1094)), (__int64)(v1093), (__int64)(v1092), (__int64)(v1091));
-                } while (v1100 == (unsigned char)0);
+                    noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_BSFixedString_NiAVObject_NoOpPreviousValueFunctor((__int64)(v1095), (__int64)(v1090), (int)((int)(v1094)), (__int64)(v1093), (__int64)(v1092), (__int64)(v1091));
+                } while (noOpPreviousValueFunctor2 == (unsigned char)0);
             }
         }
     }

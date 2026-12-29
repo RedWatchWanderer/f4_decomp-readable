@@ -32,6 +32,8 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/Form.h"
+#include "fields/Actor.h"
+#include "fields/CombatController.h"
 
 // @f4 0x141083fd0
 namespace ns_CombatManager_lambda_3763db3e_ctor {
@@ -156,12 +158,12 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 extern unsigned char NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 
-uint64_t CombatManager_dtor(uint64_t arg1)
+uint64_t CombatManager_dtor(uint64_t self)
 {
     CombatManager_ClearData();
     CombatMathUtilities_Shutdown();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_vftable);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_vftable);
     const uint64_t callResult3 = NiFree_NiMemoryDefines(value3);
     BSTSingletonSDMBase_pinstanceS_CombatManager = 0;
     return callResult3;
@@ -637,11 +639,11 @@ uint64_t CombatManager_ForEachCombatant_lambda_0170166f(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 
-uint64_t CombatManager_QueueCombatJobs(uint64_t arg1, uint64_t arg2)
+uint64_t CombatManager_QueueCombatJobs(uint64_t self, uint64_t arJobList)
 {
     uint64_t outputValue1;
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_CombatManager;
-    outputValue1 = arg2;
+    outputValue1 = arJobList;
     const uint64_t callResult1 = CombatManager_ForEachCombatant_lambda_0170166f(value1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -819,35 +821,35 @@ void Actor_InitiateSpectator(uint64_t, uint64_t);
 void SpectatorPackage_AddThreatFromActorToCombatTarget(uint64_t, uint64_t);
 void CombatManager_AddLocalActor(uint64_t, uint64_t);
 
-void CombatManager_AddSpectatorForCombatGroup(uint64_t argument1,int64_t argument2,int64_t argument3)
+void CombatManager_AddSpectatorForCombatGroup(uint64_t self,int64_t apSpectator,int64_t apCombatant)
 
 {
 
-  int64_t value1;
+  int64_t pCurrentProcess2;
 
   int64_t value2;
 
-  if (argument2 != argument3) {
+  if (apSpectator != apCombatant) {
 
-    value1 = *(int64_t *)(argument2 + 0x300);
+    pCurrentProcess2 = *(int64_t *)&((fields::Actor *)apSpectator)->pCurrentProcess;
 
-    value2 = *(int64_t *)(value1 + 0x20);
+    value2 = *(int64_t *)(pCurrentProcess2 + 0x20);
 
     if ((value2 == 0) || (*(char *)(value2 + 0x24) != '\x18')) {
 
-      Actor_InitiateSpectator((uint64_t)(argument2),(uint64_t)(argument3));
+      Actor_InitiateSpectator((uint64_t)(apSpectator),(uint64_t)(apCombatant));
 
-      value2 = *(int64_t *)(value1 + 0x20);
+      value2 = *(int64_t *)(pCurrentProcess2 + 0x20);
 
     }
 
     if ((value2 != 0) && (*(char *)(value2 + 0x24) == '\x18')) {
 
-      SpectatorPackage_AddThreatFromActorToCombatTarget((uint64_t)(value2),(uint64_t)(argument3));
+      SpectatorPackage_AddThreatFromActorToCombatTarget((uint64_t)(value2),(uint64_t)(apCombatant));
 
     }
 
-    CombatManager_AddLocalActor((uint64_t)(argument1),(uint64_t)(argument2));
+    CombatManager_AddLocalActor((uint64_t)(self),(uint64_t)(apSpectator));
 
   }
 
@@ -879,26 +881,26 @@ static inline int64_t GetSmartPointer(uint32_t handle)
   return sptarget;
 }
 
-bool CombatManager_GetWantToHelpTarget(uint64_t a1, uint64_t a2, int64_t *a3)
+bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t *apAttacker)
 {
   uint32_t u3;
   int64_t l4;
   char c5;
   int64_t l6;
-  int64_t l7;
+  int64_t index;
   uint32_t u8;
 
-  l6 = (**(code_t **)(*a3 + 0x790))(a3);
+  l6 = (**(code_t **)(*apAttacker + 0x790))(apAttacker);
   if (l6 == 0) {
     return 0;
   }
   u3 = *(uint32_t *)(l6 + 0x18);
   u8 = 0;
   if (u3 != 0) {
-    l7 = 0;
+    index = 0;
     do {
-      l4 = GetSmartPointer(*(uint32_t *)(l7 + *(int64_t *)(l6 + 8)));
-      c5 = CombatManager_GetWanttoHelpGroup(a1, a2, (int64_t *)(l4));
+      l4 = GetSmartPointer(*(uint32_t *)(index + *(int64_t *)(l6 + 8)));
+      c5 = CombatManager_GetWanttoHelpGroup(self, apActor, (int64_t *)(l4));
       if (c5 != '\0') {
         if (l4 != 0) {
           int64_t *sub90 = (int64_t *)(l4 + 0x20);
@@ -915,7 +917,7 @@ bool CombatManager_GetWantToHelpTarget(uint64_t a1, uint64_t a2, int64_t *a3)
         }
       }
       u8 = u8 + 1;
-      l7 = l7 + 0xd0;
+      index = index + 0xd0;
     } while (u8 < u3);
   }
   return 0;
@@ -1590,8 +1592,8 @@ void BSJobs_JobList_AddJob(unsigned __int64, void*, unsigned int, unsigned int);
 unsigned int CombatManager_lambda_0170166f_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
-	Result0* r0 = Actor_GetActorHandle(auiArg1, &kLocal8);
-	BSJobs_JobList_AddJob(apThis->u0, CombatUpdateJob, r0->u0, 0);
+	Result0* actorHandle = Actor_GetActorHandle(auiArg1, &kLocal8);
+	BSJobs_JobList_AddJob(apThis->u0, CombatUpdateJob, actorHandle->u0, 0);
 	return 1;
 }
 }   // namespace ns_CombatManager_lambda_0170166f_operator_call
@@ -1682,30 +1684,30 @@ float Actor_CalculateCombatStrength(unsigned __int64, unsigned __int64);
 
 unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned char r0 = Actor_IsFleeing(auiArg1);
-	if ((unsigned char)r0)
+	unsigned char fleeing = Actor_IsFleeing(auiArg1);
+	if ((unsigned char)fleeing)
 	{
 	return 1;
 	}
 	if (apThis->p0->u0)
 	{
-	unsigned int r1 = Actor_RequestDetectionLevel(pPlayer_2, auiArg1, 3);
-	if ((int)((unsigned int)r1) <= 0)
+	unsigned int requestDetectionLevel = Actor_RequestDetectionLevel(pPlayer_2, auiArg1, 3);
+	if ((int)((unsigned int)requestDetectionLevel) <= 0)
 	{
 	return 1;
 	}
 	}
-	float r2 = TESObjectREFR_GetHealth(auiArg1);
-	Type3_10* v0 = (Type3_10*)apThis->p10;
-	float v1 = r2 + apThis->p8->f0;
+	float health = TESObjectREFR_GetHealth(auiArg1);
+	Type3_10* p102 = (Type3_10*)apThis->p10;
+	float v1 = health + apThis->p8->f0;
 	apThis->p8->f0 = v1;
-	float r3 = Actor_CalculateCombatStrength(auiArg1, pPlayer_2);
-	float v2 = r3 + v0->f0;
-	v0->f0 = v2;
-	Type4_18* v3 = (Type4_18*)apThis->p18;
-	float r4 = Actor_CalculateCombatStrength(pPlayer_2, auiArg1);
-	float v4 = (r4 * r2) + v3->f0;
-	v3->f0 = v4;
+	float calculateCombatStrength = Actor_CalculateCombatStrength(auiArg1, pPlayer_2);
+	float v2 = calculateCombatStrength + p102->f0;
+	p102->f0 = v2;
+	Type4_18* p182 = (Type4_18*)apThis->p18;
+	float calculateCombatStrength2 = Actor_CalculateCombatStrength(pPlayer_2, auiArg1);
+	float v4 = (calculateCombatStrength2 * health) + p182->f0;
+	p182->f0 = v4;
 	return 1;
 }
 }   // namespace ns_CombatManager_lambda_f5130914_operator_call
@@ -1732,9 +1734,9 @@ extern "C" int Actor_RequestDetectionLevel(void* aPlayer, void* aArg, int aMode)
 
 // Reports whether the query result is non-positive.
 // src: reasoned name
-int CombatManager_lambda_92949aaf_helper_func_cdecl(void* a1)
+int CombatManager_lambda_92949aaf_helper_func_cdecl(void* apMember)
 {
-    int result = Actor_RequestDetectionLevel(pPlayer_2, a1, 3);
+    int result = Actor_RequestDetectionLevel(pPlayer_2, apMember, 3);
     return result <= 0;
 }
 }   // namespace ns_CombatManager_lambda_92949aaf_helper_func_cdecl
@@ -1986,7 +1988,7 @@ static inline int64_t GetSmartPointer(uint32_t handle)
     return spmember;
 }
 
-int CombatManager_ForEachCombatant_lambda_0170166f(__int64 a0, __int64 a1)
+int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunctor)
 {
     __int64 v1008;
     unsigned int v1011;
@@ -2002,12 +2004,12 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 a0, __int64 a1)
     __int64 v1035;
     __int64 v1036;
     __int64 v1037;
-    __int64 v1042;
+    __int64 actorHandle;
     __int64 v1051;
     unsigned int v1053;
     unsigned int v1054;
     __int64 v1068;
-    unsigned int v1071;
+    unsigned int interlockedDecrement;
     unsigned int v1086;
     unsigned int v1090;
     __int64 v_lh2;
@@ -2016,9 +2018,9 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 a0, __int64 a1)
     unsigned int t16;
     v1008 = (unsigned int)((unsigned int)0);
     v1011 = (unsigned int)((unsigned int)(v1008));
-    if ((unsigned short)(v1008) < (unsigned short)*(unsigned short*)((char*)((__int64)(a0)) + 26)) {
+    if ((unsigned short)(v1008) < (unsigned short)*(unsigned short*)((char*)((__int64)(self)) + 26)) {
         do {
-            v1012 = (__int64)(*(__int64*)((char*)(a0) + 16));
+            v1012 = (__int64)(*(__int64*)((char*)(self) + 16));
             v1013 = (unsigned int)(v1011);
             v1014 = (__int64)(*(__int64*)((char*)(v1012) + (v1013)*8));
             if (v1014 != (__int64)0) {
@@ -2035,15 +2037,15 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 a0, __int64 a1)
                         if (v1035 != (__int64)0) {
                             v1036 = (__int64)((__int64)&v_lh2);
                             v1037 = (__int64)(v1035);
-                            v1042 = (__int64)Actor_GetActorHandle((__int64)(v1037), (__int64)(v1036));
-                            v1051 = (__int64)(*(__int64*)((char*)(a1)));
-                            v1053 = (unsigned int)(*(int*)((char*)(v1042)));
+                            actorHandle = (__int64)Actor_GetActorHandle((__int64)(v1037), (__int64)(v1036));
+                            v1051 = (__int64)(*(__int64*)((char*)(arFunctor)));
+                            v1053 = (unsigned int)(*(int*)((char*)(actorHandle)));
                             v1054 = (unsigned int)((unsigned int)0);
                             BSJobs_JobList_AddJob((__int64)(v1051), CombatUpdateJob, (int)((int)(v1053)), (int)((int)(v1054)));
                             v1068 = (__int64)(v1035 + (__int64)32);
                             t14 = (__int64)((__int64)&*(int*)((char*)(v1068) + 8));
-                            v1071 = (int)_InterlockedDecrement((long*)(t14));
-                            t16 = (unsigned int)(v1071 & (unsigned int)1023);
+                            interlockedDecrement = (int)_InterlockedDecrement((long*)(t14));
+                            t16 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                             if (t16 == (unsigned int)0) {
                                 (*(__int64*)((char*)(v1068)));
                                 ((vc0*)(v1068))->s1();
@@ -2053,7 +2055,7 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 a0, __int64 a1)
                     } while (v1015 < (unsigned int)*(int*)((char*)(v1014) + 48));
                 }
             }
-            v1086 = (unsigned int)(*(unsigned short*)((char*)(a0) + 26));
+            v1086 = (unsigned int)(*(unsigned short*)((char*)(self) + 26));
             v1011 = (unsigned int)(v1011 + (unsigned int)1);
         } while (v1011 < v1086);
     }
@@ -2087,7 +2089,7 @@ static inline int64_t GetSmartPointer(uint32_t handle)
     return spmember;
 }
 
-int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 a0)
+int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
 {
     __int64 v1007;
     __int64 v1008;
@@ -2105,7 +2107,7 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 a0)
     __int64 v1033;
     __int64 v1034;
     unsigned int v1035;
-    unsigned int v1037;
+    unsigned int interlockedDecrement;
     __int64 v1038;
     unsigned int v1052;
     unsigned int v1055;
@@ -2113,9 +2115,9 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 a0)
     __int64 t8;
     unsigned int t10;
     v1007 = (unsigned int)((unsigned int)0);
-    v1008 = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(self));
     v1009 = (unsigned int)((unsigned int)(v1007));
-    if ((unsigned short)(v1007) < (unsigned short)*(unsigned short*)((char*)((__int64)(a0)) + 26)) {
+    if ((unsigned short)(v1007) < (unsigned short)*(unsigned short*)((char*)((__int64)(self)) + 26)) {
         do {
             v1010 = (__int64)(*(__int64*)((char*)(v1008) + 16));
             v1011 = (unsigned int)(v1009);
@@ -2136,8 +2138,8 @@ int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 a0)
                             v1034 = (__int64)(v1033 + (__int64)32);
                             v1035 = (unsigned int)((int)(-1));
                             t8 = (__int64)((__int64)&*(int*)((char*)(v1034) + 8));
-                            v1037 = (int)_InterlockedDecrement((long*)(t8));
-                            t10 = (unsigned int)(v1037 & (unsigned int)1023);
+                            interlockedDecrement = (int)_InterlockedDecrement((long*)(t8));
+                            t10 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
                             if (t10 == (unsigned int)0) {
                                 v1038 = (__int64)(*(__int64*)((char*)(v1034)));
                                 ((vc0*)(v1034))->s1();
@@ -2787,8 +2789,8 @@ unsigned __int64 BSTScatterTableBase_dtor_CombatMagicEffectData(void*);
 
 void CombatMagicEffectDataManager_dtor(Object* apThis)
 {
-	unsigned __int64 r0 = BSTScatterTableBase_dtor_CombatMagicEffectData(&apThis->k10);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k102 = BSTScatterTableBase_dtor_CombatMagicEffectData(&apThis->k10);
+	unsigned __int64 v0 = k102;
 	BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = 0;
 }
 }   // namespace ns_CombatMagicEffectDataManager_dtor
@@ -3471,8 +3473,8 @@ unsigned __int64 BSTScatterTableBase_dtor_CombatMagicEffectData(void*);
 
 void BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy(Object* apThis)
 {
-	unsigned __int64 r0 = BSTScatterTableBase_dtor_CombatMagicEffectData(&apThis->k10);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k102 = BSTScatterTableBase_dtor_CombatMagicEffectData(&apThis->k10);
+	unsigned __int64 v0 = k102;
 	BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy
@@ -4254,7 +4256,7 @@ namespace ns_CombatController_QLowMovementDelta {
 // src: reasoned - float at offset 0x90
 float CombatController_QLowMovementDelta(void* self)
 {
-    return *(float*)((char*)self + 0x90);
+    return ((fields::CombatController *)self)->fLowMovementDelta;
 }
 }   // namespace ns_CombatController_QLowMovementDelta
 

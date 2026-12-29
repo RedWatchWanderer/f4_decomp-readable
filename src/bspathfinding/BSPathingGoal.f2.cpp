@@ -115,19 +115,19 @@ void BSPathingGoal::ComputeTargetAngle(const NiPoint3& arLocation, const NiPoint
 
 // @f4 0x142503940
 namespace ns_BSPathingGoal_SetPointToFace {
-uint32_t BSPathingGoal_SetPointToFace(uint64_t arg1, uint64_t arg2, float arg3)
+uint32_t BSPathingGoal_SetPointToFace(uint64_t self, uint64_t arPoint, float afTolerance)
 {
-    *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x3b) & 0xfb);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x3b) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x3b) | 8);
+    *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) & 0xfb);
+    *reinterpret_cast<uint8_t*>(self + 0x3b) = (*reinterpret_cast<const uint8_t*>(self + 0x3b) | 8);
     const float value81 = 1.17549435e-38f;
-    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value151;
-    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value191;
-    const uint32_t value251 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value251;
-    if (!(arg3 == value81)) {
-        *reinterpret_cast<float*>(arg1 + 0xc) = arg3;
+    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arPoint);
+    *reinterpret_cast<uint32_t*>(self) = value151;
+    const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x4) = value191;
+    const uint32_t value251 = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value251;
+    if (!(afTolerance == value81)) {
+        *reinterpret_cast<float*>(self + 0xc) = afTolerance;
     }
     return value251;
 }

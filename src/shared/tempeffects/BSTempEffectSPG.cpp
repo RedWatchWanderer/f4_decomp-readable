@@ -695,13 +695,13 @@ uint64_t BGSShaderParticleGeometryData_CreateShaderGeometry(uint64_t, float, flo
 
 extern float fPrecipWindMult_uValue_str;
 
-void BSTempEffectSPG_CreateGeometry(uint64_t arg1)
+void BSTempEffectSPG_CreateGeometry(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (value1 == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value2 != 0) {
         return;
     }
@@ -709,9 +709,9 @@ void BSTempEffectSPG_CreateGeometry(uint64_t arg1)
     const float value4 = *reinterpret_cast<const float*>(callResult1 + 0x320);
     const uint64_t callResult2 = Sky_GetInstance();
     const float value6 = fPrecipWindMult_uValue_str;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     const float value8 = *reinterpret_cast<const float*>(callResult2 + 0x31c);
-    BGSShaderParticleGeometryData_CreateShaderGeometry(value7, (value6 * value8), value4, arg1 + 0x38);
+    BGSShaderParticleGeometryData_CreateShaderGeometry(value7, (value6 * value8), value4, self + 0x38);
     return;
 }
 }   // namespace ns_BSTempEffectSPG_CreateGeometry
@@ -1315,10 +1315,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_BGSShaderParticleGeometryData_BSTempEffectSPG_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_BGSShaderParticleGeometryData_BSTempEffectSPG_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSShaderParticleGeometryData(table);
     }
 }
@@ -1330,11 +1330,11 @@ uint64_t ITempEffectFactory_RegisterFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable[];
 
-uint64_t ConcreteTempEffectFactory_BSTempEffectSPG_6_ctor(uint64_t arg1)
+uint64_t ConcreteTempEffectFactory_BSTempEffectSPG_6_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable);
-    ITempEffectFactory_RegisterFactory(6, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable);
+    ITempEffectFactory_RegisterFactory(6, self);
+    return self;
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_ctor
 
@@ -1398,11 +1398,11 @@ uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 extern unsigned char ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable[];
 extern unsigned char ITempEffectFactory_vftable[];
 
-uint64_t ConcreteTempEffectFactory_BSTempEffectSPG_6_dtor(uint64_t arg1)
+uint64_t ConcreteTempEffectFactory_BSTempEffectSPG_6_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable);
     ITempEffectFactory_UnregisterFactory(6);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
     return reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
 }
 }   // namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_dtor

@@ -1136,17 +1136,17 @@ void AlarmPackage_AddCrime(Object* apThis, unsigned __int64 auiArg1)
 	Result1* v1;
 	if (r1)
 	{
-	unsigned __int64 v0 = apThis->uc8;
+	unsigned __int64 uc82 = apThis->uc8;
 	r1->u8 = 0;
-	r1->u0 = (unsigned __int64)v0;
+	r1->u0 = (unsigned __int64)uc82;
 	v1 = (Result1*)r1;
 	}
 	else
 	{
 	v1 = 0;
 	}
-	unsigned __int64 v2 = apThis->ud0;
-	v1->u8 = v2;
+	unsigned __int64 ud02 = apThis->ud0;
+	v1->u8 = ud02;
 	apThis->ud0 = (unsigned __int64)v1;
 	apThis->uc8 = auiArg1;
 	return;

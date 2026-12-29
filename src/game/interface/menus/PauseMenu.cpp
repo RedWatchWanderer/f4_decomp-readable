@@ -740,12 +740,12 @@ void IMenu_SetMenuCanBeVisible(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PauseMenu_DoLoadGame(char* arg0, uint32_t arg1)
+void PauseMenu_DoLoadGame(char* self, uint32_t aiSaveIndex)
 {
-    *reinterpret_cast<uint8_t*>((arg0 + 0x261)) = 0x0;
-    IMenu_SetMenuCanBeVisible(arg0, 0);
+    *reinterpret_cast<uint8_t*>((self + 0x261)) = 0x0;
+    IMenu_SetMenuCanBeVisible(self, 0);
     char* value2 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    UISaveLoadManager_LoadSavedGame(value2, arg1);
+    UISaveLoadManager_LoadSavedGame(value2, aiSaveIndex);
 }
 }   // namespace ns_PauseMenu_DoLoadGame
 
@@ -770,8 +770,8 @@ void PauseMenu_DoSaveGame(void*, unsigned int auiArg1)
 	UISaveLoadManager_OverwriteSave(v0, (unsigned int)auiArg1 - 1);
 	}
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-	unsigned __int64 r2 = InterfaceStrings_QPauseMenu();
-	UIMessageQueue_AddMessage(v1, r2, 3);
+	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
+	UIMessageQueue_AddMessage(v1, pauseMenu, 3);
 }
 }   // namespace ns_PauseMenu_DoSaveGame
 
@@ -1708,14 +1708,14 @@ void UIMessage_ctor(char*);
 extern char BSUIMessageData_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSUIMessageData_ctor(char* arg0)
+char* BSUIMessageData_ctor(char* self)
 {
-    UIMessage_ctor(arg0);
-    *reinterpret_cast<char**>((arg0 + 0x18)) = 0;
-    *reinterpret_cast<char**>(arg0) = BSUIMessageData_vftable;
-    BSFixedString_ctor((arg0 + 0x20));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = 0x0;
-    return arg0;
+    UIMessage_ctor(self);
+    *reinterpret_cast<char**>((self + 0x18)) = 0;
+    *reinterpret_cast<char**>(self) = BSUIMessageData_vftable;
+    BSFixedString_ctor((self + 0x20));
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = 0x0;
+    return self;
 }
 }   // namespace ns_BSUIMessageData_ctor
 
@@ -1754,11 +1754,11 @@ void UIMessage_dtor(Object*);
 
 void BSUIMessageData_dtor(Object* apThis)
 {
-	Type1_18* v0 = apThis->p18;
+	Type1_18* p182 = apThis->p18;
 	apThis->pVtable = BSUIMessageData_vftable;
-	if (v0)
+	if (p182)
 	{
-	unsigned __int64 v1 = v0->u0;
+	unsigned __int64 v1 = p182->u0;
 	if (v1)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -1766,13 +1766,13 @@ void BSUIMessageData_dtor(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
-	v0->u0 = 0;
+	p182->u0 = 0;
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p182, false);
 	}
 	apThis->k20.~BSFixedString();
 	apThis->pVtable = IUIMessageData_vftable;
@@ -2316,23 +2316,23 @@ void BSUIMessageData_SendUIStringMessage(unsigned __int64, unsigned int, unsigne
 
 void nsPauseMenu_UserDisengagedCallback_operator_call()
 {
-	Result0* r0 = BSSystemUtility_QInstance();
-	r0->ue4 = 0;
-	Result0* v0 = r0;
+	Result0* instance = BSSystemUtility_QInstance();
+	instance->ue4 = 0;
+	Result0* v0 = instance;
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r1 = InterfaceStrings_QPauseMenu();
-	unsigned __int64 v2 = r1;
+	unsigned __int64 pauseMenu = InterfaceStrings_QPauseMenu();
+	unsigned __int64 v2 = pauseMenu;
 	unsigned __int64 v3 = v2;
-	unsigned char r2 = UI_GetMenuOpen_BSFixedString(v1, v3);
-	if (!(unsigned char)r2)
+	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, v3);
+	if (!(unsigned char)bSFixedString)
 	{
 	PauseMenu_TogglePauseMenu();
 	}
-	unsigned __int64 r4 = InterfaceStrings_QMainMenu();
-	unsigned __int64 v4 = r4;
+	unsigned __int64 mainMenu = InterfaceStrings_QMainMenu();
+	unsigned __int64 v4 = mainMenu;
 	unsigned __int64 v5 = v4;
-	unsigned __int64 r5 = InterfaceStrings_QPauseMenu();
-	BSUIMessageData_SendUIStringMessage(r5, 6, v4);
+	unsigned __int64 pauseMenu2 = InterfaceStrings_QPauseMenu();
+	BSUIMessageData_SendUIStringMessage(pauseMenu2, 6, v4);
 }
 }   // namespace ns_nsPauseMenu_UserDisengagedCallback_operator_call
 
@@ -2550,25 +2550,25 @@ void* QQuitToDesktop()
 
 // @f4 0x140b81bc0
 namespace ns_PlayerCharacter_TogglePlayingTimeFreezing {
-void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t arg1, uint8_t arg2)
+void PlayerCharacter_TogglePlayingTimeFreezing(uint64_t self, uint8_t freeze)
 {
-    const uint8_t value101 = *reinterpret_cast<const uint8_t*>(arg1 + 0xe02);
+    const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if (!((value101 & 0x20) != 0)) {
         const uint64_t callResult251 = GetTickCount64();
-        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc08);
-        *reinterpret_cast<uint64_t*>(arg1 + 0xc10) = (*reinterpret_cast<const uint64_t*>(arg1 + 0xc10) + (callResult251 - value311));
+        const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self + 0xc08);
+        *reinterpret_cast<uint64_t*>(self + 0xc10) = (*reinterpret_cast<const uint64_t*>(self + 0xc10) + (callResult251 - value311));
     }
-    const uint8_t value451 = *reinterpret_cast<const uint8_t*>(arg1 + 0xe02);
+    const uint8_t value451 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if (!((value451 & 0x20) != 0)) {
         const uint64_t callResult541 = GetTickCount64();
-        *reinterpret_cast<uint64_t*>(arg1 + 0xc08) = callResult541;
+        *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult541;
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0xe02) = (*reinterpret_cast<const uint8_t*>(arg1 + 0xe02) & 0xdf);
-    *reinterpret_cast<uint8_t*>(arg1 + 0xe02) = (*reinterpret_cast<const uint8_t*>(arg1 + 0xe02) | static_cast<uint8_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(arg2)) & 1)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(arg2)) & 1))) << 5))));
-    const uint8_t value891 = *reinterpret_cast<const uint8_t*>(arg1 + 0xe02);
+    *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) & 0xdf);
+    *reinterpret_cast<uint8_t*>(self + 0xe02) = (*reinterpret_cast<const uint8_t*>(self + 0xe02) | static_cast<uint8_t>(((((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(freeze)) & 0xffffffffffffff00ULL) | (static_cast<uint8_t>(static_cast<uint32_t>(freeze)) & 1))) << 5))));
+    const uint8_t value891 = *reinterpret_cast<const uint8_t*>(self + 0xe02);
     if (!((value891 & 0x20) != 0)) {
         const uint64_t callResult981 = GetTickCount64();
-        *reinterpret_cast<uint64_t*>(arg1 + 0xc08) = callResult981;
+        *reinterpret_cast<uint64_t*>(self + 0xc08) = callResult981;
     }
 }
 }   // namespace ns_PlayerCharacter_TogglePlayingTimeFreezing

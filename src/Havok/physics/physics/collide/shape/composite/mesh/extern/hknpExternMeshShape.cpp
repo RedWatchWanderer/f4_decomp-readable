@@ -190,12 +190,12 @@ namespace ns_hknpExternMeshShape_calcAabb {
 extern void hknpExternMeshShape_getAabb(uint64_t, uint64_t);
 extern void hkAabbUtil_calcAabb_hkTransformf(uint64_t, uint64_t, uint64_t);
 
-void hknpExternMeshShape_calcAabb(uint64_t argument1,uint64_t argument2,uint64_t argument3)
+void hknpExternMeshShape_calcAabb(uint64_t self,uint64_t transform,uint64_t aabbOut)
 {
   uint8_t buffer28 [32];
 
-  hknpExternMeshShape_getAabb((uint64_t)(argument1), (uint64_t)(buffer28));
-  hkAabbUtil_calcAabb_hkTransformf((uint64_t)(argument2), (uint64_t)(buffer28), (uint64_t)(argument3));
+  hknpExternMeshShape_getAabb((uint64_t)(self), (uint64_t)(buffer28));
+  hkAabbUtil_calcAabb_hkTransformf((uint64_t)(transform), (uint64_t)(buffer28), (uint64_t)(aabbOut));
   return;
 }
 }   // namespace ns_hknpExternMeshShape_calcAabb

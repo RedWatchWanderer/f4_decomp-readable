@@ -354,27 +354,27 @@ extern "C" void FreeCameraState_SaveGame(Src* src, Dst* dst)
     BGSSaveGameBuffer_SaveDataEndian(dst, &src->unk3c, 8, 4, 0);
 
     uint32_t idx2 = dst->size + 2;
-    uint16_t v54 = src->u54;
+    uint16_t u542 = src->u54;
     if (idx2 > dst->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx2);
     }
-    *reinterpret_cast<uint16_t*>(dst->data + dst->size) = v54;
+    *reinterpret_cast<uint16_t*>(dst->data + dst->size) = u542;
     dst->size = idx2;
 
     uint32_t idx3 = idx2 + 1;
-    uint8_t v56 = src->u56;
+    uint8_t u562 = src->u56;
     if (idx3 > dst->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx3);
     }
-    *(dst->data + dst->size) = v56;
+    *(dst->data + dst->size) = u562;
     dst->size = idx3;
 
     uint32_t idx4 = idx3 + 1;
-    uint8_t v57 = src->u57;
+    uint8_t u572 = src->u57;
     if (idx4 > dst->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx4);
     }
-    *(dst->data + dst->size) = v57;
+    *(dst->data + dst->size) = u572;
     dst->size = idx4;
 }
 }   // namespace ns_FreeCameraState_SaveGame
@@ -582,9 +582,9 @@ namespace ns_BGSSaveGameBuffer_SaveData_float {
 void BGSSaveGameBuffer_SaveDataEndian(void*, void*, void*, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveGameBuffer_SaveData_float(void* p0, void* p1, void* p2, uint32_t p3)
+void BGSSaveGameBuffer_SaveData_float(void* self, void* apData, void* auiSize, uint32_t aiUnusuedMetaDataArg)
 {
-    BGSSaveGameBuffer_SaveDataEndian(p0, p1, p2, 4, p3);
+    BGSSaveGameBuffer_SaveDataEndian(self, apData, auiSize, 4, aiUnusuedMetaDataArg);
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveData_float
 

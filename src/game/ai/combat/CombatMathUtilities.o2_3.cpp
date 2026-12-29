@@ -5418,8 +5418,8 @@ struct TargetObject {
     float unk_10;
 };
 
-bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box(TargetObject* self, void* param2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(param2, (uint8_t*)self + 4);
+bool CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_Sphere_Box(TargetObject* self, void* arShape2) {
+    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, (uint8_t*)self + 4);
     float self_val = self->unk_10;
     return (self_val * self_val) >= result_val;
 }
@@ -7033,8 +7033,8 @@ struct TargetObject {
     float unk_10;
 };
 
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box(TargetObject* self, void* param2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(param2, (uint8_t*)self + 4);
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Box(TargetObject* self, void* arShape2) {
+    float result_val = CombatMathUtilities_CalculateDistanceSquared_Box(arShape2, (uint8_t*)self + 4);
     float self_val = self->unk_10;
     return (self_val * self_val) >= result_val;
 }
@@ -7063,8 +7063,8 @@ struct TargetObject {
     float unk_10;
 };
 
-bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone(TargetObject* self, void* param2) {
-    float result_val = CombatMathUtilities_CalculateDistanceSquared_Cone(param2, (uint8_t*)self + 4);
+bool CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_Sphere_Cone(TargetObject* self, void* arShape2) {
+    float result_val = CombatMathUtilities_CalculateDistanceSquared_Cone(arShape2, (uint8_t*)self + 4);
     float self_val = self->unk_10;
     return (self_val * self_val) >= result_val;
 }

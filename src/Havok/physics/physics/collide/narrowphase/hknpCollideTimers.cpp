@@ -5,6 +5,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "fields/hkMonitorStream.h"
+#include "fields/hknpSdfDetectorTimers.h"
 
 // @f4 0x1419d1870
 namespace ns_hknpCvxCvxDetectorTimers_exportTimers {
@@ -133,7 +135,7 @@ extern uint8_t str_Wt[];
 extern uint8_t str_YtbuildJac[];
 extern uint8_t str_YtSdf[];
 
-void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* a1)
+void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* stream)
 {
     uint64_t v0;
     uint64_t v1;
@@ -145,30 +147,30 @@ void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* a1)
     uint64_t t2;
     uint64_t t3;
     uint64_t t4;
-    t0 = *(uint64_t*)(a1 + 0x8);
-    t1 = *(uint64_t*)(a1 + 0x18);
+    t0 = *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage;
+    t1 = *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_capacityMinus16_m_storage;
     if ((t0 < t1)) {
         *(uint64_t*)((uint8_t*)(uint8_t*)(t0 + (uint64_t)8) - 0x8) = (uint64_t)str_YtSdf;
-        *(uint64_t*)(a1 + 0x8) = (t0 + (uint64_t)8);
+        *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage = (t0 + (uint64_t)8);
         v0 = (t0 + (uint64_t)8);
     } else {
         v0 = t0;
     }
-    if ((*(uint32_t*)(self + 0x28) != 0)) {
-        t2 = *(uint64_t*)(a1 + 0x8);
+    if ((((fields::hknpSdfDetectorTimers *)self)->m_buildJac_m_callCount != 0)) {
+        t2 = *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage;
         if ((t2 < t1)) {
             *(uint64_t*)((uint8_t*)(uint8_t*)(t2 + (uint64_t)8) - 0x8) = (uint64_t)str_YtbuildJac;
-            *(uint64_t*)(a1 + 0x8) = (t2 + (uint64_t)8);
+            *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage = (t2 + (uint64_t)8);
             v1 = (t2 + (uint64_t)8);
         } else {
             v1 = t2;
         }
-        t3 = *(uint64_t*)(a1 + 0x8);
+        t3 = *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage;
         if ((t3 < t1)) {
             *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = *(uint64_t*)(self + 0x20);
             *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x10) = *(uint64_t*)(self + 0x28);
             ((uint64_t*)((uint8_t*)(uint8_t*)t3))[0] = (uint64_t)str_Wt;
-            *(uint64_t*)(a1 + 0x8) = (t3 + (uint64_t)0x18);
+            *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage = (t3 + (uint64_t)0x18);
             v2 = (t3 + (uint64_t)0x18);
         } else {
             v2 = v1;
@@ -177,12 +179,12 @@ void hknpSdfDetectorTimers_exportTimers(uint8_t* self, uint8_t* a1)
     } else {
         v3 = v0;
     }
-    t4 = *(uint64_t*)(a1 + 0x8);
+    t4 = *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage;
     if ((t4 < t1)) {
         *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) = *(uint64_t*)(self + 0x8);
         *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x10) = *(uint64_t*)(self + 0x10);
         ((uint64_t*)((uint8_t*)(uint8_t*)t4))[0] = (uint64_t)str_Wt;
-        *(uint64_t*)(a1 + 0x8) = (t4 + (uint64_t)0x18);
+        *(uint64_t *)&((fields::hkMonitorStream *)stream)->m_end_m_storage = (t4 + (uint64_t)0x18);
         v4 = (t4 + (uint64_t)0x18);
     } else {
         v4 = v3;

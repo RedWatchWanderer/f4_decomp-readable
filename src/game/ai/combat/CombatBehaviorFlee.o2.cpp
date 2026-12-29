@@ -31,6 +31,7 @@
 #include "Actor.h"
 #include "shared/Visitor.h"
 #include "shared/CombatPathingSearchPolicyStandard.h"
+#include "fields/CombatBehaviorThread.h"
 
 // @f4 0x14114b540
 namespace ns_CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee {
@@ -70,7 +71,7 @@ extern int CombatPathDestinationNone_GetClassType_local_static_guard;
 extern int CombatPathDestinationNone_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* self, int auiType)
 {
     int& flag = CombatPathDestinationNone_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
@@ -79,9 +80,9 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         CombatPathDestinationNone_GetClassType_uiclassType = result;
     }
-    if (CombatPathDestinationNone_GetClassType_uiclassType == a2 && a1 != nullptr)
+    if (CombatPathDestinationNone_GetClassType_uiclassType == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0xd0;
+        return static_cast<char*>(self) + 0xd0;
     }
     return nullptr;
 }
@@ -120,7 +121,7 @@ extern int CombatPathDestinationNone_GetClassType_uiclassType;
 
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* self, int auiType)
 {
     if ((CombatPathDestinationNone_GetClassType_local_static_guard & 1) == 0)
     {
@@ -128,12 +129,12 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatP
         CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
     }
 
-    if (CombatPathDestinationNone_GetClassType_uiclassType != a2 || a1 == nullptr)
+    if (CombatPathDestinationNone_GetClassType_uiclassType != auiType || self == nullptr)
     {
         return nullptr;
     }
 
-    return reinterpret_cast<uint8_t*>(a1) + 0x78;
+    return reinterpret_cast<uint8_t*>(self) + 0x78;
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee
 
@@ -192,12 +193,12 @@ SubObject* CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_Combat
 namespace ns_CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x98;
+        return static_cast<char*>(self) + 0x98;
     }
     return nullptr;
 }
@@ -207,12 +208,12 @@ void* CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestG
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x78;
+        return static_cast<char*>(self) + 0x78;
     }
     return nullptr;
 }
@@ -222,12 +223,12 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_Comb
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlee(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x40;
+        return static_cast<char*>(self) + 0x40;
     }
     return nullptr;
 }
@@ -1080,13 +1081,13 @@ extern "C" void CombatBehaviorEnableBlackboardFlag_LoadGame(void* a1, void* a2);
 
 // Appends eight bytes and reads the result.
 // src: reasoned name
-void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorEnableBlackboardFlag(void* self, Obj* a2, void* a3)
+void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorEnableBlackboardFlag(void* self, Obj* apThread, void* apLoadGameBuffer)
 {
-    int& cur = a2->m_iC;
+    int& cur = apThread->m_iC;
     int offset = cur + 8;
-    CombatBehaviorStack_CheckBuffer(a2, offset);
+    CombatBehaviorStack_CheckBuffer(apThread, offset);
     cur = offset;
-    CombatBehaviorEnableBlackboardFlag_LoadGame((char*)a2->m_p0 + a2->m_i120, a3);
+    CombatBehaviorEnableBlackboardFlag_LoadGame((char*)apThread->m_p0 + apThread->m_i120, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorEnableBlackboardFlag
 
@@ -1166,9 +1167,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlee_LoadGame(void* aThis, C
         node->base.spPath = nullptr;
         node->base.spAimController = nullptr;
     }
-    CombatBehaviorFleeBase* v8 = (CombatBehaviorFleeBase*)(apThread->Stack.pBuffer + apThread->uiStackPosition);
-    CombatBehaviorFleeBase_LoadGame(v8, apLoadGameBuffer);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v8[1], 4, 4);
+    CombatBehaviorFleeBase* uiStackPosition2 = (CombatBehaviorFleeBase*)(apThread->Stack.pBuffer + apThread->uiStackPosition);
+    CombatBehaviorFleeBase_LoadGame(uiStackPosition2, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiStackPosition2[1], 4, 4);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlee_LoadGame
 
@@ -1325,10 +1326,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceSuccess_LoadGame(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorForceSuccess_LoadGame
 
@@ -1417,10 +1418,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_LoadGame(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorPanic_LoadGame
 
@@ -2564,18 +2565,18 @@ struct Context {
     void CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee(void* arg2);
 };
 
-void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee(void* arg2)
+void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee(void* self)
 {
     void* arg1 = this;
     uint64_t local;
     ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextFlee(arg1);
-    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
+    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(self);
     if (num == 0) return;
 
     uint64_t count = num;
     do {
         BSFixedString_ctor(&local);
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(arg2, &local);
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(self, &local);
 
         uint32_t n = list->count;
         uint32_t index = 0xffffffff;
@@ -2590,16 +2591,16 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee(void* ar
         else
             item = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
-        uint32_t oldVal = ((ShapeOwner*)arg2)->value;
+        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(self);
+        uint32_t oldVal = ((ShapeOwner*)self)->value;
         if (item) {
             void** vt = *(void***)item;
             uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, arg2, off);
+            ((void(*)(void*, void*, uintptr_t))vt[7])(item, self, off);
         }
         uint32_t total = oldVal + newVal;
-        if (((ShapeOwner*)arg2)->value < total)
-            ((ShapeOwner*)arg2)->value = total;
+        if (((ShapeOwner*)self)->value < total)
+            ((ShapeOwner*)self)->value = total;
 
         BSFixedString_dtor(&local);
     } while (--count != 0);
@@ -4549,19 +4550,19 @@ uint64_t CombatBehaviorController_GetCurrentCombatState();
 typedef uint64_t (*MemberCallback_24)(uint64_t);
 uint64_t CombatBehaviorThread_Ascend(uint64_t);
 
-uint64_t CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorFlee(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorFlee(uint64_t self, uint64_t apThread)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg2 + 0x138);
+    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(apThread + 0x138);
     const uint64_t callResult281 = CombatBehaviorController_GetCurrentCombatState();
-    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(arg1 + 0x28))(callResult281);
+    const uint64_t callResult361 = (*reinterpret_cast<const MemberCallback_24*>(self + 0x28))(callResult281);
     if (!(static_cast<uint8_t>(callResult361) != 0)) {
-        *reinterpret_cast<uint32_t*>(arg2 + 0x148) = 1;
+        *reinterpret_cast<uint32_t*>(apThread + 0x148) = 1;
     }
-    const uint64_t value531 = *reinterpret_cast<const uint64_t*>(arg2 + 0x138);
+    const uint64_t value531 = *reinterpret_cast<const uint64_t*>(apThread + 0x138);
     if (value151 != value531) {
         return callResult361;
     } else {
-        const uint64_t callResult651 = CombatBehaviorThread_Ascend(arg2);
+        const uint64_t callResult651 = CombatBehaviorThread_Ascend(apThread);
         return callResult651;
     }
 }

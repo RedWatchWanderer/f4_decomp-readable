@@ -34,6 +34,7 @@
 #include "shared/SetTable.h"
 #include "BSTEventSource.h"
 #include "Setting.h"
+#include "fields/BSXAudio2StreamState.h"
 
 // @f4 0x141afab40
 namespace ns_BSXAudio2GameSound_ctor {
@@ -2064,16 +2065,16 @@ public:
 
 extern unsigned char BSIAudioEffectVisitor_std_reference_wrapper_lambda_f37815d3_vftable[];
 
-uint64_t BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3(uint64_t arg1, uint64_t arg2)
+uint64_t BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3(uint64_t self, uint64_t arFunctor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg2;
+    localState1.value2 = arFunctor;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSIAudioEffectVisitor_std_reference_wrapper_lambda_f37815d3_vftable);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1d*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1d*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
 }   // namespace ns_BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3
@@ -2735,11 +2736,11 @@ Ptr_BSTSmartPointer_operator_assign_BSXAudio2GameSound_2* Ptr_BSTSmartPointer_op
 namespace ns_BSIAudioEffectVisitor_operator_call {
 uint64_t BSXAudio2GameSound_lambda_f37815d3_operator_call(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSIAudioEffectVisitor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSIAudioEffectVisitor_operator_call(uint64_t self, uint64_t apParams, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    return BSXAudio2GameSound_lambda_f37815d3_operator_call(value2, arg2, arg3, arg4);
+    return BSXAudio2GameSound_lambda_f37815d3_operator_call(value2, apParams, arg3, arg4);
 }
 }   // namespace ns_BSIAudioEffectVisitor_operator_call
 
@@ -3146,10 +3147,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetReverbSendLevel(__int64 a0)
+void BSISoundOutputModel_GetReverbSendLevel(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s10();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s10();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetReverbSendLevel
@@ -3164,10 +3165,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetSpeakerBias(__int64 a0)
+void BSISoundOutputModel_GetSpeakerBias(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s3();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s3();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSpeakerBias
@@ -3190,10 +3191,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetSupportsMonitor(__int64 a0)
+void BSISoundOutputModel_GetSupportsMonitor(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s11();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s11();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetSupportsMonitor
@@ -3210,10 +3211,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetUseDoppler(__int64 a0)
+void BSISoundOutputModel_GetUseDoppler(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetUseDoppler
@@ -3464,7 +3465,7 @@ namespace ns_BSXAudio2StreamState_QLoopState {
 
 unsigned char BSXAudio2StreamState_QLoopState(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x94);
+    return ((fields::BSXAudio2StreamState *)self)->LoopState;
 }
 }   // namespace ns_BSXAudio2StreamState_QLoopState
 

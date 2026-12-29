@@ -47,6 +47,9 @@
 #include "TESObjectREFR.h"
 #include "BSExtraData.h"
 #include "BSHandleRefObject.h"
+#include "fields/GetBestArmorFunctor.h"
+#include "fields/GetBestWeaponFunctor.h"
+#include "fields/NiControllerManager.h"
 
 // @f4 0x140426410
 namespace ns_BSTArray_dtor_ActorValueEvents {
@@ -864,11 +867,11 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiTMapBase_vftable_DFALL[];
 
-uint64_t NiTMapBase_dtor_BSPointerHandle_TESObjectREFR(uint64_t arg1)
+uint64_t NiTMapBase_dtor_BSPointerHandle_TESObjectREFR(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_DFALL);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_DFALL);
     NiTMapBase_RemoveAll_TESObjectREFR();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     return NiFree_NiMemoryDefines(value3);
 }
 }   // namespace ns_NiTMapBase_dtor_TESObjectREFR
@@ -1410,15 +1413,15 @@ void PinnedArrayAllocatorFunctor::BSInputEnableManager_DebugNameFunctor_lambda_9
 namespace ns_AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSAnimationGraphEvent {
 uint64_t BSTArray_Add_BSAnimationGraphEvent(uint64_t, uint64_t);
 
-uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSAnimationGraphEvent(uint64_t arg1, uint64_t arg2)
+uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSAnimationGraphEvent(uint64_t self, uint64_t aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
     if (value1 == 0) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     BSTArray_Add_BSAnimationGraphEvent(value2, value1);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 1;
+    *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
     return 1;
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSAnimationGraphEvent
@@ -3893,9 +3896,9 @@ struct Type3_0
 
 unsigned int BSTArray_Add_bhkNPCollisionObjectBase(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	unsigned int v2 = (unsigned int)r0;
 	if (v1)
@@ -4861,9 +4864,9 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESMagicTargetForm_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-bool TESMagicTargetForm_CanBeMagicTarget(uint64_t arg1)
+bool TESMagicTargetForm_CanBeMagicTarget(uint64_t apForm)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESMagicTargetForm_RTTI_Type_Descriptor), 0);
+    const uint64_t callResult1 = RTDynamicCast(apForm, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESMagicTargetForm_RTTI_Type_Descriptor), 0);
     return callResult1 != 0;
 }
 }   // namespace ns_TESMagicTargetForm_CanBeMagicTarget
@@ -5934,23 +5937,23 @@ extern uint64_t BGSInventoryItem_IsAnyStackFlagged(uint64_t, uint64_t);
 extern void BGSObjectInstance_operator_assign(uint64_t, uint64_t);
 extern uint64_t InventoryScoringFunctor_EvaluateObject(uint64_t, uint64_t, uint64_t);
 
-uint64_t GetBestArmorFunctor_EvaluateObject(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t GetBestArmorFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_t arObject)
 {
   char value1;
-  uint64_t value2;
+  uint64_t evaluateObject;
 
-  if (*(char *)(argument1 + 0x2c) != '\0') {
-    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(argument2), (uint64_t)(3)));
+  if (*(char *)&((fields::GetBestArmorFunctor *)self)->bUseCannotWear != '\0') {
+    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
     if (value1 != '\0') {
-      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(argument2), (uint64_t)(*(uint32_t *)(argument1 + 0x28))));
+      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestArmorFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
-        BGSObjectInstance_operator_assign((uint64_t)(argument1 + 0x10), (uint64_t)(argument3));
+        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
         return 0;
       }
     }
   }
-  value2 = InventoryScoringFunctor_EvaluateObject((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3));
-  return value2;
+  evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  return evaluateObject;
 }
 }   // namespace ns_GetBestArmorFunctor_EvaluateObject
 
@@ -5961,23 +5964,23 @@ extern uint64_t BGSInventoryItem_IsAnyStackFlagged(uint64_t, uint64_t);
 extern void BGSObjectInstance_operator_assign(uint64_t, uint64_t);
 extern uint64_t InventoryScoringFunctor_EvaluateObject(uint64_t, uint64_t, uint64_t);
 
-uint64_t GetBestWeaponFunctor_EvaluateObject(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint64_t GetBestWeaponFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_t arObject)
 {
   char value1;
-  uint64_t value2;
+  uint64_t evaluateObject;
 
-  if (*(int *)(argument1 + 0x30) != -1) {
-    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(argument2), (uint64_t)(3)));
+  if (((fields::GetBestWeaponFunctor *)self)->eBipedObject != -1) {
+    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
     if (value1 != '\0') {
-      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(argument2), (uint64_t)(*(uint32_t *)(argument1 + 0x30))));
+      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestWeaponFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
-        BGSObjectInstance_operator_assign((uint64_t)(argument1 + 0x10), (uint64_t)(argument3));
+        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
         return 0;
       }
     }
   }
-  value2 = InventoryScoringFunctor_EvaluateObject((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3));
-  return value2;
+  evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  return evaluateObject;
 }
 }   // namespace ns_GetBestWeaponFunctor_EvaluateObject
 
@@ -6625,7 +6628,7 @@ namespace ns_NiControllerManager_GetCumulativeAnimations {
 
 unsigned char NiControllerManager_GetCumulativeAnimations(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xa8);
+    return *(unsigned char *)&((fields::NiControllerManager *)self)->m_bCumulative;
 }
 }   // namespace ns_NiControllerManager_GetCumulativeAnimations
 
@@ -8056,10 +8059,10 @@ bool BGSTextureSet_HasDecalData(Obj* self) { return self->m_value != 0; }
 namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_short_Hash {
 uint64_t BSCRC32_GenerateCRC_2(uint64_t, uint32_t, uint32_t);
 
-uint32_t BSTScatterTableDefaultHashPolicy_unsigned_short_Hash(uint64_t arg1, uint64_t arg2)
+uint32_t BSTScatterTableDefaultHashPolicy_unsigned_short_Hash(uint64_t self, uint64_t aKey)
 {
     uint32_t outputValue1;
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg2);
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(aKey);
     BSCRC32_GenerateCRC_2(reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value1), 0);
     const uint32_t value3 = outputValue1;
     return value3;
@@ -10246,10 +10249,10 @@ struct Self {
 };
 
 // Updates the object under its write lock.  src: reasoned name
-void ExtraDataList_RemoveAllDefault(Self* self, bool a2)
+void ExtraDataList_RemoveAllDefault(Self* self, bool abDelete)
 {
     LockGuard guard(&self->m_lock);
-    BaseExtraList_RemoveAllDefault(self->m_field8, a2);
+    BaseExtraList_RemoveAllDefault(self->m_field8, abDelete);
 }
 }   // namespace ns_ExtraDataList_RemoveAllDefault
 
@@ -10760,14 +10763,14 @@ extern uint8_t MemoryManager_Instance_uiinitFence[];
 void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
-void HandleDetail_AsKeyStorage_Set(uint8_t* self, uint8_t* a1)
+void HandleDetail_AsKeyStorage_Set(uint8_t* self, uint8_t* aRhs)
 {
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
-    *(uint32_t*)(self) = *(uint32_t*)(a1);
-    t0 = *(uint64_t*)(a1 + 0x8);
+    int32_t interlockedDecrement;
+    *(uint32_t*)(self) = *(uint32_t*)(aRhs);
+    t0 = *(uint64_t*)(aRhs + 0x8);
     t1 = ((uint64_t*)(self + 0x8))[0];
     if ((t0 != t1)) {
         if ((t0 != (uint64_t)0)) {
@@ -10778,8 +10781,8 @@ void HandleDetail_AsKeyStorage_Set(uint8_t* self, uint8_t* a1)
         }
         *(uint64_t*)(self + 0x8) = v0;
         if ((t1 != (uint64_t)0)) {
-            r2 = _InterlockedDecrement((long*)(uint8_t*)t1);
-            if ((r2 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)(uint8_t*)t1);
+            if ((interlockedDecrement == 0)) {
                 if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                 }
@@ -12005,11 +12008,11 @@ uint64_t ExtraDataList_SetOriginalReferenceHandle(uint64_t, uint64_t);
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-uint64_t ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t self, uint64_t arg2, uint64_t arStack)
 {
     uint32_t outputValue1;
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg3 + 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arStack + 0x18);
     outputValue1 = value1;
     const uint64_t callResult1 = ExtraDataList_SetOriginalReferenceHandle(value2, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;

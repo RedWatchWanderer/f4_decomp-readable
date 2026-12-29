@@ -48,7 +48,7 @@ struct AnimationStateAdjustment;
 // src: PC_PDB_2019
 struct BSTObjectArenaScrapAlloc
 {
-    uint64_t pScrapHeap;
+    uint64_t unk00;
 };
 
 // src: PC_PDB_2019

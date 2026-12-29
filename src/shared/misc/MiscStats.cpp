@@ -369,8 +369,8 @@ unsigned int MiscStatManager_FindStatByCRC_Visit(Object* apThis, unsigned __int6
 {
 	Local8 kLocal8;
 	kLocal8.u0 = 0;
-	unsigned __int64 r0 = BSFixedString_QString(auiArg1);
-	BSCRC32_GenerateCRC_char_ForceCaseMode(&kLocal8, r0, 0, 0);
+	unsigned __int64 string = BSFixedString_QString(auiArg1);
+	BSCRC32_GenerateCRC_char_ForceCaseMode(&kLocal8, string, 0, 0);
 	if (kLocal8.u0 == apThis->u10)
 	{
 	BSFixedString_operator_assign(&apThis->k8, auiArg1);
@@ -405,7 +405,7 @@ struct Self
 
 // Finds the entry whose pointer matches and copies its value out.
 // src: reasoned name
-bool MiscStatManager_GetValue(Self* self, int* a2)
+bool MiscStatManager_GetValue(Self* self, int* arVal)
 {
     bool found = false;
     for (unsigned int i = 0; i < MiscStatsA_iSize; ++i)
@@ -415,7 +415,7 @@ bool MiscStatManager_GetValue(Self* self, int* a2)
 
         found = (MiscStatsA[i].m_p0 == self->m_p0);
         if (found)
-            *a2 = MiscStatsA[i].m_i10;
+            *arVal = MiscStatsA[i].m_i10;
     }
     return found;
 }
@@ -690,16 +690,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -707,11 +707,11 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(int64_t *argument1)
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_dtor
@@ -766,8 +766,8 @@ public:
 
 void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apArg1->u10;
-	apThis->p0->V0(apArg1, &apArg1->k8, apArg1->u14, v0, (unsigned char)apArg1->u18);
+	unsigned int u102 = apArg1->u10;
+	apThis->p0->V0(apArg1, &apArg1->k8, apArg1->u14, u102, (unsigned char)apArg1->u18);
 }
 }   // namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call
 
@@ -890,16 +890,16 @@ namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Clear {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -907,10 +907,10 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argum
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }

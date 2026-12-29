@@ -2278,7 +2278,7 @@ void EdgeCoverTable::BSTScatterTableBase_ForEachImpl_lambda_ad760492<UpdateEdgeC
 
 // @f4 0x1425605e0
 namespace ns_BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle_ushort_NoOpPreviousValueFunctor {
-unsigned char BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle(__int64 a0, __int64 a1, int a2, __int64 a3)
+unsigned char BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle(__int64 self, __int64 apTable, int auiHashValue, __int64 aKey)
 {
     __int64 v1003;
     __int64 v1004;
@@ -2294,24 +2294,24 @@ unsigned char BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle(__int64 a0, __int6
     __int64 t2;
     __int64 t3;
     v1003 = (unsigned int)((unsigned int)0);
-    v1004 = (__int64)((__int64)(a0));
-    if ((__int64)(a1) != (__int64)0) {
-        v1005 = (unsigned int)(*(int*)((char*)((__int64)(a0)) + 4));
-        v1006 = (unsigned int)((unsigned int)(a2));
+    v1004 = (__int64)((__int64)(self));
+    if ((__int64)(apTable) != (__int64)0) {
+        v1005 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 4));
+        v1006 = (unsigned int)((unsigned int)(auiHashValue));
         v1007 = (unsigned int)(v1005 - (unsigned int)1);
         v1008 = (__int64)(v1007 & v1006);
         t2 = (__int64)(v1008 << (int)2);
         v1009 = (__int64)(v1008 + t2);
         t3 = (__int64)(v1009 << (int)3);
-        v1001 = (__int64)((__int64)(a1) + t3);
+        v1001 = (__int64)((__int64)(apTable) + t3);
         if (v1001 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1001) + 32) != v1003) {
-                v1010 = (__int64)(*(__int64*)((char*)((__int64)(a3))));
+                v1010 = (__int64)(*(__int64*)((char*)((__int64)(aKey))));
                 while (true) {
                     if ((__int64)*(__int64*)((char*)(v1001)) == v1010) {
-                        v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(a3)) + 8));
+                        v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(aKey)) + 8));
                         if ((unsigned short)*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
-                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(a3)) + 16));
+                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(aKey)) + 16));
                             if ((int)*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
                                 v1003 = v1001;
                                 break;
@@ -3472,18 +3472,18 @@ uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment(char* arg0, uint32_t arg1)
+uint32_t BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment(char* self, uint32_t aiIndex)
 {
     struct Local30 {
         char* f0;
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x10);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_ObstacleCoverEdgeSegment
@@ -3565,7 +3565,7 @@ bool BSTHashMapBase<BSTHashMapTraits<BSNavmeshEdgeHandle, unsigned short,
 
 // @f4 0x142561a00
 namespace ns_BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle {
-unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 a0, __int64 a1, int a2, __int64 a3)
+unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 self, __int64 apTable, int auiHashValue, __int64 aKey)
 {
     __int64 v1003;
     __int64 v1004;
@@ -3581,24 +3581,24 @@ unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 a0,
     __int64 t2;
     __int64 t3;
     v1003 = (unsigned int)((unsigned int)0);
-    v1004 = (__int64)((__int64)(a0));
-    if ((__int64)(a1) != (__int64)0) {
-        v1005 = (unsigned int)(*(int*)((char*)((__int64)(a0)) + 4));
-        v1006 = (unsigned int)((unsigned int)(a2));
+    v1004 = (__int64)((__int64)(self));
+    if ((__int64)(apTable) != (__int64)0) {
+        v1005 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 4));
+        v1006 = (unsigned int)((unsigned int)(auiHashValue));
         v1007 = (unsigned int)(v1005 - (unsigned int)1);
         v1008 = (__int64)(v1007 & v1006);
         t2 = (__int64)(v1008 << (int)2);
         v1009 = (__int64)(v1008 + t2);
         t3 = (__int64)(v1009 << (int)3);
-        v1001 = (__int64)((__int64)(a1) + t3);
+        v1001 = (__int64)((__int64)(apTable) + t3);
         if (v1001 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1001) + 32) != v1003) {
-                v1010 = (__int64)(*(__int64*)((char*)((__int64)(a3))));
+                v1010 = (__int64)(*(__int64*)((char*)((__int64)(aKey))));
                 while (true) {
                     if ((__int64)*(__int64*)((char*)(v1001)) == v1010) {
-                        v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(a3)) + 8));
+                        v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(aKey)) + 8));
                         if ((unsigned short)*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
-                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(a3)) + 16));
+                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(aKey)) + 16));
                             if ((int)*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
                                 v1003 = v1001;
                                 break;

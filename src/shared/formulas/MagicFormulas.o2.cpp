@@ -333,15 +333,15 @@ extern float fMagicDefaultAccumulatingModifierEffectRate_uValue_str;
 extern float fMagicWardPowerMaxMult_uValue_str;
 extern float fMagicWardPowerMaxBase_uValue_str;
 
-float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arg1, float arg2, float arg3)
+float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arActorValue, float afMaximum, float afSkillLevel)
 {
     const float value1 = fMagicDefaultAccumulatingModifierEffectRate_uValue_str;
     const uint64_t callResult1 = BSTSingletonImplicit_ActorValue_QInstance();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x270);
-    if (!(arg1 != value3)) {
+    if (!(arActorValue != value3)) {
         const float value4 = fMagicWardPowerMaxMult_uValue_str;
         const float value5 = fMagicWardPowerMaxBase_uValue_str;
-        return (((value4 * arg3) + value5) * arg2);
+        return (((value4 * afSkillLevel) + value5) * afMaximum);
     }
     return value1;
 }

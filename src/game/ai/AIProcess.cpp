@@ -46,6 +46,8 @@
 #include "shared/IProcedure.h"
 #include "NiPointer.h"
 #include "shared/ContainerObject.h"
+#include "fields/AIProcess.h"
+#include "fields/Actor.h"
 
 // @f4 0x140e27ec0
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -197,38 +199,38 @@ typedef bool (*VFn0)(A2*, int);
 typedef bool (*VFn1)(Sub50*, void*, int);
 
 // Validates the object's current state before registering a deferred callback.  src: reasoned name
-bool AIProcessUtils_LockDoorsatLocation(A1* a1, A2* a2)
+bool AIProcessUtils_LockDoorsatLocation(A1* apRef, A2* aiFilterData)
 {
-    if (!a2)
+    if (!aiFilterData)
         return false;
-    if (((VFn0)a2->vtbl[0x600 / sizeof(void*)])(a2, 0))
+    if (((VFn0)aiFilterData->vtbl[0x600 / sizeof(void*)])(aiFilterData, 0))
         return false;
-    if (!a1)
+    if (!apRef)
         return false;
-    if (a1->subE0->flags != 0x20)
+    if (apRef->subE0->flags != 0x20)
         return false;
 
     bool flag = false;
-    void* p = TESObjectREFR_GetTeleport(a1);
+    void* p = TESObjectREFR_GetTeleport(apRef);
     if (p)
         flag = true;
-    if (!TESObjectREFR_IsAnOwner(a1, a2, flag, true))
+    if (!TESObjectREFR_IsAnOwner(apRef, aiFilterData, flag, true))
         return false;
 
-    void* q = TESObjectREFR_GetLock(a1);
+    void* q = TESObjectREFR_GetLock(apRef);
     void* d = KeywordNoPackageLockUnlockDO_SC_pForm;
     if (!q)
         return false;
 
     if (d) {
-        if (((VFn1)a1->sub50.vtbl[1])(&a1->sub50, d, 0))
+        if (((VFn1)apRef->sub50.vtbl[1])(&apRef->sub50, d, 0))
             return false;
     }
 
-    TESObjectREFR_Lock(a1);
-    void* r = TESObjectREFR_GetTeleport(a1);
+    TESObjectREFR_Lock(apRef);
+    void* r = TESObjectREFR_GetTeleport(apRef);
     if (r)
-        DoorTeleportData_SetConnectedCellsPublic(r, a1, 0);
+        DoorTeleportData_SetConnectedCellsPublic(r, apRef, 0);
     return false;
 }
 }   // namespace ns_AIProcessUtils_LockDoorsatLocation
@@ -240,36 +242,36 @@ namespace ns_AIProcess_ctor {
 void ActorPackage_ctor(uint8_t*);
 void ActorPackage_NullOut(uint8_t*);
 
-uint64_t AIProcess_ctor(uint64_t a0)
+uint64_t AIProcess_ctor(uint64_t self)
 {
-    *(uint64_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x18) - 0x18) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x18) - 0x10) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x18) - 0x8) = (uint64_t)0;
-    ActorPackage_ctor((uint8_t*)(a0 + (uint64_t)0x18));
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x48) = 0xbf800000u;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x4c) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x58) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x60) = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x68) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x70) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x78) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x80) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x88) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x90) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x98) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0xa0) = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0xa8) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0xb0) = 0xff7fffffu;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0xb4) = 0xff7fffffu;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0xb8) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0xc0) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0xc8) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0xd0) = (uint64_t)0;
-    ((uint32_t*)((uint8_t*)(uint8_t*)a0 + 0xd8))[0] = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0xde) = (uint64_t)0x300;
-    *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0xe6) = (uint8_t)0x0;
-    ActorPackage_NullOut((uint8_t*)(a0 + (uint64_t)0x18));
-    return a0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x18) - 0x18) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x18) - 0x10) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x18) - 0x8) = (uint64_t)0;
+    ActorPackage_ctor((uint8_t*)(self + (uint64_t)0x18));
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x48) = 0xbf800000u;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x4c) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x58) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x60) = 0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x68) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x70) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x78) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x80) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x88) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x90) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x98) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0xa0) = 0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xa8) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0xb0) = 0xff7fffffu;
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0xb4) = 0xff7fffffu;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xb8) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xc0) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xc8) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xd0) = (uint64_t)0;
+    ((uint32_t*)((uint8_t*)(uint8_t*)self + 0xd8))[0] = 0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xde) = (uint64_t)0x300;
+    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0xe6) = (uint8_t)0x0;
+    ActorPackage_NullOut((uint8_t*)(self + (uint64_t)0x18));
+    return self;
 }
 }   // namespace ns_AIProcess_ctor
 
@@ -542,24 +544,24 @@ unsigned int AIProcess_GetRunOnceProcedureIndex(Object*);
 
 unsigned char AIProcess_IsWandering(Object* apThis)
 {
-	Type1_20* v0 = (Type1_20*)apThis->p20;
+	Type1_20* p202 = (Type1_20*)apThis->p20;
 	Elem3_0* v4;
-	v4 = (Elem3_0*)v0;
-	if (v0)
+	v4 = (Elem3_0*)p202;
+	if (p202)
 	{
-	int v1 = v0->uc0;
-	unsigned __int64 r0 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
+	int uc02 = p202->uc0;
+	unsigned __int64 middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
 	unsigned int v2;
-	if (r0)
+	if (middleHigh)
 	{
-	unsigned int r1 = AIProcess_GetRunOnceProcedureIndex(apThis);
-	v2 = (unsigned int)r1;
+	unsigned int runOnceProcedureIndex = AIProcess_GetRunOnceProcedureIndex(apThis);
+	v2 = (unsigned int)runOnceProcedureIndex;
 	}
 	else
 	{
 	v2 = apThis->u34;
 	}
-	Elem3_0* v3 = (Elem3_0*)Procedure_Action.a0[v1];
+	Elem3_0* v3 = (Elem3_0*)Procedure_Action.a0[uc02];
 	if (v3->a0[(int)v2] == 1)
 	{
 	return 1;
@@ -1284,7 +1286,7 @@ namespace ns_AIProcess_IsEscortingPlayer {
 
 unsigned char AIProcess_IsEscortingPlayer(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xe3);
+    return *(unsigned char *)&((fields::AIProcess *)self)->bEscortingPlayer;
 }
 }   // namespace ns_AIProcess_IsEscortingPlayer
 
@@ -1349,7 +1351,7 @@ namespace ns_AIProcess_SetFollowTarget {
 // src: reasoned - copy int from arg2 into 0xb8
 void AIProcess_SetFollowTarget(void* self, void* other)
 {
-    *(int*)((char*)self + 0xb8) = *(int*)other;
+    *(int *)&((fields::AIProcess *)self)->hFollowTarget_iBits = *(int*)other;
 }
 }   // namespace ns_AIProcess_SetFollowTarget
 
@@ -1404,7 +1406,7 @@ namespace ns_AIProcess_QUpdateEditorDeadActorModel {
 
 unsigned char AIProcess_QUpdateEditorDeadActorModel(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xe4);
+    return *(unsigned char *)&((fields::AIProcess *)self)->bUpdateEditorDeadModel;
 }
 }   // namespace ns_AIProcess_QUpdateEditorDeadActorModel
 
@@ -1424,7 +1426,7 @@ namespace ns_AIProcess_QEditorDeadActorActive {
 
 unsigned char AIProcess_QEditorDeadActorActive(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xe5);
+    return *(unsigned char *)&((fields::AIProcess *)self)->bEditorDeadActive;
 }
 }   // namespace ns_AIProcess_QEditorDeadActorActive
 
@@ -1700,20 +1702,20 @@ void ExtraDataList_RemovePackageStartLocation(uint64_t);
 void AIProcess_SetSandboxLocation(uint64_t, uint64_t);
 void CombatController_UpdatePackageData(uint64_t, uint64_t);
 
-void AIProcess_SetCurrentPackage(int64_t argument1,int64_t argument2,int64_t argument3)
+void AIProcess_SetCurrentPackage(int64_t self,int64_t apNewPackage,int64_t apMob)
 
 {
-  uint64_t value1;
+  uint64_t computeInitialTarget;
 
-  value1 = 0;
-  if (argument2 != 0) {
-    value1 = TESPackage_ComputeInitialTarget((uint64_t)(argument2),(uint64_t)(argument3));
+  computeInitialTarget = 0;
+  if (apNewPackage != 0) {
+    computeInitialTarget = TESPackage_ComputeInitialTarget((uint64_t)(apNewPackage),(uint64_t)(apMob));
   }
-  ActorPackage_InitFromPackage((uint64_t)(argument1 + 0x18),(uint64_t)(argument2),(uint64_t)(value1),(uint64_t)(argument3));
-  ExtraDataList_RemovePackageStartLocation((uint64_t)(*(uint64_t *)(argument3 + 0x100)));
-  AIProcess_SetSandboxLocation((uint64_t)(argument1),(uint64_t)(0));
-  if (*(int64_t *)(argument3 + 0x328) != 0) {
-    CombatController_UpdatePackageData((uint64_t)(*(int64_t *)(argument3 + 0x328)),(uint64_t)(argument2));
+  ActorPackage_InitFromPackage((uint64_t)(self + 0x18),(uint64_t)(apNewPackage),(uint64_t)(computeInitialTarget),(uint64_t)(apMob));
+  ExtraDataList_RemovePackageStartLocation((uint64_t)(*(uint64_t *)&((fields::Actor *)apMob)->spExtraList_pPtr));
+  AIProcess_SetSandboxLocation((uint64_t)(self),(uint64_t)(0));
+  if (*(int64_t *)&((fields::Actor *)apMob)->pCombatController != 0) {
+    CombatController_UpdatePackageData((uint64_t)(*(int64_t *)&((fields::Actor *)apMob)->pCombatController),(uint64_t)(apNewPackage));
   }
   return;
 }
@@ -1824,8 +1826,8 @@ unsigned __int64 AIProcess_GetRunOncePackageInstanceData(Object*);
 
 unsigned __int64 AIProcess_GetInstanceDataThatIsRunning(Object* apThis)
 {
-	unsigned __int64 r0 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2();
-	if (r0)
+	unsigned __int64 middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2();
+	if (middleHigh)
 	{
 	return AIProcess_GetRunOncePackageInstanceData(apThis);
 
@@ -1849,7 +1851,7 @@ struct TargetObject {
 void* AIProcess_GetPackageThatIsRunning(TargetObject* self) {
     void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
     if (result == nullptr) {
-        result = *(void**)((uint8_t*)self + 0x20);
+        result = *(void* *)&((fields::AIProcess *)self)->CurrentPackage_pPackage;
     }
     return result;
 }
@@ -1870,7 +1872,7 @@ struct TargetObject {
 void* AIProcess_GetPackageThatIsRunning_2(TargetObject* self) {
     void* result = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
     if (result == nullptr) {
-        result = *(void**)((uint8_t*)self + 0x20);
+        result = *(void* *)&((fields::AIProcess *)self)->CurrentPackage_pPackage;
     }
     return result;
 }
@@ -1891,8 +1893,8 @@ unsigned int AIProcess_GetRunOnceProcedureIndex(Object*);
 
 unsigned int AIProcess_GetProcedureIndexRunning(Object* apThis)
 {
-	unsigned __int64 r0 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
-	if (r0)
+	unsigned __int64 middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh();
+	if (middleHigh)
 	{
 	return AIProcess_GetRunOnceProcedureIndex(apThis);
 
@@ -1951,7 +1953,7 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
     int v2;
     int v3;
     uint8_t *this_00;
-    int64_t v4;
+    int64_t middleHigh;
     uint8_t *v5;
 
     this_00 = (uint8_t *)AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
@@ -1961,15 +1963,15 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
     if (*(int64_t *)(self + 8) != 0) {
         ((AIProcess *)(self))->SetAnimationActiveFlag(false);
     }
-    v4 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
-    if (v4 != 0) {
+    middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
+    if (middleHigh != 0) {
         AIProcess_AddToRunOnceProcedureIndex(self,ainumb);
     }
     else {
         *(int *)(self + 0x34) = *(int *)(self + 0x34) + ainumb;
     }
-    v4 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
-    if (v4 != 0) {
+    middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
+    if (middleHigh != 0) {
         v2 = ((AIProcess *)(self))->GetRunOnceProcedureIndex();
     }
     else {
@@ -1980,8 +1982,8 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
     }
     if (this_00 != (uint8_t *)0x0) {
         v2 = Procedure::GetProcedureCount((PACKAGE_PROCEDURE_TYPE)(*(uint32_t *)(this_00 + 0xc0)));
-        v4 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
-        if (v4 != 0) {
+        middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
+        if (middleHigh != 0) {
             v3 = ((AIProcess *)(self))->GetRunOnceProcedureIndex();
         }
         else {
@@ -1991,8 +1993,8 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
             ((AIProcess *)(self))->SetProcedureIndexRunning(v2 + -1);
         }
         v2 = *(int *)(this_00 + 0xc0);
-        v4 = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
-        if (v4 != 0) {
+        middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
+        if (middleHigh != 0) {
             v3 = ((AIProcess *)(self))->GetRunOnceProcedureIndex();
         }
         else {
@@ -2856,19 +2858,19 @@ struct Target
 
 // Applies the update when the owner is free and the target is eligible.
 // src: reasoned name
-void AIProcess_MoveRider(Self* self, Target* a2)
+void AIProcess_MoveRider(Self* self, Target* apActor)
 {
     if (self->m_p8 != NULL)
         return;
 
-    if (a2 == NULL)
+    if (apActor == NULL)
         return;
 
-    bool flag = a2->m_flags.b1;
+    bool flag = apActor->m_flags.b1;
     if (!flag)
         return;
 
-    TESObjectREFR_ForEachInteraction_lambda_643ddb6f(a2, (void**)&a2);
+    TESObjectREFR_ForEachInteraction_lambda_643ddb6f(apActor, (void**)&apActor);
 }
 }   // namespace ns_AIProcess_MoveRider
 
@@ -3308,17 +3310,17 @@ AITimeStamp AIProcess::GetDeathTimeStamp() const {
 namespace ns_AIProcess_ModTrackedDamage {
 extern uint64_t TESObjectREFR_pPlayerRefr;
 
-void AIProcess_ModTrackedDamage(uint64_t arg1, uint64_t arg2, float arg3)
+void AIProcess_ModTrackedDamage(uint64_t self, uint64_t apAggressor, float afAmount)
 {
-    if (arg2 == 0) {
+    if (apAggressor == 0) {
         return;
     }
     const uint64_t value1 = TESObjectREFR_pPlayerRefr;
-    if (arg2 != value1) {
+    if (apAggressor != value1) {
         return;
     }
-    const float value2 = *reinterpret_cast<const float*>(arg1 + 0xa0);
-    *reinterpret_cast<float*>(arg1 + 0xa0) = (arg3 + value2);
+    const float value2 = *reinterpret_cast<const float*>(self + 0xa0);
+    *reinterpret_cast<float*>(self + 0xa0) = (afAmount + value2);
     return;
 }
 }   // namespace ns_AIProcess_ModTrackedDamage
@@ -3742,7 +3744,7 @@ namespace ns_AIProcess_GetEndAlarm {
 
 unsigned char AIProcess_GetEndAlarm(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xe2);
+    return *(unsigned char *)&((fields::AIProcess *)self)->bEndAlarmOnActor;
 }
 }   // namespace ns_AIProcess_GetEndAlarm
 
@@ -7024,15 +7026,15 @@ struct Holder {
 };
 
 // Copies the base and stores the arguments.  src: reasoned name
-Holder* EquippedItem_ctor_BGSObjectInstance(Holder* self, const void* src, void* a3, volatile uint32_t a4, RefCounted* a5)
+Holder* EquippedItem_ctor_BGSObjectInstance(Holder* self, const void* src, void* apEquipSlot, volatile uint32_t aEquipIndex, RefCounted* apData)
 {
     BGSObjectInstance_ctor(self, src);
-    self->m_pField10 = a3;
-    self->m_uField18 = a4;
-    self->m_pField20 = a5;
+    self->m_pField10 = apEquipSlot;
+    self->m_uField18 = aEquipIndex;
+    self->m_pField20 = apData;
 
-    if (a5)
-        _InterlockedIncrement(&a5->m_lCount);
+    if (apData)
+        _InterlockedIncrement(&apData->m_lCount);
 
     return self;
 }
@@ -7221,12 +7223,12 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void ExtraDataList_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ObjectstoAcquire_dtor(char* arg0)
+void ObjectstoAcquire_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((self + 0x18));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             ExtraDataList_dtor(value1);
             int value4 = MemoryManager_Instance_uiinitFence;
             if (value4 != 2) {

@@ -928,28 +928,28 @@ extern unsigned char BGSProcedureFollowExecState_vftable[];
 extern uint32_t uFollowingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern float fFollowingCompanionFailsAtDistanceRatio_uValue_str;
 
-uint64_t BGSProcedureFollowExecState_ctor(uint64_t arg1)
+uint64_t BGSProcedureFollowExecState_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSProcedureFollowExecState_vftable);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = static_cast<uint64_t>(0);
-    CompanionWarpUtil_ctor((arg1 + 0x48));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x54) = 0xff7fffffu;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x58) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x5c) = 0x43000000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x60) = 0x43800000;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x64) = 0x7f7fffff;
-    *reinterpret_cast<uint16_t*>(arg1 + 0x6c) = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureFollowExecState_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
+    CompanionWarpUtil_ctor((self + 0x48));
+    *reinterpret_cast<uint32_t*>(self + 0x54) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>(self + 0x58) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x5c) = 0x43000000;
+    *reinterpret_cast<uint32_t*>(self + 0x60) = 0x43800000;
+    *reinterpret_cast<uint64_t*>(self + 0x64) = 0x7f7fffff;
+    *reinterpret_cast<uint16_t*>(self + 0x6c) = static_cast<uint16_t>(0);
     const uint32_t value17 = uFollowingCompanionFailsBeforeWarpAttempt_uValue_str;
     const float value18 = fFollowingCompanionFailsAtDistanceRatio_uValue_str;
-    CompanionWarpUtil_Initialize(arg1 + 0x48, value17, value18, 0x96, 1);
-    return arg1;
+    CompanionWarpUtil_Initialize(self + 0x48, value17, value18, 0x96, 1);
+    return self;
 }
 }   // namespace ns_BGSProcedureFollowExecState_ctor
 
@@ -1010,41 +1010,41 @@ void BGSProcedureFollowExecState_dtor(Object* apThis)
 {
 	apThis->pVtable = BGSProcedureFollowExecState_vftable;
 	BGSProcedureFollowExecState_RecycleChildren();
-	Type1_40* v0 = apThis->p40;
-	if (v0)
+	Type1_40* p402 = apThis->p40;
+	if (p402)
 	{
-	if (!_InterlockedDecrement(&v0->u0))
+	if (!_InterlockedDecrement(&p402->u0))
 	{
-	BSPathingSolution_dtor(v0);
+	BSPathingSolution_dtor(p402);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p402, false);
 	}
 	}
-	Type2_38* v1 = apThis->p38;
-	if (v1)
+	Type2_38* p382 = apThis->p38;
+	if (p382)
 	{
-	if (!_InterlockedDecrement(&v1->u8))
+	if (!_InterlockedDecrement(&p382->u8))
 	{
-	v1->V0(1);
+	p382->V0(1);
 	}
 	}
-	Type3_30* v2 = apThis->p30;
-	if (v2)
+	Type3_30* p302 = apThis->p30;
+	if (p302)
 	{
-	if (!_InterlockedDecrement(&v2->u0))
+	if (!_InterlockedDecrement(&p302->u0))
 	{
-	BSActorPathingMessageQueue_scalar_deleting_dtor(v2, 1);
+	BSActorPathingMessageQueue_scalar_deleting_dtor(p302, 1);
 	}
 	}
-	Type4_28* v3 = apThis->p28;
-	if (v3)
+	Type4_28* p282 = apThis->p28;
+	if (p282)
 	{
-	if (!_InterlockedDecrement(&v3->u8))
+	if (!_InterlockedDecrement(&p282->u8))
 	{
-	v3->V0(1);
+	p282->V0(1);
 	}
 	}
 	apThis->pVtable = IProcedureTreeExecState_vftable;
@@ -1318,17 +1318,17 @@ void BGSProcedureFollowExecState_Process(Object* apThis, Arg1* apArg1, unsigned 
 {
 	Local10 kLocal10;
 	Type2_0* v0 = (Type2_0*)apArg1->p0->p0;
-	unsigned __int64 v1 = apArg1->p0->p0->u300;
-	if (v1)
+	unsigned __int64 u3002 = apArg1->p0->p0->u300;
+	if (u3002)
 	{
 	kLocal10.u0 = apThis->u8;
-	AIProcess_SetFollowTarget(v1, &kLocal10);
-	unsigned int r1 = Actor_GetProcessLevel(v0);
-	if ((unsigned int)r1)
+	AIProcess_SetFollowTarget(u3002, &kLocal10);
+	unsigned int processLevel = Actor_GetProcessLevel(v0);
+	if ((unsigned int)processLevel)
 	{
-	if ((unsigned int)r1 != 1)
+	if ((unsigned int)processLevel != 1)
 	{
-	if (((unsigned int)r1 + 0xfffffffe) <= 1)
+	if (((unsigned int)processLevel + 0xfffffffe) <= 1)
 	{
 	BGSProcedureFollowExecState_ProcessLow(apThis, apArg1, (unsigned char)((unsigned char)auiArg2));
 	}
@@ -1337,8 +1337,8 @@ void BGSProcedureFollowExecState_Process(Object* apThis, Arg1* apArg1, unsigned 
 	BGSProcedureFollowExecState_ProcessHigh(apThis, apArg1, (unsigned char)((unsigned char)auiArg2));
 	if (apThis->u8 == hPlayer_2)
 	{
-	float r4 = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-	AIProcess_SetLastTimeProcessed(v1, r4 - 1.0f, 1);
+	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
+	AIProcess_SetLastTimeProcessed(u3002, hour - 1.0f, 1);
 	}
 	}
 	else
@@ -3944,10 +3944,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_Read_BSPathingSolution(__int64 a0)
+void BSPathingStream_Trait_Read_BSPathingSolution(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s14();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s14();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Read_BSPathingSolution
@@ -3994,10 +3994,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_Write_BSPathingSolution(__int64 a0)
+void BSPathingStream_Trait_Write_BSPathingSolution(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s13();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s13();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_Write_BSPathingSolution

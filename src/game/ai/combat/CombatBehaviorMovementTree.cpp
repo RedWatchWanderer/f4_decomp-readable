@@ -32,6 +32,7 @@
 #include "Actor.h"
 #include "BSTArray_inst.h"
 #include "shared/CombatState.h"
+#include "fields/CombatBehaviorThread.h"
 
 // @f4 0x141184510
 namespace ns_CombatBehaviorMovementTree_lambda_3763db3e_ctor {
@@ -348,13 +349,13 @@ uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
 extern float real_7f7fffff;
 
-uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float(uint64_t self, uint64_t arArg)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg2);
-    CombatBehaviorIdle_ctor(arg1, value1);
+    const float value1 = *reinterpret_cast<const float*>(arArg);
+    CombatBehaviorIdle_ctor(self, value1);
     const float value3 = real_7f7fffff;
-    CombatBehaviorTrackTarget_ctor(arg1 + 0x8, value3, 1);
-    return arg1;
+    CombatBehaviorTrackTarget_ctor(self + 0x8, value3, 1);
+    return self;
 }
 }   // namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float
 
@@ -1165,11 +1166,11 @@ struct Self
 
 // Reports whether the callback's value exceeds the threshold.
 // src: reasoned name
-bool OpGreaterThan_Apply_CombatInventory(Self* self, float* a2)
+bool OpGreaterThan_Apply_CombatInventory(Self* self, float* arValue2)
 {
     void* arg = CombatBehaviorController_GetCurrentCombatInventory(self);
     float result = self->m_pfn0(arg);
-    return result > *a2;
+    return result > *arValue2;
 }
 }   // namespace ns_OpGreaterThan_Apply_CombatInventory
 
@@ -1637,13 +1638,13 @@ uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 extern float real_3e800000;
 extern float real_7f7fffff;
 
-uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget(uint64_t arg1)
+uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget(uint64_t self)
 {
     const float value1 = real_3e800000;
-    CombatBehaviorIdle_ctor(arg1, value1);
+    CombatBehaviorIdle_ctor(self, value1);
     const float value3 = real_7f7fffff;
-    CombatBehaviorTrackTarget_ctor(arg1 + 0x8, value3, 1);
-    return arg1;
+    CombatBehaviorTrackTarget_ctor(self + 0x8, value3, 1);
+    return self;
 }
 }   // namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget
 
@@ -1662,11 +1663,11 @@ extern const void* const CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorTra
 void CombatBehaviorTreeNode_ctor(void* node);
 
 // src: RTTI: constructor of CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float> (base node, own vtable, the float argument)
-CombatBehaviorTreeNodeObject1_CombatBehaviorComposite_CombatBehaviorMovementIdle_CombatBehaviorTrackTarget_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorComposite_CombatBehaviorMovementIdle_CombatBehaviorTrackTarget_float(CombatBehaviorTreeNodeObject1_CombatBehaviorComposite_CombatBehaviorMovementIdle_CombatBehaviorTrackTarget_float* object, const float& arg1)
+CombatBehaviorTreeNodeObject1_CombatBehaviorComposite_CombatBehaviorMovementIdle_CombatBehaviorTrackTarget_float* ConstructCombatBehaviorTreeNodeObject1_CombatBehaviorComposite_CombatBehaviorMovementIdle_CombatBehaviorTrackTarget_float(CombatBehaviorTreeNodeObject1_CombatBehaviorComposite_CombatBehaviorMovementIdle_CombatBehaviorTrackTarget_float* object, const float& arData1)
 {
     CombatBehaviorTreeNode_ctor(object);
     object->vtable = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorTrackTarget;
-    object->arg1 = arg1;
+    object->arg1 = arData1;
     return object;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorTrackTarget
@@ -2541,10 +2542,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObject_CombatBehaviorWaitForCondition_Enter(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitForCondition_Enter
 
@@ -3123,10 +3124,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_LoadGame(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_LoadGame
 
@@ -3147,12 +3148,12 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorTrackTarget
 uint64_t CombatBehaviorIdle_SaveGame(uint64_t, uint64_t);
 uint64_t CombatBehaviorTrackTarget_SaveGame(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorTrackTarget(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorTrackTarget(uint64_t self, uint64_t apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x120);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-    CombatBehaviorIdle_SaveGame((static_cast<uint64_t>(value1) + value2), arg3);
-    return CombatBehaviorTrackTarget_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, arg3);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apThread + 0x120);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apThread);
+    CombatBehaviorIdle_SaveGame((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
+    return CombatBehaviorTrackTarget_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorTrackTarget
 

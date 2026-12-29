@@ -97,8 +97,8 @@ void NiExtraData_CopyMembers();
 void NiIntegerExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	unsigned int v0 = apThis->u18;
-	apArg1->u18 = v0;
+	unsigned int u182 = apThis->u18;
+	apArg1->u18 = u182;
 }
 }   // namespace ns_NiIntegerExtraData_CopyMembers
 
@@ -296,11 +296,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiIntegerExtraData_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiIntegerExtraData_SaveBinary(uint64_t self, uint64_t kStream)
 {
     NiExtraData_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb55e0_2c*>(value2)->Invoke(arg1 + 0x18, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x3a0);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb55e0_2c*>(value2)->Invoke(self + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     return callResult2;
 }

@@ -118,27 +118,27 @@ void UIMessage_ctor(char*);
 extern char OpenContainerMenuMessage_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* OpenContainerMenuMessage_ctor(char* p0, char* p1)
+char* OpenContainerMenuMessage_ctor(char* self, char* arOpenContainerData)
 {
-    UIMessage_ctor(p0);
-    *reinterpret_cast<char**>(p0) = OpenContainerMenuMessage_vftable;
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(p1);
-    *reinterpret_cast<uint32_t*>((p0 + 0x18)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((p1 + 0x4));
-    *reinterpret_cast<uint32_t*>((p0 + 0x1C)) = v3;
-    uint8_t v4 = *reinterpret_cast<uint8_t*>((p1 + 0x8));
-    *reinterpret_cast<uint8_t*>((p0 + 0x20)) = v4;
-    return p0;
+    UIMessage_ctor(self);
+    *reinterpret_cast<char**>(self) = OpenContainerMenuMessage_vftable;
+    uint32_t v2 = *reinterpret_cast<uint32_t*>(arOpenContainerData);
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = v2;
+    uint32_t v3 = *reinterpret_cast<uint32_t*>((arOpenContainerData + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = v3;
+    uint8_t v4 = *reinterpret_cast<uint8_t*>((arOpenContainerData + 0x8));
+    *reinterpret_cast<uint8_t*>((self + 0x20)) = v4;
+    return self;
 }
 }   // namespace ns_OpenContainerMenuMessage_ctor
 
 // @f4 0x141263730
 namespace ns_OpenContainerMenuMessage_GetContainerMenuEventData {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* OpenContainerMenuMessage_GetContainerMenuEventData(char* p0)
+char* OpenContainerMenuMessage_GetContainerMenuEventData(char* arMessage)
 {
-    char* v1 = *reinterpret_cast<char**>(p0);
-    char* r2 = (*reinterpret_cast<char* (***)(char*)>(p0))[2](p0);
+    char* v1 = *reinterpret_cast<char**>(arMessage);
+    char* r2 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[2](arMessage);
     return (r2 + 0x18);
 }
 }   // namespace ns_OpenContainerMenuMessage_GetContainerMenuEventData
@@ -668,13 +668,13 @@ void BGSInventoryItem_dtor(void*);
 unsigned int ContainerMenu_lambda_6085cf3e_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Localm18 kLocalm18;
-	unsigned char r0 = ExtraDataList_GetIsPlayableDroppedWeapon(apArg1);
-	if ((unsigned char)r0)
+	unsigned char isPlayableDroppedWeapon = ExtraDataList_GetIsPlayableDroppedWeapon(apArg1);
+	if ((unsigned char)isPlayableDroppedWeapon)
 	{
-	unsigned int v0 = apArg1->u10;
-	if (!((unsigned char)(v0 >> 0xb) & 1))
+	unsigned int u102 = apArg1->u10;
+	if (!((unsigned char)(u102 >> 0xb) & 1))
 	{
-	if (!((unsigned char)(v0 >> 5) & 1))
+	if (!((unsigned char)(u102 >> 5) & 1))
 	{
 	BGSInventoryItem_ctor_ExtraDataList(&kLocalm18, apArg1->ue0, apArg1->u100, 1);
 	TESObjectREFR_AddTemporaryInventoryItem(apThis->p0->u0, &kLocalm18);
@@ -1641,9 +1641,9 @@ struct Elem1_0
 
 unsigned int BSTArray_Add_nsContainerMenu(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -2712,7 +2712,7 @@ int nsContainerMenu_BatteryCollector_operator_call(__int64 a0, __int64 a1)
     __int64 v1005;
     __int64 v1006;
     __int64 v1007;
-    unsigned char v1012;
+    unsigned char powerArmorBattery;
     __int64 v1021;
     unsigned int v1022;
     unsigned int v1023;
@@ -2727,8 +2727,8 @@ int nsContainerMenu_BatteryCollector_operator_call(__int64 a0, __int64 a1)
     {
         v1006 = *(__int64*)((char*)v1005 + 24);
         v1007 = *(__int64*)((char*)v1006);
-        v1012 = PowerArmor_IsPowerArmorBattery(v1007);
-        if (v1012 != 0)
+        powerArmorBattery = PowerArmor_IsPowerArmorBattery(v1007);
+        if (powerArmorBattery != 0)
         {
             v1021 = *(__int64*)((char*)v1005 + 24);
             v1022 = *(unsigned int*)((char*)v1005 + 32);

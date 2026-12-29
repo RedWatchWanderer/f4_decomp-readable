@@ -358,10 +358,10 @@ void Scaleform_HeapMH_AllocEngineMH_FreeAll(unsigned __int64);
 
 void Scaleform_HeapMH_RootMH_DestroyHeap(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apArg1->u18;
+	unsigned __int64 u182 = apArg1->u18;
 	Scaleform_HeapMH_AllocEngineMH_FreeAll(apArg1->uc8);
 	apArg1->V0(0);
-	apThis->p0->V4(apArg1, v0, 8);
+	apThis->p0->V4(apArg1, u182, 8);
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_DestroyHeap
 
@@ -697,13 +697,13 @@ void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack(Lis
 
 // @f4 0x14211e9a0
 namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove {
-void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove(uint64_t arg1)
+void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove(uint64_t p)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(p + 0x8);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(p + 0x8);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(p);
     *reinterpret_cast<uint64_t*>(value4) = value5;
 }
 }   // namespace ns_Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove

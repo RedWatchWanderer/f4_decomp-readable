@@ -3113,28 +3113,28 @@ namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo {
 uint64_t Scaleform_ArrayDataBase_Reserve_StyledText(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(uint64_t, uint64_t);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(uint64_t self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(arg3 >= value1)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(((arg3 << 6) + value2), (value1 - arg3));
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        if (!(arg3 >= (value4 >> 1))) {
-            Scaleform_ArrayDataBase_Reserve_StyledText(arg1, arg2, arg3);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(newSize >= value1)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo(((newSize << 6) + value2), (value1 - newSize));
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        if (!(newSize >= (value4 >> 1))) {
+            Scaleform_ArrayDataBase_Reserve_StyledText(self, pheapAddr, newSize);
+            *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
             return;
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    if (!(arg3 <= value2)) {
-        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_StyledText(arg1, arg2, ((arg3 >> 2) + arg3));
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (!(newSize <= value2)) {
+        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_StyledText(self, pheapAddr, ((newSize >> 2) + newSize));
+        *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
     return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo

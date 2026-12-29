@@ -555,9 +555,9 @@ void Object::std_Func_impl_Do_call_lambda_0bac696f(const uint32_t& value) const
 namespace ns_std_Func_impl_Do_call_lambda_0fb5607c {
 void BSCreationClubManager_lambda_0fb5607c_operator_call(void* self, int value, void* ptr);
 
-void std_Func_impl_Do_call_lambda_0fb5607c(void* self, int* arg1, void** arg2)
+void std_Func_impl_Do_call_lambda_0fb5607c(void* self, int* _V0, void** _V1)
 {
-    BSCreationClubManager_lambda_0fb5607c_operator_call((char*)self + 8, *arg1, *arg2);
+    BSCreationClubManager_lambda_0fb5607c_operator_call((char*)self + 8, *_V0, *_V1);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0fb5607c
 
@@ -837,9 +837,9 @@ void ResultCallback::std_Func_impl_Do_call_lambda_e3889e3f(const int32_t& a_resu
 namespace ns_std_Func_impl_Do_call_lambda_f0b55f18 {
 void BSCreationClubManager_lambda_f0b55f18_operator_call(void* self, int value, void* ptr);
 
-void std_Func_impl_Do_call_lambda_f0b55f18(void* self, int* arg1, void** arg2)
+void std_Func_impl_Do_call_lambda_f0b55f18(void* self, int* _V0, void** _V1)
 {
-    BSCreationClubManager_lambda_f0b55f18_operator_call((char*)self + 8, *arg1, *arg2);
+    BSCreationClubManager_lambda_f0b55f18_operator_call((char*)self + 8, *_V0, *_V1);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_f0b55f18
 

@@ -576,13 +576,13 @@ struct LocalS
     S_Node* m_o20;
 };
 
-uint32_t BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor(LocalS* self, void* arg2, S_Arg3* arg3)
+uint32_t BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor(LocalS* self, void* apPath, S_Arg3* arFunctor)
 {
     S_LockGuard guard(&self->m_o14);
     uint32_t result = 1;
     for (S_Node* node = self->m_o20; node && result; node = node->m_o0)
     {
-        result = node->m_o8->VFunc7(arg2, arg3->m_o0, arg3->m_o8);
+        result = node->m_o8->VFunc7(apPath, arFunctor->m_o0, arFunctor->m_o8);
     }
     return result;
 }
@@ -623,11 +623,11 @@ struct Obj {
     Node* head;
 };
 
-uint32_t BSResource_GlobalLocations_Traverse_BSResource_TraversePrefixFunctor(Obj* self, void* arg1, void** arg2) {
+uint32_t BSResource_GlobalLocations_Traverse_BSResource_TraversePrefixFunctor(Obj* self, void* apPath, void** arFunctor) {
     LockGuard guard(&self->lock);
     uint32_t ok = 1;
     for (Node* n = self->head; n && ok; n = n->next) {
-        ok = n->elem->vf28(arg1, *arg2);
+        ok = n->elem->vf28(apPath, *arFunctor);
     }
     return ok;
 }
@@ -1231,11 +1231,11 @@ struct Obj {
     Node* head;
 };
 
-uint32_t BSResource_GlobalLocations_DoDelete(Obj* self, void* arg1) {
+uint32_t BSResource_GlobalLocations_DoDelete(Obj* self, void* apPath) {
     LockGuard guard(&self->lock);
     uint32_t ok = 1;
     for (Node* n = self->head; n && ok; n = n->next) {
-        ok = n->elem->vf40(arg1);
+        ok = n->elem->vf40(apPath);
     }
     return ok;
 }
@@ -1344,11 +1344,11 @@ struct Obj {
     Node* head;
 };
 
-uint32_t BSResource_GlobalLocations_DoGetInfo_LocationTraverser(Obj* self, void* arg1, void* arg2, void* arg3) {
+uint32_t BSResource_GlobalLocations_DoGetInfo_LocationTraverser(Obj* self, void* apPath, void* arResult, void* apTraverser) {
     LockGuard guard(&self->lock);
     uint32_t ok = 1;
     for (Node* n = self->head; n && ok; n = n->next) {
-        ok = n->elem->vf38(arg1, arg2, arg3);
+        ok = n->elem->vf38(apPath, arResult, apTraverser);
     }
     return ok;
 }
@@ -1446,11 +1446,11 @@ struct Obj {
     Node* head;
 };
 
-uint32_t BSResource_GlobalLocations_DoTraversePrefix(Obj* self, void* arg1, void* arg2) {
+uint32_t BSResource_GlobalLocations_DoTraversePrefix(Obj* self, void* apPrefix, void* arTraverser) {
     LockGuard guard(&self->lock);
     uint32_t ok = 1;
     for (Node* n = self->head; n && ok; n = n->next) {
-        ok = n->elem->vf28(arg1, arg2);
+        ok = n->elem->vf28(apPrefix, arTraverser);
     }
     return ok;
 }
@@ -1557,18 +1557,18 @@ struct LockGuard {
 
 extern void BSResource_GlobalLocations_Insert(LocalS* a1, void* a2, uint32_t a3);
 
-void BSResource_GlobalLocations_FlushPendingMounts(LocalS* a1) {
-    if (!a1->m_o28) {
+void BSResource_GlobalLocations_FlushPendingMounts(LocalS* self) {
+    if (!self->m_o28) {
         return;
     }
-    LockGuard guard(&a1->m_o14);
-    S_Node* node = a1->m_o28;
-    a1->m_o28 = nullptr;
+    LockGuard guard(&self->m_o14);
+    S_Node* node = self->m_o28;
+    self->m_o28 = nullptr;
     while (node) {
         S_Node* next = node->m_o00;
-        node->m_o00 = a1->m_o30;
-        a1->m_o30 = node;
-        BSResource_GlobalLocations_Insert(a1, node->m_o08, node->m_o10);
+        node->m_o00 = self->m_o30;
+        self->m_o30 = node;
+        BSResource_GlobalLocations_Insert(self, node->m_o08, node->m_o10);
         node = next;
     }
 }

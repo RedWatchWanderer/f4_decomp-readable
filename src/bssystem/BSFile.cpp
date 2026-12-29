@@ -429,8 +429,8 @@ void BSFile_EnableReadThroughStreamer(Object* apThis, unsigned char auiArg1, uns
 	}
 	if (!apThis->u48)
 	{
-	unsigned char r1 = BSSystemFileStreamer_QEnabled();
-	if ((unsigned char)r1)
+	unsigned char enabled = BSSystemFileStreamer_QEnabled();
+	if ((unsigned char)enabled)
 	{
 	BSSystemFileStreamer_GetIDForPath_char(&apThis->k1a0, &apThis->k6c);
 	apThis->u1a9 = (unsigned char)((unsigned char)auiArg1);
@@ -1268,21 +1268,21 @@ public:
     virtual uint64_t Invoke(uint32_t, uint32_t) = 0;
 };
 
-uint64_t BSFile_DoRead(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSFile_DoRead(uint64_t self, uint64_t apBuffer, uint64_t auiBytes)
 {
-    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     if (!(((value151 & 0x3fffffff) == 0) || ((value151 & 0x3fffffff) == 3))) {
-        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg1);
-        reinterpret_cast<DispatchInterface_2f*>(arg1)->Invoke(0, 0);
+        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
+        reinterpret_cast<DispatchInterface_2f*>(self)->Invoke(0, 0);
     }
-    const uint8_t value501 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a9);
-    if ((value501 != 0) || ((*reinterpret_cast<const uint64_t*>(arg1 + 0x198)) != 0)) {
-        const uint64_t callResult941 = BSFile_ReadUsingExtraFeatures(arg1, arg2, arg3);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x180) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x180) + callResult941);
+    const uint8_t value501 = *reinterpret_cast<const uint8_t*>(self + 0x1a9);
+    if ((value501 != 0) || ((*reinterpret_cast<const uint64_t*>(self + 0x198)) != 0)) {
+        const uint64_t callResult941 = BSFile_ReadUsingExtraFeatures(self, apBuffer, auiBytes);
+        *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + callResult941);
         return callResult941;
     } else {
-        const uint64_t callResult781 = NiFile_DoRead(arg1, arg2, arg3);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x180) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x180) + callResult781);
+        const uint64_t callResult781 = NiFile_DoRead(self, apBuffer, auiBytes);
+        *reinterpret_cast<uint64_t*>(self + 0x180) = (*reinterpret_cast<const uint64_t*>(self + 0x180) + callResult781);
         return callResult781;
     }
 }
@@ -1336,20 +1336,20 @@ void BSSystemFileStreamer_Signal();
 
 unsigned char BSFile_Prefetch(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
-	unsigned char r0 = BSSystemFileStreamer_QEnabled();
-	if ((unsigned char)r0)
+	unsigned char enabled = BSSystemFileStreamer_QEnabled();
+	if ((unsigned char)enabled)
 	{
 	if (apThis->u1a9)
 	{
-	unsigned __int64 v0 = apThis->u198;
-	if (v0)
+	unsigned __int64 u1982 = apThis->u198;
+	if (u1982)
 	{
-	BSFile_PageCache_PrefetchAt(v0, &apThis->k38, apThis->u1a8, &apThis->k1a0, auiArg2, auiArg1, (unsigned int)auiArg3);
+	BSFile_PageCache_PrefetchAt(u1982, &apThis->k38, apThis->u1a8, &apThis->k1a0, auiArg2, auiArg1, (unsigned int)auiArg3);
 	return 1;
 	}
-	unsigned char r2 = BSSystemFileStreamer_RequestAt(&apThis->k38, &apThis->k1a0, auiArg2, auiArg1, (unsigned int)auiArg3, 0);
-	unsigned int v1 = (unsigned char)r2;
-	if ((unsigned char)r2)
+	unsigned char requestAt = BSSystemFileStreamer_RequestAt(&apThis->k38, &apThis->k1a0, auiArg2, auiArg1, (unsigned int)auiArg3, 0);
+	unsigned int v1 = (unsigned char)requestAt;
+	if ((unsigned char)requestAt)
 	{
 	BSSystemFileStreamer_Signal();
 	}
@@ -1380,8 +1380,8 @@ unsigned __int64 BSTSmartPointer_operator_assign_BSFile(void*);
 
 void BSFile_SetPageCache(Object* apThis, void*, unsigned char auiArg2)
 {
-	unsigned __int64 r0 = BSTSmartPointer_operator_assign_BSFile(&apThis->k198);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k1982 = BSTSmartPointer_operator_assign_BSFile(&apThis->k198);
+	unsigned __int64 v0 = k1982;
 	apThis->u1a8 = (unsigned char)((unsigned char)auiArg2);
 }
 }   // namespace ns_BSFile_SetPageCache
@@ -1560,14 +1560,14 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BSFile_AllocateBuffer(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u30;
-	if (v0)
+	unsigned __int64 u302 = apThis->u30;
+	if (u302)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
 	apThis->u30 = 0;
 	}
 	apThis->u10 = auiArg1;
@@ -1926,18 +1926,18 @@ namespace BSFile
 namespace ns_BSBTreeFile_PageCache_16_Acquire {
 uint64_t BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-int64_t BSBTreeFile_PageCache_16_Acquire(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4,
-                      uint64_t argument5)
+int64_t BSBTreeFile_PageCache_16_Acquire(int64_t self,uint64_t auiPageIndex,uint64_t aruiDirtyIndex,uint64_t aruiCached,
+                      uint64_t auiToAcquireIfCached)
 
 {
-  char value1;
+  char bSTBTreeFile;
   int64_t alStack_18 [2];
 
   alStack_18[0] = 0;
-  value1 = (char)(BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile((uint64_t)(argument1),(uint64_t)(alStack_18),(uint64_t)(argument2),(uint64_t)(argument3),(uint64_t)(argument4),(uint64_t)(argument5)));
-  if (value1 != '\0') {
-    return ((alStack_18[0] - *(int64_t *)(argument1 + 0x18)) / 0x18) * 0x10000 +
-           *(int64_t *)(argument1 + 0x30);
+  bSTBTreeFile = (char)(BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile((uint64_t)(self),(uint64_t)(alStack_18),(uint64_t)(auiPageIndex),(uint64_t)(aruiDirtyIndex),(uint64_t)(aruiCached),(uint64_t)(auiToAcquireIfCached)));
+  if (bSTBTreeFile != '\0') {
+    return ((alStack_18[0] - *(int64_t *)(self + 0x18)) / 0x18) * 0x10000 +
+           *(int64_t *)(self + 0x30);
   }
   return 0;
 }
@@ -2118,12 +2118,12 @@ unsigned __int64 BSBTreeFile_PageCache_16_Release(Object* apThis, Arg1* apArg1)
 	Local8 kLocal8;
 	unsigned __int64 v0 = apThis->u18 + ((((apArg1->u0 - apThis->u30) >> 0x10) * 3) * 8);
 	kLocal8.u0 = v0;
-	unsigned __int64 r0 = BSBTreeFile_PageInfoTable_ReleaseInfo(apThis, &kLocal8, v0);
+	unsigned __int64 releaseInfo = BSBTreeFile_PageInfoTable_ReleaseInfo(apThis, &kLocal8, v0);
 	if (!kLocal8.u0)
 	{
 	apArg1->u0 = 0;
 	}
-	return r0;
+	return releaseInfo;
 }
 }   // namespace ns_BSBTreeFile_PageCache_16_Release
 

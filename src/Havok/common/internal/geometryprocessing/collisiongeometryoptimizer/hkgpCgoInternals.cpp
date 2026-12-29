@@ -13,6 +13,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/Less.h"
 #include "shared/AllocatorVtable.h"
+#include "fields/hkgpCgoInternal.h"
 
 // @f4 0x1419ef240
 namespace ns_hkMath_quadCos_hkgpCgoInternals {
@@ -789,22 +790,22 @@ bool hkgpCgoInternal::solveVertex(ProcessConfig& pcfg, bool project, const hkVec
 
 // @f4 0x1419f3af0
 namespace ns_hkgpCgoInternal_getEdgeInfo {
-int64_t hkgpCgoInternal_getEdgeInfo(int64_t argument1,int64_t *argument2)
+int64_t hkgpCgoInternal_getEdgeInfo(int64_t self,int64_t *edge)
 {
   int64_t value1;
   int64_t value2;
   uint64_t value3;
   int64_t value4;
 
-  value1 = *argument2;
-  value4 = (int64_t)(int)argument2[1];
+  value1 = *edge;
+  value4 = (int64_t)(int)edge[1];
   value2 = *(int64_t *)
-           (*(int64_t *)(argument1 + 0x100) + 0x10 +
+           (*(int64_t *)&((fields::hkgpCgoInternal *)self)->m_triangles_m_data + 0x10 +
            (value4 + (int64_t)*(int *)(value1 + 0x40) * 8) * 8);
   if ((value2 == 0) &&
      (value3 = *(uint64_t *)(value1 + 0x28 + value4 * 8) & 0xfffffffffffffffc, value3 != 0)) {
     value2 = *(int64_t *)
-             (*(int64_t *)(argument1 + 0x100) + 0x10 +
+             (*(int64_t *)&((fields::hkgpCgoInternal *)self)->m_triangles_m_data + 0x10 +
              ((uint64_t)(*(uint32_t *)(value1 + 0x28 + value4 * 8) & 3) +
              (int64_t)*(int *)(value3 + 0x40) * 8) * 8);
   }
@@ -1002,9 +1003,9 @@ struct Object2
 void computeUnionOfSortedArray_hkgpCgoInternal_HTriangle(void*, void*, void*);
 
 // src: PC_PDB_2019 0x1419f3ce0
-void hkgpCgoInternal::getRing(int v0, int v1, void* ring) const
+void hkgpCgoInternal::getRing(int self, int v1, void* ring) const
 {
-    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle((uint8_t*)&this->mf0->m10 + ((__int64)v0 << 6), (uint8_t*)&this->mf0->m10 + ((__int64)v1 << 6), ring);
+    computeUnionOfSortedArray_hkgpCgoInternal_HTriangle((uint8_t*)&this->mf0->m10 + ((__int64)self << 6), (uint8_t*)&this->mf0->m10 + ((__int64)v1 << 6), ring);
 }
 }   // namespace ns_hkgpCgoInternal_getRing
 
@@ -2858,18 +2859,18 @@ namespace ns_hkSortedTree_insert_hkgpCgoInternal {
 void hkSortedTree_preAllocateNodes_hkgpCgoInternal(int64_t *a1,int a2);
 void hkSortedTree_insertNode(int64_t *a1,int a2);
 
-int32_t hkSortedTree_insert(int64_t *a1,int64_t *a2)
+int32_t hkSortedTree_insert(int64_t *self,int64_t *value)
 {
-  if ((int32_t)a1[3] == 0) {
-    hkSortedTree_preAllocateNodes_hkgpCgoInternal(a1,0x10);
+  if ((int32_t)self[3] == 0) {
+    hkSortedTree_preAllocateNodes_hkgpCgoInternal(self,0x10);
   }
-  int32_t i1 = (int32_t)a1[3];
-  int64_t nodes = a1[0];
-  uint32_t freeIndex = *(uint32_t*)((uint8_t*)nodes + ((int64_t)(int32_t)a1[3] + (int64_t)(int32_t)a1[3] * 2) * 8 + 0x10);
-  *(int32_t*)((uint8_t*)a1 + 0x18) = (int32_t)freeIndex;
-  *(int64_t*)((uint8_t*)nodes + ((int64_t)i1 + (int64_t)i1 * 2) * 8) = *a2;
-  hkSortedTree_insertNode(a1,i1);
-  ++*(int32_t*)((uint8_t*)a1 + 0x10);
+  int32_t i1 = (int32_t)self[3];
+  int64_t nodes = self[0];
+  uint32_t freeIndex = *(uint32_t*)((uint8_t*)nodes + ((int64_t)(int32_t)self[3] + (int64_t)(int32_t)self[3] * 2) * 8 + 0x10);
+  *(int32_t*)((uint8_t*)self + 0x18) = (int32_t)freeIndex;
+  *(int64_t*)((uint8_t*)nodes + ((int64_t)i1 + (int64_t)i1 * 2) * 8) = *value;
+  hkSortedTree_insertNode(self,i1);
+  ++*(int32_t*)((uint8_t*)self + 0x10);
   return i1;
 }
 }   // namespace ns_hkSortedTree_insert_hkgpCgoInternal
@@ -3888,40 +3889,40 @@ template void hkArray<hkgpCgoInternal::VertexInfo, hkContainerHeapAllocator>::se
 
 // @f4 0x1419f71b0
 namespace ns_hkArray_int_hkContainerHeapAllocator_swap {
-void hkArray_int_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_int_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_swap
 
 // @f4 0x1419f71e0
 namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap {
-void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_swap

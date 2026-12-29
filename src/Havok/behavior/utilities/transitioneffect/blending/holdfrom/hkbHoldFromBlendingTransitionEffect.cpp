@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "fields/hkbHoldFromBlendingTransitionEffect.h"
 
 // @f4 0x141f51160
 namespace ns_hkbHoldFromBlendingTransitionEffect_ctor {
@@ -98,16 +99,16 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
-void hkbHoldFromBlendingTransitionEffect_deactivate(int64_t argument1)
+void hkbHoldFromBlendingTransitionEffect_deactivate(int64_t self)
 {
-  uint64_t value1;
+  uint64_t heldFromPose;
   int64_t value2;
 
-  value1 = *(uint64_t *)(argument1 + 0x140);
+  heldFromPose = *(uint64_t *)&((fields::hkbHoldFromBlendingTransitionEffect *)self)->m_heldFromPose;
   value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
-  *(uint64_t *)(argument1 + 0x140) = 0;
-  *(uint32_t *)(argument1 + 0x148) = 0;
+  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(heldFromPose));
+  *(uint64_t *)&((fields::hkbHoldFromBlendingTransitionEffect *)self)->m_heldFromPose = 0;
+  *(uint32_t *)&((fields::hkbHoldFromBlendingTransitionEffect *)self)->m_heldFromPoseSize = 0;
   return;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_deactivate
@@ -165,7 +166,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbHoldFromBlendingTransitionEffect_ctor_2(uint64_t, uint64_t);
 
-void hkbHoldFromBlendingTransitionEffect_cloneNode(uint64_t argument1)
+void hkbHoldFromBlendingTransitionEffect_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -174,7 +175,7 @@ void hkbHoldFromBlendingTransitionEffect_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbHoldFromBlendingTransitionEffect_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkbHoldFromBlendingTransitionEffect_ctor_2((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_cloneNode

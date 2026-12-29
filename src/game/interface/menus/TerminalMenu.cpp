@@ -1219,7 +1219,7 @@ extern char* UserEvents_QActivate_ActivateStr;
 extern uint32_t UserEvents_QActivate_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool TerminalMenu_CanHandleWhenDisabled(char* arg0, char* arg1)
+bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 {
     uint32_t value1 = UserEvents_QActivate_local_static_guard;
     if ((value1 & 1) == 0) {
@@ -1229,7 +1229,7 @@ bool TerminalMenu_CanHandleWhenDisabled(char* arg0, char* arg1)
         atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
     }
     char* value6 = UserEvents_QActivate_ActivateStr;
-    char* value7 = *reinterpret_cast<char**>((arg1 + 0x28));
+    char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
     bool value8 = value7 == value6;
     return value8;
 }
@@ -1469,9 +1469,9 @@ extern char TerminalMenuUtils_strBackLevel[];
 extern char TerminalMenuUtils_strHolotapeActivate[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TerminalMenuButtons_Call(char* arg0, char* arg1)
+void TerminalMenuButtons_Call(char* self, char* params)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg1 + 0x30));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((params + 0x30));
     if (value1 != 0xA) {
         if (value1 == 0xD) {
             char* result3 = InterfaceStrings_QTerminalMenu();
@@ -1706,24 +1706,24 @@ void ExtraDataList_GetUniqueID(char*, char*, char*);
 char* ExtraDataList_GetOriginalReference(char*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(char* arg0, char* arg1)
+uint32_t TerminalMenu_lambda_0be2aa1e_operator_call(char* self, char* arItem)
 {
     uint64_t out1;
-    char* value1 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(arItem);
     if (value1 != 0) {
         uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x1A));
         if (value2 == 0x32) {
-            char* value3 = *reinterpret_cast<char**>(arg0);
+            char* value3 = *reinterpret_cast<char**>(self);
             *reinterpret_cast<char**>(value3) = value1;
-            char* value4 = *reinterpret_cast<char**>((arg1 + 0x8));
-            char* value5 = *reinterpret_cast<char**>((arg0 + 0x10));
+            char* value4 = *reinterpret_cast<char**>((arItem + 0x8));
+            char* value5 = *reinterpret_cast<char**>((self + 0x10));
             char* value6 = *reinterpret_cast<char**>((value4 + 0x18));
-            char* value7 = *reinterpret_cast<char**>((arg0 + 0x8));
+            char* value7 = *reinterpret_cast<char**>((self + 0x8));
             ExtraDataList_GetUniqueID(value6, value7, value5);
-            char* value9 = *reinterpret_cast<char**>((arg1 + 0x8));
+            char* value9 = *reinterpret_cast<char**>((arItem + 0x8));
             char* value10 = *reinterpret_cast<char**>((value9 + 0x18));
             char* result11 = ExtraDataList_GetOriginalReference(value10, &out1);
-            char* value12 = *reinterpret_cast<char**>((arg0 + 0x18));
+            char* value12 = *reinterpret_cast<char**>((self + 0x18));
             uint32_t value13 = *reinterpret_cast<uint32_t*>(result11);
             *reinterpret_cast<uint32_t*>(value12) = value13;
         }
@@ -2184,19 +2184,19 @@ namespace ns_HackingGame_ConvertCharIndexInverse {
 extern float real_40000000;
 extern float real_3ccccccd;
 
-int HackingGame_ConvertCharIndexInverse(int argument1,int argument2)
+int HackingGame_ConvertCharIndexInverse(int auiIndex,int auiLine)
 {
   int value1;
   int value2;
   int value3;
 
-  value3 = argument1 + argument2 * -0x28;
+  value3 = auiIndex + auiLine * -0x28;
   value2 = (int)(int64_t)((float)value3 * real_3ccccccd * real_40000000);
   value1 = value2 * 0x14 + 7;
   if ((value3 - value1 < 0) || ((value1 - value3) + 0xb < 0)) {
-    return argument1;
+    return auiIndex;
   }
-  return argument1 + -7 + value2 * 0xac + argument2 * -0x1c;
+  return auiIndex + -7 + value2 * 0xac + auiLine * -0x1c;
 }
 }   // namespace ns_HackingGame_ConvertCharIndexInverse
 
@@ -3355,14 +3355,14 @@ char* ExtraLinkedRef_GetReferenceFromData(char*, char*, uint8_t);
 void TerminalMenu_lambda_8a3e806b_operator_call(char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TerminalMenu_lambda_9adff059_operator_call(char* arg0, char* arg1)
+void TerminalMenu_lambda_9adff059_operator_call(char* self, char* arData)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
-    char* result4 = ExtraLinkedRef_GetReferenceFromData(value2, arg1, value3);
-    char* value5 = *reinterpret_cast<char**>(arg1);
-    char* value6 = *reinterpret_cast<char**>(arg0);
+    char* result4 = ExtraLinkedRef_GetReferenceFromData(value2, arData, value3);
+    char* value5 = *reinterpret_cast<char**>(arData);
+    char* value6 = *reinterpret_cast<char**>(self);
     TerminalMenu_lambda_8a3e806b_operator_call(value6, value5, result4);
 }
 }   // namespace ns_TerminalMenu_lambda_9adff059_operator_call
@@ -3415,15 +3415,15 @@ struct Functor {
     void* m_o08;
 };
 
-uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(void* arg1, uint64_t arg2) {
-    uint32_t cap = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(arg1) + 8);
+uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int64(void* self, uint64_t aP0) {
+    uint32_t cap = *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(self) + 8);
 
     Functor functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.m_o08 = arg1;
+    functor.m_o08 = self;
 
     uint32_t idx = BSTArrayBase_AddUninitialized(
-        reinterpret_cast<char*>(arg1) + 0x10,
+        reinterpret_cast<char*>(self) + 0x10,
         &functor,
         cap,
         0x20
@@ -3432,10 +3432,10 @@ uint32_t BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Add_unsigned_int6
     functor.m_o00 = &BSTArrayBase_IAllocatorFunctor_vftable;
 
     if (idx != static_cast<uint32_t>(-1)) {
-        char* data = *reinterpret_cast<char**>(arg1);
+        char* data = *reinterpret_cast<char**>(self);
         char* elem = data + static_cast<uint64_t>(idx) * 0x20;
         if (elem != nullptr) {
-            *reinterpret_cast<uint64_t*>(elem) = arg2;
+            *reinterpret_cast<uint64_t*>(elem) = aP0;
             BSTArrayHeapAllocator_ctor(elem + 8);
             BSTArrayBase_ctor(elem + 0x18);
         }
@@ -4468,14 +4468,14 @@ struct TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct
     void* unkf8;
 };
 
-extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_e727f3b9(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* param_rdx, uint8_t param_r8)
+extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_e727f3b9(TESObjectREFR_ForEachInventoryItem_lambda_77471199_Struct* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
 {
     void* p = self->unkf8;
     if (p != nullptr) {
-        BGSInventoryList_ForEach_lambda_e727f3b9(p, param_rdx);
+        BGSInventoryList_ForEach_lambda_e727f3b9(p, arFunctor);
         return;
     }
-    if (param_r8 != 0) {
+    if (abSkipIfOriginalContainer != 0) {
         return;
     }
     void* obj = TESObjectREFR_HasContainer(self);
@@ -4483,7 +4483,7 @@ extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_e727f3b9(TESObjectREFR
         void* v = BGSInventoryItem_GetScratchItem();
         void* local[2];
         local[0] = v;
-        local[1] = param_rdx;
+        local[1] = arFunctor;
         TESContainer_ForEachContainerObject_lambda_2833ebb6(obj, local);
     }
 }
@@ -4857,12 +4857,12 @@ namespace ns_SortedFind_HackingGame {
 uint32_t FindFirstGreaterEqualSorted_HackingGame(uint32_t, char*, char*, uint8_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t SortedFind_HackingGame(uint32_t arg0, char* arg1, char* arg2)
+uint32_t SortedFind_HackingGame(uint32_t arArray, char* arValue, char* arFunctor)
 {
     uint8_t out1;
     out1 = 0x0;
-    uint32_t result1 = FindFirstGreaterEqualSorted_HackingGame(arg0, arg1, arg2, &out1);
-    uint32_t value2 = arg0 | 0xffffffff;
+    uint32_t result1 = FindFirstGreaterEqualSorted_HackingGame(arArray, arValue, arFunctor, &out1);
+    uint32_t value2 = arArray | 0xffffffff;
     uint8_t value3 = out1;
     uint32_t value4 = value3 != 0 ? result1 : value2;
     return value4;
@@ -5058,13 +5058,13 @@ uint64_t REFREventCallbacks_IEventCallbackFactory_RegisterFactory(uint64_t);
 
 extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback[];
 
-uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalRunResultsCallback(uint64_t arg1, uint64_t arg2)
+uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalRunResultsCallback(uint64_t self, uint64_t apType)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback);
-    static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>((arg1 + 8)), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(arg2), static_cast<size_t>(0x4f)));
-    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback);
+    static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>((self + 8)), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(apType), static_cast<size_t>(0x4f)));
+    REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
+    return self;
 }
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalRunResultsCallback
 
@@ -5201,14 +5201,14 @@ namespace ns_HackingGame_WordMapping_ctor_TerminalMenu {
 void BSFixedStringCS_ctor_2(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* HackingGame_WordMapping_ctor_TerminalMenu(char* arg0, char* arg1)
+char* HackingGame_WordMapping_ctor_TerminalMenu(char* self, char* arg1)
 {
-    BSFixedStringCS_ctor_2(arg0);
+    BSFixedStringCS_ctor_2(self);
     uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = value2;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = value2;
     uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0xC));
-    *reinterpret_cast<uint8_t*>((arg0 + 0xC)) = value3;
-    return arg0;
+    *reinterpret_cast<uint8_t*>((self + 0xC)) = value3;
+    return self;
 }
 }   // namespace ns_HackingGame_WordMapping_ctor_TerminalMenu
 
@@ -6007,15 +6007,15 @@ namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add {
 uint64_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve();
 uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
-uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(uint64_t self, uint64_t arElem)
 {
     const uint64_t callResult1 = BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Reserve();
     if (callResult1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         return (value2 - 1);
     }
-    BSFixedStringCS_ctor_2(callResult1, arg2);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    BSFixedStringCS_ctor_2(callResult1, arElem);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     return (value3 - 1);
 }
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add
@@ -6296,7 +6296,7 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
@@ -6304,10 +6304,10 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(int64_t *argume
   uint64_t value3;
   int64_t *value4;
 
-  if (*argument1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value4 = (int64_t *)(*argument1 + 8);
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+  if (*self != 0) {
+    if (*(uint32_t *)(self + 2) != 0) {
+      value4 = (int64_t *)(*self + 8);
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *value4;
         if (value1 != 0) {
@@ -6328,10 +6328,10 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(int64_t *argume
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -6785,9 +6785,9 @@ namespace ns_Scaleform_GFx_Value_GetDisplayInfo {
 void Scaleform_GFx_Value_ObjectInterface_GetDisplayInfo(void*, void*, void*);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls Scaleform_GFx_Value_ObjectInterface_GetDisplayInfo).
-void Scaleform_GFx_Value_GetDisplayInfo(void* p0, void* p1)
+void Scaleform_GFx_Value_GetDisplayInfo(void* self, void* pinfo)
 {
-    Scaleform_GFx_Value_ObjectInterface_GetDisplayInfo(*static_cast<void**>(p0), *reinterpret_cast<void**>(static_cast<char*>(p0) + 0x10), p1);
+    Scaleform_GFx_Value_ObjectInterface_GetDisplayInfo(*static_cast<void**>(self), *reinterpret_cast<void**>(static_cast<char*>(self) + 0x10), pinfo);
 }
 }   // namespace ns_Scaleform_GFx_Value_GetDisplayInfo
 
@@ -6816,10 +6816,10 @@ uint64_t Object::BGSTerminal_MenuItem_GetDisplayText()
 
 // @f4 0x140bd2ac0
 namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_GetLast {
-uint64_t BSTArray_BGSTerminal_BSTArrayHeapAllocator_GetLast(uint64_t arg1)
+uint64_t BSTArray_BGSTerminal_BSTArrayHeapAllocator_GetLast(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
 }
 }   // namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_GetLast
@@ -7006,11 +7006,11 @@ namespace ns_TerminalRunResultsCallback_Load {
 void REFREventCallbacks_IEventCallback_Load(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void TerminalRunResultsCallback_Load(char* arg0)
+void TerminalRunResultsCallback_Load(char* self)
 {
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = 0xFFFFFFFF;
-    *reinterpret_cast<char**>((arg0 + 0x18)) = 0;
-    REFREventCallbacks_IEventCallback_Load(arg0);
+    *reinterpret_cast<uint32_t*>((self + 0x10)) = 0xFFFFFFFF;
+    *reinterpret_cast<char**>((self + 0x18)) = 0;
+    REFREventCallbacks_IEventCallback_Load(self);
 }
 }   // namespace ns_TerminalRunResultsCallback_Load
 
@@ -7277,9 +7277,9 @@ namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString {
 extern char str_empty[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(char* arg0)
+char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((self + 0x18));
     char* value2 = value1 != 0 ? value1 : str_empty;
     return value2;
 }

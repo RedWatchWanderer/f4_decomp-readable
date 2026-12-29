@@ -35,22 +35,22 @@ extern unsigned char MovementPlannerAgentDirectControl_vftable[];
 extern unsigned char IMovementQueryState_vftable[];
 extern unsigned char IMovementQueryState_TypeString[];
 
-uint64_t MovementPlannerAgentDirectControl_dtor(uint64_t arg1)
+uint64_t MovementPlannerAgentDirectControl_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_MovementAgent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_MovementAgent);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value4 == 0) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
-        const uint64_t callResult1 = IMovementInterface_dtor(arg1 + 0x20);
-        return MovementPlannerAgent_dtor(arg1);
+        *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
+        const uint64_t callResult1 = IMovementInterface_dtor(self + 0x20);
+        return MovementPlannerAgent_dtor(self);
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_40*>(value4)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryState_TypeString));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
-    IMovementInterface_dtor(arg1 + 0x20);
-    return MovementPlannerAgent_dtor(arg1);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
+    IMovementInterface_dtor(self + 0x20);
+    return MovementPlannerAgent_dtor(self);
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_dtor
 

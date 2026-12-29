@@ -33,6 +33,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/hkCachedHashMap.h"
 #include "BSScrapArray.h"
+#include "fields/bhkPhysicsSystem.h"
 
 // @f4 0x141db5330
 namespace ns_hkMath_quadReciprocal_bhkRagdollPenetrationUtil {
@@ -305,12 +306,12 @@ void hknpWorld_disableBodyFlags(unsigned __int64, unsigned int, unsigned int, un
 unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call(void*, unsigned __int64 auiArg1)
 {
 	Local18 kLocal18;
-	Result0* r0 = bhkNPCollisionObject_GetBody(auiArg1);
-	if ((r0->u40 & 0x100))
+	Result0* body = bhkNPCollisionObject_GetBody(auiArg1);
+	if ((body->u40 & 0x100))
 	{
-	Result1* r1 = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal18);
-	unsigned __int64 r2 = bhkNPCollisionObject_AccessWorld(auiArg1);
-	hknpWorld_disableBodyFlags(r2, r1->u0, 0x100, 0);
+	Result1* bodyId = bhkNPCollisionObject_GetBodyId(auiArg1, &kLocal18);
+	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(auiArg1);
+	hknpWorld_disableBodyFlags(accessWorld, bodyId->u0, 0x100, 0);
 	}
 	return 1;
 }
@@ -346,12 +347,12 @@ void hknpWorld_disableBodyFlags(unsigned __int64, unsigned int, unsigned int, un
 unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl(unsigned __int64 auiArg0)
 {
 	Local10 kLocal10;
-	Result0* r0 = bhkNPCollisionObject_GetBody();
-	if ((r0->u40 & 0x100))
+	Result0* body = bhkNPCollisionObject_GetBody();
+	if ((body->u40 & 0x100))
 	{
-	Result1* r1 = bhkNPCollisionObject_GetBodyId(auiArg0, &kLocal10);
-	unsigned __int64 r2 = bhkNPCollisionObject_AccessWorld(auiArg0);
-	hknpWorld_disableBodyFlags(r2, r1->u0, 0x100, 0);
+	Result1* bodyId = bhkNPCollisionObject_GetBodyId(auiArg0, &kLocal10);
+	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(auiArg0);
+	hknpWorld_disableBodyFlags(accessWorld, bodyId->u0, 0x100, 0);
 	}
 	return 1;
 }
@@ -387,7 +388,7 @@ int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int val
     __int64 ptr4;
     __int64 value8;
     if (bhkNPCollisionObject_IsAddedToWorld(value2) != 0) {
-        if (((unsigned char)((unsigned int)*(int*)bhkNPCollisionObject_GetCollisionFilterInfo(value2, (__int64)&value8) >> 14) & 1) == 0) goto done;
+        if (((unsigned char)((unsigned int)*(int*)bhkNPCollisionObject_GetCollisionFilterInfo(value2, (__int64)&value8) >> 14) & 1) == 0) return 1;
     }
     idx = *(short*)((char*)*(__int64*)((char*)*(__int64*)*(__int64*)obj + 0x18) + (__int64)value * 2);
     if (idx != -1) {
@@ -402,7 +403,6 @@ int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int val
         *(__m128*)((char*)ptr4 + 0x10) = *(__m128*)((char*)ptr2 + 0x10);
         *(__m128*)((char*)ptr4 + 0x20) = *(__m128*)((char*)ptr2 + 0x20);
     }
-done:
     return 1;
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call
@@ -1003,30 +1003,30 @@ extern uint64_t bhkNPCollisionObject_GetBody(uint64_t);
 extern uint64_t bhkNPCollisionObject_GetBodyId(uint64_t, uint64_t);
 extern uint64_t bhkNPCollisionObject_AccessWorld(uint64_t);
 
-void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t argument1)
+void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
 {
-  int64_t value1;
-  uint64_t value2;
+  int64_t spSystemInstance_m_pntr2;
+  uint64_t hknpBSWorld;
   int64_t value3;
   uint32_t * value4;
-  uint64_t value5;
+  uint64_t accessWorld;
   int value6;
   uint8_t buffer8 [8];
 
-  value1 = *(int64_t *)(argument1 + 0x18);
-  int64_t value1_copy = value1;
-  if ((value1) && (value6 = 0, 0 < *(int *)(value1 + 0x28))) {
+  spSystemInstance_m_pntr2 = *(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr;
+  int64_t value1_copy = spSystemInstance_m_pntr2;
+  if ((spSystemInstance_m_pntr2) && (value6 = 0, 0 < *(int *)(spSystemInstance_m_pntr2 + 0x28))) {
     do {
-      uint64_t arg2 = (uint64_t)(*(int64_t *)(value1 + 0x20) + (int64_t)value6 * 4);
-      uint64_t arg1 = *(uint64_t *)(*(int64_t *)(argument1 + 0x18) + 0x18);
-      value2 = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
-      if ((0 != value2) && (value3 = bhkNPCollisionObject_GetBody((uint64_t)(value2)), (*(uint32_t *)(value3 + 0x40) & 0x100) != 0)) {
-        value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId((uint64_t)(value2), (uint64_t)(buffer8));
-        value5 = bhkNPCollisionObject_AccessWorld((uint64_t)(value2));
-        hknpWorld_disableBodyFlags((uint64_t)(value5), (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
+      uint64_t arg2 = (uint64_t)(*(int64_t *)(spSystemInstance_m_pntr2 + 0x20) + (int64_t)value6 * 4);
+      uint64_t arg1 = *(uint64_t *)(*(int64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18);
+      hknpBSWorld = bhkNPCollisionObject_Getbhk_hknpBSWorld(arg1, arg2);
+      if ((0 != hknpBSWorld) && (value3 = bhkNPCollisionObject_GetBody((uint64_t)(hknpBSWorld)), (*(uint32_t *)(value3 + 0x40) & 0x100) != 0)) {
+        value4 = (uint32_t *)bhkNPCollisionObject_GetBodyId((uint64_t)(hknpBSWorld), (uint64_t)(buffer8));
+        accessWorld = bhkNPCollisionObject_AccessWorld((uint64_t)(hknpBSWorld));
+        hknpWorld_disableBodyFlags((uint64_t)(accessWorld), (uint64_t)(*value4), (uint64_t)(0x100), (uint64_t)(0));
       }
       value6 = value6 + 1;
-    } while (value6 < *(int *)(value1 + 0x28));
+    } while (value6 < *(int *)(spSystemInstance_m_pntr2 + 0x28));
   }
   return;
 }
@@ -2128,15 +2128,15 @@ template uint32_t BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem*, BSTArr
 namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil {
 extern uint64_t BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(void);
 
-int BSTObjectArena_Add_bhkRagdollPenetrationUtil(int64_t argument1,uint64_t *argument2)
+int BSTObjectArena_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *arElem)
 {
   uint64_t *value1;
 
   value1 = (uint64_t *)BSTObjectArena_Reserve_bhkRagdollPenetrationUtil();
   if (value1 != (uint64_t *)0x0) {
-    *value1 = *argument2;
+    *value1 = *arElem;
   }
-  return *(int *)(argument1 + 0x38) + -1;
+  return *(int *)(self + 0x38) + -1;
 }
 }   // namespace ns_BSTObjectArena_Add_bhkRagdollPenetrationUtil
 
@@ -2144,15 +2144,15 @@ int BSTObjectArena_Add_bhkRagdollPenetrationUtil(int64_t argument1,uint64_t *arg
 namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil {
 extern uint64_t BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(void);
 
-int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil(int64_t argument1,uint64_t *argument2)
+int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil(int64_t self,uint64_t *amValue)
 {
   uint64_t *value1;
 
   value1 = (uint64_t *)BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve();
   if (value1 != (uint64_t *)0x0) {
-    *value1 = *argument2;
+    *value1 = *amValue;
   }
-  return *(int *)(argument1 + 0x38) + -1;
+  return *(int *)(self + 0x38) + -1;
 }
 }   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrationUtil
 
@@ -2160,15 +2160,15 @@ int BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Add_bhkRagdollPenetrat
 namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add {
 extern uint64_t BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(void);
 
-int BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add(int64_t argument1,uint64_t *argument2)
+int BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add(int64_t self,uint64_t *amValue)
 {
   uint64_t *value1;
 
   value1 = (uint64_t *)BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve();
   if (value1 != (uint64_t *)0x0) {
-    *value1 = *argument2;
+    *value1 = *amValue;
   }
-  return *(int *)(argument1 + 0x38) + -1;
+  return *(int *)(self + 0x38) + -1;
 }
 }   // namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Add
 

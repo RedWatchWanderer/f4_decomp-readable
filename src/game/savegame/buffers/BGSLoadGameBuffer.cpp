@@ -36,14 +36,14 @@ namespace ns_BGSLoadGameBuffer_dtor {
 extern uint8_t BGSLoadGameBuffer_vftable[];
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
-void BGSLoadGameBuffer_dtor(uint64_t *argument1)
+void BGSLoadGameBuffer_dtor(uint64_t *self)
 
 {
-  *argument1 = (uint64_t)BGSLoadGameBuffer_vftable;
-  ScrapHeap_Deallocate((uint64_t)(argument1[2]),(uint64_t)(argument1[1]));
-  argument1[1] = 0;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
+  *self = (uint64_t)BGSLoadGameBuffer_vftable;
+  ScrapHeap_Deallocate((uint64_t)(self[2]),(uint64_t)(self[1]));
+  self[1] = 0;
+  self[2] = 0;
+  *(uint32_t *)(self + 3) = 0;
   return;
 }
 }   // namespace ns_BGSLoadGameBuffer_dtor
@@ -99,16 +99,16 @@ void Obj::BGSLoadGameBuffer_Load_uint(void* dst, uint32_t n)
 // @f4 0x140d06af0
 namespace ns_BGSLoadGameBuffer_SetBuffer {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSLoadGameBuffer_SetBuffer(char* arg0, char* arg1, uint32_t arg2, uint32_t arg3)
+void BGSLoadGameBuffer_SetBuffer(char* self, char* arBuffer, uint32_t aiSize, uint32_t aiPosition)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>((arg0 + 0x8)) = value1;
-    char* value2 = *reinterpret_cast<char**>((arg1 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = value2;
-    char* value3 = *reinterpret_cast<char**>((arg1 + 0x10));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x20)) = arg2;
-    *reinterpret_cast<char**>((arg0 + 0x18)) = value3;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x24)) = arg3;
+    char* value1 = *reinterpret_cast<char**>(arBuffer);
+    *reinterpret_cast<char**>((self + 0x8)) = value1;
+    char* value2 = *reinterpret_cast<char**>((arBuffer + 0x8));
+    *reinterpret_cast<char**>((self + 0x10)) = value2;
+    char* value3 = *reinterpret_cast<char**>((arBuffer + 0x10));
+    *reinterpret_cast<uint32_t*>((self + 0x20)) = aiSize;
+    *reinterpret_cast<char**>((self + 0x18)) = value3;
+    *reinterpret_cast<uint32_t*>((self + 0x24)) = aiPosition;
 }
 }   // namespace ns_BGSLoadGameBuffer_SetBuffer
 

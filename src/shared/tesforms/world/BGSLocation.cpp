@@ -50,6 +50,7 @@
 #include "shared/Visitor.h"
 #include "ENUM_FORM_ID.h"
 #include "BSTArray_inst.h"
+#include "fields/TESObjectREFR.h"
 
 // @f4 0x14037d400
 namespace ns_BGSLocation_lambda_3917b636_operator_call {
@@ -376,11 +377,11 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BGSLocation_LoadPartial(uint64_t arg1)
+uint64_t BGSLocation_LoadPartial(uint64_t self)
 {
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(arg1)->Invoke();
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value2;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_13*>(self)->Invoke();
+    *reinterpret_cast<uint32_t*>(self + 0x10) = value2;
     return callResult1;
 }
 }   // namespace ns_BGSLocation_LoadPartial
@@ -1310,8 +1311,8 @@ void BGSLocation_AddNewUnloadedRef(BGSLocation* apThis, TESObjectREFR* apRef)
     {
         if (TESForm_IsCreated(apRef, apRef) != 0)
         {
-            Object5* result = (Object5*)ExtraDataList_GetLocation(*(void**)((uint8_t*)apRef + 0x100));
-            uint32_t value = *(uint32_t*)((uint8_t*)apRef + 0x14);
+            Object5* result = (Object5*)ExtraDataList_GetLocation(*(void* *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr);
+            uint32_t value = ((fields::TESObjectREFR *)apRef)->iFormID;
             BSTArray<uint32_t>* arr = &apThis->NewUnloadedRefsA;
             tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             tmp.m8 = arr;
@@ -1320,7 +1321,7 @@ void BGSLocation_AddNewUnloadedRef(BGSLocation* apThis, TESObjectREFR* apRef)
             uint32_t* dst = arr->data + index;
             if (dst != 0)
                 *dst = value;
-            ExtraDataList_SetLocation(*(void**)((uint8_t*)apRef + 0x100), apThis);
+            ExtraDataList_SetLocation(*(void* *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr, apThis);
             ((void (__fastcall *)(TESObjectREFR*, int))apRef->vtable->vf13)(apRef, 0x40000000);
             auto t1 = apThis->vtable->vf13;
             ((void (__fastcall *)(BGSLocation*, int))t1)(apThis, 0x20000000);
@@ -1328,7 +1329,7 @@ void BGSLocation_AddNewUnloadedRef(BGSLocation* apThis, TESObjectREFR* apRef)
                 BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apRef, apThis);
             if (result != 0)
             {
-                tmp2 = *(uint32_t*)((uint8_t*)apRef + 0x14);
+                tmp2 = ((fields::TESObjectREFR *)apRef)->iFormID;
                 RemoveFirstEqual_unsigned_int_BSTArrayHeapAllocator_unsigned_int(&result->NewUnloadedRefsA, &tmp2);
                 if (result->iLoadedCount != 0)
                     BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apRef, result, false);
@@ -1667,7 +1668,7 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void BSReadWriteLock_LockForRead(__int64);
 unsigned char BSReadWriteLock_UnlockRead(__int64, __int64, __int64);
 
-bool BGSLocation_IsRefDestroyed(int a0)
+bool BGSLocation_IsRefDestroyed(int auiRefID)
 {
     unsigned int v1003;
     __int64 v1004;
@@ -1689,14 +1690,14 @@ bool BGSLocation_IsRefDestroyed(int a0)
     __int64 v1043;
     unsigned char v1044;
     __int64 v1045;
-    unsigned char v1050;
+    unsigned char unlockRead;
     unsigned int v1059;
     unsigned char v1060;
     unsigned int v1061;
     unsigned char v1064;
     __int64 t6;
     __int64 t7;
-    v1003 = (unsigned int)((unsigned int)(a0));
+    v1003 = (unsigned int)((unsigned int)(auiRefID));
     v1004 = (__int64)((__int64)MetaMapLock);
     v1005 = (unsigned int)((unsigned int)0);
     BSReadWriteLock_LockForRead((__int64)(v1004));
@@ -1736,7 +1737,7 @@ bool BGSLocation_IsRefDestroyed(int a0)
         v1005 = (unsigned int)(*(int*)((char*)(v1036) + 4));
     }
     v1045 = (__int64)((__int64)MetaMapLock);
-    v1050 = (unsigned char)BSReadWriteLock_UnlockRead((__int64)(v1045), (__int64)(v1036), (__int64)(v1035));
+    unlockRead = (unsigned char)BSReadWriteLock_UnlockRead((__int64)(v1045), (__int64)(v1036), (__int64)(v1035));
     if (v1044 != (unsigned char)0) {
         v1059 = (unsigned int)((unsigned int)(v1005) >> (unsigned char)2);
         v1060 = (unsigned char)((unsigned char)(v1059) & (unsigned char)1);
@@ -1898,7 +1899,7 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void BSReadWriteLock_LockForRead(__int64);
 void BSReadWriteLock_UnlockRead(__int64, __int64, __int64);
 
-void BGSLocation_SetRefMetaDataSeenTime(int a0, int a1)
+void BGSLocation_SetRefMetaDataSeenTime(int auiRefID, int auiVal)
 {
     unsigned int v1006;
     __int64 v1007;
@@ -1922,16 +1923,16 @@ void BGSLocation_SetRefMetaDataSeenTime(int a0, int a1)
     unsigned char v1049;
     __int64 v1050;
     unsigned int v1064;
-    unsigned char v1069;
+    unsigned char refDisabled;
     unsigned int v1078;
     __int64 v1079;
     unsigned int v1080;
     __int64 t6;
     __int64 t7;
-    v1006 = (unsigned int)((unsigned int)(a0));
+    v1006 = (unsigned int)((unsigned int)(auiRefID));
     v1007 = (unsigned int)((unsigned int)0);
     v1008 = (__int64)((__int64)MetaMapLock_global);
-    v1009 = (unsigned int)((unsigned int)(a1));
+    v1009 = (unsigned int)((unsigned int)(auiVal));
     v_lh2.f0 = (int)((unsigned int)(v1007));
     v1010 = (unsigned int)((unsigned int)(v1007));
     BSReadWriteLock_LockForRead((__int64)(v1008));
@@ -1977,8 +1978,8 @@ void BGSLocation_SetRefMetaDataSeenTime(int a0, int a1)
         v_lh2.f4 = (int)(v1009);
         if (v1049 == (unsigned char)0) {
             v1064 = (unsigned int)(v1006);
-            v1069 = (unsigned char)BGSLocation_IsRefDisabled((int)((int)(v1064)));
-            if (v1069 != (unsigned char)0) {
+            refDisabled = (unsigned char)BGSLocation_IsRefDisabled((int)((int)(v1064)));
+            if (refDisabled != (unsigned char)0) {
                 v1078 = (unsigned int)((unsigned int)(v1007) | (unsigned int)2);
             } else {
                 v1078 = (unsigned int)((unsigned int)(v1007) & (unsigned int)(-3));
@@ -3456,23 +3457,23 @@ uint64_t TESForm_GetFormByNumericID(uint64_t);
 void BGSSaveLoadGame_LoadCreatedReference(uint64_t, uint64_t);
 void BGSDynamicPersistenceManager_PromoteReference(uint64_t, uint64_t, uint64_t);
 
-uint64_t BGSLocation_lambda_6abf1cb5_operator_call(int64_t *argument1,uint32_t argument2)
+uint64_t BGSLocation_lambda_6abf1cb5_operator_call(int64_t *self,uint32_t auiRefID)
 
 {
-  int64_t *value1;
+  int64_t *formByNumericID;
   int64_t value2;
 
-  value1 = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(argument2));
-  if (value1 == (int64_t *)0x0) {
-    BGSSaveLoadGame_LoadCreatedReference((uint64_t)(pSaveLoadGame),(uint64_t)(argument2));
-    value1 = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(argument2));
-    if (value1 == (int64_t *)0x0) {
+  formByNumericID = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(auiRefID));
+  if (formByNumericID == (int64_t *)0x0) {
+    BGSSaveLoadGame_LoadCreatedReference((uint64_t)(pSaveLoadGame),(uint64_t)(auiRefID));
+    formByNumericID = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(auiRefID));
+    if (formByNumericID == (int64_t *)0x0) {
       return 1;
     }
   }
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x198)))((uint64_t)(value1));
+  value2 = (*reinterpret_cast<const StoredCallback1*>((*formByNumericID + 0x198)))((uint64_t)(formByNumericID));
   if (value2 != 0) {
-    BGSDynamicPersistenceManager_PromoteReference((uint64_t)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager),(uint64_t)(value1),(uint64_t)(*(uint64_t *)(*argument1 + 0x78)));
+    BGSDynamicPersistenceManager_PromoteReference((uint64_t)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager),(uint64_t)(formByNumericID),(uint64_t)(*(uint64_t *)(*self + 0x78)));
   }
   return 1;
 }
@@ -3623,7 +3624,7 @@ uint32_t FindAcceptedForm::BGSLocation_lambda_e4c28a65_operator_call(Form* form)
 namespace ns_BGSLocation_lambda_6733fb5b_operator_call {
 uint64_t BGSLocation_ForEachSpecialRef_lambda_5dbb4ee0(uint64_t, uint64_t);
 
-uint32_t BGSLocation_lambda_6733fb5b_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSLocation_lambda_6733fb5b_operator_call(uint64_t self, uint64_t apForm)
 {
     uint64_t localRecord1;
     struct LocalRecord2 {
@@ -3635,11 +3636,11 @@ uint32_t BGSLocation_lambda_6733fb5b_operator_call(uint64_t arg1, uint64_t arg2)
     uint8_t localRecord3;
     uint32_t localRecord4;
     uint64_t localRecord5;
-    if (!(arg2 == 0)) {
-        const uint8_t value161 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1a);
+    if (!(apForm == 0)) {
+        const uint8_t value161 = *reinterpret_cast<const uint8_t*>(apForm + 0x1a);
         if (!(value161 != 5)) {
-            const uint64_t value221 = *reinterpret_cast<const uint64_t*>(arg1);
-            localRecord5 = arg2;
+            const uint64_t value221 = *reinterpret_cast<const uint64_t*>(self);
+            localRecord5 = apForm;
             localRecord1 = reinterpret_cast<uintptr_t>(&localRecord4);
             localRecord2.value0 = reinterpret_cast<uintptr_t>(&localRecord5);
             localRecord3 = 0;
@@ -3647,7 +3648,7 @@ uint32_t BGSLocation_lambda_6733fb5b_operator_call(uint64_t arg1, uint64_t arg2)
             localRecord4 = 0;
             localRecord2.value10 = reinterpret_cast<uintptr_t>(&localRecord1);
             BGSLocation_ForEachSpecialRef_lambda_5dbb4ee0(value221, reinterpret_cast<uintptr_t>(&localRecord2));
-            const uint64_t value831 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value831 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint32_t value871 = localRecord4;
             *reinterpret_cast<uint32_t*>(value831) = (*reinterpret_cast<const uint32_t*>(value831) + value871);
         }
@@ -8793,16 +8794,16 @@ uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-uint64_t OverrideData_dtor(uint64_t arg1)
+uint64_t OverrideData_dtor(uint64_t self)
 {
-    BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((arg1 + 0x20));
-    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg1);
+    BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((self + 0x20));
+    const uint64_t value181 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value181 == 0)) {
-        BSTArrayHeapAllocator_Deallocate(arg1);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+        BSTArrayHeapAllocator_Deallocate(self);
+        *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }
-    BSTArrayBase_dtor(arg1 + 0x10);
-    return BSTArrayHeapAllocator_dtor(arg1);
+    BSTArrayBase_dtor(self + 0x10);
+    return BSTArrayHeapAllocator_dtor(self);
 }
 }   // namespace ns_OverrideData_dtor
 

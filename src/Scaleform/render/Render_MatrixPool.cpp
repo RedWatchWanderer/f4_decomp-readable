@@ -498,8 +498,8 @@ unsigned __int64 Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_M
 
 Arg1* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix2x4_Cxform(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
 {
-	unsigned __int64 r0 = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix2x4(auiArg0, auiArg2, auiArg3, (unsigned int)auiArg4);
-	apArg1->u0 = r0;
+	unsigned __int64 matrix2x = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix2x4(auiArg0, auiArg2, auiArg3, (unsigned int)auiArg4);
+	apArg1->u0 = matrix2x;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix2x4_Cxform
@@ -534,8 +534,8 @@ unsigned __int64 Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_M
 
 Arg1* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_Cxform(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
 {
-	unsigned __int64 r0 = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix3x4(auiArg0, auiArg2, auiArg3, (unsigned int)auiArg4);
-	apArg1->u0 = r0;
+	unsigned __int64 matrix3x = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix3x4(auiArg0, auiArg2, auiArg3, (unsigned int)auiArg4);
+	apArg1->u0 = matrix3x;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_Cxform
@@ -554,8 +554,8 @@ unsigned __int64 Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_M
 
 Arg1* Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_float(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2)
 {
-	unsigned __int64 r0 = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix3x4(auiArg0, auiArg2, Scaleform_Render_Cxform_Identity);
-	apArg1->u0 = r0;
+	unsigned __int64 matrix3x = Scaleform_Render_MatrixPoolImpl_MatrixPool_createMatrixHelper_Matrix3x4(auiArg0, auiArg2, Scaleform_Render_Cxform_Identity);
+	apArg1->u0 = matrix3x;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_CreateMatrix_Matrix3x4_float
@@ -2329,27 +2329,27 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage(uint64_t self, uint64_t page)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(page);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(page + 0x8);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(page + 0x8);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(page);
     *reinterpret_cast<uint64_t*>(value4) = value5;
-    *reinterpret_cast<uint64_t*>(arg2) = 0xffffffffffffffffULL;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0xffffffffffffffffULL;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x80);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x18) + 0xfffffffffffff020ULL);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x20) - 1);
+    *reinterpret_cast<uint64_t*>(page) = 0xffffffffffffffffULL;
+    *reinterpret_cast<uint64_t*>(page + 0x8) = 0xffffffffffffffffULL;
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x80);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + 0xfffffffffffff020ULL);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = (*reinterpret_cast<const uint64_t*>(self + 0x20) - 1);
     if (!(value9 == 0)) {
         const uint64_t value12 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_56*>(value12)->Invoke(value9, value4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x80) = arg2;
+        *reinterpret_cast<uint64_t*>(self + 0x80) = page;
         return callResult1;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = arg2;
+    *reinterpret_cast<uint64_t*>(self + 0x80) = page;
     return value5;
 }
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_freeDataPage

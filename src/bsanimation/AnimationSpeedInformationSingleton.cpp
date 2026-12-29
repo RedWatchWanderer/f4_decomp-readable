@@ -788,8 +788,8 @@ unsigned __int64 BSTScatterTableBase_dtor_AnimationSpeedInformation(void*);
 
 void AnimationSpeedInformationHelperSingleton_dtor(Object* apThis)
 {
-	unsigned __int64 r0 = BSTScatterTableBase_dtor_AnimationSpeedInformation(&apThis->k10);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k102 = BSTScatterTableBase_dtor_AnimationSpeedInformation(&apThis->k10);
+	unsigned __int64 v0 = k102;
 	BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton = 0;
 }
 }   // namespace ns_AnimationSpeedInformationHelperSingleton_dtor
@@ -1122,8 +1122,8 @@ unsigned __int64 BSTScatterTableBase_dtor_AnimationSpeedInformation(void*);
 
 void BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingleton(Object* apThis)
 {
-	unsigned __int64 r0 = BSTScatterTableBase_dtor_AnimationSpeedInformation(&apThis->k10);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k102 = BSTScatterTableBase_dtor_AnimationSpeedInformation(&apThis->k10);
+	unsigned __int64 v0 = k102;
 	BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingleton
@@ -1777,7 +1777,7 @@ void init_registerAnimationSpeedInformationDBData(void)
     {
         __int64 v1003;
         __int64 v_lh2;
-        __int64 v1008;
+        __int64 bSAnimationDBData;
         __int64 v1017;
         __int64 v1018;
         unsigned int v1019;
@@ -1790,7 +1790,7 @@ void init_registerAnimationSpeedInformationDBData(void)
         unsigned int v1038;
         __int64 v1039;
         __int64 v1040;
-        unsigned char v1045;
+        unsigned char bShkbHkxDB;
         __int64 v1054;
         __int64 v1068;
         __int64 v1069;
@@ -1798,15 +1798,15 @@ void init_registerAnimationSpeedInformationDBData(void)
         __int64 v1071;
         unsigned int v1072;
         __int64 v1073;
-        unsigned char v1078;
+        unsigned char bShkbHkxDB2;
         char v_lh0;
         v1003 = (__int64)((__int64)registerAnimationSpeedInformationDBData);
         v_lh2 = (__int64)(v1003);
-        v1008 = (__int64)BSTSingletonImplicit_QInstance_BSAnimationDBData();
+        bSAnimationDBData = (__int64)BSTSingletonImplicit_QInstance_BSAnimationDBData();
         v1017 = (__int64)((__int64)(*(__int64*)AnimationSpeedInformationDBDataNameSC));
         v1018 = (__int64)((__int64)&v_lh1);
         v1019 = (unsigned int)((unsigned int)0);
-        v1020 = (__int64)(v1008 + (__int64)8);
+        v1020 = (__int64)(bSAnimationDBData + (__int64)8);
         BSCRC32_GenerateCRC_uint64((__int64)(v1018), (__int64)(v1017), (int)((int)(v1019)));
         v1034 = (unsigned int)(v_lh1);
         v1035 = (__int64)(*(__int64*)((char*)(v1020) + 792));
@@ -1815,8 +1815,8 @@ void init_registerAnimationSpeedInformationDBData(void)
         v1038 = (unsigned int)(v1034);
         v1039 = (__int64)((__int64)&v_lh2);
         v1040 = (__int64)(v1020);
-        v1045 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
-        if (v1045 == (unsigned char)0) {
+        bShkbHkxDB = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
+        if (bShkbHkxDB == (unsigned char)0) {
             do {
                 v1054 = (__int64)(v1020);
                 BSTScatterTableBase_Rehash_BSAnimationDBData((__int64)(v1054));
@@ -1826,8 +1826,8 @@ void init_registerAnimationSpeedInformationDBData(void)
                 v1071 = (__int64)((__int64)AnimationSpeedInformationDBDataNameSC);
                 v1072 = (unsigned int)(v1034);
                 v1073 = (__int64)(v1020);
-                v1078 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
-            } while (v1078 == (unsigned char)0);
+                bShkbHkxDB2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
+            } while (bShkbHkxDB2 == (unsigned char)0);
         }
     }
     __int64 v1087 = (__int64)((__int64)AutoRegisterCreator_vftable_AnimationSpeedInformationDBData);

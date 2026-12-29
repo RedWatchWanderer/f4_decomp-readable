@@ -72,16 +72,16 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSKeywordForm_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u10;
+	unsigned __int64 u102 = apThis->u10;
 	apThis->pVtable = BGSKeywordForm_vftable_BaseFormComponent;
 	apThis->pVtable8 = BGSKeywordForm_vftable_IKeywordFormBase;
-	if (v0)
+	if (u102)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
 	}
 	apThis->pVtable8 = IKeywordFormBase_vftable;
 	apThis->pVtable = BaseFormComponent_vftable;

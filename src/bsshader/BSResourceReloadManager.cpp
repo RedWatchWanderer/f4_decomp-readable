@@ -14,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "shared/BSTListHeapAllocator.h"
 #include "NiAVObject.h"
+#include "fields/BSResourceReloadManager.h"
 
 // @f4 0x14289a860
 namespace ns_BSResourceReloadManager_ctor {
@@ -28,18 +29,18 @@ struct LocalQ
     uint64_t volatile q;
 };
 
-uint64_t BSResourceReloadManager_ctor(uint8_t* a0)
+uint64_t BSResourceReloadManager_ctor(uint8_t* self)
 {
-    BSTSingletonSDMBase_pinstanceS_BSResourceReloadManager = (uint64_t)a0;
-    *(uint64_t*)(a0 + 0x8) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)0;
-    BSDirectoryMonitor_ctor((a0 + 0x18));
-    BSDirectoryMonitor_ctor((a0 + 0x20));
-    BSSpinLock* l = (BSSpinLock*)(a0 + 0x28);
+    BSTSingletonSDMBase_pinstanceS_BSResourceReloadManager = (uint64_t)self;
+    *(uint64_t *)&((fields::BSResourceReloadManager *)self)->PendingTextures_pList = (uint64_t)0;
+    *(uint64_t *)&((fields::BSResourceReloadManager *)self)->PendingMaterials_pList = (uint64_t)0;
+    BSDirectoryMonitor_ctor((self + 0x18));
+    BSDirectoryMonitor_ctor((self + 0x20));
+    BSSpinLock* l = (BSSpinLock*)(self + 0x28);
     l->owningThread = 0;
     l->lockCount = 0;
-    (void)((LocalQ*)a0)->q;
-    return (uint64_t)a0;
+    (void)((LocalQ*)self)->q;
+    return (uint64_t)self;
 }
 }   // namespace ns_BSResourceReloadManager_ctor
 

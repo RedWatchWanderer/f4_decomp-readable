@@ -297,10 +297,10 @@ struct Object
 uint32_t hkPackfileWriter_sectionTagToIndex(Object* self, void* arg);
 void hkMapBase_insert_uint64(void* self, void* data, void* arg, uint32_t value);
 
-void hkPackfileWriter_setSectionForPointer(Object* self, void* arg2, void* arg3)
+void hkPackfileWriter_setSectionForPointer(Object* self, void* ptr, void* sectionTag)
 {
-    uint32_t value = hkPackfileWriter_sectionTagToIndex(self, arg3);
-    hkMapBase_insert_uint64(&self->unkC0, &hkContainerHeapAllocator_s_alloc, arg2, value);
+    uint32_t value = hkPackfileWriter_sectionTagToIndex(self, sectionTag);
+    hkMapBase_insert_uint64(&self->unkC0, &hkContainerHeapAllocator_s_alloc, ptr, value);
 }
 }   // namespace ns_hkPackfileWriter_setSectionForPointer
 

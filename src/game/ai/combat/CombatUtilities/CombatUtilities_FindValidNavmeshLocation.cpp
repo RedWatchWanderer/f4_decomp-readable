@@ -219,7 +219,7 @@ public:
 
     void* pVTable;                // 0x00
     unsigned int uiRefCount;      // 0x08
-    uint64_t Vertices_pBuffer;               // 0x10
+    uint64_t unk10;               // 0x10
     uint64_t unk18;               // 0x18
     uint64_t unk20;               // 0x20
     BSNavmeshTriangle* pTriangles;   // 0x28

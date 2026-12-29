@@ -559,7 +559,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -584,7 +584,7 @@ void hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster(Walker* walker, c
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster
@@ -3140,20 +3140,20 @@ namespace ns_BSTBTree_ctor_TESObjectREFR_BSTScrapSet {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
-int64_t BSTBTree_ctor_TESObjectREFR_BSTScrapSet(int64_t argument1)
+int64_t BSTBTree_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
 {
-  int64_t value1;
+  int64_t allocate;
 
   BSTObjectArenaScrapAllocBase_ctor();
-  *(uint32_t *)(argument1 + 0xc) = 6;
-  *(uint32_t *)(argument1 + 8) = 0;
-  *(uint64_t *)(argument1 + 0x10) = 0;
-  *(uint64_t *)(argument1 + 0x18) = 0;
-  value1 = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(argument1), (uint64_t)(0x80));
-  *(uint32_t *)(value1 + 0x68) = 0;
-  *(uint64_t *)(value1 + 0x30) = 0;
-  *(int64_t *)(argument1 + 0x10) = value1;
-  return argument1;
+  *(uint32_t *)(self + 0xc) = 6;
+  *(uint32_t *)(self + 8) = 0;
+  *(uint64_t *)(self + 0x10) = 0;
+  *(uint64_t *)(self + 0x18) = 0;
+  allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
+  *(uint32_t *)(allocate + 0x68) = 0;
+  *(uint64_t *)(allocate + 0x30) = 0;
+  *(int64_t *)(self + 0x10) = allocate;
+  return self;
 }
 }   // namespace ns_BSTBTree_ctor_TESObjectREFR_BSTScrapSet
 
@@ -3162,20 +3162,20 @@ namespace ns_BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
-int64_t BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet(int64_t argument1)
+int64_t BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
 {
-  int64_t value1;
+  int64_t allocate;
 
   BSTObjectArenaScrapAllocBase_ctor();
-  *(uint32_t *)(argument1 + 0xc) = 6;
-  *(uint32_t *)(argument1 + 8) = 0;
-  *(uint64_t *)(argument1 + 0x10) = 0;
-  *(uint64_t *)(argument1 + 0x18) = 0;
-  value1 = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(argument1), (uint64_t)(0x80));
-  *(uint32_t *)(value1 + 0x68) = 0;
-  *(uint64_t *)(value1 + 0x30) = 0;
-  *(int64_t *)(argument1 + 0x10) = value1;
-  return argument1;
+  *(uint32_t *)(self + 0xc) = 6;
+  *(uint32_t *)(self + 8) = 0;
+  *(uint64_t *)(self + 0x10) = 0;
+  *(uint64_t *)(self + 0x18) = 0;
+  allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
+  *(uint32_t *)(allocate + 0x68) = 0;
+  *(uint64_t *)(allocate + 0x30) = 0;
+  *(int64_t *)(self + 0x10) = allocate;
+  return self;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_TESObjectREFR_BSTScrapSet
 
@@ -3184,20 +3184,20 @@ namespace ns_BSTHashMapBase_ctor_HeightFieldCaster {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
-int64_t BSTHashMapBase_ctor_TESObjectREFR_BSTScrapSet(int64_t argument1)
+int64_t BSTHashMapBase_ctor_TESObjectREFR_BSTScrapSet(int64_t self)
 {
-  int64_t value1;
+  int64_t allocate;
 
   BSTObjectArenaScrapAllocBase_ctor();
-  *(uint32_t *)(argument1 + 0xc) = 6;
-  *(uint32_t *)(argument1 + 8) = 0;
-  *(uint64_t *)(argument1 + 0x10) = 0;
-  *(uint64_t *)(argument1 + 0x18) = 0;
-  value1 = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(argument1), (uint64_t)(0x80));
-  *(uint32_t *)(value1 + 0x68) = 0;
-  *(uint64_t *)(value1 + 0x30) = 0;
-  *(int64_t *)(argument1 + 0x10) = value1;
-  return argument1;
+  *(uint32_t *)(self + 0xc) = 6;
+  *(uint32_t *)(self + 8) = 0;
+  *(uint64_t *)(self + 0x10) = 0;
+  *(uint64_t *)(self + 0x18) = 0;
+  allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
+  *(uint32_t *)(allocate + 0x68) = 0;
+  *(uint64_t *)(allocate + 0x30) = 0;
+  *(int64_t *)(self + 0x10) = allocate;
+  return self;
 }
 }   // namespace ns_BSTHashMapBase_ctor_HeightFieldCaster
 
@@ -3206,20 +3206,20 @@ namespace ns_BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster {
 extern void BSTObjectArenaScrapAllocBase_ctor(void);
 extern uint64_t BSTObjectArenaScrapAlloc_Allocate(uint64_t, uint64_t);
 
-int64_t BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster(int64_t argument1)
+int64_t BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster(int64_t self)
 {
-  int64_t value1;
+  int64_t allocate;
 
   BSTObjectArenaScrapAllocBase_ctor();
-  *(uint32_t *)(argument1 + 0xc) = 6;
-  *(uint32_t *)(argument1 + 8) = 0;
-  *(uint64_t *)(argument1 + 0x10) = 0;
-  *(uint64_t *)(argument1 + 0x18) = 0;
-  value1 = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(argument1), (uint64_t)(0x80));
-  *(uint32_t *)(value1 + 0x68) = 0;
-  *(uint64_t *)(value1 + 0x30) = 0;
-  *(int64_t *)(argument1 + 0x10) = value1;
-  return argument1;
+  *(uint32_t *)(self + 0xc) = 6;
+  *(uint32_t *)(self + 8) = 0;
+  *(uint64_t *)(self + 0x10) = 0;
+  *(uint64_t *)(self + 0x18) = 0;
+  allocate = BSTObjectArenaScrapAlloc_Allocate((uint64_t)(self), (uint64_t)(0x80));
+  *(uint32_t *)(allocate + 0x68) = 0;
+  *(uint64_t *)(allocate + 0x30) = 0;
+  *(int64_t *)(self + 0x10) = allocate;
+  return self;
 }
 }   // namespace ns_BSTScrapSet_TESObjectREFR_ctor_HeightFieldCaster
 
@@ -4066,10 +4066,10 @@ BaseObject* hknpFlippedGetClosestPointsQueryCollector_scalar_deleting_dtor(BaseO
 
 // @f4 0x140066410
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet {
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(int64_t argument1,int64_t argument2,uint32_t argument3)
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(int64_t self,int64_t apNode,uint32_t auiIndex)
 {
-  memcpy_s((void *)(argument1), (size_t)(8), (const void *)(argument2 + (uint64_t)argument3 * 8), (size_t)(8));
-  *(uint64_t *)(argument1 + 8) = *(uint64_t *)(argument2 + 0x30 + (uint64_t)(argument3 + 1) * 8);
+  memcpy_s((void *)(self), (size_t)(8), (const void *)(apNode + (uint64_t)auiIndex * 8), (size_t)(8));
+  *(uint64_t *)(self + 8) = *(uint64_t *)(apNode + 0x30 + (uint64_t)(auiIndex + 1) * 8);
   return;
 }
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet
@@ -4081,12 +4081,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer(uint64_t argument1,uint32_t argument2)
+void BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer(uint64_t self,uint32_t auiCount)
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)argument2 * 0x18), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount * 0x18), (uint64_t)(0), (uint64_t)(0));
   return;
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectREFR_NiPointer
@@ -4098,12 +4098,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void BSTScatterTableHeapAllocator_Allocate_TESObjectCELL_BSTSetKeyValuePolicy(uint64_t argument1,uint32_t argument2)
+void BSTScatterTableHeapAllocator_Allocate_TESObjectCELL_BSTSetKeyValuePolicy(uint64_t self,uint32_t auiCount)
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)argument2 << 4), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount << 4), (uint64_t)(0), (uint64_t)(0));
   return;
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESObjectCELL_BSTSetKeyValuePolicy
@@ -4716,14 +4716,14 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_HeightFieldCaster(v
 
 // @f4 0x140066cf0
 namespace ns_BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet {
-void BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(int64_t argument1,uint32_t argument2,int64_t argument3,uint64_t argument4,uint32_t argument5)
+void BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
 {
   int64_t value1;
 
-  if (argument5 != 0) {
-    value1 = (uint64_t)argument5 << 3;
-    memcpy_s((void *)(argument1 + (uint64_t)argument2 * 8), (size_t)(value1), (const void *)(argument3 + (argument4 & 0xffffffff) * 8), (size_t)(value1));
-    memcpy_s((void *)(argument1 + ((uint64_t)argument2 + 7) * 8), (size_t)(value1), (const void *)(argument3 + ((argument4 & 0xffffffff) + 7) * 8), (size_t)(value1));
+  if (auiCount != 0) {
+    value1 = (uint64_t)auiCount << 3;
+    memcpy_s((void *)(apDestNode + (uint64_t)auiDestIndex * 8), (size_t)(value1), (const void *)(apSourceNode + (auiSourceIndex & 0xffffffff) * 8), (size_t)(value1));
+    memcpy_s((void *)(apDestNode + ((uint64_t)auiDestIndex + 7) * 8), (size_t)(value1), (const void *)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 7) * 8), (size_t)(value1));
   }
   return;
 }

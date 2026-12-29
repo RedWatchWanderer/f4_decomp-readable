@@ -849,9 +849,9 @@ struct Value2
 
 unsigned char BGSStoryTeller_IsQuestWaitingOnStage(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apArg1->u14;
+	unsigned int u142 = apArg1->u14;
 	Value2* hv0;
-	bool r0 = Get(apThis->kd8, v0, hv0);
+	bool r0 = Get(apThis->kd8, u142, hv0);
 	if (r0)
 	{
 	if (hv0)
@@ -1052,13 +1052,13 @@ int BGSStoryTeller_lambda_fbd88443_helper_func_cdecl(Closable221* self)
 namespace ns_BGSStoryTeller_lambda_76fa7e9d_operator_call {
 extern "C" void BGSStoryTeller_ShutDownQuestHelper(void* a, void* b);
 
-extern "C" int BGSStoryTeller_lambda_76fa7e9d_operator_call(void** self, void** a2, uint8_t* out)
+extern "C" int BGSStoryTeller_lambda_76fa7e9d_operator_call(void** self, void** apQuest, uint8_t* out)
 {
-    uint8_t* obj = static_cast<uint8_t*>(*a2);
+    uint8_t* obj = static_cast<uint8_t*>(*apQuest);
     uint8_t flag = static_cast<uint8_t>((~obj[0xF4]) & 1);
     *out = flag;
     if (flag != 0) {
-        BGSStoryTeller_ShutDownQuestHelper(*self, *a2);
+        BGSStoryTeller_ShutDownQuestHelper(*self, *apQuest);
         uint8_t* p = static_cast<uint8_t*>(self[1]);
         *p = 1;
     }

@@ -7,6 +7,7 @@
 #include <cstring>
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
+#include "fields/TESFile.h"
 
 // @f4 0x14006b480
 namespace ns_BGSDualCastDataDEF_LoadFrom {
@@ -499,9 +500,9 @@ struct Local {
 uint8_t TESFile_GetChunkDataStructStream_BGSDualCastDataDEF(void* self, void* arg)
 {
     Local loc;
-    loc.f8 = *(uint32_t*)((char*)self + 0x2b8);
+    loc.f8 = ((fields::TESFile *)self)->m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&loc);
-    uint16_t w = *(uint16_t*)((char*)self + 0x2b0);
+    uint16_t w = ((fields::TESFile *)self)->m_currentform_sFormVersion;
     loc.f10 = loc.f0;
     loc.f18 = w;
     uint8_t r = TESFile_GetChunkData_uint(self, loc.f0, loc.f8);

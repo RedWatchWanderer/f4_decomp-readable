@@ -16,6 +16,7 @@
 #include "shared/hkbVariableBindingSet.h"
 #include "shared/hkbVariableBounds.h"
 #include "shared/hkbVariableValue.h"
+#include "fields/hkbBehaviorReferenceGenerator.h"
 
 // @f4 0x1418a99e0
 namespace ns_hkbBehaviorReferenceGenerator_ctor {
@@ -297,10 +298,10 @@ void hkbBehaviorReferenceGenerator::getChildren(int flags, hkbNode::ChildrenInfo
 namespace ns_hkbBehaviorReferenceGenerator_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
-uint8_t hkbBehaviorReferenceGenerator_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint8_t hkbBehaviorReferenceGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
-  if (*(int64_t *)(argument1 + 0x90) == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(argument3), (uint64_t)("You must provide a behavior."));
+  if (*(int64_t *)&((fields::hkbBehaviorReferenceGenerator *)self)->m_behavior == 0) {
+    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must provide a behavior."));
     return 0;
   }
   return 1;
@@ -314,7 +315,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbBehaviorReferenceGenerator_ctor_2(uint64_t, uint64_t);
 
-void hkbBehaviorReferenceGenerator_cloneNode(uint64_t argument1)
+void hkbBehaviorReferenceGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -323,7 +324,7 @@ void hkbBehaviorReferenceGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbBehaviorReferenceGenerator_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkbBehaviorReferenceGenerator_ctor_2((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_cloneNode

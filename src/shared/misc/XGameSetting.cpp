@@ -195,12 +195,12 @@ unsigned char BSTBTreePolicy_Search_Setting(unsigned __int64, unsigned __int64, 
 unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Local8 kLocal8;
-	unsigned __int64 v0 = apThis->u128;
+	unsigned __int64 u1282 = apThis->u128;
 	kLocal8.u0 = auiArg2;
-	if (v0)
+	if (u1282)
 	{
-	unsigned char r0 = BSTBTreePolicy_Search_Setting(v0, auiArg1, &kLocal8);
-	return (unsigned char)r0;
+	unsigned char setting = BSTBTreePolicy_Search_Setting(u1282, auiArg1, &kLocal8);
+	return (unsigned char)setting;
 	}
 	return 0;
 }

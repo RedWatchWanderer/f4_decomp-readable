@@ -747,9 +747,9 @@ void BSPrecomputedVisibility_BSVisDB_Request_char(unsigned __int64 auiArg0, unsi
 {
 	Localm128 kLocalm128;
 	Localm118 kLocalm118;
-	unsigned __int64 r0 = BSResource_PrepareName(&kLocalm118, 0x104, auiArg0, str_vis);
-	kLocalm118.u108 = r0;
-	BSResource_ID_ctor_char_BSResourceID(&kLocalm128, r0);
+	unsigned __int64 prepareName = BSResource_PrepareName(&kLocalm118, 0x104, auiArg0, str_vis);
+	kLocalm118.u108 = prepareName;
+	BSResource_ID_ctor_char_BSResourceID(&kLocalm128, prepareName);
 	BSPrecomputedVisibility_BSVisDB_Request_ID(&kLocalm128, auiArg1, (unsigned int)auiArg2);
 }
 }   // namespace ns_BSPrecomputedVisibility_BSVisDB_Request_char
@@ -1116,9 +1116,9 @@ void BSPrecomputedVisibility_BSVisDB_Demand_char(unsigned __int64 auiArg0, unsig
 {
 	Localm128 kLocalm128;
 	Localm118 kLocalm118;
-	unsigned __int64 r0 = BSResource_PrepareName(&kLocalm118, 0x104, auiArg0, str_vis);
-	kLocalm118.u108 = r0;
-	BSResource_ID_ctor_char_BSResourceID(&kLocalm128, r0);
+	unsigned __int64 prepareName = BSResource_PrepareName(&kLocalm118, 0x104, auiArg0, str_vis);
+	kLocalm118.u108 = prepareName;
+	BSResource_ID_ctor_char_BSResourceID(&kLocalm128, prepareName);
 	BSPrecomputedVisibility_BSVisDB_Demand_ID(&kLocalm128, auiArg1);
 }
 }   // namespace ns_BSPrecomputedVisibility_BSVisDB_Demand_char

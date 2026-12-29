@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/ManagedObject.h"
+#include "fields/BGSRetargetOnDeleteExtraData.h"
 
 // @f4 0x1400371b0
 namespace ns_BGSRetargetOnDeleteExtraData_ctor {
@@ -24,8 +25,8 @@ BGSRetargetOnDeleteExtraData* BGSRetargetOnDeleteExtraData_ctor(BGSRetargetOnDel
 {
     NiExtraData_ctor(self);
     self->BGSRetargetOnDeleteExtraData::BGSRetargetOnDeleteExtraData();
-    *(uint32_t*)((char*)self + 0x18) = *src;
-    *(uint8_t*)((char*)self + 0x1c) = 1;
+    ((fields::BGSRetargetOnDeleteExtraData *)self)->hObjectToRetarget_iBits = *src;
+    *(uint8_t *)&((fields::BGSRetargetOnDeleteExtraData *)self)->bShouldRetarget = 1;
     return self;
 }
 }   // namespace ns_BGSRetargetOnDeleteExtraData_ctor

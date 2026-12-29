@@ -184,21 +184,21 @@ uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint3
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-void AllocateSufficient_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(uint64_t arg1, uint64_t arg2)
+void AllocateSufficient_BSFastNavmeshTriLocation_BSTArrayHeapAllocator(uint64_t arArray, uint64_t auiNumToAdd)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    if ((value1 + static_cast<uint32_t>(arg2)) <= value2) {
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arArray + 0x10);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arArray + 0x8);
+    if ((value1 + static_cast<uint32_t>(auiNumToAdd)) <= value2) {
         return;
     }
-    localState1.value2 = arg1;
+    localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    BSTArrayBase_SetAllocSize((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(arg2)), 0x20);
+    BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(auiNumToAdd)), 0x20);
     return;
 }
 }   // namespace ns_AllocateSufficient_BSFastNavmeshTriLocation_BSTArrayHeapAllocator
@@ -930,7 +930,7 @@ void AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(Unk* self);
 bool AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(Unk* self);
 void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_3(Unk* self, void* item, void* arg1, void* arg2);
 
-bool AStarSearch_BSFastNavmeshTriLocation_void_3_Search_BSTArrayHeapAllocator(Unk* self, void* arg1, void* arg2, bool force)
+bool AStarSearch_BSFastNavmeshTriLocation_void_3_Search_BSTArrayHeapAllocator(Unk* self, void* aReturnArray, void* aReturnLinkArray, bool force)
 {
     self->unk160 = BSPathManagerUtils_QIsTaskletThread();
     AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStart(self);
@@ -954,7 +954,7 @@ timeout:
     }
 process:
     if (item && !self->unk118)
-        AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_3(self, item, arg1, arg2);
+        AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_3(self, item, aReturnArray, aReturnLinkArray);
     return result;
 }
 }   // namespace ns_AStarSearch_BSFastNavmeshTriLocation_void_3_Search_BSTArrayHeapAllocator

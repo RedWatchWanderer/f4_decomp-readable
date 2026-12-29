@@ -6,6 +6,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/HkReferencedObject.h"
+#include "fields/hkcdPlanarGeometry.h"
 
 // @f4 0x1420372d0
 namespace ns_hkInt64Vector4Impl_vec2x64_max_hkcdConvexCellsTree2D {
@@ -72,7 +73,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-uint64_t * hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection(uint64_t *a1,int64_t a2)
+uint64_t * hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection(uint64_t *self,int64_t geom)
 {
 
   int64_t *pl2;
@@ -80,29 +81,29 @@ uint64_t * hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection(uint64_t
   int64_t l4;
   int64_t *pl5;
 
-  l4 = *(int64_t *)(a2 + 0x10);
-  *(uint32_t *)(1 + a1) = 0xffff0001;
-  *a1 = (uint64_t)(&PTR_hkcdPlanarEntity_vftable);
+  l4 = *(int64_t *)&((fields::hkcdPlanarGeometry *)geom)->m_debugger_m_pntr;
+  *(uint32_t *)(1 + self) = 0xffff0001;
+  *self = (uint64_t)(&PTR_hkcdPlanarEntity_vftable);
   if ((l4 != 0)) {
     HkAddReference(((void *)l4));
   }
-  a1[2] = l4;
+  self[2] = l4;
   pl5 = (int64_t *)0x0;
-  *a1 = (uint64_t)(&PTR_hkcdConvexCellsTree_vftable_hkcdPlanarGeometryPolygonCollection);
-  *(3 + a1) = 0;
-  HkAddReference((void *)a2);
-  a1[4] = a2;
+  *self = (uint64_t)(&PTR_hkcdConvexCellsTree_vftable_hkcdPlanarGeometryPolygonCollection);
+  *(3 + self) = 0;
+  HkAddReference((void *)geom);
+  self[4] = geom;
   pv3 = (LPVOID)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
   l4 = (**(code_t **)(**(int64_t **)(0x58 + (int64_t)pv3) + 8)) (*(int64_t **)((int64_t)pv3 + 0x58),0x30);
   if (l4 != 0) {
     pl5 = (int64_t *)hkcdPlanarGeometry_ctor_int((uint64_t *)(l4),0,0,0);
   }
-  pl2 = (int64_t *)a1[3];
+  pl2 = (int64_t *)self[3];
   if (((pl2 != (int64_t *)0x0) && (pl2 != pl5))) {
     HkRemoveReference((void *)pl2);
   }
-  a1[3] = (uint64_t)(pl5);
-  return a1;
+  self[3] = (uint64_t)(pl5);
+  return self;
 }
 }   // namespace ns_hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection
 

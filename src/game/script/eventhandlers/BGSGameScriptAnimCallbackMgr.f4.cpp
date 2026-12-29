@@ -3195,11 +3195,7 @@ public:
     virtual void DeleteThis(uint32_t auiFlags);
     void AddLatent(
         const BSFixedString& arEventName,
-#ifdef __clang__
         const BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount>& arCallback);
-#else
-        const BSTSmartPointer<LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount>& arCallback);
-#endif
 };
 
 } // namespace Internal
@@ -3220,11 +3216,7 @@ struct BSTSmartPointerIntrusiveRefCount<GameScript::Internal::AnimationCallbacks
 };
 
 template <>
-#ifdef __clang__
 class BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount> {
-#else
-class BSTSmartPointer<GameScript::Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount> {
-#endif
 public:
     GameScript::Internal::LatentAnimationCallback* pPtr;
 };
@@ -3248,11 +3240,7 @@ public:
 private:
     bool GetOrCreateCallback(
         uint32_t auiHandle,
-#ifdef __clang__
         BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>& arCallbacks);
-#else
-        BSTSmartPointer<Internal::AnimationCallbacks, ::BSTSmartPointerIntrusiveRefCount>& arCallbacks);
-#endif
 
     uint32_t uiPad0;
     BSSpinLock kLock;
@@ -3263,11 +3251,7 @@ bool AnimCallbackMgr::AddLatent(
     BSScript::IVirtualMachine* apVM,
     uint32_t auiStackID) {
     AutoMemContext kMemContext(0x12);
-#ifdef __clang__
     BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount> spCallbacks;
-#else
-    BSTSmartPointer<Internal::AnimationCallbacks, ::BSTSmartPointerIntrusiveRefCount> spCallbacks;
-#endif
 
     struct LatentHandle {
         Internal::LatentAnimationCallback* pPtr;
@@ -3282,11 +3266,7 @@ bool AnimCallbackMgr::AddLatent(
     };
     Internal::LatentAnimationCallback* pLatent =
         new Internal::LatentAnimationCallback(arEvents.size, auiStackID, apVM);
-#ifdef __clang__
     BSTSmartPointer<Internal::LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount> spLatent;
-#else
-    BSTSmartPointer<Internal::LatentAnimationCallback, ::BSTSmartPointerIntrusiveRefCount> spLatent;
-#endif
     spLatent.pPtr = pLatent;
     LatentHandle hLatent(pLatent);
 

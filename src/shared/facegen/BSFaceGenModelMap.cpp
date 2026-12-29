@@ -463,10 +463,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BSFaceGenModelMap(table);
     }
 }
@@ -526,20 +526,20 @@ NamedReference* NamedReference::BSTScatterTableDefaultKVStorage_ctor_BSFaceGenMo
 namespace ns_BSTScatterTableEntry_ctor_BSFaceGenModelMap {
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-int64_t BSTScatterTableEntry_ctor_BSFaceGenModelMap(int64_t argument1,uint64_t argument2,uint64_t argument3,int64_t *argument4)
+int64_t BSTScatterTableEntry_ctor_BSFaceGenModelMap(int64_t self,uint64_t apNext,uint64_t aKey,int64_t *aValue)
 
 {
   int64_t value1;
 
-  BSFixedString_ctor_2((uint64_t)(argument1),(uint64_t)(argument3));
-  *(int64_t *)(argument1 + 8) = *argument4;
-  value1 = *argument4;
+  BSFixedString_ctor_2((uint64_t)(self),(uint64_t)(aKey));
+  *(int64_t *)(self + 8) = *aValue;
+  value1 = *aValue;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 8)));
   }
-  *(int64_t *)(argument1 + 8) = value1;
-  *(uint64_t *)(argument1 + 0x10) = argument2;
-  return argument1;
+  *(int64_t *)(self + 8) = value1;
+  *(uint64_t *)(self + 0x10) = apNext;
+  return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSFaceGenModelMap
 
@@ -657,19 +657,19 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSTScatterTableEntry_dtor_BSFaceGenModelMap(uint64_t arg1)
+uint64_t BSTScatterTableEntry_dtor_BSFaceGenModelMap(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = 0;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = 0;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value2 == 0) {
-        return BSFixedString_dtor(arg1);
+        return BSFixedString_dtor(self);
     }
     const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
-        return BSFixedString_dtor(arg1);
+        return BSFixedString_dtor(self);
     }
     reinterpret_cast<DispatchInterface_23*>(value2)->Invoke();
-    return BSFixedString_dtor(arg1);
+    return BSFixedString_dtor(self);
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BSFaceGenModelMap
 
@@ -986,13 +986,13 @@ static __forceinline void SetRef(Ref** dst, Ref** src) {
     *dst = r;
 }
 
-void BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(Obj* self, void* a1, void* a2, Ref** a3) {
+void BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap(Obj* self, void* apNext, void* aKey, Ref** aValue) {
     if (!self) {
         return;
     }
-    BSFixedString_ctor_2(self, a2);
-    SetRef(&self->ref, a3);
-    self->unk10 = a1;
+    BSFixedString_ctor_2(self, aKey);
+    SetRef(&self->ref, aValue);
+    self->unk10 = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFaceGenModelMap
 

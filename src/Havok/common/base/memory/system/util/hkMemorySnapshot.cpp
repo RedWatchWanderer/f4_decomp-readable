@@ -243,7 +243,7 @@ struct vc2 {
 };
 
 
-void hkMemorySnapshot_clear(__int64 a0)
+void hkMemorySnapshot_clear(__int64 self)
 {
     __int64 v1007;
     __int64 v1008;
@@ -272,8 +272,8 @@ void hkMemorySnapshot_clear(__int64 a0)
     unsigned int v1058;
     unsigned int v1059;
     unsigned int v1060;
-    v1007 = (__int64)((__int64)(a0));
-    v1008 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    v1007 = (__int64)((__int64)(self));
+    v1008 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     v1009 = (unsigned int)((unsigned int)0);
     v1010 = (unsigned int)(*(int*)((char*)(v1007) + 20));
     *(int*)((char*)(v1007) + 16) = (int)((unsigned int)(v1009));
@@ -396,15 +396,15 @@ hkMemorySnapshot::ProviderId hkMemorySnapshot::addProvider(const char* name, Pro
 namespace ns_hkMemorySnapshot_addParentProvider {
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hkMemorySnapshot_addParentProvider(uint64_t *argument1,int argument2,uint32_t argument3)
+void hkMemorySnapshot_addParentProvider(uint64_t *self,int provider,uint32_t parent)
 {
   int64_t value1;
 
-  value1 = (int64_t)argument2 * 0x30 + argument1[3];
+  value1 = (int64_t)provider * 0x30 + self[3];
   if (*(uint32_t *)(value1 + 0x28) == (*(uint32_t *)(value1 + 0x2c) & 0x3fffffff)) {
-    hkArrayUtil_reserveMore((uint64_t)(*argument1), (uint64_t)(value1 + 0x20), (uint64_t)(4));
+    hkArrayUtil_reserveMore((uint64_t)(*self), (uint64_t)(value1 + 0x20), (uint64_t)(4));
   }
-  *(uint32_t *)(*(int64_t *)(value1 + 0x20) + (int64_t)*(int *)(value1 + 0x28) * 4) = argument3;
+  *(uint32_t *)(*(int64_t *)(value1 + 0x20) + (int64_t)*(int *)(value1 + 0x28) * 4) = parent;
   *(int *)(value1 + 0x28) = *(int *)(value1 + 0x28) + 1;
   return;
 }

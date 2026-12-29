@@ -36,7 +36,7 @@ static __forceinline void Help_1(__int64& v1019, __int64& v1003, __int64& v1020,
     v1020 = (__int64)((__int64)&v_lh0);
 }
 
-void BSGeometrySegmentFlagData_EnableAll(__int64 a0)
+void BSGeometrySegmentFlagData_EnableAll(__int64 self)
 {
     __int64 v1002;
     __int64 v1003;
@@ -48,8 +48,8 @@ void BSGeometrySegmentFlagData_EnableAll(__int64 a0)
     __int64 v1023;
     __int64 v_lh0;
     v1002 = (__int64)((__int64)(*(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC));
-    v1003 = (__int64)((__int64)(a0));
-    v1004 = (__int64)((__int64)(a0) + (__int64)48);
+    v1003 = (__int64)((__int64)(self));
+    v1004 = (__int64)((__int64)(self) + (__int64)48);
     __int64 v1020;
     if ((__int64)*(__int64*)((char*)(v1004)) == v1002) {
         v1005 = (__int64)((__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC);
@@ -1557,7 +1557,7 @@ struct Cls {
     uint32_t field38;
 };
 
-extern "C" void BSGeometrySegmentData_SetSegmentDisableCount(Cls* self, uint32_t index, uint32_t a3, uint8_t value)
+extern "C" void BSGeometrySegmentData_SetSegmentDisableCount(Cls* self, uint32_t index, uint32_t aSubSegmentIndex, uint8_t value)
 {
     uint32_t idx = index;
     if (idx == self->field38) {
@@ -1570,18 +1570,18 @@ extern "C" void BSGeometrySegmentData_SetSegmentDisableCount(Cls* self, uint32_t
     if (p != nullptr) {
         uint32_t* table = *reinterpret_cast<uint32_t**>(static_cast<uint8_t*>(p) + 0x18);
         uint32_t v = table[idx];
-        if (a3 == 0xFF) {
+        if (aSubSegmentIndex == 0xFF) {
             idx = v;
         } else {
             uint8_t* base = static_cast<uint8_t*>(self->ptr18);
             uint64_t off = static_cast<uint64_t>(v) * 5;
-            if (*reinterpret_cast<uint32_t*>(base + off * 4 + 0xC) <= a3) {
+            if (*reinterpret_cast<uint32_t*>(base + off * 4 + 0xC) <= aSubSegmentIndex) {
                 return;
             }
-            idx = v + 1 + a3;
+            idx = v + 1 + aSubSegmentIndex;
         }
     } else {
-        if (a3 != 0xFF) {
+        if (aSubSegmentIndex != 0xFF) {
             return;
         }
     }
@@ -2243,11 +2243,11 @@ unsigned char operator_ne_char_BSFixedString(unsigned __int64, void*);
 
 unsigned char BSGeometrySegmentData_IsSubSegmentCuttable(Object* apThis, unsigned char auiArg1, unsigned char auiArg2)
 {
-	unsigned __int64 v0 = apThis->u10;
-	if (v0)
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	unsigned __int64 r0 = BSGeometrySegmentFlagData_GetSegmentBoneName(v0 + 0x28, (((unsigned char)auiArg1 << 8) | (unsigned char)auiArg2) << 8);
-	return operator_ne_char_BSFixedString(r0, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+	unsigned __int64 segmentBoneName = BSGeometrySegmentFlagData_GetSegmentBoneName(u102 + 0x28, (((unsigned char)auiArg1 << 8) | (unsigned char)auiArg2) << 8);
+	return operator_ne_char_BSFixedString(segmentBoneName, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 
 	}
 	return 1;

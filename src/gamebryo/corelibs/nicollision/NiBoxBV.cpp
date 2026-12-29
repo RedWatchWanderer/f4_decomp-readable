@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include "shared/NiBoundingVolume.h"
+#include "fields/NiBoxBV.h"
 
 // @f4 0x141be24a0
 namespace ns_NiBoxBV_CreateFromStream {
@@ -91,9 +92,9 @@ extern "C" {
     void NiBox_LoadBinary(void* param1, void* param2);
 }
 
-void NiBoxBV_LoadBinary(void* param, void* param2) {
+void NiBoxBV_LoadBinary(void* param, void* kStream) {
     NiBoundingVolume_LoadBinary(param);
-    NiBox_LoadBinary((uint8_t*)param + 8, param2);
+    NiBox_LoadBinary((uint8_t*)param + 8, kStream);
 }
 }   // namespace ns_NiBoxBV_LoadBinary
 
@@ -104,9 +105,9 @@ extern "C" {
     void NiBox_SaveBinary(void* param1, void* param2);
 }
 
-void NiBoxBV_SaveBinary(void* param, void* param2) {
+void NiBoxBV_SaveBinary(void* param, void* kStream) {
     NiBoundingVolume_SaveBinary(param);
-    NiBox_SaveBinary((uint8_t*)param + 8, param2);
+    NiBox_SaveBinary((uint8_t*)param + 8, kStream);
 }
 }   // namespace ns_NiBoxBV_SaveBinary
 
@@ -119,35 +120,35 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern uint8_t NiBoxBV_vftable[];
 
-uint64_t NiBoxBV_ctor_NiPoint3(uint8_t* a0, uint8_t* a1, uint8_t* a2, uint8_t* a3, uint64_t a4, uint64_t a5)
+uint64_t NiBoxBV_ctor_NiPoint3(uint8_t* self, uint8_t* kExtent, uint8_t* kCenter, uint8_t* kXAvis, uint64_t kYAvis, uint64_t kZAxis)
 {
-    *(uint64_t*)(a0) = (uint64_t)NiBoxBV_vftable;
-    *(float*)(a0 + 0x8) = NiPoint3_ZERO;
-    *(float*)(a0 + 0xc) = NiPoint3_ZERO_y;
-    ((float*)(a0 + 0x10))[0] = NiPoint3_ZERO_z;
-    *(uint64_t*)(a0 + 0x14) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x1c) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x24) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x2c) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x34) = 0;
-    ((uint64_t*)(a0 + 0x38))[0] = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x40) = 0;
-    *(uint32_t*)(a0 + 0x8) = *(uint32_t*)(a2);
-    *(uint32_t*)(a0 + 0xc) = *(uint32_t*)(a2 + 0x4);
-    *(uint32_t*)(a0 + 0x10) = *(uint32_t*)(a2 + 0x8);
-    *(uint32_t*)(a0 + 0x38) = *(uint32_t*)(a1);
-    *(uint32_t*)(a0 + 0x3c) = *(uint32_t*)(a1 + 0x4);
-    *(uint32_t*)(a0 + 0x40) = *(uint32_t*)(a1 + 0x8);
-    *(uint32_t*)(a0 + 0x14) = *(uint32_t*)(a3);
-    *(uint32_t*)(a0 + 0x18) = *(uint32_t*)(a3 + 0x4);
-    *(uint32_t*)(a0 + 0x1c) = *(uint32_t*)(a3 + 0x8);
-    *(uint32_t*)(a0 + 0x20) = *(uint32_t*)((uint8_t*)(uint8_t*)a4);
-    *(uint32_t*)(a0 + 0x24) = *(uint32_t*)((uint8_t*)(uint8_t*)a4 + 0x4);
-    *(uint32_t*)(a0 + 0x28) = *(uint32_t*)((uint8_t*)(uint8_t*)a4 + 0x8);
-    *(uint32_t*)(a0 + 0x2c) = *(uint32_t*)((uint8_t*)(uint8_t*)a5);
-    *(uint32_t*)(a0 + 0x30) = *(uint32_t*)((uint8_t*)(uint8_t*)a5 + 0x4);
-    *(uint32_t*)(a0 + 0x34) = *(uint32_t*)((uint8_t*)(uint8_t*)a5 + 0x8);
-    return (uint64_t)a0;
+    *(uint64_t*)(self) = (uint64_t)NiBoxBV_vftable;
+    ((fields::NiBoxBV *)self)->m_kBox_m_kCenter_x = NiPoint3_ZERO;
+    ((fields::NiBoxBV *)self)->m_kBox_m_kCenter_y = NiPoint3_ZERO_y;
+    ((float*)(self + 0x10))[0] = NiPoint3_ZERO_z;
+    *(uint64_t*)(self + 0x14) = (uint64_t)0;
+    *(uint64_t*)(self + 0x1c) = (uint64_t)0;
+    *(uint64_t*)(self + 0x24) = (uint64_t)0;
+    *(uint64_t*)(self + 0x2c) = (uint64_t)0;
+    *(uint32_t*)(self + 0x34) = 0;
+    ((uint64_t*)(self + 0x38))[0] = (uint64_t)0;
+    *(uint32_t*)(self + 0x40) = 0;
+    *(uint32_t *)&((fields::NiBoxBV *)self)->m_kBox_m_kCenter_x = *(uint32_t*)(kCenter);
+    *(uint32_t *)&((fields::NiBoxBV *)self)->m_kBox_m_kCenter_y = *(uint32_t*)(kCenter + 0x4);
+    *(uint32_t *)&((fields::NiBoxBV *)self)->m_kBox_m_kCenter_z = *(uint32_t*)(kCenter + 0x8);
+    *(uint32_t*)(self + 0x38) = *(uint32_t*)(kExtent);
+    *(uint32_t*)(self + 0x3c) = *(uint32_t*)(kExtent + 0x4);
+    *(uint32_t*)(self + 0x40) = *(uint32_t*)(kExtent + 0x8);
+    *(uint32_t*)(self + 0x14) = *(uint32_t*)(kXAvis);
+    *(uint32_t*)(self + 0x18) = *(uint32_t*)(kXAvis + 0x4);
+    *(uint32_t*)(self + 0x1c) = *(uint32_t*)(kXAvis + 0x8);
+    *(uint32_t*)(self + 0x20) = *(uint32_t*)((uint8_t*)(uint8_t*)kYAvis);
+    *(uint32_t*)(self + 0x24) = *(uint32_t*)((uint8_t*)(uint8_t*)kYAvis + 0x4);
+    *(uint32_t*)(self + 0x28) = *(uint32_t*)((uint8_t*)(uint8_t*)kYAvis + 0x8);
+    *(uint32_t*)(self + 0x2c) = *(uint32_t*)((uint8_t*)(uint8_t*)kZAxis);
+    *(uint32_t*)(self + 0x30) = *(uint32_t*)((uint8_t*)(uint8_t*)kZAxis + 0x4);
+    *(uint32_t*)(self + 0x34) = *(uint32_t*)((uint8_t*)(uint8_t*)kZAxis + 0x8);
+    return (uint64_t)self;
 }
 }   // namespace ns_NiBoxBV_ctor_NiPoint3
 

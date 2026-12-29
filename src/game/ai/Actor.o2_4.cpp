@@ -17,6 +17,10 @@
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
 #include "shared/ScatterEntry.h"
+#include "fields/BGSBodyPart.h"
+#include "fields/VATS.h"
+#include "fields/TESFaction.h"
+#include "fields/PlayerCharacter.h"
 
 // @f4 0x140deabc0
 namespace ns_BSTScatterTableBase_GetAtImpl_BSTFreeListElem {
@@ -308,9 +312,9 @@ void hknpCharacterStateManager_getState(unsigned __int64, unsigned int);
 
 void bhkCharacterController_GetCurrentState(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u2b8;
-	unsigned int r0 = hknpCharacterContext_getState(&apThis->k2a0);
-	hknpCharacterStateManager_getState(v0, (unsigned int)r0);
+	unsigned __int64 u2b82 = apThis->u2b8;
+	unsigned int k2a02 = hknpCharacterContext_getState(&apThis->k2a0);
+	hknpCharacterStateManager_getState(u2b82, (unsigned int)k2a02);
 }
 }   // namespace ns_bhkCharacterController_GetCurrentState
 
@@ -334,14 +338,14 @@ int AIProcess_GetEmotionsDisposition() { return 0; }
 namespace ns_AIProcess_GetEquippedWeapons {
 uint64_t AIProcess_ForEachEquippedItem_lambda_8c842921(uint64_t, uint8_t, uint64_t);
 
-uint32_t AIProcess_GetEquippedWeapons(uint64_t arg1, uint64_t arg2)
+uint32_t AIProcess_GetEquippedWeapons(uint64_t self, uint64_t arEquippedWeaponArray)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
-    outputValue1 = arg2;
+    outputValue1 = arEquippedWeaponArray;
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
-    AIProcess_ForEachEquippedItem_lambda_8c842921(arg1, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
+    AIProcess_ForEachEquippedItem_lambda_8c842921(self, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arEquippedWeaponArray + 0x18);
     return value4;
 }
 }   // namespace ns_AIProcess_GetEquippedWeapons
@@ -391,7 +395,7 @@ namespace ns_BGSBodyPart_GetExplosionChance {
 
 unsigned char BGSBodyPart_GetExplosionChance(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x118);
+    return ((fields::BGSBodyPart *)self)->Data_cExplosionChance;
 }
 }   // namespace ns_BGSBodyPart_GetExplosionChance
 
@@ -838,13 +842,13 @@ uint8_t TESActorBaseData_GetProtected(const void* object)
 // @f4 0x140deb730
 namespace ns_TESObjectWEAP_GetReach {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float TESObjectWEAP_GetReach(char* arg0, char* arg1)
+float TESObjectWEAP_GetReach(char* self, char* apData)
 {
-    if (arg1 != 0) {
-        float value2 = *reinterpret_cast<float*>((arg1 + 0xCC));
+    if (apData != 0) {
+        float value2 = *reinterpret_cast<float*>((apData + 0xCC));
         return value2;
     }
-    float value1 = *reinterpret_cast<float*>((arg0 + 0x264));
+    float value1 = *reinterpret_cast<float*>((self + 0x264));
     return value1;
 }
 }   // namespace ns_TESObjectWEAP_GetReach
@@ -1868,7 +1872,7 @@ namespace ns_VATS_IncrementKillCount {
 
 void VATS_IncrementKillCount(void* self, void* a2)
 {
-    ++(*(int*)((char*)self + 0x80));
+    ++(((fields::VATS *)self)->iKillCount);
 }
 }   // namespace ns_VATS_IncrementKillCount
 
@@ -2056,10 +2060,10 @@ bool MagicTarget_IsEffectTarget()
 // @f4 0x140debf00
 namespace ns_ActorState_IsSleeping {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ActorState_IsSleeping(char* arg0)
+bool ActorState_IsSleeping(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(arg0))[36](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(self))[36](self);
     bool value3 = result2 == 7;
     return value3;
 }
@@ -2542,18 +2546,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_TESPackage_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_TESPackage_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,
@@ -4892,9 +4896,9 @@ namespace ns_bhkCharacterController_QIsSwimming {
 uint32_t hknpCharacterContext_getState(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool bhkCharacterController_QIsSwimming(char* arg0)
+bool bhkCharacterController_QIsSwimming(char* self)
 {
-    uint32_t result1 = hknpCharacterContext_getState((arg0 + 0x2A0));
+    uint32_t result1 = hknpCharacterContext_getState((self + 0x2A0));
     bool value2 = result1 == 5;
     return value2;
 }
@@ -5825,7 +5829,7 @@ namespace ns_TESFaction_QVendorBuysNonStolen {
 
 unsigned char TESFaction_QVendorBuysNonStolen(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xb2);
+    return *(unsigned char *)&((fields::TESFaction *)self)->VendorData_VendorValues_bBuysNonStolen;
 }
 }   // namespace ns_TESFaction_QVendorBuysNonStolen
 
@@ -5835,7 +5839,7 @@ namespace ns_TESFaction_QVendorBuysStolen {
 
 unsigned char TESFaction_QVendorBuysStolen(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xb0);
+    return *(unsigned char *)&((fields::TESFaction *)self)->VendorData_VendorValues_bBuysStolen;
 }
 }   // namespace ns_TESFaction_QVendorBuysStolen
 
@@ -5845,7 +5849,7 @@ namespace ns_TESFaction_QVendorNotBuySell {
 
 unsigned char TESFaction_QVendorNotBuySell(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0xb1);
+    return *(unsigned char *)&((fields::TESFaction *)self)->VendorData_VendorValues_bNotBuySell;
 }
 }   // namespace ns_TESFaction_QVendorNotBuySell
 
@@ -6987,14 +6991,14 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BSResponse() {
 // @f4 0x140df1c90
 namespace ns_BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release(char* arg0)
+void BSTSmartPointerIntrusiveRefCount_IMovementPlayIdleResult_Release(char* apPtr)
 {
-    if (arg0 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(arg0))[3](arg0);
+    if (apPtr != 0) {
+        char* value1 = *reinterpret_cast<char**>(apPtr);
+        uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(apPtr))[3](apPtr);
         if (result2 == 0) {
-            char* value3 = *reinterpret_cast<char**>(arg0);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(arg0))[0](arg0, 1);
+            char* value3 = *reinterpret_cast<char**>(apPtr);
+            (*reinterpret_cast<void (***)(char*, uint32_t)>(apPtr))[0](apPtr, 1);
         }
     }
 }
@@ -8166,11 +8170,11 @@ void BSFixedString_operator_assign_2(char*, char*);
 void BSFixedString_dtor(uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void TESIdleForm_SetAnimFileName(char* arg0)
+void TESIdleForm_SetAnimFileName(char* self)
 {
     uint64_t out1;
     char* result1 = BSFixedString_ctor_char(&out1);
-    BSFixedString_operator_assign_2((arg0 + 0x58), result1);
+    BSFixedString_operator_assign_2((self + 0x58), result1);
     BSFixedString_dtor(&out1);
 }
 }   // namespace ns_TESIdleForm_SetAnimFileName
@@ -8359,12 +8363,12 @@ void FleePackage_SetCombatMode(Obj* self, unsigned char v) { self->m_value = v; 
 // @f4 0x140df3190
 namespace ns_PlayerCharacter_SetCommandActorShouldRespond {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PlayerCharacter_SetCommandActorShouldRespond(char* arg0, uint8_t arg1)
+void PlayerCharacter_SetCommandActorShouldRespond(char* self, uint8_t abTalk)
 {
-    *reinterpret_cast<uint8_t*>((arg0 + 0xE02)) &= 0xF7;
-    uint8_t value1 = arg1 & 1;
+    *reinterpret_cast<uint8_t*>((self + 0xE02)) &= 0xF7;
+    uint8_t value1 = abTalk & 1;
     uint8_t value2 = value1 << 3;
-    *reinterpret_cast<uint8_t*>((arg0 + 0xE02)) |= value2;
+    *reinterpret_cast<uint8_t*>((self + 0xE02)) |= value2;
 }
 }   // namespace ns_PlayerCharacter_SetCommandActorShouldRespond
 
@@ -8373,7 +8377,7 @@ namespace ns_PlayerCharacter_SetCommandTimer {
 // src: reasoned - float setter at 0xcd8
 void PlayerCharacter_SetCommandTimer(void* self, float v)
 {
-    *(float*)((char*)self + 0xcd8) = v;
+    ((fields::PlayerCharacter *)self)->fCommandTimer = v;
 }
 }   // namespace ns_PlayerCharacter_SetCommandTimer
 
@@ -8448,9 +8452,9 @@ void TrespassPackage_SetCrimeNumber(Obj* self, int v) { self->m_value = v; }
 namespace ns_Script_SetCrimeVictim {
 extern __declspec(thread) uint64_t Script_pCrimeVictim;
 
-void Script_SetCrimeVictim(uint64_t arg1)
+void Script_SetCrimeVictim(uint64_t apform)
 {
-    Script_pCrimeVictim = arg1;
+    Script_pCrimeVictim = apform;
 }
 }   // namespace ns_Script_SetCrimeVictim
 
@@ -9344,13 +9348,13 @@ void ActorState_DoClearMoveModeBits(char*, uint32_t);
 void ActorState_DoSetMoveModeBits(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ActorState_SetSprinting(char* arg0, uint8_t arg1)
+bool ActorState_SetSprinting(char* self, uint8_t abTF)
 {
-    if (arg1 != 0) {
-        ActorState_DoSetMoveModeBits(arg0, 0x100);
+    if (abTF != 0) {
+        ActorState_DoSetMoveModeBits(self, 0x100);
         return true;
     }
-    ActorState_DoClearMoveModeBits(arg0, 0x100);
+    ActorState_DoClearMoveModeBits(self, 0x100);
     return true;
 }
 }   // namespace ns_ActorState_SetSprinting
@@ -9361,13 +9365,13 @@ void ActorState_DoClearMoveModeBits(char*, uint32_t);
 void ActorState_DoSetMoveModeBits(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ActorState_SetSwimming(char* arg0, uint8_t arg1)
+bool ActorState_SetSwimming(char* self, uint8_t abTF)
 {
-    if (arg1 != 0) {
-        ActorState_DoSetMoveModeBits(arg0, 0x400);
+    if (abTF != 0) {
+        ActorState_DoSetMoveModeBits(self, 0x400);
         return true;
     }
-    ActorState_DoClearMoveModeBits(arg0, 0x400);
+    ActorState_DoClearMoveModeBits(self, 0x400);
     return true;
 }
 }   // namespace ns_ActorState_SetSwimming
@@ -10936,11 +10940,11 @@ bool Registry::BSTObjectDictionary_getObjectDefinition_BSResponse(const uint64_t
 namespace ns_BSResponse_handleEvent {
 uint64_t BSResponse_handleEventHelper(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSResponse_handleEvent(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSResponse_handleEvent(uint64_t self, uint64_t arEventType, uint64_t arHandlingObject, uint64_t arParameter)
 {
     uint8_t outputValue1;
     outputValue1 = 0;
-    const uint64_t callResult1 = BSResponse_handleEventHelper(arg1, arg2, arg3, arg4, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = BSResponse_handleEventHelper(self, arEventType, arHandlingObject, arParameter, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_BSResponse_handleEvent

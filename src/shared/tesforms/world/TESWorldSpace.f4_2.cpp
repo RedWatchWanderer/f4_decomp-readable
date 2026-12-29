@@ -345,12 +345,8 @@ TESWorldSpace::TESWorldSpace()
     MinimumCoords.x = 3.402823466e+38f;
     MaximumCoords.y = -3.402823466e+38f;
     MaximumCoords.x = -3.402823466e+38f;
-#ifdef __clang__
     // The reduced class declaration omits virtual slots before InitializeData.
     TESWorldSpace::InitializeData();
-#else
-    InitializeData();
-#endif
 }
 }   // namespace ns_TESWorldSpace_ctor
 

@@ -23,6 +23,7 @@
 #include "BSTEventSource.h"
 #include "shared/FixedString.h"
 #include "shared/BSTValueRequestEvent.h"
+#include "fields/HUDActionPointMeter.h"
 
 // @f4 0x140a03350
 namespace ns_HUDActionPointMeter_lambda_3917b636_operator_call {
@@ -80,29 +81,29 @@ extern void BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink(uint64_t, uin
 extern void BSFixedString_dtor(uint64_t);
 extern void BSGFxShaderFXTarget_dtor(uint64_t);
 
-void HUDActionPointMeter_dtor(uint64_t *argument1)
+void HUDActionPointMeter_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable_BSGFxDisplayObject);
-  argument1[10] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable_BSTEventSink);
-  argument1[0x81] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable);
+  *self = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable_BSGFxDisplayObject);
+  self[10] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable_BSTEventSink);
+  self[0x81] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable);
   if (BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent != 0) {
-    BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent + 0x10), (uint64_t)(argument1 + 0x81));
+    BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent + 0x10), (uint64_t)(self + 0x81));
   }
-  BSGFxShaderFXTarget_dtor((uint64_t)(argument1 + 0x85));
-  argument1[0x82] = reinterpret_cast<uint64_t>(BSTValueEventSink_ShowingWideSubtitleEvent_vftable);
+  BSGFxShaderFXTarget_dtor((uint64_t)(self + 0x85));
+  self[0x82] = reinterpret_cast<uint64_t>(BSTValueEventSink_ShowingWideSubtitleEvent_vftable);
   if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent != 0) {
-    BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent + 0x10), (uint64_t)(argument1 + 0x82));
+    BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent + 0x10), (uint64_t)(self + 0x82));
   }
-  if (*(char *)((int64_t)argument1 + 0x419) != '\0') {
-    *(uint8_t *)((int64_t)argument1 + 0x419) = 0;
+  if (*(char *)&((fields::HUDActionPointMeter *)self)->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue != '\0') {
+    *(uint8_t *)&((fields::HUDActionPointMeter *)self)->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue = 0;
   }
-  argument1[0x82] = reinterpret_cast<uint64_t>(BSTEventSink_ShowingWideSubtitleEvent_vftable);
-  argument1[0x81] = reinterpret_cast<uint64_t>(BSTEventSink_MeleeAttackJustReleasedEvent_vftable);
-  BSFixedString_dtor((uint64_t)(argument1 + 0x7e));
-  BSFixedString_dtor((uint64_t)(argument1 + 0x7d));
-  BSFixedString_dtor((uint64_t)(argument1 + 0x7c));
-  BSGFxShaderFXTarget_dtor((uint64_t)(argument1 + 0x66));
-  HUDMeterBase_dtor((uint64_t)(argument1));
+  self[0x82] = reinterpret_cast<uint64_t>(BSTEventSink_ShowingWideSubtitleEvent_vftable);
+  self[0x81] = reinterpret_cast<uint64_t>(BSTEventSink_MeleeAttackJustReleasedEvent_vftable);
+  BSFixedString_dtor((uint64_t)(self + 0x7e));
+  BSFixedString_dtor((uint64_t)(self + 0x7d));
+  BSFixedString_dtor((uint64_t)(self + 0x7c));
+  BSGFxShaderFXTarget_dtor((uint64_t)(self + 0x66));
+  HUDMeterBase_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_HUDActionPointMeter_dtor
@@ -1171,27 +1172,27 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1));
         value1 = value1 + 8;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor
@@ -1596,27 +1597,27 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void HUDModes_dtor(int64_t *argument1)
+void HUDModes_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1));
         value1 = value1 + 8;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_HUDModes_dtor

@@ -128,9 +128,9 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
     }
-    __int64 value2 = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, 320, 16, 1);
-    if (value2 != 0) {
-        ptr = NiNode_ctor(value2, 64);
+    __int64 allocate = MemoryManager_Allocate((__int64)MemoryManager_Instance_cbuffer, 320, 16, 1);
+    if (allocate != 0) {
+        ptr = NiNode_ctor(allocate, 64);
     } else {
         ptr = 0;
     }
@@ -1433,17 +1433,17 @@ uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-uint64_t BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_AddUninitialized(uint64_t arg1)
+uint64_t BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_AddUninitialized(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((arg1 + 0x18), reinterpret_cast<uintptr_t>(&localState1), value1, 8);
+    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value1, 8);
     return callResult1;
 }
 }   // namespace ns_BSTArray_NiPointer_BSGeometry_BSScrapArrayAllocator_AddUninitialized

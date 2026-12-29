@@ -111,31 +111,31 @@ extern void IMovementInterface_dtor(uint64_t);
 extern void MovementCorrection_dtor(uint64_t);
 extern void MovementArbiter_dtor(uint64_t);
 
-void MovementTweenerArbiter_dtor(uint64_t *argument1)
+void MovementTweenerArbiter_dtor(uint64_t *self)
 {
   int64_t *value1;
 
-  *argument1 = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_MovementArbiter);
-  argument1[3] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementSetTweener);
-  argument1[4] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementQueryTweener);
-  value1 = (int64_t *)argument1[0x20];
+  *self = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_MovementArbiter);
+  self[3] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementSetTweener);
+  self[4] = reinterpret_cast<uint64_t>(MovementTweenerArbiter_vftable_IMovementQueryTweener);
+  value1 = (int64_t *)self[0x20];
   if (value1 != (int64_t *)0x0) {
     ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(IMovementSetTweener_TypeString));
-    ((Callback2V)(*(uint64_t *)(*(int64_t *)argument1[0x20] + 0x20)))((uint64_t)((int64_t *)argument1[0x20]), (uint64_t)(IMovementQueryTweener_TypeString));
-    argument1[0x20] = 0;
+    ((Callback2V)(*(uint64_t *)(*(int64_t *)self[0x20] + 0x20)))((uint64_t)((int64_t *)self[0x20]), (uint64_t)(IMovementQueryTweener_TypeString));
+    self[0x20] = 0;
   }
-  if (argument1[0x1d] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0x1d));
-    *(uint32_t *)(argument1 + 0x1f) = 0;
+  if (self[0x1d] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x1d));
+    *(uint32_t *)(self + 0x1f) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x1f));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0x1d));
-  MovementCorrection_dtor((uint64_t)(argument1 + 10));
-  argument1[4] = reinterpret_cast<uint64_t>(IMovementQueryTweener_vftable);
-  IMovementInterface_dtor((uint64_t)(argument1 + 4));
-  argument1[3] = reinterpret_cast<uint64_t>(IMovementSetTweener_vftable);
-  IMovementInterface_dtor((uint64_t)(argument1 + 3));
-  MovementArbiter_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 0x1f));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x1d));
+  MovementCorrection_dtor((uint64_t)(self + 10));
+  self[4] = reinterpret_cast<uint64_t>(IMovementQueryTweener_vftable);
+  IMovementInterface_dtor((uint64_t)(self + 4));
+  self[3] = reinterpret_cast<uint64_t>(IMovementSetTweener_vftable);
+  IMovementInterface_dtor((uint64_t)(self + 3));
+  MovementArbiter_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_MovementTweenerArbiter_dtor
@@ -257,12 +257,12 @@ struct MovementTweenerArbiter_RegisterWithController_Struct
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*, void*);
 
-extern "C" void MovementTweenerArbiter_RegisterWithController(MovementTweenerArbiter_RegisterWithController_Struct* self, void* param_rdx)
+extern "C" void MovementTweenerArbiter_RegisterWithController(MovementTweenerArbiter_RegisterWithController_Struct* self, void* arRegisterInterface)
 {
-    self->unk100 = (uint64_t)param_rdx;
-    void** vtable = *(void***)param_rdx;
+    self->unk100 = (uint64_t)arRegisterInterface;
+    void** vtable = *(void***)arRegisterInterface;
     FUN_VTABLE_FUNC func = (FUN_VTABLE_FUNC)vtable[1];
-    func(param_rdx, &IMovementSetTweener_TypeString, &self->unk18);
+    func(arRegisterInterface, &IMovementSetTweener_TypeString, &self->unk18);
     void* obj = (void*)self->unk100;
     void** vtable2 = *(void***)obj;
     FUN_VTABLE_FUNC func2 = (FUN_VTABLE_FUNC)vtable2[1];

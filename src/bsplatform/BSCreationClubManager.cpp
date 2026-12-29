@@ -8370,7 +8370,7 @@ struct H180 {
     F180* f18;              // +0x18
 };
 
-void std_Func_class_Reset_alloc_lambda_fe01bf3e(H180* self, P2_180* p2)
+void std_Func_class_Reset_alloc_lambda_fe01bf3e(H180* self, P2_180* _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8381,8 +8381,8 @@ void std_Func_class_Reset_alloc_lambda_fe01bf3e(H180* self, P2_180* p2)
     }
     F180* f = (F180*)mem;
     f->vtbl = &std_Func_impl_vftable_lambda_fe01bf3e;
-    f->a = p2->a;
-    f->b = p2->b;
+    f->a = _Val->a;
+    f->b = _Val->b;
     self->f18 = f;
 }
 }   // namespace ns_std_Func_class_Reset_alloc_lambda_fe01bf3e

@@ -369,30 +369,30 @@ void NVFlex_DebrisInstanceNode_CacheProperties(uint64_t);
 void NVFlex_DebrisInstanceNode_CachePreviousWorldTransform(uint64_t);
 void NVFlex_DebrisInstanceNode_CacheWorldTransform(uint64_t);
 
-uint64_t * NVFlex_DebrisInstanceNode_ctor_uint64(uint64_t *argument1,uint64_t argument2,int64_t argument3)
+uint64_t * NVFlex_DebrisInstanceNode_ctor_uint64(uint64_t *self,uint64_t key,int64_t geom)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
   BSNiNode_ctor();
-  argument1[0x28] = argument2;
-  *argument1 = (uint64_t)NVFlex_DebrisInstanceNode_vftable;
-  argument1[0x29] = argument3;
-  if (argument3 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument3 + 8)));
+  self[0x28] = key;
+  *self = (uint64_t)NVFlex_DebrisInstanceNode_vftable;
+  self[0x29] = geom;
+  if (geom != 0) {
+        _InterlockedIncrement((long *)((int *)(geom + 8)));
   }
-  argument1[0x38] = 0;
-  argument1[0x39] = 0;
-  argument1[0x3a] = 0;
-  argument1[0x3b] = 0;
+  self[0x38] = 0;
+  self[0x39] = 0;
+  self[0x3a] = 0;
+  self[0x3b] = 0;
   value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)str_FLEX));
-  NiObjectNET_SetName_2((uint64_t)(argument1),(uint64_t)(value1));
+  NiObjectNET_SetName_2((uint64_t)(self),(uint64_t)(value1));
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  NVFlex_DebrisInstanceNode_CacheProperties((uint64_t)(argument1));
-  NVFlex_DebrisInstanceNode_CachePreviousWorldTransform((uint64_t)(argument1));
-  NVFlex_DebrisInstanceNode_CacheWorldTransform((uint64_t)(argument1));
-  return argument1;
+  NVFlex_DebrisInstanceNode_CacheProperties((uint64_t)(self));
+  NVFlex_DebrisInstanceNode_CachePreviousWorldTransform((uint64_t)(self));
+  NVFlex_DebrisInstanceNode_CacheWorldTransform((uint64_t)(self));
+  return self;
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_ctor_uint64
 

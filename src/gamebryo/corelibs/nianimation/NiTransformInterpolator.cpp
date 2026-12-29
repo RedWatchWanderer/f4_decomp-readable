@@ -616,8 +616,8 @@ Object* NiTransformInterpolator_ctor_NiQuatTransform(Object* apThis, Arg1* apArg
 	apThis->u28 = apArg1->u10;
 	apThis->u2c = apArg1->u14;
 	apThis->u30 = apArg1->u18;
-	unsigned int v0 = apArg1->u1c;
-	apThis->u34 = v0;
+	unsigned int u1c2 = apArg1->u1c;
+	apThis->u34 = u1c2;
 	apThis->u38 = 0;
 	apThis->u40 = 0;
 	apThis->u44 = 0;
@@ -1133,22 +1133,22 @@ unsigned __int64 NiTransformData_GetScaleAnim(Object* apThis, Arg1* apArg1, Arg2
 
 // @f4 0x141c20f70
 namespace ns_NiTransformInterpolator_GetScaleData {
-uint64_t NiTransformInterpolator_GetScaleData(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t NiTransformInterpolator_GetScaleData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (!(value1 == 0)) {
         const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x14);
-        *reinterpret_cast<uint32_t*>(arg2) = static_cast<uint32_t>(value2);
+        *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value2);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        *reinterpret_cast<uint32_t*>(arg3) = value4;
+        *reinterpret_cast<uint32_t*>(eType) = value4;
         const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x26);
-        *reinterpret_cast<uint8_t*>(arg4) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x38);
         return value8;
     }
-    *reinterpret_cast<uint32_t*>(arg2) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint32_t*>(arg3) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint8_t*>(arg4) = static_cast<uint8_t>(value1);
+    *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
+    *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);
+    *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(value1);
     return value1;
 }
 }   // namespace ns_NiTransformInterpolator_GetScaleData

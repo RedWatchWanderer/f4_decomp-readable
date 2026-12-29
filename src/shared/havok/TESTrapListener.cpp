@@ -30,6 +30,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/HandleManager.h"
 #include "havok_base.h"
+#include "fields/TrapEntry.h"
 
 // @f4 0x1406407f0
 namespace ns_TESTrapListener_lambda_3917b636_operator_call {
@@ -77,7 +78,7 @@ bool TESTrapListener_lambda_4b841932_operator_call(void* unused, Record** record
 namespace ns_TrapEntry_Run {
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void TrapEntry_Run(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void TrapEntry_Run(int64_t self,uint64_t arWorld,uint64_t abShouldDelete)
 
 {
 
@@ -85,13 +86,13 @@ void TrapEntry_Run(int64_t argument1,uint64_t argument2,uint64_t argument3)
 
   int64_t *value2;
 
-  value2 = *(int64_t **)(argument1 + 0x20);
+  value2 = *(int64_t * *)&((fields::TrapEntry *)self)->pTargets;
 
   while (value2 != (int64_t *)0x0) {
 
     value1 = (int64_t *)value2[2];
 
-    (*reinterpret_cast<const StoredCallback1*>((*value2 + 8)))((uint64_t)(value2), (uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(argument3));
+    (*reinterpret_cast<const StoredCallback1*>((*value2 + 8)))((uint64_t)(value2), (uint64_t)(arWorld), (uint64_t)(self), (uint64_t)(abShouldDelete));
 
     value2 = value1;
 
@@ -111,7 +112,7 @@ struct Cls {
     uint32_t unk1c;
 };
 
-extern "C" void TrapTargetEntry_Run(Cls* self, void* a2, void* a3, bool* out)
+extern "C" void TrapTargetEntry_Run(Cls* self, void* a2, void* apTrap, bool* out)
 {
     uint32_t handle = self->unk1c;
     void* result = nullptr;
@@ -119,7 +120,7 @@ extern "C" void TrapTargetEntry_Run(Cls* self, void* a2, void* a3, bool* out)
     void* ptr = result;
     if (ptr != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(ptr);
-        reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[0x71])(ptr, a3, self);
+        reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[0x71])(ptr, apTrap, self);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
@@ -162,9 +163,9 @@ extern "C" void ActiveTriggers_ClearCurrentRefs(void* self)
 namespace ns_ActiveTriggers_IgnoreActiveTriggerDeletion {
 extern __declspec(thread) uint64_t ActiveTriggers_pIgnoreTriggerExitRefr;
 
-void ActiveTriggers_IgnoreActiveTriggerDeletion(uint64_t arg1)
+void ActiveTriggers_IgnoreActiveTriggerDeletion(uint64_t apRefr)
 {
-    ActiveTriggers_pIgnoreTriggerExitRefr = arg1;
+    ActiveTriggers_pIgnoreTriggerExitRefr = apRefr;
 }
 }   // namespace ns_ActiveTriggers_IgnoreActiveTriggerDeletion
 
@@ -1688,10 +1689,10 @@ extern "C" {
     void BSTBTreePolicy_IterateNode_BSPointerHandle(void* param_rcx, void* param_rdx);
 }
 
-void BSTScrapSet_ForEach(void* param_rcx, void* param_rdx)
+void BSTScrapSet_ForEach(void* self, void* arFunctor)
 {
-    void* param_rcx_10 = *(void**)((uint8_t*)param_rcx + 0x10);
-    void* param_rdx_ptr = param_rdx;
+    void* param_rcx_10 = *(void**)((uint8_t*)self + 0x10);
+    void* param_rdx_ptr = arFunctor;
 
     if (param_rcx_10 != nullptr)
     {
@@ -2086,14 +2087,14 @@ uint64_t ZoneEntry_ctor(uint64_t, uint64_t);
 
 extern unsigned char TrapEntry_vftable[];
 
-uint64_t TrapEntry_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t TrapEntry_ctor(uint64_t self, uint64_t ahRef)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
     outputValue1 = value1;
-    ZoneEntry_ctor(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TrapEntry_vftable);
-    return arg1;
+    ZoneEntry_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrapEntry_vftable);
+    return self;
 }
 }   // namespace ns_TrapEntry_ctor
 
@@ -3658,8 +3659,8 @@ void hknpQueryFilterData_setFromBody(Object* apThis, Arg1* apArg1)
 {
 	apThis->u0 = (unsigned short)apArg1->u70;
 	apThis->u4 = apArg1->u44;
-	unsigned __int64 v0 = apArg1->u88;
-	apThis->u8 = v0;
+	unsigned __int64 u882 = apArg1->u88;
+	apThis->u8 = u882;
 }
 }   // namespace ns_hknpQueryFilterData_setFromBody
 

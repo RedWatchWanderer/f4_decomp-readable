@@ -898,7 +898,7 @@ bool Cmd_DuplicateNPCStats_Execute(const SCRIPT_PARAMETER* parameters, const cha
 namespace ns_Script_ResetHealthFunction {
 void Actor_RestoreFullHealthAndConditions(StringData* string);
 
-bool Script_ResetHealthFunction(void* arg0, void* arg1, StringData* string)
+bool Script_ResetHealthFunction(void* apParameters, void* apCompiledParams, StringData* string)
 {
     if (string != 0) {
         StringData* target = (string->terminator == 'A') ? string : 0;
@@ -917,21 +917,21 @@ uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t
 void TESForm_SetIgnoreFriendlyHits(uint64_t, uint8_t);
 
 uint8_t
-Script_SetIgnoreFriendlyHitsFunction(uint64_t argument1,uint64_t argument2,int64_t *argument3,uint64_t argument4,
-             uint64_t argument5,uint64_t argument6,uint64_t argument7,uint64_t argument8)
+Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledParams,int64_t *apRefObject,uint64_t apContainer,
+             uint64_t apScript,uint64_t apScriptLocals,uint64_t afReturnValue,uint64_t auiOffset)
 
 {
-  char value1;
+  char parseParameters;
   uint32_t value2 [4];
 
   value2[0] = 0xffffffff;
-  value1 = (char)(Script_ParseParameters((uint64_t)(argument1),(uint64_t)(argument2),(uint64_t)(argument8),(uint64_t)(argument3),(uint64_t)(argument4),(uint64_t)(argument5),(uint64_t)(argument6),(uint64_t)(value2)));
-  if (value1 == '\0') {
+  parseParameters = (char)(Script_ParseParameters((uint64_t)(apParameters),(uint64_t)(apCompiledParams),(uint64_t)(auiOffset),(uint64_t)(apRefObject),(uint64_t)(apContainer),(uint64_t)(apScript),(uint64_t)(apScriptLocals),(uint64_t)(value2)));
+  if (parseParameters == '\0') {
     return 0;
   }
   if (value2[0] != 0xffffffff) {
-    TESForm_SetIgnoreFriendlyHits((uint64_t)(argument3),(uint8_t)(value2[0] != 0));
-    (*reinterpret_cast<const StoredCallback1*>((*argument3 + 0x68)))((uint64_t)(argument3), (uint64_t)(1));
+    TESForm_SetIgnoreFriendlyHits((uint64_t)(apRefObject),(uint8_t)(value2[0] != 0));
+    (*reinterpret_cast<const StoredCallback1*>((*apRefObject + 0x68)))((uint64_t)(apRefObject), (uint64_t)(1));
   }
   return 1;
 }
@@ -1447,15 +1447,15 @@ namespace ns_Script_SetTalkingActivatorActorFunction {
 uint64_t Script_ParseParameters(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BGSTalkingActivator_SetTempRef(uint64_t, uint64_t);
 
-uint8_t Script_SetTalkingActivatorActorFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7, uint64_t arg8)
+uint8_t Script_SetTalkingActivatorActorFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
     uint64_t outputValue1;
     outputValue1 = 0;
-    Script_ParseParameters(arg1, arg2, arg8, arg3, arg4, arg5, arg6, reinterpret_cast<uintptr_t>(&outputValue1));
-    if (arg3 == 0) {
+    Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&outputValue1));
+    if (apRefObject == 0) {
         return 1;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg3 + 0xe0);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apRefObject + 0xe0);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value3 + 0x1a);
     if (value4 != 0x1c) {
         return 1;
@@ -2170,10 +2170,10 @@ struct RequestBlock
 
 bool Script_ParseParameters(void* owner, void* key, void* filter, void* source, void* arg4, void* arg5, void* arg6, void** found);
 
-bool Script_IsLimbGoneFunction(void* owner, void* key, void* source, void* arg4, void* arg5, void* arg6, void* context, void* filter)
+bool Script_IsLimbGoneFunction(void* owner, void* key, void* source, void* apContainer, void* apScript, void* apScriptLocals, void* context, void* filter)
 {
     void* found = 0;
-    if (!Script_ParseParameters(owner, key, filter, source, arg4, arg5, arg6, &found))
+    if (!Script_ParseParameters(owner, key, filter, source, apContainer, apScript, apScriptLocals, &found))
         return false;
     RequestBlock request;
     request.ConditionCheckParams_ctor_TESObjectREFR(source);
@@ -2413,10 +2413,10 @@ unsigned char Script_SetImageSpace(unsigned __int64 auiArg0, unsigned __int64 au
 {
 	Localm18 kLocalm18;
 	kLocalm18.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm18);
-	if (!(unsigned char)r0)
+	unsigned char parseParameters = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm18);
+	if (!(unsigned char)parseParameters)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)parseParameters;
 	}
 	unsigned __int64 v0 = kLocalm18.u0;
 	unsigned __int64 v1 = ImageSpaceManager_pInstance;
@@ -3024,15 +3024,15 @@ void ConditionCheckParams_ctor_TESObjectREFR(ResultBlock* result, void* source);
 bool Script_WouldBeStealingConditionFunction(ResultBlock* result, void* pointer, uint32_t flags, void* extra);
 
 // Runs the authenticated request and hands the result to the sink.  src: reasoned name
-bool Script_WouldBeStealingFunction(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8)
+bool Script_WouldBeStealingFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
     Handle handle;
     handle.pointer = NULL;
 
-    if (Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, &handle)) {
+    if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &handle)) {
         ResultBlock result;
-        ConditionCheckParams_ctor_TESObjectREFR(&result, a3);
-        return Script_WouldBeStealingConditionFunction(&result, handle.pointer, 0, a7);
+        ConditionCheckParams_ctor_TESObjectREFR(&result, apRefObject);
+        return Script_WouldBeStealingConditionFunction(&result, handle.pointer, 0, afReturnValue);
     }
 
     return true;
@@ -4501,7 +4501,7 @@ bool Cmd_ClearFactionPlayerEnemyFlag_Execute(const SCRIPT_PARAMETER* parameters,
 namespace ns_Script_ClearActorsFactionsPlayerEnemyFunction {
 void Actor_RemoveEnemyFlagFromAllFactions(StringData* string);
 
-bool Script_ClearActorsFactionsPlayerEnemyFunction(void* arg0, void* arg1, StringData* string)
+bool Script_ClearActorsFactionsPlayerEnemyFunction(void* apParameters, void* apCompiledParams, StringData* string)
 {
     if (string != 0) {
         StringData* target = (string->terminator == 'A') ? string : 0;
@@ -4682,8 +4682,8 @@ extern "C" {
     void BGSDestructibleObjectForm_ClearDestruction(void* param1);
 }
 
-bool Script_ClearDestructionFunction(void* param1, void* param2, void* param3) {
-    BGSDestructibleObjectForm_ClearDestruction(param3);
+bool Script_ClearDestructionFunction(void* apParameters, void* apCompiledParams, void* apRefObject) {
+    BGSDestructibleObjectForm_ClearDestruction(apRefObject);
     return true;
 }
 }   // namespace ns_Script_ClearDestructionFunction
@@ -4888,10 +4888,10 @@ unsigned char Script_MatchFaceGeometryFunction(unsigned __int64 auiArg0, unsigne
 	Localm18 kLocalm18;
 	kLocalm18.u8 = 0;
 	kLocalm18.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm18.u8, &kLocalm18);
-	if (!(unsigned char)r0)
+	unsigned char parseParameters = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm18.u8, &kLocalm18);
+	if (!(unsigned char)parseParameters)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)parseParameters;
 	}
 	TaskQueueInterface_QueueScriptFunctionCall(TaskQueueInterface_pInstance, 0x11de, auiArg2, kLocalm18.u8, kLocalm18.u0);
 	return 1;
@@ -5156,11 +5156,11 @@ void Actor_SwitchRace(ActorRecord* actor, void* target, bool clear, bool notify)
 void Actor_Reset3D(ActorRecord* actor, bool a, bool b, bool c, int d);
 
 // Script_MatchRaceFunction: relocate an actor to another link target when a script asks for it.
-bool Script_MatchRaceFunction(void* context, void* script, ActorRecord* actor, void* arg4,
-                   void* arg5, void* arg6, int arg7, void* arg8)
+bool Script_MatchRaceFunction(void* context, void* script, ActorRecord* actor, void* apContainer,
+                   void* apScript, void* apScriptLocals, int afReturnValue, void* auiOffset)
 {
     ActorRecord* target = nullptr;
-    if (!Script_ParseParameters(context, script, arg8, actor, arg4, arg5, arg6, &target))
+    if (!Script_ParseParameters(context, script, auiOffset, actor, apContainer, apScript, apScriptLocals, &target))
         return false;
     if (!target || !actor)
         return true;
@@ -5215,10 +5215,10 @@ struct RequestBlock
 
 bool Script_ParseParameters(void* owner, void* key, void* filter, void* source, void* arg4, void* arg5, void* arg6, void** found);
 
-bool Script_GetConcussedFunction(void* owner, void* key, void* source, void* arg4, void* arg5, void* arg6, void* context, void* filter)
+bool Script_GetConcussedFunction(void* owner, void* key, void* source, void* apContainer, void* apScript, void* apScriptLocals, void* context, void* filter)
 {
     void* found = 0;
-    if (!Script_ParseParameters(owner, key, filter, source, arg4, arg5, arg6, &found))
+    if (!Script_ParseParameters(owner, key, filter, source, apContainer, apScript, apScriptLocals, &found))
         return false;
     RequestBlock request;
     request.ConditionCheckParams_ctor_TESObjectREFR(source);
@@ -5247,13 +5247,13 @@ struct TargetVTable {
 
 } // namespace
 
-bool Script_SetZoneRespawnsFunction(void* p0, void* p1, void* p2, void* p3, void* p4,
-                   void* p5, void* p6, uint32_t* p7)
+bool Script_SetZoneRespawnsFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript,
+                   void* apScriptLocals, void* afReturnValue, uint32_t* auiOffset)
 {
     void* outObject = nullptr;
     int outFlag = 0;
 
-    bool ok = Script_ParseParameters(p0, p1, p7, p2, p3, p4, p5, &outObject, &outFlag);
+    bool ok = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &outObject, &outFlag);
     if (!ok)
         return false;
 
@@ -5302,11 +5302,11 @@ void TESForm_SetVATSTargetOverride(TrackedObject* object, bool changed);
 
 // Runs the update; when it succeeds and the object tracks its state, reports whether the active state
 // differs from the update's result.
-bool Script_SetVATSTargetFunction(void* context, void* source, TrackedObject* object, void* arg4, void* arg5, void* arg6, void* unused,
+bool Script_SetVATSTargetFunction(void* context, void* source, TrackedObject* object, void* apContainer, void* apScript, void* apScriptLocals, void* unused,
                    void* extra)
 {
     int result = 0;
-    if (!Script_ParseParameters(context, source, extra, object, arg4, arg5, arg6, &result))
+    if (!Script_ParseParameters(context, source, extra, object, apContainer, apScript, apScriptLocals, &result))
         return false;
     if (object->flags13 & 1)
     {
@@ -7887,13 +7887,13 @@ uint64_t BGSLocation_SetLocationCleared(uint64_t, bool);
 
 extern __declspec(thread) uint64_t Script_pScopeQuest;
 
-uint8_t Script_SetLocAliasClearedFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7, uint64_t arg8)
+uint8_t Script_SetLocAliasClearedFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
     uint32_t outputValue1;
     uint32_t outputValue2;
     outputValue1 = 0xffffffffu;
     outputValue2 = 0;
-    const uint64_t callResult781 = Script_ParseParameters(arg1, arg2, arg8, arg3, arg4, arg5, arg6, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t callResult781 = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
     if (!(static_cast<uint8_t>(callResult781) == 0)) {
         const uint64_t value1111 = Script_pScopeQuest;
         if (!(value1111 == 0)) {
@@ -10072,12 +10072,12 @@ unsigned char Script_GetIsCrimeFactionFunction(unsigned __int64 auiArg0, unsigne
 {
 	Localm88 kLocalm88;
 	kLocalm88.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
-	if ((unsigned char)r0)
+	unsigned char parseParameters = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
+	if ((unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&kLocalm88.k10, auiArg2);
-	unsigned char r2 = Script_GetIsCrimeFactionConditionFunction(&kLocalm88.k10, kLocalm88.u0, 0, auiArg6);
-	return (unsigned char)r2;
+	unsigned char isCrimeFactionConditionFunction = Script_GetIsCrimeFactionConditionFunction(&kLocalm88.k10, kLocalm88.u0, 0, auiArg6);
+	return (unsigned char)isCrimeFactionConditionFunction;
 	}
 	return 1;
 }
@@ -11350,12 +11350,12 @@ unsigned char Script_GetStolenItemValueNoCrimeFunction(unsigned __int64 auiArg0,
 {
 	Localm88 kLocalm88;
 	kLocalm88.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
-	if (!(unsigned char)r0)
+	unsigned char parseParameters = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
+	if (!(unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&kLocalm88.k10, auiArg2);
-	unsigned char r2 = Script_GetStolenItemValueNoCrimeConditionFunction(&kLocalm88.k10, 0, 0, auiArg6);
-	return (unsigned char)r2;
+	unsigned char stolenItemValueNoCrimeConditionFunction = Script_GetStolenItemValueNoCrimeConditionFunction(&kLocalm88.k10, 0, 0, auiArg6);
+	return (unsigned char)stolenItemValueNoCrimeConditionFunction;
 	}
 	return 0;
 }
@@ -12228,12 +12228,12 @@ unsigned char Script_WouldRefuseCommandFunction(unsigned __int64 auiArg0, unsign
 {
 	Localm88 kLocalm88;
 	kLocalm88.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
-	if ((unsigned char)r0)
+	unsigned char parseParameters = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
+	if ((unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&kLocalm88.k10, auiArg2);
-	unsigned char r2 = Script_WouldRefuseCommandConditionFunction(&kLocalm88.k10, kLocalm88.u0, 0, auiArg6);
-	return (unsigned char)r2;
+	unsigned char wouldRefuseCommandConditionFunction = Script_WouldRefuseCommandConditionFunction(&kLocalm88.k10, kLocalm88.u0, 0, auiArg6);
+	return (unsigned char)wouldRefuseCommandConditionFunction;
 	}
 	return 1;
 }
@@ -14136,12 +14136,12 @@ unsigned char Script_GetIsWarningAboutFunction(unsigned __int64 auiArg0, unsigne
 {
 	Localm88 kLocalm88;
 	kLocalm88.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
-	if ((unsigned char)r0)
+	unsigned char parseParameters = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
+	if ((unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&kLocalm88.k10, auiArg2);
-	unsigned char r2 = Script_GetIsWarningAboutConditionFunction(&kLocalm88.k10, 0, 0, auiArg6);
-	return (unsigned char)r2;
+	unsigned char isWarningAboutConditionFunction = Script_GetIsWarningAboutConditionFunction(&kLocalm88.k10, 0, 0, auiArg6);
+	return (unsigned char)isWarningAboutConditionFunction;
 	}
 	return 0;
 }

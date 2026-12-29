@@ -397,7 +397,7 @@ struct FunctorRef {
 
 extern "C" bool GameVM_QueueRenderSafeCall(void* manager, Functor** ref);
 
-bool GameScript_latentMem_Spell_RemoteCast(Shared* source, uint32_t id, void* arg3, void* arg4, void* arg5, void* arg6)
+bool GameScript_latentMem_Spell_RemoteCast(Shared* source, uint32_t id, void* apSelf, void* arg1, void* arg2, void* arg6)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -407,12 +407,12 @@ bool GameScript_latentMem_Spell_RemoteCast(Shared* source, uint32_t id, void* ar
         uint32_t local1;
         uint32_t local2;
         uint32_t local3;
-        uint32_t* p5 = Actor_GetActorHandle(arg5, &local1);
+        uint32_t* p5 = Actor_GetActorHandle(arg2, &local1);
         uint32_t* p6 = TESObjectREFR_GetHandle(arg6, &local2);
-        uint32_t* p4 = TESObjectREFR_GetHandle(arg4, &local3);
+        uint32_t* p4 = TESObjectREFR_GetHandle(arg1, &local3);
         functor->refCount = 0;
         functor->id = id;
-        functor->arg3 = arg3;
+        functor->arg3 = apSelf;
         reinterpret_cast<FunctorHeader*>(functor)->vtbl = GameScript_CastFunctor_vftable;
         functor->valueFromArg4 = *p4;
         functor->valueFromArg6 = *p6;

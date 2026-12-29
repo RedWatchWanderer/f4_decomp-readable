@@ -335,7 +335,7 @@ public:
     void* BSScript_BoundScript_SimpleValue_AsString(void* a2);
 };
 
-void* Cache::BSScript_BoundScript_SimpleValue_AsString(void* a2)
+void* Cache::BSScript_BoundScript_SimpleValue_AsString(void* self)
 {
     void* p;
     if (w00 == 2) {
@@ -349,7 +349,7 @@ void* Cache::BSScript_BoundScript_SimpleValue_AsString(void* a2)
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
     }
-    return BSFixedString_operator_assign(a2, p);
+    return BSFixedString_operator_assign(self, p);
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsString
 
@@ -1387,12 +1387,12 @@ uint64_t BSFixedString_ctor_3(uint64_t);
 uint64_t BSFixedString_operator_assign_2(uint64_t, uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
 
-uint64_t BSSwap_BSFixedString(uint64_t arg1, uint64_t arg2)
+uint64_t BSSwap_BSFixedString(uint64_t at1, uint64_t at2)
 {
     uint64_t outputValue1;
     BSFixedString_ctor_3(reinterpret_cast<uintptr_t>(&outputValue1));
-    BSFixedString_operator_assign_2(arg2, arg1);
-    BSFixedString_operator_assign_2(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    BSFixedString_operator_assign_2(at2, at1);
+    BSFixedString_operator_assign_2(at1, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t callResult4 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult4;
 }
@@ -2812,22 +2812,22 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_DestructValue(uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uint64_t);
 
-void BSTHashMapBase_GetAt_BoundScript(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTHashMapBase_GetAt_BoundScript(uint64_t self, uint64_t aWhere, uint64_t aKey, uint64_t aValue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aWhere);
     if (value1 == 0) {
         return;
     }
-    BSFixedString_operator_assign(arg3, value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    if ((value3 + 8) == arg4) {
+    BSFixedString_operator_assign(aKey, value1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aWhere);
+    if ((value3 + 8) == aValue) {
         return;
     }
-    BSScript_BoundScript_SimpleValue_DestructValue(arg4);
-    if (arg4 == 0) {
+    BSScript_BoundScript_SimpleValue_DestructValue(aValue);
+    if (aValue == 0) {
         return;
     }
-    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(arg4, (value3 + 8));
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (value3 + 8));
     return;
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BoundScript
@@ -2838,22 +2838,22 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_DestructValue(uint64_t);
 uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uint64_t);
 
-void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, uint64_t aWhere, uint64_t aKey, uint64_t aValue)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aWhere);
     if (value1 == 0) {
         return;
     }
-    BSFixedString_operator_assign(arg3, value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2);
-    if ((value3 + 8) == arg4) {
+    BSFixedString_operator_assign(aKey, value1);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aWhere);
+    if ((value3 + 8) == aValue) {
         return;
     }
-    BSScript_BoundScript_SimpleValue_DestructValue(arg4);
-    if (arg4 == 0) {
+    BSScript_BoundScript_SimpleValue_DestructValue(aValue);
+    if (aValue == 0) {
         return;
     }
-    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(arg4, (value3 + 8));
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (value3 + 8));
     return;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SimpleValue
@@ -3021,16 +3021,16 @@ void BlockMap::BSTBTreePolicy_SetAtImpl_BSFixedString_BSTScrapSet(void* key, voi
 namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet {
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t argument1,uint32_t argument2,int64_t argument3)
+void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uint32_t auiIndex,int64_t arAccum)
 
 {
   int64_t value1;
 
-  value1 = argument1 + (uint64_t)argument2 * 8;
+  value1 = self + (uint64_t)auiIndex * 8;
   if (value1 != 0) {
-    BSFixedString_ctor_2((uint64_t)(value1),(uint64_t)(argument3));
+    BSFixedString_ctor_2((uint64_t)(value1),(uint64_t)(arAccum));
   }
-  *(uint64_t *)(argument1 + 0x30 + (uint64_t)(argument2 + 1) * 8) = *(uint64_t *)(argument3 + 8);
+  *(uint64_t *)(self + 0x30 + (uint64_t)(auiIndex + 1) * 8) = *(uint64_t *)(arAccum + 8);
   return;
 }
 }   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet

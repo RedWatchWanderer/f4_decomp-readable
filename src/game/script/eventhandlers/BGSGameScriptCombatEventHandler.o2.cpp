@@ -2292,9 +2292,9 @@ struct RefCountHolder {
 extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(void* a, void* b, void* c, void* d);
 extern "C" void GameScript_HitFilterSet_scalar_deleting_dtor(void* object, int reason);
 
-void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCombatEventHandler_2(RefCountHolder* holder, void* arg2, RefCountedObject** newSlot, void* arg4)
+void BSTScatterTableDefaultKVStorage_Set_BSTSmartPointer_BSScript_Object_BGSGameScriptCombatEventHandler_2(RefCountHolder* holder, void* aKey, RefCountedObject** newSlot, void* arg4)
 {
-    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(holder, arg2, newSlot, arg4);
+    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptAnimCallbackMgr(holder, aKey, newSlot, arg4);
 
     RefCountedObject* newObject = *newSlot;
     RefCountedObject* oldObject = holder->tracked;
@@ -3485,9 +3485,9 @@ namespace ns_std_Func_impl_Do_call_RadiationDamageRegistrationList {
 void GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(void*, void*, void*, uint32_t);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls GameScript_Internal_RadiationDamageRegistrationList_HandleEvent).
-void std_Func_impl_Do_call_RadiationDamageRegistrationList(void* p0, void* p1)
+void std_Func_impl_Do_call_RadiationDamageRegistrationList(void* self, void* _V0)
 {
-    GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(*static_cast<void**>(p1), *reinterpret_cast<void**>(static_cast<char*>(*reinterpret_cast<void**>(static_cast<char*>(p0) + 0x8)) + 0x20), *reinterpret_cast<void**>(static_cast<char*>(p0) + 0x10), *reinterpret_cast<uint8_t*>(static_cast<char*>(*reinterpret_cast<void**>(static_cast<char*>(p0) + 0x18)) + 0x8));
+    GameScript_Internal_RadiationDamageRegistrationList_HandleEvent(*static_cast<void**>(_V0), *reinterpret_cast<void**>(static_cast<char*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x8)) + 0x20), *reinterpret_cast<void**>(static_cast<char*>(self) + 0x10), *reinterpret_cast<uint8_t*>(static_cast<char*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x18)) + 0x8));
 }
 }   // namespace ns_std_Func_impl_Do_call_RadiationDamageRegistrationList
 

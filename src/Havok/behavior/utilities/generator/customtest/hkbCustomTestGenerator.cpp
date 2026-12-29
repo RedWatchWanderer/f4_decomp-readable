@@ -17,6 +17,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "shared/hkRefObj.h"
+#include "fields/hkbCustomTestGeneratorSimpleTypes.h"
 
 // @f4 0x141f49910
 namespace ns_hkbCustomTestGeneratorHiddenTypes_ctor {
@@ -218,26 +219,26 @@ extern void hkStringPtr_operator_assign(uint64_t, uint64_t);
 extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
 extern void hkbCustomTestGeneratorBoneTypes_ctor(void);
 
-uint64_t * hkbCustomTestGeneratorAnnotatedTypes_ctor(uint64_t *argument1,int64_t argument2)
+uint64_t * hkbCustomTestGeneratorAnnotatedTypes_ctor(uint64_t *self,int64_t gen)
 {
   hkbCustomTestGeneratorBoneTypes_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(hkbCustomTestGeneratorAnnotatedTypes_vftable);
-  argument1[0xb8] = *(uint64_t *)(argument2 + 0x5c0);
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 0xb9), (uint64_t)(argument2 + 0x5c8));
-  argument1[0xba] = *(uint64_t *)(argument2 + 0x5d0);
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 0xbb), (uint64_t)(argument2 + 0x5d8));
-  argument1[0xbc] = *(uint64_t *)(argument2 + 0x5e0);
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 0xbd), (uint64_t)(argument2 + 0x5e8));
-  argument1[0xbe] = *(uint64_t *)(argument2 + 0x5f0);
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 0xbf), (uint64_t)(argument2 + 0x5f8));
-  hkStringPtr_ctor((uint64_t)(argument1 + 0xca));
-  hkStringPtr_ctor((uint64_t)(argument1 + 0xcc));
-  hkString_memCpy((uint64_t)(argument1 + 0xc0), (uint64_t)(argument2 + 0x600), (uint64_t)(0x79));
-  argument1[0xc9] = *(uint64_t *)(argument2 + 0x648);
-  hkStringPtr_operator_assign((uint64_t)(argument1 + 0xca), (uint64_t)(argument2 + 0x650));
-  argument1[0xcb] = *(uint64_t *)(argument2 + 0x658);
-  hkStringPtr_operator_assign((uint64_t)(argument1 + 0xcc), (uint64_t)(argument2 + 0x660));
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(hkbCustomTestGeneratorAnnotatedTypes_vftable);
+  self[0xb8] = *(uint64_t *)(gen + 0x5c0);
+  hkStringPtr_ctor_2((uint64_t)(self + 0xb9), (uint64_t)(gen + 0x5c8));
+  self[0xba] = *(uint64_t *)(gen + 0x5d0);
+  hkStringPtr_ctor_2((uint64_t)(self + 0xbb), (uint64_t)(gen + 0x5d8));
+  self[0xbc] = *(uint64_t *)(gen + 0x5e0);
+  hkStringPtr_ctor_2((uint64_t)(self + 0xbd), (uint64_t)(gen + 0x5e8));
+  self[0xbe] = *(uint64_t *)(gen + 0x5f0);
+  hkStringPtr_ctor_2((uint64_t)(self + 0xbf), (uint64_t)(gen + 0x5f8));
+  hkStringPtr_ctor((uint64_t)(self + 0xca));
+  hkStringPtr_ctor((uint64_t)(self + 0xcc));
+  hkString_memCpy((uint64_t)(self + 0xc0), (uint64_t)(gen + 0x600), (uint64_t)(0x79));
+  self[0xc9] = *(uint64_t *)(gen + 0x648);
+  hkStringPtr_operator_assign((uint64_t)(self + 0xca), (uint64_t)(gen + 0x650));
+  self[0xcb] = *(uint64_t *)(gen + 0x658);
+  hkStringPtr_operator_assign((uint64_t)(self + 0xcc), (uint64_t)(gen + 0x660));
+  return self;
 }
 }   // namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor
 
@@ -337,7 +338,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbCustomTestGenerator_ctor(uint64_t, uint64_t);
 
-void hkbCustomTestGenerator_cloneNode(uint64_t argument1)
+void hkbCustomTestGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -346,7 +347,7 @@ void hkbCustomTestGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbCustomTestGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbCustomTestGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbCustomTestGenerator_cloneNode
@@ -965,28 +966,28 @@ extern uint8_t hkbCustomTestGeneratorSimpleTypes_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 extern void hkbReferencePoseGenerator_ctor(void);
 
-uint64_t * hkbCustomTestGeneratorSimpleTypes_ctor_2(uint64_t *argument1)
+uint64_t * hkbCustomTestGeneratorSimpleTypes_ctor_2(uint64_t *self)
 {
   hkbReferencePoseGenerator_ctor();
-  argument1[0x13] = 0;
-  argument1[0x14] = 0;
-  *(uint16_t *)((int64_t)argument1 + 0xa9) = 0;
-  argument1[0x16] = 0;
-  *argument1 = reinterpret_cast<uint64_t>(hkbCustomTestGeneratorSimpleTypes_vftable);
-  hkStringPtr_ctor((uint64_t)(argument1 + 0x17));
-  *(uint8_t *)(argument1 + 0x18) = 0;
-  *(uint16_t *)((int64_t)argument1 + 0xc2) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0xc4) = 0;
-  *(uint8_t *)(argument1 + 0x19) = 0;
-  *(uint16_t *)((int64_t)argument1 + 0xca) = 0;
-  *(uint64_t *)((int64_t)argument1 + 0xcc) = 0;
-  *(uint8_t *)(argument1 + 0x1d) = 0;
-  *(uint16_t *)((int64_t)argument1 + 0xea) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0xec) = 0;
-  *(uint8_t *)(argument1 + 0x1e) = 0;
-  *(uint16_t *)((int64_t)argument1 + 0xf2) = 0;
-  *(uint64_t *)((int64_t)argument1 + 0xf4) = 0;
-  return argument1;
+  self[0x13] = 0;
+  self[0x14] = 0;
+  *(uint16_t *)((int64_t)self + 0xa9) = 0;
+  self[0x16] = 0;
+  *self = reinterpret_cast<uint64_t>(hkbCustomTestGeneratorSimpleTypes_vftable);
+  hkStringPtr_ctor((uint64_t)(self + 0x17));
+  *(uint8_t *)(self + 0x18) = 0;
+  *(uint16_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt16 = 0;
+  *(uint32_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt32 = 0;
+  *(uint8_t *)(self + 0x19) = 0;
+  ((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkUint16 = 0;
+  *(uint64_t *)((int64_t)self + 0xcc) = 0;
+  *(uint8_t *)(self + 0x1d) = 0;
+  *(uint16_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt16Clamp = 0;
+  *(uint32_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt32Clamp = 0;
+  *(uint8_t *)(self + 0x1e) = 0;
+  ((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkUint16Clamp = 0;
+  *(uint64_t *)((int64_t)self + 0xf4) = 0;
+  return self;
 }
 }   // namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor_2
 

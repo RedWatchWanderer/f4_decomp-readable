@@ -712,13 +712,13 @@ float VATS_GetUpdateMult(uint64_t, uint64_t);
 extern uint64_t BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta;
 
-uint64_t ActorTimeDeltaChannel_Actor_float_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t ActorTimeDeltaChannel_Actor_float_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arfVal)
 {
     const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_VATS;
     const float value191 = appTimer_fDelta;
-    const float callResult271 = VATS_GetUpdateMult(value41, arg4);
-    *reinterpret_cast<float*>(arg5) = (callResult271 * value191);
-    return arg5;
+    const float callResult271 = VATS_GetUpdateMult(value41, arActorC);
+    *reinterpret_cast<float*>(arfVal) = (callResult271 * value191);
+    return arfVal;
 }
 }   // namespace ns_ActorTimeDeltaChannel_Actor_float_operator_call
 
@@ -830,16 +830,16 @@ void ActorCopyGraphVariableChannel_Actor_int_operator_call(void* first, void* se
 namespace ns_ActorCCSuportChannel_Actor_bool_operator_call {
 uint64_t Actor_GetCharController(uint64_t);
 
-uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbSupported)
 {
-    const uint64_t callResult1 = Actor_GetCharController(arg4);
+    const uint64_t callResult1 = Actor_GetCharController(arActorC);
     if (!(callResult1 == 0)) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x300);
-        *reinterpret_cast<uint8_t*>(arg5) = (static_cast<uint8_t>((value2 >> 8)) & 1);
-        return arg5;
+        *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((value2 >> 8)) & 1);
+        return arbSupported;
     }
-    *reinterpret_cast<uint8_t*>(arg5) = 0;
-    return arg5;
+    *reinterpret_cast<uint8_t*>(arbSupported) = 0;
+    return arbSupported;
 }
 }   // namespace ns_ActorCCSuportChannel_Actor_bool_operator_call
 
@@ -847,16 +847,16 @@ uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t arg1, uint64_t a
 namespace ns_ActorCCOnStairsChannel_Actor_bool_operator_call {
 uint64_t Actor_GetCharController(uint64_t);
 
-uint64_t ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbOnStairs)
 {
-    const uint64_t callResult1 = Actor_GetCharController(arg4);
+    const uint64_t callResult1 = Actor_GetCharController(arActorC);
     if (!(callResult1 == 0)) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x303);
-        *reinterpret_cast<uint8_t*>(arg5) = (static_cast<uint8_t>(static_cast<uint32_t>(value2)) & 1);
-        return arg5;
+        *reinterpret_cast<uint8_t*>(arbOnStairs) = (static_cast<uint8_t>(static_cast<uint32_t>(value2)) & 1);
+        return arbOnStairs;
     }
-    *reinterpret_cast<uint8_t*>(arg5) = 0;
-    return arg5;
+    *reinterpret_cast<uint8_t*>(arbOnStairs) = 0;
+    return arbOnStairs;
 }
 }   // namespace ns_ActorCCOnStairsChannel_Actor_bool_operator_call
 
@@ -950,20 +950,20 @@ extern float fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
 extern float fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
 extern float fRotationSpeedBlendOutTimeSC_uValue_str;
 
-uint64_t ActorSpeedSmoothedChannel_Actor_float_ctor(uint64_t arg1)
+uint64_t ActorSpeedSmoothedChannel_Actor_float_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x14) = value4;
+    *reinterpret_cast<float*>(self + 0x14) = value4;
     const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x18) = value6;
+    *reinterpret_cast<float*>(self + 0x18) = value6;
     const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ActorSpeedSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0x3f800000;
-    *reinterpret_cast<float*>(arg1 + 0x1c) = value8;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorSpeedSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = 0x3f800000;
+    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    return self;
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_ctor
 
@@ -988,13 +988,13 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_Reset {
 float TESObjectREFR_GetScale(uint64_t);
 
-float ActorSpeedSmoothedChannel_Actor_float_Reset(uint64_t arg1, uint64_t arg2)
+float ActorSpeedSmoothedChannel_Actor_float_Reset(uint64_t self, uint64_t arActorC)
 {
-    const float callResult121 = TESObjectREFR_GetScale(arg2);
+    const float callResult121 = TESObjectREFR_GetScale(arActorC);
     const float value171 = 1.1920929e-07f;
-    *reinterpret_cast<float*>(arg1 + 0x20) = callResult121;
+    *reinterpret_cast<float*>(self + 0x20) = callResult121;
     if (!(callResult121 >= value171)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0x3f800000;
+        *reinterpret_cast<uint32_t*>(self + 0x20) = 0x3f800000;
     }
     return callResult121;
 }
@@ -1081,13 +1081,13 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_Reset {
 float TESObjectREFR_GetScale(uint64_t);
 
-float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(uint64_t arg1, uint64_t arg2)
+float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(uint64_t self, uint64_t arActorC)
 {
-    const float callResult121 = TESObjectREFR_GetScale(arg2);
+    const float callResult121 = TESObjectREFR_GetScale(arActorC);
     const float value171 = 1.1920929e-07f;
-    *reinterpret_cast<float*>(arg1 + 0x20) = callResult121;
+    *reinterpret_cast<float*>(self + 0x20) = callResult121;
     if (!(callResult121 >= value171)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0x3f800000;
+        *reinterpret_cast<uint32_t*>(self + 0x20) = 0x3f800000;
     }
     return callResult121;
 }
@@ -1118,19 +1118,19 @@ extern float fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
 extern float fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
 extern float fRotationSpeedBlendOutTimeSC_uValue_str;
 
-uint64_t ActorTurnDeltaSmoothedChannel_Actor_float_ctor(uint64_t arg1)
+uint64_t ActorTurnDeltaSmoothedChannel_Actor_float_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x14) = value4;
+    *reinterpret_cast<float*>(self + 0x14) = value4;
     const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x18) = value6;
+    *reinterpret_cast<float*>(self + 0x18) = value6;
     const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ActorTurnDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(arg1 + 0x1c) = value8;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorTurnDeltaSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    return self;
 }
 }   // namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_ctor
 
@@ -1197,19 +1197,19 @@ extern float fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
 extern float fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
 extern float fRotationSpeedBlendOutTimeSC_uValue_str;
 
-uint64_t PlayerPitchDeltaSmoothedChannel_Actor_float_ctor(uint64_t arg1)
+uint64_t PlayerPitchDeltaSmoothedChannel_Actor_float_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x14) = value4;
+    *reinterpret_cast<float*>(self + 0x14) = value4;
     const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x18) = value6;
+    *reinterpret_cast<float*>(self + 0x18) = value6;
     const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PlayerPitchDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(arg1 + 0x1c) = value8;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerPitchDeltaSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    return self;
 }
 }   // namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_ctor
 
@@ -1269,8 +1269,8 @@ unsigned __int64 Actor_GetDirection(unsigned __int64);
 
 void PlayerDirectionSmoothedChannel_Actor_float_Reset(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = Actor_GetDirection(auiArg1);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 direction = Actor_GetDirection(auiArg1);
+	unsigned __int64 v0 = direction;
 	float v1 = apThis->f0 / 6.2831855f;
 	apThis->f0 = v1;
 }
@@ -1328,19 +1328,19 @@ extern float fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
 extern float fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
 extern float fRotationSpeedBlendOutTimeSC_uValue_str;
 
-uint64_t PlayerControllerYSmoothedChannel_Actor_float_ctor(uint64_t arg1)
+uint64_t PlayerControllerYSmoothedChannel_Actor_float_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x14) = value4;
+    *reinterpret_cast<float*>(self + 0x14) = value4;
     const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x18) = value6;
+    *reinterpret_cast<float*>(self + 0x18) = value6;
     const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PlayerControllerYSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(arg1 + 0x1c) = value8;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerControllerYSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    return self;
 }
 }   // namespace ns_PlayerControllerYSmoothedChannel_Actor_float_ctor
 
@@ -1479,19 +1479,19 @@ extern float fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
 extern float fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
 extern float fRotationSpeedBlendOutTimeSC_uValue_str;
 
-uint64_t PlayerControllerXSmoothedChannel_Actor_float_ctor(uint64_t arg1)
+uint64_t PlayerControllerXSmoothedChannel_Actor_float_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x14) = value4;
+    *reinterpret_cast<float*>(self + 0x14) = value4;
     const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x18) = value6;
+    *reinterpret_cast<float*>(self + 0x18) = value6;
     const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PlayerControllerXSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(arg1 + 0x1c) = value8;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerControllerXSmoothedChannel_Actor_float_vftable);
+    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    return self;
 }
 }   // namespace ns_PlayerControllerXSmoothedChannel_Actor_float_ctor
 

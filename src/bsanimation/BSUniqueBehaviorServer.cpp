@@ -345,13 +345,13 @@ extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
 extern uint32_t __fastcall BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
 extern void __fastcall BSTArray_ConstructItems_LoadedBehavior_hkRefPtr(void* a1, uint32_t a2, uint32_t a3, RefObj** a4);
 
-uint32_t __fastcall BSTArray_Add_LoadedBehavior(SmallArray* a1, RefObj** a2) {
+uint32_t __fastcall BSTArray_Add_LoadedBehavior(SmallArray* self, RefObj** aP0) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-    functor.m_o8 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&a1->m_o10, &functor, a1->m_o0 & 0x7FFFFFFFu, 8);
+    functor.m_o8 = self;
+    uint32_t idx = BSTArrayBase_AddUninitialized(&self->m_o10, &functor, self->m_o0 & 0x7FFFFFFFu, 8);
     if (idx != 0xFFFFFFFF) {
-        RefObj* p = *a2;
+        RefObj* p = *aP0;
         if (p && *reinterpret_cast<uint16_t*>(reinterpret_cast<char*>(p) + 0xA) != 0) {
             long oldVal;
             long newVal;
@@ -360,10 +360,10 @@ uint32_t __fastcall BSTArray_Add_LoadedBehavior(SmallArray* a1, RefObj** a2) {
                 newVal = oldVal ^ ((oldVal + 1) ^ oldVal) & 0xFFFF;
             } while (_InterlockedCompareExchange(&p->m_o8, newVal, oldVal) != oldVal);
         }
-        RefObj* tmp = *a2;
-        BSTArray_ConstructItems_LoadedBehavior_hkRefPtr(a1, idx, 1, &tmp);
+        RefObj* tmp = *aP0;
+        BSTArray_ConstructItems_LoadedBehavior_hkRefPtr(self, idx, 1, &tmp);
     }
-    RefObj* p = *a2;
+    RefObj* p = *aP0;
     if (p && *reinterpret_cast<uint16_t*>(reinterpret_cast<char*>(p) + 0xA) != 0) {
         long oldVal;
         long newVal;
@@ -375,7 +375,7 @@ uint32_t __fastcall BSTArray_Add_LoadedBehavior(SmallArray* a1, RefObj** a2) {
             reinterpret_cast<void(__fastcall*)(RefObj*)>(p->m_o0[3])(p);
         }
     }
-    *a2 = nullptr;
+    *aP0 = nullptr;
     return idx;
 }
 }   // namespace ns_BSTArray_Add_LoadedBehavior
@@ -1942,10 +1942,10 @@ unsigned __int64 BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(void*);
 
 void UniqueBehaviorServerHelper_dtor(Object* apThis)
 {
-	unsigned __int64 r0 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apThis->k48);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(&apThis->k18);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 k482 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apThis->k48);
+	unsigned __int64 v0 = k482;
+	unsigned __int64 k182 = BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(&apThis->k18);
+	unsigned __int64 v1 = k182;
 	BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper = 0;
 }
 }   // namespace ns_UniqueBehaviorServerHelper_dtor
@@ -3115,10 +3115,10 @@ unsigned __int64 BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(void*);
 
 void BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy(Object* apThis)
 {
-	unsigned __int64 r0 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apThis->k48);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(&apThis->k18);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 k482 = BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(&apThis->k48);
+	unsigned __int64 v0 = k482;
+	unsigned __int64 k182 = BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(&apThis->k18);
+	unsigned __int64 v1 = k182;
 	BSTSingletonSDMBase_pinstanceS_UniqueBehaviorServerHelper = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_UniqueBehaviorServerHelper_Destroy

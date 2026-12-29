@@ -473,10 +473,10 @@ namespace ns_hkReferencedObjectLock_dtor {
 extern uint8_t hkBaseObject_vftable[];
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void *);
 
-void hkReferencedObjectLock_dtor(uint64_t *argument1)
+void hkReferencedObjectLock_dtor(uint64_t *self)
 {
-  DeleteCriticalSection((void *)(argument1 + 5));
-  *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
+  DeleteCriticalSection((void *)(self + 5));
+  *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   return;
 }
 }   // namespace ns_hkReferencedObjectLock_dtor

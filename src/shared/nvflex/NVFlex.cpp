@@ -787,32 +787,32 @@ NVFlex::FlexThread::FlexThread() : workReady(0, 1), workFinished(0, 1)
 namespace ns_NVFlex_SpawnDebrisEvent_ctor {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t NVFlex_SpawnDebrisEvent_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t NVFlex_SpawnDebrisEvent_ctor(uint64_t self, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
+    *reinterpret_cast<uint64_t*>(self) = value1;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x18) - 0x10) = value3;
+    *reinterpret_cast<uint32_t*>((self + 0x18) - 0x10) = value3;
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x18) - 0xc) = value5;
+    *reinterpret_cast<uint32_t*>((self + 0x18) - 0xc) = value5;
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>((arg2 + 0x18) - 0x8);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x18) - 0x8) = value7;
-    BSFixedString_ctor_2((arg1 + 0x18), (arg2 + 0x18));
+    *reinterpret_cast<uint64_t*>((self + 0x18) - 0x8) = value7;
+    BSFixedString_ctor_2((self + 0x18), (arg2 + 0x18));
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value10;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = value10;
     const uint32_t value12 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value12;
+    *reinterpret_cast<uint32_t*>(self + 0x28) = value12;
     const uint32_t value14 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = value14;
+    *reinterpret_cast<uint32_t*>(self + 0x2c) = value14;
     const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = value16;
+    *reinterpret_cast<uint32_t*>(self + 0x30) = value16;
     const uint32_t value18 = *reinterpret_cast<const uint32_t*>(arg2 + 0x34);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x34) = value18;
+    *reinterpret_cast<uint32_t*>(self + 0x34) = value18;
     const uint32_t value20 = *reinterpret_cast<const uint32_t*>(arg2 + 0x38);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = value20;
+    *reinterpret_cast<uint32_t*>(self + 0x38) = value20;
     const uint32_t value22 = *reinterpret_cast<const uint32_t*>(arg2 + 0x3c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = value22;
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = value22;
+    return self;
 }
 }   // namespace ns_NVFlex_SpawnDebrisEvent_ctor
 
@@ -996,13 +996,13 @@ int BSSemaphoreBase_dtor(void** apThis)
 namespace ns_NVFlex_FlexThread_dtor {
 uint64_t BSThread_dtor(uint64_t);
 
-uint64_t NVFlex_FlexThread_dtor(uint64_t arg1)
+uint64_t NVFlex_FlexThread_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     static_cast<uint32_t>(CloseHandle(reinterpret_cast<void*>(value1)));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     static_cast<uint32_t>(CloseHandle(reinterpret_cast<void*>(value3)));
-    return BSThread_dtor(arg1);
+    return BSThread_dtor(self);
 }
 }   // namespace ns_NVFlex_FlexThread_dtor
 
@@ -1152,13 +1152,13 @@ uint32_t BSTArray_NVFlex_Simulation_BSTArrayHeapAllocator_Add(KeywordPointerArra
 namespace ns_BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add {
 uint64_t BSTArray_ConstructItems_SpawnDebrisEvent(uint64_t, uint32_t, uint32_t, uint64_t);
 
-uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t arg1, uint64_t arg2)
+uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(arg1));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((arg1 + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
+    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
     if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_SpawnDebrisEvent(arg1, callResult571, 1, arg2);
+        BSTArray_ConstructItems_SpawnDebrisEvent(self, callResult571, 1, aValue);
     }
     return callResult571;
 }

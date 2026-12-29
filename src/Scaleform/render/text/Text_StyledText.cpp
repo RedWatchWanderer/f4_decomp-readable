@@ -271,9 +271,9 @@ void MsgFormat::FormatD1(const bool& v) {
 namespace ns_Scaleform_Alg_LowerBound_StyledText {
 extern void Scaleform_Alg_LowerBoundSliced_StyledText(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Alg_LowerBound_StyledText(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Alg_LowerBound_StyledText(int64_t arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_StyledText((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_Alg_LowerBoundSliced_StyledText((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_StyledText
@@ -1260,18 +1260,18 @@ Object* Scaleform_Range_ctor_int64(Object* apArg1, void* apArg2, void* apArg3)
 namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_ctor {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
-uint64_t * Scaleform_Render_Text_Paragraph_TextBuffer_ctor(uint64_t *argument1,uint64_t *argument2,int64_t argument3)
+uint64_t * Scaleform_Render_Text_Paragraph_TextBuffer_ctor(uint64_t *self,uint64_t *o,int64_t pallocator)
 {
   uint64_t value1;
   uint64_t value2;
 
-  value2 = ((Callback3R)(*(uint64_t *)(**(int64_t **)(argument3 + 0x30) + 0x50)))((uint64_t)(*(int64_t **)(argument3 + 0x30)), (uint64_t)(argument2[1] * 2), (uint64_t)(0));
-  *argument1 = value2;
-  value1 = argument2[1];
-  argument1[1] = value1;
-  argument1[2] = value1;
-  memcpy((void *)(value2), (const void *)(*argument2), (size_t)(argument2[1] * 2));
-  return argument1;
+  value2 = ((Callback3R)(*(uint64_t *)(**(int64_t **)(pallocator + 0x30) + 0x50)))((uint64_t)(*(int64_t **)(pallocator + 0x30)), (uint64_t)(o[1] * 2), (uint64_t)(0));
+  *self = value2;
+  value1 = o[1];
+  self[1] = value1;
+  self[2] = value1;
+  memcpy((void *)(value2), (const void *)(*o), (size_t)(o[1] * 2));
+  return self;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_ctor
 
@@ -1602,12 +1602,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_RangeData_Scaleform_Ptr_Scaleform_Render_Text_TextFormat_dtor(int64_t argument1)
+void Scaleform_RangeData_Scaleform_Ptr_Scaleform_Render_Text_TextFormat_dtor(int64_t self)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1 + 0x10);
+  value2 = *(int64_t *)(self + 0x10);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -1627,12 +1627,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_Render_Text_Paragraph_CharacterInfo_dtor(int64_t *argument1)
+void Scaleform_Render_Text_Paragraph_CharacterInfo_dtor(int64_t *self)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *argument1;
+  value2 = *self;
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -1652,12 +1652,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_Render_Text_StyledText_CharacterInfo_dtor(int64_t *argument1)
+void Scaleform_Render_Text_StyledText_CharacterInfo_dtor(int64_t *self)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *argument1;
+  value2 = *self;
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -1677,12 +1677,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_Render_Text_Paragraph_CharactersIterator_dtor(int64_t *argument1)
+void Scaleform_Render_Text_Paragraph_CharactersIterator_dtor(int64_t *self)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *argument1;
+  value2 = *self;
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -1702,12 +1702,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_Render_Text_Paragraph_FormatRunIterator_dtor(int64_t argument1)
+void Scaleform_Render_Text_Paragraph_FormatRunIterator_dtor(int64_t self)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1 + 0x18);
+  value2 = *(int64_t *)(self + 0x18);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -1728,13 +1728,13 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_ParagraphFormat_dtor(uint64_t);
 extern void Scaleform_ArrayDataBase_dtor_TextFormat(uint64_t);
 
-void Scaleform_Render_Text_Paragraph_dtor(int64_t argument1)
+void Scaleform_Render_Text_Paragraph_dtor(int64_t self)
 {
   int *value1;
   int64_t value2;
 
-  Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(argument1 + 0x20));
-  value2 = *(int64_t *)(argument1 + 0x18);
+  Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(self + 0x20));
+  value2 = *(int64_t *)(self + 0x18);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -1755,13 +1755,13 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_ParagraphFormat_dtor(uint64_t);
 extern void Scaleform_ArrayDataBase_dtor_TextFormat(uint64_t);
 
-void Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_dtor(int64_t *argument1)
+void Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_dtor(int64_t *self)
 {
   int *value1;
   int64_t value2;
   int64_t value3;
 
-  value2 = *argument1;
+  value2 = *self;
   if (value2 != 0) {
     Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(value2 + 0x20));
     value3 = *(int64_t *)(value2 + 0x18);
@@ -1878,12 +1878,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_Render_Text_Paragraph_StyledTextRun_dtor(int64_t argument1)
+void Scaleform_Render_Text_Paragraph_StyledTextRun_dtor(int64_t self)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1 + 0x18);
+  value2 = *(int64_t *)(self + 0x18);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -1997,24 +1997,24 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_ParagraphFormat_dtor(uint64_t);
 
-int64_t * Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Text_StyledText(int64_t *argument1,int64_t argument2)
+int64_t * Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Text_StyledText(int64_t *self,int64_t src)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *argument1;
+  value2 = *self;
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
     if (*value1 == 0) {
       Scaleform_Render_Text_ParagraphFormat_dtor((uint64_t)(value2));
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
-      *argument1 = argument2;
-      return argument1;
+      *self = src;
+      return self;
     }
   }
-  *argument1 = argument2;
-  return argument1;
+  *self = src;
+  return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Text_StyledText
 
@@ -2024,16 +2024,16 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_ParagraphFormat_dtor(uint64_t);
 
-int64_t * Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Text_StyledText_2(int64_t *argument1,int64_t *argument2)
+int64_t * Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Text_StyledText_2(int64_t *self,int64_t *src)
 {
   int *value1;
   int64_t value2;
 
-  if (*argument2 != 0) {
-    value1 = (int *)(*argument2 + 8);
+  if (*src != 0) {
+    value1 = (int *)(*src + 8);
     *value1 = *value1 + 1;
   }
-  value2 = *argument1;
+  value2 = *self;
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -2042,8 +2042,8 @@ int64_t * Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Te
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
     }
   }
-  *argument1 = *argument2;
-  return argument1;
+  *self = *src;
+  return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ParagraphFormat_operator_assign_Text_StyledText_2
 
@@ -2112,24 +2112,24 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-int64_t * Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_StyledText(int64_t *argument1,int64_t argument2)
+int64_t * Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_StyledText(int64_t *self,int64_t src)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *argument1;
+  value2 = *self;
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
     if (*value1 == 0) {
       Scaleform_Render_Text_TextFormat_dtor((uint64_t)(value2));
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
-      *argument1 = argument2;
-      return argument1;
+      *self = src;
+      return self;
     }
   }
-  *argument1 = argument2;
-  return argument1;
+  *self = src;
+  return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_StyledText
 
@@ -2139,16 +2139,16 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-int64_t * Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_StyledText_2(int64_t *argument1,int64_t *argument2)
+int64_t * Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_StyledText_2(int64_t *self,int64_t *src)
 {
   int *value1;
   int64_t value2;
 
-  if (*argument2 != 0) {
-    value1 = (int *)(*argument2 + 8);
+  if (*src != 0) {
+    value1 = (int *)(*src + 8);
     *value1 = *value1 + 1;
   }
-  value2 = *argument1;
+  value2 = *self;
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -2157,8 +2157,8 @@ int64_t * Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_St
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
     }
   }
-  *argument1 = *argument2;
-  return argument1;
+  *self = *src;
+  return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_TextFormat_operator_assign_Text_StyledText_2
 
@@ -3475,17 +3475,17 @@ Object* Scaleform_ArrayBase_Iterator_operator_inc(Object* apArg1)
 
 // @f4 0x142277d40
 namespace ns_Scaleform_RangeDataArray_Iterator_operator_inc_int {
-int64_t * Scaleform_RangeDataArray_Iterator_operator_inc_int(int64_t *argument1,int64_t *argument2)
+int64_t * Scaleform_RangeDataArray_Iterator_operator_inc_int(int64_t *self,int64_t *argument2)
 {
   int64_t value1;
   int64_t value2;
 
-  value1 = *argument1;
-  value2 = argument1[1];
+  value1 = *self;
+  value2 = self[1];
   *argument2 = value1;
   argument2[1] = value2;
   if (value2 < *(int64_t *)(value1 + 8)) {
-    argument1[1] = value2 + 1;
+    self[1] = value2 + 1;
   }
   return argument2;
 }
@@ -6280,11 +6280,11 @@ void Paragraph::TextBuffer::AppendTrailingNull(Allocator* pallocator)
 namespace ns_Scaleform_Render_Text_Paragraph_Clear {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_TextFormat(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Render_Text_Paragraph_Clear(int64_t argument1)
+void Scaleform_Render_Text_Paragraph_Clear(int64_t self)
 {
-  *(uint64_t *)(argument1 + 8) = 0;
-  Scaleform_ArrayDataBase_ResizeNoConstruct_TextFormat((uint64_t)(argument1 + 0x20), (uint64_t)(argument1 + 0x20), (uint64_t)(0));
-  *(short *)(argument1 + 0x44) = *(short *)(argument1 + 0x44) + 1;
+  *(uint64_t *)(self + 8) = 0;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_TextFormat((uint64_t)(self + 0x20), (uint64_t)(self + 0x20), (uint64_t)(0));
+  *(short *)(self + 0x44) = *(short *)(self + 0x44) + 1;
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_Clear
@@ -6350,7 +6350,7 @@ void Scaleform_RefCountNTSImpl_Release(__int64);
 void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(__int64, __int64);
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper(__int64, __int64, int);
 
-void Scaleform_Render_Text_StyledText_Clear(__int64 a0)
+void Scaleform_Render_Text_StyledText_Clear(__int64 self)
 {
     __int64 v1009;
     __int64 v1010;
@@ -6372,9 +6372,9 @@ void Scaleform_Render_Text_StyledText_Clear(__int64 a0)
     __int64 v1099;
     unsigned int v1100;
     __int64 v1101;
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 32));
+    v1009 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
     v1010 = (unsigned int)((unsigned int)0);
-    v1011 = (__int64)((__int64)(a0));
+    v1011 = (__int64)((__int64)(self));
     v1012 = (unsigned int)((unsigned int)(v1010));
     if (v1009 != (__int64)0) {
         v1013 = (__int64)((__int64)Scaleform_Render_Text_Allocator_vftable);
@@ -7130,12 +7130,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_ConstructorMov_Destruct_RangeData(int64_t argument1)
+void Scaleform_ConstructorMov_Destruct_RangeData(int64_t p)
 {
   int *value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1 + 0x10);
+  value2 = *(int64_t *)(p + 0x10);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -7156,13 +7156,13 @@ extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_ParagraphFormat_dtor(uint64_t);
 extern void Scaleform_ArrayDataBase_dtor_TextFormat(uint64_t);
 
-void Scaleform_ConstructorMov_Destruct_ParagraphPtrWrapper(int64_t *argument1)
+void Scaleform_ConstructorMov_Destruct_ParagraphPtrWrapper(int64_t *p)
 {
   int *value1;
   int64_t value2;
   int64_t value3;
 
-  value2 = *argument1;
+  value2 = *p;
   if (value2 != 0) {
     Scaleform_ArrayDataBase_dtor_TextFormat((uint64_t)(value2 + 0x20));
     value3 = *(int64_t *)(value2 + 0x18);
@@ -7653,12 +7653,12 @@ extern uint64_t Scaleform_Render_Text_StyledText_GetHtml_StringBuffer(uint64_t, 
 
 uint64_t Scaleform_Render_Text_StyledText_GetHtml(uint64_t argument1,uint64_t argument2)
 {
-  uint64_t value1;
+  uint64_t stringBuffer;
   uint8_t buffer38 [48];
 
   Scaleform_StringBuffer_ctor_SF_String_2((uint64_t)(buffer38), (uint64_t)(Scaleform_Memory_pGlobalHeap));
-  value1 = Scaleform_Render_Text_StyledText_GetHtml_StringBuffer((uint64_t)(argument1), (uint64_t)(buffer38));
-  Scaleform_String_ctor_StringBuffer((uint64_t)(argument2), (uint64_t)(value1));
+  stringBuffer = Scaleform_Render_Text_StyledText_GetHtml_StringBuffer((uint64_t)(argument1), (uint64_t)(buffer38));
+  Scaleform_String_ctor_StringBuffer((uint64_t)(argument2), (uint64_t)(stringBuffer));
   Scaleform_StringBuffer_dtor((uint64_t)(buffer38));
   return argument2;
 }
@@ -7672,16 +7672,16 @@ extern void Scaleform_StringBuffer_dtor(uint64_t);
 extern void Scaleform_String_operator_assign_StringBuffer(uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_Text_StyledText_GetHtml_StringBuffer(uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_Text_StyledText_GetHtml_String(uint64_t argument1,uint64_t argument2)
+uint64_t Scaleform_Render_Text_StyledText_GetHtml_String(uint64_t self,uint64_t retStr)
 {
-  uint64_t value1;
+  uint64_t stringBuffer;
   uint8_t buffer38 [48];
 
   Scaleform_StringBuffer_ctor_SF_String_2((uint64_t)(buffer38), (uint64_t)(Scaleform_Memory_pGlobalHeap));
-  value1 = Scaleform_Render_Text_StyledText_GetHtml_StringBuffer((uint64_t)(argument1), (uint64_t)(buffer38));
-  Scaleform_String_operator_assign_StringBuffer((uint64_t)(argument2), (uint64_t)(value1));
+  stringBuffer = Scaleform_Render_Text_StyledText_GetHtml_StringBuffer((uint64_t)(self), (uint64_t)(buffer38));
+  Scaleform_String_operator_assign_StringBuffer((uint64_t)(retStr), (uint64_t)(stringBuffer));
   Scaleform_StringBuffer_dtor((uint64_t)(buffer38));
-  return argument2;
+  return retStr;
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_GetHtml_String
 
@@ -7782,16 +7782,16 @@ uint64_t Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(uint8_t*, int64_t);
 
 uint8_t* Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText(uint8_t* self, uint8_t* a1, int64_t a2)
 {
-    uint64_t r0;
-    r0 = Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(self, a2);
+    uint64_t ptr;
+    ptr = Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(self, a2);
     *(uint64_t*)(a1) = (uint64_t)self;
     *(uint64_t*)(a1 + 0x8) = (uint64_t)0;
-    if (((int64_t)r0 >= (int64_t)0)) {
-        if ((r0 >= *(uint64_t*)(self + 0x8))) {
+    if (((int64_t)ptr >= (int64_t)0)) {
+        if ((ptr >= *(uint64_t*)(self + 0x8))) {
             *(uint64_t*)(a1 + 0x8) = (*(uint64_t*)(self + 0x8) - (uint64_t)1);
             return a1;
         } else {
-            *(uint64_t*)(a1 + 0x8) = r0;
+            *(uint64_t*)(a1 + 0x8) = ptr;
             return a1;
         }
     } else {
@@ -7809,16 +7809,16 @@ uint64_t Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(uint8_t*, int64_t);
 
 uint8_t* Scaleform_RangeDataArray_GetIteratorByNearestIndex_Ptr_Render_Text_Text_StyledText_2(uint8_t* self, uint8_t* a1, int64_t a2)
 {
-    uint64_t r0;
-    r0 = Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(self, a2);
+    uint64_t ptr;
+    ptr = Scaleform_RangeDataArray_FindNearestRangeIndex_Ptr(self, a2);
     *(uint64_t*)(a1) = (uint64_t)self;
     *(uint64_t*)(a1 + 0x8) = (uint64_t)0;
-    if (((int64_t)r0 >= (int64_t)0)) {
-        if ((r0 >= *(uint64_t*)(self + 0x8))) {
+    if (((int64_t)ptr >= (int64_t)0)) {
+        if ((ptr >= *(uint64_t*)(self + 0x8))) {
             *(uint64_t*)(a1 + 0x8) = (*(uint64_t*)(self + 0x8) - (uint64_t)1);
             return a1;
         } else {
-            *(uint64_t*)(a1 + 0x8) = r0;
+            *(uint64_t*)(a1 + 0x8) = ptr;
             return a1;
         }
     } else {
@@ -10753,15 +10753,15 @@ void Scaleform_Render_Text_StyledText_OnTextRemoving() {
 namespace ns_Scaleform_ArrayBase_PushBack_ParagraphPtrWrapper {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_ParagraphPtrWrapper(int64_t *argument1,uint64_t *argument2)
+void Scaleform_ArrayBase_PushBack_ParagraphPtrWrapper(int64_t *self,uint64_t *val)
 {
   uint64_t *value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = (uint64_t *)(*argument1 + (argument1[1] + -1) * 8);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = (uint64_t *)(*self + (self[1] + -1) * 8);
   if (value1 != (uint64_t *)0x0) {
-    *value1 = *argument2;
-    *argument2 = 0;
+    *value1 = *val;
+    *val = 0;
   }
   return;
 }
@@ -10771,15 +10771,15 @@ void Scaleform_ArrayBase_PushBack_ParagraphPtrWrapper(int64_t *argument1,uint64_
 namespace ns_Scaleform_ArrayData_PushBack_StyledText {
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_StyledText(int64_t *argument1,uint64_t *argument2)
+void Scaleform_ArrayData_PushBack_StyledText(int64_t *self,uint64_t *val)
 {
   uint64_t *value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = (uint64_t *)(*argument1 + (argument1[1] + -1) * 8);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = (uint64_t *)(*self + (self[1] + -1) * 8);
   if (value1 != (uint64_t *)0x0) {
-    *value1 = *argument2;
-    *argument2 = 0;
+    *value1 = *val;
+    *val = 0;
   }
   return;
 }
@@ -10791,15 +10791,15 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_ParagraphFormat_dtor(void);
 
-void Scaleform_Render_Text_ParagraphFormat_Release(int64_t argument1)
+void Scaleform_Render_Text_ParagraphFormat_Release(int64_t self)
 {
   int *value1;
 
-  value1 = (int *)(argument1 + 8);
+  value1 = (int *)(self + 8);
   *value1 = *value1 + -1;
   if (*value1 == 0) {
     Scaleform_Render_Text_ParagraphFormat_dtor();
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
+                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self));
     return;
   }
   return;
@@ -10812,15 +10812,15 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(void);
 
-void Scaleform_Render_Text_TextFormat_Release(int64_t argument1)
+void Scaleform_Render_Text_TextFormat_Release(int64_t self)
 {
   int *value1;
 
-  value1 = (int *)(argument1 + 8);
+  value1 = (int *)(self + 8);
   *value1 = *value1 + -1;
   if (*value1 == 0) {
     Scaleform_Render_Text_TextFormat_dtor();
-                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(argument1));
+                     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(self));
     return;
   }
   return;
@@ -12196,27 +12196,27 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 
-void Scaleform_RangeData_SetData(int64_t argument1,int64_t *argument2)
+void Scaleform_RangeData_SetData(int64_t self,int64_t *data)
 {
   int *value1;
   int64_t value2;
 
-  if (*argument2 != 0) {
-    value1 = (int *)(*argument2 + 8);
+  if (*data != 0) {
+    value1 = (int *)(*data + 8);
     *value1 = *value1 + 1;
   }
-  value2 = *(int64_t *)(argument1 + 0x10);
+  value2 = *(int64_t *)(self + 0x10);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
     if (*value1 == 0) {
       Scaleform_Render_Text_TextFormat_dtor((uint64_t)(value2));
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
-      *(int64_t *)(argument1 + 0x10) = *argument2;
+      *(int64_t *)(self + 0x10) = *data;
       return;
     }
   }
-  *(int64_t *)(argument1 + 0x10) = *argument2;
+  *(int64_t *)(self + 0x10) = *data;
   return;
 }
 }   // namespace ns_Scaleform_RangeData_SetData
@@ -12229,26 +12229,26 @@ extern void Scaleform_Render_Text_ParagraphFormat_dtor(uint64_t);
 extern uint64_t Scaleform_Render_Text_Allocator_AllocateParagraphFormat(uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_Text_StyledText_GetAllocator(void);
 
-void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(int64_t argument1,uint64_t argument2)
+void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat(int64_t self,uint64_t defaultParagraphFmt)
 {
   int *value1;
   int64_t value2;
   uint64_t value3;
 
   value3 = Scaleform_Render_Text_StyledText_GetAllocator();
-  value3 = Scaleform_Render_Text_Allocator_AllocateParagraphFormat((uint64_t)(value3), (uint64_t)(argument2));
-  value2 = *(int64_t *)(argument1 + 0x30);
+  value3 = Scaleform_Render_Text_Allocator_AllocateParagraphFormat((uint64_t)(value3), (uint64_t)(defaultParagraphFmt));
+  value2 = *(int64_t *)(self + 0x30);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
     if (*value1 == 0) {
       Scaleform_Render_Text_ParagraphFormat_dtor((uint64_t)(value2));
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
-      *(uint64_t *)(argument1 + 0x30) = value3;
+      *(uint64_t *)(self + 0x30) = value3;
       return;
     }
   }
-  *(uint64_t *)(argument1 + 0x30) = value3;
+  *(uint64_t *)(self + 0x30) = value3;
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat
@@ -12259,26 +12259,26 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_Render_Text_ParagraphFormat_dtor(uint64_t);
 
-void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat_2(int64_t argument1,int64_t argument2)
+void Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat_2(int64_t self,int64_t pdefaultParagraphFmt)
 {
   int *value1;
   int64_t value2;
 
-  if (argument2 != 0) {
-    *(int *)(argument2 + 8) = *(int *)(argument2 + 8) + 1;
+  if (pdefaultParagraphFmt != 0) {
+    *(int *)(pdefaultParagraphFmt + 8) = *(int *)(pdefaultParagraphFmt + 8) + 1;
   }
-  value2 = *(int64_t *)(argument1 + 0x30);
+  value2 = *(int64_t *)(self + 0x30);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
     if (*value1 == 0) {
       Scaleform_Render_Text_ParagraphFormat_dtor((uint64_t)(value2));
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
-      *(int64_t *)(argument1 + 0x30) = argument2;
+      *(int64_t *)(self + 0x30) = pdefaultParagraphFmt;
       return;
     }
   }
-  *(int64_t *)(argument1 + 0x30) = argument2;
+  *(int64_t *)(self + 0x30) = pdefaultParagraphFmt;
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_SetDefaultParagraphFormat_2
@@ -12291,20 +12291,20 @@ extern void Scaleform_Render_Text_TextFormat_dtor(uint64_t);
 extern uint64_t Scaleform_Render_Text_TextFormat_GetImageDesc(uint64_t);
 extern void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(uint64_t, uint64_t);
 
-void Scaleform_Render_Text_StyledText_SetDefaultTextFormat_2(int64_t argument1,int64_t argument2)
+void Scaleform_Render_Text_StyledText_SetDefaultTextFormat_2(int64_t self,int64_t pdefaultTextFmt)
 {
   int *value1;
   int64_t value2;
 
-  value2 = Scaleform_Render_Text_TextFormat_GetImageDesc((uint64_t)(argument2));
+  value2 = Scaleform_Render_Text_TextFormat_GetImageDesc((uint64_t)(pdefaultTextFmt));
   if (value2 != 0) {
-    Scaleform_Render_Text_StyledText_SetDefaultTextFormat((uint64_t)(argument1), (uint64_t)(argument2));
+    Scaleform_Render_Text_StyledText_SetDefaultTextFormat((uint64_t)(self), (uint64_t)(pdefaultTextFmt));
     return;
   }
-  if (argument2 != 0) {
-    *(int *)(argument2 + 8) = *(int *)(argument2 + 8) + 1;
+  if (pdefaultTextFmt != 0) {
+    *(int *)(pdefaultTextFmt + 8) = *(int *)(pdefaultTextFmt + 8) + 1;
   }
-  value2 = *(int64_t *)(argument1 + 0x38);
+  value2 = *(int64_t *)(self + 0x38);
   if (value2 != 0) {
     value1 = (int *)(value2 + 8);
     *value1 = *value1 + -1;
@@ -12313,7 +12313,7 @@ void Scaleform_Render_Text_StyledText_SetDefaultTextFormat_2(int64_t argument1,i
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value2));
     }
   }
-  *(int64_t *)(argument1 + 0x38) = argument2;
+  *(int64_t *)(self + 0x38) = pdefaultTextFmt;
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_SetDefaultTextFormat_2
@@ -12958,33 +12958,33 @@ namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_SetString_wchar_t {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_Text_Paragraph_TextBuffer_SetString_wchar_t(int64_t *argument1,int64_t argument2,short *argument3,uint64_t argument4)
+void Scaleform_Render_Text_Paragraph_TextBuffer_SetString_wchar_t(int64_t *self,int64_t pallocator,short *pstr,uint64_t length)
 {
   short value1;
   int64_t value2;
 
-  if (argument4 == 0xffffffffffffffff) {
-    argument4 = 0;
-    value1 = *argument3;
+  if (length == 0xffffffffffffffff) {
+    length = 0;
+    value1 = *pstr;
     while (value1 != 0) {
-      argument4 = argument4 + 1;
-      value1 = argument3[argument4];
+      length = length + 1;
+      value1 = pstr[length];
     }
   }
-  if ((uint64_t)argument1[2] < argument4) {
-    if (*argument1 == 0) {
-      value2 = ((Callback3R)(*(uint64_t *)(**(int64_t **)(argument2 + 0x30) + 0x50)))((uint64_t)(*(int64_t **)(argument2 + 0x30)), (uint64_t)(argument4 * 2), (uint64_t)(0));
+  if ((uint64_t)self[2] < length) {
+    if (*self == 0) {
+      value2 = ((Callback3R)(*(uint64_t *)(**(int64_t **)(pallocator + 0x30) + 0x50)))((uint64_t)(*(int64_t **)(pallocator + 0x30)), (uint64_t)(length * 2), (uint64_t)(0));
     }
     else {
-      value2 = ((Callback3R)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x58)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*argument1), (uint64_t)(argument4 * 2));
+      value2 = ((Callback3R)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x58)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*self), (uint64_t)(length * 2));
     }
-    *argument1 = value2;
-    argument1[2] = argument4;
+    *self = value2;
+    self[2] = length;
   }
-  if (argument4 != 0) {
-    memcpy((void *)(*argument1), (const void *)(argument3), (size_t)(argument4 * 2));
+  if (length != 0) {
+    memcpy((void *)(*self), (const void *)(pstr), (size_t)(length * 2));
   }
-  argument1[1] = argument4;
+  self[1] = length;
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_SetString_wchar_t
@@ -13178,10 +13178,10 @@ namespace ns_Scaleform_Render_Text_StyledText_SetText_char {
 extern void Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_Render_Text_StyledText_Clear(void);
 
-void Scaleform_Render_Text_StyledText_SetText_char(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Render_Text_StyledText_SetText_char(int64_t self,uint64_t putf8String,uint64_t stringSize)
 {
   Scaleform_Render_Text_StyledText_Clear();
-  Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(1), (uint64_t)(*(uint64_t *)(argument1 + 0x38)), (uint64_t)(*(uint64_t *)(argument1 + 0x30)));
+  Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat((uint64_t)(self), (uint64_t)(putf8String), (uint64_t)(stringSize), (uint64_t)(1), (uint64_t)(*(uint64_t *)(self + 0x38)), (uint64_t)(*(uint64_t *)(self + 0x30)));
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_SetText_char
@@ -13191,10 +13191,10 @@ namespace ns_Scaleform_Render_Text_StyledText_SetText_wchar_t {
 extern void Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_Render_Text_StyledText_Clear(void);
 
-void Scaleform_Render_Text_StyledText_SetText_wchar_t(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Render_Text_StyledText_SetText_wchar_t(int64_t self,uint64_t pstr,uint64_t length)
 {
   Scaleform_Render_Text_StyledText_Clear();
-  Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(1), (uint64_t)(*(uint64_t *)(argument1 + 0x38)), (uint64_t)(*(uint64_t *)(argument1 + 0x30)));
+  Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy((uint64_t)(self), (uint64_t)(pstr), (uint64_t)(length), (uint64_t)(1), (uint64_t)(*(uint64_t *)(self + 0x38)), (uint64_t)(*(uint64_t *)(self + 0x30)));
   return;
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_SetText_wchar_t

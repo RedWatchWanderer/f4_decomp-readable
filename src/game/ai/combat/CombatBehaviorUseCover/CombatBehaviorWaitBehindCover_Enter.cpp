@@ -137,7 +137,7 @@ public:
 	float CalcCoverWaitTime() const;
 
 	CombatCoverLocation* pCoverLocation;
-	uint64_t spSuppressiveFireBehavior_m_pObject;
+	uint64_t unk08;
 	AITimer UpdateTimer;
 };
 

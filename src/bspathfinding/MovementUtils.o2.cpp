@@ -105,44 +105,44 @@ bool MovementUtils_CanStrafe(const float* object)
 
 // @f4 0x1424eb130
 namespace ns_MovementUtils_DenormalizeSpeed {
-float MovementUtils_DenormalizeSpeed(float arg1, uint64_t arg2, uint64_t arg3)
+float MovementUtils_DenormalizeSpeed(float afSpeedC, uint64_t arCurrentMaxSpeedsC, uint64_t abSprintingC)
 {
-    if (!(static_cast<uint8_t>(arg3) == 0)) {
+    if (!(static_cast<uint8_t>(abSprintingC) == 0)) {
         const float value51 = 1.99000001f;
-        if (!(!(arg1 >= value51))) {
-            const float value141 = *reinterpret_cast<const float*>(arg2 + 0x2c);
+        if (!(!(afSpeedC >= value51))) {
+            const float value141 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x2c);
             return value141;
         } else {
             const float value201 = 1.0f;
-            if (!(arg1 > value201)) {
-                const float value331 = *reinterpret_cast<const float*>(arg2 + 0x24);
-                return (arg1 * value331);
+            if (!(afSpeedC > value201)) {
+                const float value331 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x24);
+                return (afSpeedC * value331);
             } else {
                 const float value391 = 2.0f;
-                if (!(arg1 > value391)) {
-                    const float value601 = *reinterpret_cast<const float*>(arg2 + 0x28);
-                    const float value651 = *reinterpret_cast<const float*>(arg2 + 0x24);
-                    return (((value391 - arg1) * value651) + ((arg1 - value201) * value601));
+                if (!(afSpeedC > value391)) {
+                    const float value601 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x28);
+                    const float value651 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x24);
+                    return (((value391 - afSpeedC) * value651) + ((afSpeedC - value201) * value601));
                 } else {
-                    const float value821 = *reinterpret_cast<const float*>(arg2 + 0x28);
-                    return ((arg1 - value201) * value821);
+                    const float value821 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x28);
+                    return ((afSpeedC - value201) * value821);
                 }
             }
         }
     } else {
         const float value201 = 1.0f;
-        if (!(arg1 > value201)) {
-            const float value331 = *reinterpret_cast<const float*>(arg2 + 0x24);
-            return (arg1 * value331);
+        if (!(afSpeedC > value201)) {
+            const float value331 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x24);
+            return (afSpeedC * value331);
         } else {
             const float value391 = 2.0f;
-            if (!(arg1 > value391)) {
-                const float value601 = *reinterpret_cast<const float*>(arg2 + 0x28);
-                const float value651 = *reinterpret_cast<const float*>(arg2 + 0x24);
-                return (((value391 - arg1) * value651) + ((arg1 - value201) * value601));
+            if (!(afSpeedC > value391)) {
+                const float value601 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x28);
+                const float value651 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x24);
+                return (((value391 - afSpeedC) * value651) + ((afSpeedC - value201) * value601));
             } else {
-                const float value821 = *reinterpret_cast<const float*>(arg2 + 0x28);
-                return ((arg1 - value201) * value821);
+                const float value821 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x28);
+                return ((afSpeedC - value201) * value821);
             }
         }
     }
@@ -154,37 +154,37 @@ namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed {
 extern float real_3f800000;
 extern float real_40000000;
 
-void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float arg1, uint64_t arg2, uint64_t arg3)
+void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpeedC, uint64_t arCurrentMaxSpeedsC, uint64_t arOutMaxRotationSpeed)
 {
     const float value1 = real_3f800000;
-    if (!(arg1 > value1)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x44);
-        *reinterpret_cast<uint32_t*>(arg3) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x54);
-        *reinterpret_cast<uint32_t*>(arg3 + 0x4) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2 + 0x64);
-        *reinterpret_cast<uint32_t*>(arg3 + 0x8) = value6;
+    if (!(afNormalizedSpeedC > value1)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x44);
+        *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed) = value2;
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x54);
+        *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed + 0x4) = value4;
+        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x64);
+        *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed + 0x8) = value6;
         return;
     }
     const float value2 = real_40000000;
-    if (!(arg1 > value2)) {
-        const float value3 = *reinterpret_cast<const float*>(arg2 + 0x44);
-        const float value4 = *reinterpret_cast<const float*>(arg2 + 0x48);
-        *reinterpret_cast<float*>(arg3) = (((arg1 - value1) * value4) + ((value2 - arg1) * value3));
-        const float value6 = *reinterpret_cast<const float*>(arg2 + 0x58);
-        const float value7 = *reinterpret_cast<const float*>(arg2 + 0x54);
-        *reinterpret_cast<float*>(arg3 + 0x4) = (((arg1 - value1) * value6) + ((value2 - arg1) * value7));
-        const float value9 = *reinterpret_cast<const float*>(arg2 + 0x68);
-        const float value10 = *reinterpret_cast<const float*>(arg2 + 0x64);
-        *reinterpret_cast<float*>(arg3 + 0x8) = (((arg1 - value1) * value9) + ((value2 - arg1) * value10));
+    if (!(afNormalizedSpeedC > value2)) {
+        const float value3 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x44);
+        const float value4 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x48);
+        *reinterpret_cast<float*>(arOutMaxRotationSpeed) = (((afNormalizedSpeedC - value1) * value4) + ((value2 - afNormalizedSpeedC) * value3));
+        const float value6 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x58);
+        const float value7 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x54);
+        *reinterpret_cast<float*>(arOutMaxRotationSpeed + 0x4) = (((afNormalizedSpeedC - value1) * value6) + ((value2 - afNormalizedSpeedC) * value7));
+        const float value9 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x68);
+        const float value10 = *reinterpret_cast<const float*>(arCurrentMaxSpeedsC + 0x64);
+        *reinterpret_cast<float*>(arOutMaxRotationSpeed + 0x8) = (((afNormalizedSpeedC - value1) * value9) + ((value2 - afNormalizedSpeedC) * value10));
         return;
     }
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x48);
-    *reinterpret_cast<uint32_t*>(arg3) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x58);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x4) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0x68);
-    *reinterpret_cast<uint32_t*>(arg3 + 0x8) = value7;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x48);
+    *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed) = value3;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x58);
+    *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed + 0x4) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arCurrentMaxSpeedsC + 0x68);
+    *reinterpret_cast<uint32_t*>(arOutMaxRotationSpeed + 0x8) = value7;
     return;
 }
 }   // namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed

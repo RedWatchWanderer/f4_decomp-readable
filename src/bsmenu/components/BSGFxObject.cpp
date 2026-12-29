@@ -185,10 +185,8 @@ namespace Scaleform {
 namespace GFx {
 class Value {
 public:
-#ifdef __clang__
     // Made in place by a function that returns a Value. A copy would be released with the temporary.
     Value(Value (*make)(const Value&, const char*), const Value& from, const char* path) { new (static_cast<void*>(this)) Value(make(from, path)); }
-#endif
     ~Value();
 
 private:
@@ -334,14 +332,14 @@ namespace ns_BSGFxObject_Invoke {
 void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char*, char*, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSGFxObject_Invoke(char* arg0, char* arg1, char* arg2)
+void BSGFxObject_Invoke(char* self, char* name, char* presult)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value3 = *reinterpret_cast<char**>(arg0);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    char* value2 = *reinterpret_cast<char**>((self + 0x10));
+    char* value3 = *reinterpret_cast<char**>(self);
     uint32_t value4 = value1 & 0x8f;
     bool value5 = value4 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, arg2, arg1, 0, 0, value5);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, presult, name, 0, 0, value5);
 }
 }   // namespace ns_BSGFxObject_Invoke
 
@@ -877,10 +875,10 @@ struct TargetObject {
     uint32_t unk_field_3;
 };
 
-TargetObject* BSGFxObject_AcquireFlashObjectByPath(TargetObject* self, void* param_rdx) {
+TargetObject* BSGFxObject_AcquireFlashObjectByPath(TargetObject* self, void* arAbsolutePathToMember) {
     self->unk_field_1 = 0;
     self->unk_field_2 = 0;
-    Scaleform_GFx_Movie_GetVariable(param_rdx, self);
+    Scaleform_GFx_Movie_GetVariable(arAbsolutePathToMember, self);
     return self;
 }
 }   // namespace ns_BSGFxObject_AcquireFlashObjectByPath

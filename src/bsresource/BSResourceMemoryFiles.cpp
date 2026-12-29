@@ -29,7 +29,7 @@ struct VolPointer
     void* volatile value; // +0x0
 };
 
-__int64 BSResource_MemoryFileLocation_ctor(__int64 a0, __int64 a1)
+__int64 BSResource_MemoryFileLocation_ctor(__int64 self, __int64 apName)
 {
     __int64 v1004;
     __int64 v1005;
@@ -45,7 +45,7 @@ __int64 BSResource_MemoryFileLocation_ctor(__int64 a0, __int64 a1)
     unsigned int v1028;
     __int64 v1029;
     unsigned int v1030;
-    __int64 v1035;
+    __int64 allocate;
     unsigned int v1044;
     __int64 v1045;
     __int64 v1046;
@@ -55,12 +55,12 @@ __int64 BSResource_MemoryFileLocation_ctor(__int64 a0, __int64 a1)
     __int64 v1062;
     __int64 v1079;
     v1004 = (__int64)((__int64)BSResource_MemoryFileLocation_vftable);
-    v1005 = (__int64)((__int64)(a1));
-    v1006 = (__int64)((__int64)(a0));
-    *(unsigned char*)((char*)((__int64)(a0)) + 8) = (unsigned char)((unsigned char)0);
+    v1005 = (__int64)((__int64)(apName));
+    v1006 = (__int64)((__int64)(self));
+    *(unsigned char*)((char*)((__int64)(self)) + 8) = (unsigned char)((unsigned char)0);
     v1007 = (unsigned int)((int)1);
     v1008 = (unsigned int)((int)31);
-    *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1004);
+    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1004);
     LocalL:;
     v1009 = (unsigned int)(v1008);
     v1008 = (unsigned int)(v1008 - (unsigned int)1);
@@ -69,10 +69,10 @@ __int64 BSResource_MemoryFileLocation_ctor(__int64 a0, __int64 a1)
         if (v1007 < (unsigned int)16) goto LocalL;
     }
     v1010 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_MemoryFileBuffer);
-    *(int*)((char*)((__int64)(a0)) + 28) = (int)(v1007);
-    *(int*)((char*)((__int64)(a0)) + 32) = (int)(v1007);
-    *(__int64*)((char*)((__int64)(a0)) + 40) = (__int64)(v1010);
-    *(int*)((char*)((__int64)(a0)) + 36) = (int)(v1007);
+    *(int*)((char*)((__int64)(self)) + 28) = (int)(v1007);
+    *(int*)((char*)((__int64)(self)) + 32) = (int)(v1007);
+    *(__int64*)((char*)((__int64)(self)) + 40) = (__int64)(v1010);
+    *(int*)((char*)((__int64)(self)) + 36) = (int)(v1007);
     if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
         v1011 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
         v1012 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
@@ -83,12 +83,12 @@ __int64 BSResource_MemoryFileLocation_ctor(__int64 a0, __int64 a1)
     v1028 = (unsigned int)((unsigned int)0);
     v1029 = (__int64)(v1026 << (unsigned char)5);
     v1030 = (unsigned int)((unsigned int)0);
-    v1035 = (__int64)MemoryManager_Allocate((__int64)(v1027), (__int64)(v1029), (int)((int)(v1030)), (int)((int)(v1028)));
-    *(__int64*)((char*)(v1006) + 56) = (__int64)(v1035);
-    if (v1035 != (__int64)0) {
+    allocate = (__int64)MemoryManager_Allocate((__int64)(v1027), (__int64)(v1029), (int)((int)(v1030)), (int)((int)(v1028)));
+    *(__int64*)((char*)(v1006) + 56) = (__int64)(allocate);
+    if (allocate != (__int64)0) {
         v1044 = (unsigned int)(*(int*)((char*)(v1006) + 28));
         if (v1044 != (unsigned int)0) {
-            v1045 = (__int64)(v1035 + (__int64)24);
+            v1045 = (__int64)(allocate + (__int64)24);
             v1046 = (unsigned int)((unsigned int)0);
             do {
                 *(__int64*)((char*)(v1045)) = (__int64)(v1046);
@@ -144,22 +144,22 @@ typedef uint64_t vfunc_t(...);
 uint64_t BSResource_ID_ctor_char_BSResourceID(uint8_t *, char *);
 uint32_t BSResource_MemoryFileLocation_CreateStream(uint8_t *, uint8_t *, uint8_t *);
 
-uint32_t BSResource_MemoryFileLocation_DoCreateStream(uint8_t *self,char *a1, uint8_t *a2, uint8_t **a3,bool a4,uint8_t *a5)
+uint32_t BSResource_MemoryFileLocation_DoCreateStream(uint8_t *self,char *apPath, uint8_t *arspResult, uint8_t **arpLocation,bool abWriteable,uint8_t *apTraverser)
 {
     uint32_t EVar1;
-    uint8_t *v2;
+    uint8_t *bSResourceID;
     uint8_t s18[16];
 
-    if (a4) {
+    if (abWriteable) {
         EVar1 = 8;
     }
     else {
-        v2 = (uint8_t *)BSResource_ID_ctor_char_BSResourceID(s18,a1);
-        EVar1 = BSResource_MemoryFileLocation_CreateStream(self,v2,a2);
+        bSResourceID = (uint8_t *)BSResource_ID_ctor_char_BSResourceID(s18,apPath);
+        EVar1 = BSResource_MemoryFileLocation_CreateStream(self,bSResourceID,arspResult);
         if (EVar1 == 0) {
-            *a3 = (uint8_t *)self;
-            if (a5 != (uint8_t *)0x0) {
-                (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a5 + 8)))(a5,a1,self);
+            *arpLocation = (uint8_t *)self;
+            if (apTraverser != (uint8_t *)0x0) {
+                (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apTraverser + 8)))(apTraverser,apPath,self);
             }
         }
     }
@@ -265,7 +265,7 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint32_t * BSResource_MkBuffer(int64_t argument1,uint64_t argument2)
+uint32_t * BSResource_MkBuffer(int64_t aiSize,uint64_t arName)
 
 {
   uint32_t *destination1;
@@ -273,11 +273,11 @@ uint32_t * BSResource_MkBuffer(int64_t argument1,uint64_t argument2)
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  destination1 = (uint32_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(argument1 + 0x18),(uint64_t)(0),(uint64_t)(0));
+  destination1 = (uint32_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(aiSize + 0x18),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != (uint32_t *)0x0) {
     *destination1 = 0;
-    *(int64_t *)(destination1 + 2) = argument1;
-    BSFixedString_ctor_2((uint64_t)(destination1 + 4),(uint64_t)(argument2));
+    *(int64_t *)(destination1 + 2) = aiSize;
+    BSFixedString_ctor_2((uint64_t)(destination1 + 4),(uint64_t)(arName));
     return destination1;
   }
   return (uint32_t *)0x0;
@@ -404,12 +404,12 @@ extern "C" void BSTSmartPointer_operator_assign_MemoryFileBuffer(void* a5, void*
 
 // Applies the sub-record when the lookup succeeds.
 // src: reasoned name
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles(void* a1, void* a2, void* a3, void* a4, void* a5)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles(void* self, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* obj = (void*)BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles_2(a1, a2, a3);
+    void* obj = (void*)BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles_2(self, apTable, auiHashValue);
     bool ok = obj != NULL;
     if (ok)
-        BSTSmartPointer_operator_assign_MemoryFileBuffer(a5, (char*)obj + 0x10);
+        BSTSmartPointer_operator_assign_MemoryFileBuffer(aValue, (char*)obj + 0x10);
 
     return ok;
 }

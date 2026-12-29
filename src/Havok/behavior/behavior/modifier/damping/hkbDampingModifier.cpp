@@ -10,6 +10,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "havok_base.h"
+#include "fields/hkbDampingModifier.h"
 
 // @f4 0x141ece9d0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -211,7 +212,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbDampingModifier_ctor(uint64_t, uint64_t);
 
-void hkbDampingModifier_cloneNode(uint64_t argument1)
+void hkbDampingModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -220,7 +221,7 @@ void hkbDampingModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbDampingModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbDampingModifier_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbDampingModifier_cloneNode
@@ -265,7 +266,7 @@ DampingModifier* hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(DampingModifie
     self->vtable = hkbDampingModifier_vftable;
     if (flag.flag != 0)
         self->unk43 = 0x47;
-    *(uint64_t*)((char*)self + 0x30) |= 1;
+    *(uint64_t *)&((fields::hkbDampingModifier *)self)->m_userData |= 1;
     return self;
 }
 }   // namespace ns_hkbDampingModifier_ctor_hkFinishLoadedObjectFlag

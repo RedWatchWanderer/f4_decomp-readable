@@ -71,7 +71,7 @@ class TESObjectCELL : public TESForm
 {
 public:
     unsigned __int64 unk20;
-    unsigned __int64 strFullName_StringData_pData;
+    unsigned __int64 unk28;
     unsigned __int64 unk30;
     unsigned __int64 unk38;
     unsigned int unk40;
@@ -174,16 +174,16 @@ public:
     unsigned __int64 unk30;
     unsigned __int64 unk38;
     unsigned __int64 unk40;
-    unsigned __int64 ActorsA_pBuffer;
+    unsigned __int64 unk48;
     unsigned __int64 unk50;
     unsigned __int64 unk58;
-    unsigned __int64 ActorFlagsA_pBuffer;
+    unsigned __int64 unk60;
     unsigned __int64 unk68;
     unsigned __int64 unk70;
-    unsigned __int64 ActorProgressionFlagsA_pBuffer;
+    unsigned __int64 unk78;
     unsigned __int64 unk80;
     unsigned __int64 unk88;
-    unsigned __int64 ActionsA_pBuffer;
+    unsigned __int64 unk90;
     unsigned __int64 unk98;
     unsigned __int64 unkA0;
     TESQuest* pParentQuest;      // 0xa8

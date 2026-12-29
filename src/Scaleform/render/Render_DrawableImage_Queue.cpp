@@ -2073,15 +2073,15 @@ public:
 };
 uint64_t Scaleform_Render_DrawableImage_addToGPUModifiedListRT(uint64_t);
 
-uint8_t Scaleform_Render_DICommand_executeHWHelper(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint8_t Scaleform_Render_DICommand_executeHWHelper(uint64_t self, uint64_t context, uint64_t i)
 {
-    Scaleform_Render_DrawableImage_unmapTextureRT(arg3);
-    reinterpret_cast<DispatchInterface_29*>(arg1)->Invoke(arg2);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_32*>(arg1)->Invoke();
+    Scaleform_Render_DrawableImage_unmapTextureRT(i);
+    reinterpret_cast<DispatchInterface_29*>(self)->Invoke(context);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_32*>(self)->Invoke();
     if ((static_cast<uint8_t>(callResult3) & 10) != 2) {
         return 1;
     }
-    Scaleform_Render_DrawableImage_addToGPUModifiedListRT(arg3);
+    Scaleform_Render_DrawableImage_addToGPUModifiedListRT(i);
     return 1;
 }
 }   // namespace ns_Scaleform_Render_DICommand_executeHWHelper

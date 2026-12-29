@@ -50,9 +50,9 @@ void __fastcall png_do_write_transformations(png_struct_def* png_ptr, png_row_in
 {
     if (png_ptr != nullptr) {
         if ((png_ptr->flags_0x15c & 0x100000) != 0) {
-            __int64 v4 = (__int64)png_ptr->vtable_fn;
-            if (v4 != 0) {
-                ((void(__fastcall*)(__int64, png_row_info_def*, __int64))v4)(
+            __int64 vtable_fn2 = (__int64)png_ptr->vtable_fn;
+            if (vtable_fn2 != 0) {
+                ((void(__fastcall*)(__int64, png_row_info_def*, __int64))vtable_fn2)(
                     (__int64)png_ptr, row_info, png_ptr->row_number + 1LL);
             }
         }
@@ -168,10 +168,10 @@ void BSAudioManager_MasterVolumeChangedSinkRegistrar(unsigned __int64, unsigned 
 void Movie_dtor(Object* apThis)
 {
 	apThis->pVtable = Movie_vftable;
-	unsigned __int64 r0 = Movie_Stop();
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSAudioManager_QInstance();
-	BSAudioManager_MasterVolumeChangedSinkRegistrar(r1, 0, apThis);
+	unsigned __int64 stop = Movie_Stop();
+	unsigned __int64 v0 = stop;
+	unsigned __int64 instance = BSAudioManager_QInstance();
+	BSAudioManager_MasterVolumeChangedSinkRegistrar(instance, 0, apThis);
 	apThis->pVtable = BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable;
 }
 }   // namespace ns_Movie_dtor
@@ -668,15 +668,15 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void MoviePlayer_ClearPreloaded(uint64_t arg1)
+void MoviePlayer_ClearPreloaded(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (value1 == 0) {
         return;
     }
     reinterpret_cast<DispatchInterface_1a*>(value1)->Invoke(1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = 0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x30) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x30) = 0;
     return;
 }
 }   // namespace ns_MoviePlayer_ClearPreloaded

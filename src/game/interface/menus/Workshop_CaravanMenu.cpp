@@ -984,17 +984,17 @@ struct LocalA4 {
 
 extern void BSScript_ObjectBindPolicy_BindObject(void* obj, LocalA1** a1, void* p);
 
-void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(LocalA1** a1, void* a2, LocalA3* a3, LocalA4* a4) {
+void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(LocalA1** apScriptObj, void* akCObj, LocalA3* akHandlePolicy, LocalA4* arVM) {
     Ref* sp = 0;
     uint32_t tmp = 0;
-    if ((*a1)->ref) {
-        sp = (*a1)->ref;
+    if ((*apScriptObj)->ref) {
+        sp = (*apScriptObj)->ref;
         _InterlockedIncrement(&sp->refCount);
     }
-    if (a4->V12(&sp->val, &tmp)) {
-        void* p = a3->V7(0x6b, a2);
-        if (a3->V1(tmp, p) || p == a3->V6()) {
-            BSScript_ObjectBindPolicy_BindObject(a4->V53(), a1, p);
+    if (arVM->V12(&sp->val, &tmp)) {
+        void* p = akHandlePolicy->V7(0x6b, akCObj);
+        if (akHandlePolicy->V1(tmp, p) || p == akHandlePolicy->V6()) {
+            BSScript_ObjectBindPolicy_BindObject(arVM->V53(), apScriptObj, p);
         }
     }
     if (sp) {
@@ -1006,17 +1006,17 @@ void BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(LocalA1** a1
 // @f4 0x140c02d00
 namespace ns_Workshop_CaravanMenu_lambda_2a8c18b8_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* arg0, char* arg1)
+uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
     char* value3 = *reinterpret_cast<char**>((value2 + 0x50));
-    uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), arg1, 0);
+    uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
         *reinterpret_cast<uint8_t*>(value5) = 1;
     }
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value7 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value8 = *reinterpret_cast<uint8_t*>(value7);
     bool value9 = value8 == 0;
     return value9;
@@ -1026,17 +1026,17 @@ uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* arg0, char* ar
 // @f4 0x140c02d60
 namespace ns_Workshop_CaravanMenu_lambda_e850dae1_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* arg0, char* arg1)
+uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
     char* value3 = *reinterpret_cast<char**>((value2 + 0x50));
-    uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), arg1, 0);
+    uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
         *reinterpret_cast<uint8_t*>(value5) = 1;
     }
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value7 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value8 = *reinterpret_cast<uint8_t*>(value7);
     bool value9 = value8 == 0;
     return value9;
@@ -1046,17 +1046,17 @@ uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* arg0, char* ar
 // @f4 0x140c02fa0
 namespace ns_Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* arg0, char* arg1)
+uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
     char* value3 = *reinterpret_cast<char**>((value2 + 0x50));
-    uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), arg1, 0);
+    uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
         *reinterpret_cast<uint8_t*>(value5) = 1;
     }
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value7 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value8 = *reinterpret_cast<uint8_t*>(value7);
     bool value9 = value8 == 0;
     return value9;
@@ -1066,17 +1066,17 @@ uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* arg0, char* ar
 // @f4 0x140c03000
 namespace ns_Workshop_CaravanMenu_lambda_b032e544_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* arg0, char* arg1)
+uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
     char* value3 = *reinterpret_cast<char**>((value2 + 0x50));
-    uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), arg1, 0);
+    uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
         *reinterpret_cast<uint8_t*>(value5) = 1;
     }
-    char* value7 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value7 = *reinterpret_cast<char**>((self + 0x8));
     uint8_t value8 = *reinterpret_cast<uint8_t*>(value7);
     bool value9 = value8 == 0;
     return value9;
@@ -1688,16 +1688,16 @@ void UIMessage_ctor(char*);
 extern char nsWS_Caravan_MessageData_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* nsWS_Caravan_MessageData_ctor(char* arg0)
+char* nsWS_Caravan_MessageData_ctor(char* self)
 {
-    UIMessage_ctor(arg0);
-    *reinterpret_cast<char**>(arg0) = nsWS_Caravan_MessageData_vftable;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x18)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x40)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x50)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x58)) = 0;
-    nsWS_Caravan_MessageData_Clear(arg0);
-    return arg0;
+    UIMessage_ctor(self);
+    *reinterpret_cast<char**>(self) = nsWS_Caravan_MessageData_vftable;
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = 0;
+    *reinterpret_cast<char**>((self + 0x40)) = 0;
+    *reinterpret_cast<char**>((self + 0x50)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x58)) = 0;
+    nsWS_Caravan_MessageData_Clear(self);
+    return self;
 }
 }   // namespace ns_nsWS_Caravan_MessageData_ctor
 
@@ -1706,13 +1706,13 @@ namespace ns_Workshop_CaravanMenu_FXWorkshopCaravanMenu_dtor {
 void BSGFxShaderFXTarget_dtor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void Workshop_CaravanMenu_FXWorkshopCaravanMenu_dtor(char* arg0)
+void Workshop_CaravanMenu_FXWorkshopCaravanMenu_dtor(char* self)
 {
-    BSGFxShaderFXTarget_dtor((arg0 + 0x2C0));
-    BSGFxShaderFXTarget_dtor((arg0 + 0x210));
-    BSGFxShaderFXTarget_dtor((arg0 + 0x160));
-    BSGFxShaderFXTarget_dtor((arg0 + 0xB0));
-    BSGFxShaderFXTarget_dtor(arg0);
+    BSGFxShaderFXTarget_dtor((self + 0x2C0));
+    BSGFxShaderFXTarget_dtor((self + 0x210));
+    BSGFxShaderFXTarget_dtor((self + 0x160));
+    BSGFxShaderFXTarget_dtor((self + 0xB0));
+    BSGFxShaderFXTarget_dtor(self);
 }
 }   // namespace ns_Workshop_CaravanMenu_FXWorkshopCaravanMenu_dtor
 
@@ -1915,8 +1915,8 @@ Object* Workshop_CaravanMenu_scalar_deleting_dtor(Object* apThis, unsigned int a
 {
 	apThis->pVtable = Workshop_CaravanMenu_vftable_SWFToCodeFunctionHandler;
 	apThis->pVtable10 = Workshop_CaravanMenu_vftable_BSInputEventUser;
-	unsigned __int64 r0 = HUDMode_QWorkshopCaravanMode();
-	SendHUDMessage_PopHudMode(r0);
+	unsigned __int64 workshopCaravanMode = HUDMode_QWorkshopCaravanMode();
+	SendHUDMessage_PopHudMode(workshopCaravanMode);
 	nsWS_Caravan_MessageData_dtor(&apThis->ke0);
 	GameMenuBase_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
@@ -1939,33 +1939,33 @@ public:
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char str_empty[];
 
-uint64_t nsWS_Caravan_MessageData_Clear(uint64_t arg1)
+uint64_t nsWS_Caravan_MessageData_Clear(uint64_t self)
 {
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
-    const uint64_t callResult1 = BSStringT_char_1_DynamicMemoryManagementPol_Set((arg1 + 0x50), reinterpret_cast<uintptr_t>(str_empty), 0);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value1;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
+    const uint64_t callResult1 = BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 0x50), reinterpret_cast<uintptr_t>(str_empty), 0);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (value7 == 0) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x48) = 0;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x38) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x60) = 0x100;
+        *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
         return callResult1;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
     const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue9 != 0) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x48) = 0;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x38) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x60) = 0x100;
+        *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
         return callResult1;
     }
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_50*>(value7)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x48) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x60) = 0x100;
+    *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x60) = 0x100;
     return callResult2;
 }
 }   // namespace ns_nsWS_Caravan_MessageData_Clear

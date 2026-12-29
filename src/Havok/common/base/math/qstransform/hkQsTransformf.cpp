@@ -333,12 +333,12 @@ namespace ns_hkMatrixDecompositionImpl_float_decompose4x4ColTransform {
 extern void hkMatrixDecompositionImpl_float_decomposeMatrix(uint64_t, uint64_t);
 extern void hkMatrix4f_set4x4ColumnMajor(uint64_t, uint64_t);
 
-void hkMatrixDecompositionImpl_float_decompose4x4ColTransform(uint64_t argument1,uint64_t argument2)
+void hkMatrixDecompositionImpl_float_decompose4x4ColTransform(uint64_t matrixIn,uint64_t decompOut)
 {
   uint8_t buffer48 [64];
 
-  hkMatrix4f_set4x4ColumnMajor((uint64_t)(buffer48), (uint64_t)(argument1));
-  hkMatrixDecompositionImpl_float_decomposeMatrix((uint64_t)(buffer48), (uint64_t)(argument2));
+  hkMatrix4f_set4x4ColumnMajor((uint64_t)(buffer48), (uint64_t)(matrixIn));
+  hkMatrixDecompositionImpl_float_decomposeMatrix((uint64_t)(buffer48), (uint64_t)(decompOut));
   return;
 }
 }   // namespace ns_hkMatrixDecompositionImpl_float_decompose4x4ColTransform

@@ -1281,18 +1281,18 @@ uint64_t BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern unsigned char BGSProcedureFleeExecState_vftable[];
 extern unsigned char IProcedureTreeExecState_vftable[];
 
-uint64_t BGSProcedureFleeExecState_dtor(uint64_t arg1)
+uint64_t BGSProcedureFleeExecState_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSProcedureFleeExecState_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureFleeExecState_vftable);
     BGSProcedureFleeExecState_RecycleChildren();
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (!(value281 == 0)) {
-        BSTArrayHeapAllocator_Deallocate(arg1 + 0x40);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x50) = 0;
+        BSTArrayHeapAllocator_Deallocate(self + 0x40);
+        *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
     }
-    BSTArrayBase_dtor(arg1 + 0x50);
-    BSTArrayHeapAllocator_dtor(arg1 + 0x40);
-    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    BSTArrayBase_dtor(self + 0x50);
+    BSTArrayHeapAllocator_dtor(self + 0x40);
+    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(value691 == 0)) {
         const uint32_t atomicValue781 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value691 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue781 != 0)) {
@@ -1300,7 +1300,7 @@ uint64_t BGSProcedureFleeExecState_dtor(uint64_t arg1)
             reinterpret_cast<DispatchInterface_5c*>(value691)->Invoke(1);
         }
     }
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
     return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
 }
 }   // namespace ns_BGSProcedureFleeExecState_dtor
@@ -1418,13 +1418,13 @@ void BGSProcedureFleeExecState_RecycleChildren(Object* apArg1)
     }
     if (apArg1->pTravelExecState != 0)
     {
-        void* value7 = apArg1->pTravelExecState;
+        void* pTravelExecState2 = apArg1->pTravelExecState;
         void* result5 = apArg1->pTravelExecState->vf5();
         void* result6 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
         Object5* result7 = (Object5*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result6, result5));
         if (result7 != 0)
         {
-            result7->vf2(value7);
+            result7->vf2(pTravelExecState2);
         }
     }
     apArg1->pLocation = 0;
@@ -3696,10 +3696,10 @@ struct vc0 {
 };
 
 
-void IMovementState_GetMovementRadius(__int64 a0)
+void IMovementState_GetMovementRadius(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s11();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s11();
     return;
 }
 }   // namespace ns_IMovementState_GetMovementRadius

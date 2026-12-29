@@ -1013,11 +1013,11 @@ void TESLeveledList::SetSpecialGlobal(TESGlobal* apGlobal)
 namespace ns_TESLeveledList_AddKeywordChancesToInstanceFilter {
 uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 
-uint64_t TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t arg1, uint64_t arg2)
+uint64_t TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
 {
     uint64_t outputValue1;
-    outputValue1 = arg2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    outputValue1 = arFilter;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult1 = BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
     return callResult1;
 }
@@ -1207,22 +1207,22 @@ extern "C" void TESLeveledList_SaveGame(Src* src, Dst* dst)
             item = reinterpret_cast<Item*>(items[i]);
             uint32_t idx2 = dst->size + 2;
             std::atomic_signal_fence(std::memory_order_seq_cst);
-            uint16_t v12 = item->u12;
+            uint16_t u122 = item->u12;
             if (idx2 > dst->capacity) {
                 BGSSaveGameBuffer_ExpandBuffer(dst, idx2);
             }
-            *reinterpret_cast<uint16_t*>(dst->data + dst->size) = v12;
+            *reinterpret_cast<uint16_t*>(dst->data + dst->size) = u122;
             dst->size = idx2;
 
             items = src->items;
             item = reinterpret_cast<Item*>(items[i]);
             uint32_t idx3 = dst->size + 2;
             std::atomic_signal_fence(std::memory_order_seq_cst);
-            uint16_t v10 = item->u10;
+            uint16_t u102 = item->u10;
             if (idx3 > dst->capacity) {
                 BGSSaveGameBuffer_ExpandBuffer(dst, idx3);
             }
-            *reinterpret_cast<uint16_t*>(dst->data + dst->size) = v10;
+            *reinterpret_cast<uint16_t*>(dst->data + dst->size) = u102;
             dst->size = idx3;
 
             ++i;
@@ -2363,33 +2363,33 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t ContainerItemExtra_Copy(uint64_t, uint64_t);
 uint64_t BSTArray_CopyTo_BGSKeyword_uint(uint64_t, uint64_t);
 
-uint64_t CALCED_OBJECT_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t CALCED_OBJECT_ctor(uint64_t self, uint64_t arCopy)
 {
-    ContainerItemExtra_ctor((arg1 + 0x18));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 0;
-    *reinterpret_cast<uint16_t*>(arg1 + 0x34) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x36) = static_cast<uint8_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x48) = 0;
-    BSTArrayBase_ctor(arg1 + 0x50);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value9;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value13;
-    ContainerItemExtra_Copy(arg1 + 0x18, arg2 + 0x18);
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = value16;
-    const uint8_t value18 = *reinterpret_cast<const uint8_t*>(arg2 + 0x34);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
-    const uint8_t value20 = *reinterpret_cast<const uint8_t*>(arg2 + 0x35);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x35) = static_cast<uint8_t>(static_cast<uint32_t>(value20));
-    BSTArray_CopyTo_BGSKeyword_uint(arg2 + 0x38, arg1 + 0x38);
-    const uint8_t value23 = *reinterpret_cast<const uint8_t*>(arg2 + 0x36);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x36) = static_cast<uint8_t>(static_cast<uint32_t>(value23));
-    return arg1;
+    ContainerItemExtra_ctor((self + 0x18));
+    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    *reinterpret_cast<uint16_t*>(self + 0x34) = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint8_t*>(self + 0x36) = static_cast<uint8_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
+    BSTArrayBase_ctor(self + 0x50);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arCopy);
+    *reinterpret_cast<uint64_t*>(self) = value9;
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arCopy + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value11;
+    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arCopy + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = value13;
+    ContainerItemExtra_Copy(self + 0x18, arCopy + 0x18);
+    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arCopy + 0x30);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = value16;
+    const uint8_t value18 = *reinterpret_cast<const uint8_t*>(arCopy + 0x34);
+    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
+    const uint8_t value20 = *reinterpret_cast<const uint8_t*>(arCopy + 0x35);
+    *reinterpret_cast<uint8_t*>(self + 0x35) = static_cast<uint8_t>(static_cast<uint32_t>(value20));
+    BSTArray_CopyTo_BGSKeyword_uint(arCopy + 0x38, self + 0x38);
+    const uint8_t value23 = *reinterpret_cast<const uint8_t*>(arCopy + 0x36);
+    *reinterpret_cast<uint8_t*>(self + 0x36) = static_cast<uint8_t>(static_cast<uint32_t>(value23));
+    return self;
 }
 }   // namespace ns_CALCED_OBJECT_ctor_CALCED_OBJECT
 

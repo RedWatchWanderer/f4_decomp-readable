@@ -94,14 +94,14 @@ extern void* imp_LeaveCriticalSection;
 extern void* imp_EnterCriticalSection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PipboyDataGroup_Clear(char* arg0)
+void PipboyDataGroup_Clear(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    (*reinterpret_cast<void (***)(char*)>(arg0))[3](arg0);
-    reinterpret_cast<void (*)(char*)>(imp_EnterCriticalSection)((arg0 + 0x60));
-    char* value4 = *reinterpret_cast<char**>(arg0);
-    (*reinterpret_cast<void (***)(char*)>(arg0))[2](arg0);
-    reinterpret_cast<void (*)(char*)>(imp_LeaveCriticalSection)((arg0 + 0x60));
+    char* value1 = *reinterpret_cast<char**>(self);
+    (*reinterpret_cast<void (***)(char*)>(self))[3](self);
+    reinterpret_cast<void (*)(char*)>(imp_EnterCriticalSection)((self + 0x60));
+    char* value4 = *reinterpret_cast<char**>(self);
+    (*reinterpret_cast<void (***)(char*)>(self))[2](self);
+    reinterpret_cast<void (*)(char*)>(imp_LeaveCriticalSection)((self + 0x60));
 }
 }   // namespace ns_PipboyDataGroup_Clear
 
@@ -396,11 +396,11 @@ uint64_t BSTEventSource_PipboyValueChangedEvent_dtor(uint64_t);
 
 extern unsigned char PipboyDataGroup_vftable[];
 
-uint64_t PipboyDataGroup_dtor(uint64_t arg1)
+uint64_t PipboyDataGroup_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x60) - 0x60) = reinterpret_cast<uintptr_t>(PipboyDataGroup_vftable);
-    DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>((arg1 + 0x60)));
-    return BSTEventSource_PipboyValueChangedEvent_dtor(arg1 + 0x8);
+    *reinterpret_cast<uint64_t*>((self + 0x60) - 0x60) = reinterpret_cast<uintptr_t>(PipboyDataGroup_vftable);
+    DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>((self + 0x60)));
+    return BSTEventSource_PipboyValueChangedEvent_dtor(self + 0x8);
 }
 }   // namespace ns_PipboyDataGroup_dtor
 

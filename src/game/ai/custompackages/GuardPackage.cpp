@@ -223,34 +223,34 @@ void ActorPackageData_dtor(Object*);
 
 void GuardActorPackageData_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u30;
+	unsigned __int64 u302 = apThis->u30;
 	apThis->pVtable = GuardActorPackageData_vftable;
-	if (v0)
+	if (u302)
 	{
-	PackageTarget_dtor(v0);
+	PackageTarget_dtor(u302);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
 	}
-	Type1_20* v1 = apThis->p20;
+	Type1_20* p202 = apThis->p20;
 	apThis->u30 = 0;
-	if (v1)
+	if (p202)
 	{
-	v1->V0(1);
+	p202->V0(1);
 	}
-	Type2_18* v2 = apThis->p18;
+	Type2_18* p182 = apThis->p18;
 	apThis->u38 = 0;
-	if (v2)
+	if (p182)
 	{
-	v2->V0(1);
+	p182->V0(1);
 	}
-	Type3_28* v3 = apThis->p28;
+	Type3_28* p282 = apThis->p28;
 	apThis->u38 = 0;
-	if (v3)
+	if (p282)
 	{
-	v3->V0(1);
+	p282->V0(1);
 	}
 	apThis->u38 = 0;
 	ActorPackageData_dtor(apThis);

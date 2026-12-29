@@ -37,6 +37,8 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "fields/ExtraMissingRefIDs.h"
+#include "fields/NonActorMagicCaster.h"
 
 // @f4 0x140099e90
 namespace ns_ExtraDataList_GetWater {
@@ -54,9 +56,9 @@ namespace ns_ExtraDataList_GetWaterCurrentLinearVelocity {
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void*, uint32_t, uint32_t);
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-void ExtraDataList_GetWaterCurrentLinearVelocity(void* a1, float* out)
+void ExtraDataList_GetWaterCurrentLinearVelocity(void* self, float* out)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0xaa);
+    void* p = ExtraDataList_GetExtraData(self, 0xaa);
     if (p) {
         void* q = *(void**)((char*)p + 0x20);
         if (q) {
@@ -81,9 +83,9 @@ namespace ns_ExtraDataList_GetWaterCurrentAngularVelocity {
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void*, uint32_t, uint32_t);
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-void ExtraDataList_GetWaterCurrentAngularVelocity(void* a1, float* out)
+void ExtraDataList_GetWaterCurrentAngularVelocity(void* self, float* out)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0xaa);
+    void* p = ExtraDataList_GetExtraData(self, 0xaa);
     if (p) {
         void* q = *(void**)((char*)p + 0x20);
         if (q) {
@@ -181,9 +183,9 @@ extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
-void ExtraDataList_ClearWaterCurrentActionArray(void* a1)
+void ExtraDataList_ClearWaterCurrentActionArray(void* self)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0xaa);
+    void* p = ExtraDataList_GetExtraData(self, 0xaa);
     if (!p) return;
     void* q = *(void**)((char*)p + 0x20);
     if (q) {
@@ -200,9 +202,9 @@ void ExtraDataList_ClearWaterCurrentActionArray(void* a1)
 namespace ns_ExtraDataList_GetWaterCurrentZoneLinearVelocity {
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-void ExtraDataList_GetWaterCurrentZoneLinearVelocity(void* a1, float* out)
+void ExtraDataList_GetWaterCurrentZoneLinearVelocity(void* self, float* out)
 {
-    void* p = ExtraDataList_GetExtraData(a1, 0xab);
+    void* p = ExtraDataList_GetExtraData(self, 0xab);
     if (p) {
         out[0] = *(float*)((char*)p + 0x64);
         out[1] = *(float*)((char*)p + 0x68);
@@ -751,10 +753,10 @@ void ExtraDataList_SetSavedDynamicIdles(unsigned __int64 auiArg0, unsigned __int
 {
 	if (apArg2->u38)
 	{
-	unsigned __int64 r0 = ExtraDataList_GetExtraData(auiArg0, 0xc7);
+	unsigned __int64 extraData = ExtraDataList_GetExtraData(auiArg0, 0xc7);
 	unsigned __int64 v1;
-	v1 = r0;
-	if (!r0)
+	v1 = extraData;
+	if (!extraData)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -1571,7 +1573,7 @@ extern "C" void ExtraDataList_AddExtra(void* aTarget, void* aValue);
 
 // Creates the 0x20-byte object unless the target already has one.
 // src: reasoned name
-void ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(void* aTarget, void* a2, unsigned int a3)
+void ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(void* aTarget, void* arRefrC, unsigned int aePriority)
 {
     if (ExtraDataList_HasExtra(aTarget, 0xD4))
         return;
@@ -1581,7 +1583,7 @@ void ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(void* aTarget, void
 
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
     if (memory)
-        memory = ExtraFurnitureEntryData_ctor(memory, a3, a2, 0);
+        memory = ExtraFurnitureEntryData_ctor(memory, aePriority, arRefrC, 0);
 
     ExtraDataList_AddExtra(aTarget, memory);
 }
@@ -2674,8 +2676,8 @@ ExtraRefDataBase::ExtraRefDataBase() : field08(0), field10(0), field12(0x73) {
 // entry is allocated, constructed, and handed to the owner. Then it makes sure the entry's
 // target slot exists - an 8-byte block from the shared heap holding a null pointer, or nothing
 // when the heap is out of memory - and returns whatever the slot holds.
-void* GetOrCreatePortalLinkedRefData(Owner* a1) {
-    ExtraPortalRefData* obj = ExtraDataList_GetExtraData(a1, 0x73);
+void* GetOrCreatePortalLinkedRefData(Owner* arExtra) {
+    ExtraPortalRefData* obj = ExtraDataList_GetExtraData(arExtra, 0x73);
     if (obj == 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2686,7 +2688,7 @@ void* GetOrCreatePortalLinkedRefData(Owner* a1) {
         } else {
             obj = 0;
         }
-        ExtraDataList_AddExtra(a1, obj);
+        ExtraDataList_AddExtra(arExtra, obj);
     }
     void* target = obj->field18;
     if (target == 0) {
@@ -3266,9 +3268,9 @@ unsigned int ExtraDataList_lambda_ca04d696_operator_call(Object* apThis, Arg1* a
 	Type3_0* v1 = apThis->p0;
 	if (r0)
 	{
-	unsigned __int64 v2 = r0->u100;
-	unsigned __int64 r1 = TESObjectREFR_GetHandle(v1->u0, &kLocal8);
-	ExtraDataList_AddLinkedRefChild(v2, r1, v0);
+	unsigned __int64 u1002 = r0->u100;
+	unsigned __int64 handle = TESObjectREFR_GetHandle(v1->u0, &kLocal8);
+	ExtraDataList_AddLinkedRefChild(u1002, handle, v0);
 	}
 	return 1;
 }
@@ -3323,18 +3325,18 @@ unsigned char ExtraLinkedRef_IsTransientLinkedRefKeyword(__int64);
 __int64 ExtraLinkedRef_GetReferenceFromData(__int64, __int64, int);
 __int64 TESObjectREFR_GetHandle(__int64, __int64);
 
-int ExtraDataList_lambda_fd7f5e64_operator_call(__int64 a0, __int64 a1)
+int ExtraDataList_lambda_fd7f5e64_operator_call(__int64 self, __int64 arData)
 {
     __int64 v1004;
     __int64 v1005;
     __int64 v1006;
     unsigned int v1007;
     __int64 v1008;
-    __int64 v1013;
+    __int64 referenceFromData;
     __int64 v1022;
     __int64 v1023;
     __int64 v1024;
-    unsigned char v1029;
+    unsigned char transientLinkedRefKeyword;
     __int64 v1038;
     __int64 v1039;
     __int64 v1040;
@@ -3346,18 +3348,18 @@ int ExtraDataList_lambda_fd7f5e64_operator_call(__int64 a0, __int64 a1)
     __int64 v1071;
     unsigned int v1087;
     __int64 v_lh0;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 16));
-    v1005 = (__int64)((__int64)(a0));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
+    v1005 = (__int64)((__int64)(self));
+    v1006 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
     v1007 = (unsigned int)(*(unsigned char*)((char*)(v1004)));
-    v1008 = (__int64)((__int64)(a1));
-    v1013 = (__int64)ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)((__int64)(a1)), (int)((int)(v1007)));
+    v1008 = (__int64)((__int64)(arData));
+    referenceFromData = (__int64)ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)((__int64)(arData)), (int)((int)(v1007)));
 
-    v1023 = (__int64)(v1013); v1024 = (__int64)(*(__int64*)((char*)(v1008))); v1022 = (__int64)(*(__int64*)((char*)(v1005)));
-    if (v1013 != (__int64)0) {
+    v1023 = (__int64)(referenceFromData); v1024 = (__int64)(*(__int64*)((char*)(v1008))); v1022 = (__int64)(*(__int64*)((char*)(v1005)));
+    if (referenceFromData != (__int64)0) {
 
-        v1029 = (unsigned char)ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(v1024));
-        if (v1029 == (unsigned char)0) {
+        transientLinkedRefKeyword = (unsigned char)ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(v1024));
+        if (transientLinkedRefKeyword == (unsigned char)0) {
             v1038 = (__int64)(*(__int64*)((char*)(v1022)));
             v1039 = (__int64)(*(__int64*)((char*)(v1023) + 256));
             v1040 = (__int64)((__int64)&v_lh0);
@@ -8347,17 +8349,17 @@ namespace ns_ExtraMissingRefIDs_ctor {
 extern uint8_t ExtraMissingRefIDs_vftable[];
 void BSTArrayBase_ctor(uint64_t);
 
-uint64_t * ExtraMissingRefIDs_ctor(uint64_t *argument1)
+uint64_t * ExtraMissingRefIDs_ctor(uint64_t *self)
 
 {
-  *(uint8_t *)((int64_t)argument1 + 0x12) = 0xb3;
-  *argument1 = (uint64_t)ExtraMissingRefIDs_vftable;
-  argument1[1] = 0;
-  *(uint16_t *)(argument1 + 2) = 0;
-  *(uint32_t *)(argument1 + 3) = 0x80000000;
-  BSTArrayBase_ctor((uint64_t)(argument1 + 5));
-  argument1[6] = 0;
-  return argument1;
+  ((fields::ExtraMissingRefIDs *)self)->cEtype = 0xb3;
+  *self = (uint64_t)ExtraMissingRefIDs_vftable;
+  self[1] = 0;
+  *(uint16_t *)(self + 2) = 0;
+  *(uint32_t *)(self + 3) = 0x80000000;
+  BSTArrayBase_ctor((uint64_t)(self + 5));
+  self[6] = 0;
+  return self;
 }
 }   // namespace ns_ExtraMissingRefIDs_ctor
 
@@ -8768,8 +8770,8 @@ void* NonActorMagicCaster_ctor(uint8_t* self)
     ExtraMagicCaster_ctor(self);
     ((NonActorMagicCaster*)self)->NonActorMagicCaster::NonActorMagicCaster();
     *(void**)(self + 0x18) = NonActorMagicCaster_vftable;
-    *(uint64_t*)(self + 0x60) = 0;
-    *(uint32_t*)(self + 0x68) = 0;
+    *(uint64_t *)&((fields::NonActorMagicCaster *)self)->pCasterObject = 0;
+    ((fields::NonActorMagicCaster *)self)->hBlameActor_iBits = 0;
     return self;
 }
 }   // namespace ns_NonActorMagicCaster_ctor_ExtraDataList
@@ -9184,16 +9186,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -9201,11 +9203,11 @@ void BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor(in
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_BSFixedString_BSTArrayHeapAllocator_dtor
@@ -10283,13 +10285,13 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void ExtraGIDBuffer_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u18;
+	unsigned __int64 u182 = apThis->u18;
 	apThis->pVtable = ExtraGIDBuffer_vftable;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
 	apThis->pVtable = BSExtraData_vftable;
 }
 }   // namespace ns_ExtraGIDBuffer_dtor

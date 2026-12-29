@@ -718,13 +718,13 @@ namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add {
 class BSScrapArrayAllocator;
 uint64_t BSTArray_ConstructItems_BSPathSmootherPOVLink(uint64_t, uint32_t, uint32_t, uint64_t);
 
-uint32_t BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add(uint64_t arg1, uint64_t arg2)
+uint32_t BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(arg1));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((arg1 + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x60));
+    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
+    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x60));
     if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_BSPathSmootherPOVLink(arg1, callResult571, 1, arg2);
+        BSTArray_ConstructItems_BSPathSmootherPOVLink(self, callResult571, 1, aValue);
     }
     return callResult571;
 }

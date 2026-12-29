@@ -9,6 +9,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hkbVariableBindingSet.h"
 
 // @f4 0x1419b60e0
 namespace ns_hkbVariableBindingSet_copyVariablesToMembers {
@@ -326,25 +327,25 @@ void hkbVariableBindingSet::removeBindingsByType(Binding::BindingType bindingTyp
 namespace ns_hkbVariableBindingSet_findBindingByMemberPath {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
-uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t argument1,uint64_t argument2)
+uint64_t * hkbVariableBindingSet_findBindingByMemberPath(int64_t self,uint64_t memberPath)
 {
-  int value1;
-  int value2;
-  int64_t value3;
+  int strCmp;
+  int index;
+  int64_t index2;
   uint64_t *value4;
 
-  value2 = 0;
-  if (0 < *(int *)(argument1 + 0x18)) {
-    value3 = 0;
+  index = 0;
+  if (0 < ((fields::hkbVariableBindingSet *)self)->m_bindings_m_size) {
+    index2 = 0;
     do {
-      value4 = (uint64_t *)(*(int64_t *)(argument1 + 0x10) + value3);
-      value1 = (int)hkString_strCmp((uint64_t)(*value4 & 0xfffffffffffffffe), (uint64_t)(argument2));
-      if (value1 == 0) {
+      value4 = (uint64_t *)(*(int64_t *)&((fields::hkbVariableBindingSet *)self)->m_bindings_m_data + index2);
+      strCmp = (int)hkString_strCmp((uint64_t)(*value4 & 0xfffffffffffffffe), (uint64_t)(memberPath));
+      if (strCmp == 0) {
         return value4;
       }
-      value2 = value2 + 1;
-      value3 = value3 + 0x28;
-    } while (value2 < *(int *)(argument1 + 0x18));
+      index = index + 1;
+      index2 = index2 + 0x28;
+    } while (index < ((fields::hkbVariableBindingSet *)self)->m_bindings_m_size);
   }
   return (uint64_t *)0x0;
 }
@@ -397,11 +398,7 @@ extern "C"
 extern const char str_hkb_RoleAttribute[]; // "hkb.RoleAttribute"
 // findMemberByPath writes a full hkClassMember::Type enum. Only the
 // destination in Binding is packed into one byte.
-#if defined(__clang__) && defined(_WIN32)
 typedef int MemberTypeOut;
-#else
-typedef unsigned char MemberTypeOut;
-#endif
 void* hkbUtils_findMemberByPath(hkbBindable* bindable, const char* path, MemberTypeOut* type, const hkClass** memberClass, const hkClassMember** classMember, hkArrayChar** arrayPtr);
 const hkVariant* hkClassMember_getAttribute(const hkClassMember* member, const char* attributeName);
 }

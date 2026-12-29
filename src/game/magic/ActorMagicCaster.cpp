@@ -35,6 +35,7 @@
 #include "NiObjectNET.h"
 #include "BSTSingletonImplicit.h"
 #include "shared/Form.h"
+#include "fields/ActorMagicCaster.h"
 
 // @f4 0x140c52310
 namespace ns_ActorMagicCaster_lambda_3763db3e_ctor {
@@ -1125,24 +1126,24 @@ uint64_t SourceActionMap_DoAction(uint64_t, uint32_t);
 
 extern unsigned char gSourceActionMap_0_eInterruptAction[];
 
-uint64_t ActorMagicCaster_FailCast(uint64_t arg1)
+uint64_t ActorMagicCaster_FailCast(uint64_t self)
 {
-    const int32_t value2 = *reinterpret_cast<const int32_t*>(arg1 + 0xf4);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(arg1)->Invoke();
+    const int32_t value2 = *reinterpret_cast<const int32_t*>(self + 0xf4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(self)->Invoke();
     if (!(static_cast<uint32_t>(static_cast<uint64_t>(static_cast<int64_t>(value2)) - 0x3) <= 1)) {
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(gSourceActionMap_0_eInterruptAction) + ((static_cast<uint64_t>(static_cast<int64_t>(value2)) + static_cast<uint64_t>(static_cast<int64_t>(value2))) * 8));
         if (!(value4 == 0x18a)) {
             const uint64_t callResult2 = SourceActionMap_DoAction(callResult1, value4);
-            const uint64_t callResult3 = MagicCaster_SetCurrentSpell(arg1, 0);
-            *reinterpret_cast<uint32_t*>(arg1 + 0xf8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xf8) & 0xfffffffcu);
+            const uint64_t callResult3 = MagicCaster_SetCurrentSpell(self, 0);
+            *reinterpret_cast<uint32_t*>(self + 0xf8) = (*reinterpret_cast<const uint32_t*>(self + 0xf8) & 0xfffffffcu);
             return callResult3;
         }
-        const uint64_t callResult2 = MagicCaster_SetCurrentSpell(arg1, 0);
-        *reinterpret_cast<uint32_t*>(arg1 + 0xf8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xf8) & 0xfffffffcu);
+        const uint64_t callResult2 = MagicCaster_SetCurrentSpell(self, 0);
+        *reinterpret_cast<uint32_t*>(self + 0xf8) = (*reinterpret_cast<const uint32_t*>(self + 0xf8) & 0xfffffffcu);
         return callResult2;
     }
-    const uint64_t callResult2 = MagicCaster_SetCurrentSpell(arg1, 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xf8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xf8) & 0xfffffffcu);
+    const uint64_t callResult2 = MagicCaster_SetCurrentSpell(self, 0);
+    *reinterpret_cast<uint32_t*>(self + 0xf8) = (*reinterpret_cast<const uint32_t*>(self + 0xf8) & 0xfffffffcu);
     return callResult2;
 }
 }   // namespace ns_ActorMagicCaster_FailCast
@@ -1283,15 +1284,15 @@ namespace ns_ActorMagicCaster_AttachCastingArt_BGSArtObject {
 uint32_t ActorMagicCaster_AttachEnchantmentVisuals(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t ActorMagicCaster_AttachCastingArt_BGSArtObject(char* arg0, char* arg1)
+uint32_t ActorMagicCaster_AttachCastingArt_BGSArtObject(char* self, char* apCastingArt)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0xF8));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0xF8));
     uint32_t value2 = value1 >> 3;
     if ((value2 & 1) == 0) {
         uint32_t value3 = value1 | 4;
-        *reinterpret_cast<char**>((arg0 + 0xE0)) = arg1;
-        *reinterpret_cast<uint32_t*>((arg0 + 0xF8)) = value3;
-        return ActorMagicCaster_AttachEnchantmentVisuals(arg0, arg1, value3);
+        *reinterpret_cast<char**>((self + 0xE0)) = apCastingArt;
+        *reinterpret_cast<uint32_t*>((self + 0xF8)) = value3;
+        return ActorMagicCaster_AttachEnchantmentVisuals(self, apCastingArt, value3);
     }
     return value2;
 }
@@ -1310,23 +1311,23 @@ void ActorMagicCaster_AttachLight(uint8_t*);
 void ActorMagicCaster_AttachCastingArt(uint8_t* self)
 {
     uint8_t* v0;
-    uint8_t* r0;
-    if (((uint8_t)((uint8_t)(*(uint32_t*)(self + 0xf8) >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        if ((*(uint64_t*)(self + 0x78) != (uint64_t)0)) {
-            if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0xb8) != (uint64_t)0)) {
-                r0 = TESObjectCELL_GetbhkWorld((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0xb8));
-                v0 = r0;
+    uint8_t* getbhkWorld;
+    if (((uint8_t)((uint8_t)(((fields::ActorMagicCaster *)self)->uiFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0)) {
+        if ((*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_spAttaching_m_pObject != (uint64_t)0)) {
+            if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->pCasterActor + 0xb8) != (uint64_t)0)) {
+                getbhkWorld = TESObjectCELL_GetbhkWorld((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->pCasterActor + 0xb8));
+                v0 = getbhkWorld;
             } else {
                 v0 = 0;
             }
-            *(uint64_t*)(self + 0x98) = (uint64_t)v0;
+            *(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_pHavokWorld = (uint64_t)v0;
             BGSAttachTechniques_AttachItem((self + 0x68));
             ActorMagicCaster_AttachLight(self);
-            if ((*(uint64_t*)(self + 0x98) != (uint64_t)0)) {
-                bhkWorld_EnableCollision((uint8_t*)*(uint64_t*)(self + 0x78), true, true, false);
+            if ((*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_pHavokWorld != (uint64_t)0)) {
+                bhkWorld_EnableCollision((uint8_t*)*(uint64_t *)&((fields::ActorMagicCaster *)self)->CastingArtData_spAttaching_m_pObject, true, true, false);
             }
             ActorMagicCaster_AttachEnchantmentVisuals(self);
-            *(uint32_t*)(self + 0xf8) = (*(uint32_t*)(self + 0xf8) | 8);
+            ((fields::ActorMagicCaster *)self)->uiFlags = (((fields::ActorMagicCaster *)self)->uiFlags | 8);
         }
     }
 }
@@ -1392,18 +1393,18 @@ void ActorMagicCaster_DetachCastingArt(Object* apThis, unsigned char auiArg1)
 	IAnimationGraphManagerHolder_ClearAnimationGraphManager(&apThis->k48);
 	}
 	ActorMagicCaster_DetachEnchantmentVisuals(apThis);
-	Type1_b0* v0 = (Type1_b0*)apThis->pb0;
-	if (v0)
+	Type1_b0* pb02 = (Type1_b0*)apThis->pb0;
+	if (pb02)
 	{
-	IOManager_TryCancelTask(pIOManager_2, v0, 0);
+	IOManager_TryCancelTask(pIOManager_2, pb02, 0);
 	}
-	Type1_b0* v1 = (Type1_b0*)apThis->pb0;
-	if (v1)
+	Type1_b0* pb03 = (Type1_b0*)apThis->pb0;
+	if (pb03)
 	{
 	apThis->pb0 = 0;
-	if (!_InterlockedDecrement(&v1->u30))
+	if (!_InterlockedDecrement(&pb03->u30))
 	{
-	v1->V0(1);
+	pb03->V0(1);
 	}
 	}
 }
@@ -2728,11 +2729,11 @@ namespace ns_ActorMagicCaster_ReAddLight {
 void ShadowSceneNode_AddLight_BSLight(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActorMagicCaster_ReAddLight(char* arg0, char* arg1)
+void ActorMagicCaster_ReAddLight(char* self, char* arShadowSceneNode)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xC8));
+    char* value1 = *reinterpret_cast<char**>((self + 0xC8));
     if (value1 != 0) {
-        ShadowSceneNode_AddLight_BSLight(arg1, value1);
+        ShadowSceneNode_AddLight_BSLight(arShadowSceneNode, value1);
     }
 }
 }   // namespace ns_ActorMagicCaster_ReAddLight
@@ -3348,16 +3349,16 @@ uint64_t BShkbAnimationGraph_SetVariableImpl_bool(uint64_t, uint64_t, bool);
 extern unsigned char FixedStrings_strRightGraphName[];
 extern unsigned char FixedStrings_strLeftGraphName[];
 
-uint8_t ActorMagicCaster_InitializeAnimationGraphVariables(uint64_t arg1, uint64_t arg2)
+uint8_t ActorMagicCaster_InitializeAnimationGraphVariables(uint64_t self, uint64_t aspNewGraph)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xac);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0xac);
     if (value1 > 1) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aspNewGraph);
     BShkbAnimationGraph_SetVariableImpl_bool(value2, reinterpret_cast<uintptr_t>(FixedStrings_strRightGraphName), value1 == 1);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0xac);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0xac);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(aspNewGraph);
     BShkbAnimationGraph_SetVariableImpl_bool(value5, reinterpret_cast<uintptr_t>(FixedStrings_strLeftGraphName), value4 == 0);
     return 1;
 }
@@ -3612,39 +3613,39 @@ struct SoundHandle {
     SoundHandle() : id(0xffffffff), flag0(false), flag1(false) {}
 };
 
-uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *a1, uint8_t *a2)
+uint32_t ActorMagicCaster_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t *a2)
 {
     uint32_t v1;
     uint8_t *v2;
     uint8_t *v3;
-    uint8_t *v4;
+    uint8_t *instance;
     char *v5;
     float v6;
 
     v2 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
-    if ((*(int64_t *)v2 == *(int64_t *)(a1 + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(a1 + 0x10)))->QLength(), v1 != 0)) {
-        v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)(self + 0x58) + 0x460)))(*(int64_t **)(self + 0x58));
-        if (!((v3 == (uint8_t *)0x0) || (*(int64_t *)(self + 0x58) == TESObjectREFR_pPlayerRefr))) {
-            v4 = (uint8_t *)BSAudioManager_QInstance();
-            v6 = ((BSAudioManager *)(v4))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v3 + 0xa0)));
+    if ((*(int64_t *)v2 == *(int64_t *)(arEventC + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength(), v1 != 0)) {
+        v3 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject + 0x460)))(*(int64_t * *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject);
+        if (!((v3 == (uint8_t *)0x0) || (*(int64_t *)&((fields::ActorMagicCaster *)self)->spLoadingTask_m_pObject == TESObjectREFR_pPlayerRefr))) {
+            instance = (uint8_t *)BSAudioManager_QInstance();
+            v6 = ((BSAudioManager *)(instance))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v3 + 0xa0)));
         }
         else {
             v6 = 0.0f;
         }
         SoundHandle home_10;
-        v5 = ((char *)(((BSFixedString *)((uint8_t *)(a1 + 0x10)))->QString()));
-        v4 = (uint8_t *)BSAudioManager_QInstance();
-        ((BSAudioManager *)(v4))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&home_10), (char const *)(v5), v6, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
+        v5 = ((char *)(((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QString()));
+        instance = (uint8_t *)BSAudioManager_QInstance();
+        ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&home_10), (char const *)(v5), v6, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
         ((BSSoundHandle *)((uint8_t *)&home_10))->SetObjectToFollow((NiAVObject *)(v3));
         ((BSSoundHandle *)((uint8_t *)&home_10))->Play();
         return 0;
     }
-    if ((FixedStrings_strImod == *(int64_t *)(a1 + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(a1 + 0x10)))->QLength(), v1 != 0)) {
-        ImageSpaceModifierInstanceForm::Trigger(*(BSFixedString const *)((uint8_t *)(a1 + 0x10)));
+    if ((FixedStrings_strImod == *(int64_t *)(arEventC + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength(), v1 != 0)) {
+        ImageSpaceModifierInstanceForm::Trigger(*(BSFixedString const *)((uint8_t *)(arEventC + 0x10)));
         return 0;
     }
-    if ((FixedStrings_strRimod == *(int64_t *)(a1 + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(a1 + 0x10)))->QLength(), v1 != 0)) {
-        ImageSpaceModifierInstanceForm::Stop(*(BSFixedString const *)((uint8_t *)(a1 + 0x10)));
+    if ((FixedStrings_strRimod == *(int64_t *)(arEventC + 8)) && (v1 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength(), v1 != 0)) {
+        ImageSpaceModifierInstanceForm::Stop(*(BSFixedString const *)((uint8_t *)(arEventC + 0x10)));
     }
     return 0;
 }
@@ -5370,10 +5371,10 @@ void* BSLight_GetLight(Object* obj)
 // @f4 0x140c56430
 namespace ns_ActorMagicCaster_IsFlagSet {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ActorMagicCaster_IsFlagSet(char* arg0, uint32_t arg1)
+bool ActorMagicCaster_IsFlagSet(char* self, uint32_t auiFlag)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0xF8));
-    bool value2 = (value1 & arg1) != 0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0xF8));
+    bool value2 = (value1 & auiFlag) != 0;
     return value2;
 }
 }   // namespace ns_ActorMagicCaster_IsFlagSet
@@ -5621,30 +5622,30 @@ namespace
 // @f4 0x140c56920
 namespace ns_BSAttachTechniques_AttachTechniqueInput_SetRoot {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSAttachTechniques_AttachTechniqueInput_SetRoot(char* arg0, char* arg1)
+void BSAttachTechniques_AttachTechniqueInput_SetRoot(char* self, char* apRoot)
 {
-    if (arg1 != 0) {
-        long value1 = _InterlockedIncrement(reinterpret_cast<long*>((arg1 + 0x8)));
+    if (apRoot != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((apRoot + 0x8)));
     }
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    if (value2 != arg1) {
-        if (arg1 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((arg1 + 0x8)));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    if (value2 != apRoot) {
+        if (apRoot != 0) {
+            long interlockedIncrement2 = _InterlockedIncrement(reinterpret_cast<long*>((apRoot + 0x8)));
         }
-        *reinterpret_cast<char**>((arg0 + 0x8)) = arg1;
+        *reinterpret_cast<char**>((self + 0x8)) = apRoot;
         if (value2 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
-            if (value4 == 0) {
+            long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
+            if (interlockedDecrement == 0) {
                 char* value5 = *reinterpret_cast<char**>(value2);
                 (*reinterpret_cast<void (***)(char*)>(value2))[1](value2);
             }
         }
     }
-    if (arg1 != 0) {
-        long value10 = _InterlockedDecrement(reinterpret_cast<long*>((arg1 + 0x8)));
-        if (value10 == 0) {
-            char* value11 = *reinterpret_cast<char**>(arg1);
-            (*reinterpret_cast<void (***)(char*)>(arg1))[1](arg1);
+    if (apRoot != 0) {
+        long interlockedDecrement2 = _InterlockedDecrement(reinterpret_cast<long*>((apRoot + 0x8)));
+        if (interlockedDecrement2 == 0) {
+            char* value11 = *reinterpret_cast<char**>(apRoot);
+            (*reinterpret_cast<void (***)(char*)>(apRoot))[1](apRoot);
         }
     }
 }
@@ -5721,10 +5722,10 @@ bool MagicSystem_CastingSourceArraySmall4::SetSize(uint32_t newSize)
 // @f4 0x140c56a30
 namespace ns_MagicItem_UsesProjectile {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool MagicItem_UsesProjectile(char* arg0)
+bool MagicItem_UsesProjectile(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(arg0))[107](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*)>(self))[107](self);
     bool value3 = result2 == 2;
     return value3;
 }

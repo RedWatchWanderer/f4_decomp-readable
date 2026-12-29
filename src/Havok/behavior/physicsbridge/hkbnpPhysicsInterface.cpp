@@ -1804,7 +1804,7 @@ hkbRagdollInterface * hkbnpPhysicsInterface::createRagdollInterface(hkbCharacter
     uint8_t *v2;
     uint8_t * v3;
     uint8_t *this_00;
-    uint8_t *v4;
+    uint8_t *hkbnpPhysicsInterface2;
 
     v1 = ((char *)(((hkClass *)((uint8_t *)&hknpRagdollDataClass))->getName()));
     v2 = ((uint8_t *)(((hkRootLevelContainer *)(a2))->findObjectByType((char const *)(v1), (void const *)((uint8_t *)0x0))));
@@ -1813,8 +1813,8 @@ hkbRagdollInterface * hkbnpPhysicsInterface::createRagdollInterface(hkbCharacter
         v3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)((int64_t)v3 + 0x58) + 8)))(*(int64_t **)((int64_t)v3 + 0x58),0x60);
         if (this_00 != (uint8_t *)0x0) {
-            v4 = (uint8_t *)hkbnpRagdollInterface_ctor_hkbnpPhysicsInterface(this_00,self,(uint8_t *)v2);
-            return (hkbRagdollInterface *)(v4);
+            hkbnpPhysicsInterface2 = (uint8_t *)hkbnpRagdollInterface_ctor_hkbnpPhysicsInterface(this_00,self,(uint8_t *)v2);
+            return (hkbRagdollInterface *)(hkbnpPhysicsInterface2);
         }
     }
     else {
@@ -3911,12 +3911,12 @@ void hkbnpPhysicsInterface_lock(hkbnpPhysicsInterface* const object)
 namespace ns_hkbnpPhysicsInterface_unlock {
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-void hkbnpPhysicsInterface_unlock(int64_t argument1)
+void hkbnpPhysicsInterface_unlock(int64_t self)
 {
-  if (*(int64_t *)(argument1 + 8) == 0) {
+  if (*(int64_t *)(self + 8) == 0) {
     return;
   }
-                     LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 0x38)));
+                     LeaveCriticalSection((void *)(*(uint64_t *)(self + 0x38)));
   return;
 }
 }   // namespace ns_hkbnpPhysicsInterface_unlock
@@ -4573,12 +4573,12 @@ struct Functor
 void hkbnpPhysicsInterface_onBodyCreatedSignal();
 void hkSignal3_subscribe_hknpBodyCinfo(void* arg1, void* arg2, Functor functor, void* arg3);
 
-void hknpWorldSignals_BodyCreatedSignal_implicitSubscribe(void* arg1, void* arg2, void* arg3)
+void hknpWorldSignals_BodyCreatedSignal_implicitSubscribe(void* self, void* instance, void* slotname)
 {
     Functor functor;
     functor.unk08 = 0;
     functor.unk00 = hkbnpPhysicsInterface_onBodyCreatedSignal;
-    hkSignal3_subscribe_hknpBodyCinfo(arg1, arg2, functor, arg3);
+    hkSignal3_subscribe_hknpBodyCinfo(self, instance, functor, slotname);
 }
 }   // namespace ns_hknpWorldSignals_BodyCreatedSignal_implicitSubscribe
 
@@ -4593,12 +4593,12 @@ struct Context {
 
 void hkSignal2_subscribe_hknpBodyId_hkbnpPhysicsInterface(void* arg1, void* arg2, Context context, void* arg3);
 
-void hknpWorldSignals_BodyDestroyedSignal_implicitSubscribe(void* arg1, void* arg2, void* arg3)
+void hknpWorldSignals_BodyDestroyedSignal_implicitSubscribe(void* self, void* instance, void* slotname)
 {
     Context context;
     context.count = 0;
     context.data = &hkbnpPhysicsInterface_onBodyDestroyedSignal;
-    hkSignal2_subscribe_hknpBodyId_hkbnpPhysicsInterface(arg1, arg2, context, arg3);
+    hkSignal2_subscribe_hknpBodyId_hkbnpPhysicsInterface(self, instance, context, slotname);
 }
 }   // namespace ns_hknpWorldSignals_BodyDestroyedSignal_implicitSubscribe
 
@@ -6765,16 +6765,16 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void hknpStepInput_calcNumberOfThreads(uint64_t arg1, uint64_t arg2)
+void hknpStepInput_calcNumberOfThreads(uint64_t self, uint64_t threadPool)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(arg2)->Invoke();
-        *reinterpret_cast<uint32_t*>(arg1 + 0x14) = 0;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (static_cast<uint32_t>(callResult1) + 1);
+    if (!(threadPool == 0)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(threadPool);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_14*>(threadPool)->Invoke();
+        *reinterpret_cast<uint32_t*>(self + 0x14) = 0;
+        *reinterpret_cast<uint32_t*>(self + 0x10) = (static_cast<uint32_t>(callResult1) + 1);
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = 1;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = 1;
     return;
 }
 }   // namespace ns_hknpStepInput_calcNumberOfThreads

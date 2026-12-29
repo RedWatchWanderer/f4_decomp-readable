@@ -1175,14 +1175,14 @@ extern "C" {
     float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation(void* param);
 }
 
-extern "C" float CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_BGSWorldLocation(void* param_rcx)
+extern "C" float CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_BGSWorldLocation(void* arArg1)
 {
     struct UnkStruct {
         uint64_t unk00;
         void* unk08;
     };
 
-    UnkStruct* self = (UnkStruct*)param_rcx;
+    UnkStruct* self = (UnkStruct*)arArg1;
     return sqrtf(CombatUtilities_CalculateDistanceSquared_TESObjectREFR_BGSWorldLocation(self->unk08));
 }
 }   // namespace ns_CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_BGSWorldLocation
@@ -3064,9 +3064,9 @@ void* NavSearchNode::AddStartNode(const NavSrc* src, float arg3) {
     float dz = z - this->target.z;
     uint32_t packed = (hi << 16) | w;
     float d2 = dx * dx + dy * dy + dz * dz;
-    float r1 = this->p1D8->f1C;
-    float r0 = this->f208;
-    float r = (r1 > r0) ? r1 : r0;
+    float f1C2 = this->p1D8->f1C;
+    float f2082 = this->f208;
+    float r = (f1C2 > f2082) ? f1C2 : f2082;
     float dist = 0.0f;
     if (d2 < 0.0f) {
         dist = -sqrtf(d2);
@@ -3121,7 +3121,7 @@ struct NavSearchNode {
     void* CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyInvestigateLocation(const NavSrc* src, float arg3);
 };
 
-void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyInvestigateLocation(const NavSrc* src, float arg3) {
+void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyInvestigateLocation(const NavSrc* src, float arStartNode) {
     NavSub* sub = this->p170;
     uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, const_cast<NavVec3*>(&src->pos), sub->fC0)) ? 1 : 0;
     uint8_t fl = ((uint8_t)hit) ? 4 : 0;
@@ -3141,16 +3141,16 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyIn
     float dz = z - this->target.z;
     uint32_t packed = (hi << 16) | w;
     float d2 = dx * dx + dy * dy + dz * dz;
-    float r1 = this->p1D8->f1C;
-    float r0 = this->f208;
-    float r = (r1 > r0) ? r1 : r0;
+    float f1C2 = this->p1D8->f1C;
+    float f2082 = this->f208;
+    float r = (f1C2 > f2082) ? f1C2 : f2082;
     float dist = 0.0f;
     if (d2 < 0.0f) {
         dist = -sqrtf(d2);
     } else if (d2 > r * r) {
         dist = sqrtf(d2) - r;
     }
-    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arg3, dist);
+    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arStartNode, dist);
     if (!this->p120) this->p120 = res;
     return res;
 }

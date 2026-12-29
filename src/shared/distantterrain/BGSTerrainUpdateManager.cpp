@@ -10,6 +10,8 @@
 #include "shared/Member18_Object.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/QueuedObject.h"
+#include "fields/BGSQueuedTerrainDowngrade.h"
+#include "fields/BGSTerrainNode.h"
 
 // @f4 0x1407c8530
 namespace ns_BGSQueuedTerrainUpgrade_ctor {
@@ -318,15 +320,15 @@ namespace ns_BGSQueuedTerrainDowngrade_ctor {
 extern "C" uint8_t BGSQueuedTerrainDowngrade_vftable[];
 void BGSBtrDB_Request(uint64_t, uint64_t, uint32_t, uint64_t, uint16_t);
 
-uint64_t * BGSQueuedTerrainDowngrade_ctor(uint64_t *arg1, int64_t arg2)
+uint64_t * BGSQueuedTerrainDowngrade_ctor(uint64_t *self, int64_t apNode)
 {
-  *(uint8_t *)((int64_t)arg1 + 0x14) = 0;
-  *arg1 = (uint64_t)BGSQueuedTerrainDowngrade_vftable;
-  arg1[3] = 0;
-  *(uint32_t *)(arg1 + 2) = 1;
-  arg1[1] = arg2;
-  BGSBtrDB_Request((uint64_t)(arg1 + 3), (uint64_t)(arg2), (uint32_t)(*(uint32_t *)(arg2 + 0x40) >> 0x15 & 0x3fc), (uint64_t)(*(uint16_t *)(arg2 + 0x48)), (uint64_t)(*(uint16_t *)(arg2 + 0x4a)));
-  return arg1;
+  *(uint8_t *)&((fields::BGSQueuedTerrainDowngrade *)self)->bCancelled = 0;
+  *self = (uint64_t)BGSQueuedTerrainDowngrade_vftable;
+  self[3] = 0;
+  *(uint32_t *)(self + 2) = 1;
+  self[1] = apNode;
+  BGSBtrDB_Request((uint64_t)(self + 3), (uint64_t)(apNode), (uint32_t)(((fields::BGSTerrainNode *)apNode)->uiNodeState >> 0x15 & 0x3fc), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellX), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellY));
+  return self;
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_ctor
 
@@ -437,8 +439,8 @@ unsigned __int64 BSResource_RHandleType_operator_assign_BGSTerrainChunk(void*, u
 
 void BGSQueuedTerrainDowngrade_Cancel(Object* apThis)
 {
-	unsigned __int64 r0 = BSResource_RHandleType_operator_assign_BGSTerrainChunk(&apThis->k18, 0);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 bGSTerrainChunk = BSResource_RHandleType_operator_assign_BGSTerrainChunk(&apThis->k18, 0);
+	unsigned __int64 v0 = bGSTerrainChunk;
 	apThis->u14 = 1;
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_Cancel
@@ -471,17 +473,17 @@ namespace ns_BGSQueuedTerrainInitialLoad_Perform {
 uint64_t BGSTerrainChunk_Attach(uint64_t);
 uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager(uint64_t, uint64_t);
 
-void BGSQueuedTerrainInitialLoad_Perform(uint64_t arg1)
+void BGSQueuedTerrainInitialLoad_Perform(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value131 + 0x20);
     BGSTerrainChunk_Attach(value171);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager((value261 + 8), arg1 + 0x18);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager((value261 + 8), self + 0x18);
+    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) & 0xffffffe5u);
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) | 4);
-    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value551 + 0x38);
     if (value591 == 0) {
         return;
@@ -1016,8 +1018,8 @@ unsigned __int64 BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BG
 
 void BGSQueuedObjectDowngrade_Cancel(Object* apThis)
 {
-	unsigned __int64 r0 = BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&apThis->k18, 0);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 bGSDistantObjectBlock = BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&apThis->k18, 0);
+	unsigned __int64 v0 = bGSDistantObjectBlock;
 	apThis->u14 = 1;
 }
 }   // namespace ns_BGSQueuedObjectDowngrade_Cancel
@@ -1051,20 +1053,20 @@ uint64_t BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrain
 uint64_t BGSDistantObjectBlock_Attach(uint64_t);
 uint64_t BGSTerrainNode_StartFade(uint64_t, uint32_t);
 
-void BGSQueuedObjectInitialLoad_Perform(uint64_t arg1)
+void BGSQueuedObjectInitialLoad_Perform(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager((value131 + 16), arg1 + 0x18);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager((value131 + 16), self + 0x18);
+    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint32_t*>(value261 + 0x40) = (*reinterpret_cast<const uint32_t*>(value261 + 0x40) & 0xfffffe9fu);
     *reinterpret_cast<uint32_t*>(value261 + 0x40) = (*reinterpret_cast<const uint32_t*>(value261 + 0x40) | 0x80);
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value441 + 0x10);
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value481 + 0x20);
     BGSDistantObjectBlock_Attach(value521);
-    const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value611 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     BGSTerrainNode_StartFade(value611, 0x8000);
-    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value751 + 0x38);
     if (value791 == 0) {
         return;

@@ -107,27 +107,27 @@ public:
 uint64_t AITimeStamp_LoadGame(uint64_t, uint64_t);
 uint64_t BGSWorldLocation_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatUnreachableTarget_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(arg2, arg1);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_21*>(arg2)->Invoke();
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_21*>(apLoadGameBuffer)->Invoke();
     if (static_cast<uint8_t>(callResult2) < 8) {
-        const uint64_t callResult3 = BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x20, 4, 4);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4f*>(arg2)->Invoke();
+        const uint64_t callResult3 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apLoadGameBuffer);
+        const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->Invoke();
         if (static_cast<uint8_t>(callResult4) < 8) {
             return callResult4;
         }
-        const uint64_t callResult5 = AITimeStamp_LoadGame(arg1 + 0x24, arg2);
+        const uint64_t callResult5 = AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
         return callResult5;
     }
-    const uint64_t callResult3 = BGSWorldLocation_LoadGame(arg1 + 0x8, arg2);
-    const uint64_t callResult4 = BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x20, 4, 4);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_4f*>(arg2)->Invoke();
+    const uint64_t callResult3 = BGSWorldLocation_LoadGame(self + 0x8, apLoadGameBuffer);
+    const uint64_t callResult4 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->Invoke();
     if (static_cast<uint8_t>(callResult5) < 8) {
         return callResult5;
     }
-    const uint64_t callResult6 = AITimeStamp_LoadGame(arg1 + 0x24, arg2);
+    const uint64_t callResult6 = AITimeStamp_LoadGame(self + 0x24, apLoadGameBuffer);
     return callResult6;
 }
 }   // namespace ns_CombatUnreachableTarget_LoadGame
@@ -268,21 +268,21 @@ void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void CombatState_dtor(int64_t *arg1)
+void CombatState_dtor(int64_t *self)
 {
-  if (arg1[0x13] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(arg1 + 0x13));
-    *(uint32_t *)(arg1 + 0x15) = 0;
+  if (self[0x13] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x13));
+    *(uint32_t *)(self + 0x15) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(arg1 + 0x15));
-  BSTArrayHeapAllocator_dtor((uint64_t)(arg1 + 0x13));
-  BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_dtor((uint64_t)(arg1 + 0x10));
-  if (*arg1 != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(arg1));
-    *(uint32_t *)(arg1 + 2) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 0x15));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x13));
+  BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x10));
+  if (*self != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(arg1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(arg1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_CombatState_dtor
@@ -1336,14 +1336,14 @@ float TESAIForm_GetConfidenceLevel_uchar(uint8_t);
 
 extern float real_42c80000;
 
-uint8_t CombatState_BoostConfidence(uint64_t arg1)
+uint8_t CombatState_BoostConfidence(uint64_t self)
 {
-    const uint8_t value91 = *reinterpret_cast<const uint8_t*>(arg1 + 0x6f);
+    const uint8_t value91 = *reinterpret_cast<const uint8_t*>(self + 0x6f);
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(value91)) >= 4)) {
         const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
         const float value231 = real_42c80000;
         if (!(callResult181 >= value231)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x6f) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x6f) + 1);
+            *reinterpret_cast<uint8_t*>(self + 0x6f) = (*reinterpret_cast<const uint8_t*>(self + 0x6f) + 1);
             return 1;
         } else {
             return 0;
@@ -1370,8 +1370,8 @@ extern float AITimer_fTimer;
 
 float CombatState_GetContinuousDamageTaken(Object* apThis)
 {
-	float v0 = AITimer_fTimer - apThis->f5c;
-	if ((v0) >= 1.0f)
+	float f5c2 = AITimer_fTimer - apThis->f5c;
+	if ((f5c2) >= 1.0f)
 	{
 	return 0.0f;
 	}
@@ -1592,7 +1592,7 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
     float result3;
     float value10;
     float result4;
-    bool value12;
+    bool fThreatRatio2;
     Object6* sub2;
     long result5;
     void* result6;
@@ -1630,12 +1630,12 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
                         value10 = value10 + apThis->fConfidenceModifier;
                     }
                     result4 = TESAIForm_GetConfidenceLevel_float(value10);
-                    value12 = (result4 > apThis->fThreatRatio);
+                    fThreatRatio2 = (result4 > apThis->fThreatRatio);
                     goto L_cc;
                 }
             }
         }
-        value12 = 1;
+        fThreatRatio2 = 1;
         L_cc:
         if (value5 != 0)
         {
@@ -1646,7 +1646,7 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
                 result6 = sub2->vf1();
             }
         }
-        return value12;
+        return fThreatRatio2;
     }
     return 0;
 }
@@ -1656,9 +1656,9 @@ bool CombatState_CheckShouldFlee(CombatState* apThis)
 namespace ns_CombatState_IsHiding {
 extern uint32_t HidingBlackboardFlag_uiFlag;
 
-bool CombatState_IsHiding(uint64_t arg1)
+bool CombatState_IsHiding(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x48);
     const uint32_t value4 = HidingBlackboardFlag_uiFlag;

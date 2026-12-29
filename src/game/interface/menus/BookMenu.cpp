@@ -371,8 +371,8 @@ unsigned char BookMenu_ShouldHandleEvent(Object* apThis)
 {
 	if (apThis->u108)
 	{
-	unsigned char r0 = IMenu_ShouldHandleEvent();
-	unsigned __int64 v0 = r0;
+	unsigned char shouldHandleEvent = IMenu_ShouldHandleEvent();
+	unsigned __int64 v0 = shouldHandleEvent;
 	if ((unsigned char)v0)
 	{
 	return 1;
@@ -857,15 +857,15 @@ namespace ns_BookMenu_Call {
 void BookMenu_SetButtonVisibility(char*, uint32_t, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BookMenu_Call(char* arg0, char* arg1)
+void BookMenu_Call(char* self, char* arParams)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((arParams + 0x28));
     if (value1 == 3) {
-        char* value2 = *reinterpret_cast<char**>((arg1 + 0x20));
+        char* value2 = *reinterpret_cast<char**>((arParams + 0x20));
         uint32_t value3 = *reinterpret_cast<uint32_t*>((value2 + 0x50));
         uint32_t value4 = *reinterpret_cast<uint32_t*>((value2 + 0x30));
         uint32_t value5 = *reinterpret_cast<uint32_t*>((value2 + 0x10));
-        BookMenu_SetButtonVisibility(arg0, value5, value4, value3);
+        BookMenu_SetButtonVisibility(self, value5, value4, value3);
     }
 }
 }   // namespace ns_BookMenu_Call
@@ -875,14 +875,14 @@ namespace ns_BookMenu_SetBookVisibility {
 extern char* pBookMenu;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BookMenu_SetBookVisibility(uint8_t arg0)
+void BookMenu_SetBookVisibility(uint8_t aVisible)
 {
     char* value1 = pBookMenu;
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((value1 + 0x118));
         if (value2 != 0) {
             char* value3 = *reinterpret_cast<char**>(value2);
-            bool value4 = arg0 == 0;
+            bool value4 = aVisible == 0;
             (*reinterpret_cast<void (***)(char*, bool)>(value2))[45](value2, value4);
         }
         return;
@@ -1037,10 +1037,10 @@ namespace ns_BookMenu_ModifyInitialAnimationStateImpl {
 extern char strOpen[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BookMenu_ModifyInitialAnimationStateImpl(char* p0)
+void BookMenu_ModifyInitialAnimationStateImpl(char* self)
 {
-    char* v1 = *reinterpret_cast<char**>(p0);
-    (*reinterpret_cast<void (***)(char*, char*)>(p0))[1](p0, strOpen);
+    char* v1 = *reinterpret_cast<char**>(self);
+    (*reinterpret_cast<void (***)(char*, char*)>(self))[1](self, strOpen);
 }
 }   // namespace ns_BookMenu_ModifyInitialAnimationStateImpl
 

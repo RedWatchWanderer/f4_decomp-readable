@@ -242,12 +242,8 @@ public:
 TESObjectARMO::TESObjectARMO()
 {
     formType = 0x1d;
-#ifdef __clang__
     // The reduced class declaration omits virtual slots before InitializeData.
     TESObjectARMO::InitializeData();
-#else
-    InitializeData();
-#endif
 }
 }   // namespace ns_TESObjectARMO_ctor
 

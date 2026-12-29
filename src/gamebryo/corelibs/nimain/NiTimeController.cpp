@@ -10,6 +10,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "fields/NiTimeController.h"
 
 // @f4 0x141ba6410
 namespace ns_NiTimeController_CopyMembers {
@@ -231,31 +232,31 @@ typedef uint64_t (*StoredCallback5)(uint64_t, uint64_t, uint64_t);
 void NiObject_LoadBinary();
 void NiStream_ReadLinkID(uint64_t);
 
-void NiTimeController_LoadBinary(int64_t argument1,int64_t argument2)
+void NiTimeController_LoadBinary(int64_t self,int64_t kStream)
 
 {
   int64_t *value1;
   int64_t value2;
 
   NiObject_LoadBinary();
-  NiStream_ReadLinkID((uint64_t)(argument2));
-  value1 = *(int64_t **)(argument2 + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x10), (uint64_t)(2));
+  NiStream_ReadLinkID((uint64_t)(kStream));
+  value1 = *(int64_t **)(kStream + 0x398);
+  value2 = (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x10), (uint64_t)(2));
   value1[1] = value1[1] + value2;
-  value1 = *(int64_t **)(argument2 + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x14), (uint64_t)(4));
+  value1 = *(int64_t **)(kStream + 0x398);
+  value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x14), (uint64_t)(4));
   value1[1] = value1[1] + value2;
-  value1 = *(int64_t **)(argument2 + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x18), (uint64_t)(4));
+  value1 = *(int64_t **)(kStream + 0x398);
+  value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x18), (uint64_t)(4));
   value1[1] = value1[1] + value2;
-  value1 = *(int64_t **)(argument2 + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x1c), (uint64_t)(4));
+  value1 = *(int64_t **)(kStream + 0x398);
+  value2 = (*reinterpret_cast<const StoredCallback4*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x1c), (uint64_t)(4));
   value1[1] = value1[1] + value2;
-  value1 = *(int64_t **)(argument2 + 0x398);
-  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(argument1 + 0x20), (uint64_t)(4));
+  value1 = *(int64_t **)(kStream + 0x398);
+  value2 = (*reinterpret_cast<const StoredCallback5*>((*value1 + 0x28)))((uint64_t)(value1), (uint64_t)(self + 0x20), (uint64_t)(4));
   value1[1] = value1[1] + value2;
-  NiStream_ReadLinkID((uint64_t)(argument2));
-  *(uint16_t *)(argument1 + 0x10) = *(uint16_t *)(argument1 + 0x10) & 0xff7f | 0x40;
+  NiStream_ReadLinkID((uint64_t)(kStream));
+  ((fields::NiTimeController *)self)->m_uFlags_Flags = ((fields::NiTimeController *)self)->m_uFlags_Flags & 0xff7f | 0x40;
   return;
 }
 }   // namespace ns_NiTimeController_LoadBinary
@@ -273,15 +274,15 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiTimeController_LinkObject(uint64_t arg1, uint64_t arg2)
+uint64_t NiTimeController_LinkObject(uint64_t self, uint64_t kStream)
 {
-    const uint64_t callResult191 = NiStream_GetObjectFromLinkID(arg2);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t callResult191 = NiStream_GetObjectFromLinkID(kStream);
+    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (!(value241 == callResult191)) {
         if (!(callResult191 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult191)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x40) = callResult191;
+        *reinterpret_cast<uint64_t*>(self + 0x40) = callResult191;
         if (!(value241 == 0)) {
             const uint32_t atomicValue511 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (!(atomicValue511 != 0)) {
@@ -290,8 +291,8 @@ uint64_t NiTimeController_LinkObject(uint64_t arg1, uint64_t arg2)
             }
         }
     }
-    const uint64_t callResult661 = NiStream_GetObjectFromLinkID(arg2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = callResult661;
+    const uint64_t callResult661 = NiStream_GetObjectFromLinkID(kStream);
+    *reinterpret_cast<uint64_t*>(self + 0x38) = callResult661;
     return callResult661;
 }
 }   // namespace ns_NiTimeController_LinkObject

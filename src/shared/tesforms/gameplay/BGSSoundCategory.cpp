@@ -36,14 +36,14 @@ struct Cls {
     void* v30;              // +0x30 BSISoundCategory vtable
 };
 
-void BGSSoundCategory_dtor(Cls* p1)
+void BGSSoundCategory_dtor(Cls* self)
 {
-    p1->v00 = &BGSSoundCategory_vftable_TESForm;
-    p1->v20 = &BGSSoundCategory_vftable_TESFullName;
-    p1->v30 = &BSISoundCategory_vftable;
-    BSFixedStringCS_dtor(p1->member);
-    p1->v20 = &BaseFormComponent_vftable;
-    TESForm_dtor(p1);
+    self->v00 = &BGSSoundCategory_vftable_TESForm;
+    self->v20 = &BGSSoundCategory_vftable_TESFullName;
+    self->v30 = &BSISoundCategory_vftable;
+    BSFixedStringCS_dtor(self->member);
+    self->v20 = &BaseFormComponent_vftable;
+    TESForm_dtor(self);
 }
 }   // namespace ns_BGSSoundCategory_dtor
 
@@ -524,20 +524,20 @@ uint64_t BSTEventSource_Notify_BGSSoundCategoryUtils(uint64_t, uint64_t);
 
 extern unsigned char BGSSoundCategoryUtils_MenuVolChangedSrc[];
 
-void BGSSoundCategory_SetCategoryVolume(uint64_t arg1, float arg2)
+void BGSSoundCategory_SetCategoryVolume(uint64_t self, float afNewVolume)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         float value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x30);
-    *reinterpret_cast<float*>(arg1 + 0x18) = arg2;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x30);
+    *reinterpret_cast<float*>(self + 0x18) = afNewVolume;
     if ((static_cast<uint8_t>((value1 >> 1)) & 1) == 0) {
         return;
     }
-    localState1.value2 = arg2;
-    localState1.value1 = arg1 - 0x30;
+    localState1.value2 = afNewVolume;
+    localState1.value1 = self - 0x30;
     BSTEventSource_Notify_BGSSoundCategoryUtils(reinterpret_cast<uintptr_t>(BGSSoundCategoryUtils_MenuVolChangedSrc), reinterpret_cast<uintptr_t>(&localState1));
     return;
 }

@@ -1558,7 +1558,7 @@ void BSScrapArrayAllocator_Deallocate(__int64);
 __int64 BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(__int64, __int64, __int64, float, __int64);
 void AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(__int64, __int64);
 
-__int64 AddConnectedPreferredMeshes(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
+__int64 AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginInfo, __int64 arOrigin, __int64 aspLoadedNavmeshes)
 {
     struct { __int64 q[6]; } lframe;
     __int64 v1008;
@@ -1602,8 +1602,8 @@ __int64 AddConnectedPreferredMeshes(__int64 a0, __int64 a1, __int64 a2, __int64 
     __int64 t18;
     __int64 t19;
     __int64 t25;
-    v1008 = (unsigned int)(*(unsigned short*)((char*)((__int64)(a1)) + 58));
-    if ((unsigned short)*(unsigned short*)((char*)((__int64)(a1)) + 88) < (unsigned short)(v1008)) {
+    v1008 = (unsigned int)(*(unsigned short*)((char*)((__int64)(arOriginInfo)) + 58));
+    if ((unsigned short)*(unsigned short*)((char*)((__int64)(arOriginInfo)) + 88) < (unsigned short)(v1008)) {
         v1013 = (unsigned int)((unsigned int)0);
         v1014 = (__int64)((__int64)&lframe + (__int64)40);
         *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1013);
@@ -1624,8 +1624,8 @@ __int64 AddConnectedPreferredMeshes(__int64 a0, __int64 a1, __int64 a2, __int64 
         v1049 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS));
         v1057 = (float)((vc0*)(v1047))->s0();
         v1063 = (__int64)((__int64)&lframe + (__int64)16);
-        v1064 = (__int64)(a2);
-        v1065 = (__int64)(a1);
+        v1064 = (__int64)(arOrigin);
+        v1065 = (__int64)(arOriginInfo);
         v1066 = (__int64)(v1049);
         v1067 = (float)(v1057);
         BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint((__int64)(v1066), (__int64)(v1065), (__int64)(v1064), (float)(v1067), (__int64)(v1063));
@@ -1640,9 +1640,9 @@ __int64 AddConnectedPreferredMeshes(__int64 a0, __int64 a1, __int64 a2, __int64 
                 v1087 = (__int64)((__int64)&v_lh1);
                 v1088 = (unsigned int)(v1086);
                 BSCRC32_GenerateCRC_2((__int64)(v1087), (int)((int)(v1088)), (int)((int)(v1084)));
-                v1102 = (__int64)(*(__int64*)((char*)(a3) + 40));
+                v1102 = (__int64)(*(__int64*)((char*)(aspLoadedNavmeshes) + 40));
                 if (v1102 != (__int64)0) {
-                    v1103 = (unsigned int)(*(int*)((char*)(a3) + 12));
+                    v1103 = (unsigned int)(*(int*)((char*)(aspLoadedNavmeshes) + 12));
                     v1104 = (unsigned int)(v_lh1);
                     v1105 = (unsigned int)(v1103 - (unsigned int)1);
                     v1106 = (__int64)(v1105 & v1104);
@@ -1656,11 +1656,11 @@ __int64 AddConnectedPreferredMeshes(__int64 a0, __int64 a1, __int64 a2, __int64 
                             if ((int)*(int*)((char*)(v1108)) != (int)(v1086)) {
                                 v1108 = (__int64)(*(__int64*)((char*)(v1108) + 16));
                                 if (v1108 == (__int64)0) goto LCopy;
-                                if (v1108 != (__int64)*(__int64*)((char*)(a3) + 24)) goto LocalL;
+                                if (v1108 != (__int64)*(__int64*)((char*)(aspLoadedNavmeshes) + 24)) goto LocalL;
                                 goto LCopy;
                             }
                             v1109 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-                            v1110 = (__int64)(a0);
+                            v1110 = (__int64)(arOutAllowedMeshesA);
                             t25 = (__int64)(v1083 << (int)3);
                             v1111 = (__int64)(v1109 + t25);
                             AddUnique_BSNavmeshInfo_BSScrapArrayAllocator((__int64)(v1110), (__int64)(v1111));
@@ -1690,30 +1690,30 @@ void AddLoadedPathMeshes(uint64_t, uint64_t, uint32_t, uint32_t, uint64_t);
 void AddConnectedPreferredMeshes(uint64_t, uint64_t, uint64_t, uint64_t);
 void UseAllLoadedNavmeshes(uint64_t, uint64_t);
 
-void SetAllowedNavmeshArray(short arg1,int64_t arg2,uint64_t arg3,uint32_t arg4, uint64_t arg5,uint32_t arg6,uint64_t arg7,uint64_t arg8)
+void SetAllowedNavmeshArray(short aiPass,int64_t arOutAllowedMeshesA,uint64_t arPathSoFar,uint32_t auiFirstLoadedVirtualNode, uint64_t arStartLocation,uint32_t auiLastLoadedVirtualNode,uint64_t arEndLocation,uint64_t aspLoadedNavmeshes)
 {
   uint32_t value1;
   int64_t value2;
   int64_t value3;
 
-  if (arg1 == 0) {
-    AddLoadedPathMeshes((uint64_t)(arg2), (uint64_t)(arg3), (uint32_t)(arg4), (uint32_t)(arg6), (uint64_t)(arg8));
-    value1 = *(uint32_t *)(arg2 + 0x18);
+  if (aiPass == 0) {
+    AddLoadedPathMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(arPathSoFar), (uint32_t)(auiFirstLoadedVirtualNode), (uint32_t)(auiLastLoadedVirtualNode), (uint64_t)(aspLoadedNavmeshes));
+    value1 = *(uint32_t *)(arOutAllowedMeshesA + 0x18);
     if (value1 == 0) {
-      UseAllLoadedNavmeshes((uint64_t)(arg2), (uint64_t)(arg8));
+      UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(aspLoadedNavmeshes));
       return;
     }
     if (value1 <= uSmallNavmeshInfoPathSC_uValue_str) {
-      value2 = **(int64_t **)(arg2 + 8);
-      value3 = (*(int64_t **)(arg2 + 8))[value1 - 1];
+      value2 = **(int64_t **)(arOutAllowedMeshesA + 8);
+      value3 = (*(int64_t **)(arOutAllowedMeshesA + 8))[value1 - 1];
       if ((value2 != 0) && (value3 != 0)) {
-        AddConnectedPreferredMeshes((uint64_t)(arg2), (uint64_t)(value2), (uint64_t)(arg5), (uint64_t)(arg8));
-        AddConnectedPreferredMeshes((uint64_t)(arg2), (uint64_t)(value3), (uint64_t)(arg7), (uint64_t)(arg8));
+        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value2), (uint64_t)(arStartLocation), (uint64_t)(aspLoadedNavmeshes));
+        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value3), (uint64_t)(arEndLocation), (uint64_t)(aspLoadedNavmeshes));
       }
     }
   }
-  else if (arg1 == 1) {
-    UseAllLoadedNavmeshes((uint64_t)(arg2), (uint64_t)(arg8));
+  else if (aiPass == 1) {
+    UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(aspLoadedNavmeshes));
     return;
   }
   return;
@@ -1881,23 +1881,23 @@ extern uint8_t NiPoint3_ZERO[];
 extern void BSPathingLocation_dtor(uint64_t);
 extern void BSPathingNode_ctor_BSPathingLocation_NiPoint3(uint64_t, uint64_t, uint64_t);
 
-void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation(int64_t argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4)
+void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation(int64_t self,uint64_t aiStartIndex,uint32_t aiCount,uint64_t aP0)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *(int64_t *)(argument1 + 8) + (argument2 & 0xffffffff) * 0x48;
-  if (argument3 != 0) {
-    value2 = (uint64_t)argument3;
+  value1 = *(int64_t *)(self + 8) + (aiStartIndex & 0xffffffff) * 0x48;
+  if (aiCount != 0) {
+    value2 = (uint64_t)aiCount;
     do {
       if (value1 != 0) {
-        BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint64_t)(value1), (uint64_t)(argument4), (uint64_t)(NiPoint3_ZERO));
+        BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint64_t)(value1), (uint64_t)(aP0), (uint64_t)(NiPoint3_ZERO));
       }
       value1 = value1 + 0x48;
       value2 = value2 - 1;
     } while (value2 != 0);
   }
-  BSPathingLocation_dtor((uint64_t)(argument4));
+  BSPathingLocation_dtor((uint64_t)(aP0));
   return;
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation
@@ -3789,18 +3789,18 @@ uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_BSPathBuilder(char* arg0, uint32_t arg1)
+uint32_t BSTArray_InsertUninitialized_BSPathBuilder(char* self, uint32_t aiIndex)
 {
     struct Local30 {
         char* f0;
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x10);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSPathBuilder

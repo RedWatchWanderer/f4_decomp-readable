@@ -1192,13 +1192,13 @@ ConcreteFormFactory<BGSMovementType, 131>::ConcreteFormFactory(const char* name)
 namespace ns_Movement_TypeData_ctor {
 uint64_t BSFixedString_ctor();
 
-uint64_t Movement_TypeData_ctor(uint64_t arg1)
+uint64_t Movement_TypeData_ctor(uint64_t self)
 {
     BSFixedString_ctor();
-    __stosd(reinterpret_cast<unsigned long*>(arg1 + 0x8), static_cast<unsigned long>(0), static_cast<uint64_t>(0x1c));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x78) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x7c) = 0x3dcccccd;
-    return arg1;
+    __stosd(reinterpret_cast<unsigned long*>(self + 0x8), static_cast<unsigned long>(0), static_cast<uint64_t>(0x1c));
+    *reinterpret_cast<uint32_t*>(self + 0x78) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x7c) = 0x3dcccccd;
+    return self;
 }
 }   // namespace ns_Movement_TypeData_ctor
 

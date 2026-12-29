@@ -17,6 +17,7 @@
 #include "shared/IMovementTweenerAgent.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "BSPathingLocation.h"
+#include "stddef.h"
 
 // @f4 0x1425512a0
 namespace ns_MovementHandlerAgentStandard_ctor {
@@ -562,11 +563,9 @@ private:
 // src: PC_PDB_2019 0x1425527e0
 void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& stream)
 {
-#ifdef __clang__
-    static_assert(__builtin_offsetof(MovementHandlerAgentStandard, idleSelection) == 0x30, "idle");
-    static_assert(__builtin_offsetof(MovementHandlerAgentStandard, currentState) == 0x70, "state");
-    static_assert(__builtin_offsetof(MovementHandlerAgentStandard, useRequestedMovement) == 0x74, "movement");
-#endif
+    static_assert(offsetof(MovementHandlerAgentStandard, idleSelection) == 0x30, "idle");
+    static_assert(offsetof(MovementHandlerAgentStandard, currentState) == 0x70, "state");
+    static_assert(offsetof(MovementHandlerAgentStandard, useRequestedMovement) == 0x74, "movement");
     idleSelection.LoadGame(stream);
     ReadPoint(stream, lastPositionDelta);
     ReadPoint(stream, lastRotationDelta);

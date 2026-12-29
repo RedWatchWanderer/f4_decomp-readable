@@ -310,12 +310,12 @@ extern "C" SubObj* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(SubObj* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(Host* self);
 
-void BSiStateTaggingGenerator_updateSync(Host* self, Arg2* arg2) {
+void BSiStateTaggingGenerator_updateSync(Host* self, Arg2* arContext) {
     void* p90 = self->unk90;
     if (p90) {
-        void* key = arg2->cached;
+        void* key = arContext->cached;
         if (!key) {
-            key = arg2->vtbl->fn80;
+            key = arContext->vtbl->fn80;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
         if (!self->obj78) {
@@ -378,9 +378,9 @@ Object* BSiStateTaggingGenerator_ctor(Object* apThis, Arg1* apArg1)
 	apThis->pVtable = BSiStateTaggingGenerator_vftable;
 	apThis->u90 = apArg1->u90;
 	apThis->u98 = apArg1->u98;
-	unsigned int v0 = apArg1->u9c;
+	unsigned int u9c2 = apArg1->u9c;
 	apThis->u30 = apThis->u30 | 1;
-	apThis->u9c = v0;
+	apThis->u9c = u9c2;
 	return apThis;
 }
 }   // namespace ns_BSiStateTaggingGenerator_ctor_2
@@ -495,15 +495,15 @@ public:
 
 extern uint64_t IiStateTaggingListenerSingleton_pInstance;
 
-void BSiStateTaggingStateListener_onEnterImplementation(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSiStateTaggingStateListener_onEnterImplementation(uint64_t self, uint64_t arContext, uint64_t arStateMachine)
 {
     const uint64_t value1 = IiStateTaggingListenerSingleton_pInstance;
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x14);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    reinterpret_cast<DispatchInterface_22*>(value1)->Invoke(arg2, arg3, value4, value2);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x14);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    reinterpret_cast<DispatchInterface_22*>(value1)->Invoke(arContext, arStateMachine, value4, value2);
     return;
 }
 }   // namespace ns_BSiStateTaggingStateListener_onEnterImplementation
@@ -519,15 +519,15 @@ public:
 
 extern uint64_t IiStateTaggingListenerSingleton_pInstance;
 
-void BSiStateTaggingStateListener_onExitImplementation(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSiStateTaggingStateListener_onExitImplementation(uint64_t self, uint64_t arContext, uint64_t arStateMachine)
 {
     const uint64_t value1 = IiStateTaggingListenerSingleton_pInstance;
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x14);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    reinterpret_cast<DispatchInterface_22*>(value1)->Invoke(arg2, arg3, value4, value2);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x14);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    reinterpret_cast<DispatchInterface_22*>(value1)->Invoke(arContext, arStateMachine, value4, value2);
     return;
 }
 }   // namespace ns_BSiStateTaggingStateListener_onExitImplementation
@@ -604,11 +604,11 @@ struct Tls {
     void* unk58;
 };
 
-extern "C" void hkbBehaviorGraph_copySyncInfo_0_1(Cls* self, void* arg2, Cls* arg3)
+extern "C" void hkbBehaviorGraph_copySyncInfo_0_1(Cls* self, void* from, Cls* to)
 {
     void* rax = hkbBehaviorGraph_getNodeClone(self);
     void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x78);
-    if (arg3->unk78 == nullptr) {
+    if (to->unk78 == nullptr) {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
         void** vtbl = *reinterpret_cast<void***>(obj);
@@ -616,9 +616,9 @@ extern "C" void hkbBehaviorGraph_copySyncInfo_0_1(Cls* self, void* arg2, Cls* ar
         if (mem != nullptr) {
             mem = hkbGeneratorSyncInfo_ctor(mem);
         }
-        arg3->unk78 = mem;
+        to->unk78 = mem;
     }
-    void* dst = arg3->unk78;
+    void* dst = to->unk78;
     hkString_memCpy(dst, rdi, 0xa8);
     *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(dst) + 0x8e) = 0;
 }
@@ -1047,8 +1047,8 @@ unsigned __int64 hkString_memCpy(Object*, unsigned __int64, unsigned int);
 
 void hkbGeneratorSyncInfo_operator_assign(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = hkString_memCpy(apThis, auiArg1, 0xa8);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 memCpy = hkString_memCpy(apThis, auiArg1, 0xa8);
+	unsigned __int64 v0 = memCpy;
 	apThis->u8e = 0;
 }
 }   // namespace ns_hkbGeneratorSyncInfo_operator_assign

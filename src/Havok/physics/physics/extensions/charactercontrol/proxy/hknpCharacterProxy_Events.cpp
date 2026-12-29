@@ -209,7 +209,7 @@ struct Owner
     uint32_t listenerCount;
 };
 
-void hknpCharacterProxyInternals_fireConstraintsProcessed(Owner* owner, void* arg1, void* arg2)
+void hknpCharacterProxyInternals_fireConstraintsProcessed(Owner* owner, void* manifold, void* input)
 {
     uint32_t count = owner->listenerCount;
     if (count == 0)
@@ -219,7 +219,7 @@ void hknpCharacterProxyInternals_fireConstraintsProcessed(Owner* owner, void* ar
     for (; index >= 0; --index)
     {
         Listener* listener = owner->listeners[index];
-        listener->unk20(owner, arg1, arg2);
+        listener->unk20(owner, manifold, input);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireConstraintsProcessed
@@ -245,7 +245,7 @@ struct Owner
     uint32_t listenerCount;
 };
 
-void hknpCharacterProxyInternals_fireCharacterInteraction(Owner* owner, void* arg1, void* arg2)
+void hknpCharacterProxyInternals_fireCharacterInteraction(Owner* owner, void* otherProxy, void* contact)
 {
     uint32_t count = owner->listenerCount;
     if (count == 0)
@@ -255,7 +255,7 @@ void hknpCharacterProxyInternals_fireCharacterInteraction(Owner* owner, void* ar
     for (; index >= 0; --index)
     {
         Listener* listener = owner->listeners[index];
-        listener->unk38(owner, arg1, arg2);
+        listener->unk38(owner, otherProxy, contact);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireCharacterInteraction
@@ -280,7 +280,7 @@ struct Owner {
     uint32_t listenerCount;
 };
 
-void hknpCharacterProxyInternals_fireObjectInteraction(Owner* owner, void* arg1, void* arg2)
+void hknpCharacterProxyInternals_fireObjectInteraction(Owner* owner, void* input, void* output)
 {
     uint32_t count = owner->listenerCount;
     if (count == 0)
@@ -289,7 +289,7 @@ void hknpCharacterProxyInternals_fireObjectInteraction(Owner* owner, void* arg1,
     int index = (int)(count - 1);
     for (; index >= 0; --index) {
         Listener* listener = owner->listeners[index];
-        listener->unk40(owner, arg1, arg2);
+        listener->unk40(owner, input, output);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireObjectInteraction

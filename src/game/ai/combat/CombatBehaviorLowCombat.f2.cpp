@@ -12,16 +12,16 @@ typedef float (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(uint64_t);
 extern uint64_t CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(uint64_t);
 
-unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2(uint64_t *argument1)
+unsigned int CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2(uint64_t *self)
 {
-  uint64_t value1;
-  uint64_t value2;
+  uint64_t actor;
+  uint64_t actor2;
   float value3;
 
-  value1 = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor((uint64_t)((int64_t)argument1 + 9));
-  value2 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor((uint64_t)(argument1 + 1));
-  value3 = ((Callback2R)(*argument1))((uint64_t)(value2), (uint64_t)(value1));
-  return value3 < *(float *)(argument1 + 2);
+  actor = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor((uint64_t)((int64_t)self + 9));
+  actor2 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor((uint64_t)(self + 1));
+  value3 = ((Callback2R)(*self))((uint64_t)(actor2), (uint64_t)(actor));
+  return value3 < *(float *)(self + 2);
 }
 }   // namespace ns_CombatBehaviorBinaryExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorFunc2
 

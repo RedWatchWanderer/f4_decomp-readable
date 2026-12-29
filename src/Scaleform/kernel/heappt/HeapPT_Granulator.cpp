@@ -588,10 +588,10 @@ void Scaleform_HeapPT_AllocLite_VisitUnused(BSSpinLock* lock, void* arg2, uint32
 
 // Hands the heap block's data to the first routine with the owner as context, then runs
 // the second routine on the lock member, forwarding the saved arguments.
-void Scaleform_HeapPT_Granulator_VisitSegments_class::Scaleform_HeapPT_Granulator_VisitSegments(void* arg2, uint32_t arg3, uint32_t arg4)
+void Scaleform_HeapPT_Granulator_VisitSegments_class::Scaleform_HeapPT_Granulator_VisitSegments(void* self, uint32_t visitor, uint32_t catSeg)
 {
-    Scaleform_HeapPT_Granulator_visitSegments(this, m_heap.data, arg2, arg3);
-    return Scaleform_HeapPT_AllocLite_VisitUnused(&m_lock, arg2, arg4);
+    Scaleform_HeapPT_Granulator_visitSegments(this, m_heap.data, self, visitor);
+    return Scaleform_HeapPT_AllocLite_VisitUnused(&m_lock, self, catSeg);
 }
 }   // namespace ns_Scaleform_HeapPT_Granulator_VisitSegments
 

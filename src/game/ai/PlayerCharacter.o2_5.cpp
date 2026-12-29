@@ -51,6 +51,7 @@
 #include "shared/EffectSetting.h"
 #include "shared/BGSObjectInstance.h"
 #include "shared/HandleRefObject.h"
+#include "fields/GridCellArray.h"
 
 // @f4 0x140ebf760
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
@@ -508,8 +509,8 @@ unsigned __int64 Actor_ModifyAnimationUpdateData();
 
 void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* apArg1)
 {
-	unsigned __int64 r0 = Actor_ModifyAnimationUpdateData();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 modifyAnimationUpdateData = Actor_ModifyAnimationUpdateData();
+	unsigned __int64 v0 = modifyAnimationUpdateData;
 	apArg1->u8 = 0;
 }
 }   // namespace ns_PlayerCharacter_ModifyAnimationUpdateData
@@ -673,12 +674,12 @@ unsigned char AIProcess_GetSubGraphIdleManagerRoots(unsigned __int64, unsigned c
 
 unsigned char PlayerCharacter_GetBehaviorRootNameOverrides(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u300;
-	if (v0)
+	unsigned __int64 u3002 = apThis->u300;
+	if (u3002)
 	{
 	unsigned char r0 = apThis->V142();
-	unsigned char r1 = AIProcess_GetSubGraphIdleManagerRoots(v0, !(unsigned char)r0, auiArg1);
-	if ((unsigned char)r1)
+	unsigned char subGraphIdleManagerRoots = AIProcess_GetSubGraphIdleManagerRoots(u3002, !(unsigned char)r0, auiArg1);
+	if ((unsigned char)subGraphIdleManagerRoots)
 	{
 	return 1;
 	}
@@ -1276,7 +1277,7 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t PlayerCharacter_EffectActiveStatusChanged(uint64_t arg1, uint64_t arg2)
+uint64_t PlayerCharacter_EffectActiveStatusChanged(uint64_t self, uint64_t apEffect)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -1284,23 +1285,23 @@ uint64_t PlayerCharacter_EffectActiveStatusChanged(uint64_t arg1, uint64_t arg2)
     };
     LocalHelperState1 localState1;
     MagicTarget_EffectActiveStatusChanged();
-    localState1.value1 = arg2;
-    if (!(arg2 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2)->value);
+    localState1.value1 = apEffect;
+    if (!(apEffect == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apEffect)->value);
     }
     localState1.value2 = 2;
     const uint64_t callResult361 = PlayerActiveEffectChanged_QEventSource();
     const uint64_t callResult491 = BSTEventSource_PlayerActiveEffectChanged_Event_Notify(callResult361, reinterpret_cast<uintptr_t>(&localState1));
-    const uint64_t value541 = localState1.value1;
-    if (value541 == 0) {
+    const uint64_t value12 = localState1.value1;
+    if (value12 == 0) {
         return callResult491;
     } else {
-        const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value541)->value));
+        const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value12)->value));
         if (atomicValue641 != 0) {
             return callResult491;
         } else {
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value541);
-            const uint64_t callResult781 = reinterpret_cast<DispatchInterface_4e*>(value541)->Invoke(1);
+            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value12);
+            const uint64_t callResult781 = reinterpret_cast<DispatchInterface_4e*>(value12)->Invoke(1);
             return callResult781;
         }
     }
@@ -2301,18 +2302,18 @@ namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_ctor {
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter;
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
 
-uint64_t PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(uint64_t self, uint64_t aSuppressMessages, uint64_t aSuppressAudio)
 {
-    *reinterpret_cast<uint8_t*>(arg1) = static_cast<uint8_t>(arg2);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1) = static_cast<uint8_t>(arg3);
-    if (!(static_cast<uint8_t>(arg2) == 0)) {
+    *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(aSuppressMessages);
+    *reinterpret_cast<uint8_t*>(self + 0x1) = static_cast<uint8_t>(aSuppressAudio);
+    if (!(static_cast<uint8_t>(aSuppressMessages) == 0)) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter + 1);
     }
-    const uint8_t value421 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
+    const uint8_t value421 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (!(value421 == 0)) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter + 1);
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_ctor
 
@@ -2321,13 +2322,13 @@ namespace ns_PlayerCharacter_ScopedInventoryChangeMessageContext_dtor {
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter;
 extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter;
 
-void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(uint64_t arg1)
+void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (!(value1 == 0)) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter - 1);
     }
-    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(arg1);
+    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(self);
     if (!(value361 == 0)) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter - 1);
     }
@@ -2478,7 +2479,7 @@ namespace ns_CriticalHitEvent_NotifyOfCriticalHitEvent {
 uint64_t CriticalHitEvent_QEventSource();
 uint64_t BSTEventSource_CriticalHitEvent_Event_Notify(uint64_t, uint64_t);
 
-void CriticalHitEvent_NotifyOfCriticalHitEvent(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void CriticalHitEvent_NotifyOfCriticalHitEvent(uint64_t apActor, uint64_t apWeapon, uint64_t abSneakAttack)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -2486,12 +2487,12 @@ void CriticalHitEvent_NotifyOfCriticalHitEvent(uint64_t arg1, uint64_t arg2, uin
         uint8_t value3;
     };
     LocalHelperState1 localState1;
-    if (arg1 == 0) {
+    if (apActor == 0) {
         return;
     }
-    localState1.value1 = arg1;
-    localState1.value2 = arg2;
-    localState1.value3 = static_cast<uint8_t>(arg3);
+    localState1.value1 = apActor;
+    localState1.value2 = apWeapon;
+    localState1.value3 = static_cast<uint8_t>(abSneakAttack);
     const uint64_t callResult1 = CriticalHitEvent_QEventSource();
     BSTEventSource_CriticalHitEvent_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&localState1));
     return;
@@ -4154,8 +4155,8 @@ void FirstThirdPersonSwitch_NotifyPerspectiveChange(unsigned int auiArg0, unsign
 	{
 	kLocal18.u0 = (unsigned int)auiArg0;
 	kLocal18.u4 = (unsigned int)auiArg1;
-	unsigned __int64 r0 = FirstThirdPersonSwitch_QEventSource();
-	BSTEventSource_FirstThirdPersonSwitch_Event_Notify(r0, &kLocal18);
+	unsigned __int64 eventSource = FirstThirdPersonSwitch_QEventSource();
+	BSTEventSource_FirstThirdPersonSwitch_Event_Notify(eventSource, &kLocal18);
 	}
 }
 }   // namespace ns_FirstThirdPersonSwitch_NotifyPerspectiveChange
@@ -4705,7 +4706,7 @@ extern uint8_t * pPlayer_2;
 
 inline uint8_t * acc_0xb8_0(uint8_t *r) { return *(uint8_t * *)(r + 0xb8); }
 
-void SetZoneAttachDetachTimes(uint8_t *a1)
+void SetZoneAttachDetachTimes(uint8_t *apNewZone)
 {
     uint32_t v1;
     uint8_t *self;
@@ -4722,13 +4723,13 @@ void SetZoneAttachDetachTimes(uint8_t *a1)
             self = ((uint8_t *)(((TESWorldSpace *)(v2))->GetEncounterZone()));
         }
     }
-    if (self != a1) {
+    if (self != apNewZone) {
         v1 = ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->GetHoursPassed();
         if (self != (uint8_t *)0x0) {
             ((BGSEncounterZone *)(self))->SetDetachTime(v1);
         }
-        if (a1 != (uint8_t *)0x0) {
-            ((BGSEncounterZone *)(a1))->SetAttachTime(v1);
+        if (apNewZone != (uint8_t *)0x0) {
+            ((BGSEncounterZone *)(apNewZone))->SetAttachTime(v1);
         }
     }
     return;
@@ -4750,35 +4751,35 @@ struct Acc48_uint64_t {
     uint64_t Get() const { return f; }
 };
 
-uint32_t PlayerCharacter_lambda_247a5d98_operator_call(uint8_t* a0, uint8_t* a1)
+uint32_t PlayerCharacter_lambda_247a5d98_operator_call(uint8_t* self, uint8_t* arspEffect)
 {
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
     uint64_t t0;
     uint64_t t1;
-    uint8_t* r2;
+    uint8_t* instanceData;
     uint64_t t3;
     uint64_t t4;
     uint64_t t5;
     uint64_t r6;
     uint64_t t7;
     uint64_t t8;
-    uint8_t* r9;
-        v0 = (*(uint64_t*)(a1) != (uint64_t)0) ? ((const Acc48_uint64_t*)(*(uint64_t*)(a1)))->Get() : (uint64_t)0;
+    uint8_t* effectSetting;
+        v0 = (*(uint64_t*)(arspEffect) != (uint64_t)0) ? ((const Acc48_uint64_t*)(*(uint64_t*)(arspEffect)))->Get() : (uint64_t)0;
     if ((v0 != (uint64_t)0)) {
-        t0 = *(uint64_t*)(a0 + 0x8);
+        t0 = *(uint64_t*)(self + 0x8);
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x100);
-        r2 = ExtraDataList_GetInstanceData((uint8_t*)t1);
-        t3 = *(uint64_t*)(a0);
+        instanceData = ExtraDataList_GetInstanceData((uint8_t*)t1);
+        t3 = *(uint64_t*)(self);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)(v0 + (uint64_t)0x80));
         t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        r6 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x8))((v0 + (uint64_t)0x80), t5, r2);
+        r6 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x8))((v0 + (uint64_t)0x80), t5, instanceData);
         if (((uint8_t)r6 != (uint8_t)0x0)) {
-            t7 = *(uint64_t*)(a1);
+            t7 = *(uint64_t*)(arspEffect);
             t8 = pPlayer_2;
-            r9 = ActiveEffect_QEffectSetting((uint8_t*)t7);
-            MagicTarget_Dispel_EffectSetting((uint8_t*)(t8 + (uint64_t)0x110), r9, 0);
+            effectSetting = ActiveEffect_QEffectSetting((uint8_t*)t7);
+            MagicTarget_Dispel_EffectSetting((uint8_t*)(t8 + (uint64_t)0x110), effectSetting, 0);
             v1 = t8;
         } else {
             v1 = v0;
@@ -4853,13 +4854,13 @@ extern "C" {
     void MuzzleFlash_Update(void* param_rcx, float param_xmm1, void* param_r8);
 }
 
-int32_t PlayerCharacter_lambda_53935fb6_operator_call(void* param_rcx, void* param_rdx)
+int32_t PlayerCharacter_lambda_53935fb6_operator_call(void* self, void* apMuzzleFlash)
 {
-    void* param_rax = *(void**)param_rcx;
-    void* param_r8 = *(void**)((uint8_t*)param_rcx + 8);
+    void* param_rax = *(void**)self;
+    void* param_r8 = *(void**)((uint8_t*)self + 8);
     float param_xmm1 = *(float*)param_rax;
 
-    MuzzleFlash_Update(param_rdx, param_xmm1, param_r8);
+    MuzzleFlash_Update(apMuzzleFlash, param_xmm1, param_r8);
 
     return 1;
 }
@@ -4873,9 +4874,9 @@ float TESObjectREFR_GetDistanceSqFromReference(unsigned __int64, unsigned __int6
 unsigned int PlayerCharacter_lambda_2a26719a_operator_call(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned __int64 v0 = pPlayer_2;
-	float r0 = TESObjectREFR_GetDistanceSqFromReference(auiArg1, v0, 0, 0, 1);
-	float r1 = TESObjectREFR_GetDistanceSqFromReference(auiArg2, v0, 0, 0, 1);
-	return (int)(r0 - r1);
+	float distanceSqFromReference = TESObjectREFR_GetDistanceSqFromReference(auiArg1, v0, 0, 0, 1);
+	float distanceSqFromReference2 = TESObjectREFR_GetDistanceSqFromReference(auiArg2, v0, 0, 0, 1);
+	return (int)(distanceSqFromReference - distanceSqFromReference2);
 }
 }   // namespace ns_PlayerCharacter_lambda_2a26719a_operator_call
 
@@ -4899,13 +4900,13 @@ extern "C" {
     void MuzzleFlash_Update(void* param_rcx, float param_xmm1, void* param_r8);
 }
 
-int32_t PlayerCharacter_lambda_00600dc5_operator_call(void* param_rcx, void* param_rdx)
+int32_t PlayerCharacter_lambda_00600dc5_operator_call(void* self, void* apMuzzleFlash)
 {
-    void* param_rax = *(void**)param_rcx;
-    void* param_r8 = *(void**)((uint8_t*)param_rcx + 8);
+    void* param_rax = *(void**)self;
+    void* param_r8 = *(void**)((uint8_t*)self + 8);
     float param_xmm1 = *(float*)param_rax;
 
-    MuzzleFlash_Update(param_rdx, param_xmm1, param_r8);
+    MuzzleFlash_Update(apMuzzleFlash, param_xmm1, param_r8);
 
     return 1;
 }
@@ -5416,14 +5417,14 @@ struct ByteContext {
 };
 
 // Forwards the two byte arguments to the processor.  src: reasoned name
-void EnableLightEffects(void* self, uint8_t arg2, uint8_t arg3)
+void EnableLightEffects(void* self, uint8_t abShow, uint8_t abRecurse)
 {
     if (!self)
         return;
 
     ByteContext context;
-    context.m_pArg3 = &arg3;
-    context.m_pArg2 = &arg2;
+    context.m_pArg3 = &abRecurse;
+    context.m_pArg2 = &abShow;
 
     NiNode_ForEachChild_lambda_81515686(self, &context);
 }
@@ -5754,10 +5755,10 @@ struct Holder {
     void* field8;
 };
 
-int PlayerCharacter_lambda_f1ce30c4_operator_call(Holder* a1, void** a2) {
-    if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, *a2)) {
-        void* value = a1->field8;
-        void* p = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(a1->field0);
+int PlayerCharacter_lambda_f1ce30c4_operator_call(Holder* self, void** arItem) {
+    if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, *arItem)) {
+        void* value = self->field8;
+        void* p = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self->field0);
         if (p)
             *(void**)p = value;
         return 0;
@@ -5779,27 +5780,27 @@ unsigned char Workshop_QEnabled();
 unsigned char PerkUtilities_CanHighlightObjects()
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r0 = InterfaceStrings_QVATSMenu();
-	unsigned char r1 = UI_GetMenuOpen_BSFixedString(v0, r0);
-	if (!(unsigned char)r1)
+	unsigned __int64 vATSMenu = InterfaceStrings_QVATSMenu();
+	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, vATSMenu);
+	if (!(unsigned char)bSFixedString)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r2 = InterfaceStrings_QExamineMenu();
-	unsigned char r3 = UI_GetMenuOpen_BSFixedString(v1, r2);
-	if (!(unsigned char)r3)
+	unsigned __int64 examineMenu = InterfaceStrings_QExamineMenu();
+	unsigned char bSFixedString2 = UI_GetMenuOpen_BSFixedString(v1, examineMenu);
+	if (!(unsigned char)bSFixedString2)
 	{
 	unsigned __int64 v2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r4 = InterfaceStrings_QCookingMenu();
-	unsigned char r5 = UI_GetMenuOpen_BSFixedString(v2, r4);
-	if (!(unsigned char)r5)
+	unsigned __int64 cookingMenu = InterfaceStrings_QCookingMenu();
+	unsigned char bSFixedString3 = UI_GetMenuOpen_BSFixedString(v2, cookingMenu);
+	if (!(unsigned char)bSFixedString3)
 	{
 	unsigned __int64 v3 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-	unsigned __int64 r6 = InterfaceStrings_QPowerArmorModMenu();
-	unsigned char r7 = UI_GetMenuOpen_BSFixedString(v3, r6);
-	if (!(unsigned char)r7)
+	unsigned __int64 powerArmorModMenu = InterfaceStrings_QPowerArmorModMenu();
+	unsigned char bSFixedString4 = UI_GetMenuOpen_BSFixedString(v3, powerArmorModMenu);
+	if (!(unsigned char)bSFixedString4)
 	{
-	unsigned char r8 = Workshop_QEnabled();
-	if (!(unsigned char)r8)
+	unsigned char enabled = Workshop_QEnabled();
+	if (!(unsigned char)enabled)
 	{
 	return 1;
 	}
@@ -5841,15 +5842,15 @@ void BSCRC32_GenerateCRC_2(uint64_t, uint32_t, uint64_t);
 void BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 void VatsEffectControl_RemoveTarget(uint64_t);
 
-uint64_t PlayerCharacter_lambda_2dc2248e_operator_call(uint64_t argument1,uint32_t *argument2,uint64_t argument3)
+uint64_t PlayerCharacter_lambda_2dc2248e_operator_call(uint64_t self,uint32_t *ahRef,uint64_t arspTarget)
 
 {
   uint8_t auStackX_20 [8];
   uint32_t value1 [4];
 
-  BSCRC32_GenerateCRC_2((uint64_t)(value1),(uint32_t)(*argument2),(uint64_t)(0));
-  BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget((uint64_t)(reinterpret_cast<uintptr_t>(PerkUtilities_HighlightedObjectMap_at_8)),(uint64_t)(PerkUtilities_HighlightedObjectMap_pTable),(uint32_t)(value1[0]),(uint64_t)(argument2),(uint64_t)(auStackX_20));
-  VatsEffectControl_RemoveTarget((uint64_t)(argument3));
+  BSCRC32_GenerateCRC_2((uint64_t)(value1),(uint32_t)(*ahRef),(uint64_t)(0));
+  BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget((uint64_t)(reinterpret_cast<uintptr_t>(PerkUtilities_HighlightedObjectMap_at_8)),(uint64_t)(PerkUtilities_HighlightedObjectMap_pTable),(uint32_t)(value1[0]),(uint64_t)(ahRef),(uint64_t)(auStackX_20));
+  VatsEffectControl_RemoveTarget((uint64_t)(arspTarget));
   return 1;
 }
 }   // namespace ns_PlayerCharacter_lambda_2dc2248e_operator_call
@@ -6655,19 +6656,19 @@ uint32_t PlayerCharacter_lambda_2e48f3f6_operator_call(FloatTargetFunctor* funct
 namespace ns_PlayerCharacter_lambda_1a84d0e7_operator_call {
 uint64_t BGSInventoryItem_SumStackCounts(uint64_t);
 
-uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(uint64_t self, uint64_t apContObj)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        const uint32_t value181 = *reinterpret_cast<const uint32_t*>(arg2);
+    if (!(apContObj == 0)) {
+        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apContObj + 0x8);
+        const uint32_t value181 = *reinterpret_cast<const uint32_t*>(apContObj);
         *reinterpret_cast<uint64_t*>(value111) = value141;
         const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value111 + 0x8);
         if (!(value241 == 0)) {
             *reinterpret_cast<uint32_t*>(value241 + 0x20) = (value181 < 1) ? 1 : value181;
         }
-        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self);
+        const uint64_t value571 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value541);
         if (!(value611 == 0)) {
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value571);
@@ -11242,39 +11243,39 @@ uint64_t GridCellArray_Get(uint64_t, uint32_t, uint32_t);
 void TESObjectCELL_QueueReferences(uint64_t, uint64_t);
 void TESObjectCELL_QueueGrassData(uint64_t);
 
-uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t argument1,uint64_t argument2,int64_t argument3)
+uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t arFunctor,int64_t apStartCell)
 
 {
   int64_t value1;
-  uint32_t value2;
-  int64_t *value3;
-  uint32_t value4;
-  uint32_t value5;
+  uint32_t iDimension2;
+  int64_t *get;
+  uint32_t index2;
+  uint32_t index;
 
-  value2 = *(uint32_t *)(argument1 + 0x10);
-  value5 = 0;
-  if (value2 != 0) {
+  iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+  index = 0;
+  if (iDimension2 != 0) {
     do {
-      value4 = 0;
-      if (value2 != 0) {
+      index2 = 0;
+      if (iDimension2 != 0) {
         do {
-          value3 = (int64_t *)GridCellArray_Get((uint64_t)(argument1),(uint32_t)(value5),(uint32_t)(value4));
-          value1 = *value3;
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(index),(uint32_t)(index2));
+          value1 = *get;
           if ((value1 != 0) && (*(char *)(value1 + 0x44) == '\b')) {
-            if (argument3 != 0) {
-              if (argument3 != value1) goto finish;
-              argument3 = 0;
+            if (apStartCell != 0) {
+              if (apStartCell != value1) goto finish;
+              apStartCell = 0;
             }
             TESObjectCELL_QueueReferences((uint64_t)(value1),(uint64_t)(0));
             TESObjectCELL_QueueGrassData((uint64_t)(value1));
           }
 finish:
-          value4 = value4 + 1;
-        } while (value4 < *(uint32_t *)(argument1 + 0x10));
+          index2 = index2 + 1;
+        } while (index2 < ((fields::GridCellArray *)self)->iDimension);
       }
-      value2 = *(uint32_t *)(argument1 + 0x10);
-      value5 = value5 + 1;
-    } while (value5 < value2);
+      iDimension2 = ((fields::GridCellArray *)self)->iDimension;
+      index = index + 1;
+    } while (index < iDimension2);
   }
   return 1;
 }
@@ -12135,9 +12136,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_4c0ecf2a(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {

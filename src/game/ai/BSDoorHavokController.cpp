@@ -133,7 +133,7 @@ extern "C" __int64 MemoryManager_Allocate(__int64, int, int, int);
 __declspec(noalias) void MemoryManager_UpdateInitState(__int64, __int64);
 extern "C" __int64 NiControllerManager_GetNiControllerManager(__int64);
 
-void BSDoorHavokController_Update(__int64 a0, int unusedArg2)
+void BSDoorHavokController_Update(__int64 self, int unusedArg2)
 {
     unsigned int v1004;
 
@@ -143,17 +143,17 @@ void BSDoorHavokController_Update(__int64 a0, int unusedArg2)
     __int64 v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1030;
+    __int64 niControllerManager;
 
     __int64 v1040;
 
-    __int64 v1046;
+    __int64 sequenceByName;
     __int64 v1055;
 
-    __int64 v1061;
+    __int64 sequenceByName2;
     unsigned int v1070;
     __int64 v1071;
-    __int64 v1076;
+    __int64 referenceFor3D;
 
     __int64 v1086;
     __int64 v1100;
@@ -162,22 +162,22 @@ void BSDoorHavokController_Update(__int64 a0, int unusedArg2)
     __int64 v1116;
     unsigned int v1117;
     unsigned int v1118;
-    __int64 v1123;
+    __int64 allocate;
     __int64 v1133;
     __int64 v1132;
     __int64 v1134;
     __int64 v1135;
     unsigned char t1;
-    v1004 = (unsigned int)(*(unsigned char*)((char*)((__int64)(a0)) + 16));
+    v1004 = (unsigned int)(*(unsigned char*)((char*)((__int64)(self)) + 16));
 
     v1006 = (unsigned char)((unsigned char)(v1004) >> (unsigned char)3);
     t1 = (v1006 & (unsigned char)1);
     if ((v1006 & t1) != (unsigned char)0) {
-        if ((unsigned char)*(unsigned char*)((char*)((__int64)(a0)) + 72) != (unsigned char)0) {
-            *(unsigned char*)((char*)((__int64)(a0)) + 72) = (unsigned char)((unsigned char)0);
+        if ((unsigned char)*(unsigned char*)((char*)((__int64)(self)) + 72) != (unsigned char)0) {
+            *(unsigned char*)((char*)((__int64)(self)) + 72) = (unsigned char)((unsigned char)0);
             return;
         }
-        v1008 = (__int64)((*(__int64*)((char*)((__int64)(a0)) + 56)));
+        v1008 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 56)));
         if (v1008 != (__int64)0) {
             (*(__int64*)((char*)(v1008)));
             v1014 = (__int64)((vc0*)(v1008))->s4();
@@ -193,25 +193,25 @@ void BSDoorHavokController_Update(__int64 a0, int unusedArg2)
         LocalL:;
         v1025 = (unsigned int)((unsigned int)0);
         LCopy:;
-        v1030 = (__int64)NiControllerManager_GetNiControllerManager((__int64)(v1025));
+        niControllerManager = (__int64)NiControllerManager_GetNiControllerManager((__int64)(v1025));
 
-        if (v1030 != (__int64)0) {
+        if (niControllerManager != (__int64)0) {
             v1040 = (__int64)((__int64)(&FixedStrings_strOpenString));
 
-            v1046 = (__int64)NiControllerManager_GetSequenceByName((__int64)(v1030), (__int64)(v1040));
-            if (v1046 != (__int64)0) {
-                if ((int)*(int*)((char*)(v1046) + 104) != (int)1) {
+            sequenceByName = (__int64)NiControllerManager_GetSequenceByName((__int64)(niControllerManager), (__int64)(v1040));
+            if (sequenceByName != (__int64)0) {
+                if ((int)*(int*)((char*)(sequenceByName) + 104) != (int)1) {
                     v1055 = (__int64)((__int64)FixedStrings_strCloseString);
 
-                    v1061 = (__int64)NiControllerManager_GetSequenceByName((__int64)(v1030), (__int64)(v1055));
-                    if (v1061 != (__int64)0) {
-                        if ((int)*(int*)((signed char*)(v1061) + 104) != (int)1) {
+                    sequenceByName2 = (__int64)NiControllerManager_GetSequenceByName((__int64)(niControllerManager), (__int64)(v1055));
+                    if (sequenceByName2 != (__int64)0) {
+                        if ((int)*(int*)((signed char*)(sequenceByName2) + 104) != (int)1) {
                             v1070 = (unsigned int)((int)65527);
                             v1071 = (__int64)(v1023);
-                            *(unsigned short*)((char*)(a0) + 16) &= (unsigned short)(v1070);
-                            v1076 = (__int64)TESObjectREFR_FindReferenceFor3D((__int64)(v1071));
+                            *(unsigned short*)((char*)(self) + 16) &= (unsigned short)(v1070);
+                            referenceFor3D = (__int64)TESObjectREFR_FindReferenceFor3D((__int64)(v1071));
 
-                            if (v1076 != (__int64)0) {
+                            if (referenceFor3D != (__int64)0) {
                                 v1086 = (__int64)((__int64)BSDoorHavokController_ListCritSection);
                                 ((void (*)(__int64))((__int64)(*(__int64*)imp_EnterCriticalSection)))((__int64)(v1086));
                                 if ((__int64)(*(__int64*)DoorsToReenable) != (__int64)0) {
@@ -224,12 +224,12 @@ void BSDoorHavokController_Update(__int64 a0, int unusedArg2)
                                     v1116 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
                                     v1117 = (unsigned int)((unsigned int)0);
                                     v1118 = (unsigned int)(v1115 + (unsigned int)16);
-                                    v1123 = (__int64)MemoryManager_Allocate((__int64)(v1116), (int)((int)(v1118)), (int)((int)(v1117)), (int)((int)(v1115)));
-                                    v1132 = (__int64)(v1123);
-                                    if (v1123 != (__int64)0) {
+                                    allocate = (__int64)MemoryManager_Allocate((__int64)(v1116), (int)((int)(v1118)), (int)((int)(v1117)), (int)((int)(v1115)));
+                                    v1132 = (__int64)(allocate);
+                                    if (allocate != (__int64)0) {
                                         v1133 = (__int64)((__int64)(*(__int64*)DoorsToReenable));
-                                        *(__int64*)((char*)(v1123) + 8) = (__int64)((__int64)0);
-                                        *(__int64*)((char*)(v1123)) = (__int64)(v1133);
+                                        *(__int64*)((char*)(allocate) + 8) = (__int64)((__int64)0);
+                                        *(__int64*)((char*)(allocate)) = (__int64)(v1133);
                                     } else {
                                         v1132 = (unsigned int)((unsigned int)0);
                                     }
@@ -237,7 +237,7 @@ void BSDoorHavokController_Update(__int64 a0, int unusedArg2)
                                     *(__int64*)((char*)(v1132) + 8) = (__int64)(v1134);
                                     *(__int64*)DoorsToReenable_m_pkNext = (__int64)(v1132);
                                 }
-                                *(__int64*)DoorsToReenable = (__int64)(v1076);
+                                *(__int64*)DoorsToReenable = (__int64)(referenceFor3D);
                                 v1135 = (__int64)((__int64)BSDoorHavokController_ListCritSection);
                                 ((void (*)(__int64))((__int64)(*(__int64*)imp_LeaveCriticalSection)))((__int64)(v1135));
                             }

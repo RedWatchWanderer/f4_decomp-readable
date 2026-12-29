@@ -98,18 +98,18 @@ public:
     uint32_t unk0c;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t Start_Location_pNavMesh;
-    uint64_t Start_Location_pNavMeshes;
+    uint64_t unk20;
+    uint64_t unk28;
     uint64_t unk30;
     uint16_t unk38;
-    uint8_t Start_Location_uiFlags;
+    uint8_t unk3a;
     unsigned char bStartMoving : 1;   // 0x3b
     unsigned char bStopFirst : 1;
     uint32_t unk3c;
     float fStartSpeed;   // 0x40
     uint32_t unk44;
     float fGoalSpeed;   // 0x48
-    uint32_t Goal_TargetPoint_y;
+    uint32_t unk4c;
     uint32_t unk50;
     float fMinSpeed;   // 0x54
     uint64_t unk58;
@@ -118,7 +118,7 @@ public:
     uint64_t unk70;
     uint64_t unk78;
     uint16_t unk80;
-    uint8_t Goal_Location_uiFlags;
+    uint8_t unk82;
     unsigned char ucSpeedFlags;   // 0x83
     uint32_t unk84;
     uint64_t unk88;
@@ -200,7 +200,7 @@ public:
     virtual void InterruptSitSleep();
     uint64_t unk08;
     uint32_t iFormFlags;   // 0x10
-    uint32_t iFormID;
+    uint32_t unk14;
     uint16_t unk18;
     uint8_t formType;   // 0x1a
     uint8_t unk1b;
@@ -262,7 +262,7 @@ public:
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t pPostUpdateDispelList;
+    uint64_t unk118;
     uint64_t unk120;
     ActorState actorState;   // 0x128
     uint64_t unk138;
@@ -273,13 +273,13 @@ public:
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint64_t pSinksA_pBuffer;
+    uint64_t unk178;
     uint64_t unk180;
     uint64_t unk188;
-    uint64_t pPendingRegistersA_pBuffer;
+    uint64_t unk190;
     uint64_t unk198;
     uint64_t unk1a0;
-    uint64_t pPendingUnregistersA_pBuffer;
+    uint64_t unk1a8;
     uint64_t unk1b0;
     uint64_t unk1b8;
     uint64_t unk1c0;
@@ -320,8 +320,8 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t pEditorLocForm;
-    uint64_t pEditorLocation;
+    uint64_t unk2f0;
+    uint64_t unk2f8;
     AIProcess* pCurrentProcess;   // 0x300
 
     bool IsInSittingSleepingState(bool abIncludeTransitions);

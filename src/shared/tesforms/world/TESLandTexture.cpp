@@ -694,7 +694,7 @@ struct TESLandTexture
     int64_t* pTextureSet;
 };
 
-void TESLandTexture_GetBaseImage(TESLandTexture* self, int64_t** a2)
+void TESLandTexture_GetBaseImage(TESLandTexture* self, int64_t** aspTexture)
 {
     int64_t* h10 = 0;
     int64_t* tex = self->pTextureSet;
@@ -702,7 +702,7 @@ void TESLandTexture_GetBaseImage(TESLandTexture* self, int64_t** a2)
     {
         (**(code_t**)(*(int64_t*)((uint8_t*)tex + 0x68) + 0x158))((uint8_t*)tex + 0x68, 0, &h10, 0);
     }
-    int64_t* old = *a2;
+    int64_t* old = *aspTexture;
     if (old != h10)
     {
         int64_t* pNew = h10;
@@ -710,7 +710,7 @@ void TESLandTexture_GetBaseImage(TESLandTexture* self, int64_t** a2)
         {
             _InterlockedIncrement((long*)(h10 + 1));
         }
-        *a2 = pNew;
+        *aspTexture = pNew;
         if (old)
         {
             long n = _InterlockedDecrement((long*)(old + 1));

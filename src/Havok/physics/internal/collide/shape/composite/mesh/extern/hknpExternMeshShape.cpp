@@ -1028,7 +1028,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -1053,7 +1053,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape(Walker* walker,
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpExternMeshShape
@@ -1424,7 +1424,7 @@ struct BroadcastAxes
 
 void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(void* arg1, BroadcastAxes* axes, void* arg3, void* arg4);
 
-void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(void* arg1, VectorPair* vectors, void* arg3, void* arg4)
+void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(void* self, VectorPair* vectors, void* query, void* root)
 {
     BroadcastAxes axes;
     __m128 first = vectors->first;
@@ -1438,7 +1438,7 @@ void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(void* arg
     axes.y1 = _mm_shuffle_ps(second, second, 0x55);
     axes.z1 = _mm_shuffle_ps(second, second, 0xaa);
 
-    hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(arg1, &axes, arg3, arg4);
+    hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(self, &axes, query, root);
 }
 }   // namespace ns_hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb
 
@@ -1473,7 +1473,7 @@ struct BroadcastAxes
 
 void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(void* arg1, BroadcastAxes* axes, void* arg3, void* arg4);
 
-void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(void* arg1, VectorPair* vectors, void* arg3, void* arg4)
+void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(void* self, VectorPair* vectors, void* query, void* root)
 {
     BroadcastAxes axes;
     __m128 first = vectors->first;
@@ -1487,7 +1487,7 @@ void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(void* arg1, Ve
     axes.y1 = _mm_shuffle_ps(second, second, 0x55);
     axes.z1 = _mm_shuffle_ps(second, second, 0xaa);
 
-    hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(arg1, &axes, arg3, arg4);
+    hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(self, &axes, query, root);
 }
 }   // namespace ns_hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb
 
@@ -17804,13 +17804,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32(int64_t argument1)
+void hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x40));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x40));
   }
   return;
 }
@@ -19770,14 +19770,14 @@ hkArrayBase<unsigned int>& hkArrayBase<unsigned int>::copyFromArray(hkMemoryAllo
 namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint {
 extern void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(void);
 
-void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(int64_t argument1,int64_t argument2)
+void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(int64_t self,int64_t other)
 {
   uint32_t value1;
 
   hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap();
-  value1 = *(uint32_t *)(argument1 + 0x10);
-  *(uint32_t *)(argument1 + 0x10) = *(uint32_t *)(argument2 + 0x10);
-  *(uint32_t *)(argument2 + 0x10) = value1;
+  value1 = *(uint32_t *)(self + 0x10);
+  *(uint32_t *)(self + 0x10) = *(uint32_t *)(other + 0x10);
+  *(uint32_t *)(other + 0x10) = value1;
   return;
 }
 }   // namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint
@@ -24540,7 +24540,7 @@ extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(DataBloc
 namespace ns_hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint {
 uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(uint64_t, uint64_t, uint64_t);
 
-int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint(int64_t *argument1,int *argument2)
+int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint(int64_t *self,int *res)
 
 {
 
@@ -24548,17 +24548,17 @@ int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint(int64_t *arg
 
   int64_t value2;
 
-  int *value3;
+  int *codecRawUint;
 
   uint8_t auStackX_8 [8];
 
-  if ((int)argument1[2] == 0) {
+  if ((int)self[2] == 0) {
 
-    value3 = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint((uint64_t)(argument1),(uint64_t)(auStackX_8),(uint64_t)(1));
+    codecRawUint = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint((uint64_t)(self),(uint64_t)(auStackX_8),(uint64_t)(1));
 
-    value1 = *value3;
+    value1 = *codecRawUint;
 
-    *argument2 = value1;
+    *res = value1;
 
     if (value1 != 0) {
 
@@ -24570,13 +24570,13 @@ int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint(int64_t *arg
 
   else {
 
-    *argument2 = 0;
+    *res = 0;
 
   }
 
-  value2 = argument1[2];
+  value2 = self[2];
 
-  *(uint32_t *)(argument1 + 2) = *(uint32_t *)(*argument1 + (int64_t)(int)value2 * 0x30);
+  *(uint32_t *)(self + 2) = *(uint32_t *)(*self + (int64_t)(int)value2 * 0x30);
 
   return (int64_t)(int)value2;
 

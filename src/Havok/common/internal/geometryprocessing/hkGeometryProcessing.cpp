@@ -1233,9 +1233,9 @@ float hkGeometryProcessing::computeSurfaceArea(const Mesh& geometry)
         __m128 bias = *(__m128*)hkMath_hkSse_floatThree;
 
         do {
-            __m128 v0 = vertices[triangle->first].position;
-            __m128 edge0 = _mm_sub_ps(vertices[triangle->second].position, v0);
-            __m128 edge1 = _mm_sub_ps(vertices[triangle->third].position, v0);
+            __m128 position2 = vertices[triangle->first].position;
+            __m128 edge0 = _mm_sub_ps(vertices[triangle->second].position, position2);
+            __m128 edge1 = _mm_sub_ps(vertices[triangle->third].position, position2);
             ++triangle;
 
             __m128 term0 = _mm_mul_ps(_mm_shuffle_ps(edge1, edge1, 0xc9), edge0);

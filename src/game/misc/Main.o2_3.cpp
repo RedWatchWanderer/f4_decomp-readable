@@ -1012,8 +1012,8 @@ void Main_PostSwapProcess(Object* apThis)
 	{
 	float v0 = appTimer_fDelta;
 	EyeTrackingService_UpdateEyeTracking(v0);
-	unsigned __int64 r1 = PendingHeadTrackQueue_Update(v0);
-	unsigned __int64 v1 = r1;
+	unsigned __int64 update = PendingHeadTrackQueue_Update(v0);
+	unsigned __int64 v1 = update;
 	NonMorphFaceManagement_Update(v0);
 	}
 	}
@@ -1600,26 +1600,25 @@ extern "C" void Main_LaunchVisibilityQueries() {
         BSShaderManager_SetFOV(value);
     }
 
-    if (!BSPreCulledObjects_QEnabled()) goto done;
+    if (!BSPreCulledObjects_QEnabled()) return;
     {
         void* obj = pPlayer_2;
-        if (!obj) goto done;
+        if (!obj) return;
         void** vtable = *(void***)obj;
         void* result = ((void* (*)(void*))vtable[0x460 / 8])(obj);
-        if (!result) goto done;
+        if (!result) return;
 
         if (bPauseMenuDrawOptimization_uValue_str == 0) goto L83;
         if (UI_UseFreezeFrameMenuBackground(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) goto L8c;
     L83:
         if (bFreezeFrameForced == 0) goto L95;
     L8c:
-        if (bFreezeFrameTargetCopied != 0) goto done;
+        if (bFreezeFrameTargetCopied != 0) return;
     L95:
-        if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) goto done;
+        if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) return;
         BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, *(void**)((char*)Main_spWorldRoot + 0x140));
     }
 
-done:
     return;
 }
 }   // namespace ns_Main_LaunchVisibilityQueries
@@ -2599,9 +2598,9 @@ namespace ns_Main_GetCameraRootMultiBound {
 char* DrawWorld_QGeometryListCullingProcess(void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* Main_GetCameraRootMultiBound(void* arg0)
+char* Main_GetCameraRootMultiBound(void* self)
 {
-    char* result1 = DrawWorld_QGeometryListCullingProcess(arg0);
+    char* result1 = DrawWorld_QGeometryListCullingProcess(self);
     char* value2 = *reinterpret_cast<char**>((result1 + 0x150));
     char* value3 = *reinterpret_cast<char**>((value2 + 0x30));
     return value3;
@@ -3259,14 +3258,14 @@ extern char* appMain;
 extern char* Main_spWorldRoot;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t InitTESThread_ThreadProc(char* arg0)
+uint32_t InitTESThread_ThreadProc(char* self)
 {
     BSGraphics_Renderer_SetContext(BSGraphics_gRenderer, 0);
     char* value2 = Main_spWorldRoot;
     char* value3 = appMain;
     Main_InitTES(value3, value2);
-    *reinterpret_cast<uint8_t*>((arg0 + 0x48)) = 0x0;
-    BSThread_Exit(arg0, 0);
+    *reinterpret_cast<uint8_t*>((self + 0x48)) = 0x0;
+    BSThread_Exit(self, 0);
     return 0;
 }
 }   // namespace ns_InitTESThread_ThreadProc

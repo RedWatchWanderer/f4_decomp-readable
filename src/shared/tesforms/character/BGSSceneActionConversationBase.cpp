@@ -14,6 +14,7 @@
 #include "shared/BGSSceneAction.h"
 #include "shared/HashEntry.h"
 #include "shared/HashTable.h"
+#include "fields/BGSScene.h"
 
 // @f4 0x1402c0c20
 namespace ns_BGSSceneActionConversationBase_lambda_3917b636_operator_call {
@@ -1033,11 +1034,11 @@ namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableKern
 extern bool BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
 extern void BSTScatterTableBase_Rehash_TESTopic_BGSScene(void* table);
 
-void BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableKernel(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableKernel(void* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+    while (!BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_TESTopic_BGSScene(table);
     }
 }
@@ -1737,25 +1738,25 @@ static inline uint8_t SecondFlag(int64_t p, uint32_t u)
     return (uint8_t)(u >> 5u) & 1;
 }
 
-void BGSScene_SetLastTarget(uint64_t a1,uint64_t a2)
+void BGSScene_SetLastTarget(uint64_t self,uint64_t apRef)
 {
-  int64_t l2;
+  int64_t pTemplateScene2;
   uint32_t u1;
   uint32_t *pu4;
   uint8_t b3;
   uint8_t h8 [8];
 
-  l2 = *(uint64_t *)(a1 + 0xb0);
-  if (l2 != 0) {
-    b3 = BGSScene_QPlayerDialogueScene(l2);
+  pTemplateScene2 = *(uint64_t *)&((fields::BGSScene *)self)->pTemplateScene;
+  if (pTemplateScene2 != 0) {
+    b3 = BGSScene_QPlayerDialogueScene(pTemplateScene2);
   } else {
-    b3 = (uint8_t)(*(uint32_t *)(a1 + 0xb8) >> 5) & 1;
+    b3 = (uint8_t)(((fields::BGSScene *)self)->uiFlags >> 5) & 1;
   }
-  u1 = *(uint32_t *)(a1 + 0xb8);
+  u1 = ((fields::BGSScene *)self)->uiFlags;
   if (((uint8_t)((b3 != 0) ? (!((uint8_t)((Bits*)&u1)->bit11)) : (((uint8_t)((Bits*)&u1)->bit11) != 0))) != 0 ||
-      (SecondFlag(l2, u1) != 0)) {
-    pu4 = (uint32_t *)TESObjectREFR_GetHandle(a2,(uint64_t)(h8));
-    *(uint32_t *)(a1 + 0xdc) = *pu4;
+      (SecondFlag(pTemplateScene2, u1) != 0)) {
+    pu4 = (uint32_t *)TESObjectREFR_GetHandle(apRef,(uint64_t)(h8));
+    ((fields::BGSScene *)self)->hTargetRef_iBits = *pu4;
   }
   return;
 }

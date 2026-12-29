@@ -152,21 +152,21 @@ void StartMenuBase_MapCodeObjectFunctions();
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_MapCodeObjectFunctions(char* arg0)
+void MainMenu_MapCodeObjectFunctions(char* self)
 {
     StartMenuBase_MapCodeObjectFunctions();
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "ShowCreditMenu", 0x35);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "ShowChangeUser", 0x36);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "ShowPlatformHelp", 0x37);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "IsDLCReady", 0x39);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "PopulateDLCList", 0x3A);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "PurchaseDLC", 0x3B);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "DeleteDLC", 0x3C);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "ReturnFromDLC", 0x3D);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "InitLoginObject", 0x3E);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "CClubBlockedByPermissions", 0x3F);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "CClubBlockedByBnet", 0x40);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "ModsBlockedByBnet", 0x41);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "ShowCreditMenu", 0x35);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "ShowChangeUser", 0x36);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "ShowPlatformHelp", 0x37);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "IsDLCReady", 0x39);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "PopulateDLCList", 0x3A);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "PurchaseDLC", 0x3B);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "DeleteDLC", 0x3C);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "ReturnFromDLC", 0x3D);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "InitLoginObject", 0x3E);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "CClubBlockedByPermissions", 0x3F);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "CClubBlockedByBnet", 0x40);
+    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(self, "ModsBlockedByBnet", 0x41);
 }
 }   // namespace ns_MainMenu_MapCodeObjectFunctions
 
@@ -504,7 +504,7 @@ extern uint16_t nsMainMenu_MainMusicAttenuation;
 extern uint8_t nsMainMenu_strMainMenuMusicFilename;
 bool BSStringT_char_260_FixedLengthMemoryManagementPol_Set(uint8_t *, char *, uint64_t);
 
-uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *a1,uint8_t *a2)
+uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
 {
     uint8_t MVar1;
     bool v2;
@@ -512,8 +512,8 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *a1,uint8_t *a2)
     uint8_t *this_00;
 
     v3 = ((uint8_t *)&(InterfaceStrings::QConsoleNativeUIMenu()));
-    if (*(int64_t *)a1 == *(int64_t *)v3) {
-        MVar1 = *(uint8_t *)(a1 + 8);
+    if (*(int64_t *)arEvent == *(int64_t *)v3) {
+        MVar1 = *(uint8_t *)(arEvent + 8);
         self[0x54] = MVar1;
         if (MVar1 == (uint8_t)0x0) {
             ((MainMenu *)(self + -0x228))->UpdateDLCList(false);
@@ -522,8 +522,8 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *a1,uint8_t *a2)
     }
     else {
         v3 = ((uint8_t *)&(InterfaceStrings::QCreationClubMenu()));
-        if (*(int64_t *)a1 == *(int64_t *)v3) {
-            if ((a1[8] != (uint8_t)0x0) && (((MainMenu *)(self + -0x228))->EnableModManagerMusic(true), a1[8] != (uint8_t)0x0)) {
+        if (*(int64_t *)arEvent == *(int64_t *)v3) {
+            if ((arEvent[8] != (uint8_t)0x0) && (((MainMenu *)(self + -0x228))->EnableModManagerMusic(true), arEvent[8] != (uint8_t)0x0)) {
                 return 0;
             }
             this_00 = ((uint8_t *)&(BSSystemUtility::QInstance()));
@@ -661,20 +661,20 @@ void UISaveLoadManager_ResetSaveList(unsigned __int64);
 void MainMenu_ContinueLastSavedGame(Object* apThis)
 {
 	apThis->u274 = 1;
-	unsigned char r0 = UISaveLoadManager_ContinueLastSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
-	if ((unsigned char)r0)
+	unsigned char continueLastSavedGame = UISaveLoadManager_ContinueLastSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
+	if ((unsigned char)continueLastSavedGame)
 	{
 	apThis->u230 = 2;
 	AppResourceCaching_Pause();
-	unsigned __int64 r2 = Main_DoBeforeNewOrLoad();
-	unsigned __int64 v0 = r2;
+	unsigned __int64 doBeforeNewOrLoad = Main_DoBeforeNewOrLoad();
+	unsigned __int64 v0 = doBeforeNewOrLoad;
 	Main_bGameSystemsShouldUpdate = 1;
 	return;
 	}
-	unsigned __int64 r3 = InterfaceStrings_QRefreshMenu();
-	unsigned __int64 v1 = r3;
-	unsigned __int64 r4 = InterfaceStrings_QMainMenu();
-	BSUIMessageData_SendUIStringBoolMessage(r4, 0, v1, 1);
+	unsigned __int64 refreshMenu = InterfaceStrings_QRefreshMenu();
+	unsigned __int64 v1 = refreshMenu;
+	unsigned __int64 mainMenu = InterfaceStrings_QMainMenu();
+	BSUIMessageData_SendUIStringBoolMessage(mainMenu, 0, v1, 1);
 	UISaveLoadManager_ResetSaveList(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
 }
 }   // namespace ns_MainMenu_ContinueLastSavedGame
@@ -894,10 +894,10 @@ void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
 extern char MainMenu_ValidateUserFinishedFS[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_UserValidatedCB(uint8_t arg0)
+void MainMenu_UserValidatedCB(uint8_t abOperationResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_ValidateUserFinishedFS, arg0);
+    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_ValidateUserFinishedFS, abOperationResult);
 }
 }   // namespace ns_MainMenu_UserValidatedCB
 
@@ -908,10 +908,10 @@ void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
 extern char MainMenu_LoadSaveListFinishedFS[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_LoadSavesCB(uint8_t arg0)
+void MainMenu_LoadSavesCB(uint8_t abOperationResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_LoadSaveListFinishedFS, arg0);
+    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_LoadSaveListFinishedFS, abOperationResult);
 }
 }   // namespace ns_MainMenu_LoadSavesCB
 
@@ -921,16 +921,16 @@ void PlayerCharacter_SetDifficultyLevel(char*, uint32_t, uint32_t, uint32_t);
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_SaveSettings_Derived(char* arg0)
+void MainMenu_SaveSettings_Derived(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x1FC));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x1FC));
     if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x1F8));
+        uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x1F8));
         char* value3 = pPlayer_2;
         PlayerCharacter_SetDifficultyLevel(value3, value2, 0, 0);
-        uint8_t value5 = *reinterpret_cast<uint8_t*>((arg0 + 0x1FC));
+        uint8_t value5 = *reinterpret_cast<uint8_t*>((self + 0x1FC));
         if (value5 != 0) {
-            *reinterpret_cast<uint8_t*>((arg0 + 0x1FC)) = 0;
+            *reinterpret_cast<uint8_t*>((self + 0x1FC)) = 0;
         }
     }
 }
@@ -1068,25 +1068,25 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 bool MainMenu_CheckSaveDevice()
 {
     uint8_t* v0;
-    int32_t r0;
-    uint8_t* r1;
-    r0 = UISaveLoadManager_CanSaveOnCurrentDevice((uint8_t*)BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
-    if (((uint32_t)r0 == 1)) {
+    int32_t canSaveOnCurrentDevice;
+    uint8_t* allocate;
+    canSaveOnCurrentDevice = UISaveLoadManager_CanSaveOnCurrentDevice((uint8_t*)BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
+    if (((uint32_t)canSaveOnCurrentDevice == 1)) {
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
-        r1 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x10), 0, false);
-        if (((uint64_t)r1 != (uint64_t)0)) {
-            *(uint32_t*)(r1 + 0x8) = 0;
-            *(uint64_t*)(r1) = (uint64_t)nsMainMenu_DeviceSelectCallback_vftable;
-            v0 = r1;
+        allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x10), 0, false);
+        if (((uint64_t)allocate != (uint64_t)0)) {
+            *(uint32_t*)(allocate + 0x8) = 0;
+            *(uint64_t*)(allocate) = (uint64_t)nsMainMenu_DeviceSelectCallback_vftable;
+            v0 = allocate;
         } else {
             v0 = 0;
         }
         MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameDeviceError, v0, 6, false);
         return false;
     } else {
-        if (((uint32_t)r0 == 2)) {
+        if (((uint32_t)canSaveOnCurrentDevice == 2)) {
             MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameOutOfDiskSpace, 0, 6, false);
         }
         BGSSaveLoadManager_ConvertSaveGames((uint8_t*)pSaveLoadManager);
@@ -1735,7 +1735,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern uint32_t LoginFunctions_iAuthResult;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LoginFunctions_BasicAuthCallback(uint32_t arg0)
+void LoginFunctions_BasicAuthCallback(uint32_t aResult)
 {
     struct Local20 {
         char* f0;
@@ -1744,7 +1744,7 @@ void LoginFunctions_BasicAuthCallback(uint32_t arg0)
         void* f18;
     };
     Local20 out1;
-    LoginFunctions_iAuthResult = arg0;
+    LoginFunctions_iAuthResult = aResult;
     char* value1 = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     out1.f0 = std_Func_impl_vftable_Callable_fun_char;
     out1.f8 = LoginFunctions_MessageOfTheDayCallback_address;
@@ -1904,7 +1904,7 @@ extern char std_Func_impl_vftable_lambda_a83b60c3[];
 extern char* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LoginFunctions_AcceptLegalDocument(uint32_t arg0)
+void LoginFunctions_AcceptLegalDocument(uint32_t aiLegalDocIndex)
 {
     struct Local20 {
         char* f0;
@@ -1914,11 +1914,11 @@ void LoginFunctions_AcceptLegalDocument(uint32_t arg0)
         void* f18;
     };
     Local20 out1;
-    out1.f8 = arg0;
+    out1.f8 = aiLegalDocIndex;
     char* value1 = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     out1.f0 = std_Func_impl_vftable_lambda_a83b60c3;
     out1.f18 = &out1;
-    BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync(value1, arg0, &out1);
+    BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync(value1, aiLegalDocIndex, &out1);
 }
 }   // namespace ns_LoginFunctions_AcceptLegalDocument
 
@@ -2310,10 +2310,10 @@ void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
 extern char MainMenu_LoadSaveListFinishedFS[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_lambda_c9ce6a58_operator_call(char* arg0, uint8_t arg1)
+void MainMenu_lambda_c9ce6a58_operator_call(char* self, uint8_t aResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_LoadSaveListFinishedFS, arg1);
+    BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_LoadSaveListFinishedFS, aResult);
 }
 }   // namespace ns_MainMenu_lambda_c9ce6a58_operator_call
 
@@ -2756,11 +2756,11 @@ namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_l
 void std_Func_class_Do_alloc_lambda_6d435926(char*, char*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_6d435926(char* arg0, char* arg1)
+char* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_6d435926(char* self, char* _Func)
 {
     uint64_t out1;
-    std_Func_class_Do_alloc_lambda_6d435926(arg0, arg1, &out1);
-    return arg0;
+    std_Func_class_Do_alloc_lambda_6d435926(self, _Func, &out1);
+    return self;
 }
 }   // namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lambda_6d435926
 
@@ -2953,10 +2953,10 @@ float LoginFunctions_PopulateEULA(float);
 extern char LoginFunctions_LegalDocsA[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float std_Callable_obj_ApplyX_lambda_c917cf2a(char* arg0, char* arg1, char* arg2, char* arg3)
+float std_Callable_obj_ApplyX_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
-    float result2 = BSTArray_CopyTo_BSLegalDocument(arg3, LoginFunctions_LegalDocsA);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(_V0);
+    float result2 = BSTArray_CopyTo_BSLegalDocument(_V2, LoginFunctions_LegalDocsA);
     if (value1 == 0) {
         return LoginFunctions_PopulateEULA(result2);
     }
@@ -3708,22 +3708,22 @@ namespace ns_BSSystemUtility_SetNoUserWarningCallback {
 void std_function_void_cdecl_void_operator_assign(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSSystemUtility_SetNoUserWarningCallback(char* arg0, char* arg1)
+void BSSystemUtility_SetNoUserWarningCallback(char* self, char* val)
 {
-    std_function_void_cdecl_void_operator_assign((arg0 + 0xC0));
-    char* value2 = *reinterpret_cast<char**>((arg1 + 0x18));
+    std_function_void_cdecl_void_operator_assign((self + 0xC0));
+    char* value2 = *reinterpret_cast<char**>((val + 0x18));
     if (value2 != 0) {
         char* value3 = *reinterpret_cast<char**>(value2);
-        bool value4 = value2 != arg1;
+        bool value4 = value2 != val;
         (*reinterpret_cast<void (***)(char*, bool)>(value2))[4](value2, value4);
-        *reinterpret_cast<char**>((arg1 + 0x18)) = 0;
+        *reinterpret_cast<char**>((val + 0x18)) = 0;
     }
-    char* value7 = *reinterpret_cast<char**>((arg1 + 0x18));
+    char* value7 = *reinterpret_cast<char**>((val + 0x18));
     if (value7 != 0) {
         char* value8 = *reinterpret_cast<char**>(value7);
-        bool value9 = value7 != arg1;
+        bool value9 = value7 != val;
         (*reinterpret_cast<void (***)(char*, bool)>(value7))[4](value7, value9);
-        *reinterpret_cast<char**>((arg1 + 0x18)) = 0;
+        *reinterpret_cast<char**>((val + 0x18)) = 0;
     }
 }
 }   // namespace ns_BSSystemUtility_SetNoUserWarningCallback
@@ -4215,9 +4215,9 @@ void std_Func_impl_Do_call_Callable_fun_BSExternalServerStatusInfo(Thunk* apThis
 namespace ns_std_Func_impl_Do_call_lambda_6d435926 {
 void MainMenu_lambda_6d435926_operator_call(void* self, int value, void* ptr);
 
-void std_Func_impl_Do_call_lambda_6d435926(void* self, int* arg1, void** arg2)
+void std_Func_impl_Do_call_lambda_6d435926(void* self, int* _V0, void** _V1)
 {
-    MainMenu_lambda_6d435926_operator_call((char*)self + 8, *arg1, *arg2);
+    MainMenu_lambda_6d435926_operator_call((char*)self + 8, *_V0, *_V1);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_6d435926
 
@@ -4225,9 +4225,9 @@ void std_Func_impl_Do_call_lambda_6d435926(void* self, int* arg1, void** arg2)
 namespace ns_std_Func_impl_Do_call_lambda_a83b60c3 {
 void MainMenu_lambda_a83b60c3_operator_call(void* self, int value, void* ptr);
 
-void std_Func_impl_Do_call_lambda_a83b60c3(void* self, int* arg1, void** arg2)
+void std_Func_impl_Do_call_lambda_a83b60c3(void* self, int* _V0, void** _V1)
 {
-    MainMenu_lambda_a83b60c3_operator_call((char*)self + 8, *arg1, *arg2);
+    MainMenu_lambda_a83b60c3_operator_call((char*)self + 8, *_V0, *_V1);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_a83b60c3
 
@@ -4256,10 +4256,10 @@ float LoginFunctions_PopulateEULA(float);
 extern char LoginFunctions_LegalDocsA[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-float std_Func_impl_Do_call_lambda_c917cf2a(char* arg0, char* arg1, char* arg2, char* arg3)
+float std_Func_impl_Do_call_lambda_c917cf2a(char* self, char* _V0, char* _V1, char* _V2)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(arg1);
-    float result2 = BSTArray_CopyTo_BSLegalDocument(arg3, LoginFunctions_LegalDocsA);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>(_V0);
+    float result2 = BSTArray_CopyTo_BSLegalDocument(_V2, LoginFunctions_LegalDocsA);
     if (value1 == 0) {
         return LoginFunctions_PopulateEULA(result2);
     }

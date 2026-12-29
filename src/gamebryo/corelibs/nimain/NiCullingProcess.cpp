@@ -450,13 +450,13 @@ uint32_t Flags::NiAVObject_QPreProcessedNode() const
 
 // @f4 0x141bc4f20
 namespace ns_NiAVObject_SetAccumulated {
-uint64_t NiAVObject_SetAccumulated(uint64_t arg1, uint64_t arg2)
+uint64_t NiAVObject_SetAccumulated(uint64_t self, uint64_t abAccumulated)
 {
-    if (!(static_cast<uint8_t>(arg2) == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x108) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x108) | 0x40000000000ULL);
+    if (!(static_cast<uint8_t>(abAccumulated) == 0)) {
+        *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) | 0x40000000000ULL);
         return 0x40000000000ULL;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x108) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x108) & 0xfffffbffffffffffULL);
+    *reinterpret_cast<uint64_t*>(self + 0x108) = (*reinterpret_cast<const uint64_t*>(self + 0x108) & 0xfffffbffffffffffULL);
     return 0xfffffbffffffffffULL;
 }
 }   // namespace ns_NiAVObject_SetAccumulated

@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "shared/hclOperator.h"
+#include "fields/hclOutputConvertOperator.h"
 
 // @f4 0x141ec0f70
 namespace ns_hclOutputConvertOperator_ctor_hclOutputConvertOperatorCpu {
@@ -17,16 +18,16 @@ extern uint8_t str_Convert_Output_Operator[];
 uint8_t* hkStringPtr_operator_assign_char(uint8_t*, uint8_t*);
 void hkStringPtr_ctor_char(uint8_t*, uint8_t*);
 
-uint64_t hclOutputConvertOperator_ctor(uint8_t* a0)
+uint64_t hclOutputConvertOperator_ctor(uint8_t* self)
 {
-    *(uint32_t*)(a0 + 0x8) = 0xffff0001u;
-    *(uint64_t*)(a0) = (uint64_t)hclOperator_vftable;
-    hkStringPtr_ctor_char((a0 + 0x10), 0);
-    *(uint32_t*)(a0 + 0x18) = 0xf;
-    ((uint64_t*)(a0))[0] = (uint64_t)hclOutputConvertOperator_vftable;
-    *(uint32_t*)((uint8_t*)(a0 + 0x20) + 4) = (uint32_t)0x0; *(uint32_t*)(a0 + 0x20) = (uint32_t)0x0;
-    hkStringPtr_operator_assign_char((a0 + 0x10), str_Convert_Output_Operator);
-    return (uint64_t)a0;
+    ((fields::hclOutputConvertOperator *)self)->m_memSizeAndRefCount = 0xffff0001u;
+    *(uint64_t*)(self) = (uint64_t)hclOperator_vftable;
+    hkStringPtr_ctor_char((self + 0x10), 0);
+    ((fields::hclOutputConvertOperator *)self)->m_type_m_storage = 0xf;
+    ((uint64_t*)(self))[0] = (uint64_t)hclOutputConvertOperator_vftable;
+    *(uint32_t*)((uint8_t*)(self + 0x20) + 4) = (uint32_t)0x0; ((fields::hclOutputConvertOperator *)self)->m_userBufferIndex = (uint32_t)0x0;
+    hkStringPtr_operator_assign_char((self + 0x10), str_Convert_Output_Operator);
+    return (uint64_t)self;
 }
 }   // namespace ns_hclOutputConvertOperator_ctor_hclOutputConvertOperatorCpu
 

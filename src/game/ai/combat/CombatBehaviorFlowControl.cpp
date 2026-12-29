@@ -18,6 +18,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/Member20_Object.h"
 #include "shared/Member8_Object.h"
+#include "fields/CombatBehaviorParallel.h"
 
 // @f4 0x1410c35e0
 namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
@@ -135,19 +136,19 @@ extern uint32_t CombatBehaviorTreeNode_FindChildIndex(uint64_t, uint64_t);
 extern void BSFixedString_ctor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void CombatBehaviorSequence_LoadGame(uint32_t *argument1,uint64_t argument2)
+void CombatBehaviorSequence_LoadGame(uint32_t *self,uint64_t apLoadGameBuffer)
 {
   uint64_t value1;
-  uint32_t value2;
+  uint32_t childIndex;
   uint8_t buffer8 [8];
 
   value1 = *(uint64_t *)
            (*(int64_t *)
              &CombatBehaviorController_pCurrentThread + 0x138);
   BSFixedString_ctor((uint64_t)(buffer8));
-  BGSLoadGameBuffer_LoadStringA_BSFixedString((uint64_t)(argument2), (uint64_t)(buffer8));
-  value2 = CombatBehaviorTreeNode_FindChildIndex((uint64_t)(value1), (uint64_t)(buffer8));
-  *argument1 = value2;
+  BGSLoadGameBuffer_LoadStringA_BSFixedString((uint64_t)(apLoadGameBuffer), (uint64_t)(buffer8));
+  childIndex = CombatBehaviorTreeNode_FindChildIndex((uint64_t)(value1), (uint64_t)(buffer8));
+  *self = childIndex;
   BSFixedString_dtor((uint64_t)(buffer8));
   return;
 }
@@ -776,25 +777,25 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
     uint32_t *v1;
     uint64_t *v2;
     int64_t v3;
-    uint32_t v4;
+    uint32_t addUninitialized;
     uint8_t *v5;
     uint32_t v6;
     struct { uint8_t **f0; uint8_t *f1; } m_s38;
 
     v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
-    v6 = *(int *)(self + 0x10) + *(int *)(v3 + 0x20);
-    if (v6 > *(uint32_t *)(self + 8)) {
+    v6 = *(int *)&((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iSize + *(int *)(v3 + 0x20);
+    if (v6 > ((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize) {
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
-        BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0,*(uint32_t *)(self + 8), v6,8);
+        BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0,((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize, v6,8);
     }
     for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); v6 = v6 + 1) {
         v5 = ((uint8_t *)(((CombatBehavior *)((uint8_t *)self))->CreateChildThread(v6, false)));
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
-        v4 = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_1((uint8_t *)(self)),8);
+        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_1((uint8_t *)(self)),8);
         m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-        if ((v4 != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)v4 * 8), v2 != (uint64_t *)0x0)) {
+        if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != (uint64_t *)0x0)) {
             *v2 = (uint64_t)(v5);
         }
     }
@@ -1149,7 +1150,7 @@ void CombatBehaviorSpawnParallel::Enter()
     uint32_t *v1;
     uint64_t *v2;
     int64_t v3;
-    uint32_t v4;
+    uint32_t addUninitialized;
     uint8_t *v5;
     uint32_t v6;
     uint32_t v8;
@@ -1161,9 +1162,9 @@ void CombatBehaviorSpawnParallel::Enter()
             v5 = ((uint8_t *)(((CombatBehavior *)((uint8_t *)self))->CreateChildThread(v6, false)));
             m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
             m_s38.f1 = self;
-            v4 = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_0((uint8_t *)(self)),8);
+            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_0((uint8_t *)(self)),8);
             m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-            if ((v4 != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)v4 * 8), v2 != (uint64_t *)0x0)) {
+            if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != (uint64_t *)0x0)) {
                 *v2 = (uint64_t)(v5);
             }
         }
@@ -1452,11 +1453,11 @@ extern "C" {
     void CombatBehaviorThread_Save(void* param1, void* param2);
 }
 
-void CombatBehaviorDynamicConditionalNode_SaveGame(void* param_rcx, void* param_rdx) {
-    void* param_rbx = param_rcx;
-    void* param_rdi = param_rdx;
+void CombatBehaviorDynamicConditionalNode_SaveGame(void* self, void* apSaveGameBuffer) {
+    void* param_rbx = self;
+    void* param_rdi = apSaveGameBuffer;
 
-    AITimer_SaveGame((uint8_t*)param_rcx + 0x8);
+    AITimer_SaveGame((uint8_t*)self + 0x8);
 
     void* arg_rdx = *(void**)((uint8_t*)param_rbx);
     CombatBehaviorThread_Save(param_rdi, arg_rdx);
@@ -1879,9 +1880,9 @@ struct Elem1_8
 
 unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiArg1, float afArg2)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm28, v0, 8);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm28, capacity2, 8);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

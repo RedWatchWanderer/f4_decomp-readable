@@ -43,6 +43,8 @@
 #include "BSTEventSink.h"
 #include "shared/RefPtr.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "fields/BGSSaveLoadManager.h"
+#include "fields/TESObjectREFR.h"
 
 // @f4 0x140cec3b0
 namespace ns_BGSSaveLoadManager_lambda_3917b636_operator_call {
@@ -83,20 +85,20 @@ void BGSSaveLoadThread_ExecuteTask(char*);
 extern void* imp_WaitForSingleObjectEx;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSSaveLoadThread_ThreadProc(char* arg0, char* arg1)
+uint32_t BGSSaveLoadThread_ThreadProc(char* self, char* arg1)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x50));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x50));
     if (value1 != 0) {
         char* m2;
-        m2 = arg0;
+        m2 = self;
         uint32_t m3;
         m3 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(arg1));
         for (;;) {
-            char* value4 = *reinterpret_cast<char**>((arg0 + 0x58));
+            char* value4 = *reinterpret_cast<char**>((self + 0x58));
             uint32_t value5 = m3 | 0xffffffff;
             reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, value5, 0);
-            BGSSaveLoadThread_ExecuteTask(arg0);
-            uint8_t value8 = *reinterpret_cast<uint8_t*>((arg0 + 0x50));
+            BGSSaveLoadThread_ExecuteTask(self);
+            uint8_t value8 = *reinterpret_cast<uint8_t*>((self + 0x50));
             if (value8 == 0) {
                 break;
             }
@@ -150,12 +152,12 @@ extern void* imp_strcat_s;
 extern void* imp_strcpy_s;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadManager_GetSaveDirectoryPath(void* arg0, void* arg1)
+void BGSSaveLoadManager_GetSaveDirectoryPath(void* self, void* apDirectoryPath)
 {
-    reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcpy_s)(arg1, 0x104, BSUtilities_pPersonalPath);
+    reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcpy_s)(apDirectoryPath, 0x104, BSUtilities_pPersonalPath);
     char* value2 = sLocalSavePath_uValue_str;
-    reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcat_s)(arg1, 0x104, value2);
-    reinterpret_cast<void (*)(void*, uint32_t)>(imp_CreateDirectoryA)(arg1, 0);
+    reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcat_s)(apDirectoryPath, 0x104, value2);
+    reinterpret_cast<void (*)(void*, uint32_t)>(imp_CreateDirectoryA)(apDirectoryPath, 0);
 }
 }   // namespace ns_BGSSaveLoadManager_GetSaveDirectoryPath
 
@@ -440,14 +442,14 @@ unsigned int BGSSaveLoadManager_GetSaveFileSize(Object* apThis, unsigned __int64
 	apThis->u3c = 1;
 	BGSSaveLoadFile_ctor(&kLocalm128, auiArg1, 1, 0);
 	BGSSaveLoadFile_SetSaveFileName(&kLocalm128, auiArg1);
-	unsigned int v0 = pSaveLoadGame->u330;
+	unsigned int u3302 = pSaveLoadGame->u330;
 	BGSSaveLoadManager_SaveGameHeader(apThis, &kLocalm128);
 	BGSSaveLoadGame_SaveGame(pSaveLoadGame, &kLocalm128, 0);
 	apThis->u3c = 0;
-	BGSSaveLoadHistory_Rewind(&pSaveLoadGame->k320, v0);
-	unsigned int v1 = kLocalm128.u110;
+	BGSSaveLoadHistory_Rewind(&pSaveLoadGame->k320, u3302);
+	unsigned int u1102 = kLocalm128.u110;
 	BGSSaveLoadFile_dtor(&kLocalm128);
-	return v1;
+	return u1102;
 }
 }   // namespace ns_BGSSaveLoadManager_GetSaveFileSize
 
@@ -773,7 +775,7 @@ void BGSSaveLoadManager_Autosave(uint8_t *self)
                 v2 = (uint8_t *)BSFixedString_ctor_char((uint8_t *)&name,s118);
                 BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator((uint8_t *)(self + 0xf0),(uint32_t *)(self + 0x38),v2);
                 BSFixedString_dtor((uint8_t *)&name);
-                *(uint32_t *)(self + 0x38) = *(uint32_t *)(self + 0x38) % iAutoSaveCount_uValue_str + 1;
+                ((fields::BGSSaveLoadManager *)self)->uiCurrentAutoSaveNumber = ((fields::BGSSaveLoadManager *)self)->uiCurrentAutoSaveNumber % iAutoSaveCount_uValue_str + 1;
             }
             return;
         }
@@ -1128,12 +1130,12 @@ namespace ns_BGSSaveLoadManager_CalculateSaveGameNumbers {
 uint64_t BGSSaveLoadManager_BuildSaveGameList();
 uint64_t ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t BGSSaveLoadManager_CalculateSaveGameNumbers(uint64_t arg1)
+uint64_t BGSSaveLoadManager_CalculateSaveGameNumbers(uint64_t self)
 {
     BGSSaveLoadManager_BuildSaveGameList();
-    const uint64_t callResult2 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(arg1 + 0x8, 1);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x20) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 0;
+    const uint64_t callResult2 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(self + 0x8, 1);
+    *reinterpret_cast<uint8_t*>(self + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
     return callResult2;
 }
 }   // namespace ns_BGSSaveLoadManager_CalculateSaveGameNumbers
@@ -1185,11 +1187,11 @@ bool HasSaveFile()
 namespace ns_BGSSaveLoadManager_DeleteSaveGameList {
 uint64_t ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t BGSSaveLoadManager_DeleteSaveGameList(uint64_t arg1)
+uint64_t BGSSaveLoadManager_DeleteSaveGameList(uint64_t self)
 {
-    const uint64_t callResult1 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator((arg1 + 8), 1);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x20) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = 0;
+    const uint64_t callResult1 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator((self + 8), 1);
+    *reinterpret_cast<uint8_t*>(self + 0x20) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
     return callResult1;
 }
 }   // namespace ns_BGSSaveLoadManager_DeleteSaveGameList
@@ -1390,8 +1392,8 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameGenerated(unsigned __int64 auiArg
 {
 	if (auiArg0)
 	{
-	unsigned int r0 = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Save, 4);
-	if (!(unsigned int)r0)
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Save, 4);
+	if (!(unsigned int)strnicmp)
 	{
 	return 1;
 	}
@@ -1409,8 +1411,8 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameAutosave(unsigned __int64 auiArg0
 {
 	if (auiArg0)
 	{
-	unsigned int r0 = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Autosave, 8);
-	if (!(unsigned int)r0)
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Autosave, 8);
+	if (!(unsigned int)strnicmp)
 	{
 	return 1;
 	}
@@ -1428,8 +1430,8 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameExitsave(unsigned __int64 auiArg0
 {
 	if (auiArg0)
 	{
-	unsigned int r0 = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Exitsave, 8);
-	if (!(unsigned int)r0)
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Exitsave, 8);
+	if (!(unsigned int)strnicmp)
 	{
 	return 1;
 	}
@@ -1447,8 +1449,8 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameQuicksave(unsigned __int64 auiArg
 {
 	if (auiArg0)
 	{
-	unsigned int r0 = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Quicksave, 9);
-	if (!(unsigned int)r0)
+	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)auiArg0, (const char*)str_Quicksave, 9);
+	if (!(unsigned int)strnicmp)
 	{
 	return 1;
 	}
@@ -1492,12 +1494,12 @@ extern char* pPlayer_2;
 extern void* imp_strcpy_s;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadManager_GetPlayerLocationName(char* arg0, char* arg1)
+void BGSSaveLoadManager_GetPlayerLocationName(char* self, char* apLocationName)
 {
     char* value1 = pPlayer_2;
     char* result2 = TESObjectREFR_GetMapNameForLocation(value1);
     char* result3 = BGSLocalizedString_QString(result2);
-    reinterpret_cast<void (*)(char*, uint32_t, char*)>(imp_strcpy_s)(arg1, 0x104, result3);
+    reinterpret_cast<void (*)(char*, uint32_t, char*)>(imp_strcpy_s)(apLocationName, 0x104, result3);
 }
 }   // namespace ns_BGSSaveLoadManager_GetPlayerLocationName
 
@@ -1799,14 +1801,14 @@ namespace ns_BGSSaveLoadManager_LoadMostRecentSaveGame {
 bool LoadGameJob_Run(char*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool BGSSaveLoadManager_LoadMostRecentSaveGame(char* arg0)
+bool BGSSaveLoadManager_LoadMostRecentSaveGame(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x60));
+    char* value1 = *reinterpret_cast<char**>((self + 0x60));
     if (value1 == 0) {
         return false;
     }
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x68));
-    bool result3 = LoadGameJob_Run(arg0, value1, value2, 0, 0x1, 0x0);
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x68));
+    bool result3 = LoadGameJob_Run(self, value1, value2, 0, 0x1, 0x0);
     return result3;
 }
 }   // namespace ns_BGSSaveLoadManager_LoadMostRecentSaveGame
@@ -2286,12 +2288,12 @@ namespace ns_BGSSaveLoadManager_FillPlayerIDNameMap {
 uint32_t BGSSaveLoadManager_BuildSaveGameList(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSSaveLoadManager_FillPlayerIDNameMap(char* arg0)
+uint32_t BGSSaveLoadManager_FillPlayerIDNameMap(char* self)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x7C));
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x80));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x7C));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x80));
     if (value1 == value2) {
-        return BGSSaveLoadManager_BuildSaveGameList(arg0, 0);
+        return BGSSaveLoadManager_BuildSaveGameList(self, 0);
     }
     return value1;
 }
@@ -2463,13 +2465,13 @@ namespace ns_BGSSaveLoadManager_ChangeDisplayPlayerID {
 char* BSSaveDataSystemUtility_QInstance();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadManager_ChangeDisplayPlayerID(char* arg0, char* arg1)
+void BGSSaveLoadManager_ChangeDisplayPlayerID(char* self, char* aNewID)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xD8));
-    if (arg1 != value1) {
-        *reinterpret_cast<char**>((arg0 + 0xD8)) = arg1;
+    char* value1 = *reinterpret_cast<char**>((self + 0xD8));
+    if (aNewID != value1) {
+        *reinterpret_cast<char**>((self + 0xD8)) = aNewID;
         char* result2 = BSSaveDataSystemUtility_QInstance();
-        *reinterpret_cast<char**>((result2 + 0x18)) = arg1;
+        *reinterpret_cast<char**>((result2 + 0x18)) = aNewID;
     }
 }
 }   // namespace ns_BGSSaveLoadManager_ChangeDisplayPlayerID
@@ -2765,7 +2767,7 @@ void* BSPathManager_ctor(uint64_t);
 void BSPathManager_Pause(uint64_t *a1);
 }
 
-void BGSSaveLoadManager_StartSaveGame(uint64_t a1)
+void BGSSaveLoadManager_StartSaveGame(uint64_t self)
 {
   GridCellArray_PerformQueuedCellAttachDetach(*(uint64_t *)(tes_2 + 0x18),1);
   if ((BSPathManager_QInstance_local_static_guard & 1) == 0) {
@@ -3688,11 +3690,11 @@ struct Cls {
     void* ptr;
 };
 
-extern "C" void BGSSaveLoadManager_lambda_e339fd25_operator_call(Cls* self, void* a2, void* a3)
+extern "C" void BGSSaveLoadManager_lambda_e339fd25_operator_call(Cls* self, void* key, void* value)
 {
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self->ptr, a2);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self->ptr, key);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self->ptr, &str_empty_8);
-    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self->ptr, a3);
+    BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self->ptr, value);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(self->ptr, &str_empty_12);
 }
 }   // namespace ns_BGSSaveLoadManager_lambda_e339fd25_operator_call
@@ -3863,15 +3865,15 @@ struct Args {
     uint8_t b3a;
 };
 
-extern "C" uint8_t LoadGameJob_Run(void* a1, void* a2, uint32_t a3, uint32_t a4, uint8_t a5, uint8_t a6)
+extern "C" uint8_t LoadGameJob_Run(void* arManager, void* apFileName, uint32_t aDeviceID, uint32_t aOutputStats, uint8_t aCheckForMods, uint8_t abIgnoreMissingContent)
 {
     Args args;
-    args.p20 = a1;
-    args.p28 = a2;
-    args.u30 = a3;
-    args.u34 = a4;
-    args.b38 = a5;
-    args.b39 = a6;
+    args.p20 = arManager;
+    args.p28 = apFileName;
+    args.u30 = aDeviceID;
+    args.u34 = aOutputStats;
+    args.b38 = aCheckForMods;
+    args.b39 = abIgnoreMissingContent;
     args.b3a = 0;
     BSJobs_JobList_AddJob(LoadGameJob_JList, reinterpret_cast<void*>(LoadGameJob_JobFn), &args, 0);
     BSJobs_JobList_Submit(LoadGameJob_JList, 0, 0);
@@ -4042,28 +4044,28 @@ struct Flags
 static inline bool TestBit(const uint8_t& v, int n) { return ((v >> n) & 1) != 0; }
 static inline bool TestBitU(const uint32_t& v, int n) { return ((v >> n) & 1) != 0; }
 
-uint32_t BGSSaveLoadManager_lambda_50a8b7ee_operator_call(uint64_t a0, uint8_t* a1)
+uint32_t BGSSaveLoadManager_lambda_50a8b7ee_operator_call(uint64_t self, uint8_t* apRef)
 {
     uint8_t* v0;
     uint64_t t0;
-    uint8_t* r1;
-    if (((uint64_t)a1 != (uint64_t)0)) {
-        if ((*(uint64_t*)(a1 + 0xf0) != (uint64_t)0)) {
-            bool set = (((Flags*)((uint8_t*)*(uint64_t*)(a1 + 0xf0)))->flags & 1) != 0;
+    uint8_t* primitive;
+    if (((uint64_t)apRef != (uint64_t)0)) {
+        if ((*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData != (uint64_t)0)) {
+            bool set = (((Flags*)((uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData))->flags & 1) != 0;
             if (set) {
-                t0 = *(uint64_t*)(a1 + 0x100);
-                r1 = ExtraDataList_GetPrimitive((uint8_t*)t0);
-                if (((uint64_t)r1 != (uint64_t)0)) {
-                    if ((*(uint64_t*)(a1 + 0xe0) != (uint64_t)0)) {
-                        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a1 + 0xe0) + 0x1a) == (uint8_t)0x1b)) {
-                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x420))(a1, 0);
-                            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x428))(a1);
+                t0 = *(uint64_t *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr;
+                primitive = ExtraDataList_GetPrimitive((uint8_t*)t0);
+                if (((uint64_t)primitive != (uint64_t)0)) {
+                    if ((*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != (uint64_t)0)) {
+                        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b)) {
+                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x420))(apRef, 0);
+                            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x428))(apRef);
                         }
                     }
                 }
             }
         }
-        v0 = a1;
+        v0 = apRef;
     } else {
         v0 = 0;
     }
@@ -4083,28 +4085,28 @@ struct Flags
     volatile uint8_t flags;
 };
 
-uint32_t BGSSaveLoadManager_lambda_50a8b7ee_helper_func_cdecl(uint8_t* a0)
+uint32_t BGSSaveLoadManager_lambda_50a8b7ee_helper_func_cdecl(uint8_t* apRef)
 {
     uint8_t* v0;
     uint64_t t0;
-    uint8_t* r1;
-    if (((uint64_t)a0 != (uint64_t)0)) {
-        if ((*(uint64_t*)(a0 + 0xf0) != (uint64_t)0)) {
-            bool set = (((Flags*)((uint8_t*)*(uint64_t*)(a0 + 0xf0)))->flags & 1) != 0;
+    uint8_t* primitive;
+    if (((uint64_t)apRef != (uint64_t)0)) {
+        if ((*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData != (uint64_t)0)) {
+            bool set = (((Flags*)((uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->pLoadedData))->flags & 1) != 0;
             if (set) {
-                t0 = *(uint64_t*)(a0 + 0x100);
-                r1 = ExtraDataList_GetPrimitive((uint8_t*)t0);
-                if (((uint64_t)r1 != (uint64_t)0)) {
-                    if ((*(uint64_t*)(a0 + 0xe0) != (uint64_t)0)) {
-                        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0 + 0xe0) + 0x1a) == (uint8_t)0x1b)) {
-                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a0) + 0x420))(a0, 0);
-                            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a0) + 0x428))(a0);
+                t0 = *(uint64_t *)&((fields::TESObjectREFR *)apRef)->spExtraList_pPtr;
+                primitive = ExtraDataList_GetPrimitive((uint8_t*)t0);
+                if (((uint64_t)primitive != (uint64_t)0)) {
+                    if ((*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != (uint64_t)0)) {
+                        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b)) {
+                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x420))(apRef, 0);
+                            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x428))(apRef);
                         }
                     }
                 }
             }
         }
-        v0 = a0;
+        v0 = apRef;
     } else {
         v0 = 0;
     }
@@ -6260,16 +6262,16 @@ void BSTLocklessQueue_ObjQueueBase_ctor_BGSSaveLoadThread(char*);
 extern char BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_ctor(char* arg0)
+char* BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_ctor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_vftable;
-    if ((arg0 + 0x80) != 0) {
-        BSTLocklessQueue_ObjQueueBase_ctor_BGSSaveLoadThread((arg0 + 0x80));
-        *reinterpret_cast<char**>((arg0 + 0x680)) = (arg0 + 0x80);
-        return arg0;
+    *reinterpret_cast<char**>(self) = BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_vftable;
+    if ((self + 0x80) != 0) {
+        BSTLocklessQueue_ObjQueueBase_ctor_BGSSaveLoadThread((self + 0x80));
+        *reinterpret_cast<char**>((self + 0x680)) = (self + 0x80);
+        return self;
     }
-    *reinterpret_cast<char**>((arg0 + 0x680)) = 0;
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x680)) = 0;
+    return self;
 }
 }   // namespace ns_BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_ctor
 
@@ -6346,13 +6348,13 @@ namespace ns_BSTScatterTableEntry_ctor_uint64_BSFixedString {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_uint64_BSFixedString(char* arg0, char* arg1, char* arg2, char* arg3)
+char* BSTScatterTableEntry_ctor_uint64_BSFixedString(char* self, char* apNext, char* aKey, char* aValue)
 {
-    char* value1 = *reinterpret_cast<char**>(arg2);
-    *reinterpret_cast<char**>(arg0) = value1;
-    BSFixedString_ctor_2((arg0 + 0x8), arg3);
-    *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
-    return arg0;
+    char* value1 = *reinterpret_cast<char**>(aKey);
+    *reinterpret_cast<char**>(self) = value1;
+    BSFixedString_ctor_2((self + 0x8), aValue);
+    *reinterpret_cast<char**>((self + 0x10)) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_uint64_BSFixedString
 
@@ -6503,21 +6505,21 @@ namespace ns_SavefileMetadata_ctor {
 void memset_2(char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* SavefileMetadata_ctor(char* arg0)
+char* SavefileMetadata_ctor(char* self)
 {
-    *reinterpret_cast<char**>((arg0 + 0x110)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x118)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x120)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x128)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x130)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x138)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x140)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x148)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x150)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x158)) = 0;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x15C)) = static_cast<uint8_t>(0);
-    memset_2(arg0, 0, 0x104);
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x110)) = 0;
+    *reinterpret_cast<char**>((self + 0x118)) = 0;
+    *reinterpret_cast<char**>((self + 0x120)) = 0;
+    *reinterpret_cast<char**>((self + 0x128)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x130)) = 0;
+    *reinterpret_cast<char**>((self + 0x138)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x140)) = 0;
+    *reinterpret_cast<char**>((self + 0x148)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x150)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x158)) = 0;
+    *reinterpret_cast<uint8_t*>((self + 0x15C)) = static_cast<uint8_t>(0);
+    memset_2(self, 0, 0x104);
+    return self;
 }
 }   // namespace ns_SavefileMetadata_ctor
 
@@ -6934,12 +6936,12 @@ void BSScript_BoundScript_ClearProperties(char*);
 void BSFixedString_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_BoundScript(char* arg0)
+void BSTSmartPointer_dtor_BoundScript(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSScript_BoundScript_ClearProperties(value1);
             BSFixedString_dtor((value1 + 0x8));
             int value5 = MemoryManager_Instance_uiinitFence;
@@ -6976,13 +6978,13 @@ extern char BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_vftable[];
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadThread_dtor(char* arg0)
+void BGSSaveLoadThread_dtor(char* self)
 {
-    *reinterpret_cast<char**>((arg0 + 0x700)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x80)) = BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_vftable;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x58));
+    *reinterpret_cast<char**>((self + 0x700)) = 0;
+    *reinterpret_cast<char**>((self + 0x80)) = BSTMessageQueue_BGSSaveLoadThread_AsyncRequest_vftable;
+    char* value1 = *reinterpret_cast<char**>((self + 0x58));
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
-    BSThread_dtor(arg0);
+    BSThread_dtor(self);
 }
 }   // namespace ns_BGSSaveLoadThread_dtor
 
@@ -7010,11 +7012,11 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager
 extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
 void BSTScatterTableBase_dtor_uint64_CombatObjectBase(uint64_t);
 
-void CombatObjectSharedSaveLoadManager_dtor(int64_t argument1)
+void CombatObjectSharedSaveLoadManager_dtor(int64_t self)
 
 {
   CombatObjectSaveLoadManager_pInstance = 0;
-  BSTScatterTableBase_dtor_uint64_CombatObjectBase((uint64_t)(argument1 + 0x10));
+  BSTScatterTableBase_dtor_uint64_CombatObjectBase((uint64_t)(self + 0x10));
   BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = 0;
   return;
 }
@@ -7080,34 +7082,34 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void SavefileMetadata_dtor(char* arg0)
+void SavefileMetadata_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x148));
+    char* value1 = *reinterpret_cast<char**>((self + 0x148));
     if (value1 != 0) {
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((arg0 + 0x148)) = 0;
+        *reinterpret_cast<char**>((self + 0x148)) = 0;
     }
-    char* value5 = *reinterpret_cast<char**>((arg0 + 0x138));
+    char* value5 = *reinterpret_cast<char**>((self + 0x138));
     if (value5 != 0) {
         int value6 = MemoryManager_Instance_uiinitFence;
         if (value6 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
-        *reinterpret_cast<char**>((arg0 + 0x138)) = 0;
+        *reinterpret_cast<char**>((self + 0x138)) = 0;
     }
-    char* value9 = *reinterpret_cast<char**>((arg0 + 0x128));
+    char* value9 = *reinterpret_cast<char**>((self + 0x128));
     if (value9 != 0) {
         int value10 = MemoryManager_Instance_uiinitFence;
         if (value10 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value9, false);
-        *reinterpret_cast<char**>((arg0 + 0x128)) = 0;
+        *reinterpret_cast<char**>((self + 0x128)) = 0;
     }
 }
 }   // namespace ns_SavefileMetadata_dtor
@@ -7177,9 +7179,9 @@ namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_8b713c8c_operator_call
 void BGSLocation_HandleLocationLoad(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_8b713c8c_operator_call(void* arg0, char* arg1)
+uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_8b713c8c_operator_call(void* self, char* akKey)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(akKey);
     BGSLocation_HandleLocationLoad(value1);
     return 1;
 }
@@ -8116,13 +8118,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSFixedString {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(char* arg0, char* arg1, char* arg2, char* arg3)
+void BSTScatterTableKernel_ConstructEntry_uint_BSFixedString(char* apEntry, char* apNext, char* aKey, char* aValue)
 {
-    if (arg0 != 0) {
-        uint32_t value1 = *reinterpret_cast<uint32_t*>(arg2);
-        *reinterpret_cast<uint32_t*>(arg0) = value1;
-        BSFixedString_ctor_2((arg0 + 0x8), arg3);
-        *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
+    if (apEntry != 0) {
+        uint32_t value1 = *reinterpret_cast<uint32_t*>(aKey);
+        *reinterpret_cast<uint32_t*>(apEntry) = value1;
+        BSFixedString_ctor_2((apEntry + 0x8), aValue);
+        *reinterpret_cast<char**>((apEntry + 0x10)) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_uint_BSFixedString
@@ -8132,13 +8134,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString(char* arg0, char* arg1, char* arg2, char* arg3)
+void BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString(char* apEntry, char* apNext, char* aKey, char* aValue)
 {
-    if (arg0 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg2);
-        *reinterpret_cast<char**>(arg0) = value1;
-        BSFixedString_ctor_2((arg0 + 0x8), arg3);
-        *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
+    if (apEntry != 0) {
+        char* value1 = *reinterpret_cast<char**>(aKey);
+        *reinterpret_cast<char**>(apEntry) = value1;
+        BSFixedString_ctor_2((apEntry + 0x8), aValue);
+        *reinterpret_cast<char**>((apEntry + 0x10)) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_uint64_BSFixedString
@@ -8225,11 +8227,11 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager
 extern __declspec(thread) uint64_t CombatObjectSaveLoadManager_pInstance;
 void BSTScatterTableBase_dtor_uint64_CombatObjectBase(uint64_t);
 
-void BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_Destroy(int64_t argument1)
+void BSTSingletonSDMOpStaticBuffer_CombatObjectSharedSaveLoadManager_Destroy(int64_t apPtr)
 
 {
   CombatObjectSaveLoadManager_pInstance = 0;
-  BSTScatterTableBase_dtor_uint64_CombatObjectBase((uint64_t)(argument1 + 0x10));
+  BSTScatterTableBase_dtor_uint64_CombatObjectBase((uint64_t)(apPtr + 0x10));
   BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = 0;
   return;
 }
@@ -8645,13 +8647,13 @@ namespace ns_BGSSaveLoadFileEntry_GetPlayerLevelProgress {
 void BGSSaveLoadFileEntry_LoadData(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* arg0, char* arg1, char* arg2)
+void BGSSaveLoadFileEntry_GetPlayerLevelProgress(char* self, char* afProgress, char* afThreshold)
 {
-    BGSSaveLoadFileEntry_LoadData(arg0);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x3C));
-    *reinterpret_cast<uint32_t*>(arg1) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x40));
-    *reinterpret_cast<uint32_t*>(arg2) = value3;
+    BGSSaveLoadFileEntry_LoadData(self);
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x3C));
+    *reinterpret_cast<uint32_t*>(afProgress) = value2;
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x40));
+    *reinterpret_cast<uint32_t*>(afThreshold) = value3;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetPlayerLevelProgress
 
@@ -8813,18 +8815,18 @@ uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_BSStringT(char* arg0, uint32_t arg1)
+uint32_t BSTArray_InsertUninitialized_BSStringT(char* self, uint32_t aiIndex)
 {
     struct Local30 {
         char* f0;
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x10);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSStringT

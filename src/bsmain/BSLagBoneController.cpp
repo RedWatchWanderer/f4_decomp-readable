@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/NiQuaternion.h"
+#include "fields/BSLagBoneController.h"
 
 // @f4 0x141cfe9e0
 namespace ns_BSLagBoneController_LoadBinary {
@@ -330,7 +331,7 @@ namespace ns_BSLagBoneController_QLinVelocity {
 
 float BSLagBoneController_QLinVelocity(void* self, void* a2)
 {
-    return *(float*)((char*)self + 0x64);
+    return ((fields::BSLagBoneController *)self)->fLinVelocity;
 }
 }   // namespace ns_BSLagBoneController_QLinVelocity
 
@@ -360,7 +361,7 @@ namespace ns_BSLagBoneController_QMaxDistance {
 
 float BSLagBoneController_QMaxDistance(void* self, void* a2)
 {
-    return *(float*)((char*)self + 0x6c);
+    return ((fields::BSLagBoneController *)self)->fMaxDistance;
 }
 }   // namespace ns_BSLagBoneController_QMaxDistance
 
@@ -370,7 +371,7 @@ namespace ns_BSLagBoneController_QRotVelocity {
 
 float BSLagBoneController_QRotVelocity(void* self, void* a2)
 {
-    return *(float*)((char*)self + 0x68);
+    return ((fields::BSLagBoneController *)self)->fRotVelocity;
 }
 }   // namespace ns_BSLagBoneController_QRotVelocity
 
@@ -378,9 +379,9 @@ float BSLagBoneController_QRotVelocity(void* self, void* a2)
 namespace ns_BSLagBoneController_SetLinVelocity {
 // movss dword ptr [rcx + 0x64], xmm1. // src: reasoned name
 
-void BSLagBoneController_SetLinVelocity(void* self, float a1)
+void BSLagBoneController_SetLinVelocity(void* self, float afVelocity)
 {
-    *(float*)((char*)self + 0x64) = a1;
+    ((fields::BSLagBoneController *)self)->fLinVelocity = afVelocity;
 }
 }   // namespace ns_BSLagBoneController_SetLinVelocity
 
@@ -409,9 +410,9 @@ void CopyDword0To48And4To4CAnd8To50AndCTo54(uint32_t* dest, const uint32_t* src)
 namespace ns_BSLagBoneController_SetMaxDistance {
 // movss dword ptr [rcx + 0x6c], xmm1. // src: reasoned name
 
-void BSLagBoneController_SetMaxDistance(void* self, float a1)
+void BSLagBoneController_SetMaxDistance(void* self, float afMax)
 {
-    *(float*)((char*)self + 0x6c) = a1;
+    ((fields::BSLagBoneController *)self)->fMaxDistance = afMax;
 }
 }   // namespace ns_BSLagBoneController_SetMaxDistance
 

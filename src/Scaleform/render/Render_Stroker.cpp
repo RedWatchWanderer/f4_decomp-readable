@@ -529,10 +529,10 @@ struct Grad {
     void Scaleform_Render_StrokeSorter_AddVertexNV(float x, float y, int mode);
     void Scaleform_Render_StrokeSorter_AddCubic(float x0, float y0, float x1, float y1, float x2, float y2);
 };
-void Grad::Scaleform_Render_StrokeSorter_AddCubic(float x0, float y0, float x1, float y1, float x2, float y2) {
-    Scaleform_Render_StrokeSorter_AddVertexNV(x0, y0, 3);
+void Grad::Scaleform_Render_StrokeSorter_AddCubic(float self, float y0, float x1, float y1, float y3, float y2) {
+    Scaleform_Render_StrokeSorter_AddVertexNV(self, y0, 3);
     Scaleform_Render_StrokeSorter_AddVertexNV(x1, y1, 3);
-    Scaleform_Render_StrokeSorter_AddVertexNV(x2, y2, 3);
+    Scaleform_Render_StrokeSorter_AddVertexNV(y3, y2, 3);
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_AddCubic
 
@@ -2290,11 +2290,11 @@ int Scaleform_Render_Stroker_GetVertices() { return 0; }
 
 // @f4 0x142387b70
 namespace ns_Scaleform_Render_StrokeSorter_IsClosed {
-uint32_t Scaleform_Render_StrokeSorter_IsClosed(uint64_t arg1, uint64_t arg2)
+uint32_t Scaleform_Render_StrokeSorter_IsClosed(uint64_t self, uint64_t pathIdx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) >> 4) * 8));
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(arg2) & 15)) * 8) + 0x4);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(pathIdx)) >> 4) * 8));
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(pathIdx) & 15)) * 8) + 0x4);
     return ((value3 >> 0x1d) & 1);
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_IsClosed

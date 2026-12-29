@@ -354,15 +354,15 @@ namespace ns_Scaleform_HeapPT_Bookkeeper_VisitSegments {
 typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HeapPT_FreeBin_VisitUnused(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t argument1,int64_t *argument2)
+void Scaleform_HeapPT_Bookkeeper_VisitSegments(int64_t self,int64_t *visitor)
 {
   int64_t value1;
 
-  for (value1 = *(int64_t *)(argument1 + 0x18); value1 != argument1 + 0x10;
+  for (value1 = *(int64_t *)(self + 0x18); value1 != self + 0x10;
       value1 = *(int64_t *)(value1 + 8)) {
-    ((Callback5V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2), (uint64_t)(3), (uint64_t)(0), (uint64_t)(value1), (uint64_t)(*(uint64_t *)(value1 + 0x10)));
+    ((Callback5V)(*(uint64_t *)(*visitor + 8)))((uint64_t)(visitor), (uint64_t)(3), (uint64_t)(0), (uint64_t)(value1), (uint64_t)(*(uint64_t *)(value1 + 0x10)));
   }
-  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(argument1 + 0x30), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(0x83));
+  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x30), (uint64_t)(visitor), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(0x83));
   return;
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_VisitSegments
@@ -480,22 +480,22 @@ public:
 
 extern uint64_t Scaleform_HeapPT_GlobalPageTable;
 
-uint64_t Scaleform_HeapPT_Bookkeeper_freeSegment(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_HeapPT_Bookkeeper_freeSegment(uint64_t self, uint64_t seg)
 {
-    Scaleform_HeapPT_AllocBitSet1_ReleaseSegment((arg1 + 0x20));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    Scaleform_HeapPT_AllocBitSet1_ReleaseSegment((self + 0x20));
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(seg);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(seg + 0x8);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(seg + 0x8);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(seg);
     *reinterpret_cast<uint64_t*>(value5) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(seg + 0x10);
     const uint64_t value9 = Scaleform_HeapPT_GlobalPageTable;
-    Scaleform_HeapPT_PageTable_UnmapRange(value9, arg2, value8);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x650) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x650) - value11);
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    return reinterpret_cast<DispatchInterface_69*>(value12)->Invoke(arg2, value15, 0x1000);
+    Scaleform_HeapPT_PageTable_UnmapRange(value9, seg, value8);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(seg + 0x10);
+    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self);
+    *reinterpret_cast<uint64_t*>(self + 0x650) = (*reinterpret_cast<const uint64_t*>(self + 0x650) - value11);
+    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(seg + 0x10);
+    return reinterpret_cast<DispatchInterface_69*>(value12)->Invoke(seg, value15, 0x1000);
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_freeSegment

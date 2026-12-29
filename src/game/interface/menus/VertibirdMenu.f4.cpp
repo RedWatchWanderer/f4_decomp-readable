@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "shared/NiColor.h"
 #include "BSTEventSink.h"
+#include "fields/VertibirdMenu.h"
 
 // @f4 0x140be9500
 namespace ns_VertibirdMenu_ctor {
@@ -226,28 +227,28 @@ unsigned char AIProcess_ForceMountToLand(__int64);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(__int64, __int64, __int64);
 void Scaleform_GFx_Value_ObjectInterface_SetMember(__int64, __int64, const char*, __int64, unsigned char);
 
-void VertibirdMenu_Call(__int64 a0, __int64 a1)
+void VertibirdMenu_Call(__int64 self, __int64 params)
 {
     struct { __int64 q[3]; } lframe;
     __int64 v1005, v1006, v1038;
     unsigned int v1007;
-    unsigned char v1012, v1026, v1041, t13;
+    unsigned char mount, v1026, v1041, t13;
 
-    if (*(int*)((char*)a1 + 48) == 0) {
+    if (*(int*)((char*)params + 48) == 0) {
         MountPtr spmount;
         v1005 = (__int64)pPlayer_2;
         v1006 = (__int64)&spmount;
         v1007 = 0;
         spmount.m_p = (__int64)v1007;
-        v1012 = Actor_GetMount(v1005, v1006);
-        if (v1012 != 0) {
+        mount = Actor_GetMount(v1005, v1006);
+        if (mount != 0) {
             v1026 = AIProcess_ForceMountToLand(spmount.m_p);
             *(unsigned char*)((char*)&lframe + 16) = (unsigned char)(v1026 == 0);
             *(__int64*)((char*)&lframe) = (__int64)v1007;
             *(int*)((char*)&lframe + 8) = 2;
             v1038 = (__int64)&lframe;
-            v1041 = (unsigned char)(((*(int*)((char*)a0 + 40)) & 0x8f) == 10);
-            Scaleform_GFx_Value_ObjectInterface_SetMember(*(__int64*)((char*)a0 + 32), *(__int64*)((char*)a0 + 48), "canLand", v1038, v1041);
+            v1041 = (unsigned char)(((((fields::VertibirdMenu *)self)->MenuObj_Type) & 0x8f) == 10);
+            Scaleform_GFx_Value_ObjectInterface_SetMember(*(__int64 *)&((fields::VertibirdMenu *)self)->MenuObj_pObjectInterface, *(__int64*)((char*)self + 48), "canLand", v1038, v1041);
             t13 = (unsigned char)((*(unsigned int*)((char*)&lframe + 8) >> 6) & 1);
             if (t13 != 0) {
                 Scaleform_GFx_Value_ObjectInterface_ObjectRelease(*(__int64*)((char*)&lframe), (__int64)&lframe, *(__int64*)((char*)&lframe + 16));

@@ -891,7 +891,7 @@ void hknpTriangleShape_setVertices(LocalChildShape*,LocalChildData*,LocalChildDa
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void*,LocalWalker*,LocalQuery*,LocalContext*,const LocalFilter*,void*,void*,void*,bool,void*);
 
 void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -916,7 +916,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* walker, co
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, (LocalWalker*)walker, (LocalQuery*)&childQuery, (LocalContext*)&childContext, (const LocalFilter*)filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, (LocalWalker*)walker, (LocalQuery*)&childQuery, (LocalContext*)&childContext, (const LocalFilter*)filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries

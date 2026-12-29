@@ -387,8 +387,8 @@ unsigned char ActiveEffect_CheckTargetActorsOnly(Object* apThis)
 	unsigned __int64 v0 = apThis->u0;
 	if (v0)
 	{
-	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(v0);
-	unsigned __int64 v1 = r0;
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 v1 = targetAsActor;
 	if (v1)
 	{
 	return 1;
@@ -595,14 +595,14 @@ float ActiveEffect::GetMagnitude() const {
 // @f4 0x140c4ed30
 namespace ns_ActiveEffect_SetEnchantmentSource {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActiveEffect_SetEnchantmentSource(char* arg0, char* arg1, uint8_t arg2)
+void ActiveEffect_SetEnchantmentSource(char* self, char* apSource, uint8_t abWornEnchantment)
 {
-    *reinterpret_cast<char**>((arg0 + 0x60)) = arg1;
-    if (arg2 != 0) {
-        *reinterpret_cast<uint32_t*>((arg0 + 0x84)) |= 0x100;
+    *reinterpret_cast<char**>((self + 0x60)) = apSource;
+    if (abWornEnchantment != 0) {
+        *reinterpret_cast<uint32_t*>((self + 0x84)) |= 0x100;
         return;
     }
-    *reinterpret_cast<uint32_t*>((arg0 + 0x84)) &= 0xFFFFFEFF;
+    *reinterpret_cast<uint32_t*>((self + 0x84)) &= 0xFFFFFEFF;
 }
 }   // namespace ns_ActiveEffect_SetEnchantmentSource
 
@@ -1799,10 +1799,10 @@ bool ActiveEffect_GetAllowMultipleCastingSourceStacking(const ActiveEffect*)
 // @f4 0x140c50000
 namespace ns_ActiveEffect_SetExplosionLocation {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ActiveEffect_SetExplosionLocation(char* arg0)
+void ActiveEffect_SetExplosionLocation(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x10)))[30]((arg0 + 0x10));
+    char* value1 = *reinterpret_cast<char**>((self + 0x10));
+    (*reinterpret_cast<void (***)(char*)>((self + 0x10)))[30]((self + 0x10));
 }
 }   // namespace ns_ActiveEffect_SetExplosionLocation
 
@@ -1812,17 +1812,17 @@ void ActiveEffect_StopHitEffects();
 extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActiveEffect_ClearTarget(char* arg0)
+void ActiveEffect_ClearTarget(char* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x100D));
     if (value2 == 0) {
         ActiveEffect_StopHitEffects();
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x58));
+        char* value4 = *reinterpret_cast<char**>((self + 0x58));
         if (value4 != 0) {
-            char* value5 = *reinterpret_cast<char**>(arg0);
-            (*reinterpret_cast<void (***)(char*)>(arg0))[21](arg0);
-            *reinterpret_cast<char**>((arg0 + 0x58)) = 0;
+            char* value5 = *reinterpret_cast<char**>(self);
+            (*reinterpret_cast<void (***)(char*)>(self))[21](self);
+            *reinterpret_cast<char**>((self + 0x58)) = 0;
         }
     }
 }
@@ -2596,13 +2596,13 @@ namespace ns_MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor {
 void BSTArray_ForEach_CollectUsedUniqueIDsFunctor(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor(char* arg0, char* arg1)
+void MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor(char* self, char* arFunc)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[7](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
     if (result2 != 0) {
         *reinterpret_cast<uint8_t*>((result2 + 0x18)) += 1;
-        BSTArray_ForEach_CollectUsedUniqueIDsFunctor(result2, arg1);
+        BSTArray_ForEach_CollectUsedUniqueIDsFunctor(result2, arFunc);
         *reinterpret_cast<uint8_t*>((result2 + 0x18)) -= 1;
     }
 }
@@ -2829,21 +2829,21 @@ void BSTArrayBase_InitialReserve(char*, void*, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CollectUsedUniqueIDsFunctor_ctor(char* arg0)
+char* CollectUsedUniqueIDsFunctor_ctor(char* self)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x18)) = 0;
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x10)) = 0;
-    *reinterpret_cast<uint32_t*>(((arg0 + 0x18) - 0x8)) = 0;
-    BSTArrayBase_ctor((arg0 + 0x18));
+    *reinterpret_cast<char**>(((self + 0x18) - 0x18)) = 0;
+    *reinterpret_cast<char**>(((self + 0x18) - 0x10)) = 0;
+    *reinterpret_cast<uint32_t*>(((self + 0x18) - 0x8)) = 0;
+    BSTArrayBase_ctor((self + 0x18));
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    out1.f8 = arg0;
-    BSTArrayBase_InitialReserve((arg0 + 0x18), &out1, 0x100, 2);
-    return arg0;
+    out1.f8 = self;
+    BSTArrayBase_InitialReserve((self + 0x18), &out1, 0x100, 2);
+    return self;
 }
 }   // namespace ns_CollectUsedUniqueIDsFunctor_ctor
 
@@ -3384,9 +3384,9 @@ struct Elem2_8
 
 unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 2);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 2);
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
 	if (v1)
 	{

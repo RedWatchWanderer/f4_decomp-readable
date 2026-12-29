@@ -316,15 +316,15 @@ Arg4* MenuCursor_GetCursorConstraints(Object* apThis, Arg1* apArg1, Arg2* apArg2
 namespace ns_MenuCursor_SetCursorConstraints {
 uint64_t MenuCursor_SetCursorPos(float, uint32_t, uint32_t);
 
-uint64_t MenuCursor_SetCursorConstraints(uint64_t arg1, float arg2, float arg3, float arg4, float arg5)
+uint64_t MenuCursor_SetCursorConstraints(uint64_t self, float afLeftPct, float afRightPct, float afTopPct, float afBottomPct)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x28);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x24);
-    *reinterpret_cast<float*>(arg1 + 0x3c) = arg2;
-    *reinterpret_cast<float*>(arg1 + 0x40) = arg3;
-    *reinterpret_cast<float*>(arg1 + 0x44) = arg4;
-    *reinterpret_cast<float*>(arg1 + 0x48) = arg5;
-    return MenuCursor_SetCursorPos(arg5, value2, value1);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x28);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x24);
+    *reinterpret_cast<float*>(self + 0x3c) = afLeftPct;
+    *reinterpret_cast<float*>(self + 0x40) = afRightPct;
+    *reinterpret_cast<float*>(self + 0x44) = afTopPct;
+    *reinterpret_cast<float*>(self + 0x48) = afBottomPct;
+    return MenuCursor_SetCursorPos(afBottomPct, value2, value1);
 }
 }   // namespace ns_MenuCursor_SetCursorConstraints
 

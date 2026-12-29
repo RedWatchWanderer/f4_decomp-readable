@@ -331,20 +331,20 @@ extern uint8_t Scaleform_GFx_ShapeBaseCharacterDef_vftable[];
 extern uint8_t Scaleform_GFx_MorphCharacterDef_vftable[];
 void Scaleform_RefCountImpl_Release(uint8_t*);
 
-void Scaleform_GFx_MorphCharacterDef_dtor(uint8_t* a0)
+void Scaleform_GFx_MorphCharacterDef_dtor(uint8_t* self)
 {
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_GFx_MorphCharacterDef_vftable;
-    if ((*(uint64_t*)(a0 + 0x30) != (uint64_t)0)) {
-        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(a0 + 0x30));
+    *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_MorphCharacterDef_vftable;
+    if ((*(uint64_t*)(self + 0x30) != (uint64_t)0)) {
+        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x30));
     }
-    if ((*(uint64_t*)(a0 + 0x28) != (uint64_t)0)) {
-        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(a0 + 0x28));
+    if ((*(uint64_t*)(self + 0x28) != (uint64_t)0)) {
+        Scaleform_RefCountImpl_Release((uint8_t*)*(uint64_t*)(self + 0x28));
     }
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_GFx_ShapeBaseCharacterDef_vftable;
-    if ((((uint64_t*)(a0 + 0x20))[0] != (uint64_t)0)) {
-        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(a0 + 0x20) + 0x10) + 0x10))((*(uint64_t*)(a0 + 0x20) + (uint64_t)0x10));
+    *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ShapeBaseCharacterDef_vftable;
+    if ((((uint64_t*)(self + 0x20))[0] != (uint64_t)0)) {
+        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x20) + 0x10) + 0x10))((*(uint64_t*)(self + 0x20) + (uint64_t)0x10));
     }
-    *(uint64_t*)(a0) = (uint64_t)Scaleform_GFx_Resource_vftable;
+    *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_Resource_vftable;
 }
 }   // namespace ns_Scaleform_GFx_MorphCharacterDef_dtor
 
@@ -352,16 +352,16 @@ void Scaleform_GFx_MorphCharacterDef_dtor(uint8_t* a0)
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign {
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
-uint64_t Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign(uint64_t self, uint64_t src)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
         Scaleform_RefCountImpl_Release(value1);
-        *reinterpret_cast<uint64_t*>(arg1) = arg2;
-        return arg1;
+        *reinterpret_cast<uint64_t*>(self) = src;
+        return self;
     }
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = src;
+    return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ConstShapeWithStyles_operator_assign
 

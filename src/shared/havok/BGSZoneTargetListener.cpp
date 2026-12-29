@@ -20,24 +20,26 @@
 #include "TESObjectREFR.h"
 #include "hknpCollisionTypes.h"
 #include "BSPointerHandle.h"
+#include "fields/ZoneEntry.h"
+#include "fields/BGSZoneTargetListener.h"
 
 // @f4 0x14062f710
 namespace ns_ZoneEntry_ctor {
 extern uint8_t ZoneEntry_vftable[];
 
-uint64_t * ZoneEntry_ctor(uint64_t *argument1,uint32_t *argument2,uint32_t argument3)
+uint64_t * ZoneEntry_ctor(uint64_t *self,uint32_t *ahRef,uint32_t aBodyId)
 
 {
   uint32_t value1;
 
-  value1 = *argument2;
-  *(uint32_t *)(argument1 + 3) = argument3;
-  *(uint32_t *)(argument1 + 1) = 0;
-  argument1[2] = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = value1;
-  argument1[4] = 0;
-  *argument1 = (uint64_t)ZoneEntry_vftable;
-  return argument1;
+  value1 = *ahRef;
+  *(uint32_t *)(self + 3) = aBodyId;
+  *(uint32_t *)(self + 1) = 0;
+  self[2] = 0;
+  ((fields::ZoneEntry *)self)->hRef_iBits = value1;
+  self[4] = 0;
+  *self = (uint64_t)ZoneEntry_vftable;
+  return self;
 }
 }   // namespace ns_ZoneEntry_ctor
 
@@ -596,25 +598,25 @@ KeyListNode58* BGSZoneTargetListener_RemoveTargetFromZone_hknpBodyId(KeyList58* 
 
 // @f4 0x14062fff0
 namespace ns_BGSZoneTargetListener_AddZone {
-uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *a2,int a3)
+uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *ahZone,int aBodyId)
 {
     uint8_t *v1;
     uint32_t home_8;
 
-    v1 = *(uint8_t **)(self + 8);
+    v1 = *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones;
     if (v1 != (uint8_t *)0x0) {
         do {
-            if (*(int *)(v1 + 0x18) == a3) break;
+            if (*(int *)(v1 + 0x18) == aBodyId) break;
             v1 = *(uint8_t **)(v1 + 0x10);
         } while (v1 > 0);
         if (v1 != (uint8_t *)0x0) {
             return v1;
         }
     }
-    home_8 = *a2;
+    home_8 = *ahZone;
     v1 = (uint8_t *)(*(uint64_t (**)(uint8_t *, uint32_t *))(*(int64_t *)self + 8))(self,&home_8);
-    *(uint64_t *)(v1 + 0x10) = *(uint64_t *)(self + 8);
-    *(uint8_t **)(self + 8) = v1;
+    *(uint64_t *)(v1 + 0x10) = *(uint64_t *)&((fields::BGSZoneTargetListener *)self)->pZones;
+    *(uint8_t * *)&((fields::BGSZoneTargetListener *)self)->pZones = v1;
     return v1;
 }
 }   // namespace ns_BGSZoneTargetListener_AddZone
@@ -849,8 +851,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 
 Object* BSPrecisionTimeStamp_ctor(Object* apThis)
 {
-	unsigned __int64 r0 = BSPrecisionTimer_GetTimer();
-	apThis->u0 = r0;
+	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
+	apThis->u0 = timer;
 	return apThis;
 }
 }   // namespace ns_BSPrecisionTimeStamp_ctor
@@ -1513,16 +1515,16 @@ struct Node
 
 // Unlinks the node from the list and returns the list head.
 // src: reasoned name
-void* bhkTTNode_RemoveFromList(Node* a1, Node* a2)
+void* bhkTTNode_RemoveFromList(Node* self, Node* apHead)
 {
-    if (a1 == a2)
-        return a1->m_p10;
+    if (self == apHead)
+        return self->m_p10;
 
-    Node* cur = a2;
+    Node* cur = apHead;
     while (cur != NULL)
     {
         Node* next = cur->m_p10;
-        if (a1 == next)
+        if (self == next)
         {
             cur->m_p10 = next->m_p10;
             break;
@@ -1530,7 +1532,7 @@ void* bhkTTNode_RemoveFromList(Node* a1, Node* a2)
         cur = next;
     }
 
-    return a2;
+    return apHead;
 }
 }   // namespace ns_bhkTTNode_RemoveFromList
 
@@ -1604,8 +1606,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 
 void BSPrecisionTimeStamp_Reset(Object* apThis)
 {
-	unsigned __int64 r0 = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
+	unsigned __int64 v0 = timer;
 	apThis->u0 = v0;
 }
 }   // namespace ns_BSPrecisionTimeStamp_Reset

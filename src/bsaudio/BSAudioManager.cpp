@@ -1344,12 +1344,12 @@ void BSAudioManager_GetOPMFrequencyOverride(Owner* owner, void* item)
 namespace ns_BSAudioManager_SetLocationOverride {
 uint64_t BSAudioManager_ComposeMessage(uint64_t, uint32_t, uint32_t, uint32_t, uint64_t, uint64_t, uint64_t);
 
-void BSAudioManager_SetLocationOverride(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSAudioManager_SetLocationOverride(uint64_t self, uint64_t apAVObj, uint64_t arLoc)
 {
-    if (arg2 == 0) {
+    if (apAVObj == 0) {
         return;
     }
-    BSAudioManager_ComposeMessage(arg1, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x32), 0, 0, arg2, 0, arg3);
+    BSAudioManager_ComposeMessage(self, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x32), 0, 0, apAVObj, 0, arLoc);
     return;
 }
 }   // namespace ns_BSAudioManager_SetLocationOverride
@@ -1385,14 +1385,14 @@ extern BSSpinLock MessageSpinLock;
 extern uint8_t NiPoint3_ZERO;
 RenderCommand* BSAudioManager_AcquireMessage(LocalS* a1, uint32_t a2, void* a3, void* a4, void* a5, uint64_t a6, void* a7);
 
-void BSAudioManager_ClearLocationOverride(LocalS* a1, void* a2) {
-    if (!a2) {
+void BSAudioManager_ClearLocationOverride(LocalS* self, void* apAVObj) {
+    if (!apAVObj) {
         return;
     }
-    if (a1->m_o20c & 1) {
+    if (self->m_o20c & 1) {
         MessageSpinLock.Lock(nullptr);
-        RenderCommand* cmd = BSAudioManager_AcquireMessage(a1, 0x33, nullptr, nullptr, a2, 0, &NiPoint3_ZERO);
-        a1->m_o8[a1->m_o0]->PushBack(cmd);
+        RenderCommand* cmd = BSAudioManager_AcquireMessage(self, 0x33, nullptr, nullptr, apAVObj, 0, &NiPoint3_ZERO);
+        self->m_o8[self->m_o0]->PushBack(cmd);
         MessageSpinLock.Unlock();
     }
 }
@@ -1471,12 +1471,12 @@ struct Self {
 
 extern RenderCommand* BSAudioManager_AcquireMessage(Self* self, uint32_t op, uint32_t a, uint64_t t, uint64_t b, uint64_t c, void* d);
 
-void BSAudioManager_PlayAfter(Self* self, uint32_t arg2, uint64_t arg3) {
+void BSAudioManager_PlayAfter(Self* self, uint32_t auiSoundID, uint64_t auiDelay) {
     uint64_t now = GetTickCount64();
-    uint64_t t = now + (arg3 < 10000 ? arg3 : 10000);
+    uint64_t t = now + (auiDelay < 10000 ? auiDelay : 10000);
     if (self->flags20c & 1) {
         MessageSpinLock.Lock();
-        RenderCommand* cmd = BSAudioManager_AcquireMessage(self, 0xc, arg2, t, 0, 0, &NiPoint3_ZERO);
+        RenderCommand* cmd = BSAudioManager_AcquireMessage(self, 0xc, auiSoundID, t, 0, 0, &NiPoint3_ZERO);
         self->cmdLists[self->idx]->PushBack(cmd);
         MessageSpinLock.Unlock();
     }
@@ -1847,12 +1847,12 @@ uint64_t BSAudioManager_ComposeMessage(uint64_t, uint32_t, uint32_t, uint32_t, u
 
 extern unsigned char NiPoint3_ZERO[];
 
-void BSAudioManager_SetSoundCategory(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSAudioManager_SetSoundCategory(uint64_t self, uint64_t auiSoundID, uint64_t apCategory, uint64_t ausTransitionOver)
 {
-    if (arg3 == 0) {
+    if (apCategory == 0) {
         return;
     }
-    BSAudioManager_ComposeMessage(arg1, 0x2a, static_cast<uint32_t>(arg2), static_cast<uint32_t>(static_cast<uint16_t>(arg4)), arg3, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
+    BSAudioManager_ComposeMessage(self, 0x2a, static_cast<uint32_t>(auiSoundID), static_cast<uint32_t>(static_cast<uint16_t>(ausTransitionOver)), apCategory, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
     return;
 }
 }   // namespace ns_BSAudioManager_SetSoundCategory
@@ -1863,12 +1863,12 @@ uint64_t BSAudioManager_ComposeMessage(uint64_t, uint32_t, uint32_t, uint32_t, u
 
 extern unsigned char NiPoint3_ZERO[];
 
-void BSAudioManager_SetSoundOutputModel(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSAudioManager_SetSoundOutputModel(uint64_t self, uint64_t auiSoundID, uint64_t apOutputModel)
 {
-    if (arg3 == 0) {
+    if (apOutputModel == 0) {
         return;
     }
-    BSAudioManager_ComposeMessage(arg1, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2b), static_cast<uint32_t>(arg2), 0, arg3, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
+    BSAudioManager_ComposeMessage(self, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2b), static_cast<uint32_t>(auiSoundID), 0, apOutputModel, 0, reinterpret_cast<uintptr_t>(NiPoint3_ZERO));
     return;
 }
 }   // namespace ns_BSAudioManager_SetSoundOutputModel
@@ -2030,13 +2030,13 @@ struct Class {
     void BSAudioManager_SetVolume(uint32_t arg1, float arg2);
 };
 
-void Class::BSAudioManager_SetVolume(uint32_t arg1, float arg2) {
+void Class::BSAudioManager_SetVolume(uint32_t self, float auiSoundID) {
     if ((m_o20c & 1) == 0) {
         return;
     }
     MessageSpinLock.Lock(0);
-    int32_t ms = (int32_t)(arg2 * 1000.0f);
-    RenderCommand* cmd = BSAudioManager_AcquireMessage(this, 0xd, arg1, (int64_t)ms, 0, 0, &NiPoint3_ZERO);
+    int32_t ms = (int32_t)(auiSoundID * 1000.0f);
+    RenderCommand* cmd = BSAudioManager_AcquireMessage(this, 0xd, self, (int64_t)ms, 0, 0, &NiPoint3_ZERO);
     m_o08[m_o00]->PushBack(cmd);
     MessageSpinLock.Unlock();
 }
@@ -2242,10 +2242,10 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void BSReadWriteLock_LockForRead(__int64);
 void BSReadWriteLock_UnlockRead(__int64);
 
-int BSAudioManager_IsValid(__int64 a0)
+int BSAudioManager_IsValid(__int64 self)
 {
     __int64 v1003;
-    unsigned int v1008;
+    unsigned int multisoundMasterID;
     __int64 v1017;
     unsigned int v1018;
     __int64 v1032;
@@ -2265,10 +2265,10 @@ int BSAudioManager_IsValid(__int64 a0)
     __int64 v1072;
     __int64 t6;
     __int64 t7;
-    v1003 = (__int64)((__int64)(a0));
-    v1008 = (int)BSAudioManager_GetMultisoundMasterID();
+    v1003 = (__int64)((__int64)(self));
+    multisoundMasterID = (int)BSAudioManager_GetMultisoundMasterID();
     v1017 = (__int64)((__int64)StateMapRWLock);
-    v1018 = (unsigned int)(v1008);
+    v1018 = (unsigned int)(multisoundMasterID);
     BSReadWriteLock_LockForRead((__int64)(v1017));
     v1032 = (__int64)((__int64)&v_lh0);
     v1033 = (unsigned int)((unsigned int)0);
@@ -2589,14 +2589,14 @@ struct Dispatcher {
 
 // Dispatches the event while the flag is set, then releases the lock.
 // src: reasoned name
-void BSAudioManager_Seek(Dispatcher* self, int32_t arg2, void* arg3)
+void BSAudioManager_Seek(Dispatcher* self, int32_t auiSoundID, void* auiMilliseconds)
 {
     if ((self->flag20c & 1) == 0)
         return;
 
     BSSpinLock_Lock(&MessageSpinLock, 0);
 
-    void* event = BSAudioManager_AcquireMessage(self, 0x25, arg2, arg3, NULL, NULL, NiPoint3_ZERO);
+    void* event = BSAudioManager_AcquireMessage(self, 0x25, auiSoundID, auiMilliseconds, NULL, NULL, NiPoint3_ZERO);
     SoundMessageList_AddTail(self->slots[self->field0], event);
 
     long old = MessageSpinLock_uiLockCount;
@@ -3486,9 +3486,9 @@ void BSGameSound_QueueMessage(unsigned __int64, Arg1*);
 unsigned char BSAudioManager_DropOrDeferMessage(Object* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3)
 {
 	apArg3->u0 = 0;
-	unsigned int v0 = apArg1->u38;
+	unsigned int u382 = apArg1->u38;
 	Value4* hv0;
-	bool r0 = Get(apThis->k28, v0, hv0);
+	bool r0 = Get(apThis->k28, u382, hv0);
 	if (r0)
 	{
 	apArg2->u0 = (unsigned __int64)hv0;
@@ -4645,19 +4645,19 @@ extern void BSGameSound_Pause(uint64_t, uint8_t);
 extern void BSGameSound_UnPause(uint64_t, uint8_t);
 extern uint64_t BSGameSound_IsInCategory(uint64_t, uint64_t, uint64_t);
 
-uint64_t BSAudioManager_lambda_71e87d4c_operator_call(uint64_t *argument1,uint64_t argument2,int64_t argument3)
+uint64_t BSAudioManager_lambda_71e87d4c_operator_call(uint64_t *self,uint64_t argument2,int64_t apSound)
 {
-  char value1;
+  char inCategory;
 
-  if (argument3 != 0) {
-    value1 = (char)BSGameSound_IsInCategory((uint64_t)(argument3), (uint64_t)(*(uint64_t *)*argument1), (uint64_t)(*(uint8_t *)argument1[1]));
-    if (value1 != '\0') {
-      if (*(char *)argument1[2] != '\0') {
-        BSGameSound_UnPause((uint64_t)(argument3), (uint8_t)(1));
+  if (apSound != 0) {
+    inCategory = (char)BSGameSound_IsInCategory((uint64_t)(apSound), (uint64_t)(*(uint64_t *)*self), (uint64_t)(*(uint8_t *)self[1]));
+    if (inCategory != '\0') {
+      if (*(char *)self[2] != '\0') {
+        BSGameSound_UnPause((uint64_t)(apSound), (uint8_t)(1));
       }
-      BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet((uint64_t)(argument1[3]), (uint64_t)(&argument3), (uint64_t)(&argument3));
-      if (*(char *)argument1[4] != '\0') {
-        BSGameSound_Pause((uint64_t)(argument3), (uint8_t)(1));
+      BSTBTreePolicy_SetAtImpl_BSGameSound_BSTScrapSet((uint64_t)(self[3]), (uint64_t)(&apSound), (uint64_t)(&apSound));
+      if (*(char *)self[4] != '\0') {
+        BSGameSound_Pause((uint64_t)(apSound), (uint8_t)(1));
       }
     }
   }
@@ -4783,7 +4783,7 @@ __forceinline bool GetAtEntry(__int64 entry, __int64& value) throw()
         value = *(__int64*)((char*)entry + 8);
     return valid;
 }
-struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2ce7b_operator_call(__int64 a0, unsigned int a1, __int64 a2)
+struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2ce7b_operator_call(__int64 self, unsigned int auiMSID, __int64 apMSound)
 {
     U_lframe lframe;
     __int64 v1011;
@@ -4796,7 +4796,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     unsigned int v1031;
     __int64 v1032;
     __int64 v1046;
-    unsigned int v1051;
+    unsigned int masterID;
     unsigned int v1060;
     __int64 v1061;
     unsigned int v1062;
@@ -4804,13 +4804,13 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     __int64 v1064;
     __int64 v1065;
     __int64 v1066;
-    unsigned char v1071;
+    unsigned char insertUninitialized;
     __int64 v1080;
     __int64 v1081;
     __int64 v1082;
     __int64 v1083;
     struct { __int64 rz_v; } v1084;
-    unsigned int v1085;
+    unsigned int rz_v2;
     __int64 v1086;
     __int64 v1087;
     unsigned int v1088;
@@ -4830,9 +4830,9 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     unsigned int v1113;
     float v1116;
     __int64 v1117;
-    unsigned char v1122;
+    unsigned char update;
     __int64 v1135;
-    __int64 v1140;
+    __int64 reserve;
     __int64 v1151;
     __int64 v1165;
     unsigned int v1179;
@@ -4842,10 +4842,10 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     unsigned char t31;
     v1011 = (unsigned int)((unsigned int)0);
     v1012 = (float)((float)(*(float*)real_bf800000));
-    v1013 = (__int64)((__int64)(a0));
+    v1013 = (__int64)((__int64)(self));
     v1014 = (__int64)((__int64)&lframe + (__int64)40);
-    v1015 = (__int64)((__int64)(a2));
-    v1016 = (unsigned int)((unsigned int)(a1));
+    v1015 = (__int64)((__int64)(apMSound));
+    v1016 = (unsigned int)((unsigned int)(auiMSID));
     *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1011);
     *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1011);
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1011));
@@ -4855,19 +4855,19 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     v1032 = (__int64)(v1015);
     BSMultisound_GetForwardingList((__int64)(v1032), (int)((int)(v1031)), (__int64)(v1030));
     v1046 = (__int64)(v1015);
-    v1051 = (int)BSMultisound_QMasterID((__int64)(v1046));
+    masterID = (int)BSMultisound_QMasterID((__int64)(v1046));
     v1060 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 32));
     v1061 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-    v1062 = (unsigned int)(v1051);
+    v1062 = (unsigned int)(masterID);
     v1063 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     v1064 = (__int64)((__int64)&lframe);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1063);
     v1065 = (__int64)((__int64)&lframe + (__int64)16);
     v1066 = (__int64)((__int64)&lframe + (__int64)40);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1065);
-    v1071 = (unsigned char)BSTArrayBase_InsertUninitialized((__int64)(v1066), (__int64)(v1064), (__int64)(v1061), (int)((int)(v1060)), (int)((int)(v1011)), (int)((int)4));
+    insertUninitialized = (unsigned char)BSTArrayBase_InsertUninitialized((__int64)(v1066), (__int64)(v1064), (__int64)(v1061), (int)((int)(v1060)), (int)((int)(v1011)), (int)((int)4));
     v1080 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-    if (v1071 != (unsigned char)0) {
+    if (insertUninitialized != (unsigned char)0) {
         std::atomic_signal_fence(std::memory_order_seq_cst); if (v1080 != (__int64)0) {
             *(int*)((char*)(v1080)) = (int)(v1062);
             v1080 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
@@ -4883,10 +4883,10 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     }
     if (v1084.rz_v != v1083) {
         do {
-            v1085 = (unsigned int)(*(int*)((char*)(v1084.rz_v)));
+            rz_v2 = (unsigned int)(*(int*)((char*)(v1084.rz_v)));
             v1086 = (__int64)(*(__int64*)((char*)(v1013)));
             v1087 = (__int64)((__int64)&v_lh0);
-            v1088 = (unsigned int)(v1085);
+            v1088 = (unsigned int)(rz_v2);
             v1089 = (unsigned int)((unsigned int)0);
             BSCRC32_GenerateCRC_2((__int64)(v1087), (int)((int)(v1088)), (int)((int)(v1089)));
             v1103 = (__int64)(*(__int64*)((char*)(v1086) + 80));
@@ -4903,7 +4903,7 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
                 if (v1109 != (__int64)0) {
                     if ((__int64)*(__int64*)((char*)(v1109) + 16) != v1104) {
                         LocalL:;
-                        if ((int)*(int*)((char*)(v1109)) != (int)(v1085)) {
+                        if ((int)*(int*)((char*)(v1109)) != (int)(rz_v2)) {
                             v1109 = (__int64)(*(__int64*)((char*)(v1109) + 16));
                             if (v1109 == (__int64)0) goto LCopy;
                             if (v1109 != (__int64)*(__int64*)((char*)(v1086) + 64)) goto LocalL;
@@ -4929,12 +4929,12 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     }
     v1116 = (float)(v1012);
     v1117 = (__int64)(v1015);
-    v1122 = (unsigned char)BSMultisound_Update((__int64)(v1117), (float)(v1116));
-    if (v1122 == (unsigned char)0) {
+    update = (unsigned char)BSMultisound_Update((__int64)(v1117), (float)(v1116));
+    if (update == (unsigned char)0) {
         v1135 = (__int64)(*(__int64*)((char*)(v1013) + 8));
-        v1140 = (__int64)BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve((__int64)(v1135));
-        if (v1140 != (__int64)0) {
-            *(int*)((char*)(v1140)) = (int)(v1016);
+        reserve = (__int64)BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve((__int64)(v1135));
+        if (reserve != (__int64)0) {
+            *(int*)((char*)(reserve)) = (int)(v1016);
         }
     }
     if ((__int64)*(__int64*)((char*)((__int64)&lframe) + 24) != v1011) {
@@ -9983,16 +9983,16 @@ struct LocalS {
 extern bool BSTBTreePolicy_InsertEntry_BSGameSound_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_BSGameSound_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_BSGameSound_BSTScrapSet(Cls* self, Node** pp, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
     Node* cur = *pp;
     LocalA a;
     a.f8 = 0;
     int status = 0;
     LocalS s;
-    s.f0 = p5;
+    s.f0 = arPreviousValue;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_BSGameSound_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_BSGameSound_PreviousValueInvokedDetect(self, cur, &status, &a, arKey, arValue, &s, abRequireUnique);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -16112,10 +16112,10 @@ struct Cls {
     RefCounted** unk00;
 };
 
-extern "C" bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_VolumeFadeDesc(Cls* self, void* a2, RefCounted** a3)
+extern "C" bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_VolumeFadeDesc(Cls* self, void* a2, RefCounted** arValue)
 {
     RefCounted** rdx = self->unk00;
-    RefCounted* rax = *a3;
+    RefCounted* rax = *arValue;
     RefCounted* rbx = *rdx;
     if (rax != rbx) {
         if (rax != nullptr) {

@@ -10,6 +10,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
+#include "fields/SimpleAnimationGraphManagerHolder.h"
 
 // @f4 0x1408216e0
 namespace ns_SimpleAnimationGraphManagerHolder_ctor {
@@ -161,7 +162,7 @@ struct RefCounted {
 
 extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(RefCounted* self, RefCounted** other)
 {
-    RefCounted* incoming = *(RefCounted**)((uint8_t*)self + 8);
+    RefCounted* incoming = *(RefCounted* *)&((fields::SimpleAnimationGraphManagerHolder *)self)->spAnimationGraphManager_pPtr;
     RefCounted* cur = *other;
     if (incoming != cur) {
         if (incoming != nullptr) {

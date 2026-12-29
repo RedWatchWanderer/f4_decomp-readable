@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "fields/PathFollowerStatePlayIdle.h"
 
 // @f4 0x142567a40
 namespace ns_PathIdleData_Write {
@@ -46,16 +47,16 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t PathIdleData_Write(uint64_t arg1, uint64_t arg2)
+uint64_t PathIdleData_Write(uint64_t self, uint64_t arStream)
 {
-    MovementCorrection_Write((arg1 + 4));
-    IdleResultMovementData_Write(arg1 + 0xa0, arg2);
-    const float value4 = *reinterpret_cast<const float*>(arg1 + 0x180);
-    reinterpret_cast<DispatchInterface142567a40_36*>(arg2)->Invoke(value4);
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(arg1 + 0x184);
-    reinterpret_cast<DispatchInterface142567a40_46*>(arg2)->Invoke(static_cast<uint32_t>(value7));
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(arg1 + 0x185);
-    return reinterpret_cast<DispatchInterface142567a40_60*>(arg2)->Invoke(static_cast<uint32_t>(value10));
+    MovementCorrection_Write((self + 4));
+    IdleResultMovementData_Write(self + 0xa0, arStream);
+    const float value4 = *reinterpret_cast<const float*>(self + 0x180);
+    reinterpret_cast<DispatchInterface142567a40_36*>(arStream)->Invoke(value4);
+    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(self + 0x184);
+    reinterpret_cast<DispatchInterface142567a40_46*>(arStream)->Invoke(static_cast<uint32_t>(value7));
+    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(self + 0x185);
+    return reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->Invoke(static_cast<uint32_t>(value10));
 }
 }   // namespace ns_PathIdleData_Write
 
@@ -259,23 +260,23 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t);
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
 
-void PathFollowerStatePlayIdle_SaveGame(int64_t argument1,int64_t *argument2)
+void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
 {
 
   bool value1;
 
-  value1 = *(int64_t *)(argument1 + 8) != 0;
+  value1 = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
 
-  (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x50)))((uint64_t)(argument2), (uint64_t)(value1));
+  (*reinterpret_cast<const StoredCallback1*>((*arStream + 0x50)))((uint64_t)(arStream), (uint64_t)(value1));
 
   if (value1) {
 
-    (*reinterpret_cast<const StoredCallback2*>((*argument2 + 0x58)))((uint64_t)(argument2), (uint64_t)(*(uint32_t *)(*(int64_t *)(argument1 + 8) + 0x178)));
+    (*reinterpret_cast<const StoredCallback2*>((*arStream + 0x58)))((uint64_t)(arStream), (uint64_t)(*(uint32_t *)(*(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr + 0x178)));
 
   }
 
-  (*reinterpret_cast<const StoredCallback3*>((*argument2 + 0x20)))((uint64_t)(argument2), (uint64_t)(*(uint32_t *)(argument1 + 0x10)));
+  (*reinterpret_cast<const StoredCallback3*>((*arStream + 0x20)))((uint64_t)(arStream), (uint64_t)(*(uint32_t *)&((fields::PathFollowerStatePlayIdle *)self)->eState));
 
   return;
 

@@ -1334,8 +1334,8 @@ Result0* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
 
 unsigned int CombatBehaviorStack_GetObjectSize_CombatBehaviorContextBow()
 {
-	Result0* r0 = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
-	return ((r0->u18 + 3) & 0xfffffffc) + 0x10;
+	Result0* combatBehaviorContextBow = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
+	return ((combatBehaviorContextBow->u18 + 3) & 0xfffffffc) + 0x10;
 }
 }   // namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextBow
 
@@ -1353,8 +1353,8 @@ Result0* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
 
 unsigned int CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextBow()
 {
-	Result0* r0 = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
-	return ((r0->u18 + 3) & 0xfffffffc) + 0x10;
+	Result0* combatBehaviorContextBow = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
+	return ((combatBehaviorContextBow->u18 + 3) & 0xfffffffc) + 0x10;
 }
 }   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextBow
 
@@ -2373,8 +2373,8 @@ Result0* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
 
 unsigned int CombatBehaviorContext_CombatBehaviorContextBow_GetObjectExtraSize()
 {
-	Result0* r0 = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
-	return (r0->u18 + 3) & 0xfffffffc;
+	Result0* combatBehaviorContextBow = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
+	return (combatBehaviorContextBow->u18 + 3) & 0xfffffffc;
 }
 }   // namespace ns_CombatBehaviorContext_CombatBehaviorContextBow_GetObjectExtraSize
 
@@ -2448,9 +2448,9 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_LoadGame(void*, Ar
 	v2->u4 = 0xff7fffff;
 	v2->u8 = 0xff7fffff;
 	}
-	Blob2* v3 = (Blob2*)((char*)apArg1->u0 + (unsigned __int64)apArg1->u120);
-	AITimer_LoadGame(v3, auiArg2);
-	AITimeStamp_LoadGame(&v3->k8, auiArg2);
+	Blob2* u1202 = (Blob2*)((char*)apArg1->u0 + (unsigned __int64)apArg1->u120);
+	AITimer_LoadGame(u1202, auiArg2);
+	AITimeStamp_LoadGame(&u1202->k8, auiArg2);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBowAttack_LoadGame
 
@@ -2484,18 +2484,18 @@ struct Context {
     void CombatStaticBlackboard_LoadGame_CombatBehaviorContextBow(void* arg2);
 };
 
-void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextBow(void* arg2)
+void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextBow(void* self)
 {
     void* arg1 = this;
     uint64_t local;
     ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(arg1);
-    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
+    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(self);
     if (num == 0) return;
 
     uint64_t count = num;
     do {
         BSFixedString_ctor(&local);
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(arg2, &local);
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(self, &local);
 
         uint32_t n = list->count;
         uint32_t index = 0xffffffff;
@@ -2510,16 +2510,16 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorContextBow(void* arg
         else
             item = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
-        uint32_t oldVal = ((ShapeOwner*)arg2)->value;
+        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(self);
+        uint32_t oldVal = ((ShapeOwner*)self)->value;
         if (item) {
             void** vt = *(void***)item;
             uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, arg2, off);
+            ((void(*)(void*, void*, uintptr_t))vt[7])(item, self, off);
         }
         uint32_t total = oldVal + newVal;
-        if (((ShapeOwner*)arg2)->value < total)
-            ((ShapeOwner*)arg2)->value = total;
+        if (((ShapeOwner*)self)->value < total)
+            ((ShapeOwner*)self)->value = total;
 
         BSFixedString_dtor(&local);
     } while (--count != 0);
@@ -2578,14 +2578,14 @@ uint64_t CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow(uint64_t, uint
 uint64_t BGSEquipIndex_SaveGame(uint64_t, uint64_t);
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame(uint64_t self, uint64_t apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x120);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
-    CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow((static_cast<uint64_t>(value1) + value2), arg3);
-    BGSEquipIndex_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, arg3);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apThread + 0x120);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apThread);
+    CombatStaticBlackboard_SaveGame_CombatBehaviorContextBow((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
+    BGSEquipIndex_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, apSaveGameBuffer);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
-    return CombatObjectT_Save_CombatObject(arg3, value5);
+    return CombatObjectT_Save_CombatObject(apSaveGameBuffer, value5);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextBow_SaveGame
 

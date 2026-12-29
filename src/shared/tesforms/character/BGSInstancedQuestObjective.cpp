@@ -92,15 +92,15 @@ uint64_t BGSLocalizedString_QString(uint64_t);
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 uint64_t BGSQuestInstanceText_ParseString(uint64_t, uint64_t, uint32_t);
 
-void BGSInstancedQuestObjective_GetDisplayText(uint64_t arg1, uint64_t arg2)
+void BGSInstancedQuestObjective_GetDisplayText(uint64_t self, uint64_t arReturnText)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult1 = BGSLocalizedString_QString(value1);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg2, callResult1, 0);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arReturnText, callResult1, 0);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
-    BGSQuestInstanceText_ParseString(arg2, value6, value5);
+    BGSQuestInstanceText_ParseString(arReturnText, value6, value5);
     return;
 }
 }   // namespace ns_BGSInstancedQuestObjective_GetDisplayText
@@ -218,24 +218,24 @@ uint64_t TESQuest_GetObjective(uint64_t, uint32_t);
 extern unsigned char TESQuest_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t BGSInstancedQuestObjective_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t BGSInstancedQuestObjective_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
     uint32_t outputValue2;
     outputValue2 = 0;
     outputValue1 = 0;
-    BGSLoadGameBuffer_LoadFormID(arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value441 = outputValue1;
     const uint64_t callResult481 = TESForm_GetFormByNumericID(value441);
     const uint64_t callResult761 = RTDynamicCast(callResult481, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESQuest_RTTI_Type_Descriptor), 0);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, reinterpret_cast<uintptr_t>(&outputValue2), 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue2), 4, 4);
     if (!(callResult761 == 0)) {
         const uint32_t value1111 = outputValue2;
         const uint64_t callResult1181 = TESQuest_GetObjective(callResult761, value1111);
-        *reinterpret_cast<uint64_t*>(arg1) = callResult1181;
+        *reinterpret_cast<uint64_t*>(self) = callResult1181;
     }
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x8, 4, 4);
-    const uint64_t callResult1631 = BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0xc, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x8, 4, 4);
+    const uint64_t callResult1631 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc, 4, 4);
     return callResult1631;
 }
 }   // namespace ns_BGSInstancedQuestObjective_LoadGame

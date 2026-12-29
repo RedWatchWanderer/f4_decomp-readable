@@ -465,18 +465,18 @@ struct Context {
     uint64_t unk28;
 };
 
-void hkbRagdollUtils_driveControllerToPose(Source* source, void* arg2, void* arg3, Context* context,
-                   uint8_t flag, uint64_t a6, uint64_t a7, float f, uint64_t a9, uint64_t a10,
-                   uint64_t a11, Target** out)
+void hkbRagdollUtils_driveControllerToPose(Source* source, void* setup, void* instanceSetup, Context* context,
+                   uint8_t flag, uint64_t currentWeights, uint64_t currentWeightsSize, float f, uint64_t poseLocal, uint64_t poseLocalSize,
+                   uint64_t worldFromModel, Target** out)
 {
     if (flag)
         *out = source->unk30();
 
     if (*out != 0)
     {
-        context->unk18 = a6;
-        context->unk20 = a9;
-        context->unk28 = a11;
+        context->unk18 = currentWeights;
+        context->unk20 = poseLocal;
+        context->unk28 = worldFromModel;
         (*out)->unk20(context, f);
     }
 }

@@ -798,31 +798,31 @@ void BGSTypedFormValuePair_Clear(void*);
 
 void TESObjectWEAP_InstanceData_Clear(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u98;
+	unsigned __int64 u982 = apThis->u98;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u982, false);
 	apThis->u98 = 0;
 	apThis->V2();
 	apThis->V8();
 	apThis->V5();
-	Type1_88* v1 = apThis->p88;
-	if (v1)
+	Type1_88* p882 = apThis->p88;
+	if (p882)
 	{
-	if (((unsigned char)(v1->u10 >> 0xe) & 1))
+	if (((unsigned char)(p882->u10 >> 0xe) & 1))
 	{
-	v1->V0(1);
+	p882->V0(1);
 	apThis->p88 = 0;
 	}
 	}
-	Type2_90* v2 = apThis->p90;
-	if (v2)
+	Type2_90* p902 = apThis->p90;
+	if (p902)
 	{
-	if (((unsigned char)(v2->u10 >> 0xe) & 1))
+	if (((unsigned char)(p902->u10 >> 0xe) & 1))
 	{
-	v2->V0(1);
+	p902->V0(1);
 	apThis->p90 = 0;
 	}
 	}
@@ -1062,12 +1062,12 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(int64_t argument1)
+void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(int64_t self)
 
 {
   int64_t *value1;
 
-  value1 = *(int64_t **)(argument1 + 0xa0);
+  value1 = *(int64_t **)(self + 0xa0);
   if (value1 != (int64_t *)0x0) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -1079,10 +1079,10 @@ void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(int64_t argument1)
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    *(uint64_t *)(argument1 + 0xa0) = 0;
+    *(uint64_t *)(self + 0xa0) = 0;
     return;
   }
-  *(uint64_t *)(argument1 + 0xa0) = 0;
+  *(uint64_t *)(self + 0xa0) = 0;
   return;
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteEnchantmentArray
@@ -1202,12 +1202,12 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(int64_t argument1)
+void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(int64_t self)
 
 {
   int64_t *value1;
 
-  value1 = *(int64_t **)(argument1 + 0xa8);
+  value1 = *(int64_t **)(self + 0xa8);
   if (value1 != (int64_t *)0x0) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -1219,10 +1219,10 @@ void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(int64_t argument1)
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    *(uint64_t *)(argument1 + 0xa8) = 0;
+    *(uint64_t *)(self + 0xa8) = 0;
     return;
   }
-  *(uint64_t *)(argument1 + 0xa8) = 0;
+  *(uint64_t *)(self + 0xa8) = 0;
   return;
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteMaterialSwapArray
@@ -2073,43 +2073,43 @@ extern void TESObjectWEAP_InstanceData_Clear(uint64_t);
 extern void TESObjectWEAP_ClearData(void);
 extern void BSFixedStringCS_dtor(uint64_t);
 
-void TESObjectWEAP_dtor(uint64_t *argument1)
+void TESObjectWEAP_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESBoundObject);
-  argument1[0xd] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESFullName);
-  argument1[0xf] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSModelMaterialSwap);
-  argument1[0x17] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESIcon);
-  argument1[0x19] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESEnchantableForm);
-  argument1[0x1c] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSDestructibleObjectForm);
-  argument1[0x1e] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSEquipType);
-  argument1[0x20] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSPreloadable);
-  argument1[0x21] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSMessageIcon);
-  argument1[0x24] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSPickupPutdownSounds);
-  argument1[0x27] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSBlockBashData);
-  argument1[0x2a] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BaseFormComponent);
-  argument1[0x2b] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_IKeywordFormBase);
-  argument1[0x2e] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESDescription);
-  argument1[0x31] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSInstanceNamingRulesForm);
+  *self = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESBoundObject);
+  self[0xd] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESFullName);
+  self[0xf] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSModelMaterialSwap);
+  self[0x17] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESIcon);
+  self[0x19] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESEnchantableForm);
+  self[0x1c] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSDestructibleObjectForm);
+  self[0x1e] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSEquipType);
+  self[0x20] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSPreloadable);
+  self[0x21] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSMessageIcon);
+  self[0x24] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSPickupPutdownSounds);
+  self[0x27] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSBlockBashData);
+  self[0x2a] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BaseFormComponent);
+  self[0x2b] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_IKeywordFormBase);
+  self[0x2e] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_TESDescription);
+  self[0x31] = reinterpret_cast<uint64_t>(TESObjectWEAP_vftable_BGSInstanceNamingRulesForm);
   TESObjectWEAP_ClearData();
-  BGSAttachParentArray_dtor((uint64_t)(argument1 + 0x5d));
-  argument1[0x33] = reinterpret_cast<uint64_t>(TESObjectWEAP_InstanceData_vftable);
-  TESObjectWEAP_InstanceData_Clear((uint64_t)(argument1 + 0x33));
-  TBO_InstanceData_dtor((uint64_t)(argument1 + 0x33));
-  argument1[0x31] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  argument1[0x2e] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  BGSKeywordForm_dtor((uint64_t)(argument1 + 0x2a));
-  argument1[0x27] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  BGSPickupPutdownSounds_dtor((uint64_t)(argument1 + 0x24));
-  BGSMessageIcon_dtor((uint64_t)(argument1 + 0x21));
-  argument1[0x20] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  argument1[0x1e] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  BGSDestructibleObjectForm_dtor((uint64_t)(argument1 + 0x1c));
-  argument1[0x19] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  TESTexture_dtor((uint64_t)(argument1 + 0x17));
-  BGSModelMaterialSwap_dtor((uint64_t)(argument1 + 0xf));
-  BSFixedStringCS_dtor((uint64_t)(argument1 + 0xe));
-  argument1[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
-  TESBoundObject_dtor((uint64_t)(argument1));
+  BGSAttachParentArray_dtor((uint64_t)(self + 0x5d));
+  self[0x33] = reinterpret_cast<uint64_t>(TESObjectWEAP_InstanceData_vftable);
+  TESObjectWEAP_InstanceData_Clear((uint64_t)(self + 0x33));
+  TBO_InstanceData_dtor((uint64_t)(self + 0x33));
+  self[0x31] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  self[0x2e] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  BGSKeywordForm_dtor((uint64_t)(self + 0x2a));
+  self[0x27] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  BGSPickupPutdownSounds_dtor((uint64_t)(self + 0x24));
+  BGSMessageIcon_dtor((uint64_t)(self + 0x21));
+  self[0x20] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  self[0x1e] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  BGSDestructibleObjectForm_dtor((uint64_t)(self + 0x1c));
+  self[0x19] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  TESTexture_dtor((uint64_t)(self + 0x17));
+  BGSModelMaterialSwap_dtor((uint64_t)(self + 0xf));
+  BSFixedStringCS_dtor((uint64_t)(self + 0xe));
+  self[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
+  TESBoundObject_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_TESObjectWEAP_dtor
@@ -2999,7 +2999,7 @@ void *ResolveOverrideWithFallbacks(const void *primary, const void *secondary,
 namespace ns_TESObjectWEAP_SetOverrideProjectile {
 void SetRangedData_lambda_9a19d451_BGSProjectile(__int64, __int64, int, __int64);
 
-void TESObjectWEAP_SetOverrideProjectile(__int64 a0, __int64 a1)
+void TESObjectWEAP_SetOverrideProjectile(__int64 self, __int64 apProj)
 {
     __int64 v1001;
     {
@@ -3009,8 +3009,8 @@ void TESObjectWEAP_SetOverrideProjectile(__int64 a0, __int64 a1)
         int v1004;
         {
           __int64 v_lh0;
-          v1001 = (__int64)((__int64)(a1));
-          v1002 = (__int64)((__int64)(a0) + (__int64)408);
+          v1001 = (__int64)((__int64)(apProj));
+          v1002 = (__int64)((__int64)(self) + (__int64)408);
           v1003 = (__int64)((__int64)&v_lh0);
         }
         v1004 = (unsigned int)((unsigned int)0);
@@ -7691,13 +7691,13 @@ struct WeaponProperties_ModfDamageToWeaponMult_Obj {
     WeaponProperties_ModfDamageToWeaponMult_Vtbl* vtable;
 };
 
-extern "C" void WeaponProperties_ModfDamageToWeaponMult(WeaponProperties_ModfDamageToWeaponMult_Struct* self, void* param_rdx, WeaponProperties_ModfDamageToWeaponMult_Obj* param_r8, uint8_t param_r9b)
+extern "C" void WeaponProperties_ModfDamageToWeaponMult(WeaponProperties_ModfDamageToWeaponMult_Struct* self, void* arMod, WeaponProperties_ModfDamageToWeaponMult_Obj* apObj, uint8_t acRank)
 {
     float xmm2;
-    if (param_r8 != nullptr) {
-        WeaponProperties_ModfDamageToWeaponMult_Sub* result = param_r8->vtable->func2b8(param_r8);
+    if (apObj != nullptr) {
+        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->func2b8(apObj);
         if (result != nullptr) {
-            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = param_r8->vtable->func2b8(param_r8);
+            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->func2b8(apObj);
             xmm2 = result2->unkdc;
         } else {
             xmm2 = 0.0f;
@@ -7706,7 +7706,7 @@ extern "C" void WeaponProperties_ModfDamageToWeaponMult(WeaponProperties_ModfDam
         xmm2 = 0.0f;
     }
     float xmm1 = self->unkdc;
-    float xmm0 = BGSMod_Property_Mod_StepValue_float(param_rdx, xmm1, xmm2, param_r9b);
+    float xmm0 = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, xmm2, acRank);
     self->unkdc = xmm0;
 }
 }   // namespace ns_WeaponProperties_ModfDamageToWeaponMult
@@ -9378,15 +9378,15 @@ struct Cls {
     uint32_t unk10c;
 };
 
-extern "C" void WeaponProperties_ModuiValue(Cls* self, void* a2, void* a3, uint8_t a4)
+extern "C" void WeaponProperties_ModuiValue(Cls* self, void* arMod, void* apObj, uint8_t acRank)
 {
     uint32_t r8d;
-    if (a3 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(a3);
-        void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x2b8 / 8])(a3);
+    if (apObj != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(apObj);
+        void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x2b8 / 8])(apObj);
         if (rax != nullptr) {
-            void** vtbl2 = *reinterpret_cast<void***>(a3);
-            void* rax2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x2b8 / 8])(a3);
+            void** vtbl2 = *reinterpret_cast<void***>(apObj);
+            void* rax2 = reinterpret_cast<void*(*)(void*)>(vtbl2[0x2b8 / 8])(apObj);
             r8d = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax2) + 0x10c);
         } else {
             r8d = 0;
@@ -9395,7 +9395,7 @@ extern "C" void WeaponProperties_ModuiValue(Cls* self, void* a2, void* a3, uint8
         r8d = 0;
     }
     uint32_t edx = self->unk10c;
-    uint32_t eax = BGSMod_Property_Mod_StepValue_int(a2, edx, r8d, a4);
+    uint32_t eax = BGSMod_Property_Mod_StepValue_int(arMod, edx, r8d, acRank);
     self->unk10c = eax;
 }
 }   // namespace ns_WeaponProperties_ModuiValue
@@ -10825,13 +10825,13 @@ struct Cls {
     void* unk220;
 };
 
-extern "C" void WeaponProperties_ModAMfAimModelBaseStability(Cls* self, void* a2, Cls* a3, uint8_t a4)
+extern "C" void WeaponProperties_ModAMfAimModelBaseStability(Cls* self, void* arMod, Cls* apObj, uint8_t acRank)
 {
     uint8_t buf60[0x40];
     uint8_t buf20[0x40];
     BGSAimModel_Data_ctor(buf60);
-    if (a3 != nullptr) {
-        void* p = a3->unk220;
+    if (apObj != nullptr) {
+        void* p = apObj->unk220;
         if (p != nullptr) {
             BGSAimModel_Data_operator_assign(buf60, reinterpret_cast<uint8_t*>(p) + 0x20);
         }
@@ -10841,7 +10841,7 @@ extern "C" void WeaponProperties_ModAMfAimModelBaseStability(Cls* self, void* a2
     BGSAimModel_Data_operator_assign(buf20, reinterpret_cast<uint8_t*>(rbx) + 0x20);
     float f1 = *reinterpret_cast<float*>(buf60 + 0x3c);
     float f2 = *reinterpret_cast<float*>(buf20 + 0x3c);
-    float r = BGSMod_Property_Mod_StepValue_float(a2, f2, f1, a4);
+    float r = BGSMod_Property_Mod_StepValue_float(arMod, f2, f1, acRank);
     *reinterpret_cast<float*>(buf20 + 0x3c) = r;
     BGSAimModel_Data_operator_assign(reinterpret_cast<uint8_t*>(rbx) + 0x20, buf20);
 }
@@ -12581,24 +12581,24 @@ typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t);
 uint64_t BGSMod_Property_Mod_StepValue_int(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void WeaponProperties_ModcAccuracyBonus(int64_t argument1,uint64_t argument2,int64_t *argument3,uint8_t argument4)
+void WeaponProperties_ModcAccuracyBonus(int64_t arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
 
 {
   uint8_t value1;
   int64_t value2;
 
-  if (argument3 != (int64_t *)0x0) {
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*argument3 + 0x2b8)))((uint64_t)(argument3));
+  if (apObj != (int64_t *)0x0) {
+    value2 = (*reinterpret_cast<const StoredCallback1*>((*apObj + 0x2b8)))((uint64_t)(apObj));
     if (value2 != 0) {
-      value2 = (*reinterpret_cast<const StoredCallback2*>((*argument3 + 0x2b8)))((uint64_t)(argument3));
+      value2 = (*reinterpret_cast<const StoredCallback2*>((*apObj + 0x2b8)))((uint64_t)(apObj));
       value1 = *(uint8_t *)(value2 + 0x136);
       goto finish;
     }
   }
   value1 = 0;
 finish:
-  value1 = (uint8_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(argument2),(uint64_t)(*(uint8_t *)(argument1 + 0x136)),(uint64_t)(value1),(uint64_t)(argument4)));
-  *(uint8_t *)(argument1 + 0x136) = value1;
+  value1 = (uint8_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(*(uint8_t *)(arData + 0x136)),(uint64_t)(value1),(uint64_t)(acRank)));
+  *(uint8_t *)(arData + 0x136) = value1;
   return;
 }
 }   // namespace ns_WeaponProperties_ModcAccuracyBonus
@@ -13455,7 +13455,7 @@ namespace ns_TESObjectWEAP_lambda_6f217846_operator_call {
 uint64_t BGSMod_Container_ForEachPropertyMod_lambda_fb832080(uint64_t, uint64_t);
 uint64_t BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(uint64_t, uint64_t);
 
-bool TESObjectWEAP_lambda_6f217846_operator_call(uint64_t arg1, uint64_t arg2)
+bool TESObjectWEAP_lambda_6f217846_operator_call(uint64_t self, uint64_t apItem)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -13463,16 +13463,16 @@ bool TESObjectWEAP_lambda_6f217846_operator_call(uint64_t arg1, uint64_t arg2)
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = value101;
-    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     localState1.value2 = value251;
-    const uint64_t callResult421 = BGSMod_Container_ForEachPropertyMod_lambda_fb832080(arg2 + 0x10, reinterpret_cast<uintptr_t>(&localState1));
+    const uint64_t callResult421 = BGSMod_Container_ForEachPropertyMod_lambda_fb832080(apItem + 0x10, reinterpret_cast<uintptr_t>(&localState1));
     if (!(static_cast<uint32_t>(callResult421) != 1)) {
         localState2 = reinterpret_cast<uintptr_t>(&localState1);
-        BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(arg2 + 0x10, reinterpret_cast<uintptr_t>(&localState2));
+        BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(apItem + 0x10, reinterpret_cast<uintptr_t>(&localState2));
     }
-    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self);
     const uint8_t value851 = *reinterpret_cast<const uint8_t*>(value751);
     return value851 == static_cast<uint8_t>(0);
 }
@@ -14672,20 +14672,20 @@ struct TESObjectARMO_lambda_f59740d4_operator_call_Struct
     void* unk20;
 };
 
-extern "C" int32_t TESObjectWEAP_lambda_097ce7c2_operator_call(TESObjectARMO_lambda_f59740d4_operator_call_Struct* self, uint8_t* param_rdx, void* param_r8, uint8_t param_r9b)
+extern "C" int32_t TESObjectWEAP_lambda_097ce7c2_operator_call(TESObjectARMO_lambda_f59740d4_operator_call_Struct* self, uint8_t* arMod, void* param_r8, uint8_t acRank)
 {
     if (*self->unk00 != 0)
     {
         uint8_t val = *self->unk08;
-        if (param_rdx[0xc5] != val)
+        if (arMod[0xc5] != val)
         {
             return 1;
         }
     }
 
-    *self->unk10 = param_rdx;
-    *self->unk18 = param_r9b;
-    BGSMod_Container_ForEachPropertyMod_lambda_62943b9f(param_rdx + 0x88, self->unk20);
+    *self->unk10 = arMod;
+    *self->unk18 = acRank;
+    BGSMod_Container_ForEachPropertyMod_lambda_62943b9f(arMod + 0x88, self->unk20);
     *self->unk10 = nullptr;
     *self->unk18 = 1;
     return 1;
@@ -15152,15 +15152,15 @@ namespace ns_BGSMod_Container_ForAllPropertyMods_lambda_fb832080 {
 uint64_t BGSMod_Container_ForEachPropertyMod_lambda_fb832080();
 uint64_t BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(uint64_t, uint64_t);
 
-uint64_t BGSMod_Container_ForAllPropertyMods_lambda_fb832080(uint64_t arg1, uint64_t arg2)
+uint64_t BGSMod_Container_ForAllPropertyMods_lambda_fb832080(uint64_t self, uint64_t arFunctor)
 {
     uint64_t outputValue1;
     const uint64_t callResult1 = BGSMod_Container_ForEachPropertyMod_lambda_fb832080();
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }
-    outputValue1 = arg2;
-    const uint64_t callResult2 = BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = arFunctor;
+    const uint64_t callResult2 = BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(self, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
 }
 }   // namespace ns_BGSMod_Container_ForAllPropertyMods_lambda_fb832080
@@ -15579,7 +15579,7 @@ struct ConditionNode // src: reasoned
     int BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10( void* arg2, void*** arg3 );
 };
 
-int ConditionNode::BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10( void* arg2, void*** arg3 )
+int ConditionNode::BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10( void* self, void*** arCheckSlotFunctor )
 {
     if ( !children.empty() )
     {
@@ -15590,7 +15590,7 @@ int ConditionNode::BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10(
             ConditionNode** last = children.end();
             while ( it != last )
             {
-                status = ( *it )->BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10( arg2, arg3 );
+                status = ( *it )->BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10( self, arCheckSlotFunctor );
                 if ( status != 1 )
                 {
                     break;
@@ -15601,7 +15601,7 @@ int ConditionNode::BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10(
         }
         return 1;
     }
-    return ( target != **arg3 ) ? 1 : 0;
+    return ( target != **arCheckSlotFunctor ) ? 1 : 0;
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10
 
@@ -17173,12 +17173,12 @@ struct Map {
 };
 
 // BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel: insert with retry after growing.
-void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel(Map* map, uint32_t* key, uint64_t a3, uint64_t a4)
+void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel(Map* map, uint32_t* key, uint64_t aValue, uint64_t arPreviousValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *key, 0);
     uint32_t h = hash;
-    while (!BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(map, map->table, h, key, a3, a4)) {
+    while (!BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(map, map->table, h, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(map);
     }
 }
@@ -17901,14 +17901,14 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 extern unsigned char ConcreteFormFactory_TESObjectWEAP_43_vftable[];
 extern unsigned char ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_vftable[];
 
-uint64_t ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_ctor(uint64_t self, uint64_t apName, uint64_t apBridge)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_TESObjectWEAP_43_vftable);
-    IFormFactory_RegisterFormFactory(0x2b, arg1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg3;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apName;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_TESObjectWEAP_43_vftable);
+    IFormFactory_RegisterFormFactory(0x2b, self);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = apBridge;
+    return self;
 }
 }   // namespace ns_ConcreteBoundObjectFormFactory_TESObjectWEAP_43_12_1_ctor
 
@@ -18400,12 +18400,12 @@ TESLevItem* TESForm_DefaultFormIDResolver_TESLevItem_operator_call(Context* cont
 
 // @f4 0x140358a90
 namespace ns_BGSMod_Property_Bridge_Entry_operator_call_TESObjectWEAP {
-extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESObjectWEAP(void* self, void* a2, void* a3, void* a4, uint8_t a5)
+extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESObjectWEAP(void* self, void* arData, void* arMod, void* apObj, uint8_t acRank)
 {
     typedef void (*TargetFn)(void*, void*, void*, uint8_t);
     TargetFn fn = *reinterpret_cast<TargetFn*>(self);
     if (fn != nullptr) {
-        fn(a2, a3, a4, a5);
+        fn(arData, arMod, apObj, acRank);
     }
 }
 }   // namespace ns_BGSMod_Property_Bridge_Entry_operator_call_TESObjectWEAP

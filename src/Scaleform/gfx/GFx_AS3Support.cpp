@@ -1207,10 +1207,10 @@ struct vc0 {
 };
 
 
-void Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority(__int64 a0)
+void Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority

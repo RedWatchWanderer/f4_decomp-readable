@@ -263,7 +263,7 @@ uint8_t SubgraphIdentifier_ctor_BSSubGraphDataTypes(uint8_t *);
 
 uint64_t BSTInterpolatorData_NiPoint3_GetZeroItem(uint8_t *);
 
-bool BGSAttackData_GetAttackClipData_char(char *a1,uint8_t *a2,float *a3,uint8_t *a4, uint8_t *a5)
+bool BGSAttackData_GetAttackClipData_char(char *apProjectName,uint8_t *arClipName,float *arfHitFrameTime,uint8_t *arHitFrameTranslation, uint8_t *arClipTranslation)
 {
     bool v1;
     uint32_t *v2;
@@ -274,22 +274,22 @@ bool BGSAttackData_GetAttackClipData_char(char *a1,uint8_t *a2,float *a3,uint8_t
     m_s18.f0 = 0;
     m_s18.f1 = (uint8_t *)0x0;
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(s20);
-    v1 = BSSubBehaviorUtils::CreateID((char const *)(a1), *(SubgraphIdentifier *)(s20));
-    if ((v1) && (v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->GetClipInformation(*(SubgraphIdentifier const *)(s20), *(BSFixedString const *)(a2), *(AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&m_s18.f0)), v1)) {
+    v1 = BSSubBehaviorUtils::CreateID((char const *)(apProjectName), *(SubgraphIdentifier *)(s20));
+    if ((v1) && (v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->GetClipInformation(*(SubgraphIdentifier const *)(s20), *(BSFixedString const *)(arClipName), *(AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&m_s18.f0)), v1)) {
         s28[0] = 0.0f;
         v1 = ((AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&m_s18.f0))->GetEventTime(*(BSFixedString const *)((uint8_t *)&FixedStrings_strHitFrame), *(float *)(s28));
         if (v1) {
-            *a3 = (s28[0] - *(float *)(m_s18.f0 + 0xc)) / *(float *)(m_s18.f0 + 8);
+            *arfHitFrameTime = (s28[0] - *(float *)(m_s18.f0 + 0xc)) / *(float *)(m_s18.f0 + 8);
             if (*(uint32_t *)(m_s18.f1 + 0x10) > (uint32_t)(((uint8_t)~(uint8_t)m_s18.f1[8] & 1))) {
                 v2 = (uint32_t *)((*(uint64_t *)(m_s18.f1 + 8) & 0xfffffffffffffffe) + (uint64_t)(*(uint32_t *)(m_s18.f1 + 0x10) - 1) * 0xc);
             }
             else {
                 v2 = (uint32_t *)BSTInterpolatorData_NiPoint3_GetZeroItem(m_s18.f1 + 8);
             }
-            *(uint32_t *)a5 = *v2;
-            *(uint32_t *)(a5 + 4) = v2[1];
-            *(uint32_t *)(a5 + 8) = v2[2];
-            ((BoundAnimationData *)(m_s18.f1))->GetTranslationAtTime(s28[0], *(NiPoint3 *)(a4));
+            *(uint32_t *)arClipTranslation = *v2;
+            *(uint32_t *)(arClipTranslation + 4) = v2[1];
+            *(uint32_t *)(arClipTranslation + 8) = v2[2];
+            ((BoundAnimationData *)(m_s18.f1))->GetTranslationAtTime(s28[0], *(NiPoint3 *)(arHitFrameTranslation));
             return true;
         }
     }
@@ -1115,19 +1115,19 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSEquipSlot_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-bool TESForm_InitItemTT_BGSEquipSlot(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+bool TESForm_InitItemTT_BGSEquipSlot(uint64_t apData, uint64_t auiID, uint64_t apOwner)
 {
     bool result;
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2) = value101;
+    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(apData);
+    *reinterpret_cast<uint32_t*>(auiID) = value101;
     if (!(value101 == 0)) {
-        if (!(arg3 == 0)) {
-            const uint64_t callResult351 = TESForm_GetFile(arg3, (static_cast<uint32_t>(arg2) | 0xffffffffu));
-            TESForm_AddCompileIndex(arg2, callResult351);
-            const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg2);
+        if (!(apOwner == 0)) {
+            const uint64_t callResult351 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(auiID) | 0xffffffffu));
+            TESForm_AddCompileIndex(auiID, callResult351);
+            const uint32_t value511 = *reinterpret_cast<const uint32_t*>(auiID);
             const uint64_t callResult531 = TESForm_GetFormByNumericID(value511);
             const uint64_t callResult851 = RTDynamicCast(callResult531, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSEquipSlot_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(arg1) = callResult851;
+            *reinterpret_cast<uint64_t*>(apData) = callResult851;
             result = callResult851 != 0;
         } else {
             result = static_cast<bool>(1);
@@ -1273,10 +1273,10 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* aValue, void* arPreviousValue)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor(table, table->entries, hash, key, aValue, arPreviousValue)) {
         BSTScatterTableBase_Rehash_BGSAttackData(table);
     }
 }
@@ -1292,7 +1292,7 @@ struct Cls {
 };
 
 
-extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_BGSAttackData(Cls* self, void* a2, RefCounted** src)
+extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_BGSAttackData(Cls* self, void* aKey, RefCounted** src)
 {
     BSFixedString_ctor_2(self);
     RefCounted* p = *src;

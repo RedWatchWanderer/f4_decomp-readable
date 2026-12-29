@@ -46,13 +46,13 @@ public:
 extern unsigned char BGSModelMaterialSwap_vftable[];
 extern __declspec(thread) uint8_t TESDataHandler_bSaveLoad;
 
-uint64_t BGSModelMaterialSwap_dtor(uint64_t arg1)
+uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSModelMaterialSwap_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSModelMaterialSwap_vftable);
     TESModel_ClearDataComponent();
     const uint8_t value481 = TESDataHandler_bSaveLoad;
     if (!(value481 != 0)) {
-        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         if (!(value541 == 0)) {
             const uint32_t value631 = *reinterpret_cast<const uint32_t*>(value541 + 0x10);
             if (!((static_cast<uint8_t>((value631 >> 14)) & 1) == 0)) {
@@ -61,8 +61,8 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t arg1)
             }
         }
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
-    return TESModel_dtor(arg1);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+    return TESModel_dtor(self);
 }
 }   // namespace ns_BGSModelMaterialSwap_dtor
 
@@ -93,12 +93,12 @@ public:
 
 extern __declspec(thread) uint8_t TESDataHandler_bSaveLoad;
 
-void BGSModelMaterialSwap_ClearDataComponent(uint64_t arg1)
+void BGSModelMaterialSwap_ClearDataComponent(uint64_t self)
 {
     TESModel_ClearDataComponent();
     const uint8_t value381 = TESDataHandler_bSaveLoad;
     if (!(value381 != 0)) {
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         if (!(value441 == 0)) {
             const uint32_t value531 = *reinterpret_cast<const uint32_t*>(value441 + 0x10);
             if (!((static_cast<uint8_t>((value531 >> 14)) & 1) == 0)) {
@@ -107,7 +107,7 @@ void BGSModelMaterialSwap_ClearDataComponent(uint64_t arg1)
             }
         }
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
 }
 }   // namespace ns_BGSModelMaterialSwap_ClearDataComponent
 

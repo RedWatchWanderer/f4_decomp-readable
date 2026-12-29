@@ -18,6 +18,7 @@
 #include "shared/PipboyPrimitiveValue.h"
 #include "shared/PipboyValue.h"
 #include "TESForm.h"
+#include "fields/PipboyArray.h"
 
 // @f4 0x140b8d4f0
 namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call {
@@ -2045,7 +2046,7 @@ void PipboyArray_CopyPrimitivesTo_unsigned_int(ObjectWithValue28* object, BSTArr
     {
         do
         {
-            ObjectWithValue28** table = *(ObjectWithValue28***)((char*)object + 0x18);
+            ObjectWithValue28** table = *(ObjectWithValue28** *)&((fields::PipboyArray *)object)->Elements_pBuffer;
             ObjectWithValue28* item = table[index];
             if (item != 0)
             {

@@ -631,7 +631,7 @@ static __forceinline void dealloc(__int64 allocator, __int64 ptr, unsigned int b
     ((void (*)(__int64, __int64, unsigned int))vt[4])(allocator, ptr, bytes);
 }
 
-unsigned int hkSerializeUtil_isLoadable(__int64 a0)
+unsigned int hkSerializeUtil_isLoadable(__int64 sr)
 {
     struct { __int64 q[5]; } lframe;
 
@@ -640,7 +640,7 @@ unsigned int hkSerializeUtil_isLoadable(__int64 a0)
     __int64 v1010;
     __int64 v1019;
     __int64 v1020;
-    __int64 v1025;
+    __int64 detectFormat;
     __int64 v1036;
     __int64 v1050;
     __int64 v1051;
@@ -650,8 +650,8 @@ unsigned int hkSerializeUtil_isLoadable(__int64 a0)
     unsigned int v1068;
     __int64 v1069;
 
-    unsigned int v1075;
-    __int64 v1088;
+    unsigned int memCmp;
+    __int64 currentVersion;
     __int64 v1097;
     __int64 v1098;
     __int64 v1099;
@@ -671,17 +671,17 @@ unsigned int hkSerializeUtil_isLoadable(__int64 a0)
     unsigned int v1168;
     __int64 v_lh0;
     __int64 v1003;
-    v1003 = (__int64)((__int64)(a0));
-    if ((__int64)(a0) != (__int64)0) {
+    v1003 = (__int64)((__int64)(sr));
+    if ((__int64)(sr) != (__int64)0) {
         __int64 v1070;
-        v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+        v1004 = (__int64)(*(__int64*)((char*)((__int64)(sr))));
         v1005 = (__int64)((__int64)&v_lh0);
-        v1010 = (__int64)((vc0*)((__int64)(a0)))->s4((__int64)(v1005));
+        v1010 = (__int64)((vc0*)((__int64)(sr)))->s4((__int64)(v1005));
         if ((unsigned char)*(unsigned char*)((char*)(v1010)) != (unsigned char)0) {
             v1019 = (__int64)((__int64)&v_lh0);
             v1020 = (__int64)(v1003);
-            v1025 = (__int64)hkTagfileReader_detectFormat((__int64)(v1019), (__int64)(v1020));
-            if ((int)*(int*)((char*)(v1025)) > (int)1) {
+            detectFormat = (__int64)hkTagfileReader_detectFormat((__int64)(v1019), (__int64)(v1020));
+            if ((int)*(int*)((char*)(detectFormat)) > (int)1) {
                 return (unsigned int)1;
             }
             v1036 = (__int64)((__int64)&lframe + (__int64)8);
@@ -699,18 +699,18 @@ unsigned int hkSerializeUtil_isLoadable(__int64 a0)
                 v1068 = (unsigned int)((unsigned int)(v1050) + (unsigned int)4);
                 v1069 = (__int64)((__int64)hkStructureLayout_HostLayoutRules);
                 v1070 = (__int64)((__int64)&lframe + (__int64)16);
-                v1075 = (int)hkString_memCmp((__int64)(v1070), (__int64)(v1069), (int)((int)(v1068)));
-                if (v1075 == (unsigned int)0) {
-                    v1088 = (__int64)hkVersionUtil_getCurrentVersion();
+                memCmp = (int)hkString_memCmp((__int64)(v1070), (__int64)(v1069), (int)((int)(v1068)));
+                if (memCmp == (unsigned int)0) {
+                    currentVersion = (__int64)hkVersionUtil_getCurrentVersion();
                     v1097 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
                     v1098 = (__int64)(v1097 & (__int64)(-2));
                     if (v1098 != (__int64)0) {
-                        if (v1088 == (__int64)0) goto LocalL;
-                        v1099 = (__int64)(v1088);
+                        if (currentVersion == (__int64)0) goto LocalL;
+                        v1099 = (__int64)(currentVersion);
                         v1104 = (int)hkString_strCmp((__int64)(v1098), (__int64)(v1099));
                     } else {
-                        v1113 = (__int64)(-v1088);
-                        v1104 = (unsigned int)((v1088 != (__int64)0) ? (unsigned int)(-1) : (unsigned int)0);
+                        v1113 = (__int64)(-currentVersion);
+                        v1104 = (unsigned int)((currentVersion != (__int64)0) ? (unsigned int)(-1) : (unsigned int)0);
                     }
                     if (v1104 != (unsigned int)0) goto LocalL;
                     v1114 = (unsigned int)((int)(*(int*)hkBinaryPackfileWriter_CURRENT_FILE_VERSION));
@@ -3029,22 +3029,22 @@ extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_g
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(uint64_t, uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(uint64_t, uint64_t, uint64_t);
 
-void hkTypeInfoRegistry_merge(int64_t argument1,int64_t argument2)
+void hkTypeInfoRegistry_merge(int64_t self,int64_t mergeFrom)
 {
   uint64_t value1;
-  uint64_t value2;
-  uint64_t value3;
+  uint64_t value;
+  uint64_t key;
   char buffer10 [8];
 
-  argument2 = argument2 + 0x10;
-  value1 = hkCachedHashMap_getIterator_hkContainerHeapAllocator((uint64_t)(argument2));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument2), (uint64_t)(buffer10), (uint64_t)(value1));
+  mergeFrom = mergeFrom + 0x10;
+  value1 = hkCachedHashMap_getIterator_hkContainerHeapAllocator((uint64_t)(mergeFrom));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(mergeFrom), (uint64_t)(buffer10), (uint64_t)(value1));
   while (buffer10[0] != '\0') {
-    value2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue((uint64_t)(argument2), (uint64_t)(value1));
-    value3 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey((uint64_t)(argument2), (uint64_t)(value1));
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(argument1 + 0x10), (uint64_t)(value3), (uint64_t)(value2));
-    value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext((uint64_t)(argument2), (uint64_t)(value1));
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument2), (uint64_t)(buffer10), (uint64_t)(value1));
+    value = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue((uint64_t)(mergeFrom), (uint64_t)(value1));
+    key = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getKey((uint64_t)(mergeFrom), (uint64_t)(value1));
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x10), (uint64_t)(key), (uint64_t)(value));
+    value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext((uint64_t)(mergeFrom), (uint64_t)(value1));
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(mergeFrom), (uint64_t)(buffer10), (uint64_t)(value1));
   }
   return;
 }

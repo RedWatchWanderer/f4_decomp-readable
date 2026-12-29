@@ -664,12 +664,12 @@ void Unknown::BSTEventSource_LoadingStatusChanged_Event_Notify(const UnknownEven
 namespace ns_IOManager_PauseIfNotInIOManagerThread {
 uint64_t IOManager_Pause(uint64_t);
 
-uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t arg1)
+uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t self)
 {
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x1420);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x1420);
     if (!(callResult1 == value2)) {
-        IOManager_Pause(arg1);
+        IOManager_Pause(self);
         return 1;
     }
     return 0;
@@ -1063,8 +1063,8 @@ unsigned char BSSystemUtility_QUserDisengaged(Object* apThis)
 {
 	if (apThis->ue4)
 	{
-	unsigned char r0 = BSSystemUtility_GetUserSignedIn();
-	unsigned __int64 v0 = r0;
+	unsigned char userSignedIn = BSSystemUtility_GetUserSignedIn();
+	unsigned __int64 v0 = userSignedIn;
 	if (!(unsigned char)v0)
 	{
 	return 1;
@@ -2473,12 +2473,12 @@ extern "C" __declspec(thread) unsigned int BGSSaveLoadGame_iThreadSpecificFlags;
 
 // Sets or clears bit 3 and reports the previous state.
 // src: reasoned name
-bool BGSSaveLoadGame_SetLoadingSaveData(void* self, unsigned char a1)
+bool BGSSaveLoadGame_SetLoadingSaveData(void* self, unsigned char abValue)
 {
     unsigned int flags = BGSSaveLoadGame_iThreadSpecificFlags;
     bool wasSet = ((flags >> 3) & 1) != 0;
 
-    if (a1)
+    if (abValue)
         BGSSaveLoadGame_iThreadSpecificFlags = flags | 8;
     else
         BGSSaveLoadGame_iThreadSpecificFlags = flags & 0xfffffff7;
@@ -3202,8 +3202,8 @@ void BSResource_Streamer_UnscheduleRequest_BSShaderData(Object* apThis, unsigned
 {
 	if (auiArg1 == apThis->u100490)
 	{
-	unsigned __int64 r0 = BSTIntrusiveRBTree_Iterate_BSShaderData(auiArg1);
-	apThis->u100490 = r0;
+	unsigned __int64 bSShaderData = BSTIntrusiveRBTree_Iterate_BSShaderData(auiArg1);
+	apThis->u100490 = bSShaderData;
 	}
 	BSTIntrusiveRBTree_Remove_BSShaderData(auiArg1);
 }

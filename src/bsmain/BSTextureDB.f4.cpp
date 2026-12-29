@@ -328,7 +328,7 @@ public:
 void BSTextureDB::InitSDM()
 {
     uint8_t *v2;
-    uint8_t *v3;
+    uint8_t *instance;
     uint8_t *home_8;
 
     home_8 = (uint8_t *)0x0;
@@ -340,14 +340,14 @@ void BSTextureDB::InitSDM()
     *(uint8_t **)(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x100) = home_8;
     BSTextureDB::InitNullTextures();
     v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-    v3 = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(v3 + 4), (BSResource::IEntryDB *)(v2));
+    instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
+    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 4), (BSResource::IEntryDB *)(v2));
     v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-    v3 = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(v3 + 0x10), (BSResource::IEntryDB *)(v2));
+    instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
+    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x10), (BSResource::IEntryDB *)(v2));
     v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-    v3 = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(v3 + 0x1c), (BSResource::IEntryDB *)(v2));
+    instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
+    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x1c), (BSResource::IEntryDB *)(v2));
     if (ITextureDB_pHandler == (uint64_t *)0x0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

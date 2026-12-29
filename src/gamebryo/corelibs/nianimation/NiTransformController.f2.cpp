@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiObjectNET.h"
 #include "NiPointer.h"
+#include "fields/NiTransformInterpolator.h"
 
 // @f4 0x141c26390
 namespace ns_NiTransformController_Update {
@@ -191,35 +192,35 @@ extern void NiTransformData_ReplaceRotAnim(uint64_t, uint64_t, uint64_t, uint64_
 extern void NiTransformData_ReplacePosAnim(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void NiTransformData_ReplaceScaleAnim(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void NiTransformInterpolator_SetPoseValue(int64_t argument1,float *argument2)
+void NiTransformInterpolator_SetPoseValue(int64_t self,float *kPoseValue)
 {
   float value1;
   float value2;
 
   value1 = real_ff7fffff;
-  if (real_ff7fffff != argument2[4]) {
-    *(float *)(argument1 + 0x24) = argument2[3];
-    *(float *)(argument1 + 0x28) = argument2[4];
-    *(float *)(argument1 + 0x2c) = argument2[5];
-    *(float *)(argument1 + 0x30) = argument2[6];
-    if (*(int64_t *)(argument1 + 0x38) != 0) {
-      NiTransformData_ReplaceRotAnim((uint64_t)(*(int64_t *)(argument1 + 0x38)), (uint64_t)(0), (uint64_t)(0), (uint64_t)(0));
+  if (real_ff7fffff != kPoseValue[4]) {
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fW = kPoseValue[3];
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fX = kPoseValue[4];
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fY = kPoseValue[5];
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fZ = kPoseValue[6];
+    if (*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject != 0) {
+      NiTransformData_ReplaceRotAnim((uint64_t)(*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject), (uint64_t)(0), (uint64_t)(0), (uint64_t)(0));
     }
   }
-  if (argument2[7] != value1) {
-    *(float *)(argument1 + 0x34) = argument2[7];
-    if (*(int64_t *)(argument1 + 0x38) != 0) {
-      NiTransformData_ReplaceScaleAnim((uint64_t)(*(int64_t *)(argument1 + 0x38)), (uint64_t)(0), (uint64_t)(0), (uint64_t)(0));
+  if (kPoseValue[7] != value1) {
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_fScale = kPoseValue[7];
+    if (*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject != 0) {
+      NiTransformData_ReplaceScaleAnim((uint64_t)(*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject), (uint64_t)(0), (uint64_t)(0), (uint64_t)(0));
     }
   }
-  if (*argument2 != value1) {
-    value1 = argument2[1];
-    value2 = argument2[2];
-    *(float *)(argument1 + 0x18) = *argument2;
-    *(float *)(argument1 + 0x1c) = value1;
-    *(float *)(argument1 + 0x20) = value2;
-    if (*(int64_t *)(argument1 + 0x38) != 0) {
-      NiTransformData_ReplacePosAnim((uint64_t)(*(int64_t *)(argument1 + 0x38)), (uint64_t)(0), (uint64_t)(0), (uint64_t)(0));
+  if (*kPoseValue != value1) {
+    value1 = kPoseValue[1];
+    value2 = kPoseValue[2];
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kTranslate_x = *kPoseValue;
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kTranslate_y = value1;
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kTranslate_z = value2;
+    if (*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject != 0) {
+      NiTransformData_ReplacePosAnim((uint64_t)(*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject), (uint64_t)(0), (uint64_t)(0), (uint64_t)(0));
     }
   }
   return;

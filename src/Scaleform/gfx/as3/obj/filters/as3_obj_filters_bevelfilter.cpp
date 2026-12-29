@@ -12683,12 +12683,12 @@ struct Sub {
     float unk40;
 };
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet(Cls* self, double a2, double a3)
+extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet(Cls* self, double result, double value)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
     Sub* p = static_cast<Sub*>(reinterpret_cast<void*(*)(Cls*)>(vtbl[0x14])(self));
     float f8 = p->unk3c;
-    float f7 = static_cast<float>(static_cast<double>(static_cast<float>(a3)) * real_400921fb54442d18 / real_4066800000000000);
+    float f7 = static_cast<float>(static_cast<double>(static_cast<float>(value)) * real_400921fb54442d18 / real_4066800000000000);
     void** vtbl2 = *reinterpret_cast<void***>(self);
     Sub* q = static_cast<Sub*>(reinterpret_cast<void*(*)(Cls*)>(vtbl2[0x14])(self));
     q->unk40 = f7;
@@ -12751,10 +12751,10 @@ struct Object
 
 // Stores the scaled value as a double.
 // src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet(Self* self, double* a2)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet(Self* self, double* result)
 {
     Object* obj = (Object*)self->m_pVtbl->m_pfnA0(self);
-    *a2 = (double)(obj->m_f20 * 0.05f);
+    *result = (double)(obj->m_f20 * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet
 
@@ -13017,10 +13017,10 @@ struct Object
 
 // Stores the scaled value as a double.
 // src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYGet(Self* self, double* a2)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYGet(Self* self, double* result)
 {
     Object* obj = (Object*)self->m_pVtbl->m_pfnA0(self);
-    *a2 = (double)(obj->m_f24 * 0.05f);
+    *result = (double)(obj->m_f24 * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYGet
 
@@ -14527,10 +14527,10 @@ struct Object
 
 // Stores the scaled value as a double.
 // src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceGet(Self* self, double* a2)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceGet(Self* self, double* result)
 {
     Object* obj = (Object*)self->m_pVtbl->m_pfnA0(self);
-    *a2 = (double)(obj->m_f3c * 0.05f);
+    *result = (double)(obj->m_f3c * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceGet
 
@@ -14666,12 +14666,12 @@ struct Cls_inner {
     float volatile unk40;
 };
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_distanceSet(Cls* self, double a2, double a3)
+extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_distanceSet(Cls* self, double result, double value)
 {
     Cls_inner* rbx = static_cast<Cls_inner*>(self->unk40);
     float xmm7 = rbx->unk40;
     rbx->unk40 = xmm7;
-    float xmm8 = static_cast<float>(a3) * real_41a00000;
+    float xmm8 = static_cast<float>(value) * real_41a00000;
     rbx->unk3c = xmm8;
     float xmm6 = cosf_2(xmm7) * xmm8;
     float s = sinf_2(xmm7) * xmm8;
@@ -14896,11 +14896,11 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorGet(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x38);
-    *reinterpret_cast<uint32_t*>(arg2) = (value3 & 0xffffff);
+    *reinterpret_cast<uint32_t*>(result) = (value3 & 0xffffff);
     return callResult1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorGet
@@ -15154,11 +15154,11 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutGet(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    *reinterpret_cast<uint8_t*>(arg2) = (static_cast<uint8_t>((value3 >> 4)) & 1);
+    *reinterpret_cast<uint8_t*>(result) = (static_cast<uint8_t>((value3 >> 4)) & 1);
     return callResult1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_knockoutGet
@@ -15912,11 +15912,11 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg2) = value3;
+    *reinterpret_cast<uint32_t*>(result) = value3;
     return callResult1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet
@@ -15981,10 +15981,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualitySet(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualitySet(uint64_t self, uint64_t result, uint64_t value)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_15*>(arg1)->Invoke();
-    *reinterpret_cast<uint32_t*>(callResult1 + 0x1c) = (static_cast<uint32_t>(arg3) < 15) ? static_cast<uint32_t>(arg3) : 15;
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_15*>(self)->Invoke();
+    *reinterpret_cast<uint32_t*>(callResult1 + 0x1c) = (static_cast<uint32_t>(value) < 15) ? static_cast<uint32_t>(value) : 15;
     return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualitySet
@@ -16413,11 +16413,11 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorGet(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x34);
-    *reinterpret_cast<uint32_t*>(arg2) = (value3 & 0xffffff);
+    *reinterpret_cast<uint32_t*>(result) = (value3 & 0xffffff);
     return callResult1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorGet
@@ -16741,14 +16741,14 @@ uint64_t Scaleform_GFx_ASString_operator_assign_char(uint64_t, uint64_t);
 extern unsigned char str_inner[];
 extern unsigned char str_outer[];
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeGet(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeGet(uint64_t self, uint64_t result)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x18);
     if ((value3 & 0x20) != 0) {
-        return Scaleform_GFx_ASString_operator_assign_char(arg2, reinterpret_cast<uintptr_t>(str_inner));
+        return Scaleform_GFx_ASString_operator_assign_char(result, reinterpret_cast<uintptr_t>(str_inner));
     }
-    return Scaleform_GFx_ASString_operator_assign_char(arg2, reinterpret_cast<uintptr_t>(str_outer));
+    return Scaleform_GFx_ASString_operator_assign_char(result, reinterpret_cast<uintptr_t>(str_outer));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_typeGet
 

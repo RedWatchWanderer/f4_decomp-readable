@@ -1417,13 +1417,13 @@ uint64_t TESObjectREFR_FindReferenceFor3D(uint64_t);
 
 extern uint64_t pPlayer_2;
 
-bool JobListManager_PlayerClothFilter(uint64_t arg1)
+bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 {
     bool result;
-    if (!(arg1 == 0)) {
-        const uint32_t value121 = *reinterpret_cast<const uint32_t*>(arg1 + 0x188);
+    if (!(apTransformSet == 0)) {
+        const uint32_t value121 = *reinterpret_cast<const uint32_t*>(apTransformSet + 0x188);
         if (!(value121 == 0xffffffffu)) {
-            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x88);
+            const uint64_t value231 = *reinterpret_cast<const uint64_t*>(apTransformSet + 0x88);
             const uint64_t value351 = pPlayer_2;
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value231 + (static_cast<uint64_t>(value121) * 8));
             const uint64_t callResult461 = TESObjectREFR_FindReferenceFor3D(value421);
@@ -1666,7 +1666,7 @@ extern char* JobListManager_pPostPhysicsUpdateJobList;
 extern void* imp_WaitForSingleObjectEx;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void JobListManager_lambda_051171c2_helper_func_cdecl(char* arg0, uint32_t arg1)
+void JobListManager_lambda_051171c2_helper_func_cdecl(char* parameter0, uint32_t arg1)
 {
     uint32_t value1 = 5 - 4;
     BSThreadStagesManager_WaitOnThreadStage(value1, 5);
@@ -1928,9 +1928,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_dtor_JobListManager(char* arg0)
+void std_unique_ptr_dtor_JobListManager(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value2);
@@ -1950,11 +1950,11 @@ void BSJobs_JobList_dtor(char*);
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void JobListManager_ManagerJL_dtor(char* arg0)
+void JobListManager_ManagerJL_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
-    BSJobs_JobList_dtor(arg0);
+    BSJobs_JobList_dtor(self);
 }
 }   // namespace ns_JobListManager_ManagerJL_dtor
 
@@ -1966,15 +1966,15 @@ extern char* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void JobListManager_ServingThread_dtor(char* arg0)
+void JobListManager_ServingThread_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = JobListManager_ServingThread_vftable;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x60));
+    *reinterpret_cast<char**>(self) = JobListManager_ServingThread_vftable;
+    char* value1 = *reinterpret_cast<char**>((self + 0x60));
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x58));
+    char* value3 = *reinterpret_cast<char**>((self + 0x58));
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value3);
     BSTSingletonSDMBase_pinstanceS_JobListManager = 0;
-    BSThread_dtor(arg0);
+    BSThread_dtor(self);
 }
 }   // namespace ns_JobListManager_ServingThread_dtor
 
@@ -1997,13 +1997,13 @@ extern char* JobListManager_pPostPhysicsUpdateJobList;
 extern void* imp_WaitForSingleObjectEx;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void JobListManager_lambda_051171c2_operator_call(char* arg0, uint32_t arg1)
+void JobListManager_lambda_051171c2_operator_call(char* self, uint32_t parameter0)
 {
     uint32_t value1 = 5 - 4;
     BSThreadStagesManager_WaitOnThreadStage(value1, 5);
     char* value3 = JobListManager_pPostPhysicsUpdateJobList;
     char* value4 = *reinterpret_cast<char**>((value3 + 0x8));
-    uint32_t value5 = arg1 | 0xffffffff;
+    uint32_t value5 = parameter0 | 0xffffffff;
     reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, value5, 0);
     BSJobs_JobList_Wait(value3);
 }
@@ -2160,17 +2160,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_default_delete_JobListManager_ManagerJL_operator_call(char* arg0, char* arg1)
+void std_default_delete_JobListManager_ManagerJL_operator_call(char* self, char* _Ptr)
 {
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>((arg1 + 0x8));
+    if (_Ptr != 0) {
+        char* value1 = *reinterpret_cast<char**>((_Ptr + 0x8));
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
-        BSJobs_JobList_dtor(arg1);
+        BSJobs_JobList_dtor(_Ptr);
         uint32_t value4 = MemoryManager_Instance_uiinitFence;
         if (value4 != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, arg1, 0);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
     }
 }
 }   // namespace ns_std_default_delete_JobListManager_ManagerJL_operator_call
@@ -2803,12 +2803,12 @@ void BSJobs_JobList_Wait(char*);
 extern void* imp_WaitForSingleObjectEx;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void JobListManager_ManagerJL_WaitOnEvent(char* arg0, uint32_t arg1)
+void JobListManager_ManagerJL_WaitOnEvent(char* self, uint32_t arg1)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     uint32_t value2 = arg1 | 0xffffffff;
     reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value1, value2, 0);
-    BSJobs_JobList_Wait(arg0);
+    BSJobs_JobList_Wait(self);
 }
 }   // namespace ns_JobListManager_ManagerJL_WaitOnEvent
 
@@ -2823,9 +2823,9 @@ void BSJobs_JobList_dtor(char*);
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_Delete_JobListManager(char* arg0)
+void std_unique_ptr_Delete_JobListManager(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value2);
@@ -2850,10 +2850,10 @@ void BSJobs_JobList_dtor(char*);
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_reset_JobListManager(char* arg0, char* arg1)
+void std_unique_ptr_reset_JobListManager(char* self, char* _Ptr)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    if (arg1 != value1) {
+    char* value1 = *reinterpret_cast<char**>(self);
+    if (_Ptr != value1) {
         if (value1 != 0) {
             char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
             reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value2);
@@ -2864,7 +2864,7 @@ void std_unique_ptr_reset_JobListManager(char* arg0, char* arg1)
             }
             MemoryManager_Instance_cbuffer_address.Deallocate(value1, false);
         }
-        *reinterpret_cast<char**>(arg0) = arg1;
+        *reinterpret_cast<char**>(self) = _Ptr;
     }
 }
 }   // namespace ns_std_unique_ptr_reset_JobListManager

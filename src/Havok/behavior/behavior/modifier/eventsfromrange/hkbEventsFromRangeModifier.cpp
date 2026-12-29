@@ -12,23 +12,24 @@
 #include "shared/hkObj.h"
 #include "shared/hkTypeIsClass.h"
 #include "shared/hkTypeIsPod.h"
+#include "fields/hkbEventsFromRangeModifier.h"
 
 // @f4 0x141ed3f10
 namespace ns_hkbEventsFromRangeModifier_ctor {
 extern uint8_t hkbEventsFromRangeModifier_vftable[];
 extern void hkbNode_ctor_hkbNodeType(uint64_t, uint64_t);
 
-uint64_t * hkbEventsFromRangeModifier_ctor(uint64_t *argument1)
+uint64_t * hkbEventsFromRangeModifier_ctor(uint64_t *self)
 {
-  hkbNode_ctor_hkbNodeType((uint64_t)(argument1), (uint64_t)(0x4a));
-  *(uint8_t *)(argument1 + 10) = 1;
-  *argument1 = reinterpret_cast<uint64_t>(hkbEventsFromRangeModifier_vftable);
-  argument1[0xb] = 0;
-  argument1[0xc] = 0;
-  argument1[0xd] = 0;
-  *(uint32_t *)(argument1 + 0xe) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x74) = 0x80000000;
-  return argument1;
+  hkbNode_ctor_hkbNodeType((uint64_t)(self), (uint64_t)(0x4a));
+  *(uint8_t *)(self + 10) = 1;
+  *self = reinterpret_cast<uint64_t>(hkbEventsFromRangeModifier_vftable);
+  self[0xb] = 0;
+  self[0xc] = 0;
+  self[0xd] = 0;
+  *(uint32_t *)(self + 0xe) = 0;
+  *(uint32_t *)&((fields::hkbEventsFromRangeModifier *)self)->m_wasActiveInPreviousFrame_m_capacityAndFlags = 0x80000000;
+  return self;
 }
 }   // namespace ns_hkbEventsFromRangeModifier_ctor
 
@@ -520,7 +521,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbEventsFromRangeModifier_ctor_2(uint64_t, uint64_t);
 
-void hkbEventsFromRangeModifier_cloneNode(uint64_t argument1)
+void hkbEventsFromRangeModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -529,7 +530,7 @@ void hkbEventsFromRangeModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbEventsFromRangeModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkbEventsFromRangeModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbEventsFromRangeModifier_cloneNode

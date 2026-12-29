@@ -9,6 +9,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "shared/HkReferencedObject.h"
+#include "fields/hkbModifierWrapper.h"
 
 // @f4 0x141ef0f80
 namespace ns_hkbModifierWrapper_ctor_hkbNodeType {
@@ -144,10 +145,10 @@ void hkbModifierWrapper_dtor(Object* apArg1)
 namespace ns_hkbModifierWrapper_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
-uint8_t hkbModifierWrapper_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint8_t hkbModifierWrapper_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
-  if (*(int64_t *)(argument1 + 0x58) == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(argument3), (uint64_t)("You must provide a child modifier."));
+  if (*(int64_t *)&((fields::hkbModifierWrapper *)self)->m_modifier_m_pntr == 0) {
+    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must provide a child modifier."));
     return 0;
   }
   return 1;

@@ -17,6 +17,7 @@
 #include "shared/HandleManager.h"
 #include "shared/FixedString.h"
 #include "shared/Form.h"
+#include "fields/CombatBehaviorThread.h"
 
 // @f4 0x1411d7140
 namespace ns_CombatBehaviorUsePotion_lambda_3763db3e_ctor {
@@ -1690,10 +1691,10 @@ void CombatBehaviorStack_CheckBuffer(void*, int);
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_LoadGame(void* apArg1, void* apArg2)
 {
-    int offset = *(int*)((uintptr_t)apArg2 + 0xc);
+    int offset = *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize;
     offset += 4;
     CombatBehaviorStack_CheckBuffer(apArg2, offset);
-    *(int*)((uintptr_t)apArg2 + 0xc) = offset;
+    *(int *)&((fields::CombatBehaviorThread *)apArg2)->Stack_uiSize = offset;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUsePotion_LoadGame
 
@@ -1702,13 +1703,13 @@ namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextU
 extern "C" void CombatBehaviorContextMagic_SaveGame(void* self, void* arg);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* arg, uint32_t flags);
 
-extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextUsePotion(void* self, void* param2, void* param3)
+extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextUsePotion(void* self, void* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* obj = reinterpret_cast<uint8_t*>(param2);
+    uint8_t* obj = reinterpret_cast<uint8_t*>(apThread);
     uint8_t* base = reinterpret_cast<uint8_t*>(*reinterpret_cast<uint64_t*>(obj)) + *reinterpret_cast<uint32_t*>(obj + 0x120);
-    CombatBehaviorContextMagic_SaveGame(base, param3);
+    CombatBehaviorContextMagic_SaveGame(base, apSaveGameBuffer);
     void* field = *reinterpret_cast<void**>(base + 0x20);
-    BGSSaveGameBuffer_SaveFormID_TESForm(param3, field, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, field, 0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextUsePotion
 

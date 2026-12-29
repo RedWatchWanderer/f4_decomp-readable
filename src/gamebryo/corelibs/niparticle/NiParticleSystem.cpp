@@ -13,6 +13,7 @@
 #include "shared/OwnedRef.h"
 #include "NiPointer.h"
 #include "shared/RefCounted.h"
+#include "fields/NiParticleSystem.h"
 
 // @f4 0x141c56ec0
 namespace ns_NiParticleSystem_CreateClone {
@@ -421,22 +422,22 @@ namespace ns_NiParticleSystem_ctor_NiPSysData {
 extern uint8_t NiParticleSystem_vftable[];
 void NiParticles_ctor_NiParticlesData();
 
-uint64_t * NiParticleSystem_ctor_NiPSysData(uint64_t *argument1,uint64_t argument2,uint8_t argument3)
+uint64_t * NiParticleSystem_ctor_NiPSysData(uint64_t *self,uint64_t pkData,uint8_t bWorldSpace)
 
 {
   NiParticles_ctor_NiParticlesData();
-  *argument1 = (uint64_t)NiParticleSystem_vftable;
-  *(uint32_t *)(argument1 + 0x30) = 0;
-  argument1[0x2e] = 0;
-  argument1[0x2f] = 0;
-  *(uint16_t *)((int64_t)argument1 + 0x19c) = 0;
-  *(uint32_t *)(argument1 + 0x31) = 0x3f800000;
-  *(uint32_t *)((int64_t)argument1 + 0x18c) = 0x3f800000;
-  *(uint32_t *)(argument1 + 0x32) = 0x3f800000;
-  *(uint32_t *)((int64_t)argument1 + 0x194) = 0x3f800000;
-  *(uint32_t *)(argument1 + 0x33) = 0xff7fffff;
-  *(uint8_t *)((int64_t)argument1 + 0x19e) = argument3;
-  return argument1;
+  *self = (uint64_t)NiParticleSystem_vftable;
+  *(uint32_t *)(self + 0x30) = 0;
+  self[0x2e] = 0;
+  self[0x2f] = 0;
+  *(uint16_t *)((int64_t)self + 0x19c) = 0;
+  *(uint32_t *)(self + 0x31) = 0x3f800000;
+  *(uint32_t *)&((fields::NiParticleSystem *)self)->fLODLastEmitScale = 0x3f800000;
+  *(uint32_t *)(self + 0x32) = 0x3f800000;
+  *(uint32_t *)&((fields::NiParticleSystem *)self)->fEmitScale = 0x3f800000;
+  *(uint32_t *)(self + 0x33) = 0xff7fffff;
+  *(uint8_t *)&((fields::NiParticleSystem *)self)->m_bWorldSpace = bWorldSpace;
+  return self;
 }
 }   // namespace ns_NiParticleSystem_ctor_NiPSysData
 
@@ -606,20 +607,20 @@ namespace ns_NiParticleSystem_UpdateDownwardPass {
 uint64_t NiParticleSystem_UpdateSystemTransform(uint64_t, uint64_t);
 uint64_t BSGeometry_UpdateDownwardPass(uint64_t, uint64_t, uint32_t);
 
-uint64_t NiParticleSystem_UpdateDownwardPass(uint64_t arg1, uint64_t arg2, uint32_t arg3)
+uint64_t NiParticleSystem_UpdateDownwardPass(uint64_t self, uint64_t UpdateData, uint32_t uFlags)
 {
-    const uint32_t value181 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    const uint32_t value181 = *reinterpret_cast<const uint32_t*>(UpdateData + 0x10);
     if (!((static_cast<uint8_t>((value181 >> 1)) & 1) == 0)) {
-        *reinterpret_cast<uint32_t*>(arg2 + 0x10) = (value181 | (1u << 16));
+        *reinterpret_cast<uint32_t*>(UpdateData + 0x10) = (value181 | (1u << 16));
     } else {
-        NiParticleSystem_UpdateSystemTransform(arg1, arg2);
-        BSGeometry_UpdateDownwardPass(arg1, arg2, arg3);
+        NiParticleSystem_UpdateSystemTransform(self, UpdateData);
+        BSGeometry_UpdateDownwardPass(self, UpdateData, uFlags);
     }
-    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
+    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(self + 0x138);
     if (!(value661 == 0)) {
         const uint64_t value881 = *reinterpret_cast<const uint64_t*>(value661 + 0x30);
         if (!((value881 & 0x4000000000000000ULL) <= 0)) {
-            *reinterpret_cast<uint32_t*>(arg2 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x10) | 0x200000);
+            *reinterpret_cast<uint32_t*>(UpdateData + 0x10) = (*reinterpret_cast<const uint32_t*>(UpdateData + 0x10) | 0x200000);
         }
     }
     return value661;
@@ -1111,22 +1112,22 @@ namespace ns_NiParticleSystem_ctor {
 extern uint8_t NiParticleSystem_vftable[];
 void NiParticles_ctor();
 
-uint64_t * NiParticleSystem_ctor(uint64_t *argument1)
+uint64_t * NiParticleSystem_ctor(uint64_t *self)
 
 {
   NiParticles_ctor();
-  *argument1 = (uint64_t)NiParticleSystem_vftable;
-  *(uint32_t *)(argument1 + 0x30) = 0;
-  argument1[0x2e] = 0;
-  argument1[0x2f] = 0;
-  *(uint16_t *)((int64_t)argument1 + 0x19c) = 0;
-  *(uint32_t *)(argument1 + 0x31) = 0x3f800000;
-  *(uint32_t *)((int64_t)argument1 + 0x18c) = 0x3f800000;
-  *(uint32_t *)(argument1 + 0x32) = 0x3f800000;
-  *(uint32_t *)((int64_t)argument1 + 0x194) = 0x3f800000;
-  *(uint32_t *)(argument1 + 0x33) = 0xff7fffff;
-  *(uint8_t *)((int64_t)argument1 + 0x19e) = 1;
-  return argument1;
+  *self = (uint64_t)NiParticleSystem_vftable;
+  *(uint32_t *)(self + 0x30) = 0;
+  self[0x2e] = 0;
+  self[0x2f] = 0;
+  *(uint16_t *)((int64_t)self + 0x19c) = 0;
+  *(uint32_t *)(self + 0x31) = 0x3f800000;
+  *(uint32_t *)&((fields::NiParticleSystem *)self)->fLODLastEmitScale = 0x3f800000;
+  *(uint32_t *)(self + 0x32) = 0x3f800000;
+  *(uint32_t *)&((fields::NiParticleSystem *)self)->fEmitScale = 0x3f800000;
+  *(uint32_t *)(self + 0x33) = 0xff7fffff;
+  *(uint8_t *)&((fields::NiParticleSystem *)self)->m_bWorldSpace = 1;
+  return self;
 }
 }   // namespace ns_NiParticleSystem_ctor
 
@@ -1866,11 +1867,11 @@ struct ObservedLayout1 {
     uint32_t field10;
 };
 
-uint64_t NiTPointerListBase_AddHead_NiPSysModifier(ObservedLayout1* typed1, uint64_t arg2)
+uint64_t NiTPointerListBase_AddHead_NiPSysModifier(ObservedLayout1* typed1, uint64_t element)
 {
     const uint64_t callResult301 = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value381 = *reinterpret_cast<const uint64_t*>(callResult301 + 0x10);
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(element);
     if (!(value381 == value421)) {
         if (!(value421 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value);
@@ -2108,11 +2109,11 @@ struct ObservedLayout1 {
     uint32_t field10;
 };
 
-uint64_t NiTPointerListBase_InsertBefore(ObservedLayout1* typed1, uint64_t arg2, uint64_t arg3)
+uint64_t NiTPointerListBase_InsertBefore(ObservedLayout1* typed1, uint64_t kPos, uint64_t element)
 {
     const uint64_t callResult311 = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value361 = *reinterpret_cast<const uint64_t*>(callResult311 + 0x10);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(element);
     if (!(value361 == value431)) {
         if (!(value431 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value);
@@ -2126,16 +2127,16 @@ uint64_t NiTPointerListBase_InsertBefore(ObservedLayout1* typed1, uint64_t arg2,
             }
         }
     }
-    *reinterpret_cast<uint64_t*>(callResult311) = arg2;
-    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    *reinterpret_cast<uint64_t*>(callResult311) = kPos;
+    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
     *reinterpret_cast<uint64_t*>(callResult311 + 0x8) = value841;
-    const uint64_t value921 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    const uint64_t value921 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
     if (!(value921 == 0)) {
         *reinterpret_cast<uint64_t*>(value921) = callResult311;
     } else {
         typed1->field0 = callResult311;
     }
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = callResult311;
+    *reinterpret_cast<uint64_t*>(kPos + 0x8) = callResult311;
     typed1->field10 = (typed1->field10 + 1);
     return callResult311;
 }

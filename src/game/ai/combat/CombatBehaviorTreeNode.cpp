@@ -172,9 +172,9 @@ public:
 };
 uint64_t BSFixedString_QString(uint64_t);
 
-uint64_t CombatBehaviorTreeNode_GetDisplayName(uint64_t arg1)
+uint64_t CombatBehaviorTreeNode_GetDisplayName(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_7*>(self)->Invoke();
     const uint64_t callResult2 = BSFixedString_QString(callResult1);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(callResult2);
     if (value4 != 0x21) {
@@ -617,13 +617,13 @@ void CombatBehaviorTreeRootNode_Enter(void* apArg1, Object* apArg2)
 namespace ns_CombatBehaviorTreeRootNode_Update {
 uint64_t CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeRootNode_Update(uint64_t arg1, uint64_t arg2)
+uint64_t CombatBehaviorTreeRootNode_Update(uint64_t self, uint64_t apThread)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apThread + 0xc);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(apThread);
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(static_cast<uint64_t>((value1 + 0xfffffff8u)) + value41);
-    *reinterpret_cast<uint32_t*>(arg2 + 0xc) = (value1 + 0xfffffff8u);
-    return CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(arg2, value171);
+    *reinterpret_cast<uint32_t*>(apThread + 0xc) = (value1 + 0xfffffff8u);
+    return CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(apThread, value171);
 }
 }   // namespace ns_CombatBehaviorTreeRootNode_Update
 
@@ -638,10 +638,10 @@ struct vc0 {
 };
 
 
-void CombatBehaviorTreeRootNode_Abort(__int64 a0)
+void CombatBehaviorTreeRootNode_Abort(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s4();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_CombatBehaviorTreeRootNode_Abort

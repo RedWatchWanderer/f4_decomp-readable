@@ -26,19 +26,19 @@ public:
 };
 uint64_t NiCollisionData_SetModelSpaceABV(uint64_t, uint64_t);
 
-uint64_t NiCollisionData_CopyMembers(uint64_t arg1, uint64_t arg2)
+uint64_t NiCollisionData_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiCollisionObject_CopyMembers();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x30);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x30) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x34);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x34) = value4;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x30);
+    *reinterpret_cast<uint32_t*>(pkDest + 0x30) = value2;
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x34);
+    *reinterpret_cast<uint32_t*>(pkDest + 0x34) = value4;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value6 == 0) {
         return static_cast<uint64_t>(value4);
     }
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_2d*>(value6)->Invoke();
-    const uint64_t callResult3 = NiCollisionData_SetModelSpaceABV(arg2, callResult2);
+    const uint64_t callResult3 = NiCollisionData_SetModelSpaceABV(pkDest, callResult2);
     return callResult3;
 }
 }   // namespace ns_NiCollisionData_CopyMembers
@@ -814,7 +814,7 @@ struct Body
 
 void NiOBBRoot_Transform(Shape* shape, void* xform);
 
-void Body::NiCollisionData_TestOBBCollisions(float s, Body* other, void* p3, char* xform2, uint32_t a, uint32_t b)
+void Body::NiCollisionData_TestOBBCollisions(float s, Body* other, void* pkTestData, char* xform2, uint32_t a, uint32_t b)
 {
     Shape* shapeA = shape;
     char* worldA = xform + 0x70;
@@ -826,7 +826,7 @@ void Body::NiCollisionData_TestOBBCollisions(float s, Body* other, void* p3, cha
     shapeB->scale = s;
     shapeB->dir = other->dir;
     NiOBBRoot_Transform(shapeB, worldB);
-    shape->Process(other->shape, p3, xform2, a, b);
+    shape->Process(other->shape, pkTestData, xform2, a, b);
 }
 }   // namespace ns_NiCollisionData_TestOBBCollisions
 

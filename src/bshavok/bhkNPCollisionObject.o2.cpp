@@ -910,12 +910,12 @@ struct Owner
     uint32_t key;  // 28
 };
 
-bool bhkNPCollisionObject_SetVelocity(Owner* self, void* arg1, void* arg2)
+bool bhkNPCollisionObject_SetVelocity(Owner* self, void* arLinVel, void* arAngVel)
 {
     if (bhkPhysicsSystem_getWorld(self->inner))
     {
         uint32_t id = (self->inner ? self->inner->bhkPhysicsSystem_GetBodyId(self->key) : ObjectID()).value;
-        hknpBSWorld_setBodyVelocity(bhkPhysicsSystem_accessWorld(self->inner), id, arg1, arg2);
+        hknpBSWorld_setBodyVelocity(bhkPhysicsSystem_accessWorld(self->inner), id, arLinVel, arAngVel);
         return true;
     }
     return false;
@@ -1299,12 +1299,12 @@ struct Owner
     uint32_t key;  // 28
 };
 
-bool bhkNPCollisionObject_ApplyPointImpulseAt(Owner* self, void* arg1, void* arg2)
+bool bhkNPCollisionObject_ApplyPointImpulseAt(Owner* self, void* arImpulse, void* arPoint)
 {
     if (bhkPhysicsSystem_getWorld(self->inner))
     {
         uint32_t id = (self->inner ? self->inner->bhkPhysicsSystem_GetBodyId(self->key) : ObjectID()).value;
-        hknpBSWorld_applyBodyImpulseAt(bhkPhysicsSystem_accessWorld(self->inner), id, arg1, arg2);
+        hknpBSWorld_applyBodyImpulseAt(bhkPhysicsSystem_accessWorld(self->inner), id, arImpulse, arPoint);
         return true;
     }
     return false;

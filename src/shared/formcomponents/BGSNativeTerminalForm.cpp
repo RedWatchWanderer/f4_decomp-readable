@@ -35,10 +35,10 @@ struct vc0 {
 };
 
 
-void BGSNativeTerminalForm_InitializeDataComponent(__int64 a0)
+void BGSNativeTerminalForm_InitializeDataComponent(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s3();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s3();
     return;
 }
 }   // namespace ns_BGSNativeTerminalForm_InitializeDataComponent
@@ -61,21 +61,21 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSTerminal_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void BGSNativeTerminalForm_InitComponent(uint64_t arg1, uint64_t arg2)
+void BGSNativeTerminalForm_InitComponent(uint64_t self, uint64_t apForm)
 {
     uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     outputValue1 = value61;
     if (!(value61 == 0)) {
-        if (!(arg2 == 0)) {
-            const uint64_t callResult341 = TESForm_GetFile(arg2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+        if (!(apForm == 0)) {
+            const uint64_t callResult341 = TESForm_GetFile(apForm, (static_cast<uint32_t>(apForm) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint32_t value521 = outputValue1;
             const uint64_t callResult561 = TESForm_GetFormByNumericID(value521);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSTerminal_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult881;
+            *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
             if (!(callResult881 != 0)) {
-                *reinterpret_cast<uint64_t*>(arg1 + 0x8) = callResult881;
+                *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
             }
         }
     }
@@ -89,14 +89,14 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSNativeTerminalForm_RTTI_Type_Descriptor[];
 extern unsigned char BaseFormComponent_RTTI_Type_Descriptor[];
 
-void BGSNativeTerminalForm_CopyComponent(uint64_t arg1, uint64_t arg2)
+void BGSNativeTerminalForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
 {
-    const uint64_t callResult1 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSNativeTerminalForm_RTTI_Type_Descriptor), 0);
+    const uint64_t callResult1 = RTDynamicCast(apCopyFC, 0, reinterpret_cast<uintptr_t>(BaseFormComponent_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSNativeTerminalForm_RTTI_Type_Descriptor), 0);
     if (callResult1 == 0) {
         return;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value2;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
     return;
 }
 }   // namespace ns_BGSNativeTerminalForm_CopyComponent

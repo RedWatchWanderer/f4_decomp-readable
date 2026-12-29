@@ -155,13 +155,13 @@ uint64_t TaskQueueInterface_QueueNodeDetach(uint64_t, uint64_t);
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-void NVFlex_DebrisNode_DetachRigidBody(uint64_t arg1, uint64_t arg2)
+void NVFlex_DebrisNode_DetachRigidBody(uint64_t self, uint64_t node)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x140);
+    if (!(node == 0)) {
+        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x140);
         NVFlex_DebrisInstanceManager_RemoveDebrisInstance(value101);
         const uint64_t value251 = TaskQueueInterface_pInstance;
-        TaskQueueInterface_QueueNodeDetach(value251, arg2);
+        TaskQueueInterface_QueueNodeDetach(value251, node);
     }
 }
 }   // namespace ns_NVFlex_DebrisNode_DetachRigidBody
@@ -242,9 +242,9 @@ public:
 
 extern unsigned char BSLightingShaderProperty_ms_RTTI[];
 
-uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(uint64_t arg1)
+uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(uint64_t geom)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(geom + 0x138);
     if (value1 == 0) {
         return 0;
     }
@@ -266,10 +266,10 @@ static inline bool HasMoreChildren(uint32_t index, uint16_t count)
     return index < count && index <= count;
 }
 
-int NiNode_ForEachChild_lambda_e306b361(__int64 a0, __int64 a1)
+int NiNode_ForEachChild_lambda_e306b361(__int64 self, __int64 aFunctor)
 {
-    uint64_t functor = (uint64_t)a1;
-    uint64_t node = (uint64_t)a0;
+    uint64_t functor = (uint64_t)aFunctor;
+    uint64_t node = (uint64_t)self;
     uint32_t index = 0;
     while (HasMoreChildren(index, *(uint16_t*)((uint8_t*)node + 0x132)))
     {

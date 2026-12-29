@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkaInterleavedUncompressedAnimation.h"
 
 // @f4 0x141fa0f70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -479,9 +480,9 @@ void hkaInterleavedUncompressedAnimation::transformTrack(int track, const hkQsTr
 
 // @f4 0x141fa1c70
 namespace ns_hkaInterleavedUncompressedAnimation_getSizeInBytes {
-int64_t hkaInterleavedUncompressedAnimation_getSizeInBytes(int64_t argument1)
+int64_t hkaInterleavedUncompressedAnimation_getSizeInBytes(int64_t self)
 {
-  return ((uint64_t)*(uint32_t *)(argument1 + 0x50) + (uint64_t)*(uint32_t *)(argument1 + 0x40) * 0xc) * 4 +
+  return ((uint64_t)*(uint32_t *)&((fields::hkaInterleavedUncompressedAnimation *)self)->m_floats_m_size + (uint64_t)*(uint32_t *)&((fields::hkaInterleavedUncompressedAnimation *)self)->m_transforms_m_size * 0xc) * 4 +
          0x58;
 }
 }   // namespace ns_hkaInterleavedUncompressedAnimation_getSizeInBytes
@@ -490,26 +491,26 @@ int64_t hkaInterleavedUncompressedAnimation_getSizeInBytes(int64_t argument1)
 namespace ns_hkaInterleavedUncompressedAnimation_getNumOriginalFrames {
 // src: PC_PDB_2019 0x141fa1c90
 int hkaInterleavedUncompressedAnimation_getNumOriginalFrames(void* self) {
-    int divisor = *(int*)((char*)self + 0x18);
-    if (divisor) return *(int*)((char*)self + 0x40) / divisor;
-    return *(int*)((char*)self + 0x50) / *(int*)((char*)self + 0x1c);
+    int divisor = ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfTransformTracks;
+    if (divisor) return ((fields::hkaInterleavedUncompressedAnimation *)self)->m_transforms_m_size / divisor;
+    return ((fields::hkaInterleavedUncompressedAnimation *)self)->m_floats_m_size / ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfFloatTracks;
 }
 }   // namespace ns_hkaInterleavedUncompressedAnimation_getNumOriginalFrames
 
 // @f4 0x141fa1cb0
 namespace ns_hkaInterleavedUncompressedAnimation_getNumDataChunks {
-int hkaInterleavedUncompressedAnimation_getNumDataChunks(int64_t argument1)
+int hkaInterleavedUncompressedAnimation_getNumDataChunks(int64_t self)
 {
-  int value1;
+  int index;
 
-  value1 = 1;
-  if (0 < *(int *)(argument1 + 0x18)) {
-    value1 = 2;
+  index = 1;
+  if (0 < ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfTransformTracks) {
+    index = 2;
   }
-  if (0 < *(int *)(argument1 + 0x1c)) {
-    value1 = value1 + 1;
+  if (0 < ((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfFloatTracks) {
+    index = index + 1;
   }
-  return value1;
+  return index;
 }
 }   // namespace ns_hkaInterleavedUncompressedAnimation_getNumDataChunks
 
@@ -578,9 +579,9 @@ void hkaInterleavedUncompressedAnimation::getDataChunks(unsigned int frame, floa
 
 // @f4 0x141fa1d60
 namespace ns_hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks {
-int hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks(int64_t argument1)
+int hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks(int64_t self)
 {
-  return (*(int *)(argument1 + 0x1c) * 8 + 0x1fU & 0xfffffff0) + (*(int *)(argument1 + 0x18) + 1) * 0x60
+  return (((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfFloatTracks * 8 + 0x1fU & 0xfffffff0) + (((fields::hkaInterleavedUncompressedAnimation *)self)->m_numberOfTransformTracks + 1) * 0x60
   ;
 }
 }   // namespace ns_hkaInterleavedUncompressedAnimation_getMaxSizeOfCombinedDataChunks

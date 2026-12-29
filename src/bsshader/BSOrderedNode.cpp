@@ -44,13 +44,13 @@ void BSNiNode_CopyMembers();
 void BSOrderedNode_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	BSNiNode_CopyMembers();
-	float v0 = apThis->f14c;
+	float f14c2 = apThis->f14c;
 	apArg1->u140 = apThis->u140;
 	apArg1->u144 = apThis->u144;
 	apArg1->u148 = apThis->u148;
-	apArg1->f14c = v0;
-	unsigned char v1 = apThis->u150;
-	apArg1->u150 = (unsigned char)v1;
+	apArg1->f14c = f14c2;
+	unsigned char u1502 = apThis->u150;
+	apArg1->u150 = (unsigned char)u1502;
 }
 }   // namespace ns_BSOrderedNode_CopyMembers
 

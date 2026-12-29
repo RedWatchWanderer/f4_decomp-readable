@@ -88,11 +88,11 @@ unsigned char CombatCoverEdge_GetCoverHeight(Object* apArg1, float afOffset)
                                     break;
                                 }
                                 Object2* edge = BSNavmesh_QCoverEdge(spnavmesh.m0, index);
-                                float v1 = BSNavmeshCoverUtilities_GetVertexPosition(edge, 1);
-                                if (v1 >= ratio)
+                                float vertexPosition = BSNavmeshCoverUtilities_GetVertexPosition(edge, 1);
+                                if (vertexPosition >= ratio)
                                 {
-                                    float v0 = BSNavmeshCoverUtilities_GetVertexPosition(edge, 0);
-                                    if (v0 <= ratio)
+                                    float vertexPosition2 = BSNavmeshCoverUtilities_GetVertexPosition(edge, 0);
+                                    if (vertexPosition2 <= ratio)
                                     {
                                         result = edge->flags & BSNavmeshCoverEdgeBase_HEIGHT_MASK;
                                     }

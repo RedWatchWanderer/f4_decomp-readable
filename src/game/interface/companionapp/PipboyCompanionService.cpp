@@ -366,14 +366,14 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     uint64_t l30[5];
     uint8_t* v0;
     uint8_t* v1;
-    uint8_t* r0;
-    uint8_t* r1;
-    uint8_t* r2;
-    uint8_t* r3;
+    uint8_t* string;
+    uint8_t* versionNumber;
+    uint8_t* jsoncpp;
+    uint8_t* jsoncpp2;
     uint64_t t4;
-    uint8_t* r5;
-    uint8_t* r6;
-    uint8_t* r7;
+    uint8_t* string2;
+    uint8_t* jsoncpp3;
+    uint8_t* jsoncpp4;
     uint8_t* r8;
     uint64_t t9;
     uint64_t r10;
@@ -381,16 +381,16 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     uint64_t t12;
     uint64_t t13;
     Json_Value_ctor_ValueType(((uint8_t*)l30), 0);
-    r0 = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
-    r1 = BGSVersion_GetVersionNumber();
-    r2 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), r1);
-    r3 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)l30), r0);
-    Json_Value_operator_assign(r3, r2);
+    string = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
+    versionNumber = BGSVersion_GetVersionNumber();
+    jsoncpp = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), versionNumber);
+    jsoncpp2 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)l30), string);
+    Json_Value_operator_assign(jsoncpp2, jsoncpp);
     t4 = sLanguage_uValue_str;
-    r5 = BSFixedStringCS_QString(PipboyCompanionService_SettingsLangKeySC);
-    r6 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), (uint8_t*)t4);
-    r7 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)l30), r5);
-    Json_Value_operator_assign(r7, r6);
+    string2 = BSFixedStringCS_QString(PipboyCompanionService_SettingsLangKeySC);
+    jsoncpp3 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), (uint8_t*)t4);
+    jsoncpp4 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)l30), string2);
+    Json_Value_operator_assign(jsoncpp4, jsoncpp3);
     r8 = Json_FastWriter_ctor(((uint8_t*)l60));
     t9 = *(uint64_t*)(r8);
     r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)l30));
@@ -403,7 +403,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t11, false);
         v0 = (uint8_t*)t11;
     } else {
-        v0 = r6;
+        v0 = jsoncpp3;
     }
     t12 = *(uint64_t*)((uint8_t*)l60 + 0x20);
     *(uint64_t*)((uint8_t*)l88 + 0x18) = (uint64_t)0xf;

@@ -91,20 +91,20 @@ void Scaleform_RefCountImplCore_dtor(Object*);
 
 void Scaleform_GFx_ImageFileInfoKeyData_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	Scaleform_RefCountNTSImpl_Release(v0);
+	Scaleform_RefCountNTSImpl_Release(u282);
 	}
-	unsigned __int64 v1 = apThis->u18;
-	if (v1)
+	unsigned __int64 u182 = apThis->u18;
+	if (u182)
 	{
-	Scaleform_RefCountImpl_Release(v1);
+	Scaleform_RefCountImpl_Release(u182);
 	}
-	unsigned __int64 v2 = apThis->u10;
-	if (v2)
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	Scaleform_RefCountImpl_Release(v2);
+	Scaleform_RefCountImpl_Release(u102);
 	}
 	Scaleform_RefCountImplCore_dtor(apThis);
 }
@@ -206,20 +206,20 @@ void Scaleform_RefCountImplCore_dtor(Object*);
 
 Object* Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
 {
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	Scaleform_RefCountNTSImpl_Release(v0);
+	Scaleform_RefCountNTSImpl_Release(u282);
 	}
-	unsigned __int64 v1 = apThis->u18;
-	if (v1)
+	unsigned __int64 u182 = apThis->u18;
+	if (u182)
 	{
-	Scaleform_RefCountImpl_Release(v1);
+	Scaleform_RefCountImpl_Release(u182);
 	}
-	unsigned __int64 v2 = apThis->u10;
-	if (v2)
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	Scaleform_RefCountImpl_Release(v2);
+	Scaleform_RefCountImpl_Release(u102);
 	}
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
@@ -380,11 +380,11 @@ unsigned __int64 Scaleform_GFx_ResourceFileInfo_GetHashCode(unsigned __int64);
 
 unsigned __int64 Scaleform_GFx_ImageFileKeyInterface_GetHashCode(void*, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apArg1->u10;
-	unsigned __int64 v1 = apArg1->u18;
-	unsigned __int64 v2 = apArg1->u20;
-	unsigned __int64 r0 = Scaleform_GFx_ResourceFileInfo_GetHashCode(apArg1->u28);
-	return (((r0 ^ (((v2 ^ v1) ^ v0) >> 7)) ^ v2) ^ v1) ^ v0;
+	unsigned __int64 u102 = apArg1->u10;
+	unsigned __int64 u182 = apArg1->u18;
+	unsigned __int64 u202 = apArg1->u20;
+	unsigned __int64 u282 = Scaleform_GFx_ResourceFileInfo_GetHashCode(apArg1->u28);
+	return (((u282 ^ (((u202 ^ u182) ^ u102) >> 7)) ^ u202) ^ u182) ^ u102;
 }
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_GetHashCode
 

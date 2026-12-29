@@ -21,11 +21,11 @@ namespace ns_finishLoadedObjecthknpVehicleData {
 extern uint8_t hkpVehicleFrictionDescription_vftable[];
 extern uint8_t hknpVehicleData_vftable[];
 
-void finishLoadedObjecthknpVehicleData(uint64_t *argument1)
+void finishLoadedObjecthknpVehicleData(uint64_t *p)
 {
-  if (argument1 != (uint64_t *)0x0) {
-    *argument1 = reinterpret_cast<uint64_t>(hknpVehicleData_vftable);
-    argument1[0x16] = reinterpret_cast<uint64_t>(hkpVehicleFrictionDescription_vftable);
+  if (p != (uint64_t *)0x0) {
+    *p = reinterpret_cast<uint64_t>(hknpVehicleData_vftable);
+    p[0x16] = reinterpret_cast<uint64_t>(hkpVehicleFrictionDescription_vftable);
   }
   return;
 }

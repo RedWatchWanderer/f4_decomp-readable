@@ -11,25 +11,25 @@ namespace ns_BGSWorldLocation_ctor_BSPathingLocation {
 uint64_t BSPathingLocation_GetCell(uint64_t);
 uint64_t PathingCell_GetParentSpace(uint64_t);
 
-uint64_t BGSWorldLocation_ctor_BSPathingLocation(uint64_t arg1, uint64_t arg2)
+uint64_t BGSWorldLocation_ctor_BSPathingLocation(uint64_t self, uint64_t arPathingLocation)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value5;
-    const uint64_t callResult1 = BSPathingLocation_GetCell(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arPathingLocation);
+    *reinterpret_cast<uint32_t*>(self) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x4) = value3;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value5;
+    const uint64_t callResult1 = BSPathingLocation_GetCell(arPathingLocation);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1);
     if (!(value8 == 0)) {
-        const uint64_t callResult2 = BSPathingLocation_GetCell(arg2);
+        const uint64_t callResult2 = BSPathingLocation_GetCell(arPathingLocation);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(callResult2);
         const uint64_t callResult3 = PathingCell_GetParentSpace(value10);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = callResult3;
-        return arg1;
+        *reinterpret_cast<uint64_t*>(self + 0x10) = callResult3;
+        return self;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = 0;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = 0;
+    return self;
 }
 }   // namespace ns_BGSWorldLocation_ctor_BSPathingLocation
 

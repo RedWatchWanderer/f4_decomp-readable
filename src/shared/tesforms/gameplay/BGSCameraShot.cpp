@@ -136,27 +136,27 @@ extern unsigned char BGSCameraShot_vftable_TESForm[];
 extern unsigned char BGSCameraShot_vftable_TESModel[];
 extern unsigned char BGSCameraShot_vftable_TESImageSpaceModifiableForm[];
 
-uint64_t BGSCameraShot_ctor(uint64_t arg1)
+uint64_t BGSCameraShot_ctor(uint64_t self)
 {
     TESForm_ctor();
-    TESModel_ctor(arg1 + 0x20);
-    TESImageSpaceModifiableForm_ctor(arg1 + 0x50);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESModel);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESImageSpaceModifiableForm);
-    TESCondition_ctor(arg1 + 0xa0);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x63;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x60) = 2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x70) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x7c) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x84) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8c) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x94) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x9c) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x64) = 2;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x78) = 0x3f800000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x6c) = 3;
-    return arg1;
+    TESModel_ctor(self + 0x20);
+    TESImageSpaceModifiableForm_ctor(self + 0x50);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESForm);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESModel);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESImageSpaceModifiableForm);
+    TESCondition_ctor(self + 0xa0);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x63;
+    *reinterpret_cast<uint32_t*>(self + 0x60) = 2;
+    *reinterpret_cast<uint64_t*>(self + 0x70) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x7c) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x84) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x8c) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x94) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint32_t*>(self + 0x9c) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x64) = 2;
+    *reinterpret_cast<uint32_t*>(self + 0x78) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(self + 0x6c) = 3;
+    return self;
 }
 }   // namespace ns_BGSCameraShot_ctor
 
@@ -173,17 +173,17 @@ extern unsigned char BGSCameraShot_vftable_TESImageSpaceModifiableForm[];
 extern uint64_t BGSCameraShot_rContext;
 extern unsigned char BaseFormComponent_vftable[];
 
-uint64_t BGSCameraShot_dtor(uint64_t arg1)
+uint64_t BGSCameraShot_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESModel);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESImageSpaceModifiableForm);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESForm);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESModel);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESImageSpaceModifiableForm);
     const uint64_t value4 = BGSCameraShot_rContext;
     BGSCameraShotContext_ResetCamera(value4);
-    TESCondition_dtor(arg1 + 0xa0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(BaseFormComponent_vftable);
-    TESModel_dtor(arg1 + 0x20);
-    return TESForm_dtor(arg1);
+    TESCondition_dtor(self + 0xa0);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(BaseFormComponent_vftable);
+    TESModel_dtor(self + 0x20);
+    return TESForm_dtor(self);
 }
 }   // namespace ns_BGSCameraShot_dtor
 
@@ -528,14 +528,14 @@ uint64_t BSFixedString_QLength(uint64_t);
 
 extern uint64_t BGSCameraShot_rContext;
 
-bool BGSCameraShot_IsInitialized(uint64_t arg1)
+bool BGSCameraShot_IsInitialized(uint64_t self)
 {
     bool result;
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(arg1 + 0x60);
+    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(self + 0x60);
     if (!(value41 != 3)) {
         result = static_cast<bool>(0);
     } else {
-        const uint64_t callResult211 = BSFixedString_QLength((arg1 + 0x28));
+        const uint64_t callResult211 = BSFixedString_QLength((self + 0x28));
         if (!(static_cast<uint32_t>(callResult211) != 0)) {
             result = static_cast<bool>(1);
         } else {
@@ -1861,22 +1861,22 @@ void* Entry::NiTransformData_GetRotAnim(uint32_t* outId, uint32_t* outCount, uin
 
 // @f4 0x1404a62a0
 namespace ns_NiTransformInterpolator_GetRotData {
-uint64_t NiTransformInterpolator_GetRotData(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (!(value1 == 0)) {
         const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x10);
-        *reinterpret_cast<uint32_t*>(arg2) = static_cast<uint32_t>(value2);
+        *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value2);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
-        *reinterpret_cast<uint32_t*>(arg3) = value4;
+        *reinterpret_cast<uint32_t*>(eType) = value4;
         const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
-        *reinterpret_cast<uint8_t*>(arg4) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
+        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x28);
         return value8;
     }
-    *reinterpret_cast<uint32_t*>(arg2) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint32_t*>(arg3) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint8_t*>(arg4) = static_cast<uint8_t>(value1);
+    *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
+    *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);
+    *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(value1);
     return value1;
 }
 }   // namespace ns_NiTransformInterpolator_GetRotData

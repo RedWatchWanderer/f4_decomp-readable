@@ -223,9 +223,9 @@ void TESEatPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 {
 	Local18 kLocal18;
 	kLocal18.u0 = 0;
-	unsigned __int64 r0 = BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kLocal18, 1, 1);
+	unsigned __int64 loadDataEndian = BGSLoadGameBuffer_LoadDataEndian(auiArg1, &kLocal18, 1, 1);
 	unsigned __int64 v1;
-	v1 = r0;
+	v1 = loadDataEndian;
 	if (kLocal18.u0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -241,8 +241,8 @@ void TESEatPackageData_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 	v0 = r3;
 	}
 	apThis->u8 = v0;
-	unsigned __int64 r4 = PackageLocation_LoadGame(v0, auiArg1);
-	v1 = r4;
+	unsigned __int64 loadGame = PackageLocation_LoadGame(v0, auiArg1);
+	v1 = loadGame;
 	}
 }
 }   // namespace ns_TESEatPackageData_LoadGame

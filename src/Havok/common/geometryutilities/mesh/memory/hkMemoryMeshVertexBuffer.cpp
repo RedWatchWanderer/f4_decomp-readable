@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hkMemoryMeshVertexBuffer.h"
 
 // @f4 0x141f5dab0
 namespace ns_hkMemoryMeshVertexBuffer_ctor {
@@ -388,12 +389,12 @@ void hkMemoryMeshVertexBuffer_unlock(Object* apArg1)
 
 // @f4 0x141f5de90
 namespace ns_hkMemoryMeshVertexBuffer_getLockedVerticesBuffer {
-void hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(int64_t argument1,int argument2,int64_t *argument3)
+void hkMemoryMeshVertexBuffer_getLockedVerticesBuffer(int64_t self,int elementIndex,int64_t *buffer)
 {
-  *argument3 = (int64_t)*(int *)(argument1 + 0x114 + (int64_t)argument2 * 4) +
-             *(int64_t *)(argument1 + 0x198);
-  *(uint32_t *)(argument3 + 1) = *(uint32_t *)(argument1 + 0x1a8);
-  *(uint64_t *)((int64_t)argument3 + 0xc) = *(uint64_t *)(argument1 + 0x10 + (int64_t)argument2 * 8)
+  *buffer = (int64_t)*(int *)(self + 0x114 + (int64_t)elementIndex * 4) +
+             *(int64_t *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_memory_m_data;
+  *(uint32_t *)(buffer + 1) = *(uint32_t *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_vertexStride;
+  *(uint64_t *)((int64_t)buffer + 0xc) = *(uint64_t *)(self + 0x10 + (int64_t)elementIndex * 8)
   ;
   return;
 }
@@ -464,17 +465,17 @@ extern void hkVertexFormat_operator_assign(uint64_t);
 extern uint64_t hkVertexFormat_calculateSharingType(uint64_t);
 extern uint64_t hkMemoryMeshVertexBuffer_calculateElementOffsets(uint64_t, uint64_t);
 
-void hkMemoryMeshVertexBuffer_setVertexFormat(int64_t argument1,uint64_t argument2)
+void hkMemoryMeshVertexBuffer_setVertexFormat(int64_t self,uint64_t format)
 {
-  uint32_t value1;
-  int value2;
+  uint32_t calculateElementOffsets;
+  int calculateSharingType;
 
-  hkVertexFormat_operator_assign((uint64_t)(argument1 + 0x10));
-  *(uint32_t *)(argument1 + 0x1b0) = 0;
-  value1 = (uint32_t)hkMemoryMeshVertexBuffer_calculateElementOffsets((uint64_t)(argument2), (uint64_t)(argument1 + 0x114));
-  *(uint32_t *)(argument1 + 0x1a8) = value1;
-  value2 = (int)hkVertexFormat_calculateSharingType((uint64_t)(argument2));
-  *(bool *)(argument1 + 0x1b5) = value2 == 0;
+  hkVertexFormat_operator_assign((uint64_t)(self + 0x10));
+  *(uint32_t *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_numVertices = 0;
+  calculateElementOffsets = (uint32_t)hkMemoryMeshVertexBuffer_calculateElementOffsets((uint64_t)(format), (uint64_t)(self + 0x114));
+  *(uint32_t *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_vertexStride = calculateElementOffsets;
+  calculateSharingType = (int)hkVertexFormat_calculateSharingType((uint64_t)(format));
+  *(bool *)&((fields::hkMemoryMeshVertexBuffer *)self)->m_isSharable_m_bool = calculateSharingType == 0;
   return;
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_setVertexFormat

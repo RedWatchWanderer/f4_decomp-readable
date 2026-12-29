@@ -28,6 +28,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/Output.h"
 #include "Actor.h"
+#include "fields/HitData.h"
 
 // @f4 0x140fbdd80
 namespace ns_HitData_lambda_3917b636_operator_call {
@@ -1343,21 +1344,21 @@ uint8_t* DamageImpactData_operator_assign(uint8_t*, uint8_t*);
 void BGSTypedFormValuePair_Copy(uint8_t*, uint8_t*);
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(uint8_t*);
 
-void HitData_Copy(uint8_t* self, uint8_t* a1)
+void HitData_Copy(uint8_t* self, uint8_t* arSource)
 {
     uint64_t v0;
     uint64_t v1;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
+    int32_t interlockedDecrement;
     uint64_t t3;
     uint64_t t4;
-    DamageImpactData_operator_assign(self, a1);
-    *(uint32_t*)(self + 0x40) = *(uint32_t*)(a1 + 0x40);
-    *(uint32_t*)(self + 0x44) = *(uint32_t*)(a1 + 0x44);
-    *(uint32_t*)(self + 0x48) = *(uint32_t*)(a1 + 0x48);
+    DamageImpactData_operator_assign(self, arSource);
+    ((fields::HitData *)self)->hAggressor_iBits = *(uint32_t*)(arSource + 0x40);
+    ((fields::HitData *)self)->hTarget_iBits = *(uint32_t*)(arSource + 0x44);
+    ((fields::HitData *)self)->hSourceRef_iBits = *(uint32_t*)(arSource + 0x48);
     t0 = ((uint64_t*)(self + 0x50))[0];
-    t1 = *(uint64_t*)(a1 + 0x50);
+    t1 = *(uint64_t*)(arSource + 0x50);
     if ((t0 != t1)) {
         if ((t1 != (uint64_t)0)) {
             _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
@@ -1365,18 +1366,18 @@ void HitData_Copy(uint8_t* self, uint8_t* a1)
         } else {
             v0 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x50) = v0;
+        *(uint64_t *)&((fields::HitData *)self)->spAttackData_m_pObject = v0;
         if ((t0 != (uint64_t)0)) {
-            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-            if ((r2 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
             }
         }
     }
-    BGSObjectInstance_operator_assign((self + 0x58), (a1 + 0x58));
-    *(uint64_t*)(self + 0x68) = *(uint64_t*)(a1 + 0x68);
-    *(uint64_t*)(self + 0x70) = *(uint64_t*)(a1 + 0x70);
-    t3 = *(uint64_t*)(a1 + 0x78);
+    BGSObjectInstance_operator_assign((self + 0x58), (arSource + 0x58));
+    *(uint64_t *)&((fields::HitData *)self)->pCriticalEffect = *(uint64_t*)(arSource + 0x68);
+    *(uint64_t *)&((fields::HitData *)self)->pHitEffect = *(uint64_t*)(arSource + 0x70);
+    t3 = *(uint64_t*)(arSource + 0x78);
     t4 = ((uint64_t*)(self + 0x78))[0];
     if ((t3 != t4)) {
         if ((t3 != (uint64_t)0)) {
@@ -1385,28 +1386,28 @@ void HitData_Copy(uint8_t* self, uint8_t* a1)
         } else {
             v1 = (uint64_t)0;
         }
-        *(uint64_t*)(self + 0x78) = v1;
+        *(uint64_t *)&((fields::HitData *)self)->spVATSCommand_pPtr = v1;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release((uint8_t*)t4);
     }
-    *(uint64_t*)(self + 0x80) = *(uint64_t*)(a1 + 0x80);
-    BGSTypedFormValuePair_Copy((self + 0x88), (uint8_t*)*(uint64_t*)(a1 + 0x88));
-    *(uint32_t*)(self + 0x90) = *(uint32_t*)(a1 + 0x90);
-    *(uint32_t*)(self + 0x94) = *(uint32_t*)(a1 + 0x94);
-    *(uint32_t*)(self + 0x98) = *(uint32_t*)(a1 + 0x98);
-    *(uint32_t*)(self + 0x9c) = *(uint32_t*)(a1 + 0x9c);
-    *(uint32_t*)(self + 0xa0) = *(uint32_t*)(a1 + 0xa0);
-    *(uint32_t*)(self + 0xa4) = *(uint32_t*)(a1 + 0xa4);
-    *(uint32_t*)(self + 0xa8) = *(uint32_t*)(a1 + 0xa8);
-    *(uint32_t*)(self + 0xac) = *(uint32_t*)(a1 + 0xac);
-    *(uint32_t*)(self + 0xb0) = *(uint32_t*)(a1 + 0xb0);
-    *(uint32_t*)(self + 0xb4) = *(uint32_t*)(a1 + 0xb4);
-    *(uint32_t*)(self + 0xb8) = *(uint32_t*)(a1 + 0xb8);
-    *(uint32_t*)(self + 0xbc) = *(uint32_t*)(a1 + 0xbc);
-    *(uint32_t*)(self + 0xc0) = *(uint32_t*)(a1 + 0xc0);
-    *(uint32_t*)(self + 0xc4) = *(uint32_t*)(a1 + 0xc4);
-    *(uint32_t*)(self + 0xc8) = *(uint32_t*)(a1 + 0xc8);
-    *(uint32_t*)(self + 0xcc) = *(uint32_t*)(a1 + 0xcc);
-    *(uint32_t*)(self + 0xd0) = *(uint32_t*)(a1 + 0xd0);
+    *(uint64_t *)&((fields::HitData *)self)->pAmmo = *(uint64_t*)(arSource + 0x80);
+    BGSTypedFormValuePair_Copy((self + 0x88), (uint8_t*)*(uint64_t*)(arSource + 0x88));
+    *(uint32_t *)&((fields::HitData *)self)->fHealthDamage = *(uint32_t*)(arSource + 0x90);
+    *(uint32_t *)&((fields::HitData *)self)->fTotalDamage = *(uint32_t*)(arSource + 0x94);
+    *(uint32_t *)&((fields::HitData *)self)->fPhysicalDamage = *(uint32_t*)(arSource + 0x98);
+    *(uint32_t *)&((fields::HitData *)self)->fTargetedLimbDamage = *(uint32_t*)(arSource + 0x9c);
+    *(uint32_t *)&((fields::HitData *)self)->fPercentBlocked = *(uint32_t*)(arSource + 0xa0);
+    *(uint32_t *)&((fields::HitData *)self)->fResistedPhysicalDamage = *(uint32_t*)(arSource + 0xa4);
+    *(uint32_t *)&((fields::HitData *)self)->fResistedTypedDamage = *(uint32_t*)(arSource + 0xa8);
+    *(uint32_t *)&((fields::HitData *)self)->eStagger = *(uint32_t*)(arSource + 0xac);
+    *(uint32_t *)&((fields::HitData *)self)->fSneakAttackBonus = *(uint32_t*)(arSource + 0xb0);
+    *(uint32_t *)&((fields::HitData *)self)->fBonusHealthDamageMult = *(uint32_t*)(arSource + 0xb4);
+    *(uint32_t *)&((fields::HitData *)self)->fPushBack = *(uint32_t*)(arSource + 0xb8);
+    *(uint32_t *)&((fields::HitData *)self)->fReflectedDamage = *(uint32_t*)(arSource + 0xbc);
+    *(uint32_t *)&((fields::HitData *)self)->fCriticalDamageMult = *(uint32_t*)(arSource + 0xc0);
+    ((fields::HitData *)self)->uiFlags = *(uint32_t*)(arSource + 0xc4);
+    ((fields::HitData *)self)->EquipIndex_uiIndex = *(uint32_t*)(arSource + 0xc8);
+    ((fields::HitData *)self)->uiMaterial = *(uint32_t*)(arSource + 0xcc);
+    *(uint32_t *)&((fields::HitData *)self)->eDamageLimb = *(uint32_t*)(arSource + 0xd0);
 }
 }   // namespace ns_HitData_Copy
 
@@ -1731,19 +1732,19 @@ uint64_t TaskQueueInterface_QueueUpdateDestructibleObject(uint64_t, uint64_t, fl
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint32_t HitData_lambda_591cfa57_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t HitData_lambda_591cfa57_operator_call(uint64_t self, uint64_t apwForm, uint64_t auiValue)
 {
-    if (!(arg2 == 0)) {
-        if (!(static_cast<uint32_t>(arg3) == 0)) {
-            const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1a);
+    if (!(apwForm == 0)) {
+        if (!(static_cast<uint32_t>(auiValue) == 0)) {
+            const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apwForm + 0x1a);
             if (!(value1 != 12)) {
-                const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-                const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+                const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+                const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
                 const uint64_t value4 = TaskQueueInterface_pInstance;
                 const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
                 const float value6 = *reinterpret_cast<const float*>(value2);
-                const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-                TaskQueueInterface_QueueUpdateDestructibleObject(value4, value5, (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(arg3)))) * value6), value7, 0);
+                const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apwForm + 0x20);
+                TaskQueueInterface_QueueUpdateDestructibleObject(value4, value5, (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(static_cast<uint32_t>(auiValue)))) * value6), value7, 0);
                 return 1;
             }
             return 1;

@@ -12261,9 +12261,9 @@ struct Unknown_Lambda {
 };
 
 // src: PC_PDB_2019 0x140416f30 (a lambda's helper function)
-BSContainer::ForEachResult Unknown_Lambda::TESObjectREFR_lambda_d477fbaf_helper_func_cdecl(Unknown_Handle aRefHndl, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>& p0)
+BSContainer::ForEachResult Unknown_Lambda::TESObjectREFR_lambda_d477fbaf_helper_func_cdecl(Unknown_Handle aRefHndl, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>& parameter0)
 {
-    return Unknown_Lambda()(aRefHndl, p0);
+    return Unknown_Lambda()(aRefHndl, parameter0);
 }
 }   // namespace ns_TESObjectREFR_lambda_d477fbaf_helper_func_cdecl
 

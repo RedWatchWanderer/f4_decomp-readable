@@ -93,14 +93,14 @@ void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void*);
 
 void BSPathingLOSMap_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u30;
-	if (v0)
+	unsigned __int64 u302 = apThis->u30;
+	if (u302)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
 	}
 	BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apThis->k38);
 	BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&apThis->k8);

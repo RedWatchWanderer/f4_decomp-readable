@@ -811,7 +811,7 @@ void BSScript_Variable_FromObject_ObjectTypeInfo(__int64, __int64, __int64);
 void BSScript_Variable_Cleanup(__int64);
 void BSScript_Variable_Assign(__int64, __int64);
 
-uint8_t BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(__int64 a0, __int64 a1)
+uint8_t BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(__int64 self, __int64 arArgs)
 {
     struct { __int64 q[6]; } lframe;
     __int64 v1006;
@@ -821,11 +821,11 @@ uint8_t BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(__int64 a0, __i
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
-    __int64 v1017;
+    __int64 string;
     __int64 v1026;
     __int64 v1027;
     __int64 v1028;
-    __int64 v1029;
+    __int64 object2;
     int v1032;
     __int64 v1030;
     __int64 v1031;
@@ -885,20 +885,20 @@ uint8_t BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(__int64 a0, __i
     __int64 v1276;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    v1006 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     v1007 = (unsigned char)0;
-    v1008 = (__int64)((__int64)(a1));
-    v1009 = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(arArgs));
+    v1009 = (__int64)((__int64)(self));
     if ((__int64)*(__int64*)((char*)(v1006)) == 0) {
-        v1010 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 24));
+        v1010 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 24));
         v1011 = (__int64)(*(__int64*)((char*)(v1010)));
         v1012 = (__int64)(v1011 + (__int64)16);
-        v1017 = (__int64)BSFixedString_QString((__int64)(v1012));
+        string = (__int64)BSFixedString_QString((__int64)(v1012));
         v1026 = (__int64)(*(__int64*)((char*)(v1009) + 8));
         v1027 = (__int64)(*(__int64*)((char*)(v1009) + 16));
         v1028 = (__int64)(*(__int64*)((char*)(v1026)));
-        v1029 = (__int64)((SmartPtr*)(*(void**)((char*)(v1009) + 16)))->object;
-        v1030 = (__int64)(v1017);
+        object2 = (__int64)((SmartPtr*)(*(void**)((char*)(v1009) + 16)))->object;
+        v1030 = (__int64)(string);
         v1031 = (__int64)(*(__int64*)((char*)(v1009)));
         v1032 = (int)0;
         v1037 = (unsigned char)DoPolicyCall((vc0*)(v1026), (SmartPtr*)(v1027), (void*)(v1030), (int)(v1032), (SmartPtr*)(v1009), (unsigned char)(v1007));
@@ -2160,17 +2160,17 @@ namespace ns_BSTScatterTableEntry_ctor_EventRelay {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_EventRelay(char* arg0, char* arg1, char* arg2, char* arg3)
+char* BSTScatterTableEntry_ctor_EventRelay(char* self, char* apNext, char* aKey, char* aValue)
 {
-    BSFixedString_ctor_2(arg0, arg2);
-    char* value2 = *reinterpret_cast<char**>(arg3);
-    *reinterpret_cast<char**>((arg0 + 0x8)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arg3);
+    BSFixedString_ctor_2(self, aKey);
+    char* value2 = *reinterpret_cast<char**>(aValue);
+    *reinterpret_cast<char**>((self + 0x8)) = value2;
+    char* value3 = *reinterpret_cast<char**>(aValue);
     if (value3 != 0) {
-        long value4 = _InterlockedIncrement(reinterpret_cast<long*>(value3));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value3));
     }
-    *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x10)) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_EventRelay
 

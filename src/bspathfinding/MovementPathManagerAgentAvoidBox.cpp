@@ -426,11 +426,11 @@ uint32_t MovementPathManagerAgentAvoidBox_Update(void* p, void* arg2);
 void BSPathingLocation_operator_assign(void* dst, void* src);
 }
 
-void MovementPathManagerAgentAvoidBox_PathManagerUpdate(Obj* self, void* arg2, Out* out) {
+void MovementPathManagerAgentAvoidBox_PathManagerUpdate(Obj* self, void* arUpdateData, Out* out) {
     out->status = 0;
     if (bUseActorAvoidBox_uValue_str) {
         AutoWriteLock guard(&self->lock78);
-        uint32_t st = MovementPathManagerAgentAvoidBox_Update(reinterpret_cast<uint8_t*>(self) - 0x18, arg2);
+        uint32_t st = MovementPathManagerAgentAvoidBox_Update(reinterpret_cast<uint8_t*>(self) - 0x18, arUpdateData);
         out->status = st;
         if (st == 4) {
             BSPathingLocation_operator_assign(out->data08, self->data20);

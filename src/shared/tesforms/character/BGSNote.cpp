@@ -365,17 +365,17 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void BGSNote_SetHasBeenRead(uint64_t arg1, uint64_t arg2)
+void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x101);
-    if (!(value1 == static_cast<uint8_t>(arg2))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        *reinterpret_cast<uint8_t*>(arg1 + 0x101) = static_cast<uint8_t>(arg2);
-        if (!(static_cast<uint8_t>(arg2) == 0)) {
-            reinterpret_cast<DispatchInterface_1a*>(arg1)->Invoke(0x80000000u);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x101);
+    if (!(value1 == static_cast<uint8_t>(abRead))) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+        *reinterpret_cast<uint8_t*>(self + 0x101) = static_cast<uint8_t>(abRead);
+        if (!(static_cast<uint8_t>(abRead) == 0)) {
+            reinterpret_cast<DispatchInterface_1a*>(self)->Invoke(0x80000000u);
             return;
         }
-        reinterpret_cast<DispatchInterface_1e*>(arg1)->Invoke(0x80000000u);
+        reinterpret_cast<DispatchInterface_1e*>(self)->Invoke(0x80000000u);
         return;
     }
     return;

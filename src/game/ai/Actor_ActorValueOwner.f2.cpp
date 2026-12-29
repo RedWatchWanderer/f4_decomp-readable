@@ -18,6 +18,7 @@
 #include "ActorPackage.h"
 #include "BSTEventSource.h"
 #include "ActorState.h"
+#include "fields/Actor.h"
 
 // @f4 0x140df6270
 namespace ns_Actor_RestoreHealth {
@@ -38,7 +39,7 @@ struct Sink {
 void Actor_RestoreHealth(__int64 obj, float x)
 {
     unsigned char flag = Actor_UpdateRegenDelay(obj, *(__int64*)((char*)BSTSingletonImplicit_ActorValue_QInstance(obj) + 0xd8), x);
-    __int64 ptr = *(__int64*)((char*)obj + 0x300);
+    __int64 ptr = *(__int64 *)&((fields::Actor *)obj)->pCurrentProcess;
     if (ptr != 0) {
         __int64 ptr2 = *(__int64*)((char*)ptr + 0x58);
         if (ptr2 != 0) {
@@ -54,10 +55,10 @@ void Actor_RestoreHealth(__int64 obj, float x)
         }
     }
     if (((unsigned int)*(int*)((char*)obj + 0x130) & 1966080) == 917504) {
-        if (((unsigned char)((unsigned int)*(int*)((char*)obj + 0x43c) >> 5) & 1) == 0) {
-            if (((unsigned char)((unsigned int)*(int*)((char*)obj + 0x2d0) >> 26) & 1) != 0) {
-                if (!(AIProcess_GetEssentialDownTimer(*(__int64*)((char*)obj + 0x300)) > (float)0)) {
-                    AIProcess_SetEssentialDownTimer(*(__int64*)((char*)obj + 0x300), fEssentialCompanionDeathTime_uValue_str);
+        if (((unsigned char)((unsigned int)*(int *)&((fields::Actor *)obj)->uiFlags >> 5) & 1) == 0) {
+            if (((unsigned char)((unsigned int)*(int *)&((fields::Actor *)obj)->m_uFlags_Flags >> 26) & 1) != 0) {
+                if (!(AIProcess_GetEssentialDownTimer(*(__int64 *)&((fields::Actor *)obj)->pCurrentProcess) > (float)0)) {
+                    AIProcess_SetEssentialDownTimer(*(__int64 *)&((fields::Actor *)obj)->pCurrentProcess, fEssentialCompanionDeathTime_uValue_str);
                 }
             }
         }
@@ -190,11 +191,10 @@ void Actor_RestoreActorValue(__int64 obj, __int64 obj2, float x)
     if (!(f <= (float)0)) {
         if (((VObject*)obj)->Unk_07(2, obj2) < (float)0) goto done;
     }
-    if (((unsigned char)((unsigned int)*(int*)((char*)obj2 + 0x16c) >> 26) & 1) == 0) goto done2;
+    if (((unsigned char)((unsigned int)*(int*)((char*)obj2 + 0x16c) >> 26) & 1) == 0) return;
     f = -(float)fabsf(f);
     done:
     ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x30))(obj, 2, obj2, f);
-    done2:
     return;
 }
 }   // namespace ns_Actor_RestoreActorValue

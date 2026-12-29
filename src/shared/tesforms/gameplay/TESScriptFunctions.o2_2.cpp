@@ -1619,12 +1619,12 @@ struct Functor {
     uint8_t flag;      // +0x20
 };
 
-void* SetAnimationGraphVarFunctor_ctor(Functor* self, const char* name, const char* val, const char* v1, const char* v2)
+void* SetAnimationGraphVarFunctor_ctor(Functor* self, const char* name, const char* val, const char* apVarValOpt1, const char* apVarValOpt2)
 {
     BSFixedString_ctor_char(&self->name, name);
     self->val = (void*)val;
-    self->v1 = (void*)v1;
-    self->v2 = (void*)v2;
+    self->v1 = (void*)apVarValOpt1;
+    self->v2 = (void*)apVarValOpt2;
     self->flag = 0;
     return self;
 }

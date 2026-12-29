@@ -335,7 +335,7 @@ typedef uint64_t (*StoredCallback2)(uint64_t);
 typedef void (*StoredCallback3)(uint64_t, uint64_t);
 extern uint8_t NiNode_ms_RTTI[];
 
-void ConeProjectile_Process3D(int64_t *argument1)
+void ConeProjectile_Process3D(int64_t *self)
 
 {
 
@@ -343,7 +343,7 @@ void ConeProjectile_Process3D(int64_t *argument1)
 
   int64_t value2;
 
-  value1 = (int64_t *)(*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x460)))();
+  value1 = (int64_t *)(*reinterpret_cast<const StoredCallback1*>((*self + 0x460)))();
 
   if ((value1 != (int64_t *)0x0) && (value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x10)))((uint64_t)(value1)), value2 != 0)) {
 
@@ -714,7 +714,7 @@ struct Flags16
 extern "C" unsigned char Projectile_IsValidImpact(void*, int, void*, int);
 extern "C" int Projectile_AddImpact(void*, Object*);
 
-unsigned int ConeProjectile_AddImpact(__int64 a0, __int64 a1)
+unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
 {
     unsigned int v1003;
     __int64 v1004;
@@ -726,11 +726,11 @@ unsigned int ConeProjectile_AddImpact(__int64 a0, __int64 a1)
     FlagsA* flags1;
     Flags16* flags2;
 
-    v1003 = (unsigned int)(*(int*)((char*)((__int64)(a1)) + 44));
-    v1004 = (__int64)((__int64)(a1));
-    v1005 = (unsigned int)(*(int*)((char*)((__int64)(a1)) + 40));
-    v1006 = (__int64)((__int64)(a0));
-    v1007 = (__int64)((__int64)(a0));
+    v1003 = (unsigned int)(*(int*)((char*)((__int64)(arCData)) + 44));
+    v1004 = (__int64)((__int64)(arCData));
+    v1005 = (unsigned int)(*(int*)((char*)((__int64)(arCData)) + 40));
+    v1006 = (__int64)((__int64)(self));
+    v1007 = (__int64)((__int64)(self));
     v1008 = (__int64)(*(__int64*)((char*)(v1004) + 32));
     if (Projectile_IsValidImpact((void*)v1008, (int)v1005, (void*)v1007, (int)v1003) != 0)
     {

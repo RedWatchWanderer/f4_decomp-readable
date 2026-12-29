@@ -693,8 +693,8 @@ void Scaleform_Render_Scale9GridData_MakeMeshKey(Object* apThis, Arg1* apArg1)
 	apArg1->u1c = apThis->u2c;
 	Scaleform_Render_MeshKey_CalcMatrixKey(&apThis->k70, &apArg1->k20, 0);
 	apArg1->u2c = apThis->u3c;
-	unsigned int v0 = apThis->u4c;
-	apArg1->u30 = v0;
+	unsigned int u4c2 = apThis->u4c;
+	apArg1->u30 = u4c2;
 }
 }   // namespace ns_Scaleform_Render_Scale9GridData_MakeMeshKey
 

@@ -228,7 +228,7 @@ signed char BSTBTreePolicy_GetAtImpl_BSNavmeshInfo(__int64, __int64, __int64);
 __int64 BSTObjectArena_Reserve_BSNavmeshInfo(__int64);
 void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2(__int64, __int64, __int64);
 
-int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(__int64 a0, __int64 a1, float a2, __int64 a3, __int64 a4)
+int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(__int64 self, __int64 aiKey, float afCost, __int64 arHelper, __int64 arpRetNode)
 {
     __int64 v1006;
     __int64 v1007;
@@ -237,7 +237,7 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
-    unsigned char v1017;
+    unsigned char bSNavmeshInfo;
     __int64 v1026;
     unsigned int v1027;
     __int64 v1028;
@@ -256,15 +256,15 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
     __int64 v1053;
     __int64 v1054;
     __int64 v1055;
-    v1006 = (__int64)((__int64)(a4));
-    v1007 = (__int64)((__int64)(a0) + (__int64)80);
-    v1008 = (__int64)((__int64)&a1);
-    v1009 = (float)((float)(a2));
+    v1006 = (__int64)((__int64)(arpRetNode));
+    v1007 = (__int64)((__int64)(self) + (__int64)80);
+    v1008 = (__int64)((__int64)&aiKey);
+    v1009 = (float)((float)(afCost));
     v1010 = (__int64)(v1007);
     v1011 = (__int64)(v1006);
-    v1012 = (__int64)((__int64)(a3));
-    v1017 = (unsigned char)BSTBTreePolicy_GetAtImpl_BSNavmeshInfo((__int64)(v1010), (__int64)(v1008), (__int64)(v1011));
-    if (v1017 != (unsigned char)0) {
+    v1012 = (__int64)((__int64)(arHelper));
+    bSNavmeshInfo = (unsigned char)BSTBTreePolicy_GetAtImpl_BSNavmeshInfo((__int64)(v1010), (__int64)(v1008), (__int64)(v1011));
+    if (bSNavmeshInfo != (unsigned char)0) {
         v1026 = (__int64)(*(__int64*)((char*)(v1006)));
         if (!(v1009 < (float)*(float*)((char*)(v1026)))) {
             v1027 = (unsigned int)((int)2);
@@ -304,14 +304,14 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
     } else {
         v1040 = (__int64)(v1049);
     }
-    v1051 = (__int64)((__int64)(a1));
+    v1051 = (__int64)((__int64)(aiKey));
     *(__int64*)((char*)(v1006)) = (__int64)(v1040);
     v1052 = (__int64)(v1006);
     *(__int64*)((char*)(v1040) + 24) = (__int64)(v1051);
     v1053 = (__int64)(*(__int64*)((char*)(v1006)));
     v1054 = (__int64)(v1007);
     *(float*)((char*)(v1053)) = (float)(v1009);
-    v1055 = (__int64)((__int64)&a1);
+    v1055 = (__int64)((__int64)&aiKey);
     BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2((__int64)(v1054), (__int64)(v1055), (__int64)(v1052));
     v1027 = (unsigned int)((unsigned int)(v1049));
     LocalL:;

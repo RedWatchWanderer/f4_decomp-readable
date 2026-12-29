@@ -131,7 +131,7 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
-    uint64_t uiNextRepath;
+    uint64_t unk18;
 };
 
 
@@ -249,7 +249,7 @@ public:
 
     BGSQuestObjective* pObjective;
     unsigned int uiInstanceID;
-    unsigned int eInstanceState;
+    unsigned int unk0C;
 };
 
 namespace PlayerCharacterQuestEvent {

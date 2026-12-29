@@ -240,19 +240,19 @@ uint64_t MagicUtilities_GetAssociatedResourceReason(void)
 
 {
 
-  int64_t value1;
+  int64_t associatedResource;
 
-  int64_t value2;
+  int64_t instance;
 
-  value1 = MagicUtilities_GetAssociatedResource();
+  associatedResource = MagicUtilities_GetAssociatedResource();
 
-  value2 = BSTSingletonImplicit_ActorValue_QInstance();
+  instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-  if (value1 != *(int64_t *)(value2 + 0x200)) {
+  if (associatedResource != *(int64_t *)(instance + 0x200)) {
 
-    value2 = BSTSingletonImplicit_ActorValue_QInstance();
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-    if (value1 != *(int64_t *)(value2 + 0x120)) {
+    if (associatedResource != *(int64_t *)(instance + 0x120)) {
 
       return 0;
 
@@ -824,8 +824,8 @@ float MagicUtilities_GetCooldownTimer(Object* apThis)
 	}
 	return 3.0f;
 	}
-	float r1 = Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar);
-	return (3600.0f / r1) * 24.0f;
+	float timeScale = Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar);
+	return (3600.0f / timeScale) * 24.0f;
 	}
 	return 0.0f;
 }

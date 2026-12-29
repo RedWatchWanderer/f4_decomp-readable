@@ -540,13 +540,13 @@ struct Options {
     uint32_t pConst;  // +0x38
     void* self;       // +0x40
 };
-uint32_t callLua(void* self, uint64_t* p2, uint32_t n3, void* context, uint64_t p5, uint64_t p6, float f7)
+uint32_t callLua(void* self, uint64_t* script, uint32_t n3, void* context, uint64_t output, uint64_t event, float f7)
 {
     Options opts;
     hkbLuaBase_LuaOptions_ctor(&opts, context);
-    opts.flags = *p2 & ~1ULL;
-    opts.p5 = p5;
-    opts.p6 = p6;
+    opts.flags = *script & ~1ULL;
+    opts.p5 = output;
+    opts.p6 = event;
     opts.f7 = f7;
     opts.n3 = n3;
     opts.pConst = 0x7344ee80u;

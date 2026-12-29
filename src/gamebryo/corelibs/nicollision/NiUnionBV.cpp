@@ -486,7 +486,7 @@ namespace ns_NiUnionBV_UnionOtherFindIntersect {
 class NiBoundingVolume{public:virtual void Delete();static bool FindIntersect(float,const NiBoundingVolume&,const NiPoint3&,const NiBoundingVolume&,const NiPoint3&,float&,NiPoint3&,bool,NiPoint3&,NiPoint3&);};
 class NiUnionBV:public NiBoundingVolume{public:void* arrayVT;NiBoundingVolume** children;unsigned short capacity,count,used,grow;mutable unsigned found;NiBoundingVolume* At(unsigned i)const{return children[i];}static bool UnionOtherFindIntersect(float,const NiBoundingVolume&,const NiPoint3&,const NiBoundingVolume&,const NiPoint3&,float&,NiPoint3&,bool,NiPoint3&,NiPoint3&);};
 // src: PC_PDB_2019 0x141bf2900
-bool NiUnionBV::UnionOtherFindIntersect(float time,const NiBoundingVolume& a,const NiPoint3& v0,const NiBoundingVolume& b,const NiPoint3& v1,float& intrTime,NiPoint3& point,bool normals,NiPoint3& n0,NiPoint3& n1){const NiUnionBV& object=static_cast<const NiUnionBV&>(a);for(unsigned i=0;i<object.count;++i){if(NiBoundingVolume::FindIntersect(time,*object.At(i),v0,b,v1,intrTime,point,normals,n0,n1)){object.found=i;return true;}}return false;}
+bool NiUnionBV::UnionOtherFindIntersect(float time,const NiBoundingVolume& a,const NiPoint3& kV0,const NiBoundingVolume& b,const NiPoint3& kV1,float& intrTime,NiPoint3& point,bool normals,NiPoint3& n0,NiPoint3& n1){const NiUnionBV& object=static_cast<const NiUnionBV&>(a);for(unsigned i=0;i<object.count;++i){if(NiBoundingVolume::FindIntersect(time,*object.At(i),kV0,b,kV1,intrTime,point,normals,n0,n1)){object.found=i;return true;}}return false;}
 }   // namespace ns_NiUnionBV_UnionOtherFindIntersect
 
 // @f4 0x141bf29e0
@@ -566,12 +566,12 @@ struct SearchNode
 bool NiBoundingVolume_FindTriIntersect(float value, SearchNode* node, void* arg3, void* arg4, void* arg5, void* arg6, void* arg7,
                    void* arg8, void* arg9, bool arg10, void* arg11, void* arg12);
 
-bool NiUnionBV_UnionTriFindIntersect(float value, SearchNode* node, void* arg3, void* arg4, void* arg5, void* arg6, void* arg7,
-                   void* arg8, void* arg9, bool arg10, void* arg11, void* arg12)
+bool NiUnionBV_UnionTriFindIntersect(float value, SearchNode* node, void* kV0, void* kVert0, void* kVert1, void* kVert2, void* kV1,
+                   void* fIntrTime, void* kIntrPt, bool bCalcNormals, void* kNormal0, void* kNormal1)
 {
     for (uint32_t i = 0; i < node->children.GetSize(); ++i)
     {
-        if (NiBoundingVolume_FindTriIntersect(value, node->children.GetAt(i), arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12))
+        if (NiBoundingVolume_FindTriIntersect(value, node->children.GetAt(i), kV0, kVert0, kVert1, kVert2, kV1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1))
         {
             node->foundIndex = i;
             return true;

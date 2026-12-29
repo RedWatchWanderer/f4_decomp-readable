@@ -26,12 +26,12 @@ extern uint64_t makeSnapshot(uint64_t);
 extern void hkTrackerSnapshot_ctor_hkMemoryAllocator(uint64_t, uint64_t);
 extern void hkTrackerSnapshot_dtor(uint64_t);
 
-uint64_t hkTrackerSnapshotUtil_createSnapshot_hkMemoryAllocator(uint64_t argument1)
+uint64_t hkTrackerSnapshotUtil_createSnapshot_hkMemoryAllocator(uint64_t mem)
 {
   uint64_t value1;
   uint8_t buffer98 [144];
 
-  hkTrackerSnapshot_ctor_hkMemoryAllocator((uint64_t)(buffer98), (uint64_t)(argument1));
+  hkTrackerSnapshot_ctor_hkMemoryAllocator((uint64_t)(buffer98), (uint64_t)(mem));
   value1 = makeSnapshot((uint64_t)(buffer98));
   hkTrackerSnapshot_dtor((uint64_t)(buffer98));
   return value1;

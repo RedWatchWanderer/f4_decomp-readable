@@ -881,7 +881,7 @@ __declspec(noalias) void BSSimpleList_BGSDebrisData_Remove(__int64, void* __rest
 void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 
-void BGSDebris_RemoveDebrisData(__int64 a0, __int64 a1)
+void BGSDebris_RemoveDebrisData(__int64 self, __int64 apDebrisData)
 {
     __int64 v1002;
     __int64 v1004;
@@ -893,11 +893,11 @@ void BGSDebris_RemoveDebrisData(__int64 a0, __int64 a1)
     __int64 v1049;
     unsigned int v1050;
     __int64 v1051;
-    v1002 = (__int64)((__int64)(a1));
-    v1004 = (__int64)((__int64)(a0) + (__int64)40);
+    v1002 = (__int64)((__int64)(apDebrisData));
+    v1004 = (__int64)((__int64)(self) + (__int64)40);
     v1005 = (unsigned int)((unsigned int)0);
     v1006 = (unsigned int)((unsigned int)0);
-    BSSimpleList_BGSDebrisData_Remove((__int64)(v1004), &a1, (int)((int)(v1006)), (int)((int)(v1005)));
+    BSSimpleList_BGSDebrisData_Remove((__int64)(v1004), &apDebrisData, (int)((int)(v1006)), (int)((int)(v1005)));
     if (v1002 != (__int64)0) {
         v1020 = (__int64)(v1002);
         BGSDebrisData_dtor((__int64)(v1020));
@@ -1088,12 +1088,12 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSDebris_91_vftable[];
 
-uint64_t ConcreteFormFactory_BGSDebris_91_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t ConcreteFormFactory_BGSDebris_91_ctor(uint64_t self, uint64_t apName)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSDebris_91_vftable);
-    IFormFactory_RegisterFormFactory(0x5b, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apName;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSDebris_91_vftable);
+    IFormFactory_RegisterFormFactory(0x5b, self);
+    return self;
 }
 }   // namespace ns_ConcreteFormFactory_BGSDebris_91_ctor
 

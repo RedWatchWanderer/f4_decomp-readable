@@ -17,6 +17,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/Vector4.h"
 #include "shared/hkObj.h"
+#include "fields/hkDebugDisplay.h"
 
 // @f4 0x1418e7330
 namespace ns_hkMath_quadReciprocalSquareRoot_hkDebugDisplay {
@@ -268,11 +269,11 @@ namespace ns_hkDebugDisplay_clear {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-void hkDebugDisplay_clear(int64_t argument1)
+void hkDebugDisplay_clear(int64_t self)
 {
-  EnterCriticalSection((void *)(*(uint64_t *)(argument1 + 0x20)));
-  *(uint32_t *)(argument1 + 0x18) = 0;
-                     LeaveCriticalSection((void *)(*(uint64_t *)(argument1 + 0x20)));
+  EnterCriticalSection((void *)(*(uint64_t *)&((fields::hkDebugDisplay *)self)->m_arrayLock));
+  *(uint32_t *)&((fields::hkDebugDisplay *)self)->m_debugDisplayHandlers_m_size = 0;
+                     LeaveCriticalSection((void *)(*(uint64_t *)&((fields::hkDebugDisplay *)self)->m_arrayLock));
   return;
 }
 }   // namespace ns_hkDebugDisplay_clear
@@ -456,11 +457,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::setGeometryPickable(hkBool a0, unsigned __int64 a1, int a2)
+void hkDebugDisplay::setGeometryPickable(hkBool self, unsigned __int64 isPickable, int id)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->setGeometryPickable(a0, a1, a2);
+        m_debugDisplayHandlers[i]->setGeometryPickable(self, isPickable, id);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_setGeometryPickable
@@ -554,11 +555,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::updateGeometry(hkTransformf const& a0, unsigned __int64 a1, int a2)
+void hkDebugDisplay::updateGeometry(hkTransformf const& self, unsigned __int64 transform, int id)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->updateGeometry(a0, a1, a2);
+        m_debugDisplayHandlers[i]->updateGeometry(self, transform, id);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_updateGeometry_hkTransformf
@@ -608,11 +609,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::updateGeometry(hkMatrix4f const& a0, unsigned __int64 a1, int a2)
+void hkDebugDisplay::updateGeometry(hkMatrix4f const& self, unsigned __int64 transform, int id)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->updateGeometry(a0, a1, a2);
+        m_debugDisplayHandlers[i]->updateGeometry(self, transform, id);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_updateGeometry_hkMatrix4f
@@ -945,11 +946,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::displayPoint(hkVector4f const& a0, unsigned int a1, int a2, int a3)
+void hkDebugDisplay::displayPoint(hkVector4f const& self, unsigned int position, int color, int id)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->displayPoint(a0, a1, a2, a3);
+        m_debugDisplayHandlers[i]->displayPoint(self, position, color, id);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_displayPoint
@@ -1008,11 +1009,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::displayLine(hkVector4f const& a0, hkVector4f const& a1, unsigned int a2, int a3, int a4)
+void hkDebugDisplay::displayLine(hkVector4f const& self, hkVector4f const& start, unsigned int end, int color, int id)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->displayLine(a0, a1, a2, a3, a4);
+        m_debugDisplayHandlers[i]->displayLine(self, start, end, color, id);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_displayLine
@@ -1072,11 +1073,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::displayTriangle(hkVector4f const& a0, hkVector4f const& a1, hkVector4f const& a2, unsigned int a3, int a4, int a5)
+void hkDebugDisplay::displayTriangle(hkVector4f const& self, hkVector4f const& a, hkVector4f const& b, unsigned int c, int color, int id)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->displayTriangle(a0, a1, a2, a3, a4, a5);
+        m_debugDisplayHandlers[i]->displayTriangle(self, a, b, c, color, id);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_displayTriangle
@@ -1627,11 +1628,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::displayText(char const* a0, unsigned int a1, int a2, int a3)
+void hkDebugDisplay::displayText(char const* self, unsigned int text, int color, int id)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->displayText(a0, a1, a2, a3);
+        m_debugDisplayHandlers[i]->displayText(self, text, color, id);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_displayText
@@ -1693,11 +1694,11 @@ public:
     hkCriticalSection* m_arrayLock;
 };
 
-void hkDebugDisplay::display3dText(char const* a0, hkVector4f const& a1, unsigned int a2, int a3, int a4)
+void hkDebugDisplay::display3dText(char const* self, hkVector4f const& text, unsigned int pos, int color, int id)
 {
     m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
-        m_debugDisplayHandlers[i]->display3dText(a0, a1, a2, a3, a4);
+        m_debugDisplayHandlers[i]->display3dText(self, text, pos, color, id);
     m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_display3dText

@@ -242,17 +242,17 @@ void PipboyQuestMenu_PopulateObjectivesData(void* apThis, Object2* arObjectiveAr
     if ((uint32_t)(questFlags - 8) <= 3)
     {
         uint32_t questType;
-        uint32_t value5;
-        uint32_t value6;
+        uint32_t tempData2;
+        uint32_t tempData3;
         Locals loc;
 
         loc.tempValue = 0;
         loc.tempFlags = 0;
         questType = 0;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "formID", &loc.tempValue, (unsigned char)(questFlags == 0xau));
-        value5 = (uint32_t)loc.tempData;
+        tempData2 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "instance", &loc.tempValue, (unsigned char)((arSelectedQuest->m8 & 0x8f) == 0xau));
-        value6 = (uint32_t)loc.tempData;
+        tempData3 = (uint32_t)loc.tempData;
         Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "type", &loc.tempValue, (unsigned char)((arSelectedQuest->m8 & 0x8f) == 0xau));
         questType = (uint32_t)loc.tempData;
         loc.objectiveData = arObjectiveArray->m0->m8;
@@ -264,10 +264,10 @@ void PipboyQuestMenu_PopulateObjectivesData(void* apThis, Object2* arObjectiveAr
         loc.textCount = 0;
         loc.args[6] = arObjectiveArray;
         loc.args[0] = &loc.formID;
-        loc.instance = value6;
+        loc.instance = tempData3;
         loc.args[1] = &loc.instance;
         loc.args[2] = &loc.args[3];
-        loc.formID = value5;
+        loc.formID = tempData2;
         PipboyQuestData_ForEachQuest_lambda_5156f750(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->m4f0, loc.args);
         Scaleform_GFx_Value_ObjectInterface_Invoke(arQuestMenu->m0, arQuestMenu->m10, 0, "onObjectivesReady", 0, 0, (unsigned char)((arQuestMenu->m8 & 0x8f) == 0xau));
         void* textValue = loc.oredText;

@@ -1319,10 +1319,10 @@ unsigned __int64 CombatPathUtilities_BuildStraightPath_Actor(unsigned __int64 au
 	Localm68 kLocalm68;
 	Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &kLocalm68, auiArg0);
 	BSPathingLocation_ctor_NiPoint3(&kLocalm68.k30, auiArg1, &kLocalm68);
-	unsigned __int64 r2 = CombatPathUtilities_BuildStraightPath_BSPathingLocation(&kLocalm68, &kLocalm68.k30);
+	unsigned __int64 k302 = CombatPathUtilities_BuildStraightPath_BSPathingLocation(&kLocalm68, &kLocalm68.k30);
 	BSPathingLocation_dtor(&kLocalm68.k30);
 	BSPathingLocation_dtor(&kLocalm68);
-	return r2;
+	return k302;
 }
 }   // namespace ns_CombatPathUtilities_BuildStraightPath_Actor
 
@@ -1404,22 +1404,22 @@ uint64_t BSPathingLocation_ctor_2(uint64_t, uint64_t);
 void BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation(uint64_t, uint64_t);
 void BSPathingLocation_dtor(uint64_t);
 
-bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t argument1,int64_t argument2)
+bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,int64_t arPathStartArray)
 
 {
   int value1;
   uint64_t value2;
-  char value3;
+  char calculateMantleLocation;
   uint8_t value4 [48];
   uint8_t value5 [48];
 
   BSPathingLocation_ctor((uint64_t)(value4));
-  value3 = (char)(CombatCoverActorUtilities_CalculateMantleLocation((uint64_t)(argument1),(uint64_t)(value4)));
-  if (value3 != '\0') {
+  calculateMantleLocation = (char)(CombatCoverActorUtilities_CalculateMantleLocation((uint64_t)(apActor),(uint64_t)(value4)));
+  if (calculateMantleLocation != '\0') {
     value2 = BSPathingLocation_ctor_2((uint64_t)(value5),(uint64_t)(value4));
-    BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation((uint64_t)(argument2),(uint64_t)(value2));
+    BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation((uint64_t)(arPathStartArray),(uint64_t)(value2));
   }
-  value1 = *(int *)(argument2 + 0x18);
+  value1 = *(int *)(arPathStartArray + 0x18);
   BSPathingLocation_dtor((uint64_t)(value4));
   return value1 != 0;
 }
@@ -2178,8 +2178,8 @@ unsigned char CombatPathingSolution_CalculateLocation(Object* apThis)
 	{
 	if (v0->ua0 >= 2)
 	{
-	unsigned char r0 = BSPathingSolution_ComputeLocationFromParameter(v0);
-	unsigned __int64 v1 = r0;
+	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0);
+	unsigned __int64 v1 = computeLocationFromParameter;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -2469,7 +2469,7 @@ __forceinline void accumulate(float& innerSum, float& sqB, float& sqC, float& to
     thresholdSq = (float)(thresholdBase * thresholdBase);
 }
 
-unsigned char CombatPathingGoalPolicyRetreat_IsGoal(__int64 a0, __int64 a1)
+unsigned char CombatPathingGoalPolicyRetreat_IsGoal(__int64 self, __int64 arNode)
 {
     float baseC;
     float baseA;
@@ -2485,16 +2485,16 @@ unsigned char CombatPathingGoalPolicyRetreat_IsGoal(__int64 a0, __int64 a1)
     float thresholdSq;
     unsigned char result;
 
-    baseC = (float)(*(float*)((char*)((__int64)(a0)) + 12));
-    baseA = (float)(*(float*)((char*)((__int64)(a0)) + 16));
+    baseC = (float)(*(float*)((char*)((__int64)(self)) + 12));
+    baseA = (float)(*(float*)((char*)((__int64)(self)) + 16));
     {
         float baseB;
-        baseB = (float)(*(float*)((char*)((__int64)(a0)) + 8));
-        diffB = (float)(baseB - (float)*(float*)((char*)((__int64)(a1)) + 0x10));
+        baseB = (float)(*(float*)((char*)((__int64)(self)) + 8));
+        diffB = (float)(baseB - (float)*(float*)((char*)((__int64)(arNode)) + 0x10));
     }
-    diffA = (float)(baseA - (float)*(float*)((char*)((__int64)(a1)) + 24));
+    diffA = (float)(baseA - (float)*(float*)((char*)((__int64)(arNode)) + 24));
     sqA = (float)(diffA * diffA);
-    diffC = (float)(baseC - (float)*(float*)((char*)((__int64)(a1)) + 0x14));
+    diffC = (float)(baseC - (float)*(float*)((char*)((__int64)(arNode)) + 0x14));
     sqB = (float)(diffB * diffB);
     sqC = (float)(diffC * diffC);
     {
@@ -2504,7 +2504,7 @@ unsigned char CombatPathingGoalPolicyRetreat_IsGoal(__int64 a0, __int64 a1)
         float& totalRef = total;
         float& sqARef = sqA;
         float& thresholdBaseRef = thresholdBase;
-        __int64& a0Ref = a0;
+        __int64& a0Ref = self;
         float& thresholdSqRef = thresholdSq;
         innerSumRef = (float)(sqBRef + sqCRef);
         totalRef = (float)(innerSumRef + sqARef);
@@ -11040,17 +11040,17 @@ extern char AutoRegisterCombatPath_vftable[];
 extern char AutoRegisterCombatPath_vftable_2[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* AutoRegisterCombatPath_ctor_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(char* p0)
+char* AutoRegisterCombatPath_ctor_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(char* self)
 {
-    AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(p0);
-    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathUtilities((p0 + 0x8));
-    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_10((p0 + 0x10));
-    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_11((p0 + 0x18));
-    *reinterpret_cast<char**>(p0) = AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_CombatPath;
-    *reinterpret_cast<char**>((p0 + 0x8)) = AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_CombatCoveredPath;
-    *reinterpret_cast<char**>((p0 + 0x10)) = AutoRegisterCombatPath_vftable;
-    *reinterpret_cast<char**>((p0 + 0x18)) = AutoRegisterCombatPath_vftable_2;
-    return p0;
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(self);
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatCoveredPath_CombatPathUtilities((self + 0x8));
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_10((self + 0x10));
+    AutoRegisterCombatObject_ctor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_11((self + 0x18));
+    *reinterpret_cast<char**>(self) = AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_CombatPath;
+    *reinterpret_cast<char**>((self + 0x8)) = AutoRegisterCombatPath_vftable_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations_CombatCoveredPath;
+    *reinterpret_cast<char**>((self + 0x10)) = AutoRegisterCombatPath_vftable;
+    *reinterpret_cast<char**>((self + 0x18)) = AutoRegisterCombatPath_vftable_2;
+    return self;
 }
 }   // namespace ns_AutoRegisterCombatPath_ctor_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
@@ -16986,10 +16986,10 @@ typedef AutoRegisterFactory<
         CombatObjectBase>,
     BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>> Factory;
 
-Factory* AutoRegisterFactory_ctor_CombatPathRequestFlight_CombatPathDestinationActor(Factory* self, void* a2)
+Factory* AutoRegisterFactory_ctor_CombatPathRequestFlight_CombatPathDestinationActor(Factory* self, void* aIdentifier)
 {
     __assume(self != 0);
-    return new (self) Factory(a2);
+    return new (self) Factory(aIdentifier);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPathUtilities_3
 
@@ -22055,19 +22055,19 @@ void CombatSharedPathT_CombatCoveredPath_ctor_Actor(char*, void*, void*);
 extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(char* arg0, char* arg1, char* arg2, char* arg3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_Actor(arg0, arg1, arg3);
-    char* value2 = *reinterpret_cast<char**>(arg2);
-    *reinterpret_cast<char**>((arg0 + 0xD0)) = value2;
-    char* value3 = *reinterpret_cast<char**>(arg2);
+    CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    char* value2 = *reinterpret_cast<char**>(arRequest);
+    *reinterpret_cast<char**>((self + 0xD0)) = value2;
+    char* value3 = *reinterpret_cast<char**>(arRequest);
     if (value3 != 0) {
-        long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg2 + 0x8));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xD8)) = value5;
-    *reinterpret_cast<char**>(arg0) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack;
-    return arg0;
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
+    *reinterpret_cast<uint32_t*>((self + 0xD8)) = value5;
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor
 
@@ -22430,13 +22430,13 @@ void BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatP
 extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatPathRequestMultiGoal_CombatPathDestinationLocations(char* p0, void* p1, void* p2, void* p3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatPathRequestMultiGoal_CombatPathDestinationLocations(char* self, void* apActor, void* arDestination, void* aParameters)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_Actor(p0, p1, p3);
-    *reinterpret_cast<char**>((p0 + 0xD0)) = 0;
-    BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities((p0 + 0xD8), p2);
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations;
-    return p0;
+    CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    *reinterpret_cast<char**>((self + 0xD0)) = 0;
+    BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities((self + 0xD8), arDestination);
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations_Actor
 
@@ -22507,14 +22507,14 @@ extern char CombatPathT_vftable_59[];
 extern char CombatPathT_vftable_60[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(char* p0, void* p1, void* p2, void* p3)
+char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor(char* self, void* apActor, void* arDestination, void* aParameters)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_Actor(p0, p1, p3);
-    *reinterpret_cast<char**>((p0 + 0x120)) = 0;
-    CombatPathDestinationRefs_ctor_CombatPathUtilities((p0 + 0xD0), p2);
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_59;
-    *reinterpret_cast<char**>((p0 + 0xD0)) = CombatPathT_vftable_60;
-    return p0;
+    CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
+    *reinterpret_cast<char**>((self + 0x120)) = 0;
+    CombatPathDestinationRefs_ctor_CombatPathUtilities((self + 0xD0), arDestination);
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_59;
+    *reinterpret_cast<char**>((self + 0xD0)) = CombatPathT_vftable_60;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs_Actor
 
@@ -22526,14 +22526,14 @@ extern char CombatPathT_vftable_59[];
 extern char CombatPathT_vftable_60[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathUtilities(char* p0)
+char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathUtilities(char* self)
 {
-    CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(p0);
-    *reinterpret_cast<char**>((p0 + 0x120)) = 0;
-    CombatPathDestinationRefs_ctor_CombatPathUtilities_2((p0 + 0xD0));
-    *reinterpret_cast<char**>(p0) = CombatPathT_vftable_59;
-    *reinterpret_cast<char**>((p0 + 0xD0)) = CombatPathT_vftable_60;
-    return p0;
+    CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(self);
+    *reinterpret_cast<char**>((self + 0x120)) = 0;
+    CombatPathDestinationRefs_ctor_CombatPathUtilities_2((self + 0xD0));
+    *reinterpret_cast<char**>(self) = CombatPathT_vftable_59;
+    *reinterpret_cast<char**>((self + 0xD0)) = CombatPathT_vftable_60;
+    return self;
 }
 }   // namespace ns_CombatPathT_ctor_CombatPathUtilities_8
 

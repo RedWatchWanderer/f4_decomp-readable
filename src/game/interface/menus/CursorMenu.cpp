@@ -137,20 +137,20 @@ extern char CursorMenu_vftable_BSInputEventUser[];
 extern char* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CursorMenu_dtor(char* arg0)
+void CursorMenu_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = CursorMenu_vftable_SWFToCodeFunctionHandler;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = CursorMenu_vftable_BSInputEventUser;
+    *reinterpret_cast<char**>(self) = CursorMenu_vftable_SWFToCodeFunctionHandler;
+    *reinterpret_cast<char**>((self + 0x10)) = CursorMenu_vftable_BSInputEventUser;
     char* value1 = BSTSingletonSDMBase_pinstanceS_MenuCursor;
     if (value1 != 0) {
         MenuCursor_UnregisterCursor(value1);
     }
-    char* value4 = *reinterpret_cast<char**>((arg0 + 0xE0));
+    char* value4 = *reinterpret_cast<char**>((self + 0xE0));
     if (value4 != 0) {
         char* value5 = *reinterpret_cast<char**>(value4);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[0](value4, 1);
     }
-    GameMenuBase_dtor(arg0);
+    GameMenuBase_dtor(self);
 }
 }   // namespace ns_CursorMenu_dtor
 
@@ -393,16 +393,16 @@ void CursorMenu_RefreshInputContext()
 namespace ns_CursorMenu_UpdateCustomRenderer {
 uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
-void CursorMenu_UpdateCustomRenderer(uint64_t arg1, uint64_t arg2)
+void CursorMenu_UpdateCustomRenderer(uint64_t self, uint64_t apMessageData)
 {
-    if (!(arg2 == 0)) {
-        const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
+    if (!(apMessageData == 0)) {
+        const uint32_t value151 = *reinterpret_cast<const uint32_t*>(apMessageData + 0x28);
         if (!((value151 & (1u << 16)) == 0)) {
-            BSFixedString_operator_assign((arg1 + 0x48), (arg2 + 0x20));
+            BSFixedString_operator_assign((self + 0x48), (apMessageData + 0x20));
             if (!((value151 & (1u << 15)) == 0)) {
-                *reinterpret_cast<uint32_t*>(arg1 + 0x58) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x58) | 0x8000);
+                *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) | 0x8000);
             } else {
-                *reinterpret_cast<uint32_t*>(arg1 + 0x58) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x58) & 0xffff7fffu);
+                *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) & 0xffff7fffu);
             }
         }
     }

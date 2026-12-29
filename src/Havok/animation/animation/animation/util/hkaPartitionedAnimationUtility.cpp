@@ -251,10 +251,10 @@ struct Source {
 
 void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(void* target, void* data, uint32_t count, void* arg4, uint32_t arg5, void* arg6);
 
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray(void** targetPtr, Source* source, void* arg3, uint32_t arg4, void* arg5)
+void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray(void** targetPtr, Source* source, void* transformsIn, uint32_t numTransformsIn, void* transformsOut)
 {
     void* target = *targetPtr;
-    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, source->data, source->count, arg3, arg4, arg5);
+    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, source->data, source->count, transformsIn, numTransformsIn, transformsOut);
 }
 }   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray_hkContainerHeapAllocator_short
 
@@ -622,17 +622,17 @@ bool hkaPartitionedAnimationUtility_hasValidPartitions(ShortArrayOwner* owner, L
 namespace ns_hkArrayUtil_construct_hkStringPtr {
 extern void hkStringPtr_ctor(uint64_t);
 
-void hkArrayUtil_construct_hkStringPtr(int64_t argument1,uint32_t argument2)
+void hkArrayUtil_construct_hkStringPtr(int64_t t,uint32_t n)
 {
   uint64_t value1;
 
-  if (0 < (int)argument2) {
-    value1 = (uint64_t)argument2;
+  if (0 < (int)n) {
+    value1 = (uint64_t)n;
     do {
-      if (argument1 != 0) {
-        hkStringPtr_ctor((uint64_t)(argument1));
+      if (t != 0) {
+        hkStringPtr_ctor((uint64_t)(t));
       }
-      argument1 = argument1 + 8;
+      t = t + 8;
       value1 = value1 - 1;
     } while (value1 != 0);
   }
@@ -694,31 +694,31 @@ void hkDeallocateStack_hkStringPtr(void* ptr, int n) {
 
 // @f4 0x14198a010
 namespace ns_hkAlgorithm_insertionSort_short {
-void hkAlgorithm_insertionSort_short(int64_t argument1,int argument2)
+void hkAlgorithm_insertionSort_short(int64_t pArr,int size)
 {
   short value1;
   short value2;
   int64_t value3;
-  int64_t value4;
+  int64_t index2;
   int value5;
-  int value6;
+  int index;
 
-  value6 = 0;
-  value4 = 0;
-  if (0 < argument2) {
+  index = 0;
+  index2 = 0;
+  if (0 < size) {
     do {
-      value1 = *(short *)(argument1 + value4 * 2);
-      value5 = value6;
-      for (value3 = value4;
-          (0 < value5 && (value2 = *(short *)(argument1 + -2 + value3 * 2), value1 < value2));
+      value1 = *(short *)(pArr + index2 * 2);
+      value5 = index;
+      for (value3 = index2;
+          (0 < value5 && (value2 = *(short *)(pArr + -2 + value3 * 2), value1 < value2));
           value3 = value3 + -1) {
         value5 = value5 + -1;
-        *(short *)(argument1 + value3 * 2) = value2;
+        *(short *)(pArr + value3 * 2) = value2;
       }
-      value6 = value6 + 1;
-      value4 = value4 + 1;
-      *(short *)(argument1 + value3 * 2) = value1;
-    } while (value6 < argument2);
+      index = index + 1;
+      index2 = index2 + 1;
+      *(short *)(pArr + value3 * 2) = value1;
+    } while (index < size);
   }
   return;
 }
@@ -726,31 +726,31 @@ void hkAlgorithm_insertionSort_short(int64_t argument1,int argument2)
 
 // @f4 0x14198a080
 namespace ns_hkAlgorithm_insertionSort_short_hkAlgorithm_less_short {
-void hkAlgorithm_insertionSort_short_hkAlgorithm_less_short(int64_t argument1,int argument2)
+void hkAlgorithm_insertionSort_short_hkAlgorithm_less_short(int64_t pArr,int size)
 {
   short value1;
   short value2;
   int64_t value3;
-  int64_t value4;
+  int64_t index2;
   int value5;
-  int value6;
+  int index;
 
-  value6 = 0;
-  value4 = 0;
-  if (0 < argument2) {
+  index = 0;
+  index2 = 0;
+  if (0 < size) {
     do {
-      value1 = *(short *)(argument1 + value4 * 2);
-      value5 = value6;
-      for (value3 = value4;
-          (0 < value5 && (value2 = *(short *)(argument1 + -2 + value3 * 2), value1 < value2));
+      value1 = *(short *)(pArr + index2 * 2);
+      value5 = index;
+      for (value3 = index2;
+          (0 < value5 && (value2 = *(short *)(pArr + -2 + value3 * 2), value1 < value2));
           value3 = value3 + -1) {
         value5 = value5 + -1;
-        *(short *)(argument1 + value3 * 2) = value2;
+        *(short *)(pArr + value3 * 2) = value2;
       }
-      value6 = value6 + 1;
-      value4 = value4 + 1;
-      *(short *)(argument1 + value3 * 2) = value1;
-    } while (value6 < argument2);
+      index = index + 1;
+      index2 = index2 + 1;
+      *(short *)(pArr + value3 * 2) = value1;
+    } while (index < size);
   }
   return;
 }

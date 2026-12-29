@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "shared/FixedString.h"
+#include "fields/AIProcess.h"
 
 // @f4 0x140e725c0
 namespace ns_AIProcess_GenerateStanceData {
@@ -649,7 +650,7 @@ void AIProcess_UpdateHitReactionTimer(uint8_t*, float);
 void AIProcess_EndDeferredKill(uint8_t*, bool, uint8_t*);
 void AIProcess_UpdateMountDismountTimer(uint8_t*, uint8_t*, float);
 
-void AIProcess_UpdateTimers(uint8_t* self, uint8_t* a1, float a2)
+void AIProcess_UpdateTimers(uint8_t* self, uint8_t* arActor, float afDelta)
 {
     float v0;
     uint64_t v1;
@@ -661,30 +662,30 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* a1, float a2)
     uint64_t t3;
     float t4;
     uint64_t t5;
-    if ((*(uint64_t*)(self + 0x8) != (uint64_t)0)) {
-        if ((*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x488) > 0)) {
-            if (((*(uint32_t*)(a1 + 0x130) & 0x1c000) == 0)) {
-                if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x4b5) == (uint8_t)0x0)) {
-                    *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x454) = (*(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x454) - a2);
-                    if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x454))) {
-                        *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x454) = 0;
-                        AIProcess_EndDeferredKill(self, false, a1);
+    if ((*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh != (uint64_t)0)) {
+        if ((*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x488) > 0)) {
+            if (((*(uint32_t*)(arActor + 0x130) & 0x1c000) == 0)) {
+                if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x4b5) == (uint8_t)0x0)) {
+                    *(float*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454) = (*(float*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454) - afDelta);
+                    if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454))) {
+                        *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454) = 0;
+                        AIProcess_EndDeferredKill(self, false, arActor);
                     }
                 }
             }
         }
     }
-    t0 = *(uint64_t*)(self + 0x8);
+    t0 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
     if ((t0 != (uint64_t)0)) {
         t1 = *(float*)((uint8_t*)(uint8_t*)t0 + 0x458);
         if (!(t1 <= 0.0f)) {
-            *(float*)((uint8_t*)(uint8_t*)t0 + 0x458) = (t1 - a2);
-            t2 = *(uint64_t*)(self + 0x8);
+            *(float*)((uint8_t*)(uint8_t*)t0 + 0x458) = (t1 - afDelta);
+            t2 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
             if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)t2 + 0x458))) {
                 *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x458) = 0;
-                *(uint32_t*)(a1 + 0x43c) = (*(uint32_t*)(a1 + 0x43c) & 0xffffbfffu);
+                *(uint32_t*)(arActor + 0x43c) = (*(uint32_t*)(arActor + 0x43c) & 0xffffbfffu);
             }
-            v0 = (t1 - a2);
+            v0 = (t1 - afDelta);
         } else {
             v0 = t1;
         }
@@ -692,17 +693,17 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* a1, float a2)
     } else {
         v1 = (uint64_t)0;
     }
-    t3 = *(uint64_t*)(self + 0x8);
+    t3 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
     if ((t3 != (uint64_t)0)) {
         t4 = *(float*)((uint8_t*)(uint8_t*)t3 + 0x45c);
         if (!(t4 <= 0.0f)) {
-            *(float*)((uint8_t*)(uint8_t*)t3 + 0x45c) = (t4 - a2);
-            t5 = *(uint64_t*)(self + 0x8);
+            *(float*)((uint8_t*)(uint8_t*)t3 + 0x45c) = (t4 - afDelta);
+            t5 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
             if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)t5 + 0x45c))) {
                 *(uint32_t*)((uint8_t*)(uint8_t*)t5 + 0x45c) = 0;
-                *(uint32_t*)(a1 + 0x134) = (*(uint32_t*)(a1 + 0x134) & 0xfffffdffu);
+                *(uint32_t*)(arActor + 0x134) = (*(uint32_t*)(arActor + 0x134) & 0xfffffdffu);
             }
-            v2 = (t4 - a2);
+            v2 = (t4 - afDelta);
         } else {
             v2 = t4;
         }
@@ -710,8 +711,8 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* a1, float a2)
     } else {
         v3 = (uint64_t)0;
     }
-    AIProcess_UpdateMountDismountTimer(self, a1, a2);
-    AIProcess_UpdateHitReactionTimer(self, a2);
+    AIProcess_UpdateMountDismountTimer(self, arActor, afDelta);
+    AIProcess_UpdateHitReactionTimer(self, afDelta);
 }
 }   // namespace ns_AIProcess_UpdateTimers
 

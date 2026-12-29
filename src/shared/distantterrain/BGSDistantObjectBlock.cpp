@@ -220,11 +220,11 @@ MoveTarget* BGSBtoDB_DBTraits_ArgsType_operator_assign(MoveTarget* self, MoveTar
 namespace ns_BGSBtoDB_DBTraits_ArgsType_WaitForTextures {
 uint64_t BSTextureDB_WaitFor(uint64_t, uint8_t);
 
-uint64_t BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t arg1)
+uint64_t BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
 {
-    BSTextureDB_WaitFor((arg1 + 16), 1);
-    BSTextureDB_WaitFor(arg1 + 0x18, 1);
-    return BSTextureDB_WaitFor(arg1 + 0x20, 1);
+    BSTextureDB_WaitFor((self + 16), 1);
+    BSTextureDB_WaitFor(self + 0x18, 1);
+    return BSTextureDB_WaitFor(self + 0x20, 1);
 }
 }   // namespace ns_BGSBtoDB_DBTraits_ArgsType_WaitForTextures
 
@@ -273,7 +273,7 @@ void BSResource_EntryQueue_Push_BGSDistantObjectBlock(__int64, __int64);
 void BSResource_REntryCache_ForEach_lambda_3ad60681(__int64, __int64);
 unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(__int64);
 
-void BGSBtoDB_OutputCache(__int64 a0, int a1)
+void BGSBtoDB_OutputCache(__int64 apStream, int auiMinReferences)
 {
     struct { __int64 q[52]; } lframe;
     __int64 v1004;
@@ -295,11 +295,11 @@ void BGSBtoDB_OutputCache(__int64 a0, int a1)
     __int64 v1044;
     __int64 t6;
     __int64 t7;
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)((__int64)(a0));
+    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)((__int64)(apStream));
     v1004 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
     v1005 = (__int64)((__int64)&lframe + (__int64)16);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
-    *(int*)((char*)((__int64)&lframe) + 412) = (int)((unsigned int)(a1));
+    *(int*)((char*)((__int64)&lframe) + 412) = (int)((unsigned int)(auiMinReferences));
     v1006 = (__int64)((__int64)&v_lh0);
     v1007 = (__int64)((__int64)&lframe);
     v1008 = (__int64)(v1004 + (__int64)384);
@@ -587,35 +587,35 @@ int BSResource_EntryDBBase_Demand_BGSBtoDB_ID_BGSDistantObjectBlock(void* manage
 void BGSBtoDB_DBTraits_ArgsType_dtor(WorkArea* area);
 void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(void* arg1, int mode);
 
-int BGSBtoDB_Demand(void* arg1, Source* arg2, uint32_t arg3, uint16_t arg4, uint16_t arg5)
+int BGSBtoDB_Demand(void* arResult, Source* apNode, uint32_t aiLevel, uint16_t asCellX, uint16_t asCellY)
 {
-    int result = (int)arg3;
-    if (BSResource_IEntryDB_QCanRequestWait(arg1, arg2, arg3, arg4))
+    int result = (int)aiLevel;
+    if (BSResource_IEntryDB_QCanRequestWait(arResult, apNode, aiLevel, asCellX))
     {
-        int status = BGSBtoDB_Request(arg1, arg2, arg3, arg4, arg5);
+        int status = BGSBtoDB_Request(arResult, apNode, aiLevel, asCellX, asCellY);
         if (status == 6)
-            return BSResource_EntryDB_BGSBtoDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_BGSBtoDB, arg1, 0, status + 1);
+            return BSResource_EntryDB_BGSBtoDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_BGSBtoDB, arResult, 0, status + 1);
         return status;
     }
 
-    VirtualTarget* target = arg2->unk00->unk08;
+    VirtualTarget* target = apNode->unk00->unk08;
     void* info = target->unk1d0();
 
     Local30 local;
     WorkArea area;
     Buffer buffer;
 
-    BGSTerrainUtils_BuildObjectMeshFileName(&buffer, 0x104, info, arg4, arg5, arg3);
+    BGSTerrainUtils_BuildObjectMeshFileName(&buffer, 0x104, info, asCellX, asCellY, aiLevel);
 
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
-    void* data = BGSBtoDB_DBTraits_ArgsType_ctor(&area, arg2, arg4, arg5);
+    void* data = BGSBtoDB_DBTraits_ArgsType_ctor(&area, apNode, asCellX, asCellY);
 
     void* value = BSResource_ID_ctor_char_BSResourceID(&local, &buffer.state);
-    result = BSResource_EntryDBBase_Demand_BGSBtoDB_ID_BGSDistantObjectBlock(&manager->area, &buffer.state, value, arg1, false, data);
+    result = BSResource_EntryDBBase_Demand_BGSBtoDB_ID_BGSDistantObjectBlock(&manager->area, &buffer.state, value, arResult, false, data);
     BGSBtoDB_DBTraits_ArgsType_dtor(&area);
 
     if (result != 0 && result != 6)
-        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arg1, 0);
+        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(arResult, 0);
     return result;
 }
 }   // namespace ns_BGSBtoDB_Demand
@@ -725,16 +725,16 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BGSDistantObjectBlock_GetMesh(uint64_t arg1, uint64_t arg2)
+uint64_t BGSDistantObjectBlock_GetMesh(uint64_t self, uint64_t auiMesh)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(auiMesh);
     const uint16_t value3 = *reinterpret_cast<const uint16_t*>(value1 + 0x134);
     if (!(value2 >= static_cast<uint32_t>(value3))) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(value2) * 8));
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->Invoke(arg2, value1);
+        const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value5)->Invoke(auiMesh, value1);
         const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x128);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value9);
@@ -1214,7 +1214,7 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
     __int64 v1040;
     __int64 v1041;
     __int64 v1042;
-    unsigned char v1047;
+    unsigned char releaseEntryAction;
     __int64 v1057;
     __int64 v1062;
 
@@ -1245,8 +1245,8 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
     if (v1040 != (__int64)0) {
         v1041 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
         v1042 = (__int64)(v1040);
-        v1047 = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1042));
-        if (v1047 != (unsigned char)0) {
+        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1042));
+        if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
             v1057 = (__int64)(v1040);
             v1062 = (__int64)((__int64)pDB->kRing.GetPrevQueue());
@@ -1565,9 +1565,9 @@ void BGSDistantObjectBlock_lambda_149f6884_operator_call(void** apThis, void* ap
 namespace ns_BGSDistantObjectBlock_lambda_bd2eb0f3_operator_call {
 void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(void* first, void* second);
 
-uint32_t BGSDistantObjectBlock_lambda_bd2eb0f3_operator_call(void* self, void* arg1, void* arg2)
+uint32_t BGSDistantObjectBlock_lambda_bd2eb0f3_operator_call(void* self, void* aKey, void* apEntry)
 {
-    BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(*(void**)((uint8_t*)self + 8), arg2);
+    BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(*(void**)((uint8_t*)self + 8), apEntry);
     return 1;
 }
 }   // namespace ns_BGSDistantObjectBlock_lambda_bd2eb0f3_operator_call
@@ -3879,25 +3879,25 @@ extern "C" Cls* BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_ArgsType(Cls* self,
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock(uint64_t arg1, uint64_t arg2)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock(uint64_t self, uint64_t arRhs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>((arg2 + 0x28) - 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>((arg2 + 0x28) - 0x1c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>((arg2 + 0x28) - 0x18);
-    *reinterpret_cast<uint64_t*>((arg2 + 0x28) - 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value7;
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>((arg2 + 0x28) - 0x10);
-    *reinterpret_cast<uint64_t*>((arg2 + 0x28) - 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value10;
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>((arg2 + 0x28) - 0x8);
-    *reinterpret_cast<uint64_t*>((arg2 + 0x28) - 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = value13;
-    BSFixedString_ctor_2(arg1 + 0x28, (arg2 + 0x28));
-    return arg1;
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arRhs);
+    *reinterpret_cast<uint64_t*>(self) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>((arRhs + 0x28) - 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value3;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>((arRhs + 0x28) - 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0xc) = value5;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>((arRhs + 0x28) - 0x18);
+    *reinterpret_cast<uint64_t*>((arRhs + 0x28) - 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value7;
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>((arRhs + 0x28) - 0x10);
+    *reinterpret_cast<uint64_t*>((arRhs + 0x28) - 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value10;
+    const uint64_t value13 = *reinterpret_cast<const uint64_t*>((arRhs + 0x28) - 0x8);
+    *reinterpret_cast<uint64_t*>((arRhs + 0x28) - 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = value13;
+    BSFixedString_ctor_2(self + 0x28, (arRhs + 0x28));
+    return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSBtoDB_BGSDistantObjectBlock
 
@@ -5785,10 +5785,10 @@ struct TempBuffer {
 void* BSResource_ID_ctor_char_BSResourceID(TempBuffer* buffer);
 void BSResource_EntryDBBase_Demand_BGSBtoDB_ID_BGSDistantObjectBlock(void* target, void* a, void* b, void* c, bool flag, void* extra);
 
-void BSResource_EntryDBBase_Demand_BGSBtoDB_char_BGSDistantObjectBlock(void* target, void* arg2, void* arg3, bool arg4, void* arg5)
+void BSResource_EntryDBBase_Demand_BGSBtoDB_char_BGSDistantObjectBlock(void* target, void* apNameNext, void* arResult, bool abCreateIfNotExist, void* arUserArgs)
 {
     TempBuffer buffer;
-    BSResource_EntryDBBase_Demand_BGSBtoDB_ID_BGSDistantObjectBlock(target, arg2, BSResource_ID_ctor_char_BSResourceID(&buffer), arg3, arg4, arg5);
+    BSResource_EntryDBBase_Demand_BGSBtoDB_ID_BGSDistantObjectBlock(target, apNameNext, BSResource_ID_ctor_char_BSResourceID(&buffer), arResult, abCreateIfNotExist, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BGSBtoDB_char_BGSDistantObjectBlock
 
@@ -6314,9 +6314,9 @@ namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BGSBtoDB {
 bool BSResource_EntryDBBaseUtil_WaitForEntry(void* a1, bool a2, uint32_t a3, void* a4);
 void BSResource_EntryDBBase_ForceLoadEntry_BGSBtoDB(void* a1, void* a2, void* a3);
 
-void BSResource_EntryDBBase_OnWaitForEntry_BGSBtoDB(void* a1, void* a2, bool a3, uint32_t a4, void* a5) {
-    if (!BSResource_EntryDBBaseUtil_WaitForEntry(a2, a3, a4, a5))
-        BSResource_EntryDBBase_ForceLoadEntry_BGSBtoDB(a1, a2, a5);
+void BSResource_EntryDBBase_OnWaitForEntry_BGSBtoDB(void* self, void* apEntry, bool abFlush, uint32_t auiMaxPriority, void* arEntryDB) {
+    if (!BSResource_EntryDBBaseUtil_WaitForEntry(apEntry, abFlush, auiMaxPriority, arEntryDB))
+        BSResource_EntryDBBase_ForceLoadEntry_BGSBtoDB(self, apEntry, arEntryDB);
 }
 }   // namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BGSBtoDB
 

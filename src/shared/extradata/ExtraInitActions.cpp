@@ -283,10 +283,10 @@ struct Self {
 };
 
 // Moves the pointer in and releases the replaced one.  src: reasoned name
-void ExtraInitActions_Prepend(Self* self, Obj** a2)
+void ExtraInitActions_Prepend(Self* self, Obj** aAction)
 {
-    Obj* v = *a2;
-    *a2 = 0;
+    Obj* v = *aAction;
+    *aAction = 0;
 
     {
         Obj* old = self->m_pField18;
@@ -294,9 +294,9 @@ void ExtraInitActions_Prepend(Self* self, Obj** a2)
         InitActionI_Append(&self->m_pField18, &old);
     }
 
-    if (*a2)
+    if (*aAction)
     {
-        (*a2)->m_pVTable->m_pMethod0(*a2, 1);
+        (*aAction)->m_pVTable->m_pMethod0(*aAction, 1);
     }
 }
 }   // namespace ns_ExtraInitActions_Prepend

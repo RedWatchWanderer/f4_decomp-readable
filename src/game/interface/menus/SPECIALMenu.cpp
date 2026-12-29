@@ -83,15 +83,15 @@ char* SPECIALMenuEvent_QSource();
 void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void SPECIALMenuEvent_Notify(char* arg0, uint8_t arg1)
+void SPECIALMenuEvent_Notify(char* apFullName, uint8_t abCommitted)
 {
     struct Local20 {
         char* f0;
         uint8_t f8;
     };
     Local20 out1;
-    out1.f0 = arg0;
-    out1.f8 = arg1;
+    out1.f0 = apFullName;
+    out1.f8 = abCommitted;
     char* result1 = SPECIALMenuEvent_QSource();
     BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(result1, &out1);
 }

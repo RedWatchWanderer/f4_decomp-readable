@@ -50,22 +50,22 @@ public:
     virtual uint64_t Invoke(float) = 0;
 };
 
-uint64_t VelocityObstacle_MovingSphere_Write(uint64_t arg1, uint64_t arg2)
+uint64_t VelocityObstacle_MovingSphere_Write(uint64_t self, uint64_t arStream)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg1);
-    reinterpret_cast<DispatchInterface142563220_1a*>(arg2)->Invoke(value1);
-    const float value5 = *reinterpret_cast<const float*>(arg1 + 0x4);
-    reinterpret_cast<DispatchInterface142563220_28*>(arg2)->Invoke(value5);
-    const float value8 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    reinterpret_cast<DispatchInterface142563220_36*>(arg2)->Invoke(value8);
-    const float value11 = *reinterpret_cast<const float*>(arg1 + 0xc);
-    reinterpret_cast<DispatchInterface142563220_44*>(arg2)->Invoke(value11);
-    const float value14 = *reinterpret_cast<const float*>(arg1 + 0x10);
-    reinterpret_cast<DispatchInterface142563220_52*>(arg2)->Invoke(value14);
-    const float value17 = *reinterpret_cast<const float*>(arg1 + 0x14);
-    reinterpret_cast<DispatchInterface142563220_60*>(arg2)->Invoke(value17);
-    const float value20 = *reinterpret_cast<const float*>(arg1 + 0x18);
-    return reinterpret_cast<DispatchInterface142563220_78*>(arg2)->Invoke(value20);
+    const float value1 = *reinterpret_cast<const float*>(self);
+    reinterpret_cast<DispatchInterface142563220_1a*>(arStream)->Invoke(value1);
+    const float value5 = *reinterpret_cast<const float*>(self + 0x4);
+    reinterpret_cast<DispatchInterface142563220_28*>(arStream)->Invoke(value5);
+    const float value8 = *reinterpret_cast<const float*>(self + 0x8);
+    reinterpret_cast<DispatchInterface142563220_36*>(arStream)->Invoke(value8);
+    const float value11 = *reinterpret_cast<const float*>(self + 0xc);
+    reinterpret_cast<DispatchInterface142563220_44*>(arStream)->Invoke(value11);
+    const float value14 = *reinterpret_cast<const float*>(self + 0x10);
+    reinterpret_cast<DispatchInterface142563220_52*>(arStream)->Invoke(value14);
+    const float value17 = *reinterpret_cast<const float*>(self + 0x14);
+    reinterpret_cast<DispatchInterface142563220_60*>(arStream)->Invoke(value17);
+    const float value20 = *reinterpret_cast<const float*>(self + 0x18);
+    return reinterpret_cast<DispatchInterface142563220_78*>(arStream)->Invoke(value20);
 }
 }   // namespace ns_VelocityObstacle_MovingSphere_Write
 
@@ -107,15 +107,15 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t VelocityObstacle_MovingSphere_Read(uint64_t arg1, uint64_t arg2)
+uint64_t VelocityObstacle_MovingSphere_Read(uint64_t self, uint64_t arStream)
 {
-    reinterpret_cast<DispatchInterface1425632b0_19*>(arg2)->Invoke(arg1);
-    reinterpret_cast<DispatchInterface1425632b0_26*>(arg2)->Invoke(arg1 + 0x4);
-    reinterpret_cast<DispatchInterface1425632b0_33*>(arg2)->Invoke(arg1 + 0x8);
-    reinterpret_cast<DispatchInterface1425632b0_40*>(arg2)->Invoke(arg1 + 0xc);
-    reinterpret_cast<DispatchInterface1425632b0_4d*>(arg2)->Invoke(arg1 + 0x10);
-    reinterpret_cast<DispatchInterface1425632b0_5a*>(arg2)->Invoke(arg1 + 0x14);
-    return reinterpret_cast<DispatchInterface1425632b0_71*>(arg2)->Invoke(arg1 + 0x18);
+    reinterpret_cast<DispatchInterface1425632b0_19*>(arStream)->Invoke(self);
+    reinterpret_cast<DispatchInterface1425632b0_26*>(arStream)->Invoke(self + 0x4);
+    reinterpret_cast<DispatchInterface1425632b0_33*>(arStream)->Invoke(self + 0x8);
+    reinterpret_cast<DispatchInterface1425632b0_40*>(arStream)->Invoke(self + 0xc);
+    reinterpret_cast<DispatchInterface1425632b0_4d*>(arStream)->Invoke(self + 0x10);
+    reinterpret_cast<DispatchInterface1425632b0_5a*>(arStream)->Invoke(self + 0x14);
+    return reinterpret_cast<DispatchInterface1425632b0_71*>(arStream)->Invoke(self + 0x18);
 }
 }   // namespace ns_VelocityObstacle_MovingSphere_Read
 
@@ -393,9 +393,9 @@ void VelocityObstacle_ObstacleMovingSphere_CreateDebugGeometry(Object* apThis, u
 	BSGeometryConstructor_AddCircle(auiArg1, apThis->fc, apThis, auiArg2, NiMatrix3_IDENTITY);
 	float v0 = apThis->f14 + apThis->f4;
 	kLocalm18.f0 = apThis->f10 + apThis->f0;
-	float v1 = apThis->f18;
+	float f182 = apThis->f18;
 	kLocalm18.f4 = v0;
-	float v2 = v1 + apThis->f8;
+	float v2 = f182 + apThis->f8;
 	float v3 = apThis->fc;
 	kLocalm18.f8 = v2;
 	BSGeometryConstructor_AddCircle(auiArg1, v3, &kLocalm18, auiArg2, NiMatrix3_IDENTITY);
@@ -1598,9 +1598,9 @@ struct Elem2_8
 
 unsigned int BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
@@ -2130,18 +2130,18 @@ uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_BSFastNavmeshVertHandle(char* arg0, uint32_t arg1)
+uint32_t BSTArray_InsertUninitialized_BSFastNavmeshVertHandle(char* self, uint32_t aiIndex)
 {
     struct Local30 {
         char* f0;
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x10);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshVertHandle
@@ -2152,18 +2152,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_MoveItems_BSScrapArray(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_MoveItems_BSScrapArray(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,

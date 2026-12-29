@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <new>
+#include "fields/hkaLosslessCompressedAnimation.h"
 
 // @f4 0x141fa2aa0
 namespace ns_hkaLosslessCompressedAnimation_sampleTracks {
@@ -436,7 +437,7 @@ namespace ns_hkaLosslessCompressedAnimation_getSizeInBytes {
 
 int32_t hkaLosslessCompressedAnimation_getSizeInBytes(uint8_t* self)
 {
-    return (int32_t)(((uint64_t)*(uint32_t*)(self + 0x90) + (((uint64_t)((((*(uint32_t*)(self + 0xd0) + *(uint32_t*)(self + 0xb0)) + *(uint32_t*)(self + 0xa0)) + *(uint32_t*)(self + 0x50)) + *(uint32_t*)(self + 0x40)) + (((uint64_t)(*(uint32_t*)(self + 0xc0) + *(uint32_t*)(self + 0x60)) + (((uint64_t)(*(uint32_t*)(self + 0x80) + *(uint32_t*)(self + 0x70)) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)) + ((uint64_t)*(uint32_t*)(self + 0x90) + (((uint64_t)((((*(uint32_t*)(self + 0xd0) + *(uint32_t*)(self + 0xb0)) + *(uint32_t*)(self + 0xa0)) + *(uint32_t*)(self + 0x50)) + *(uint32_t*)(self + 0x40)) + (((uint64_t)(*(uint32_t*)(self + 0xc0) + *(uint32_t*)(self + 0x60)) + (((uint64_t)(*(uint32_t*)(self + 0x80) + *(uint32_t*)(self + 0x70)) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)));
+    return (int32_t)(((uint64_t)*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_rotationTypeAndOffsets_m_size + (((uint64_t)((((*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_floats_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticTranslations_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicTranslations_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_scaleTypeAndOffsets_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_translationTypeAndOffsets_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticRotations_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicRotations_m_size) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)) + ((uint64_t)*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_rotationTypeAndOffsets_m_size + (((uint64_t)((((*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_floats_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicScales_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticTranslations_m_size) + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicTranslations_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_scaleTypeAndOffsets_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_translationTypeAndOffsets_m_size) + (((uint64_t)(*(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_staticRotations_m_size + *(uint32_t *)&((fields::hkaLosslessCompressedAnimation *)self)->m_dynamicRotations_m_size) + (uint64_t)0xe) * (uint64_t)2)) * (uint64_t)2)) * (uint64_t)2)));
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_getSizeInBytes
 

@@ -232,11 +232,11 @@ struct NiFloatsExtraDataController {
     uint8_t unk68[0x10];
 };
 
-extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor_BSFixedString(NiFloatsExtraDataController* self, uint32_t a2, uint32_t a3)
+extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor_BSFixedString(NiFloatsExtraDataController* self, uint32_t kFloatsExtraDataName, uint32_t iFloatsExtraDataIndex)
 {
     NiExtraDataController_ctor_BSFixedString(self);
     self->vtable = &NiFloatsExtraDataController_vftable;
-    self->unk60 = a3;
+    self->unk60 = iFloatsExtraDataIndex;
     BSFixedString_ctor_char(&self->unk68, 0);
     return self;
 }

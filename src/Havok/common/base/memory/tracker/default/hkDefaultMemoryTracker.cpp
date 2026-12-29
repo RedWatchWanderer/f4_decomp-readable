@@ -11,6 +11,7 @@
 #include <string.h>
 #include "shared/hkDefaultMemoryTrackerAllocator.h"
 #include "shared/hkStringMapOperations.h"
+#include "fields/hkDefaultMemoryTracker.h"
 
 // @f4 0x141ac3630
 namespace ns_hkDefaultMemoryTracker_ClassAlloc_operator_eq {
@@ -183,14 +184,14 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern uint64_t hkCachedHashMap_getWithDefault_hkDefaultMemoryTrackerAllocator(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkDefaultMemoryTracker_findTypeDefinition(int64_t argument1,uint64_t argument2)
+uint64_t hkDefaultMemoryTracker_findTypeDefinition(int64_t self,uint64_t typeName)
 {
-  uint64_t value1;
+  uint64_t hkDefaultMemoryTrackerAllocator;
 
-  EnterCriticalSection((void *)(argument1 + 0xd0));
-  value1 = hkCachedHashMap_getWithDefault_hkDefaultMemoryTrackerAllocator((uint64_t)(argument1 + 0xb0), (uint64_t)(argument2), (uint64_t)(0));
-  LeaveCriticalSection((void *)(argument1 + 0xd0));
-  return value1;
+  EnterCriticalSection((void *)(self + 0xd0));
+  hkDefaultMemoryTrackerAllocator = hkCachedHashMap_getWithDefault_hkDefaultMemoryTrackerAllocator((uint64_t)(self + 0xb0), (uint64_t)(typeName), (uint64_t)(0));
+  LeaveCriticalSection((void *)(self + 0xd0));
+  return hkDefaultMemoryTrackerAllocator;
 }
 }   // namespace ns_hkDefaultMemoryTracker_findTypeDefinition
 
@@ -288,14 +289,14 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkDefaultMemoryTracker_findClassAlloc(int64_t argument1,uint64_t argument2)
+uint64_t hkDefaultMemoryTracker_findClassAlloc(int64_t self,uint64_t ptr)
 {
-  uint64_t value1;
+  uint64_t uint;
 
-  EnterCriticalSection((void *)(argument1 + 0xd0));
-  value1 = hkMapBase_getWithDefault_uint64((uint64_t)(argument1 + 0xa0), (uint64_t)(argument2), (uint64_t)(0));
-  LeaveCriticalSection((void *)(argument1 + 0xd0));
-  return value1;
+  EnterCriticalSection((void *)(self + 0xd0));
+  uint = hkMapBase_getWithDefault_uint64((uint64_t)(self + 0xa0), (uint64_t)(ptr), (uint64_t)(0));
+  LeaveCriticalSection((void *)(self + 0xd0));
+  return uint;
 }
 }   // namespace ns_hkDefaultMemoryTracker_findClassAlloc
 
@@ -304,11 +305,11 @@ namespace ns_hkDefaultMemoryTracker_setAssertRemoveAlloc {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-void hkDefaultMemoryTracker_setAssertRemoveAlloc(int64_t argument1,uint64_t argument2)
+void hkDefaultMemoryTracker_setAssertRemoveAlloc(int64_t self,uint64_t alloc)
 {
-  EnterCriticalSection((void *)(argument1 + 0xd0));
-  *(uint64_t *)(argument1 + 200) = argument2;
-                     LeaveCriticalSection((void *)(argument1 + 0xd0));
+  EnterCriticalSection((void *)(self + 0xd0));
+  *(uint64_t *)&((fields::hkDefaultMemoryTracker *)self)->m_assertOnRemove = alloc;
+                     LeaveCriticalSection((void *)(self + 0xd0));
   return;
 }
 }   // namespace ns_hkDefaultMemoryTracker_setAssertRemoveAlloc
@@ -437,25 +438,25 @@ void hkDefaultMemoryTracker::_removeClassAlloc(void * ptr)
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)ptr;
     uint64_t *v1;
-    uint8_t *v2;
+    uint8_t *uint;
 
     if (a1 != (uint8_t *)0x0) {
         EnterCriticalSection((uint8_t *)(self + 0xd0));
-        v2 = hkMapBase_findKey_uint64((uint8_t *)(self + 0xa0),(uint64_t)a1);
-        if ((int)v2 <= *(int *)(self + 0xac)) {
-            v1 = *(uint64_t **)(*(int64_t *)(self + 0xa0) + 8 + (int64_t)(int)v2 * 0x10);
+        uint = hkMapBase_findKey_uint64((uint8_t *)(self + 0xa0),(uint64_t)a1);
+        if ((int)uint <= *(int *)(self + 0xac)) {
+            v1 = *(uint64_t **)(*(int64_t *)(self + 0xa0) + 8 + (int64_t)(int)uint * 0x10);
             *(int64_t *)(self + 0x98) = *(int64_t *)(self + 0x98) + 1;
             *v1 = *(uint64_t *)(self + 0x30);
             *(uint64_t **)(self + 0x30) = v1;
-            hkMapBase_remove_uint64_Dummy((uint8_t *)(self + 0xa0),v2);
+            hkMapBase_remove_uint64_Dummy((uint8_t *)(self + 0xa0),uint);
             if (v1 == *(uint64_t **)(self + 200)) {
                 *(uint64_t *)(self + 200) = 0;
             }
         }
         if (self[8] != (uint8_t)0x0) {
-            v2 = hkMapBase_findKey_uint64((uint8_t *)(self + 0x20),(uint64_t)a1);
-            if (!((int)v2 > *(int *)(self + 0x2c))) {
-                hkMapBase_remove_uint64_Dummy((uint8_t *)(self + 0x20),v2);
+            uint = hkMapBase_findKey_uint64((uint8_t *)(self + 0x20),(uint64_t)a1);
+            if (!((int)uint > *(int *)(self + 0x2c))) {
+                hkMapBase_remove_uint64_Dummy((uint8_t *)(self + 0x20),uint);
             }
             else {
                 hkMapBase_insert_uint64((uint8_t *)(self + 0x10),hkDefaultMemoryTrackerAllocator_s_allocator,(uint64_t)a1,1);
@@ -473,16 +474,16 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern int64_t * hkDefaultMemoryTrackerAllocator_s_allocator;
 extern void hkString_memSet(uint64_t, uint64_t, uint64_t);
 
-uint64_t * hkCachedHashMap_ctor(uint64_t *argument1)
+uint64_t * hkCachedHashMap_ctor(uint64_t *self)
 {
   uint64_t value1;
 
   value1 = ((Callback2R)(*(uint64_t *)(*hkDefaultMemoryTrackerAllocator_s_allocator + 8)))((uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator), (uint64_t)(0x180));
-  *argument1 = value1;
+  *self = value1;
   hkString_memSet((uint64_t)(value1), (uint64_t)(0xff), (uint64_t)(0x180));
-  *(uint32_t *)(argument1 + 1) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0xc) = 0xf;
-  return argument1;
+  *(uint32_t *)(self + 1) = 0;
+  *(uint32_t *)((int64_t)self + 0xc) = 0xf;
+  return self;
 }
 }   // namespace ns_hkCachedHashMap_ctor
 
@@ -601,18 +602,18 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 extern void hkFreeList_freeAllMemory(uint64_t);
 extern void hkCachedHashMap_dtor(uint64_t);
 
-void hkDefaultMemoryTracker_dtor(uint64_t *argument1)
+void hkDefaultMemoryTracker_dtor(uint64_t *self)
 {
-  DeleteCriticalSection((void *)(argument1 + 0x1a));
-  hkCachedHashMap_dtor((uint64_t)(argument1 + 0x16));
-  hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1 + 0x14), (uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator));
-  hkMapBase_dtor_uint64((uint64_t)(argument1 + 0x14));
-  hkFreeList_freeAllMemory((uint64_t)(argument1 + 6));
-  hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1 + 4), (uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator));
-  hkMapBase_dtor_uint64((uint64_t)(argument1 + 4));
-  hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1 + 2), (uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator));
-  hkMapBase_dtor_uint64((uint64_t)(argument1 + 2));
-  *argument1 = reinterpret_cast<uint64_t>(hkMemoryTracker_vftable);
+  DeleteCriticalSection((void *)(self + 0x1a));
+  hkCachedHashMap_dtor((uint64_t)(self + 0x16));
+  hkMapBase_clearAndDeallocate_uint64((uint64_t)(self + 0x14), (uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator));
+  hkMapBase_dtor_uint64((uint64_t)(self + 0x14));
+  hkFreeList_freeAllMemory((uint64_t)(self + 6));
+  hkMapBase_clearAndDeallocate_uint64((uint64_t)(self + 4), (uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator));
+  hkMapBase_dtor_uint64((uint64_t)(self + 4));
+  hkMapBase_clearAndDeallocate_uint64((uint64_t)(self + 2), (uint64_t)(hkDefaultMemoryTrackerAllocator_s_allocator));
+  hkMapBase_dtor_uint64((uint64_t)(self + 2));
+  *self = reinterpret_cast<uint64_t>(hkMemoryTracker_vftable);
   return;
 }
 }   // namespace ns_hkDefaultMemoryTracker_dtor
@@ -1120,9 +1121,9 @@ uint64_t hkCachedHashMap_getOrInsert_hkDefaultMemoryTrackerAllocator(void* apArg
 
 // @f4 0x141ac4580
 namespace ns_hkCachedHashMap_getValue {
-uint64_t hkCachedHashMap_getValue(int64_t *argument1,int argument2)
+uint64_t hkCachedHashMap_getValue(int64_t *self,int it)
 {
-  return *(uint64_t *)(*argument1 + 0x10 + (int64_t)argument2 * 0x18);
+  return *(uint64_t *)(*self + 0x10 + (int64_t)it * 0x18);
 }
 }   // namespace ns_hkCachedHashMap_getValue
 
@@ -1204,10 +1205,10 @@ extern void hkCachedHashMap_isValid(uint64_t, uint64_t, uint64_t);
 
 uint64_t hkCachedHashMap_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t value1;
+  uint64_t findKey;
 
-  value1 = hkCachedHashMap_findKey((uint64_t)(argument1), (uint64_t)(argument3));
-  hkCachedHashMap_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1));
+  findKey = hkCachedHashMap_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  hkCachedHashMap_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
 }   // namespace ns_hkCachedHashMap_hasKey

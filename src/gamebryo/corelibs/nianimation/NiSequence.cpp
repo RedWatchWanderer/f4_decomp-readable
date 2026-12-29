@@ -129,12 +129,12 @@ __int64 NiStream_GetObjectFromLinkID(__int64);
 __int64 NiTArray_SetSize_NiTransformController(__int64, int);
 void atexit_atonexit(__int64);
 
-void NiSequence_LinkObject(__int64 a0, __int64 a1)
+void NiSequence_LinkObject(__int64 self, __int64 kStream)
 {
     __int64 v1009;
     __int64 v1010;
     __int64 v1024;
-    __int64 v1029;
+    __int64 objectFromLinkID;
     __int64 v1038;
     __int64 v1039;
     unsigned int v1053;
@@ -146,7 +146,7 @@ void NiSequence_LinkObject(__int64 a0, __int64 a1)
     __int64 v1071;
     unsigned int v1072;
     __int64 v1073;
-    __int64 v1078;
+    __int64 objectFromLinkID2;
     __int64 v1087;
     unsigned int v1088;
     unsigned int v1089;
@@ -171,18 +171,18 @@ void NiSequence_LinkObject(__int64 a0, __int64 a1)
     int t37;
     __int64 t41;
     int t43;
-    v1009 = (__int64)((__int64)(a1));
-    v1010 = (__int64)((__int64)(a0));
+    v1009 = (__int64)((__int64)(kStream));
+    v1010 = (__int64)((__int64)(self));
     NiObject_LinkObject();
     v1024 = (__int64)(v1009);
-    v1029 = (__int64)NiStream_GetObjectFromLinkID((__int64)(v1024));
+    objectFromLinkID = (__int64)NiStream_GetObjectFromLinkID((__int64)(v1024));
     v1038 = (__int64)(*(__int64*)((char*)(v1010) + 72));
-    if (v1038 != v1029) {
-        if (v1029 != (__int64)0) {
-            t4 = (__int64)((__int64)&*(int*)((char*)(v1029) + 8));
+    if (v1038 != objectFromLinkID) {
+        if (objectFromLinkID != (__int64)0) {
+            t4 = (__int64)((__int64)&*(int*)((char*)(objectFromLinkID) + 8));
             t6 = (int)_InterlockedIncrement((long*)(t4));
         }
-        *(__int64*)((char*)(v1010) + 72) = (__int64)(v1029);
+        *(__int64*)((char*)(v1010) + 72) = (__int64)(objectFromLinkID);
         if (v1038 != (__int64)0) {
             t8 = (__int64)((__int64)&*(int*)((char*)(v1038) + 8));
             t10 = (int)_InterlockedDecrement((long*)(t8));
@@ -203,10 +203,10 @@ void NiSequence_LinkObject(__int64 a0, __int64 a1)
         v1072 = (unsigned int)((int)65535);
         do {
             v1073 = (__int64)(v1009);
-            v1078 = (__int64)NiStream_GetObjectFromLinkID((__int64)(v1073));
-            v1087 = (__int64)(v1078);
-            if (v1078 != (__int64)0) {
-                t18 = (__int64)((__int64)&*(int*)((char*)(v1078) + 8));
+            objectFromLinkID2 = (__int64)NiStream_GetObjectFromLinkID((__int64)(v1073));
+            v1087 = (__int64)(objectFromLinkID2);
+            if (objectFromLinkID2 != (__int64)0) {
+                t18 = (__int64)((__int64)&*(int*)((char*)(objectFromLinkID2) + 8));
                 t20 = (int)_InterlockedIncrement((long*)(t18));
             }
             v1088 = (unsigned int)((int)(*(int*)NiTArray_local_static_guard_NiTransformController));
@@ -347,23 +347,23 @@ bool NiStream_Load_char(Context* context, void* arg1);
 void NiSequence_CreateFromKFFile_NiStream(Context* context, uint32_t arg2, RefObject** arg3, void* arg4);
 void NiStream_dtor(Context* context);
 
-void NiSequence_CreateFromKFFile(void* arg1, uint32_t arg2, RefObject** arg3, void* arg4)
+void NiSequence_CreateFromKFFile(void* pcSequenceFile, uint32_t uiIndex, RefObject** aspSequence, void* pcSequenceName)
 {
     Frame frame;
     NiStream_ctor(&frame.context);
 
-    if (!NiStream_Load_char(&frame.context, arg1))
+    if (!NiStream_Load_char(&frame.context, pcSequenceFile))
     {
-        RefObject* object = *arg3;
+        RefObject* object = *aspSequence;
         if (object != 0)
         {
-            *arg3 = 0;
+            *aspSequence = 0;
             if (_InterlockedDecrement(&object->refCount) == 0)
                 object->unk08();
         }
     }
     else
-        NiSequence_CreateFromKFFile_NiStream(&frame.context, arg2, arg3, arg4);
+        NiSequence_CreateFromKFFile_NiStream(&frame.context, uiIndex, aspSequence, pcSequenceName);
 
     NiStream_dtor(&frame.context);
 }

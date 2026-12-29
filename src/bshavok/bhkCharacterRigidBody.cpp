@@ -98,24 +98,24 @@ extern unsigned char hknpCharacterRigidBody_onPostSolveSignal[];
 extern unsigned char str_hknpBSCharacterRigidBody_manifold_proces[];
 extern unsigned char hknpCharacterRigidBody_vcall_32[];
 
-void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t arg1)
+void hknpBSCharacterRigidBody_addWorldSubscriptions(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (value1 == 0) {
         return;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0xa8);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0xa8);
     if (value2 != 0) {
         return;
     }
-    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((value1 + 0x578), arg1, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>(str_hknpCharacterRigidBody));
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    hkSignal1_subscribe_hknpBSCharacterRigidBody((value4 + 0x590), arg1, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPostSolveSignal), reinterpret_cast<uintptr_t>(str_hknpCharacterRigidBody));
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    hkSignal2_subscribe_hknpStepInput_hknpBSCharacterRigidBody((value1 + 0x578), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPreCollideSignal), reinterpret_cast<uintptr_t>(str_hknpCharacterRigidBody));
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    hkSignal1_subscribe_hknpBSCharacterRigidBody((value4 + 0x590), self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_onPostSolveSignal), reinterpret_cast<uintptr_t>(str_hknpCharacterRigidBody));
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, 2, value6);
-    hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(callResult3, arg1, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_vcall_32), reinterpret_cast<uintptr_t>(str_hknpBSCharacterRigidBody_manifold_proces));
-    *reinterpret_cast<uint8_t*>(arg1 + 0xa8) = 1;
+    hkSignal2_subscribe_hknpBSCharacterRigidBody_hknpCharacterRigidBody(callResult3, self, reinterpret_cast<uintptr_t>(hknpCharacterRigidBody_vcall_32), reinterpret_cast<uintptr_t>(str_hknpBSCharacterRigidBody_manifold_proces));
+    *reinterpret_cast<uint8_t*>(self + 0xa8) = 1;
     return;
 }
 }   // namespace ns_hknpBSCharacterRigidBody_addWorldSubscriptions
@@ -125,24 +125,24 @@ namespace ns_hknpBSCharacterRigidBody_removeWorldSubscriptions {
 uint64_t hkSignal_unsubscribeAll(uint64_t, uint64_t);
 uint64_t hknpWorld_getEventSignal_hknpBodyId(uint64_t, uint32_t, uint32_t);
 
-void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t arg1)
+void hknpBSCharacterRigidBody_removeWorldSubscriptions(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (value1 == 0) {
         return;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0xa8);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0xa8);
     if (value2 == 0) {
         return;
     }
-    hkSignal_unsubscribeAll((value1 + 0x578), arg1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    hkSignal_unsubscribeAll((value4 + 0x590), arg1);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    hkSignal_unsubscribeAll((value1 + 0x578), self);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    hkSignal_unsubscribeAll((value4 + 0x590), self);
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     const uint64_t callResult3 = hknpWorld_getEventSignal_hknpBodyId(value7, 2, value6);
-    hkSignal_unsubscribeAll(callResult3, arg1);
-    *reinterpret_cast<uint8_t*>(arg1 + 0xa8) = 0;
+    hkSignal_unsubscribeAll(callResult3, self);
+    *reinterpret_cast<uint8_t*>(self + 0xa8) = 0;
     return;
 }
 }   // namespace ns_hknpBSCharacterRigidBody_removeWorldSubscriptions

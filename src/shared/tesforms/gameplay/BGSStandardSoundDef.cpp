@@ -14,6 +14,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/PolymorphicObject.h"
 #include "MemoryManager.h"
+#include "fields/BGSStandardSoundDef.h"
 
 // @f4 0x1404c19a0
 namespace ns_BGSStandardSoundDef_lambda_3917b636_operator_call {
@@ -124,23 +125,23 @@ extern void TESForm_AddCompileIndex(uint64_t, uint64_t);
 extern void BGSSoundDescriptor_InitItem(void);
 extern void TESCondition_InitItem(uint64_t, uint64_t);
 
-void BGSStandardSoundDef_InitItem(int64_t argument1,int64_t argument2)
+void BGSStandardSoundDef_InitItem(int64_t self,int64_t apOwner)
 {
   uint64_t value1;
   int buffer8 [2];
 
   BGSSoundDescriptor_InitItem();
   buffer8[0] = 0;
-  if (((*(int64_t *)(argument1 + 0x48) != 0) &&
-      (buffer8[0] = *(int *)(argument1 + 0x48), buffer8[0] != 0)) && (argument2 != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(argument2), (uint32_t)(0xffffffff));
+  if (((*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pOutputModel != 0) &&
+      (buffer8[0] = *(int *)(self + 0x48), buffer8[0] != 0)) && (apOwner != 0)) {
+    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
     TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
     value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundOutput_RTTI_Type_Descriptor), (int)(0));
-    *(uint64_t *)(argument1 + 0x48) = value1;
+    *(uint64_t *)&((fields::BGSStandardSoundDef *)self)->pOutputModel = value1;
   }
-  if (*(int64_t *)(argument1 + 0x40) != 0) {
-    TESCondition_InitItem((uint64_t)(*(int64_t *)(argument1 + 0x40)), (uint64_t)(argument2));
+  if (*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pConditions != 0) {
+    TESCondition_InitItem((uint64_t)(*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pConditions), (uint64_t)(apOwner));
   }
   return;
 }
@@ -366,12 +367,12 @@ struct SoundDef {
 };
 
 // Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* a3)
+bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* apData)
 {
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arg, 1);
 
     void* field8 = arg->m_pField8;
-    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, a3);
+    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, apData);
 }
 }   // namespace ns_BGSStandardSoundDef_DoMultiResolve
 
@@ -394,10 +395,10 @@ unsigned char TestConditions(unsigned __int64 auiArg0)
 {
 	if (auiArg0)
 	{
-	unsigned char r0 = TESCondition_IsTrue_TESObjectREFR(auiArg0, pPlayer_2, pPlayer_2);
-	if (!(unsigned char)r0)
+	unsigned char tESObjectREFR = TESCondition_IsTrue_TESObjectREFR(auiArg0, pPlayer_2, pPlayer_2);
+	if (!(unsigned char)tESObjectREFR)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)tESObjectREFR;
 	}
 	}
 	return 1;
@@ -918,10 +919,10 @@ struct vc0 {
 };
 
 
-void BSISoundOutputModel_GetAudibility(__int64 a0)
+void BSISoundOutputModel_GetAudibility(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s7();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s7();
     return;
 }
 }   // namespace ns_BSISoundOutputModel_GetAudibility

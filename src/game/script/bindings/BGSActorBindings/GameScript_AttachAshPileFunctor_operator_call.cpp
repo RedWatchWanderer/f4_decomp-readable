@@ -246,7 +246,7 @@ struct __declspec(align(16)) NEW_REFR_DATA
         __m128i vExtraZero;
         struct {
             ExtraDataList* pExtraList; // 0x50
-            uint64_t pInstanceFilter;            // 0x58
+            uint64_t unk58;            // 0x58
         };
     };
     uint64_t unk60;            // 0x60

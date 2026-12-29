@@ -199,35 +199,35 @@ void BSResource_IEntryDB_PostFlushNotify_Aborted(Notify* notify)
 namespace ns_BSResource_IEntryDB_ctor {
 extern uint8_t BSResource_IEntryDB_vftable[];
 
-uint64_t * BSResource_IEntryDB_ctor(uint64_t *argument1)
+uint64_t * BSResource_IEntryDB_ctor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(BSResource_IEntryDB_vftable);
-  *(uint32_t *)(argument1 + 1) = 0;
-  argument1[2] = 0;
-  argument1[3] = (uint64_t)(argument1 + 2);
-  *(uint32_t *)(argument1 + 4) = 0;
-  argument1[5] = 0;
-  argument1[6] = (uint64_t)(argument1 + 5);
-  *(uint32_t *)(argument1 + 7) = 0;
-  argument1[8] = 0;
-  argument1[9] = (uint64_t)(argument1 + 8);
-  *(uint32_t *)(argument1 + 10) = 0;
-  argument1[0xb] = 0;
-  argument1[0xc] = (uint64_t)(argument1 + 0xb);
-  *(uint32_t *)(argument1 + 0xd) = 0;
-  argument1[0xe] = 0;
-  argument1[0xf] = (uint64_t)(argument1 + 0xe);
-  *(uint32_t *)(argument1 + 0x10) = 0;
-  argument1[0x11] = 0;
-  argument1[0x12] = (uint64_t)(argument1 + 0x11);
-  *(uint32_t *)(argument1 + 0x13) = 0;
-  argument1[0x15] = (uint64_t)(argument1 + 0x14);
-  argument1[0x14] = 0;
-  *(uint32_t *)(argument1 + 0x16) = 0;
-  argument1[0x17] = 0;
-  argument1[0x18] = (uint64_t)(argument1 + 0x17);
-  *(uint32_t *)(argument1 + 0x19) = 0;
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(BSResource_IEntryDB_vftable);
+  *(uint32_t *)(self + 1) = 0;
+  self[2] = 0;
+  self[3] = (uint64_t)(self + 2);
+  *(uint32_t *)(self + 4) = 0;
+  self[5] = 0;
+  self[6] = (uint64_t)(self + 5);
+  *(uint32_t *)(self + 7) = 0;
+  self[8] = 0;
+  self[9] = (uint64_t)(self + 8);
+  *(uint32_t *)(self + 10) = 0;
+  self[0xb] = 0;
+  self[0xc] = (uint64_t)(self + 0xb);
+  *(uint32_t *)(self + 0xd) = 0;
+  self[0xe] = 0;
+  self[0xf] = (uint64_t)(self + 0xe);
+  *(uint32_t *)(self + 0x10) = 0;
+  self[0x11] = 0;
+  self[0x12] = (uint64_t)(self + 0x11);
+  *(uint32_t *)(self + 0x13) = 0;
+  self[0x15] = (uint64_t)(self + 0x14);
+  self[0x14] = 0;
+  *(uint32_t *)(self + 0x16) = 0;
+  self[0x17] = 0;
+  self[0x18] = (uint64_t)(self + 0x17);
+  *(uint32_t *)(self + 0x19) = 0;
+  return self;
 }
 }   // namespace ns_BSResource_IEntryDB_ctor
 

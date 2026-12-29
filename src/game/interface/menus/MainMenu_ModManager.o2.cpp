@@ -222,36 +222,36 @@ uint8_t* TESDataHandler_GetListFile(uint8_t*, uint8_t*);
 uint8_t* BSFixedString_QString(uint8_t*);
 void TESFile_SetChecked(uint8_t*, bool);
 
-uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(uint64_t a0, uint64_t a1)
+uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(uint64_t self, uint64_t arFilename)
 {
     uint64_t l18[2];
     uint64_t t0;
-    uint8_t* r1;
-    uint8_t* r2;
-    bool r3;
-    bool r4;
+    uint8_t* string;
+    uint8_t* listFile;
+    bool checkMastersPresent;
+    bool checked;
     uint64_t t5;
     uint32_t t6;
-    uint32_t r7;
+    uint32_t addUninitialized;
     t0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    r1 = BSFixedString_QString((uint8_t*)a1);
-    r2 = TESDataHandler_GetListFile((uint8_t*)t0, r1);
-    if (((uint64_t)r2 != (uint64_t)0)) {
-        r3 = TESFile_CheckMastersPresent(r2);
-        if (((uint8_t)r3 == (uint8_t)0x0)) {
-            r4 = TESFile_GetChecked(r2);
-            if (((uint8_t)r4 != (uint8_t)0x0)) {
-                TESFile_SetChecked(r2, false);
+    string = BSFixedString_QString((uint8_t*)arFilename);
+    listFile = TESDataHandler_GetListFile((uint8_t*)t0, string);
+    if (((uint64_t)listFile != (uint64_t)0)) {
+        checkMastersPresent = TESFile_CheckMastersPresent(listFile);
+        if (((uint8_t)checkMastersPresent == (uint8_t)0x0)) {
+            checked = TESFile_GetChecked(listFile);
+            if (((uint8_t)checked != (uint8_t)0x0)) {
+                TESFile_SetChecked(listFile, false);
             }
         }
-        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
+        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
         t6 = *(uint32_t*)((uint8_t*)(uint8_t*)t5 + 0x8);
         *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         *(uint64_t*)((uint8_t*)l18 + 0x8) = t5;
-        r7 = BSTArrayBase_AddUninitialized((uint8_t*)(t5 + (uint64_t)0x10), ((uint8_t*)l18), t6, 8);
-        if ((r7 != 0xffffffffu)) {
-            if (((*(uint64_t*)((uint8_t*)(uint8_t*)t5) + ((uint64_t)r7 * (uint64_t)8)) != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t5) + ((uint64_t)r7 * (uint64_t)8))) = (uint64_t)r2;
+        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t5 + (uint64_t)0x10), ((uint8_t*)l18), t6, 8);
+        if ((addUninitialized != 0xffffffffu)) {
+            if (((*(uint64_t*)((uint8_t*)(uint8_t*)t5) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+                *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t5) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)listFile;
                 return 1;
             } else {
                 return 1;
@@ -273,8 +273,8 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, unsigned
 
 void ModManager_VirtualKeyboardDone(void*, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = BSStringT_char_1_DynamicMemoryManagementPol_Set(ModManager_strEnteredText, auiArg1, 0);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(ModManager_strEnteredText, auiArg1, 0);
+	unsigned __int64 v0 = set;
 	ModManager_QueuedActions = ModManager_QueuedActions | 8;
 }
 }   // namespace ns_ModManager_VirtualKeyboardDone

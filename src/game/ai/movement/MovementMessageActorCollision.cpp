@@ -789,10 +789,10 @@ struct vc0 {
 };
 
 
-void MovementMessage_GetMessageType(__int64 a0)
+void MovementMessage_GetMessageType(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s2();
     return;
 }
 }   // namespace ns_MovementMessage_GetMessageType

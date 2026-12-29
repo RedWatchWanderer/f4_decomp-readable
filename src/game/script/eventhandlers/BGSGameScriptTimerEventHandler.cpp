@@ -162,15 +162,15 @@ public:
 extern unsigned char GameScript_TimerEventHandler_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 
-uint64_t GameScript_TimerEventHandler_dtor(uint64_t arg1)
+uint64_t GameScript_TimerEventHandler_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x90) - 0x90) = reinterpret_cast<uintptr_t>(GameScript_TimerEventHandler_vftable);
-    BSTArray_dtor_ScriptTimer((arg1 + 0x90));
-    BSTArray_dtor_ScriptTimer(arg1 + 0x78);
-    BSTArray_dtor_TimerEventHandler(arg1 + 0x58);
-    BSTArray_dtor_TimerEventHandler(arg1 + 0x40);
-    const uint64_t callResult5 = BSTArray_dtor_TimerEventHandler(arg1 + 0x28);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    *reinterpret_cast<uint64_t*>((self + 0x90) - 0x90) = reinterpret_cast<uintptr_t>(GameScript_TimerEventHandler_vftable);
+    BSTArray_dtor_ScriptTimer((self + 0x90));
+    BSTArray_dtor_ScriptTimer(self + 0x78);
+    BSTArray_dtor_TimerEventHandler(self + 0x58);
+    BSTArray_dtor_TimerEventHandler(self + 0x40);
+    const uint64_t callResult5 = BSTArray_dtor_TimerEventHandler(self + 0x28);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value7 == 0) {
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
         return callResult5;
@@ -2228,8 +2228,8 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
     __int64 value7;
     __int64 value8;
     __int64 value9;
-    __int64 value10;
-    __int64 value11;
+    __int64 fourth2;
+    __int64 third2;
     unsigned int result;
     __int64 ptr = *(__int64*)obj2;
     if (ptr != 0) {
@@ -2257,10 +2257,10 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
                 locals.seventh = (__int64)&value3;
                 BSScript_ICachedErrorMessage_ctor(value9);
                 locals.first = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_a066242f_vftable;
-                value10 = (__int64)&locals.fourth;
-                value11 = (__int64)&locals.third;
-                locals.second = value10;
-                BSFixedString_ctor(value11);
+                fourth2 = (__int64)&locals.fourth;
+                third2 = (__int64)&locals.third;
+                locals.second = fourth2;
+                BSFixedString_ctor(third2);
                 BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value6, (__int64)&locals, 0);
                 BSFixedString_dtor((__int64)&locals.third);
                 BSScript_ICachedErrorMessage_dtor((__int64)&locals);
@@ -2309,8 +2309,8 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
     __int64 value7;
     __int64 value8;
     __int64 value9;
-    __int64 value10;
-    __int64 value11;
+    __int64 fourth2;
+    __int64 third2;
     unsigned int result;
     __int64 ptr = *(__int64*)obj2;
     if (ptr != 0) {
@@ -2338,10 +2338,10 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
                 locals.seventh = (__int64)&value3;
                 BSScript_ICachedErrorMessage_ctor(value9);
                 locals.first = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_5ae28fa0_vftable;
-                value10 = (__int64)&locals.fourth;
-                value11 = (__int64)&locals.third;
-                locals.second = value10;
-                BSFixedString_ctor(value11);
+                fourth2 = (__int64)&locals.fourth;
+                third2 = (__int64)&locals.third;
+                locals.second = fourth2;
+                BSFixedString_ctor(third2);
                 BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value6, (__int64)&locals, 0);
                 BSFixedString_dtor((__int64)&locals.third);
                 BSScript_ICachedErrorMessage_dtor((__int64)&locals);
@@ -2893,26 +2893,26 @@ struct Locals
     Capture capture;
 };
 
-extern "C" void GameScript_Internal_ScriptTimer_DumpToLogIfMatches_lambda_5d47a03d(Object* arg1, void* arg2, void* arg3, void* arg4, uint64_t arg5, void* arg6, void* arg7, void* arg8)
+extern "C" void GameScript_Internal_ScriptTimer_DumpToLogIfMatches_lambda_5d47a03d(Object* self, void* apLinePrefix, void* apType, void* apUnits, uint64_t aObject, void* aScriptName, void* arLogger, void* aTimeConversion)
 {
-    if (arg1->owner != 0 && BSScript_Object_GetHandle(arg1->owner) == arg5)
+    if (self->owner != 0 && BSScript_Object_GetHandle(self->owner) == aObject)
     {
-        if (BSFixedString_QLength(arg6) == 0 || BSScript_IsTypeOrParentType(arg6, arg1->owner) != 0)
+        if (BSFixedString_QLength(aScriptName) == 0 || BSScript_IsTypeOrParentType(aScriptName, self->owner) != 0)
         {
             Locals locals;
-            void* arg8Value = arg8;
+            void* arg8Value = aTimeConversion;
 
-            locals.capture.arg2 = arg2;
-            locals.capture.arg3 = arg3;
-            locals.capture.arg4 = arg4;
-            locals.capture.arg1 = arg1;
+            locals.capture.arg2 = apLinePrefix;
+            locals.capture.arg3 = apType;
+            locals.capture.arg4 = apUnits;
+            locals.capture.arg1 = self;
             locals.capture.arg8 = arg8Value;
 
             BSScript_ICachedErrorMessage_ctor(locals.message);
             *(const void**)(locals.message) = BSScript_Internal_CachedErrorMessageImpl_lambda_5ae28fa0_vftable;
             *(void**)(locals.message + 8) = &locals.capture;
             BSFixedString_ctor(locals.name);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arg7, locals.message, 0);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, locals.message, 0);
             BSFixedString_dtor(locals.name);
             BSScript_ICachedErrorMessage_dtor(locals.message);
         }
@@ -2957,26 +2957,26 @@ struct Locals
     Capture capture;
 };
 
-extern "C" void GameScript_Internal_ScriptTimer_DumpToLogIfMatches_lambda_db3fb666(Object* arg1, void* arg2, void* arg3, void* arg4, uint64_t arg5, void* arg6, void* arg7, void* arg8)
+extern "C" void GameScript_Internal_ScriptTimer_DumpToLogIfMatches_lambda_db3fb666(Object* self, void* apLinePrefix, void* apType, void* apUnits, uint64_t aObject, void* aScriptName, void* arLogger, void* aTimeConversion)
 {
-    if (arg1->owner != 0 && BSScript_Object_GetHandle(arg1->owner) == arg5)
+    if (self->owner != 0 && BSScript_Object_GetHandle(self->owner) == aObject)
     {
-        if (BSFixedString_QLength(arg6) == 0 || BSScript_IsTypeOrParentType(arg6, arg1->owner) != 0)
+        if (BSFixedString_QLength(aScriptName) == 0 || BSScript_IsTypeOrParentType(aScriptName, self->owner) != 0)
         {
             Locals locals;
-            void* arg8Value = arg8;
+            void* arg8Value = aTimeConversion;
 
-            locals.capture.arg2 = arg2;
-            locals.capture.arg3 = arg3;
-            locals.capture.arg4 = arg4;
-            locals.capture.arg1 = arg1;
+            locals.capture.arg2 = apLinePrefix;
+            locals.capture.arg3 = apType;
+            locals.capture.arg4 = apUnits;
+            locals.capture.arg1 = self;
             locals.capture.arg8 = arg8Value;
 
             BSScript_ICachedErrorMessage_ctor(locals.message);
             *(const void**)(locals.message) = BSScript_Internal_CachedErrorMessageImpl_lambda_a066242f_vftable;
             *(void**)(locals.message + 8) = &locals.capture;
             BSFixedString_ctor(locals.name);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arg7, locals.message, 0);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, locals.message, 0);
             BSFixedString_dtor(locals.name);
             BSScript_ICachedErrorMessage_dtor(locals.message);
         }
@@ -3211,12 +3211,12 @@ struct CachedErrorMessage {
     const char* str;
 };
 
-int BSTArray_ForEach_lambda_0319b62d(PtrArray* arr, Param2* p2)
+int BSTArray_ForEach_lambda_0319b62d(PtrArray* arr, Param2* functor)
 {
     for (void*& item : *arr) {
         if (item) {
             void* lam = &item;
-            ErrorLogger* logger = p2->holder->logger;
+            ErrorLogger* logger = functor->holder->logger;
             CachedErrorMessage msg;
             BSScript_ICachedErrorMessage_ctor(&msg);
             msg.vtbl = &BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_vftable;
@@ -6425,9 +6425,9 @@ struct Type3_8
 
 unsigned int BSTArray_Add_TimerEventHandler(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -7675,24 +7675,24 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t arg1, uint64_t arg2)
+uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
 {
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (!(value41 != 0)) {
         return 0;
     } else {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(self);
         const uint32_t value201 = *reinterpret_cast<const uint32_t*>(value171);
-        *reinterpret_cast<uint32_t*>(arg2) = value201;
+        *reinterpret_cast<uint32_t*>(arElement) = value201;
         const uint32_t value241 = *reinterpret_cast<const uint32_t*>(value171 + 0x4);
-        *reinterpret_cast<uint32_t*>(arg2 + 0x4) = value241;
+        *reinterpret_cast<uint32_t*>(arElement + 0x4) = value241;
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value171 + 0x8);
-        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arElement + 0x8);
         if (!(value301 == value341)) {
             if (!(value301 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value301)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg2 + 0x8) = value301;
+            *reinterpret_cast<uint64_t*>(arElement + 0x8) = value301;
             if (!(value341 == 0)) {
                 const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedExchangeAdd(&reinterpret_cast<InterlockedWord4At8*>(value341)->value, static_cast<long>((static_cast<uint32_t>(value301) | 0xffffffffu))));
                 if (!((atomicValue641 - 1) != 0)) {

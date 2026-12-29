@@ -106,10 +106,10 @@ struct vc0 {
 };
 
 
-void BGSZoomData_InitializeData(__int64 a0)
+void BGSZoomData_InitializeData(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s8();
     return;
 }
 }   // namespace ns_BGSZoomData_InitializeData
@@ -124,24 +124,24 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char TESImageSpaceModifier_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void BGSZoomData_InitItemImpl(uint64_t arg1, uint64_t arg2)
+void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     outputValue1 = value2;
     if (value2 == 0) {
         return;
     }
-    const uint64_t callResult1 = TESForm_GetFile(arg1, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+    const uint64_t callResult1 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
     const uint32_t value6 = outputValue1;
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value6);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESImageSpaceModifier_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x38) = callResult4;
+    *reinterpret_cast<uint64_t*>(self + 0x38) = callResult4;
     return;
 }
 }   // namespace ns_BGSZoomData_InitItemImpl

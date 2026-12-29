@@ -86,11 +86,11 @@ int TESTrackedEvents_lambda_2fa34147_operator_call(void* self, Owner6* obj)
 // @f4 0x140d65bc0
 namespace ns_TESTrackedEvents_lambda_2fa34147_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t TESTrackedEvents_lambda_2fa34147_helper_func_cdecl(char* arg0)
+uint32_t TESTrackedEvents_lambda_2fa34147_helper_func_cdecl(char* apAlias)
 {
-    if (arg0 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[6](arg0);
+    if (apAlias != 0) {
+        char* value1 = *reinterpret_cast<char**>(apAlias);
+        (*reinterpret_cast<void (***)(char*)>(apAlias))[6](apAlias);
     }
     return 1;
 }
@@ -3800,7 +3800,7 @@ bool ActorUtils_IsLegendaryNPC(uint8_t*);
 int32_t MiscStatManager_Increment(uint8_t*, bool);
 void BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler(uint64_t, uint64_t);
 
-uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t a0, uint8_t* a1)
+uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
 {
     uint64_t v0;
     uint32_t v1;
@@ -3822,42 +3822,42 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t a0, uint8_t* a1)
     uint64_t t5;
     uint64_t t6;
     uint64_t r7;
-    int32_t r8;
+    int32_t increment;
     uint64_t t9;
     uint64_t t10;
     uint64_t r11;
     uint8_t* t12;
     uint64_t t13;
     uint64_t t14;
-    bool r15;
-    int32_t r16;
+    bool spellTarget;
+    int32_t increment2;
     uint64_t t17;
-    bool r18;
-    int32_t r19;
-    t0 = *(uint64_t*)(a1 + 0x8);
+    bool legendaryNPC;
+    int32_t increment3;
+    t0 = *(uint64_t*)(arEvt + 0x8);
     if ((t0 != (uint64_t)0)) {
-        t1 = *(uint64_t*)(a1);
+        t1 = *(uint64_t*)(arEvt);
         if ((t1 != (uint64_t)0)) {
             if ((t1 == TESObjectREFR_pPlayerRefr)) {
                 t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x418);
                 if ((t2 != (uint64_t)0)) {
-                    *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x8) = (uint8_t)0x0;
-                    BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler((t2 + (uint64_t)0x78), a0);
-                    if ((*(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x8) == (uint8_t)0x0)) {
+                    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x8) = (uint8_t)0x0;
+                    BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler((t2 + (uint64_t)0x78), self);
+                    if ((*(uint8_t*)((uint8_t*)(uint8_t*)self + 0x8) == (uint8_t)0x0)) {
                         MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilled, true);
                     }
-                    t3 = *(uint64_t*)(a1 + 0x8);
+                    t3 = *(uint64_t*)(arEvt + 0x8);
                     t4 = ActorTypeCreatureDLC03_DO_pForm;
                     t5 = ActorTypeCreatureNukaWorld_DO_pForm;
                     t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x50);
                     r7 = ((uint64_t (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t6 + 0x8))((t3 + (uint64_t)0x50), t4, 0);
                     if (((uint8_t)r7 != (uint8_t)0x0)) {
-                        r8 = MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilledDLC03, true);
-                        v0 = (uint64_t)r8;
+                        increment = MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilledDLC03, true);
+                        v0 = (uint64_t)increment;
                     } else {
                         v0 = (uint64_t)0;
                     }
-                    t9 = *(uint64_t*)(a1 + 0x8);
+                    t9 = *(uint64_t*)(arEvt + 0x8);
                     t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x50);
                     r11 = ((uint64_t (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0x8))((t9 + (uint64_t)0x50), t5, 0);
                     t12 = *(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0x8);
@@ -3865,10 +3865,10 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t a0, uint8_t* a1)
                         t13 = NukaColaSpell_DO_pForm;
                         if ((t13 != (uint64_t)0)) {
                             t14 = pPlayer_2;
-                            r15 = MagicTarget_IsSpellTarget((uint8_t*)(t14 + (uint64_t)0x110), (uint8_t*)t13);
-                            if (((uint8_t)r15 != (uint8_t)0x0)) {
-                                r16 = MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilledNukaWorld, true);
-                                v1 = (uint32_t)r16;
+                            spellTarget = MagicTarget_IsSpellTarget((uint8_t*)(t14 + (uint64_t)0x110), (uint8_t*)t13);
+                            if (((uint8_t)spellTarget != (uint8_t)0x0)) {
+                                increment2 = MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilledNukaWorld, true);
+                                v1 = (uint32_t)increment2;
                             } else {
                                 v1 = 0;
                             }
@@ -3884,13 +3884,13 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t a0, uint8_t* a1)
                     v5 = t5;
                 } else {
                     v4 = t1;
-                    v5 = a0;
+                    v5 = self;
                 }
-                t17 = *(uint64_t*)(a1 + 0x8);
-                r18 = ActorUtils_IsLegendaryNPC((uint8_t*)t17);
-                if (((uint8_t)r18 != (uint8_t)0x0)) {
-                    r19 = MiscStatManager_Increment(TESTrackedEvents_strLegendaryEnemiesKilled, true);
-                    v6 = (uint32_t)r19;
+                t17 = *(uint64_t*)(arEvt + 0x8);
+                legendaryNPC = ActorUtils_IsLegendaryNPC((uint8_t*)t17);
+                if (((uint8_t)legendaryNPC != (uint8_t)0x0)) {
+                    increment3 = MiscStatManager_Increment(TESTrackedEvents_strLegendaryEnemiesKilled, true);
+                    v6 = (uint32_t)increment3;
                 } else {
                     v6 = 0;
                 }
@@ -3898,17 +3898,17 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t a0, uint8_t* a1)
                 v8 = v5;
             } else {
                 v7 = t1;
-                v8 = a0;
+                v8 = self;
             }
             v9 = v7;
             v10 = v8;
         } else {
             v9 = (uint64_t)0;
-            v10 = a0;
+            v10 = self;
         }
         v11 = v10;
     } else {
-        v11 = a0;
+        v11 = self;
     }
     return 0;
 }
@@ -3997,16 +3997,16 @@ extern unsigned char TESTrackedEvents_strDaysPassed[];
 extern uint64_t pPlayer_2;
 extern unsigned char TESTrackedEvents_strDaysSurvived[];
 
-uint32_t DaysPassedToMiscStatHandler_ProcessEvent(uint64_t arg1, uint64_t arg2)
+uint32_t DaysPassedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t arEvt)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvt);
     MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strDaysPassed), value1, 1);
     const uint64_t value3 = pPlayer_2;
     const uint64_t callResult2 = PlayerCharacter_GetDifficultyLevel(value3);
     if (static_cast<uint32_t>(callResult2) != 6) {
         return 0;
     }
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arEvt);
     MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strDaysSurvived), value5, 1);
     return 0;
 }
@@ -4362,15 +4362,15 @@ extern uint64_t TESObjectREFR_pPlayerRefr;
 extern unsigned char TESTrackedEvents_strItemsStolen[];
 extern unsigned char TESTrackedEvents_strPocketsPicked[];
 
-uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t arg1, uint64_t arg2)
+uint32_t ItemsPickpocketedToMiscStatHandler_ProcessEvent(uint64_t self, uint64_t arEvt)
 {
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arEvt + 0x8);
     if (!(value41 == 0)) {
-        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(arEvt);
         if (!(value111 == 0)) {
             const uint64_t value191 = TESObjectREFR_pPlayerRefr;
             if (!(value111 != value191)) {
-                const uint8_t value281 = *reinterpret_cast<const uint8_t*>(arg2 + 0x10);
+                const uint8_t value281 = *reinterpret_cast<const uint8_t*>(arEvt + 0x10);
                 if (!(value281 == 0)) {
                     MiscStatManager_Increment(reinterpret_cast<uintptr_t>(TESTrackedEvents_strPocketsPicked), 1);
                 }
@@ -4417,9 +4417,9 @@ uint64_t MiscStatManager_ModVal(uint64_t, uint32_t, uint8_t);
 
 extern unsigned char TESTrackedEvents_strJunkCollected[];
 
-uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t arg1, uint64_t arg2)
+uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
     MiscStatManager_ModVal(reinterpret_cast<uintptr_t>(TESTrackedEvents_strJunkCollected), value1, 1);
     return 0;
 }

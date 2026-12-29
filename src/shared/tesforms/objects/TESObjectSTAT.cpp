@@ -619,10 +619,10 @@ struct Cls {
     uint32_t f0e0;
 };
 
-extern "C" void TESObjectSTAT_Clone3D(Cls* self, void* a2, void** a3)
+extern "C" void TESObjectSTAT_Clone3D(Cls* self, void* apRequester, void** arsp3d)
 {
     TESBoundObject_Clone3D_TESObject(self);
-    void* p = *a3;
+    void* p = *arsp3d;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         typedef void* (__fastcall *Fn30)(void*);

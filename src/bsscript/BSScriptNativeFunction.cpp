@@ -438,7 +438,7 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
     const char* name,
     const char* typeName,
     uint8_t flag,
-    uint32_t arg9)
+    uint32_t auiParamCount)
 {
     state->index = 0;
     (&state->vtable)[0] = BSScript_NF_util_NativeFunctionBase_vftable;
@@ -447,7 +447,7 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
     BSFixedString_ctor_2(&state->defaultName, sEmptyStateNameC_BSScriptNativeFunction);
     state->unk28 = 0;
     state->unk28Low = 0;
-    BSScript_Internal_VDescTable_ctor_uint(&state->aux, arg9, 0);
+    BSScript_Internal_VDescTable_ctor_uint(&state->aux, auiParamCount, 0);
     state->flag = flag;
     state->unk41[0] = 0;
     state->unk41[1] = 0;
@@ -459,7 +459,7 @@ NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_
         void (*cleanup)() = (void (*)())&atexit_BSFixedString_QEmptyString_empty_address; atexit(cleanup);
     }
     BSFixedString_ctor_2(&state->displayName, BSFixedString_QEmptyString_empty);
-    BSScript_NF_util_NativeFunctionBase_InitParamNames(state, arg9);
+    BSScript_NF_util_NativeFunctionBase_InitParamNames(state, auiParamCount);
     return state;
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2
@@ -481,39 +481,39 @@ extern uint8_t sNativeParam10NameC[];
 extern uint8_t sNativeParam11NameC[];
 uint8_t* BSFixedString_operator_assign(uint8_t*, uint8_t*);
 
-void BSScript_NF_util_NativeFunctionBase_InitParamNames(uint8_t* self, uint32_t a1)
+void BSScript_NF_util_NativeFunctionBase_InitParamNames(uint8_t* self, uint32_t auiParamCount)
 {
-    if ((a1 >= 1)) {
+    if ((auiParamCount >= 1)) {
         BSFixedString_operator_assign((uint8_t*)*(uint64_t*)(self + 0x30), sNativeParam1NameC);
     }
-    if ((a1 >= 2)) {
+    if ((auiParamCount >= 2)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x10), sNativeParam2NameC);
     }
-    if ((a1 >= 3)) {
+    if ((auiParamCount >= 3)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x20), sNativeParam3NameC);
     }
-    if ((a1 >= 4)) {
+    if ((auiParamCount >= 4)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x30), sNativeParam4NameC);
     }
-    if ((a1 >= 5)) {
+    if ((auiParamCount >= 5)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x40), sNativeParam5NameC);
     }
-    if ((a1 >= 6)) {
+    if ((auiParamCount >= 6)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x50), sNativeParam6NameC);
     }
-    if ((a1 >= 7)) {
+    if ((auiParamCount >= 7)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x60), sNativeParam7NameC);
     }
-    if ((a1 >= 8)) {
+    if ((auiParamCount >= 8)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x70), sNativeParam8NameC);
     }
-    if ((a1 >= 9)) {
+    if ((auiParamCount >= 9)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) - 0xffffffffffffff80ull), sNativeParam9NameC);
     }
-    if ((a1 >= 0xa)) {
+    if ((auiParamCount >= 0xa)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0x90), sNativeParam10NameC);
     }
-    if ((a1 >= 0xb)) {
+    if ((auiParamCount >= 0xb)) {
         BSFixedString_operator_assign((uint8_t*)(*(uint64_t*)(self + 0x30) + (uint64_t)0xa0), sNativeParam11NameC);
         return;
     } else {

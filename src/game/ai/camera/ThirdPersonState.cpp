@@ -27,6 +27,7 @@
 #include "TESForm.h"
 #include "NiAVObject.h"
 #include "shared/Form.h"
+#include "fields/ThirdPersonState.h"
 
 // @f4 0x1412509a0
 namespace ns_ThirdPersonState_lambda_3763db3e_ctor {
@@ -50,18 +51,18 @@ namespace ns_ThirdPersonState_lambda_3763db3e_operator_call {
 extern char BSTSmartPointerPrivate_IfHelperDummy[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ThirdPersonState_lambda_3763db3e_operator_call(char* arg0, char* arg1)
+bool ThirdPersonState_lambda_3763db3e_operator_call(char* self, char* arEntry)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
     char* value3 = value2 == 0 ? 0 : BSTSmartPointerPrivate_IfHelperDummy;
-    char* value4 = *reinterpret_cast<char**>(arg1);
+    char* value4 = *reinterpret_cast<char**>(arEntry);
     char* value5 = value4 == 0 ? 0 : BSTSmartPointerPrivate_IfHelperDummy;
     if (value5 == value3) {
-        char* value6 = *reinterpret_cast<char**>((arg0 + 0x8));
-        *reinterpret_cast<char**>(value6) = arg1;
+        char* value6 = *reinterpret_cast<char**>((self + 0x8));
+        *reinterpret_cast<char**>(value6) = arEntry;
     }
-    char* value8 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value8 = *reinterpret_cast<char**>((self + 0x8));
     char* value9 = *reinterpret_cast<char**>(value8);
     bool value10 = value9 == 0;
     return value10;
@@ -335,21 +336,21 @@ namespace ns_ThirdPersonState_InitTransition {
 extern float fMinCurrentZoom_G_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ThirdPersonState_InitTransition(char* arg0, uint8_t arg1)
+void ThirdPersonState_InitTransition(char* self, uint8_t abDolly)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x60));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x6C)) = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x64));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x70)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x68));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x74)) = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((arg0 + 0xFC));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xE8)) = value4;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x60));
+    *reinterpret_cast<uint32_t*>((self + 0x6C)) = value1;
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x64));
+    *reinterpret_cast<uint32_t*>((self + 0x70)) = value2;
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x68));
+    *reinterpret_cast<uint32_t*>((self + 0x74)) = value3;
+    uint32_t value4 = *reinterpret_cast<uint32_t*>((self + 0xFC));
+    *reinterpret_cast<uint32_t*>((self + 0xE8)) = value4;
     float value5 = fMinCurrentZoom_G_uValue_str;
-    *reinterpret_cast<float*>((arg0 + 0xEC)) = value5;
-    if (arg1 == 0) {
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arg0 + 0xEC));
-        *reinterpret_cast<uint32_t*>((arg0 + 0xE8)) = value6;
+    *reinterpret_cast<float*>((self + 0xEC)) = value5;
+    if (abDolly == 0) {
+        uint32_t value6 = *reinterpret_cast<uint32_t*>((self + 0xEC));
+        *reinterpret_cast<uint32_t*>((self + 0xE8)) = value6;
     }
 }
 }   // namespace ns_ThirdPersonState_InitTransition
@@ -1279,23 +1280,23 @@ namespace ns_ThirdPersonState_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 
-uint64_t ThirdPersonState_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t ThirdPersonState_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x60, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x60);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x6c) = value2;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x64);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x70) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x68);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x74) = value6;
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0xe8, 4, 4);
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg1 + 0xe8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xec) = value9;
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0xc0, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x4), 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x128, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0xfc, 4, 4);
-    BGSLoadGameBuffer_LoadStringA_BSFixedString(arg2, arg1 + 0xc8);
-    return BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x12f, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x60, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x60);
+    *reinterpret_cast<uint32_t*>(self + 0x6c) = value2;
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x64);
+    *reinterpret_cast<uint32_t*>(self + 0x70) = value4;
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0x68);
+    *reinterpret_cast<uint32_t*>(self + 0x74) = value6;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xe8, 4, 4);
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0xe8);
+    *reinterpret_cast<uint32_t*>(self + 0xec) = value9;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xc0, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x4), 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x128, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0xfc, 4, 4);
+    BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, self + 0xc8);
+    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x12f, 1, 1);
 }
 }   // namespace ns_ThirdPersonState_LoadGame
 
@@ -1330,16 +1331,16 @@ void ThirdPersonState_Revert(__int64 a0)
     uint64_t zero = 0;
 
     startRot[0] = 0x7f7fffff;
-    *(float*)((uint8_t*)a0 + 0x48) = NiPoint3_ZERO;
+    ((fields::ThirdPersonState *)a0)->Translation_x = NiPoint3_ZERO;
     startRot[1] = 0x7f7fffff;
     __int64 self = a0;
-    *(float*)((uint8_t*)a0 + 0x4c) = NiPoint3_ZERO_y;
-    *(float*)((uint8_t*)a0 + 0x50) = NiPoint3_ZERO_z;
+    ((fields::ThirdPersonState *)a0)->Translation_y = NiPoint3_ZERO_y;
+    ((fields::ThirdPersonState *)a0)->Translation_z = NiPoint3_ZERO_z;
 
-    *(uint32_t*)((uint8_t*)a0 + 0x28) = (uint32_t)NiQuaternion_IDENTITY;
-    *(uint32_t*)((uint8_t*)a0 + 0x2c) = (uint32_t)NiQuaternion_IDENTITY_m_fX;
-    *(uint32_t*)((uint8_t*)a0 + 0x30) = (uint32_t)NiQuaternion_IDENTITY_m_fY;
-    *(uint32_t*)((uint8_t*)a0 + 0x34) = (uint32_t)NiQuaternion_IDENTITY_m_fZ;
+    *(uint32_t *)&((fields::ThirdPersonState *)a0)->Rotation_m_fW = (uint32_t)NiQuaternion_IDENTITY;
+    *(uint32_t *)&((fields::ThirdPersonState *)a0)->Rotation_m_fX = (uint32_t)NiQuaternion_IDENTITY_m_fX;
+    *(uint32_t *)&((fields::ThirdPersonState *)a0)->Rotation_m_fY = (uint32_t)NiQuaternion_IDENTITY_m_fY;
+    *(uint32_t *)&((fields::ThirdPersonState *)a0)->Rotation_m_fZ = (uint32_t)NiQuaternion_IDENTITY_m_fZ;
 
     ShoulderGroup* sh = (ShoulderGroup*)((uint8_t*)a0 + 0x60);
     sh->target.x = NiPoint3_ZERO;
@@ -1350,18 +1351,18 @@ void ThirdPersonState_Revert(__int64 a0)
     ((uint32_t*)&sh->current.z)[0] = ((uint32_t*)&sh->target.z)[0];
 
     uint64_t rotPair = *(uint64_t*)startRot;
-    *(uint32_t*)((uint8_t*)a0 + 0x100) = (uint32_t)zero;
+    *(uint32_t *)&((fields::ThirdPersonState *)a0)->fPitchZoomOffset = (uint32_t)zero;
     *(uint64_t*)((uint8_t*)a0 + 0xe8) = zero;
-    *(uint32_t*)((uint8_t*)a0 + 0x104) = 0x7f7fffff;
+    *(uint32_t *)&((fields::ThirdPersonState *)a0)->fZoomChange = 0x7f7fffff;
     *(uint64_t*)((uint8_t*)a0 + 0x108) = rotPair;
 
     uint64_t freeRot = *(uint64_t*)NiPoint2_ZERO;
     *(uint32_t*)((uint8_t*)a0 + 0x128) = 1;
-    *(uint32_t*)((uint8_t*)a0 + 0xfc) = (uint32_t)zero;
+    *(uint32_t *)&((fields::ThirdPersonState *)a0)->fSavedZoomOffset = (uint32_t)zero;
     *(uint64_t*)((uint8_t*)a0 + 0xc0) = freeRot;
-    *(uint8_t*)((uint8_t*)a0 + 0x12c) = (uint8_t)zero;
+    *(uint8_t *)&((fields::ThirdPersonState *)a0)->bAnimatorMode = (uint8_t)zero;
 
-    void* bone = *(void**)((uint8_t*)a0 + 0xe0);
+    void* bone = *(void* *)&((fields::ThirdPersonState *)a0)->spAnimatedBone_m_pObject;
     if (bone)
     {
         *(uint64_t*)((uint8_t*)self + 0xe0) = zero;

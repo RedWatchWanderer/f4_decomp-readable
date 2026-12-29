@@ -182,10 +182,10 @@ Object* Scaleform_GFx_ButtonRecord_ctor(Object* apThis, Arg1* apArg1)
 	apThis->u28 = apArg1->u28;
 	apThis->u30 = apArg1->u30;
 	apThis->u38 = apArg1->u38;
-	unsigned __int64 v0 = apArg1->u40;
-	if (v0)
+	unsigned __int64 u402 = apArg1->u40;
+	if (u402)
 	{
-	Scaleform_RefCountImpl_AddRef(v0);
+	Scaleform_RefCountImpl_AddRef(u402);
 	}
 	apThis->u40 = apArg1->u40;
 	apThis->u48 = apArg1->u48;

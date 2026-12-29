@@ -18,6 +18,7 @@
 #include "shared/hkbVariableValue.h"
 #include "shared/hkStringMapOperations.h"
 #include "shared/hkTypeIsClass.h"
+#include "fields/hkbBehaviorClient.h"
 
 // @f4 0x141f43da0
 namespace ns_hkbBehaviorClient_ctor {
@@ -944,18 +945,18 @@ namespace ns_hkbBehaviorClient_rebuildScriptsAll {
 extern uint64_t hkbBehaviorClient_getCharacterStateByIndex(uint64_t, uint32_t);
 extern void hkbBehaviorClient_rebuildScripts(uint64_t, uint64_t);
 
-void hkbBehaviorClient_rebuildScriptsAll(int64_t argument1)
+void hkbBehaviorClient_rebuildScriptsAll(int64_t self)
 {
-  int64_t value1;
-  int value2;
+  int64_t characterStateByIndex;
+  int index;
 
-  value2 = 0;
-  if (0 < *(int *)(argument1 + 0x28)) {
+  index = 0;
+  if (0 < ((fields::hkbBehaviorClient *)self)->m_characters_m_size) {
     do {
-      value1 = hkbBehaviorClient_getCharacterStateByIndex((uint64_t)(argument1), (uint32_t)(value2));
-      hkbBehaviorClient_rebuildScripts((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(value1 + 0x70)));
-      value2 = value2 + 1;
-    } while (value2 < *(int *)(argument1 + 0x28));
+      characterStateByIndex = hkbBehaviorClient_getCharacterStateByIndex((uint64_t)(self), (uint32_t)(index));
+      hkbBehaviorClient_rebuildScripts((uint64_t)(self), (uint64_t)(*(uint64_t *)(characterStateByIndex + 0x70)));
+      index = index + 1;
+    } while (index < ((fields::hkbBehaviorClient *)self)->m_characters_m_size);
   }
   return;
 }
@@ -1261,63 +1262,63 @@ extern void hkbBehaviorClient_handleLinkedSymbolInfo(uint64_t, uint64_t);
 extern void hkbBehaviorClient_handleBehaviorEventsInfo(uint64_t, uint64_t);
 extern void hkbBehaviorClient_handleCharacterSelectedInfo(uint64_t, uint64_t);
 
-void hkbBehaviorClient_receiveObjectCallback(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void hkbBehaviorClient_receiveObjectCallback(int64_t self,uint64_t object,uint64_t klass)
 {
-  char value1;
+  char equals;
 
-  value1 = (char)hkClass_equals((uint64_t)(hkbCharacterAddedInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleCharacterAddedInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbCharacterAddedInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleCharacterAddedInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbCharacterInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleCharacterInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbCharacterInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleCharacterInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbCharacterSteppedInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleCharacterSteppedInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbCharacterSteppedInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleCharacterSteppedInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbBehaviorInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleBehaviorInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbBehaviorInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleBehaviorInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbCharacterSkinInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleCharacterSkinInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbCharacterSkinInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleCharacterSkinInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbEventRaisedInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleEventRaisedInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbEventRaisedInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleEventRaisedInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbSimulationStateInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleSimulationStateInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbSimulationStateInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleSimulationStateInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbLinkedSymbolInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleLinkedSymbolInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbLinkedSymbolInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleLinkedSymbolInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbBehaviorGraphInternalStateInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleBehaviorGraphInternalStateInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbBehaviorGraphInternalStateInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleBehaviorGraphInternalStateInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbBehaviorEventsInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleBehaviorEventsInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbBehaviorEventsInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleBehaviorEventsInfo((uint64_t)(self + -0x10), (uint64_t)(object));
     return;
   }
-  value1 = (char)hkClass_equals((uint64_t)(hkbCharacterSelectedInfoClass), (uint64_t)(argument3));
-  if (value1 != '\0') {
-    hkbBehaviorClient_handleCharacterSelectedInfo((uint64_t)(argument1 + -0x10), (uint64_t)(argument2));
+  equals = (char)hkClass_equals((uint64_t)(hkbCharacterSelectedInfoClass), (uint64_t)(klass));
+  if (equals != '\0') {
+    hkbBehaviorClient_handleCharacterSelectedInfo((uint64_t)(self + -0x10), (uint64_t)(object));
   }
   return;
 }
@@ -1396,42 +1397,42 @@ extern void hkErrStream_dtor(uint64_t);
 extern void hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern uint64_t hkbBehaviorClient_getCharacterStateById(uint64_t, uint64_t);
 
-void hkbBehaviorClient_handleCharacterSkinInfo(int64_t argument1,int64_t argument2)
+void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
 {
   uint32_t value1;
   int value2;
   uint64_t *value3;
-  int64_t *value4;
+  int64_t *listeners_m_data;
   int64_t value5;
   uint64_t value6;
   int64_t value7;
   int64_t value8;
   uint64_t *value9;
-  int value10;
+  int index;
   int reqBytes;
   uint8_t buffer228 [32];
   uint8_t buffer208 [512];
 
-  value5 = hkbBehaviorClient_getCharacterStateById((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument2 + 0x10)));
+  value5 = hkbBehaviorClient_getCharacterStateById((uint64_t)(self), (uint64_t)(*(uint64_t *)(info + 0x10)));
   if (value5 != 0) {
-    value10 = 0;
+    index = 0;
     *(uint32_t *)(value5 + 0x18) = 0;
     *(uint32_t *)(value5 + 0x28) = 0;
     value1 = *(uint32_t *)(value5 + 0x1c);
-    if ((int)(value1 & 0x3fffffff) < *(int *)(argument2 + 0x20)) {
+    if ((int)(value1 & 0x3fffffff) < *(int *)(info + 0x20)) {
       if ((value1 & 0x80000000) == 0) {
         ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree(*(void **)(value5 + 0x10), (int)((value1 & 0x3fffffff) * 8));
       }
-      reqBytes = *(int *)(argument2 + 0x20) << 3;
+      reqBytes = *(int *)(info + 0x20) << 3;
       value6 = (uint64_t)((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufAlloc(reqBytes);
       *(uint64_t *)(value5 + 0x10) = value6;
       *(int *)(value5 + 0x1c) = reqBytes / 8;
     }
-    value2 = *(int *)(argument2 + 0x20);
+    value2 = *(int *)(info + 0x20);
     value7 = (int64_t)value2;
     value3 = *(uint64_t **)(value5 + 0x10);
     *(int *)(value5 + 0x18) = value2;
-    value8 = *(int64_t *)(argument2 + 0x18);
+    value8 = *(int64_t *)(info + 0x18);
     if (0 < value2) {
       value9 = value3;
       do {
@@ -1441,20 +1442,20 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t argument1,int64_t argumen
       } while (value7 != 0);
     }
     value1 = *(uint32_t *)(value5 + 0x2c);
-    if ((int)(value1 & 0x3fffffff) < *(int *)(argument2 + 0x30)) {
+    if ((int)(value1 & 0x3fffffff) < *(int *)(info + 0x30)) {
       if ((value1 & 0x80000000) == 0) {
         ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree(*(void **)(value5 + 0x20), (int)((value1 & 0x3fffffff) * 8));
       }
-      reqBytes = *(int *)(argument2 + 0x30) << 3;
+      reqBytes = *(int *)(info + 0x30) << 3;
       value6 = (uint64_t)((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufAlloc(reqBytes);
       *(uint64_t *)(value5 + 0x20) = value6;
       *(int *)(value5 + 0x2c) = reqBytes / 8;
     }
-    value2 = *(int *)(argument2 + 0x30);
+    value2 = *(int *)(info + 0x30);
     value8 = (int64_t)value2;
     value3 = *(uint64_t **)(value5 + 0x20);
     *(int *)(value5 + 0x28) = value2;
-    value5 = *(int64_t *)(argument2 + 0x28);
+    value5 = *(int64_t *)(info + 0x28);
     if (0 < value2) {
       value9 = value3;
       do {
@@ -1463,14 +1464,14 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t argument1,int64_t argumen
         value9 = value9 + 1;
       } while (value8 != 0);
     }
-    if (0 < *(int *)(argument1 + 0x38)) {
+    if (0 < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size) {
       value5 = 0;
       do {
-        value4 = *(int64_t **)(value5 + *(int64_t *)(argument1 + 0x30));
-        ((Callback3V)(*(uint64_t *)(*value4 + 0x38)))((uint64_t)(value4), (uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument2 + 0x10)));
-        value10 = value10 + 1;
+        listeners_m_data = *(int64_t **)(value5 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
+        ((Callback3V)(*(uint64_t *)(*listeners_m_data + 0x38)))((uint64_t)(listeners_m_data), (uint64_t)(self), (uint64_t)(*(uint64_t *)(info + 0x10)));
+        index = index + 1;
         value5 = value5 + 8;
-      } while (value10 < *(int *)(argument1 + 0x38));
+      } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
     }
   }
   else {
@@ -1487,22 +1488,22 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t argument1,int64_t argumen
 namespace ns_hkbBehaviorClient_handleSimulationStateInfo {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
-void hkbBehaviorClient_handleSimulationStateInfo(int64_t argument1,int64_t argument2)
+void hkbBehaviorClient_handleSimulationStateInfo(int64_t self,int64_t info)
 {
-  int64_t *value1;
-  int64_t value2;
-  int value3;
+  int64_t *listeners_m_data;
+  int64_t index2;
+  int index;
 
-  value3 = 0;
-  *(uint8_t *)(argument1 + 0x78) = *(uint8_t *)(argument2 + 0x10);
-  if (0 < *(int *)(argument1 + 0x38)) {
-    value2 = 0;
+  index = 0;
+  ((fields::hkbBehaviorClient *)self)->m_simulationState_m_storage = *(uint8_t *)(info + 0x10);
+  if (0 < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size) {
+    index2 = 0;
     do {
-      value1 = *(int64_t **)(value2 + *(int64_t *)(argument1 + 0x30));
-      ((Callback3V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(argument1), (uint64_t)(*(uint8_t *)(argument2 + 0x10)));
-      value3 = value3 + 1;
-      value2 = value2 + 8;
-    } while (value3 < *(int *)(argument1 + 0x38));
+      listeners_m_data = *(int64_t **)(index2 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
+      ((Callback3V)(*(uint64_t *)(*listeners_m_data + 0x58)))((uint64_t)(listeners_m_data), (uint64_t)(self), (uint64_t)(*(uint8_t *)(info + 0x10)));
+      index = index + 1;
+      index2 = index2 + 8;
+    } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
   }
   return;
 }
@@ -1561,22 +1562,22 @@ void hkbBehaviorClient::handleLinkedSymbolInfo(const hkbLinkedSymbolInfo& info)
 namespace ns_hkbBehaviorClient_handleCharacterSelectedInfo {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbBehaviorClient_handleCharacterSelectedInfo(int64_t argument1,int64_t argument2)
+void hkbBehaviorClient_handleCharacterSelectedInfo(int64_t self,int64_t info)
 {
-  int64_t *value1;
-  int64_t value2;
-  int value3;
+  int64_t *listeners_m_data;
+  int64_t index2;
+  int index;
 
-  value3 = 0;
-  *(uint64_t *)(argument1 + 0x80) = *(uint64_t *)(argument2 + 0x10);
-  if (0 < *(int *)(argument1 + 0x38)) {
-    value2 = 0;
+  index = 0;
+  *(uint64_t *)&((fields::hkbBehaviorClient *)self)->m_selectedCharacterId = *(uint64_t *)(info + 0x10);
+  if (0 < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size) {
+    index2 = 0;
     do {
-      value1 = *(int64_t **)(value2 + *(int64_t *)(argument1 + 0x30));
-      ((Callback4V)(*(uint64_t *)(*value1 + 0x50)))((uint64_t)(value1), (uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument2 + 0x10)), (uint64_t)(*(uint32_t *)(argument2 + 0x18)));
-      value3 = value3 + 1;
-      value2 = value2 + 8;
-    } while (value3 < *(int *)(argument1 + 0x38));
+      listeners_m_data = *(int64_t **)(index2 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
+      ((Callback4V)(*(uint64_t *)(*listeners_m_data + 0x50)))((uint64_t)(listeners_m_data), (uint64_t)(self), (uint64_t)(*(uint64_t *)(info + 0x10)), (uint64_t)(*(uint32_t *)(info + 0x18)));
+      index = index + 1;
+      index2 = index2 + 8;
+    } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
   }
   return;
 }

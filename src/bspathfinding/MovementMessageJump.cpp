@@ -217,10 +217,10 @@ public:
     void MovementMessageJump_Write(LocalV* p2);
 };
 
-void Cls::MovementMessageJump_Write(LocalV* p2)
+void Cls::MovementMessageJump_Write(LocalV* self)
 {
-    p2->Slot1(f18);
-    p2->Slot10((uint32_t)f1c);
+    self->Slot1(f18);
+    self->Slot10((uint32_t)f1c);
 }
 }   // namespace ns_MovementMessageJump_Write
 

@@ -9,26 +9,27 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hkbGeneratorSyncInfo.h"
 
 // @f4 0x1418bba60
 namespace ns_hkbGeneratorSyncInfo_ctor {
 extern void hkbGeneratorSyncInfo_ActiveInterval_ctor(uint64_t);
 
-int64_t hkbGeneratorSyncInfo_ctor(int64_t argument1)
+int64_t hkbGeneratorSyncInfo_ctor(int64_t self)
 {
-  int64_t value1;
+  int64_t index;
 
-  *(uint64_t *)(argument1 + 0x88) = 0x3f800000;
-  *(uint64_t *)(argument1 + 0x80) = 0;
-  hkbGeneratorSyncInfo_ActiveInterval_ctor((uint64_t)(argument1 + 0x90));
-  *(uint32_t *)(argument1 + 0xa4) = 0x3f800000;
-  value1 = 0;
+  *(uint64_t *)(self + 0x88) = 0x3f800000;
+  *(uint64_t *)(self + 0x80) = 0;
+  hkbGeneratorSyncInfo_ActiveInterval_ctor((uint64_t)(self + 0x90));
+  *(uint32_t *)&((fields::hkbGeneratorSyncInfo *)self)->m_nativePlaybackSpeed = 0x3f800000;
+  index = 0;
   do {
-    *(uint32_t *)(argument1 + value1 * 8) = 0xffffffff;
-    *(uint32_t *)(argument1 + 4 + value1 * 8) = 0;
-    value1 = value1 + 1;
-  } while (value1 < 0x10);
-  return argument1;
+    *(uint32_t *)(self + index * 8) = 0xffffffff;
+    *(uint32_t *)(self + 4 + index * 8) = 0;
+    index = index + 1;
+  } while (index < 0x10);
+  return self;
 }
 }   // namespace ns_hkbGeneratorSyncInfo_ctor
 

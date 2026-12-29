@@ -26,6 +26,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "IKeywordFormBase.h"
 #include "shared/ArrayEqualFunctor.h"
+#include "fields/RaceSubGraphData.h"
 
 // @f4 0x1400301a0
 namespace ns_BGSAnimationSubGraphDataSingleton_dtor {
@@ -1624,7 +1625,7 @@ extern void BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(void*, uin
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
 void RaceSubGraphData_DecrementUseCount(uint8_t* self)
 {
-    if (--*(uint8_t*)(self + 0x1f8) != 0) return;
+    if (--((fields::RaceSubGraphData *)self)->ucUseCount != 0) return;
     uint8_t* end = self + 0x1e0;
     for (uint8_t* p = self; p != end; p += 0x30) {
         if (*(void**)p) {
@@ -2118,10 +2119,10 @@ void ArrayQuickSortRecursive_SubGraphData(SortedRange* range, void* items, unsig
 // @f4 0x1400335a0
 namespace ns_BSCRC32_CRC_unsigned_int_BGSAnimationSubGraphDataSingleton {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t*, uint32_t, uint32_t);
-uint32_t BSCRC32_CRC_unsigned_int_BGSAnimationSubGraphDataSingleton(uint32_t* a1, uint32_t a2)
+uint32_t BSCRC32_CRC_unsigned_int_BGSAnimationSubGraphDataSingleton(uint32_t* aData, uint32_t aInitialValue)
 {
     uint32_t out;
-    BSCRC32_GenerateCRC_2(&out, *a1, a2);
+    BSCRC32_GenerateCRC_2(&out, *aData, aInitialValue);
     return out;
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_int_BGSAnimationSubGraphDataSingleton
@@ -2129,10 +2130,10 @@ uint32_t BSCRC32_CRC_unsigned_int_BGSAnimationSubGraphDataSingleton(uint32_t* a1
 // @f4 0x1400335c0
 namespace ns_BSCRC32_CRC_unsigned_int_BSIntToType {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t*, uint32_t, uint32_t);
-uint32_t BSCRC32_CRC_unsigned_int_BSIntToType(uint32_t* a1, uint32_t a2, uint32_t a3)
+uint32_t BSCRC32_CRC_unsigned_int_BSIntToType(uint32_t* aData, uint32_t aInitialValue, uint32_t a3)
 {
     uint32_t out;
-    BSCRC32_GenerateCRC_2(&out, *a1, a2);
+    BSCRC32_GenerateCRC_2(&out, *aData, aInitialValue);
     return out;
 }
 }   // namespace ns_BSCRC32_CRC_unsigned_int_BSIntToType
@@ -3853,21 +3854,21 @@ Object* BSTArrayIterator_RaceSubGraphData_operator_inc(Object* apThis)
 
 // @f4 0x1400354a0
 namespace ns_BSTObjectArena_Iterator_operator_inc_BSFixedString_32 {
-uint64_t BSTObjectArena_Iterator_operator_inc_BSFixedString_32(uint64_t arg1)
+uint64_t BSTObjectArena_Iterator_operator_inc_BSFixedString_32(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1) = (*reinterpret_cast<const uint64_t*>(arg1) + 8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    *reinterpret_cast<uint64_t*>(self) = (*reinterpret_cast<const uint64_t*>(self) + 8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (value3 < (value1 + 0x100)) {
-        return arg1;
+        return self;
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>((value1 + 0x100));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value4;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
     if (value4 == 0) {
-        return arg1;
+        return self;
     }
-    *reinterpret_cast<uint64_t*>(arg1) = value4;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = value4;
+    return self;
 }
 }   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSFixedString_32
 
@@ -4093,16 +4094,16 @@ struct Functor {
     void* allocator;
 };
 
-uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(void* a1, const void* a2) {
+uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(void* self, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.allocator = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(a1) + 0x18, &functor, *reinterpret_cast<uint32_t*>(static_cast<char*>(a1) + 0x10), 8);
+    functor.allocator = self;
+    uint32_t idx = BSTArrayBase_AddUninitialized(static_cast<char*>(self) + 0x18, &functor, *reinterpret_cast<uint32_t*>(static_cast<char*>(self) + 0x10), 8);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFF) {
-        char* elem = *reinterpret_cast<char**>(static_cast<char*>(a1) + 8) + static_cast<uint64_t>(idx) * 8;
+        char* elem = *reinterpret_cast<char**>(static_cast<char*>(self) + 8) + static_cast<uint64_t>(idx) * 8;
         if (elem) {
-            BSFixedString_ctor_2(elem, a2);
+            BSFixedString_ctor_2(elem, aValue);
         }
     }
     return idx;
@@ -4809,9 +4810,9 @@ uint64_t BSScrapArrayAllocator_QBuffer(const Object* object)
 
 // @f4 0x140036320
 namespace ns_RaceSubGraphData_QInUse {
-bool RaceSubGraphData_QInUse(uint64_t arg1)
+bool RaceSubGraphData_QInUse(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1f8);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1f8);
     return value1 > static_cast<uint8_t>(0);
 }
 }   // namespace ns_RaceSubGraphData_QInUse

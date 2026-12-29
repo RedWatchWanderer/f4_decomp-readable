@@ -101,12 +101,12 @@ void TransitionState::Begin()
 {
     uint8_t *self = (uint8_t *)this;
     int64_t *v1;
-    bool v2;
+    bool cameraRoot;
     int64_t *home_10;
 
     home_10 = (int64_t *)0x0;
-    v2 = TESCamera_GetCameraRoot(*(uint8_t **)(self + 0x18),(uint8_t *)&home_10);
-    if (v2) {
+    cameraRoot = TESCamera_GetCameraRoot(*(uint8_t **)(self + 0x18),(uint8_t *)&home_10);
+    if (cameraRoot) {
         ((NiQuaternion *)((uint8_t *)(self + 0x28)))->FromRotation(*(NiMatrix3 const *)((uint8_t *)(home_10 + 6)));
         TransitionState::CorrectQuaternion(*(NiQuaternion *)((uint8_t *)(self + 0x28)), *(NiQuaternion const *)((uint8_t *)(self + 0x38)));
         *(int *)(self + 0x48) = (int)home_10[0x14];

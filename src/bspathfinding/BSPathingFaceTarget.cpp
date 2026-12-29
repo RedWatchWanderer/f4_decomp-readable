@@ -45,22 +45,22 @@ public:
     virtual uint64_t Invoke(float) = 0;
 };
 
-uint64_t BSPathingFaceTarget_Write(uint64_t arg1, uint64_t arg2)
+uint64_t BSPathingFaceTarget_Write(uint64_t self, uint64_t arStream)
 {
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
-    reinterpret_cast<DispatchInterface_18*>(arg2)->Invoke(value2);
-    const float value5 = *reinterpret_cast<const float*>(arg1 + 0x10);
-    reinterpret_cast<DispatchInterface_26*>(arg2)->Invoke(value5);
-    const float value8 = *reinterpret_cast<const float*>(arg1 + 0x4);
-    reinterpret_cast<DispatchInterface_34*>(arg2)->Invoke(value8);
-    const float value11 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    reinterpret_cast<DispatchInterface_42*>(arg2)->Invoke(value11);
-    const float value14 = *reinterpret_cast<const float*>(arg1 + 0xc);
-    reinterpret_cast<DispatchInterface_50*>(arg2)->Invoke(value14);
-    const float value17 = *reinterpret_cast<const float*>(arg1 + 0x14);
-    reinterpret_cast<DispatchInterface_5e*>(arg2)->Invoke(value17);
-    const float value20 = *reinterpret_cast<const float*>(arg1 + 0x18);
-    return reinterpret_cast<DispatchInterface_76*>(arg2)->Invoke(value20);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
+    reinterpret_cast<DispatchInterface_18*>(arStream)->Invoke(value2);
+    const float value5 = *reinterpret_cast<const float*>(self + 0x10);
+    reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(value5);
+    const float value8 = *reinterpret_cast<const float*>(self + 0x4);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->Invoke(value8);
+    const float value11 = *reinterpret_cast<const float*>(self + 0x8);
+    reinterpret_cast<DispatchInterface_42*>(arStream)->Invoke(value11);
+    const float value14 = *reinterpret_cast<const float*>(self + 0xc);
+    reinterpret_cast<DispatchInterface_50*>(arStream)->Invoke(value14);
+    const float value17 = *reinterpret_cast<const float*>(self + 0x14);
+    reinterpret_cast<DispatchInterface_5e*>(arStream)->Invoke(value17);
+    const float value20 = *reinterpret_cast<const float*>(self + 0x18);
+    return reinterpret_cast<DispatchInterface_76*>(arStream)->Invoke(value20);
 }
 }   // namespace ns_BSPathingFaceTarget_Write
 

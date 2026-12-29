@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/Vector4.h"
 #include "shared/hkObj.h"
+#include "fields/hkbPinBonesGenerator.h"
 
 // @f4 0x141f51b00
 namespace ns_hkMath_quadReciprocal_hkbPinBonesGenerator {
@@ -216,14 +217,14 @@ void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
 namespace ns_hkbPinBonesGenerator_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
-uint8_t hkbPinBonesGenerator_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint8_t hkbPinBonesGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
-  if (*(int64_t *)(argument1 + 0x88) == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(argument3), (uint64_t)("You must specify a reference frame generator."));
+  if (*(int64_t *)&((fields::hkbPinBonesGenerator *)self)->m_referenceFrameGenerator_m_pntr == 0) {
+    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a reference frame generator."));
     return 0;
   }
-  if (*(int64_t *)(argument1 + 0x90) == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(argument3), (uint64_t)("You must specify a pinnedGenerator."));
+  if (*(int64_t *)&((fields::hkbPinBonesGenerator *)self)->m_pinnedGenerator_m_pntr == 0) {
+    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a pinnedGenerator."));
     return 0;
   }
   return 1;
@@ -237,7 +238,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbPinBonesGenerator_ctor(uint64_t, uint64_t);
 
-void hkbPinBonesGenerator_cloneNode(uint64_t argument1)
+void hkbPinBonesGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -246,7 +247,7 @@ void hkbPinBonesGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbPinBonesGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbPinBonesGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbPinBonesGenerator_cloneNode
@@ -343,21 +344,21 @@ void hkbPinBonesGenerator::updateSync(Object* context)
 
 // @f4 0x141f52a30
 namespace ns_hkbPinBonesGenerator_computePartitionInfo {
-void hkbPinBonesGenerator_computePartitionInfo(int64_t argument1,int64_t *argument2)
+void hkbPinBonesGenerator_computePartitionInfo(int64_t self,int64_t *activeChildren)
 {
   int64_t value1;
 
-  value1 = *(int64_t *)(*argument2 + 8);
-  *(uint32_t *)(argument1 + 0x50) = *(uint32_t *)(value1 + 0x50);
-  *(uint32_t *)(argument1 + 0x54) = *(uint32_t *)(value1 + 0x54);
-  *(uint32_t *)(argument1 + 0x58) = *(uint32_t *)(value1 + 0x58);
-  *(uint32_t *)(argument1 + 0x5c) = *(uint32_t *)(value1 + 0x5c);
-  *(uint32_t *)(argument1 + 0x60) = *(uint32_t *)(value1 + 0x60);
-  *(uint32_t *)(argument1 + 100) = *(uint32_t *)(value1 + 100);
-  *(uint32_t *)(argument1 + 0x68) = *(uint32_t *)(value1 + 0x68);
-  *(uint32_t *)(argument1 + 0x6c) = *(uint32_t *)(value1 + 0x6c);
-  *(uint32_t *)(argument1 + 0x70) = *(uint32_t *)(value1 + 0x70);
-  *(uint32_t *)(argument1 + 0x74) = *(uint32_t *)(value1 + 0x74);
+  value1 = *(int64_t *)(*activeChildren + 8);
+  *(uint32_t *)(self + 0x50) = *(uint32_t *)(value1 + 0x50);
+  *(uint32_t *)(self + 0x54) = *(uint32_t *)(value1 + 0x54);
+  *(uint32_t *)(self + 0x58) = *(uint32_t *)(value1 + 0x58);
+  *(uint32_t *)(self + 0x5c) = *(uint32_t *)(value1 + 0x5c);
+  *(uint32_t *)(self + 0x60) = *(uint32_t *)(value1 + 0x60);
+  *(uint32_t *)(self + 100) = *(uint32_t *)(value1 + 100);
+  *(uint32_t *)(self + 0x68) = *(uint32_t *)(value1 + 0x68);
+  *(uint32_t *)(self + 0x6c) = *(uint32_t *)(value1 + 0x6c);
+  *(uint32_t *)(self + 0x70) = *(uint32_t *)(value1 + 0x70);
+  *(uint32_t *)(self + 0x74) = *(uint32_t *)(value1 + 0x74);
   return;
 }
 }   // namespace ns_hkbPinBonesGenerator_computePartitionInfo

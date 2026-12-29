@@ -636,15 +636,15 @@ struct Cls {
     void* f20;
 };
 
-extern "C" Cls* Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef(Cls* self, void** a2, void* a3)
+extern "C" Cls* Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef(Cls* self, void** keyRef, void* next)
 {
-    self->f00 = a3;
-    void* rbx = *a2;
+    self->f00 = next;
+    void* rbx = *keyRef;
     uint32_t eax = *reinterpret_cast<uint32_t*>(rbx);
     self->f08 = eax;
     Scaleform_StringLH_CopyConstructHelper(&self->unk10[0], reinterpret_cast<uint8_t*>(rbx) + 8);
     self->f18 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0x10);
-    void* rax = a2[1];
+    void* rax = keyRef[1];
     self->f20 = *reinterpret_cast<void**>(rax);
     return self;
 }
@@ -924,17 +924,17 @@ extern "C" Cls* Scaleform_Render_Text_Style_scalar_deleting_dtor(Cls* self, uint
 namespace ns_Scaleform_Hash_Add_Text {
 uint64_t Scaleform_HashSetBase_add_StyleKey(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Hash_Add_Text(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t Scaleform_Hash_Add_Text(uint64_t self, uint64_t key, uint64_t value)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-    localState1.value2 = arg3;
-    localState1.value1 = arg2;
-    const uint64_t callResult1 = Scaleform_HashSetBase_add_StyleKey(arg1, arg1, reinterpret_cast<uintptr_t>(&localState1), value1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(key + 0x10);
+    localState1.value2 = value;
+    localState1.value1 = key;
+    const uint64_t callResult1 = Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), value1);
     return callResult1;
 }
 }   // namespace ns_Scaleform_Hash_Add_Text
@@ -2598,22 +2598,22 @@ public:
 
 int Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(wchar_t *, char *, uint64_t);
 
-void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight(uint8_t *self, uint8_t *a1,uint8_t *a2)
+void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight(uint8_t *self, uint8_t *styles,uint8_t *value)
 {
     int *v1;
-    int v2;
+    int strCompare;
     uint64_t v3;
     wchar_t *v4;
     uint64_t v5;
     uint64_t _Var6;
 
-    v1 = *(int **)a2;
+    v1 = *(int **)value;
     v3 = 0;
     v5 = v3;
-    if (((*v1 != 2) || (v5 = 1, 2 <= *(uint64_t *)(a2 + 8))) && ((v2 = v1[v5 * 6], v2 == 0 || ((v2 == 1 && (2 < *(uint64_t *)(v1 + v5 * 6 + 4))))))) {
+    if (((*v1 != 2) || (v5 = 1, 2 <= *(uint64_t *)(value + 8))) && ((strCompare = v1[v5 * 6], strCompare == 0 || ((strCompare == 1 && (2 < *(uint64_t *)(v1 + v5 * 6 + 4))))))) {
         v4 = *(wchar_t **)(v1 + v5 * 6 + 2);
         v5 = *(uint64_t *)(v1 + v5 * 6 + 4);
-        if (v2 == 1) {
+        if (strCompare == 1) {
             v4 = v4 + 1;
             v5 = v5 - 2;
         }
@@ -2621,10 +2621,10 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight(uint8_t 
         if (v5 < 6) {
             _Var6 = v5;
         }
-        v2 = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v4,"normal",_Var6);
-        if (v2 == 0) {
-            for (; v3 < *(uint64_t *)(a1 + 8); v3 = v3 + 1) {
-                ((Scaleform::Render::Text::TextFormat *)(*(uint8_t **)(*(int64_t *)a1 + v3 * 8)))->SetBold(false);
+        strCompare = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v4,"normal",_Var6);
+        if (strCompare == 0) {
+            for (; v3 < *(uint64_t *)(styles + 8); v3 = v3 + 1) {
+                ((Scaleform::Render::Text::TextFormat *)(*(uint8_t **)(*(int64_t *)styles + v3 * 8)))->SetBold(false);
             }
         }
         else {
@@ -2632,10 +2632,10 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleFontWeight(uint8_t 
             if (v5 < 4) {
                 _Var6 = v5;
             }
-            v2 = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v4,"bold",_Var6);
-            if (v2 == 0) {
-                for (; v3 < *(uint64_t *)(a1 + 8); v3 = v3 + 1) {
-                    ((Scaleform::Render::Text::TextFormat *)(*(uint8_t **)(*(int64_t *)a1 + v3 * 8)))->SetBold(true);
+            strCompare = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v4,"bold",_Var6);
+            if (strCompare == 0) {
+                for (; v3 < *(uint64_t *)(styles + 8); v3 = v3 + 1) {
+                    ((Scaleform::Render::Text::TextFormat *)(*(uint8_t **)(*(int64_t *)styles + v3 * 8)))->SetBold(true);
                 }
             }
         }
@@ -3133,24 +3133,24 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleMarginRight(Callbac
 namespace ns_Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign {
 int Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(wchar_t *, char *, uint64_t);
 
-void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *self, uint8_t *a1,uint8_t *a2)
+void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *self, uint8_t *styles,uint8_t *value)
 {
     uint16_t *v1;
     int *v2;
     int64_t v3;
-    int v4;
-    uint64_t v5;
+    int strCompare;
+    uint64_t index;
     wchar_t *v6;
     uint64_t v7;
     uint64_t _Var8;
 
-    v2 = *(int **)a2;
-    v5 = 0;
-    v7 = v5;
-    if (((*v2 != 2) || (v7 = 1, 2 <= *(uint64_t *)(a2 + 8))) && ((v4 = v2[v7 * 6], v4 == 0 || ((v4 == 1 && (2 < *(uint64_t *)(v2 + v7 * 6 + 4))))))) {
+    v2 = *(int **)value;
+    index = 0;
+    v7 = index;
+    if (((*v2 != 2) || (v7 = 1, 2 <= *(uint64_t *)(value + 8))) && ((strCompare = v2[v7 * 6], strCompare == 0 || ((strCompare == 1 && (2 < *(uint64_t *)(v2 + v7 * 6 + 4))))))) {
         v6 = *(wchar_t **)(v2 + v7 * 6 + 2);
         v7 = *(uint64_t *)(v2 + v7 * 6 + 4);
-        if (v4 == 1) {
+        if (strCompare == 1) {
             v6 = v6 + 1;
             v7 = v7 - 2;
         }
@@ -3158,17 +3158,17 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
         if (v7 < 4) {
             _Var8 = v7;
         }
-        v4 = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v6,"left",_Var8);
-        if (v4 == 0) {
-            if (v5 < *(uint64_t *)(a1 + 8)) {
+        strCompare = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v6,"left",_Var8);
+        if (strCompare == 0) {
+            if (index < *(uint64_t *)(styles + 8)) {
                 do {
-                    v5 = v5 + 1;
-                    v3 = *(int64_t *)(*(int64_t *)a1 + -8 + v5 * 8);
+                    index = index + 1;
+                    v3 = *(int64_t *)(*(int64_t *)styles + -8 + index * 8);
                     v1 = (uint16_t *)(v3 + 0x72);
                     *v1 = *v1 & 63999;
                     v1 = (uint16_t *)(v3 + 0x72);
                     *v1 = *v1 | 1;
-                } while (v5 < *(uint64_t *)(a1 + 8));
+                } while (index < *(uint64_t *)(styles + 8));
             }
         }
         else {
@@ -3176,14 +3176,14 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
             if (v7 < 6) {
                 _Var8 = v7;
             }
-            v4 = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v6,"center",_Var8);
-            if (v4 == 0) {
-                if (v5 < *(uint64_t *)(a1 + 8)) {
+            strCompare = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v6,"center",_Var8);
+            if (strCompare == 0) {
+                if (index < *(uint64_t *)(styles + 8)) {
                     do {
-                        v5 = v5 + 1;
-                        v1 = (uint16_t *)(*(int64_t *)(*(int64_t *)a1 + -8 + v5 * 8) + 0x72);
+                        index = index + 1;
+                        v1 = (uint16_t *)(*(int64_t *)(*(int64_t *)styles + -8 + index * 8) + 0x72);
                         *v1 = *v1 | 0x601;
-                    } while (v5 < *(uint64_t *)(a1 + 8));
+                    } while (index < *(uint64_t *)(styles + 8));
                 }
             }
             else {
@@ -3191,17 +3191,17 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
                 if (v7 < 5) {
                     _Var8 = v7;
                 }
-                v4 = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v6,"right",_Var8);
-                if (v4 == 0) {
-                    if (v5 < *(uint64_t *)(a1 + 8)) {
+                strCompare = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v6,"right",_Var8);
+                if (strCompare == 0) {
+                    if (index < *(uint64_t *)(styles + 8)) {
                         do {
-                            v5 = v5 + 1;
-                            v3 = *(int64_t *)(*(int64_t *)a1 + -8 + v5 * 8);
+                            index = index + 1;
+                            v3 = *(int64_t *)(*(int64_t *)styles + -8 + index * 8);
                             v1 = (uint16_t *)(v3 + 0x72);
                             *v1 = *v1 & 0xfbff;
                             v1 = (uint16_t *)(v3 + 0x72);
                             *v1 = *v1 | 0x201;
-                        } while (v5 < *(uint64_t *)(a1 + 8));
+                        } while (index < *(uint64_t *)(styles + 8));
                     }
                 }
                 else {
@@ -3209,16 +3209,16 @@ void Scaleform_GFx_Text_TextStyleParserHandler_wchar_t_HandleTextAlign(uint8_t *
                     if (v7 < 7) {
                         _Var8 = v7;
                     }
-                    v4 = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v6,"justify",_Var8);
-                    if ((v4 == 0) && (v5 < *(uint64_t *)(a1 + 8))) {
+                    strCompare = Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(v6,"justify",_Var8);
+                    if ((strCompare == 0) && (index < *(uint64_t *)(styles + 8))) {
                         do {
-                            v5 = v5 + 1;
-                            v3 = *(int64_t *)(*(int64_t *)a1 + -8 + v5 * 8);
+                            index = index + 1;
+                            v3 = *(int64_t *)(*(int64_t *)styles + -8 + index * 8);
                             v1 = (uint16_t *)(v3 + 0x72);
                             *v1 = *v1 & 0xfdff;
                             v1 = (uint16_t *)(v3 + 0x72);
                             *v1 = *v1 | 0x401;
-                        } while (v5 < *(uint64_t *)(a1 + 8));
+                        } while (index < *(uint64_t *)(styles + 8));
                     }
                 }
             }

@@ -570,19 +570,19 @@ unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsig
 	Local10 kLocal10;
 	if (auiArg1)
 	{
-	unsigned __int64 r0 = Actor_GetActorHandle(auiArg1, &kLocal10);
-	Result1* r1 = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(auiArg0, r0);
-	if (r1)
+	unsigned __int64 actorHandle = Actor_GetActorHandle(auiArg1, &kLocal10);
+	Result1* bSUntypedPointerHandle = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(auiArg0, actorHandle);
+	if (bSUntypedPointerHandle)
 	{
-	if ((short)((unsigned short)r1->u10) > 0)
+	if ((short)((unsigned short)bSUntypedPointerHandle->u10) > 0)
 	{
-	unsigned int v0 = r1->uc >> 0x11;
-	if (0.0f < r1->f14 || ((unsigned char)(v0) & 1))
+	unsigned int v0 = bSUntypedPointerHandle->uc >> 0x11;
+	if (0.0f < bSUntypedPointerHandle->f14 || ((unsigned char)(v0) & 1))
 	{
 	return 0;
 	}
 	}
-	return (short)((unsigned short)r1->u10);
+	return (short)((unsigned short)bSUntypedPointerHandle->u10);
 	}
 	}
 	return 0xfffffc18;

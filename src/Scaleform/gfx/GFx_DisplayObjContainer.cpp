@@ -140,36 +140,36 @@ extern void Scaleform_GFx_InteractiveObject_dtor(uint64_t);
 extern void Scaleform_ArrayDataBase_dtor_DisplayEntry(uint64_t);
 extern void Scaleform_GFx_DisplayList_Clear(uint64_t, uint64_t);
 
-void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *argument1)
+void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
 {
   int *value1;
   int64_t value2;
   uint64_t *value3;
 
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport);
-  argument1[3] = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_LogBase);
-  if (argument1[0x21] != 0) {
-    value1 = (int *)(argument1[0x21] + 0x18);
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport);
+  self[3] = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_LogBase);
+  if (self[0x21] != 0) {
+    value1 = (int *)(self[0x21] + 0x18);
     *value1 = *value1 + -1;
-    value2 = argument1[0x21];
+    value2 = self[0x21];
     if (*(int *)(value2 + 0x18) == 0) {
       *(uint64_t *)(*(int64_t *)(value2 + 8) + 0x10) = *(uint64_t *)(value2 + 0x10);
       *(uint64_t *)(*(int64_t *)(value2 + 0x10) + 8) = *(uint64_t *)(value2 + 8);
-      value3 = (uint64_t *)argument1[0x21];
+      value3 = (uint64_t *)self[0x21];
       if (value3 != (uint64_t *)0x0) {
         ((Callback2V)(*(uint64_t *)*value3))((uint64_t)(value3), (uint64_t)(1));
       }
     }
   }
-  Scaleform_GFx_DisplayList_Clear((uint64_t)(argument1 + 0x1b), (uint64_t)(argument1));
-  Scaleform_GFx_DisplayObjectBase_SetDirtyFlag((uint64_t)(argument1));
-  value3 = (uint64_t *)argument1[0x1e];
+  Scaleform_GFx_DisplayList_Clear((uint64_t)(self + 0x1b), (uint64_t)(self));
+  Scaleform_GFx_DisplayObjectBase_SetDirtyFlag((uint64_t)(self));
+  value3 = (uint64_t *)self[0x1e];
   if (value3 != (uint64_t *)0x0) {
     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*value3));
     ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value3));
   }
-  Scaleform_ArrayDataBase_dtor_DisplayEntry((uint64_t)(argument1 + 0x1b));
-  Scaleform_GFx_InteractiveObject_dtor((uint64_t)(argument1));
+  Scaleform_ArrayDataBase_dtor_DisplayEntry((uint64_t)(self + 0x1b));
+  Scaleform_GFx_InteractiveObject_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_dtor
@@ -1096,15 +1096,15 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc(Scaleform_ArrayD
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth {
 extern uint64_t Scaleform_GFx_DisplayList_GetDisplayIndex(uint64_t);
 
-uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t argument1)
+uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
 {
-  int64_t value1;
+  int64_t displayIndex;
 
-  value1 = Scaleform_GFx_DisplayList_GetDisplayIndex((uint64_t)((int64_t *)(argument1 + 0xd8)));
-  if (value1 == -1) {
+  displayIndex = Scaleform_GFx_DisplayList_GetDisplayIndex((uint64_t)((int64_t *)(self + 0xd8)));
+  if (displayIndex == -1) {
     return 0;
   }
-  return *(uint64_t *)(*(int64_t *)(argument1 + 0xd8) + value1 * 0x10);
+  return *(uint64_t *)(*(int64_t *)(self + 0xd8) + displayIndex * 0x10);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth
 
@@ -3026,15 +3026,15 @@ struct Object {
     char subD8[0x228];
 };
 
-void Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent(Object* self, void* arg1, void* arg2)
+void Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent(Object* self, void* id, void* pkeyMask)
 {
     if (self)
         ++self->refCount;
 
     if (self->unk1d8())
     {
-        Scaleform_GFx_DisplayList_PropagateKeyEvent(self->subD8, arg1, arg2);
-        self->unk300(arg1, arg2);
+        Scaleform_GFx_DisplayList_PropagateKeyEvent(self->subD8, id, pkeyMask);
+        self->unk300(id, pkeyMask);
     }
 
     Scaleform_RefCountNTSImpl_Release((CountedPtr*)self);

@@ -217,9 +217,9 @@ struct T_f9f0 {
     char pad2[0x2c];
     void* p300;
 };
-void BGSProcedureHeadtrackExecState_CleanUp(int a1, T_f9f0** a2)
+void BGSProcedureHeadtrackExecState_CleanUp(int self, T_f9f0** arCleanUpContext)
 {
-    T_f9f0* t = *a2;
+    T_f9f0* t = *arCleanUpContext;
     if (t->p300) {
         AIProcess_ClearProcedureHeadTrackTarget(t->p300, t, 0);
         t->flags &= 0xffbfffffu;
@@ -698,10 +698,10 @@ struct Inner_100d0 { char pad[0x10]; void* f10; };
 struct Holder_100d0 { Inner_100d0* p; };
 struct Flags_100d0 { uint8_t b0 : 1; uint8_t b1 : 1; uint8_t rest : 6; };
 
-bool BGSProcedureBase_GetParam_BGSPackageDataBool_bool(void* a1, Holder_100d0* a2, uint32_t count, bool def)
+bool BGSProcedureBase_GetParam_BGSPackageDataBool_bool(void* self, Holder_100d0* arContext, uint32_t count, bool def)
 {
-    void* p10 = a2->p->f10;
-    void* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)a1 + 8, count, p10);
+    void* p10 = arContext->p->f10;
+    void* r = BGSProcedureBase_ParameterArray_GetParam_2((char*)self + 8, count, p10);
     if (r)
         return ((Flags_100d0*)((char*)r + 8))->b1;
     return def;
@@ -721,9 +721,9 @@ inline void* getField10(LocalB* b)
     return b->field10;
 }
 
-float BGSProcedureBase_GetParam_BGSPackageDataFloat_float(LocalA* a1, LocalB** a2, int a3, float f4)
+float BGSProcedureBase_GetParam_BGSPackageDataFloat_float(LocalA* self, LocalB** arContext, int auiParamIndex, float f4)
 {
-    void* p = BGSProcedureBase_ParameterArray_GetParam_2(&a1->field8, a3, getField10(*a2));
+    void* p = BGSProcedureBase_ParameterArray_GetParam_2(&self->field8, auiParamIndex, getField10(*arContext));
     return p ? ((LocalC*)p)->field10 : f4;
 }
 }   // namespace ns_BGSProcedureBase_GetParam_BGSPackageDataFloat_float
@@ -3070,10 +3070,10 @@ struct vc0 {
 };
 
 
-void BGSProcedureBase_InitActorLocation(__int64 a0)
+void BGSProcedureBase_InitActorLocation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s9();
     return;
 }
 }   // namespace ns_BGSProcedureBase_InitActorLocation

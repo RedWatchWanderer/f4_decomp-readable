@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hclClothData.h"
 
 // @f4 0x141e18060
 namespace ns_hclClothData_ctor_char {
@@ -281,7 +282,7 @@ int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
     if (*(uint8_t*)((uint8_t*)options + 4) != 0)
     {
         int32_t i = 0;
-        if (0 < *(int32_t*)((uint8_t*)aThis + 0x20))
+        if (0 < ((fields::hclClothData *)aThis)->m_simClothDatas_m_size)
         {
             int64_t off = 0;
             do
@@ -290,7 +291,7 @@ int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
                 if (sim != 0)
                 {
                     int j = 0;
-                    int64_t sd = *(int64_t*)(*(int64_t*)(aThis + 0x18) + off);
+                    int64_t sd = *(int64_t*)(*(int64_t *)&((fields::hclClothData *)aThis)->m_simClothDatas_m_data + off);
                     int64_t table = *(int64_t*)(*(int64_t*)((uint8_t*)sd + 0xd8) + (int64_t)*(int32_t*)((uint8_t*)options + 8) * 8);
                     uint32_t n = *(uint32_t*)((uint8_t*)sd + 0x40);
                     if (n != 0)
@@ -307,7 +308,7 @@ int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
                 }
                 i++;
                 off += 8;
-            } while (i < *(int32_t*)((uint8_t*)aThis + 0x20));
+            } while (i < ((fields::hclClothData *)aThis)->m_simClothDatas_m_size);
         }
     }
     return inst;

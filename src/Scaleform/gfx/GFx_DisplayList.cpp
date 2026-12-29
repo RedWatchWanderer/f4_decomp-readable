@@ -10,9 +10,9 @@
 namespace ns_Scaleform_Alg_LowerBound_DepthToIndexContainer {
 extern void Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Alg_LowerBound_DepthToIndexContainer(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Alg_LowerBound_DepthToIndexContainer(int64_t arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_Alg_LowerBoundSliced_DepthToIndexContainer((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_DepthToIndexContainer
@@ -21,9 +21,9 @@ void Scaleform_Alg_LowerBound_DepthToIndexContainer(int64_t argument1,uint64_t a
 namespace ns_Scaleform_Alg_LowerBound_DisplayEntry {
 extern void Scaleform_Alg_LowerBoundSliced_DisplayEntry(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Alg_LowerBound_DisplayEntry(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_Alg_LowerBound_DisplayEntry(int64_t arr,uint64_t val,uint64_t less)
 {
-  Scaleform_Alg_LowerBoundSliced_DisplayEntry((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 8)), (uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_Alg_LowerBoundSliced_DisplayEntry((uint64_t)(arr), (uint64_t)(0), (uint64_t)(*(uint64_t *)(arr + 8)), (uint64_t)(val), (uint64_t)(less));
   return;
 }
 }   // namespace ns_Scaleform_Alg_LowerBound_DisplayEntry
@@ -670,12 +670,12 @@ namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_uint64 {
 typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_GFx_DisplayList_AddEntryAtIndex(void);
 
-void Scaleform_GFx_DisplayList_AddDisplayObject(int64_t argument1,uint64_t argument2,uint64_t argument3,int64_t *argument4)
+void Scaleform_GFx_DisplayList_AddDisplayObject(int64_t self,uint64_t owner,uint64_t index,int64_t *ch)
 {
-  *(short *)(argument1 + 0x28) = *(short *)(argument1 + 0x28) + 1;
+  *(short *)(self + 0x28) = *(short *)(self + 0x28) + 1;
   Scaleform_GFx_DisplayList_AddEntryAtIndex();
-  *(uint16_t *)((int64_t)argument4 + 0x6a) = *(uint16_t *)((int64_t)argument4 + 0x6a) & 0xefef;
-                     ((Callback1V)(*(uint64_t *)(*argument4 + 0x248)))((uint64_t)(argument4));
+  *(uint16_t *)((int64_t)ch + 0x6a) = *(uint16_t *)((int64_t)ch + 0x6a) & 0xefef;
+                     ((Callback1V)(*(uint64_t *)(*ch + 0x248)))((uint64_t)(ch));
   return;
 }
 }   // namespace ns_Scaleform_GFx_DisplayList_AddDisplayObject_uint64
@@ -1126,21 +1126,21 @@ namespace Scaleform
 
 // @f4 0x1422057b0
 namespace ns_Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase {
-uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(uint64_t *argument1,int64_t argument2)
+uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(uint64_t *self,int64_t ch)
 {
-  uint64_t value1;
+  uint64_t index;
   int64_t *value2;
 
-  value1 = 0;
-  if (argument1[1] != 0) {
-    value2 = (int64_t *)*argument1;
+  index = 0;
+  if (self[1] != 0) {
+    value2 = (int64_t *)*self;
     do {
-      if (*value2 == argument2) {
-        return value1;
+      if (*value2 == ch) {
+        return index;
       }
-      value1 = value1 + 1;
+      index = index + 1;
       value2 = value2 + 2;
-    } while (value1 < (uint64_t)argument1[1]);
+    } while (index < (uint64_t)self[1]);
   }
   return 0xffffffffffffffff;
 }
@@ -2804,14 +2804,14 @@ namespace ns_Scaleform_GFx_DisplayList_RemoveEntryAtIndex {
 extern void Scaleform_ArrayBase_RemoveAt_DisplayList(uint64_t, uint64_t);
 extern void Scaleform_GFx_DisplayList_RemoveFromRenderTree(void);
 
-void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(int64_t self,uint64_t owner,uint64_t index)
 {
   Scaleform_GFx_DisplayList_RemoveFromRenderTree();
-  Scaleform_ArrayBase_RemoveAt_DisplayList((uint64_t)(argument1), (uint64_t)(argument3));
-  *(short *)(argument1 + 0x28) = *(short *)(argument1 + 0x28) + 1;
-  *(uint64_t *)(argument1 + 0x20) = 0;
-  if ((*(uint8_t *)(argument1 + 0x2a) & 2) != 0) {
-    *(uint8_t *)(argument1 + 0x2a) = *(uint8_t *)(argument1 + 0x2a) | 1;
+  Scaleform_ArrayBase_RemoveAt_DisplayList((uint64_t)(self), (uint64_t)(index));
+  *(short *)(self + 0x28) = *(short *)(self + 0x28) + 1;
+  *(uint64_t *)(self + 0x20) = 0;
+  if ((*(uint8_t *)(self + 0x2a) & 2) != 0) {
+    *(uint8_t *)(self + 0x2a) = *(uint8_t *)(self + 0x2a) | 1;
   }
   return;
 }

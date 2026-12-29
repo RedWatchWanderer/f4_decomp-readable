@@ -94,7 +94,7 @@ struct Cls {
     uint8_t unk00[0x10];
 };
 
-extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* a2, float a3, void* a4)
+extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* arLocation, float afRadius, void* afOutHeight)
 {
     void* r = BSPathingLocation_GetCell(&self->unk00[0x10]);
     RefCounted* rbx = *reinterpret_cast<RefCounted**>(r);
@@ -106,7 +106,7 @@ extern "C" bool PathBuilderFlight_GetMaximumHeightAtLocation(Cls* self, void* a2
     reinterpret_cast<void(*)(void*, void**)>(vtbl[6])(rbx, &local);
     void* rcx = local;
     void** vtbl2 = *reinterpret_cast<void***>(rcx);
-    bool result = reinterpret_cast<bool(*)(void*, void*, float, void*)>(vtbl2[2])(rcx, a2, a3, a4);
+    bool result = reinterpret_cast<bool(*)(void*, void*, float, void*)>(vtbl2[2])(rcx, arLocation, afRadius, afOutHeight);
     RefCounted* rcx2 = static_cast<RefCounted*>(local);
     if (rcx2 != nullptr) {
         if (_InterlockedDecrement(&rcx2->refCount) == 0) {
@@ -1699,14 +1699,14 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
-void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(int64_t *argument1)
+void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(int64_t *self)
 
 {
   int64_t *value1;
-  uint64_t value2;
+  uint64_t threadScrapHeap;
   int64_t *value3;
 
-  value1 = (int64_t *)*argument1;
+  value1 = (int64_t *)*self;
   if (value1 != (int64_t *)0x0) {
     value3 = (int64_t *)*value1;
     if (value3 != value1) {
@@ -1715,13 +1715,13 @@ void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(int64_
         if (MemoryManager_Instance_uiinitFence != 2) {
           MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
         }
-        value2 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-        ScrapHeap_Deallocate((uint64_t)(value2),(uint64_t)(value3));
+        threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
+        ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value3));
         value3 = value1;
-      } while (value1 != (int64_t *)*argument1);
+      } while (value1 != (int64_t *)*self);
     }
-    *(int64_t *)(*argument1 + 8) = *argument1;
-    *(int64_t *)*argument1 = *argument1;
+    *(int64_t *)(*self + 8) = *self;
+    *(int64_t *)*self = *self;
   }
   return;
 }

@@ -38,20 +38,20 @@ struct NiPoint3
 };
 
 bool NiCollisionUtils_IntersectTriangle(const NiPoint3& origin, const NiPoint3& direction,
-                   const NiPoint3& v0, const NiPoint3& v1, const NiPoint3& v2,
+                   const NiPoint3& kV1, const NiPoint3& kV2, const NiPoint3& kV3,
                    bool frontOnly, NiPoint3& hit, float& distance, float& u, float& v)
 {
     NiPoint3 edge1, edge2, p, offset, q;
-    edge1 = v1;
-    edge1 -= v0;
-    edge2 = v2;
-    edge2 -= v0;
+    edge1 = kV2;
+    edge1 -= kV1;
+    edge2 = kV3;
+    edge2 -= kV1;
     p.SetCross(direction, edge2);
     const float det = edge1.Dot(p);
 
     if (det >= 1.0e-5f) {
         offset = origin;
-        offset -= v0;
+        offset -= kV1;
         u = offset.Dot(p);
         if (u < 0.0f || u > det)
             return false;
@@ -64,7 +64,7 @@ bool NiCollisionUtils_IntersectTriangle(const NiPoint3& origin, const NiPoint3& 
             return false;
     } else if (det <= -1.0e-5f && !frontOnly) {
         offset = origin;
-        offset -= v0;
+        offset -= kV1;
         u = offset.Dot(p);
         if (u > 0.0f || u < det)
             return false;

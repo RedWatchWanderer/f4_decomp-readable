@@ -12,6 +12,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkRefObj.h"
+#include "fields/hkbGetHandleOnBoneModifier.h"
 
 // @f4 0x141edd930
 namespace ns_hkbGetHandleOnBoneModifier_ctor {
@@ -61,17 +62,17 @@ extern uint8_t hkbGetHandleOnBoneModifier_vftable[];
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 extern void hkbNode_ctor(void);
 
-uint64_t * hkbGetHandleOnBoneModifier_ctor(uint64_t *argument1,int64_t argument2)
+uint64_t * hkbGetHandleOnBoneModifier_ctor(uint64_t *self,int64_t mod)
 {
   hkbNode_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(hkbModifier_vftable);
-  *(uint8_t *)(argument1 + 10) = *(uint8_t *)(argument2 + 0x50);
-  *argument1 = reinterpret_cast<uint64_t>(hkbGetHandleOnBoneModifier_vftable);
-  argument1[0xb] = 0;
-  hkStringPtr_ctor_2((uint64_t)(argument1 + 0xc), (uint64_t)(argument2 + 0x60));
-  *(uint16_t *)(argument1 + 0xd) = *(uint16_t *)(argument2 + 0x68);
-  *(uint16_t *)((int64_t)argument1 + 0x6a) = *(uint16_t *)(argument2 + 0x6a);
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(hkbModifier_vftable);
+  *(uint8_t *)(self + 10) = *(uint8_t *)(mod + 0x50);
+  *self = reinterpret_cast<uint64_t>(hkbGetHandleOnBoneModifier_vftable);
+  self[0xb] = 0;
+  hkStringPtr_ctor_2((uint64_t)(self + 0xc), (uint64_t)(mod + 0x60));
+  *(uint16_t *)(self + 0xd) = *(uint16_t *)(mod + 0x68);
+  *(uint16_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_animationBoneIndex = *(uint16_t *)(mod + 0x6a);
+  return self;
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_ctor_2
 
@@ -384,19 +385,19 @@ namespace ns_hkbGetHandleOnBoneModifier_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 extern uint64_t hkbVariableBindingSet_findBindingByMemberPath(uint64_t, uint64_t);
 
-uint8_t hkbGetHandleOnBoneModifier_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint8_t hkbGetHandleOnBoneModifier_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
   int64_t value1;
-  int64_t value2;
+  int64_t findBindingByMemberPath;
   bool value3;
   bool value4;
   uint8_t value5;
 
-  value1 = *(int64_t *)(argument1 + 0x10);
-  if (*(short *)(argument1 + 0x68) < 0) {
+  value1 = *(int64_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_variableBindingSet_m_pntr;
+  if (((fields::hkbGetHandleOnBoneModifier *)self)->m_ragdollBoneIndex < 0) {
     if (value1 != 0) {
-      value2 = hkbVariableBindingSet_findBindingByMemberPath((uint64_t)(value1), (uint64_t)("ragdollBoneIndex"));
-      if (value2 != 0) goto finish;
+      findBindingByMemberPath = hkbVariableBindingSet_findBindingByMemberPath((uint64_t)(value1), (uint64_t)("ragdollBoneIndex"));
+      if (findBindingByMemberPath != 0) goto finish;
     }
     value3 = false;
   }
@@ -404,7 +405,7 @@ uint8_t hkbGetHandleOnBoneModifier_isValid(int64_t argument1,uint64_t argument2,
 finish:
     value3 = true;
   }
-  if (*(short *)(argument1 + 0x6a) < 0) {
+  if (((fields::hkbGetHandleOnBoneModifier *)self)->m_animationBoneIndex < 0) {
     if (value1 != 0) {
       value1 = hkbVariableBindingSet_findBindingByMemberPath((uint64_t)(value1), (uint64_t)("animationBoneIndex"));
       if (value1 != 0) goto done;
@@ -416,7 +417,7 @@ done:
     value4 = true;
   }
   if ((value3) && (value4)) {
-    hkStringPtr_operator_assign_char((uint64_t)(argument3), (uint64_t)("The animation and the ragdoll bone cannot both be set."));
+    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("The animation and the ragdoll bone cannot both be set."));
     value5 = 0;
   }
   else {
@@ -433,7 +434,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbGetHandleOnBoneModifier_ctor(uint64_t, uint64_t);
 
-void hkbGetHandleOnBoneModifier_cloneNode(uint64_t argument1)
+void hkbGetHandleOnBoneModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -442,7 +443,7 @@ void hkbGetHandleOnBoneModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbGetHandleOnBoneModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbGetHandleOnBoneModifier_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbGetHandleOnBoneModifier_cloneNode

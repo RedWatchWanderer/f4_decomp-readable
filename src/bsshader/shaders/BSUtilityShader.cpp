@@ -19,14 +19,14 @@ extern unsigned char BSUtilityShader_vftable_NiRefObject[];
 extern unsigned char BSUtilityShader_vftable_BSReloadShaderI[];
 extern uint64_t BSUtilityShader_pInstance;
 
-uint64_t BSUtilityShader_ctor(uint64_t arg1)
+uint64_t BSUtilityShader_ctor(uint64_t self)
 {
-    BSShader_ctor(arg1, reinterpret_cast<uintptr_t>(str_Utility));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 1;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSUtilityShader_vftable_NiRefObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSUtilityShader_vftable_BSReloadShaderI);
-    BSUtilityShader_pInstance = arg1;
-    return arg1;
+    BSShader_ctor(self, reinterpret_cast<uintptr_t>(str_Utility));
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSUtilityShader_vftable_NiRefObject);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSUtilityShader_vftable_BSReloadShaderI);
+    BSUtilityShader_pInstance = self;
+    return self;
 }
 }   // namespace ns_BSUtilityShader_ctor
 

@@ -497,10 +497,10 @@ float AimModelDistanceSqFunctor::operator()(float afAngle1, float afRadius1, flo
 namespace ns_AimModel_lambda_f0b5c00c_helper_func_cdecl {
 extern float BSAngleWrapAndAbs(float angle);
 
-extern "C" float AimModel_lambda_f0b5c00c_helper_func_cdecl(float a1, float r1, float a2, float r2) {
+extern "C" float AimModel_lambda_f0b5c00c_helper_func_cdecl(float afAngle1, float r1, float afAngle2, float r2) {
     float r1Sq = r1 * r1;
     float r2Sq = r2 * r2;
-    return (r1Sq + r2Sq) - (cosf(BSAngleWrapAndAbs(a1 - a2)) * (r1 * 2.0f * r2));
+    return (r1Sq + r2Sq) - (cosf(BSAngleWrapAndAbs(afAngle1 - afAngle2)) * (r1 * 2.0f * r2));
 }
 }   // namespace ns_AimModel_lambda_f0b5c00c_helper_func_cdecl
 
@@ -991,9 +991,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_40d6f3c0(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {

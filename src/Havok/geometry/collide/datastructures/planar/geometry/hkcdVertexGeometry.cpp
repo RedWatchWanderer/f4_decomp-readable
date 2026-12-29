@@ -25,15 +25,15 @@ namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor {
 extern uint8_t hkcdVertexGeometry_VPolygonCollectionBase_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_clear(void);
 
-uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor(uint64_t *argument1)
+uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(hkcdVertexGeometry_VPolygonCollectionBase_vftable);
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *(uint32_t *)((int64_t)self + 0x1c) = 0x80000000;
+  self[2] = 0;
+  *(uint32_t *)(self + 3) = 0;
+  *self = reinterpret_cast<uint64_t>(hkcdVertexGeometry_VPolygonCollectionBase_vftable);
   hkcdPlanarGeometryPrimitives_Collection_28_clear();
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor
 
@@ -42,15 +42,15 @@ namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor_2 {
 extern uint8_t hkcdVertexGeometry_VPolygonCollectionBase_vftable[];
 extern void hkcdPlanarGeometryPrimitives_Collection_28_copy(void);
 
-uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor_2(uint64_t *argument1)
+uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor_2(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 0x80000000;
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  *argument1 = reinterpret_cast<uint64_t>(hkcdVertexGeometry_VPolygonCollectionBase_vftable);
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *(uint32_t *)((int64_t)self + 0x1c) = 0x80000000;
+  self[2] = 0;
+  *(uint32_t *)(self + 3) = 0;
+  *self = reinterpret_cast<uint64_t>(hkcdVertexGeometry_VPolygonCollectionBase_vftable);
   hkcdPlanarGeometryPrimitives_Collection_28_copy();
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_ctor_2
 
@@ -574,15 +574,15 @@ void hkDeallocateStack_hkcdVertexGeometryImpl_VertexPlanePair(void* ptr, int n) 
 namespace ns_hkAlgorithm_quickSort_hkcdVertexGeometryImpl {
 extern void hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl(uint64_t, uint64_t, uint32_t, uint64_t);
 
-void hkAlgorithm_quickSort_hkcdVertexGeometryImpl(uint64_t argument1,int argument2,uint64_t *argument3)
+void hkAlgorithm_quickSort_hkcdVertexGeometryImpl(uint64_t pArr,int iSize,uint64_t *cmpLess)
 {
   uint64_t frame28[3];
 
-  if (1 < argument2) {
-    frame28[0] = *argument3;
-    frame28[1] = argument3[1];
-    frame28[2] = argument3[2];
-    hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl((uint64_t)(argument1), (uint64_t)(0), (uint32_t)(argument2 + -1), (uint64_t)(frame28));
+  if (1 < iSize) {
+    frame28[0] = *cmpLess;
+    frame28[1] = cmpLess[1];
+    frame28[2] = cmpLess[2];
+    hkAlgorithm_quickSortRecursive_hkcdVertexGeometryImpl((uint64_t)(pArr), (uint64_t)(0), (uint32_t)(iSize + -1), (uint64_t)(frame28));
   }
   return;
 }
@@ -3848,60 +3848,60 @@ void hkArray<Elem, LocalAlloc>::setSize(int n) {
 
 // @f4 0x141fe96b0
 namespace ns_hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap {
-void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap
 
 // @f4 0x141fe96e0
 namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap {
-void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap
 
 // @f4 0x141fe9710
 namespace ns_hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap {
-void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap

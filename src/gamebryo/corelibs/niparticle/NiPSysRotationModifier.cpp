@@ -49,8 +49,8 @@ void NiPSysRotationModifier_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u4c = (unsigned char)apThis->u4c;
 	apArg1->u40 = apThis->u40;
 	apArg1->u44 = apThis->u44;
-	unsigned int v0 = apThis->u48;
-	apArg1->u48 = v0;
+	unsigned int u482 = apThis->u48;
+	apArg1->u48 = u482;
 }
 }   // namespace ns_NiPSysRotationModifier_CopyMembers
 

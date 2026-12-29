@@ -370,19 +370,19 @@ void NiPosData::SetAnim(void* pkKeys, unsigned int uiNumKeys, int eType)
 namespace ns_NiPosData_GuaranteeKeysAtStartAndEnd {
 uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, uint64_t, float, float);
 
-void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t arg1, float arg2, float arg3)
+void NiPosData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
     uint64_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (value1 <= 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     outputValue1 = value2;
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, value3, reinterpret_cast<uintptr_t>(&outputValue1), arg1 + 0x10, arg2, arg3);
+    NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, value3, reinterpret_cast<uintptr_t>(&outputValue1), self + 0x10, fStartTime, fEndTime);
     const uint64_t value6 = outputValue1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value6;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
     return;
 }
 }   // namespace ns_NiPosData_GuaranteeKeysAtStartAndEnd

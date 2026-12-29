@@ -933,31 +933,31 @@ extern uint8_t std_basic_filebuf_char_std_char_traits_char_vftable[];
 extern uint8_t* imp_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ;
 extern uint8_t* imp_Init_basic_streambuf_DU_char_traits_D_std_std_IEAAXXZ;
 
-uint64_t std_basic_filebuf_char_std_char_traits_char_ctor(uint64_t a0, uint64_t a1)
+uint64_t std_basic_filebuf_char_std_char_traits_char_ctor(uint64_t self, uint64_t _File)
 {
     uint64_t v0;
     uint32_t t0;
     ((void (*)())imp_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ)();
-    *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x88) = (uint8_t)0x0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0) = (uint64_t)std_basic_filebuf_char_std_char_traits_char_vftable;
-    *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x81) = (uint8_t)0x0;
-    ((void (*)(uint64_t))imp_Init_basic_streambuf_DU_char_traits_D_std_std_IEAAXXZ)(a0);
-    if ((a1 != (uint64_t)0)) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x38) = a1;
-        *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x40) = a1;
-        *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18) = (a1 + (uint64_t)0x10);
-        *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20) = (a1 + (uint64_t)0x10);
-        *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x50) = (a1 + (uint64_t)8);
-        *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x58) = (a1 + (uint64_t)8);
-        v0 = a1;
+    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x88) = (uint8_t)0x0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)std_basic_filebuf_char_std_char_traits_char_vftable;
+    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x81) = (uint8_t)0x0;
+    ((void (*)(uint64_t))imp_Init_basic_streambuf_DU_char_traits_D_std_std_IEAAXXZ)(self);
+    if ((_File != (uint64_t)0)) {
+        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x38) = _File;
+        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x40) = _File;
+        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18) = (_File + (uint64_t)0x10);
+        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20) = (_File + (uint64_t)0x10);
+        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x50) = (_File + (uint64_t)8);
+        *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x58) = (_File + (uint64_t)8);
+        v0 = _File;
     } else {
         v0 = (uint64_t)0;
     }
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x90) = v0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x90) = v0;
     t0 = std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
-    *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x78) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x84) = t0;
-    return a0;
+    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x78) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x84) = t0;
+    return self;
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_ctor
 
@@ -1024,7 +1024,7 @@ namespace ns_std_basic_ostream_Sentry_base_ctor {
 
 extern uint8_t* imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ;
 
-uint64_t std_basic_ostream_Sentry_base_ctor(uint8_t* a0, uint8_t* a1)
+uint64_t std_basic_ostream_Sentry_base_ctor(uint8_t* self, uint8_t* _Ostr)
 {
     uint64_t t0;
     int32_t t1;
@@ -1033,18 +1033,18 @@ uint64_t std_basic_ostream_Sentry_base_ctor(uint8_t* a0, uint8_t* a1)
     uint64_t t4;
     int32_t t5;
     uint64_t r6;
-    *(uint64_t*)(a0) = (uint64_t)a1;
-    t0 = *(uint64_t*)(a1);
+    *(uint64_t*)(self) = (uint64_t)_Ostr;
+    t0 = *(uint64_t*)(_Ostr);
     t1 = *(int32_t*)((uint8_t*)(uint8_t*)t0 + 0x4);
-    r2 = ((uint64_t (*)(uint64_t))imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(((uint64_t)(int64_t)t1 + (uint64_t)a1));
+    r2 = ((uint64_t (*)(uint64_t))imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(((uint64_t)(int64_t)t1 + (uint64_t)_Ostr));
     if ((r2 != (uint64_t)0)) {
-        t3 = *(uint64_t*)(a0);
+        t3 = *(uint64_t*)(self);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         t5 = *(int32_t*)((uint8_t*)(uint8_t*)t4 + 0x4);
         r6 = ((uint64_t (*)(uint64_t, uint64_t))imp_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(((uint64_t)(int64_t)t5 + t3), t3);
         ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r6) + 0x8))(r6);
     }
-    return (uint64_t)a0;
+    return (uint64_t)self;
 }
 }   // namespace ns_std_basic_ostream_Sentry_base_ctor
 
@@ -2285,18 +2285,18 @@ __m128 DirectX_XMLoadFloat4(const float* values)
 namespace ns_DirectX_PackedVector_XMLoadHalf4 {
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
-__m128 DirectX_PackedVector_XMLoadHalf4(uint64_t arg1)
+__m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
 {
     __m128 vectorValue1;
-    const uint16_t value91 = *reinterpret_cast<const uint16_t*>(arg1);
+    const uint16_t value91 = *reinterpret_cast<const uint16_t*>(pSource);
     const float callResult121 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value91));
-    const uint16_t value171 = *reinterpret_cast<const uint16_t*>(arg1 + 0x2);
+    const uint16_t value171 = *reinterpret_cast<const uint16_t*>(pSource + 0x2);
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1)) = callResult121;
     const float callResult271 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value171));
-    const uint16_t value321 = *reinterpret_cast<const uint16_t*>(arg1 + 0x4);
+    const uint16_t value321 = *reinterpret_cast<const uint16_t*>(pSource + 0x4);
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 4) = callResult271;
     const float callResult421 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value321));
-    const uint16_t value471 = *reinterpret_cast<const uint16_t*>(arg1 + 0x6);
+    const uint16_t value471 = *reinterpret_cast<const uint16_t*>(pSource + 0x6);
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 8) = callResult421;
     const float callResult571 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value471));
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 12) = callResult571;
@@ -2399,21 +2399,21 @@ namespace ns_std_basic_filebuf_char_std_char_traits_char_Init {
 extern uint32_t std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
 extern uint8_t* imp_Init_basic_streambuf_DU_char_traits_D_std_std_IEAAXXZ;
 
-void std_basic_filebuf_char_std_char_traits_char_Init(uint8_t* self, uint8_t* a1, int32_t a2)
+void std_basic_filebuf_char_std_char_traits_char_Init(uint8_t* self, uint8_t* _File, int32_t _Which)
 {
     uint8_t* v0;
     uint32_t t0;
     *(uint8_t*)(self + 0x81) = (uint8_t)0x0;
-    *(uint8_t*)(self + 0x88) = (uint8_t)((uint32_t)a2 == 1);
+    *(uint8_t*)(self + 0x88) = (uint8_t)((uint32_t)_Which == 1);
     ((void (*)())imp_Init_basic_streambuf_DU_char_traits_D_std_std_IEAAXXZ)();
-    if (((uint64_t)a1 != (uint64_t)0)) {
-        *(uint64_t*)(self + 0x38) = (uint64_t)a1;
-        *(uint64_t*)(self + 0x40) = (uint64_t)a1;
-        *(uint64_t*)(self + 0x18) = (uint64_t)(a1 + 0x10);
-        *(uint64_t*)(self + 0x20) = (uint64_t)(a1 + 0x10);
-        *(uint64_t*)(self + 0x50) = (uint64_t)(a1 + 0x8);
-        *(uint64_t*)(self + 0x58) = (uint64_t)(a1 + 0x8);
-        v0 = a1;
+    if (((uint64_t)_File != (uint64_t)0)) {
+        *(uint64_t*)(self + 0x38) = (uint64_t)_File;
+        *(uint64_t*)(self + 0x40) = (uint64_t)_File;
+        *(uint64_t*)(self + 0x18) = (uint64_t)(_File + 0x10);
+        *(uint64_t*)(self + 0x20) = (uint64_t)(_File + 0x10);
+        *(uint64_t*)(self + 0x50) = (uint64_t)(_File + 0x8);
+        *(uint64_t*)(self + 0x58) = (uint64_t)(_File + 0x8);
+        v0 = _File;
     } else {
         v0 = 0;
     }
@@ -2474,14 +2474,14 @@ void std_basic_filebuf_char_std_char_traits_char_Lock(FileHolder* holder)
 
 // @f4 0x1402623a0
 namespace ns_std_String_val_std_Simple_types_char_Myptr {
-uint64_t std_String_val_std_Simple_types_char_Myptr(uint64_t arg1)
+uint64_t std_String_val_std_Simple_types_char_Myptr(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(value1 < 16)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         return value2;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_std_String_val_std_Simple_types_char_Myptr
 

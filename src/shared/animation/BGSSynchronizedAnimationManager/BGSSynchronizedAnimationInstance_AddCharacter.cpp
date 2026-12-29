@@ -324,7 +324,7 @@ public:
     virtual void Unk04D();
     virtual void Unk04E();
     virtual void Unk04F();
-    virtual void LoadPartial();
+    virtual void Unk050();
     virtual void Unk051();
     virtual void Unk052();
     virtual void Unk053();
@@ -332,7 +332,7 @@ public:
     virtual void Unk055();
     virtual void Unk056();
     virtual void Unk057();
-    virtual void LoadEdit();
+    virtual void Unk058();
     virtual void Unk059();
     virtual void Unk05A();
     virtual void Unk05B();
@@ -340,7 +340,7 @@ public:
     virtual void Unk05D();
     virtual void Unk05E();
     virtual void Unk05F();
-    virtual void CreateDuplicateForm();
+    virtual void Unk060();
     virtual void Unk061();
     virtual void Unk062();
     virtual void Unk063();
@@ -348,7 +348,7 @@ public:
     virtual void Unk065();
     virtual void Unk066();
     virtual void Unk067();
-    virtual void AddChange();
+    virtual void Unk068();
     virtual void Unk069();
     virtual void Unk06A();
     virtual void Unk06B();
@@ -356,7 +356,7 @@ public:
     virtual void Unk06D();
     virtual void Unk06E();
     virtual void Unk06F();
-    virtual void RemoveChange();
+    virtual void Unk070();
     virtual void Unk071();
     virtual void Unk072();
     virtual void Unk073();
@@ -364,7 +364,7 @@ public:
     virtual void Unk075();
     virtual void Unk076();
     virtual void Unk077();
-    virtual void FindInFileFast();
+    virtual void Unk078();
     virtual void Unk079();
     virtual void Unk07A();
     virtual void Unk07B();
@@ -372,7 +372,7 @@ public:
     virtual void Unk07D();
     virtual void Unk07E();
     virtual void Unk07F();
-    virtual void CheckSaveGame();
+    virtual void Unk080();
     virtual void Unk081();
     virtual void Unk082();
     virtual void Unk083();
@@ -380,7 +380,7 @@ public:
     virtual void Unk085();
     virtual void Unk086();
     virtual void Unk087();
-    virtual void SaveGame();
+    virtual void Unk088();
     virtual void Unk089();
     virtual void Unk08A();
     virtual void Unk08B();
@@ -388,7 +388,7 @@ public:
     virtual void Unk08D();
     virtual void Unk08E();
     virtual void Unk08F();
-    virtual void LoadGame();
+    virtual void Unk090();
     virtual void Unk091();
     virtual void Unk092();
     virtual void Unk093();

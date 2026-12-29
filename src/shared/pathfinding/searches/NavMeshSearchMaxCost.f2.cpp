@@ -296,8 +296,8 @@ unsigned char BSNavmeshSearchFilters_CanCrossEdge();
 
 unsigned char BSNavmeshSearchMaxCostFilters_CanCrossEdge(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 {
-	unsigned char r0 = BSNavmeshSearchFilters_CanCrossEdge();
-	if ((unsigned char)r0)
+	unsigned char canCrossEdge = BSNavmeshSearchFilters_CanCrossEdge();
+	if ((unsigned char)canCrossEdge)
 	{
 	float v0 = apArg1->f50 + apArg2->f0;
 	if ((v0) < apThis->f1c0)

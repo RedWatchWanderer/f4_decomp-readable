@@ -8,6 +8,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkbDockingGenerator.h"
 
 // @f4 0x141fcb430
 namespace ns_hkbDockingGenerator_createInternalState {
@@ -33,24 +34,24 @@ hkbDockingGeneratorInternalState* hkbDockingGenerator_createInternalState()
 
 // @f4 0x141fcb480
 namespace ns_hkbDockingGenerator_getInternalState {
-void hkbDockingGenerator_getInternalState(int64_t argument1,int64_t argument2)
+void hkbDockingGenerator_getInternalState(int64_t self,int64_t internalStateOut)
 {
-  *(uint32_t *)(argument2 + 0x10) = *(uint32_t *)(argument1 + 200);
-  *(uint32_t *)(argument2 + 0x14) = *(uint32_t *)(argument1 + 0xcc);
-  *(uint32_t *)(argument2 + 0x18) = *(uint32_t *)(argument1 + 0xd0);
-  *(uint32_t *)(argument2 + 0x1c) = *(uint32_t *)(argument1 + 0xd4);
+  *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_localTime;
+  *(uint32_t *)(internalStateOut + 0x14) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_previousLocalTime;
+  *(uint32_t *)(internalStateOut + 0x18) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalStartLocalTime;
+  *(uint32_t *)(internalStateOut + 0x1c) = *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalEndLocalTime;
   return;
 }
 }   // namespace ns_hkbDockingGenerator_getInternalState
 
 // @f4 0x141fcb4b0
 namespace ns_hkbDockingGenerator_setInternalState {
-void hkbDockingGenerator_setInternalState(int64_t argument1,int64_t argument2)
+void hkbDockingGenerator_setInternalState(int64_t self,int64_t internalStateIn)
 {
-  *(uint32_t *)(argument1 + 200) = *(uint32_t *)(argument2 + 0x10);
-  *(uint32_t *)(argument1 + 0xcc) = *(uint32_t *)(argument2 + 0x14);
-  *(uint32_t *)(argument1 + 0xd0) = *(uint32_t *)(argument2 + 0x18);
-  *(uint32_t *)(argument1 + 0xd4) = *(uint32_t *)(argument2 + 0x1c);
+  *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_localTime = *(uint32_t *)(internalStateIn + 0x10);
+  *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_previousLocalTime = *(uint32_t *)(internalStateIn + 0x14);
+  *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalStartLocalTime = *(uint32_t *)(internalStateIn + 0x18);
+  *(uint32_t *)&((fields::hkbDockingGenerator *)self)->m_intervalEndLocalTime = *(uint32_t *)(internalStateIn + 0x1c);
   return;
 }
 }   // namespace ns_hkbDockingGenerator_setInternalState

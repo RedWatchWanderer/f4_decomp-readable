@@ -285,32 +285,32 @@ uint64_t BSPlatform_BSAsyncRequest_ctor_char();
 
 extern unsigned char BSPlatform_BSDownloadRequest_vftable[];
 
-uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t self, uint64_t rhs)
 {
     BSPlatform_BSAsyncRequest_ctor_char();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSPlatform_BSDownloadRequest_vftable);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x60) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x68);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg2 + 0x70);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x70) = value8;
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg2 + 0x78);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x78) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = value10;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
-    const uint16_t value14 = *reinterpret_cast<const uint16_t*>(arg2 + 0x88);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x88) = static_cast<uint16_t>(static_cast<uint32_t>(value14));
-    const uint16_t value16 = *reinterpret_cast<const uint16_t*>(arg2 + 0x8a);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x8a) = static_cast<uint16_t>(static_cast<uint32_t>(value16));
-    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(arg2 + 0x80);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = value18;
-    *reinterpret_cast<uint32_t*>(arg2 + 0x88) = 0;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x68) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x70) = static_cast<uint64_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSPlatform_BSDownloadRequest_vftable);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(rhs + 0x60);
+    *reinterpret_cast<uint64_t*>(rhs + 0x60) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x60) = value3;
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(rhs + 0x68);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = value6;
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(rhs + 0x70);
+    *reinterpret_cast<uint64_t*>(self + 0x70) = value8;
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(rhs + 0x78);
+    *reinterpret_cast<uint64_t*>(rhs + 0x78) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x78) = value10;
+    *reinterpret_cast<uint64_t*>(self + 0x80) = static_cast<uint64_t>(0);
+    const uint16_t value14 = *reinterpret_cast<const uint16_t*>(rhs + 0x88);
+    *reinterpret_cast<uint16_t*>(self + 0x88) = static_cast<uint16_t>(static_cast<uint32_t>(value14));
+    const uint16_t value16 = *reinterpret_cast<const uint16_t*>(rhs + 0x8a);
+    *reinterpret_cast<uint16_t*>(self + 0x8a) = static_cast<uint16_t>(static_cast<uint32_t>(value16));
+    const uint64_t value18 = *reinterpret_cast<const uint64_t*>(rhs + 0x80);
+    *reinterpret_cast<uint64_t*>(rhs + 0x80) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x80) = value18;
+    *reinterpret_cast<uint32_t*>(rhs + 0x88) = 0;
+    *reinterpret_cast<uint64_t*>(rhs + 0x68) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(rhs + 0x70) = static_cast<uint64_t>(0);
+    return self;
 }
 }   // namespace ns_BSPlatform_BSDownloadRequest_ctor_BSAsyncRequest
 
@@ -542,16 +542,16 @@ void BSPlatform_BSAsyncRequest_dtor_BSModsManager(Object*);
 
 void BSPlatform_BSUploadRequest_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u70;
+	unsigned __int64 u702 = apThis->u70;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	Type1_60* v1 = apThis->p60;
-	if (v1)
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u702, false);
+	Type1_60* p602 = apThis->p60;
+	if (p602)
 	{
-	v1->V0(1);
+	p602->V0(1);
 	}
 	BSPlatform_BSAsyncRequest_dtor_BSModsManager(apThis);
 }

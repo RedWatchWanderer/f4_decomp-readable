@@ -1055,7 +1055,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -1080,7 +1080,7 @@ void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const Qu
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_ViewCaster
@@ -4187,15 +4187,15 @@ void BSTOptional_NiPoint3_SetValue(char* self, const float* val) {
 
 // @f4 0x1409e4da0
 namespace ns_BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster {
-uint32_t BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t arg1, uint64_t arg2)
+uint32_t BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_t arValue)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value2;
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arValue);
+    *reinterpret_cast<uint32_t*>(self) = value2;
     if (value1 != 0) {
         return value2;
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x4) = 1;
+    *reinterpret_cast<uint8_t*>(self + 0x4) = 1;
     return value2;
 }
 }   // namespace ns_BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster

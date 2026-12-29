@@ -1374,7 +1374,7 @@ extern int CombatPathDestinationNone_GetClassType_local_static_guard;
 extern int CombatPathDestinationNone_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatBehaviorMisc(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatBehaviorMisc(void* self, int auiType)
 {
     int& flag = CombatPathDestinationNone_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
@@ -1383,9 +1383,9 @@ void* CombatPathT_GetPathDestination_CombatBehaviorMisc(void* a1, int a2)
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         CombatPathDestinationNone_GetClassType_uiclassType = result;
     }
-    if (CombatPathDestinationNone_GetClassType_uiclassType == a2 && a1 != nullptr)
+    if (CombatPathDestinationNone_GetClassType_uiclassType == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0xd0;
+        return static_cast<char*>(self) + 0xd0;
     }
     return nullptr;
 }
@@ -1475,7 +1475,7 @@ extern int CombatPathDestinationNone_GetClassType_local_static_guard;
 extern int CombatPathDestinationNone_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void* self, int auiType)
 {
     int& flag = CombatPathDestinationNone_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
@@ -1484,9 +1484,9 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestGeneric_
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         CombatPathDestinationNone_GetClassType_uiclassType = result;
     }
-    if (CombatPathDestinationNone_GetClassType_uiclassType == a2 && a1 != nullptr)
+    if (CombatPathDestinationNone_GetClassType_uiclassType == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0xb0;
+        return static_cast<char*>(self) + 0xb0;
     }
     return nullptr;
 }
@@ -1534,7 +1534,7 @@ extern int CombatPathDestinationNone_GetClassType_uiclassType;
 
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void* self, int auiType)
 {
     if ((CombatPathDestinationNone_GetClassType_local_static_guard & 1) == 0)
     {
@@ -1542,12 +1542,12 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatP
         CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
     }
 
-    if (CombatPathDestinationNone_GetClassType_uiclassType != a2 || a1 == nullptr)
+    if (CombatPathDestinationNone_GetClassType_uiclassType != auiType || self == nullptr)
     {
         return nullptr;
     }
 
-    return reinterpret_cast<uint8_t*>(a1) + 0x78;
+    return reinterpret_cast<uint8_t*>(self) + 0x78;
 }
 }   // namespace ns_CombatPathT_GetPathDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation
 
@@ -1657,12 +1657,12 @@ uint8_t* CombatPathT_GetPathRequest_CombatBehaviorMisc_2(Actor* object, uint32_t
 namespace ns_CombatPathT_GetPathRequest_CombatBehaviorMisc_3 {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatBehaviorMisc_3(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatBehaviorMisc_3(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x98;
+        return static_cast<char*>(self) + 0x98;
     }
     return nullptr;
 }
@@ -1672,12 +1672,12 @@ void* CombatPathT_GetPathRequest_CombatBehaviorMisc_3(void* a1, int a2)
 namespace ns_CombatPathT_GetPathRequest_CombatBehaviorMisc_4 {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatBehaviorMisc_4(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatBehaviorMisc_4(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x98;
+        return static_cast<char*>(self) + 0x98;
     }
     return nullptr;
 }
@@ -1687,12 +1687,12 @@ void* CombatPathT_GetPathRequest_CombatBehaviorMisc_4(void* a1, int a2)
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindValidLocation(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x78;
+        return static_cast<char*>(self) + 0x78;
     }
     return nullptr;
 }
@@ -1702,12 +1702,12 @@ void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_Comb
 namespace ns_CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x78;
+        return static_cast<char*>(self) + 0x78;
     }
     return nullptr;
 }
@@ -1746,12 +1746,12 @@ void* CombatPathFindValidLocation::CombatPathT_GetPathRequest_CombatPath_CombatP
 namespace ns_CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea {
 int CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea(void* a1);
 
-void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea(void* a1, int a2)
+void* CombatPathT_GetPathRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea(void* self, int auiType)
 {
-    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea(a1);
-    if (result == a2 && a1 != nullptr)
+    int result = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyReturnToCombatArea(self);
+    if (result == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x40;
+        return static_cast<char*>(self) + 0x40;
     }
     return nullptr;
 }
@@ -3247,12 +3247,12 @@ uint64_t CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindValidLocation();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatPathingSearchPolicyStandard_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindValidLocation(uint64_t arg1, uint64_t arg2)
+uint64_t CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindValidLocation(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindValidLocation();
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x1c, 1, 1);
-    return CombatPathingSearchPolicyStandard_LoadGame(arg1 + 0x20, arg2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x1c, 1, 1);
+    return CombatPathingSearchPolicyStandard_LoadGame(self + 0x20, apLoadGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFindValidLocation
 
@@ -7697,12 +7697,12 @@ void CombatState_SetUnreachableTarget(CombatState* state, Actor* target, const B
 namespace ns_CombatPathingGoalPolicyReturnToCombatArea_Setup {
 uint64_t CombatPathingGoalPolicyLocation_SetupGoal(uint64_t, uint64_t);
 
-uint64_t CombatPathingGoalPolicyReturnToCombatArea_Setup(uint64_t arg1, uint64_t arg2)
+uint64_t CombatPathingGoalPolicyReturnToCombatArea_Setup(uint64_t self, uint64_t apSearch)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x170);
-    CombatPathingGoalPolicyLocation_SetupGoal(arg1, value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
+    *reinterpret_cast<uint64_t*>(self) = apSearch;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apSearch + 0x170);
+    CombatPathingGoalPolicyLocation_SetupGoal(self, value2);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x168);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x10);
     *reinterpret_cast<uint8_t*>(value6 + 0xad) = 1;

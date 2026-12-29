@@ -615,11 +615,11 @@ public:
 
 extern unsigned char BShkNonTransformController_vftable[];
 
-void BGShkPhonemeController_dtor(uint64_t arg1)
+void BGShkPhonemeController_dtor(uint64_t self)
 {
-    BSFixedString_dtor((arg1 + 0x18));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BShkNonTransformController_vftable);
+    BSFixedString_dtor((self + 0x18));
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BShkNonTransformController_vftable);
     if (value2 == 0) {
         return;
     }
@@ -1163,12 +1163,12 @@ public:
     virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
 };
 
-uint8_t BShkNonTransformController_Init(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t BShkNonTransformController_Init(uint64_t self, uint64_t arCInfo, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-    reinterpret_cast<DispatchSlots*>(arg1)->Invoke((arg2 + 0x54), value3, arg4);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arCInfo + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0x8) = value1;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arCInfo + 0x8);
+    reinterpret_cast<DispatchSlots*>(self)->Invoke((arCInfo + 0x54), value3, arg4);
     return 1;
 }
 }   // namespace ns_BShkNonTransformController_Init
@@ -1399,13 +1399,13 @@ struct Object {
     void* list;
 };
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(Object* self, void** arg2, void* arg3)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(Object* self, void** aKey, void* aValue)
 {
     uint32_t scratch;
-    BSCRC32_GenerateCRC_uint64(&scratch, *arg2, false);
+    BSCRC32_GenerateCRC_uint64(&scratch, *aKey, false);
     uint32_t value = scratch;
     uint8_t out;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(self, self->list, value, arg2, arg3, &out))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController(self, self->list, value, aKey, aValue, &out))
         BSTScatterTableBase_Rehash_BShkNonTransformController(self);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2

@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "shared/BlockPool.h"
 #include "shared/FixedString.h"
+#include "fields/BGSRefAlias.h"
 
 // @f4 0x1413b18d0
 namespace ns_BGSBGSRefAliasBindings_lambda_3763db3e_ctor {
@@ -113,19 +114,19 @@ void BSFixedString_dtor(uint8_t*);
 void BSScript_ICachedErrorMessage_ctor(uint8_t*);
 void BSScript_ICachedErrorMessage_dtor(uint8_t*);
 
-void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t a0, uint32_t a1, uint8_t* a2, uint64_t a3)
+void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID, uint8_t* apSelf, uint64_t arg1)
 {
     uint64_t l28[2];
     uint64_t l18[2];
     uint64_t h20[1];
-    uint64_t r0;
-    if ((a3 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(*(uint32_t*)(a2 + 0x1c) >> (uint8_t)0x16) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            r0 = TESObjectREFR_GetHandle(a3, ((uint8_t*)h20));
-            BGSRefAlias_ApplyToRef(a2, r0, 0);
+    uint64_t handle;
+    if ((arg1 != (uint64_t)0)) {
+        if (((uint8_t)((uint8_t)(((fields::BGSRefAlias *)apSelf)->uiFlags >> (uint8_t)0x16) & (uint8_t)0x1) != (uint8_t)0x0)) {
+            handle = TESObjectREFR_GetHandle(arg1, ((uint8_t*)h20));
+            BGSRefAlias_ApplyToRef(apSelf, handle, 0);
             return;
         } else {
-            GameScript_LogAliasError(a2, str_Cannot_apply_alias_data_to_non_aliased_r, (uint8_t*)a0, a1, 2);
+            GameScript_LogAliasError(apSelf, str_Cannot_apply_alias_data_to_non_aliased_r, (uint8_t*)apVM, auiStackID, 2);
             return;
         }
     } else {
@@ -133,7 +134,7 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t a0, uint32_t a1, uint8_t*
         *(uint64_t*)((uint8_t*)l28) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)str_Cannot_apply_alias_to_None_reference;
         BSFixedString_ctor(((uint8_t*)l18));
-        ((void (*)(uint64_t, uint8_t*, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0) + 0x1e0))(a0, ((uint8_t*)l28), a1, 2);
+        ((void (*)(uint64_t, uint8_t*, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)apVM) + 0x1e0))(apVM, ((uint8_t*)l28), auiStackID, 2);
         BSFixedString_dtor(((uint8_t*)l18));
         BSScript_ICachedErrorMessage_dtor(((uint8_t*)l28));
         return;
@@ -246,22 +247,22 @@ uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 extern unsigned char str_Cannot_force_the_alias_s_reference_to_a[];
 extern unsigned char str_Cannot_force_into_an_alias_on_a_non_enab[];
 
-uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg4)
 {
     if (!(arg4 == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3 + 0x10);
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x10);
         if (!(value1 == 0)) {
             const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xf4);
             if (!((value2 & 1) == 0)) {
-                const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg3 + 0x18);
+                const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSelf + 0x18);
                 return TESQuest_ForceRefIntoAlias(value1, value3, arg4);
             }
-            const uint64_t callResult1 = GameScript_LogAliasError(arg3, reinterpret_cast<uintptr_t>(str_Cannot_force_into_an_alias_on_a_non_enab), arg1, static_cast<uint32_t>(arg2), 2);
+            const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>(str_Cannot_force_into_an_alias_on_a_non_enab), apVM, static_cast<uint32_t>(auiStackID), 2);
             return callResult1;
         }
-        return arg3;
+        return apSelf;
     }
-    const uint64_t callResult1 = GameScript_LogAliasError(arg3, reinterpret_cast<uintptr_t>(str_Cannot_force_the_alias_s_reference_to_a), arg1, static_cast<uint32_t>(arg2), 2);
+    const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>(str_Cannot_force_the_alias_s_reference_to_a), apVM, static_cast<uint32_t>(auiStackID), 2);
     return callResult1;
 }
 }   // namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo

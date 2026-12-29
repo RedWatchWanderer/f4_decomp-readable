@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
 #include "shared/RefCount.h"
+#include "fields/ActionInput.h"
 
 // @f4 0x14016a880
 namespace ns_ActionInput_dtor {
@@ -129,23 +130,23 @@ namespace ns_ActionInput_ctor {
 extern uint8_t ActionInput_vftable[];
 
 uint64_t *
-ActionInput_ctor(uint64_t *argument1,uint32_t argument2,int64_t argument3,uint64_t argument4,
-             int64_t argument5,uint32_t argument6)
+ActionInput_ctor(uint64_t *self,uint32_t aePriority,int64_t apRef,uint64_t apAction,
+             int64_t apTargetRef,uint32_t aActionData)
 
 {
-  *argument1 = (uint64_t)ActionInput_vftable;
-  argument1[1] = argument3;
-  if (argument3 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument3 + 0x28)));
+  *self = (uint64_t)ActionInput_vftable;
+  self[1] = apRef;
+  if (apRef != 0) {
+        _InterlockedIncrement((long *)((int *)(apRef + 0x28)));
   }
-  argument1[2] = argument5;
-  if (argument5 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument5 + 0x28)));
+  self[2] = apTargetRef;
+  if (apTargetRef != 0) {
+        _InterlockedIncrement((long *)((int *)(apTargetRef + 0x28)));
   }
-  argument1[3] = argument4;
-  *(uint32_t *)(argument1 + 4) = argument2;
-  *(uint32_t *)((int64_t)argument1 + 0x24) = argument6;
-  return argument1;
+  self[3] = apAction;
+  *(uint32_t *)(self + 4) = aePriority;
+  ((fields::ActionInput *)self)->ActionData_uiData = aActionData;
+  return self;
 }
 }   // namespace ns_ActionInput_ctor
 

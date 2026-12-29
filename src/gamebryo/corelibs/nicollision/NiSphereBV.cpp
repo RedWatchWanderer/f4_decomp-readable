@@ -105,9 +105,9 @@ extern "C" {
     void NiSphere_LoadBinary(void* param1, void* param2);
 }
 
-void NiSphereBV_LoadBinary(void* param, void* param2) {
+void NiSphereBV_LoadBinary(void* param, void* kStream) {
     NiBoundingVolume_LoadBinary(param);
-    NiSphere_LoadBinary((uint8_t*)param + 8, param2);
+    NiSphere_LoadBinary((uint8_t*)param + 8, kStream);
 }
 }   // namespace ns_NiSphereBV_LoadBinary
 
@@ -118,9 +118,9 @@ extern "C" {
     void NiSphere_SaveBinary(void* param1, void* param2);
 }
 
-void NiSphereBV_SaveBinary(void* param, void* param2) {
+void NiSphereBV_SaveBinary(void* param, void* kStream) {
     NiBoundingVolume_SaveBinary(param);
-    NiSphere_SaveBinary((uint8_t*)param + 8, param2);
+    NiSphere_SaveBinary((uint8_t*)param + 8, kStream);
 }
 }   // namespace ns_NiSphereBV_SaveBinary
 

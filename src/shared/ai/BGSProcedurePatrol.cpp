@@ -32,6 +32,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "ActorPackage.h"
+#include "fields/BGSProcedurePatrolExecState.h"
 
 // @f4 0x1406ebe90
 namespace ns_BGSProcedurePatrol_lambda_3763db3e_ctor {
@@ -1003,54 +1004,54 @@ void BSActorPathingMessageQueue_scalar_deleting_dtor(Type6_70*, unsigned int);
 void BGSProcedurePatrol_ClearBuildQueueAndRequests(void*, Arg1* apArg1)
 {
 	Type1_8* v0 = apArg1->p8;
-	Type2_58* v1 = v0->p58;
-	if (v1)
+	Type2_58* p582 = v0->p58;
+	if (p582)
 	{
 	v0->p58 = 0;
-	if (!_InterlockedDecrement(&v1->u0))
+	if (!_InterlockedDecrement(&p582->u0))
 	{
-	BSPathingSolution_dtor(v1);
+	BSPathingSolution_dtor(p582);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p582, false);
 	}
 	}
-	Type3_50* v2 = v0->p50;
-	if (v2)
+	Type3_50* p502 = v0->p50;
+	if (p502)
 	{
 	v0->p50 = 0;
-	if (!_InterlockedDecrement(&v2->u8))
+	if (!_InterlockedDecrement(&p502->u8))
 	{
-	v2->V0(1);
+	p502->V0(1);
 	}
 	}
-	Type4_60* v3 = v0->p60;
-	if (v3)
+	Type4_60* p602 = v0->p60;
+	if (p602)
 	{
 	v0->p60 = 0;
-	if (!_InterlockedDecrement(&v3->u8))
+	if (!_InterlockedDecrement(&p602->u8))
 	{
-	v3->V0(1);
+	p602->V0(1);
 	}
 	}
-	Type5_68* v4 = v0->p68;
-	if (v4)
+	Type5_68* p682 = v0->p68;
+	if (p682)
 	{
 	v0->p68 = 0;
-	if (!_InterlockedDecrement(&v4->u8))
+	if (!_InterlockedDecrement(&p682->u8))
 	{
-	v4->V0(1);
+	p682->V0(1);
 	}
 	}
-	Type6_70* v5 = v0->p70;
-	if (v5)
+	Type6_70* p702 = v0->p70;
+	if (p702)
 	{
 	v0->p70 = 0;
-	if (!_InterlockedDecrement(&v5->u0))
+	if (!_InterlockedDecrement(&p702->u0))
 	{
-	BSActorPathingMessageQueue_scalar_deleting_dtor(v5, 1);
+	BSActorPathingMessageQueue_scalar_deleting_dtor(p702, 1);
 	}
 	}
 }
@@ -1440,57 +1441,57 @@ void BGSProcedurePatrolExecState_dtor(Object* apThis)
 {
 	apThis->pVtable = BGSProcedurePatrolExecState_vftable;
 	BGSProcedurePatrolExecState_RecycleChildren();
-	Type1_70* v0 = apThis->p70;
-	if (v0)
+	Type1_70* p702 = apThis->p70;
+	if (p702)
 	{
-	if (!_InterlockedDecrement(&v0->u0))
+	if (!_InterlockedDecrement(&p702->u0))
 	{
-	BSActorPathingMessageQueue_scalar_deleting_dtor(v0, 1);
+	BSActorPathingMessageQueue_scalar_deleting_dtor(p702, 1);
 	}
 	}
-	Type2_68* v1 = apThis->p68;
-	if (v1)
+	Type2_68* p682 = apThis->p68;
+	if (p682)
 	{
-	if (!_InterlockedDecrement(&v1->u8))
+	if (!_InterlockedDecrement(&p682->u8))
 	{
-	v1->V0(1);
+	p682->V0(1);
 	}
 	}
-	Type3_60* v2 = apThis->p60;
-	if (v2)
+	Type3_60* p602 = apThis->p60;
+	if (p602)
 	{
-	if (!_InterlockedDecrement(&v2->u8))
+	if (!_InterlockedDecrement(&p602->u8))
 	{
-	v2->V0(1);
+	p602->V0(1);
 	}
 	}
-	Type4_58* v3 = apThis->p58;
-	if (v3)
+	Type4_58* p582 = apThis->p58;
+	if (p582)
 	{
-	if (!_InterlockedDecrement(&v3->u0))
+	if (!_InterlockedDecrement(&p582->u0))
 	{
-	BSPathingSolution_dtor(v3);
+	BSPathingSolution_dtor(p582);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate(v3, false);
+	MemoryManager_Instance_cbuffer.Deallocate(p582, false);
 	}
 	}
-	Type5_50* v4 = apThis->p50;
-	if (v4)
+	Type5_50* p502 = apThis->p50;
+	if (p502)
 	{
-	if (!_InterlockedDecrement(&v4->u8))
+	if (!_InterlockedDecrement(&p502->u8))
 	{
-	v4->V0(1);
+	p502->V0(1);
 	}
 	}
-	Type6_48* v5 = apThis->p48;
-	if (v5)
+	Type6_48* p482 = apThis->p48;
+	if (p482)
 	{
-	if (!_InterlockedDecrement(&v5->u8))
+	if (!_InterlockedDecrement(&p482->u8))
 	{
-	v5->V0(1);
+	p482->V0(1);
 	}
 	}
 	BGSPackageDataPointerTemplate_dtor_IAITarget(&apThis->k28);
@@ -1508,69 +1509,69 @@ typedef void (*StoredCallback5)(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
-void BGSProcedurePatrolExecState_RecycleChildren(int64_t argument1)
+void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
 
 {
 
-  uint64_t *value1;
+  uint64_t *pPatrolData2;
 
   int64_t *value2;
 
   uint64_t value3;
 
-  uint64_t value4;
+  uint64_t iProcedureTreeExecState;
 
-  int64_t *value5;
+  int64_t *iProcedureTreeExecState2;
 
-  value1 = *(uint64_t **)(argument1 + 0x10);
+  pPatrolData2 = *(uint64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pPatrolData;
 
-  if (value1 != (uint64_t *)0x0) {
+  if (pPatrolData2 != (uint64_t *)0x0) {
 
-    (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(1));
+    (*reinterpret_cast<const StoredCallback1*>(*pPatrolData2))((uint64_t)(pPatrolData2), (uint64_t)(1));
 
   }
 
-  value2 = *(int64_t **)(argument1 + 0x18);
+  value2 = *(int64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pUseIdleMarkerExecState;
 
-  *(uint64_t *)(argument1 + 0x10) = 0;
+  *(uint64_t *)&((fields::BGSProcedurePatrolExecState *)self)->pPatrolData = 0;
 
   if (value2 != (int64_t *)0x0) {
 
     value3 = (*reinterpret_cast<const StoredCallback2*>((*value2 + 0x28)))((uint64_t)(value2));
 
-    value4 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
+    iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
-    value5 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(value4),(uint64_t)(value3));
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value3));
 
-    if (value5 != (int64_t *)0x0) {
+    if (iProcedureTreeExecState2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback3*>((*value5 + 0x10)))((uint64_t)(value5), (uint64_t)(value2));
+      (*reinterpret_cast<const StoredCallback3*>((*iProcedureTreeExecState2 + 0x10)))((uint64_t)(iProcedureTreeExecState2), (uint64_t)(value2));
 
     }
 
   }
 
-  value2 = *(int64_t **)(argument1 + 0x20);
+  value2 = *(int64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pSitSleepExecState;
 
-  *(uint64_t *)(argument1 + 0x18) = 0;
+  *(uint64_t *)&((fields::BGSProcedurePatrolExecState *)self)->pUseIdleMarkerExecState = 0;
 
   if (value2 != (int64_t *)0x0) {
 
     value3 = (*reinterpret_cast<const StoredCallback4*>((*value2 + 0x28)))((uint64_t)(value2));
 
-    value4 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
+    iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
-    value5 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(value4),(uint64_t)(value3));
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value3));
 
-    if (value5 != (int64_t *)0x0) {
+    if (iProcedureTreeExecState2 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback5*>((*value5 + 0x10)))((uint64_t)(value5), (uint64_t)(value2));
+      (*reinterpret_cast<const StoredCallback5*>((*iProcedureTreeExecState2 + 0x10)))((uint64_t)(iProcedureTreeExecState2), (uint64_t)(value2));
 
     }
 
   }
 
-  *(uint64_t *)(argument1 + 0x20) = 0;
+  *(uint64_t *)&((fields::BGSProcedurePatrolExecState *)self)->pSitSleepExecState = 0;
 
   return;
 
@@ -1592,21 +1593,21 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void BGSProcedurePatrolExecState_CleanUp(uint64_t arg1, uint64_t arg2)
+void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContext)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arCleanUpContext);
     const uint64_t callResult191 = Actor_DoesFly(value101);
     if (!(static_cast<uint8_t>(callResult191) == 0)) {
-        const uint8_t value281 = *reinterpret_cast<const uint8_t*>(arg1 + 0x7a);
+        const uint8_t value281 = *reinterpret_cast<const uint8_t*>(self + 0x7a);
         if (!(value281 == 0)) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value101);
             const uint64_t callResult401 = (*reinterpret_cast<const MemberCallback_28*>(value341 + 0x460))(value101);
             if (!(callResult401 == 0)) {
-                *reinterpret_cast<uint8_t*>(arg1 + 0x7a) = 0;
+                *reinterpret_cast<uint8_t*>(self + 0x7a) = 0;
                 Actor_StartFlight(value101, 2);
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x48);
                 if (!(value681 == 0)) {
-                    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = 0;
+                    *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
                     const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value));
                     if (!(atomicValue851 != 0)) {
                         const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value681);

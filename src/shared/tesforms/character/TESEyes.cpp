@@ -24,18 +24,18 @@ extern unsigned char TESEyes_vftable_TESForm[];
 extern unsigned char TESEyes_vftable_TESFullName[];
 extern unsigned char TESEyes_vftable_TESTexture[];
 
-uint64_t TESEyes_ctor(uint64_t arg1)
+uint64_t TESEyes_ctor(uint64_t self)
 {
     TESForm_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
-    BGSLocalizedString_ctor(arg1 + 0x28);
-    TESTexture_ctor(arg1 + 0x30);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESForm);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 16;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESFullName);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x40) = 0;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESTexture);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
+    BGSLocalizedString_ctor(self + 0x28);
+    TESTexture_ctor(self + 0x30);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESForm);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 16;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESFullName);
+    *reinterpret_cast<uint8_t*>(self + 0x40) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(TESEyes_vftable_TESTexture);
+    return self;
 }
 }   // namespace ns_TESEyes_ctor
 

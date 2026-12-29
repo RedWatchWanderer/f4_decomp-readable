@@ -579,14 +579,14 @@ namespace ns_ClearSyncControllerFrom3DFunctor {
 extern char TESObjectREFRSync_REFRSyncController_ms_RTTI;
 extern void* NiObjectNET_GetController(void*, void*);
 extern void NiObjectNET_RemoveController(void*, void*);
-int ClearSyncControllerFrom3DFunctor(void* p1)
+int ClearSyncControllerFrom3DFunctor(void* apObj)
 {
     bool ok = false;
-    if (p1 != 0) {
-        void* r = NiObjectNET_GetController(p1, &TESObjectREFRSync_REFRSyncController_ms_RTTI);
+    if (apObj != 0) {
+        void* r = NiObjectNET_GetController(apObj, &TESObjectREFRSync_REFRSyncController_ms_RTTI);
         if (r != 0) {
             ok = true;
-            NiObjectNET_RemoveController(p1, r);
+            NiObjectNET_RemoveController(apObj, r);
         }
     }
     return ok != false;

@@ -24,6 +24,7 @@
 #include "shared/ScatterEntry.h"
 #include "shared/MapEntry.h"
 #include "shared/BSFixedString_dtor_.h"
+#include "fields/BSVMLoadTask.h"
 
 // @f4 0x140151af0
 namespace ns_IFormFactory_dtor {
@@ -168,7 +169,7 @@ public:
 extern uint8_t bFormFactoriesInitialized;
 extern unsigned char pFormFactoriesA[];
 
-void IFormFactory_VisitFormFactories(uint64_t arg1)
+void IFormFactory_VisitFormFactories(uint64_t arVisitor)
 {
     const uint8_t value61 = bFormFactoriesInitialized;
     if (value61 == 0) {
@@ -183,9 +184,9 @@ void IFormFactory_VisitFormFactories(uint64_t arg1)
             } else {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue3);
                 if (!(value531 == 0)) {
-                    const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arg1);
+                    const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arVisitor);
                     loopValue1 = value611;
-                    const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(arg1)->Invoke(value531);
+                    const uint64_t callResult671 = reinterpret_cast<DispatchInterface_43*>(arVisitor)->Invoke(value531);
                     loopValue1 = callResult671;
                 }
                 loopValue2 = (loopValue2 + 1);
@@ -356,15 +357,15 @@ extern uint8_t bFormFactoriesInitialized;
 extern unsigned char pFormFactoriesA[];
 extern unsigned char str_UNKNOWN[];
 
-uint64_t TESForm_GetFormTypeName(uint8_t arg1)
+uint64_t TESForm_GetFormTypeName(uint8_t acFormID)
 {
     const uint8_t value101 = bFormFactoriesInitialized;
     if (!(value101 != 0)) {
         memset_2(reinterpret_cast<uintptr_t>(pFormFactoriesA), 0, 0x4f8);
         bFormFactoriesInitialized = 1;
     }
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(arg1)) >= 0x9f)) {
-        const uint64_t value601 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pFormFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg1)))) * 8));
+    if (!(static_cast<uint8_t>(static_cast<uint32_t>(acFormID)) >= 0x9f)) {
+        const uint64_t value601 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pFormFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(acFormID)))) * 8));
         if (!(value601 == 0)) {
             const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value601);
             return reinterpret_cast<DispatchInterface_52*>(value601)->Invoke();
@@ -3393,7 +3394,7 @@ void FormComponentCollection_InitFormComponentArray(uint64_t, uint64_t);
 void FormComponentCollection_CopyAllComponents(uint64_t, uint64_t);
 void FormComponentCollection_dtor(uint64_t);
 
-void TESForm_CopyAllComponents(uint64_t argument1,uint64_t argument2)
+void TESForm_CopyAllComponents(uint64_t self,uint64_t apCopy)
 
 {
   uint8_t value1 [368];
@@ -3401,8 +3402,8 @@ void TESForm_CopyAllComponents(uint64_t argument1,uint64_t argument2)
 
   FormComponentCollection_ctor((uint64_t)(value2));
   FormComponentCollection_ctor((uint64_t)(value1));
-  FormComponentCollection_InitFormComponentArray((uint64_t)(value2),(uint64_t)(argument1));
-  FormComponentCollection_InitFormComponentArray((uint64_t)(value1),(uint64_t)(argument2));
+  FormComponentCollection_InitFormComponentArray((uint64_t)(value2),(uint64_t)(self));
+  FormComponentCollection_InitFormComponentArray((uint64_t)(value1),(uint64_t)(apCopy));
   FormComponentCollection_CopyAllComponents((uint64_t)(value2),(uint64_t)(value1));
   FormComponentCollection_dtor((uint64_t)(value1));
   FormComponentCollection_dtor((uint64_t)(value2));
@@ -4285,12 +4286,12 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void BGSTypedFormValuePair_Clear(int64_t *argument1)
+void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 
 {
   int64_t *value1;
 
-  value1 = (int64_t *)*argument1;
+  value1 = (int64_t *)*arpPairs;
   if (value1 != (int64_t *)0x0) {
     if (*value1 != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -4302,10 +4303,10 @@ void BGSTypedFormValuePair_Clear(int64_t *argument1)
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-    *argument1 = 0;
+    *arpPairs = 0;
     return;
   }
-  *argument1 = 0;
+  *arpPairs = 0;
   return;
 }
 }   // namespace ns_BGSTypedFormValuePair_Clear
@@ -5929,11 +5930,11 @@ struct LoadTask { void* vtable; char pad[0x58]; };
 LoadTask* BSVMLoadTask_ctor(LoadTask* self, void* a, unsigned int b, void* c, void* d, char e)
 {
     IOTask_ctor(self, e != 0, true);
-    *(void**)((char*)self + 0x40) = a;
+    *(void* *)&((fields::BSVMLoadTask *)self)->pBuffer = a;
     self->vtable = BSVMLoadTask_vftable;
-    *(void**)((char*)self + 0x48) = d;
-    *(void**)((char*)self + 0x50) = (void*)(uint64_t)b;
-    *(void**)((char*)self + 0x58) = c;
+    *(void* *)&((fields::BSVMLoadTask *)self)->pDestFile = d;
+    *(void* *)&((fields::BSVMLoadTask *)self)->uiBufferSize = (void*)(uint64_t)b;
+    *(void* *)&((fields::BSVMLoadTask *)self)->kObjHandle = c;
     return self;
 }
 }   // namespace ns_BSVMLoadTask_ctor
@@ -6672,16 +6673,16 @@ namespace ns_TESFileContainer_Add {
 uint64_t TESFileArray_AddNew(uint64_t);
 uint64_t TESFileArray_Add(uint64_t);
 
-uint64_t TESFileContainer_Add(uint64_t arg1, uint64_t arg2)
+uint64_t TESFileContainer_Add(uint64_t self, uint64_t apFile)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
         const uint64_t callResult1 = TESFileArray_Add(value1);
-        *reinterpret_cast<uint64_t*>(arg1) = callResult1;
+        *reinterpret_cast<uint64_t*>(self) = callResult1;
         return callResult1;
     }
-    const uint64_t callResult1 = TESFileArray_AddNew(arg2);
-    *reinterpret_cast<uint64_t*>(arg1) = callResult1;
+    const uint64_t callResult1 = TESFileArray_AddNew(apFile);
+    *reinterpret_cast<uint64_t*>(self) = callResult1;
     return callResult1;
 }
 }   // namespace ns_TESFileContainer_Add
@@ -7771,9 +7772,9 @@ bool BSTScatterTableBase_RemoveImpl_uint_BSTSetKeyValuePolicy(HashTable* table, 
 namespace ns_TESFileContainer_RemoveLast {
 uint64_t TESFileArray_Remove(uint64_t, uint64_t);
 
-void TESFileContainer_RemoveLast(uint64_t arg1)
+void TESFileContainer_RemoveLast(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (value1 == 0) {
         return;
     }
@@ -7781,7 +7782,7 @@ void TESFileContainer_RemoveLast(uint64_t arg1)
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((value2 - 1)) * 8));
     const uint64_t callResult1 = TESFileArray_Remove(value1, value4);
-    *reinterpret_cast<uint64_t*>(arg1) = callResult1;
+    *reinterpret_cast<uint64_t*>(self) = callResult1;
     return;
 }
 }   // namespace ns_TESFileContainer_RemoveLast
@@ -8125,12 +8126,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t ObjectTypeFinder_VisitFactory(uint64_t arg1, uint64_t arg2)
+uint32_t ObjectTypeFinder_VisitFactory(uint64_t self, uint64_t arFactory)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arFactory)->Invoke();
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!(static_cast<uint32_t>(callResult1) != value3)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg2;
+        *reinterpret_cast<uint64_t*>(self + 0x10) = arFactory;
         return 0;
     }
     return 1;

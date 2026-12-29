@@ -158,18 +158,18 @@ extern uint32_t hPlayer_2;
 extern float real_bf800000;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 
-uint32_t BGSInventoryList_SetCachedWeightDirty(uint64_t arg1)
+uint32_t BGSInventoryList_SetCachedWeightDirty(uint64_t self)
 {
     const uint32_t value1 = hPlayer_2;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x74);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x74);
     if (!(value61 != value1)) {
-        const float value111 = *reinterpret_cast<const float*>(arg1 + 0x70);
+        const float value111 = *reinterpret_cast<const float*>(self + 0x70);
         const float value161 = real_bf800000;
         if (!(value111 == value161)) {
             BGSInventoryList_fPreviousPlayerInventoryWeight = value111;
         }
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x70) = 0xbf800000u;
+    *reinterpret_cast<uint32_t*>(self + 0x70) = 0xbf800000u;
     return value1;
 }
 }   // namespace ns_BGSInventoryList_SetCachedWeightDirty

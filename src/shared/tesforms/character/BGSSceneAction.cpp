@@ -17,6 +17,7 @@
 #include "shared/OwnerStandIn.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/VtableObject.h"
+#include "fields/BGSSceneActionDialogue.h"
 
 // @f4 0x140597410
 namespace ns_BGSSceneAction_CreateAction {
@@ -313,8 +314,8 @@ void BGSSceneAction_Copy(Object* apThis, Arg1* apArg1)
 	apThis->u8 = apArg1->u8;
 	apThis->uc = (unsigned short)apArg1->uc;
 	apThis->ue = (unsigned short)apArg1->ue;
-	unsigned int v0 = apArg1->u10;
-	apThis->u10 = v0;
+	unsigned int u102 = apArg1->u10;
+	apThis->u10 = u102;
 }
 }   // namespace ns_BGSSceneAction_Copy
 
@@ -359,11 +360,11 @@ struct Obj {
 extern void BGSLoadGameBuffer_LoadDataEndian(void* a3, uint8_t* out, uint32_t a, uint32_t b);
 
 // src: reasoned from disassembly
-void BGSSceneAction_LoadGame(Obj* obj, int unused, void* a3) {
+void BGSSceneAction_LoadGame(Obj* obj, int unused, void* apLoadGameBuffer) {
     uint8_t v;
-    BGSLoadGameBuffer_LoadDataEndian(a3, &v, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
     obj->bit0 = v;
-    BGSLoadGameBuffer_LoadDataEndian(a3, &v, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
     obj->bit1 = v;
 }
 }   // namespace ns_BGSSceneAction_LoadGame
@@ -932,7 +933,7 @@ void BSTArrayBase_dtor(uint8_t*);
 void BSTArrayHeapAllocator_Deallocate(uint8_t*);
 void BSTArrayHeapAllocator_dtor(uint8_t*);
 
-void BGSSceneActionDialogue_dtor(uint8_t* a0)
+void BGSSceneActionDialogue_dtor(uint8_t* self)
 {
     uint32_t h8;
     uint64_t v0;
@@ -950,11 +951,11 @@ void BGSSceneActionDialogue_dtor(uint8_t* a0)
     uint64_t t4;
     uint64_t t5;
     uint64_t t6;
-    uint32_t r7;
+    uint32_t decRef;
     uint64_t t8;
-    uint32_t r9;
-    *(uint64_t*)(a0) = (uint64_t)BGSSceneActionDialogue_vftable;
-    BSCRC32_GenerateCRC_uint64((uint8_t*)&h8, (uint64_t)a0, 0);
+    uint32_t decRef2;
+    *(uint64_t*)(self) = (uint64_t)BGSSceneActionDialogue_vftable;
+    BSCRC32_GenerateCRC_uint64((uint8_t*)&h8, (uint64_t)self, 0);
     t0 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
     if ((t0 != (uint64_t)0)) {
         t1 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize;
@@ -965,7 +966,7 @@ void BGSSceneActionDialogue_dtor(uint8_t* a0)
             t3 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTerminator;
             do {
                 t4 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
-                if ((*(uint64_t*)((uint8_t*)(uint8_t*)v1) == (uint64_t)a0)) {
+                if ((*(uint64_t*)((uint8_t*)(uint8_t*)v1) == (uint64_t)self)) {
                     t5 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
                     if ((t5 == t3)) {
                         if ((v0 != (uint64_t)0)) {
@@ -981,10 +982,10 @@ void BGSSceneActionDialogue_dtor(uint8_t* a0)
                         *(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x10) = (uint64_t)0;
                     }
                     BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiFree = (BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiFree + 1);
-                    t6 = *(uint64_t*)(a0 + 0x68);
+                    t6 = *(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->pInputLayer_pPtr;
                     if ((t6 != (uint64_t)0)) {
-                        r7 = BSInputEnableLayer_DecRef((uint8_t*)t6);
-                        if ((r7 == 0)) {
+                        decRef = BSInputEnableLayer_DecRef((uint8_t*)t6);
+                        if ((decRef == 0)) {
                             if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
                                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                             }
@@ -994,13 +995,13 @@ void BGSSceneActionDialogue_dtor(uint8_t* a0)
                     } else {
                         v3 = (uint64_t)0;
                     }
-                    if ((*(uint64_t*)(a0 + 0x30) != (uint64_t)0)) {
-                        BSTArrayHeapAllocator_Deallocate((a0 + 0x30));
-                        *(uint32_t*)(a0 + 0x40) = 0;
+                    if ((*(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_pBuffer != (uint64_t)0)) {
+                        BSTArrayHeapAllocator_Deallocate((self + 0x30));
+                        ((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_iSize = 0;
                     }
-                    BSTArrayBase_dtor((a0 + 0x40));
-                    BSTArrayHeapAllocator_dtor((a0 + 0x30));
-                    *(uint64_t*)(a0) = (uint64_t)BGSSceneAction_vftable;
+                    BSTArrayBase_dtor((self + 0x40));
+                    BSTArrayHeapAllocator_dtor((self + 0x30));
+                    *(uint64_t*)(self) = (uint64_t)BGSSceneAction_vftable;
                     return;
                 }
                 v0 = v1;
@@ -1016,10 +1017,10 @@ void BGSSceneActionDialogue_dtor(uint8_t* a0)
     } else {
         v6 = (uint64_t)0;
     }
-    t8 = *(uint64_t*)(a0 + 0x68);
+    t8 = *(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->pInputLayer_pPtr;
     if ((t8 != (uint64_t)0)) {
-        r9 = BSInputEnableLayer_DecRef((uint8_t*)t8);
-        if ((r9 == 0)) {
+        decRef2 = BSInputEnableLayer_DecRef((uint8_t*)t8);
+        if ((decRef2 == 0)) {
             if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
             }
@@ -1029,13 +1030,13 @@ void BGSSceneActionDialogue_dtor(uint8_t* a0)
     } else {
         v7 = (uint64_t)0;
     }
-    if ((*(uint64_t*)(a0 + 0x30) != (uint64_t)0)) {
-        BSTArrayHeapAllocator_Deallocate((a0 + 0x30));
-        *(uint32_t*)(a0 + 0x40) = 0;
+    if ((*(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_pBuffer != (uint64_t)0)) {
+        BSTArrayHeapAllocator_Deallocate((self + 0x30));
+        ((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_iSize = 0;
     }
-    BSTArrayBase_dtor((a0 + 0x40));
-    BSTArrayHeapAllocator_dtor((a0 + 0x30));
-    *(uint64_t*)(a0) = (uint64_t)BGSSceneAction_vftable;
+    BSTArrayBase_dtor((self + 0x40));
+    BSTArrayHeapAllocator_dtor((self + 0x30));
+    *(uint64_t*)(self) = (uint64_t)BGSSceneAction_vftable;
 }
 }   // namespace ns_BGSSceneActionDialogue_dtor
 

@@ -38,6 +38,7 @@
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "shared/BSTArrayIterator.h"
+#include "fields/AddCellGrassTask.h"
 
 // @f4 0x140080160
 namespace ns_BaseExtraList_RemoveAll {
@@ -4127,16 +4128,16 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void ExtraDataList_RemoveEnableStateChild(uint8_t *self,uint8_t *a2)
+void ExtraDataList_RemoveEnableStateChild(uint8_t *self,uint8_t *ahChild)
 {
     struct { uint8_t *v; } w_this_00;
     uint8_t *v2;
 
     MemoryContextScope ctx0(0x5e);
-    if (*(int *)a2 != 0) {
+    if (*(int *)ahChild != 0) {
         v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('7')));
         if (v2 != (uint8_t *)0x0) {
-            BSSimpleList_Remove((uint8_t *)(v2 + 0x18),a2, (vfunc_t *)0x0,(uint8_t *)0x0);
+            BSSimpleList_Remove((uint8_t *)(v2 + 0x18),ahChild, (vfunc_t *)0x0,(uint8_t *)0x0);
             if ((*(int64_t *)(v2 + 0x20) == 0) && (*(int *)(v2 + 0x18) == 0)) {
                 w_this_00.v = (uint8_t *)(self + 0x20);
                 ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
@@ -8341,7 +8342,7 @@ inline uint32_t decref_28(uint8_t * v1, uint8_t * v3)
     return count;
 }
 
-void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *a1)
+void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
 {
     uint8_t *v1;
     uint8_t *v3;
@@ -8364,11 +8365,11 @@ void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *a1)
         ((ExtraDataList *)(self))->AddExtra((BSExtraData *)(v4));
     }
     v3 = *(uint8_t **)(v4 + 0x30);
-    if (v3 != a1) {
-        if (a1 != (uint8_t *)0x0) {
-            _InterlockedIncrement((long *)&*(int *)(a1 + 0x30));
+    if (v3 != apTask) {
+        if (apTask != (uint8_t *)0x0) {
+            _InterlockedIncrement((long *)&((fields::AddCellGrassTask *)apTask)->iRefCount);
         }
-        *(uint8_t **)(v4 + 0x30) = a1;
+        *(uint8_t **)(v4 + 0x30) = apTask;
         if (v3 != (uint8_t *)0x0) {
             v1 = v3 + 0x30;
             decref_28(v1, v3);
@@ -9482,7 +9483,7 @@ static __forceinline void DecRefCount(uint8_t *obj)
     }
 }
 
-uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *a2)
+uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *arLink)
 {
     uint8_t *self;
     uint8_t *v4;
@@ -9492,13 +9493,13 @@ uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *a2)
     int64_t home_10;
 
     home_10 = 0;
-    ResolveHandle((unsigned int const *)((uint32_t *)(a2 + 1)), *(SmartPtr *)((uint8_t *)&home_10));
+    ResolveHandle((unsigned int const *)((uint32_t *)(arLink + 1)), *(SmartPtr *)((uint8_t *)&home_10));
     w_v5.v = home_10;
     if (home_10 != 0) {
-        v6 = ExtraLinkedRef::IsTransientLinkedRefKeyword((BGSKeyword const *)((uint8_t *)*a2));
+        v6 = ExtraLinkedRef::IsTransientLinkedRefKeyword((BGSKeyword const *)((uint8_t *)*arLink));
         if (!v6) {
             self = *(uint8_t **)(w_v5.v + 0x100);
-            v4 = (uint8_t *)*a2;
+            v4 = (uint8_t *)*arLink;
             MemoryContextScope ctx0(0x5e);
             this_00 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('P')));
             if (this_00 != (uint8_t *)0x0) {

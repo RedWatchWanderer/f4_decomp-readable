@@ -497,11 +497,11 @@ extern char* appTimer_uiLastTime;
 extern float appTimer_fDelta;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Main_OnIdle_GeneralUpdate(char* arg0)
+void Main_OnIdle_GeneralUpdate(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x1D0));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x1D0));
     if (value1 == 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0x2A));
+        uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0x2A));
         if (value2 == 0) {
             char* value3 = Main_spWorldRoot;
             float value4 = appTimer_fDelta;
@@ -579,11 +579,11 @@ extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern char* tes_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Main_OnIdle_AI(char* arg0)
+void Main_OnIdle_AI(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x1D0));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x1D0));
     if (value1 == 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0x2A));
+        uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0x2A));
         if (value2 == 0) {
             char* value3 = tes_2;
             char* result4 = TES_GetSkyCell(value3);
@@ -1716,7 +1716,7 @@ uint64_t BSShaderManager_SetFOV(float);
 extern uint64_t BSTSingletonSDMBase_pinstanceS_VATS;
 extern uint64_t Main_spWorldRoot;
 
-uint64_t Main_SetCameraFOV(uint64_t arg1, float arg2)
+uint64_t Main_SetCameraFOV(uint64_t self, float afFOV)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_VATS;
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x40);
@@ -1724,8 +1724,8 @@ uint64_t Main_SetCameraFOV(uint64_t arg1, float arg2)
         return value1;
     }
     const uint64_t value3 = Main_spWorldRoot;
-    BSShaderUtil_SetCameraFOV_BSSceneGraph(value3, arg2, 0, 0, 1);
-    const uint64_t callResult2 = BSShaderManager_SetFOV(arg2);
+    BSShaderUtil_SetCameraFOV_BSSceneGraph(value3, afFOV, 0, 0, 1);
+    const uint64_t callResult2 = BSShaderManager_SetFOV(afFOV);
     return callResult2;
 }
 }   // namespace ns_Main_SetCameraFOV
@@ -2568,11 +2568,11 @@ extern char* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern uint8_t Main_bSaveDataMenuPauseActive;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void SystemUtilitySaveDataEventCallback(int32_t arg0)
+void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
 {
-    if (arg0 >= 0) {
-        if (arg0 > 1) {
-            if (arg0 == 2) {
+    if (aeSaveDataEvent >= 0) {
+        if (aeSaveDataEvent > 1) {
+            if (aeSaveDataEvent == 2) {
                 uint8_t value4 = Main_bSaveDataMenuPauseActive;
                 if (value4 != 0) {
                     char* value5 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -2722,12 +2722,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t ShaderGarbageCollectorAdd(uint64_t arg1)
+uint64_t ShaderGarbageCollectorAdd(uint64_t apObject)
 {
     uint64_t outputValue1;
-    outputValue1 = arg1;
-    if (!(arg1 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg1)->value);
+    outputValue1 = apObject;
+    if (!(apObject == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apObject)->value);
     }
     const uint64_t callResult231 = NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value281 = outputValue1;
@@ -2806,17 +2806,17 @@ namespace ns_Main_lambda_5101354c_operator_call {
 typedef uint64_t (*Callback1)(void *);
 extern uint32_t Main_iSceneIsComplex;
 
-uint64_t Main_lambda_5101354c_operator_call(uint64_t argument1,int64_t *argument2,uint8_t *argument3)
+uint64_t Main_lambda_5101354c_operator_call(uint64_t self,int64_t *spref,uint8_t *abRemove)
 {
   int64_t value1;
 
-  if (((int64_t *)*argument2 == (int64_t *)0x0) ||
-      (((value1 = ((Callback1)(*(uint64_t *)(*(int64_t *)*argument2 + 0x460)))((void *)*argument2), value1 == 0 &&
-        (*(char *)(*argument2 + 0x10a) != '\x01')) || (*(int64_t *)(*argument2 + 0xb8) == 0)))) {
-    *argument3 = 1;
+  if (((int64_t *)*spref == (int64_t *)0x0) ||
+      (((value1 = ((Callback1)(*(uint64_t *)(*(int64_t *)*spref + 0x460)))((void *)*spref), value1 == 0 &&
+        (*(char *)(*spref + 0x10a) != '\x01')) || (*(int64_t *)(*spref + 0xb8) == 0)))) {
+    *abRemove = 1;
     return 1;
   }
-  if (*(char *)(*(int64_t *)(*argument2 + 0xb8) + 0x44) == '\b') {
+  if (*(char *)(*(int64_t *)(*spref + 0xb8) + 0x44) == '\b') {
     Main_iSceneIsComplex = Main_iSceneIsComplex + 1;
     return 1;
   }
@@ -3035,8 +3035,8 @@ unsigned char PlayerCharacter_HandlePositionPlayerRequest(unsigned __int64);
 
 void PositionPlayerJob_JobFn(Object* apThis)
 {
-	unsigned char r0 = PlayerCharacter_HandlePositionPlayerRequest(pPlayer_2);
-	unsigned __int64 v0 = r0;
+	unsigned char handlePositionPlayerRequest = PlayerCharacter_HandlePositionPlayerRequest(pPlayer_2);
+	unsigned __int64 v0 = handlePositionPlayerRequest;
 	apThis->u0 = (unsigned char)v0;
 }
 }   // namespace ns_PositionPlayerJob_JobFn
@@ -3122,10 +3122,10 @@ namespace ns_Main_lambda_d5ea5ca5_operator_call {
 uint32_t TESObjectCELL_GetQueuedRefCount(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Main_lambda_d5ea5ca5_operator_call(char* arg0, char* arg1)
+uint32_t Main_lambda_d5ea5ca5_operator_call(char* self, char* arCell)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint32_t result2 = TESObjectCELL_GetQueuedRefCount(arg1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    uint32_t result2 = TESObjectCELL_GetQueuedRefCount(arCell);
     *reinterpret_cast<uint32_t*>(value1) += result2;
     return 1;
 }
@@ -3238,7 +3238,7 @@ static __forceinline void Help_1(__int64& a0, float& v1009, float& v1010, float&
     v1012 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
 }
 
-void AdjustWorldTrans(__int64 a0, __int64 a1)
+void AdjustWorldTrans(__int64 apObject, __int64 arDelta)
 {
     float v1004;
     float v1005;
@@ -3263,17 +3263,17 @@ void AdjustWorldTrans(__int64 a0, __int64 a1)
     unsigned int v1074;
     __int64 v1079;
     __int64 v1084;
-    if ((__int64)(a0) != (__int64)0) {
-        v1004 = (float)(*(float*)((char*)((__int64)(a0)) + 160));
-        v1005 = (float)(*(float*)((char*)((__int64)(a1)) + 4));
-        v1006 = (float)(*(float*)((char*)((__int64)(a1)) + 8));
+    if ((__int64)(apObject) != (__int64)0) {
+        v1004 = (float)(*(float*)((char*)((__int64)(apObject)) + 160));
+        v1005 = (float)(*(float*)((char*)((__int64)(arDelta)) + 4));
+        v1006 = (float)(*(float*)((char*)((__int64)(arDelta)) + 8));
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        v1007 = (__int64)((__int64)(a1));
-        v1008 = (__int64)((__int64)(a0));
-        v1009 = (float)(v1004 + (float)*(float*)((char*)((__int64)(a1))));
-        v1010 = (float)(v1005 + (float)*(float*)((char*)((__int64)(a0)) + 164));
-        v1011 = (float)(v1006 + (float)*(float*)((char*)((__int64)(a0)) + 168));
-        Help_1(a0, v1009, v1010, v1011, v1012);
+        v1007 = (__int64)((__int64)(arDelta));
+        v1008 = (__int64)((__int64)(apObject));
+        v1009 = (float)(v1004 + (float)*(float*)((char*)((__int64)(arDelta))));
+        v1010 = (float)(v1005 + (float)*(float*)((char*)((__int64)(apObject)) + 164));
+        v1011 = (float)(v1006 + (float)*(float*)((char*)((__int64)(apObject)) + 168));
+        Help_1(apObject, v1009, v1010, v1011, v1012);
         v1017 = (__int64)((__int64 (*)(float, float, float))(*(__int64*)((char*)(v1012) + 32)))((float)(v1011), (float)(v1010), (float)(v1009));
         v1026 = (__int64)(v1017);
         if (v1017 != (__int64)0) {
@@ -4096,8 +4096,8 @@ Result0* BSTObjectArena_Reserve_float_BSPointerHandle();
 
 unsigned int BSTObjectArena_Add_BSPointerHandle_BSUntypedPointerHandle_Actor(Object* apThis, float afArg1, Arg2* apArg2)
 {
-	Result0* r0 = BSTObjectArena_Reserve_float_BSPointerHandle();
-	Result0* v0 = r0;
+	Result0* bSPointerHandle = BSTObjectArena_Reserve_float_BSPointerHandle();
+	Result0* v0 = bSPointerHandle;
 	if (v0)
 	{
 	unsigned int v1 = apArg2->u0;
@@ -5079,11 +5079,11 @@ namespace ns_BSScrapHeapQueueElem_BSPackedTask_ctor {
 void memset_2(char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSScrapHeapQueueElem_BSPackedTask_ctor(char* arg0)
+char* BSScrapHeapQueueElem_BSPackedTask_ctor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = 0;
-    memset_2((arg0 + 0x8), 0, 0x80);
-    return arg0;
+    *reinterpret_cast<char**>(self) = 0;
+    memset_2((self + 0x8), 0, 0x80);
+    return self;
 }
 }   // namespace ns_BSScrapHeapQueueElem_BSPackedTask_ctor
 
@@ -5724,20 +5724,20 @@ extern char SettingT_INISettingCollection_vftable[];
 extern char* SettingT_INISettingCollection_pCollection;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* SettingT_INISettingCollection_ctor_uchar(char* arg0, char* arg1, uint8_t arg2)
+char* SettingT_INISettingCollection_ctor_uchar(char* self, char* apID, uint8_t acValue)
 {
-    *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = 0;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x8)) = arg2;
-    *reinterpret_cast<char**>(arg0) = SettingT_INISettingCollection_vftable;
+    *reinterpret_cast<char**>((self + 0x10)) = apID;
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = 0;
+    *reinterpret_cast<uint8_t*>((self + 0x8)) = acValue;
+    *reinterpret_cast<char**>(self) = SettingT_INISettingCollection_vftable;
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     char* value3 = SettingT_INISettingCollection_pCollection;
     char* value4 = *reinterpret_cast<char**>(value3);
-    (*reinterpret_cast<void (***)(char*, char*)>(value3))[1](value3, arg0);
+    (*reinterpret_cast<void (***)(char*, char*)>(value3))[1](value3, self);
     etMemContextS = value1;
-    return arg0;
+    return self;
 }
 }   // namespace ns_SettingT_INISettingCollection_ctor_uchar
 
@@ -6027,21 +6027,21 @@ void BSFixedString_ctor(char*);
 extern char BSAudioCallbacks_DoNothingPostProcessFunc[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSAudioInit_ctor(char* arg0)
+char* BSAudioInit_ctor(char* self)
 {
-    *reinterpret_cast<char**>((arg0 + 0x10)) = BSAudioCallbacks_DoNothingPostProcessFunc;
-    *reinterpret_cast<char**>(arg0) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x8)) = 0;
-    BSFixedString_ctor((arg0 + 0x18));
-    BSFixedString_ctor((arg0 + 0x20));
-    *reinterpret_cast<char**>((arg0 + 0x28)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x30)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x38)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x40)) = 0xFFFFFFFF;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x44)) = 0x3F800000;
-    *reinterpret_cast<uint16_t*>((arg0 + 0x48)) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint8_t*>((arg0 + 0x4A)) = static_cast<uint8_t>(0);
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x10)) = BSAudioCallbacks_DoNothingPostProcessFunc;
+    *reinterpret_cast<char**>(self) = 0;
+    *reinterpret_cast<char**>((self + 0x8)) = 0;
+    BSFixedString_ctor((self + 0x18));
+    BSFixedString_ctor((self + 0x20));
+    *reinterpret_cast<char**>((self + 0x28)) = 0;
+    *reinterpret_cast<char**>((self + 0x30)) = 0;
+    *reinterpret_cast<char**>((self + 0x38)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x40)) = 0xFFFFFFFF;
+    *reinterpret_cast<uint32_t*>((self + 0x44)) = 0x3F800000;
+    *reinterpret_cast<uint16_t*>((self + 0x48)) = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint8_t*>((self + 0x4A)) = static_cast<uint8_t>(0);
+    return self;
 }
 }   // namespace ns_BSAudioInit_ctor
 
@@ -6221,10 +6221,10 @@ namespace ns_BSPackedTask_ctor {
 void memset_2(char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* BSPackedTask_ctor(char* arg0)
+char* BSPackedTask_ctor(char* self)
 {
-    memset_2(arg0, 0, 0x80);
-    return arg0;
+    memset_2(self, 0, 0x80);
+    return self;
 }
 }   // namespace ns_BSPackedTask_ctor
 
@@ -6574,34 +6574,34 @@ void ActiveSetForStaticPathDescription_ctor(char*);
 extern char* BSTSingletonSDMBase_pinstanceS_MovementControllerSetDescriptions;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* MovementControllerSetDescriptions_ctor(char* arg0)
+char* MovementControllerSetDescriptions_ctor(char* self)
 {
-    BSTSingletonSDMBase_pinstanceS_MovementControllerSetDescriptions = arg0;
-    LoadedSetForHighActorDescription_ctor((arg0 + 0x8));
-    LoadedSetForHighActorWithFlightDescription_ctor((arg0 + 0x168));
-    LoadedSetForLowActorDescription_ctor((arg0 + 0x2C8));
-    LoadedSetForLowActorWithFlightDescription_ctor((arg0 + 0x428));
-    ActiveSetForMotionDrivenActorDescription_ctor((arg0 + 0x588));
-    ActiveSetForMotionDrivenFlightActorDescription_ctor((arg0 + 0xBD0));
-    ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription_ctor((arg0 + 0x11F0));
-    ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_ctor((arg0 + 0x1830));
-    ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescription_ctor((arg0 + 0x1E70));
-    ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription_ctor((arg0 + 0x24A8));
-    ActiveSetForNodeFollowingActorDescription_ctor((arg0 + 0x2AD0));
-    ActiveSetForDirectControlActorDescription_ctor((arg0 + 0x30F0));
-    ActiveSetForPlannerDirectControlActorDescription_ctor((arg0 + 0x3710));
-    ActiveSetForMotionDrivenControlsActorDescription_ctor((arg0 + 0x3D40));
-    ActiveSetForMotionDrivenControlsWithTweenerActorDescription_ctor((arg0 + 0x4368));
-    ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_ctor((arg0 + 0x4990));
-    ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription_ctor((arg0 + 0x4FD8));
-    ActiveSetForAnimationDrivenAllowControlsRotationActorDescription_ctor((arg0 + 0x5620));
-    ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription_ctor((arg0 + 0x5C48));
-    ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription_ctor((arg0 + 0x6270));
-    ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription_ctor((arg0 + 0x6890));
-    ActiveSetForMotionDrivenLandLowActorDescription_ctor((arg0 + 0x6EB0));
-    ActiveSetForMotionDrivenFlightLowActorDescription_ctor((arg0 + 0x73D0));
-    ActiveSetForStaticPathDescription_ctor((arg0 + 0x78F0));
-    return arg0;
+    BSTSingletonSDMBase_pinstanceS_MovementControllerSetDescriptions = self;
+    LoadedSetForHighActorDescription_ctor((self + 0x8));
+    LoadedSetForHighActorWithFlightDescription_ctor((self + 0x168));
+    LoadedSetForLowActorDescription_ctor((self + 0x2C8));
+    LoadedSetForLowActorWithFlightDescription_ctor((self + 0x428));
+    ActiveSetForMotionDrivenActorDescription_ctor((self + 0x588));
+    ActiveSetForMotionDrivenFlightActorDescription_ctor((self + 0xBD0));
+    ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription_ctor((self + 0x11F0));
+    ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_ctor((self + 0x1830));
+    ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescription_ctor((self + 0x1E70));
+    ActiveSetForGraphDrivenAnimationDrivenActorWithControlsDescription_ctor((self + 0x24A8));
+    ActiveSetForNodeFollowingActorDescription_ctor((self + 0x2AD0));
+    ActiveSetForDirectControlActorDescription_ctor((self + 0x30F0));
+    ActiveSetForPlannerDirectControlActorDescription_ctor((self + 0x3710));
+    ActiveSetForMotionDrivenControlsActorDescription_ctor((self + 0x3D40));
+    ActiveSetForMotionDrivenControlsWithTweenerActorDescription_ctor((self + 0x4368));
+    ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_ctor((self + 0x4990));
+    ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription_ctor((self + 0x4FD8));
+    ActiveSetForAnimationDrivenAllowControlsRotationActorDescription_ctor((self + 0x5620));
+    ActiveSetForGraphDrivenAnimationDrivenAllowControlsRotationActorDescription_ctor((self + 0x5C48));
+    ActiveSetForAnimationDrivenAllowDirectControlRotationActorDescription_ctor((self + 0x6270));
+    ActiveSetForGraphDrivenAnimationDrivenAllowDirectControlRotationActorDescription_ctor((self + 0x6890));
+    ActiveSetForMotionDrivenLandLowActorDescription_ctor((self + 0x6EB0));
+    ActiveSetForMotionDrivenFlightLowActorDescription_ctor((self + 0x73D0));
+    ActiveSetForStaticPathDescription_ctor((self + 0x78F0));
+    return self;
 }
 }   // namespace ns_MovementControllerSetDescriptions_ctor
 
@@ -6801,13 +6801,13 @@ extern char VMInitThread_vftable[];
 extern void* imp_CreateEventA;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* VMInitThread_ctor(char* arg0)
+char* VMInitThread_ctor(char* self)
 {
     BSThread_ctor();
-    *reinterpret_cast<char**>(arg0) = VMInitThread_vftable;
+    *reinterpret_cast<char**>(self) = VMInitThread_vftable;
     char* result2 = reinterpret_cast<char* (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(imp_CreateEventA)(0, 0, 0, 0);
-    *reinterpret_cast<char**>((arg0 + 0x50)) = result2;
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x50)) = result2;
+    return self;
 }
 }   // namespace ns_VMInitThread_ctor
 
@@ -7389,16 +7389,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  if (*argument1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value1 = *argument1 + 0x10;
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+  if (*self != 0) {
+    if (*(uint32_t *)(self + 2) != 0) {
+      value1 = *self + 0x10;
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -7407,11 +7407,11 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor(int64_t *argume
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor
@@ -8188,13 +8188,13 @@ namespace ns_BSTValueEvent_HUDSubtitleDisplayData_dtor {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTValueEvent_HUDSubtitleDisplayData_dtor(char* arg0)
+void BSTValueEvent_HUDSubtitleDisplayData_dtor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_BSTValueEvent_HUDSubtitleDisplayData_dtor
@@ -8207,14 +8207,14 @@ extern char SettingT_RegSettingCollection_vftable[];
 extern char* SettingT_RegSettingCollection_pCollection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void SettingT_RegSettingCollection_dtor(char* arg0)
+void SettingT_RegSettingCollection_dtor(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = SettingT_RegSettingCollection_vftable;
-    SettingT_RegSettingCollection_InitCollection(arg0);
+    *reinterpret_cast<char**>(self) = SettingT_RegSettingCollection_vftable;
+    SettingT_RegSettingCollection_InitCollection(self);
     char* value2 = SettingT_RegSettingCollection_pCollection;
     char* value3 = *reinterpret_cast<char**>(value2);
-    (*reinterpret_cast<void (***)(char*, char*)>(value2))[2](value2, arg0);
-    Setting_dtor(arg0);
+    (*reinterpret_cast<void (***)(char*, char*)>(value2))[2](value2, self);
+    Setting_dtor(self);
 }
 }   // namespace ns_SettingT_RegSettingCollection_dtor
 
@@ -8947,16 +8947,16 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ConsoleLog_dtor(char* arg0)
+void ConsoleLog_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
         int value2 = MemoryManager_Instance_uiinitFence;
         if (value2 != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
-        *reinterpret_cast<char**>((arg0 + 0x8)) = 0;
+        *reinterpret_cast<char**>((self + 0x8)) = 0;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog = 0;
         return;
     }
@@ -8969,11 +8969,11 @@ namespace ns_HelpMessageManager_Data_dtor {
 void BSFixedString_dtor(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void HelpMessageManager_Data_dtor(char* arg0)
+void HelpMessageManager_Data_dtor(char* self)
 {
-    BSFixedString_dtor((arg0 + 0x18));
-    BSFixedString_dtor((arg0 + 0x10));
-    BSFixedString_dtor((arg0 + 0x8));
+    BSFixedString_dtor((self + 0x18));
+    BSFixedString_dtor((self + 0x10));
+    BSFixedString_dtor((self + 0x8));
 }
 }   // namespace ns_HelpMessageManager_Data_dtor
 
@@ -8998,13 +8998,13 @@ namespace ns_HUDSubtitleDisplayEvent_dtor {
 void BSFixedStringCS_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HUDSubtitleDisplayEvent_dtor(char* arg0)
+void HUDSubtitleDisplayEvent_dtor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x10));
     if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
+        BSFixedStringCS_dtor((self + 0x8));
+        BSFixedStringCS_dtor(self);
+        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_HUDSubtitleDisplayEvent_dtor
@@ -9016,10 +9016,10 @@ extern char BSTEventSink_ControlsRemappedEvent_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void HelpMessageManager_dtor(char* arg0)
+void HelpMessageManager_dtor(char* self)
 {
-    BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor((arg0 + 0x20));
-    *reinterpret_cast<char**>((arg0 + 0x10)) = BSTEventSink_ControlsRemappedEvent_vftable;
+    BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_dtor((self + 0x20));
+    *reinterpret_cast<char**>((self + 0x10)) = BSTEventSink_ControlsRemappedEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_HelpMessageManager = 0;
 }
 }   // namespace ns_HelpMessageManager_dtor
@@ -9047,11 +9047,11 @@ void BSThread_dtor(char*);
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void InitGameDataThread_dtor(char* arg0)
+void InitGameDataThread_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x50));
+    char* value1 = *reinterpret_cast<char**>((self + 0x50));
     reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(value1);
-    BSThread_dtor(arg0);
+    BSThread_dtor(self);
 }
 }   // namespace ns_InitGameDataThread_dtor
 
@@ -9464,8 +9464,8 @@ unsigned __int64 BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(void*);
 
 void SubtitleManager_dtor(Object* apThis)
 {
-	unsigned __int64 r0 = BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(&apThis->k28);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 k282 = BSTValueEventSource_HUDSubtitleDisplayEvent_dtor(&apThis->k28);
+	unsigned __int64 v0 = k282;
 	unsigned __int64 r1 = BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor(&apThis->k8);
 	unsigned __int64 v1 = r1;
 	BSTSingletonSDMBase_pinstanceS_SubtitleManager = 0;

@@ -96,13 +96,13 @@ void ProcessElements(void* self, Element20* p, uint32_t count) { for (uint32_t i
 namespace ns_NiLinRotKey_Copy {
 // Same code as 0x1420863b0 (matched). Original name unknown.
 
-void NiLinRotKey_Copy(uint32_t *argument1,uint32_t *argument2)
+void NiLinRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 {
-  *argument1 = *argument2;
-  argument1[1] = argument2[1];
-  argument1[2] = argument2[2];
-  argument1[3] = argument2[3];
-  argument1[4] = argument2[4];
+  *pkNewKey = *pkOrigKey;
+  pkNewKey[1] = pkOrigKey[1];
+  pkNewKey[2] = pkOrigKey[2];
+  pkNewKey[3] = pkOrigKey[3];
+  pkNewKey[4] = pkOrigKey[4];
   return;
 }
 }   // namespace ns_NiLinRotKey_Copy

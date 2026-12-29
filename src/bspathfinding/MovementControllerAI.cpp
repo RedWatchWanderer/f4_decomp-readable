@@ -823,18 +823,18 @@ struct Functor {
     void* m_o08;
 };
 
-uint32_t BSTArray_Add_IMovementInterface(void* a1, void* a2, uint64_t a3) {
+uint32_t BSTArray_Add_IMovementInterface(void* self, void* aP0, uint64_t aP1) {
     Functor functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_vftable;
-    functor.m_o08 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized((char*)a1 + 0xb8, &functor, *(uint32_t*)a1 & 0x7FFFFFFF, 0x10);
+    functor.m_o08 = self;
+    uint32_t idx = BSTArrayBase_AddUninitialized((char*)self + 0xb8, &functor, *(uint32_t*)self & 0x7FFFFFFF, 0x10);
     functor.m_o00 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFF) {
-        char* base = (*(uint32_t*)a1 & 0x80000000) ? ((char*)a1 + 8) : *(char**)((char*)a1 + 8);
+        char* base = (*(uint32_t*)self & 0x80000000) ? ((char*)self + 8) : *(char**)((char*)self + 8);
         char* elem = base + (uint64_t)idx * 0x10;
         if (elem) {
-            BSFixedString_ctor_2(elem, a2);
-            *(uint64_t*)(elem + 8) = a3;
+            BSFixedString_ctor_2(elem, aP0);
+            *(uint64_t*)(elem + 8) = aP1;
         }
     }
     return idx;
@@ -4492,16 +4492,16 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t MovementControllerAI_KillArbiter(uint64_t arg1)
+uint32_t MovementControllerAI_KillArbiter(uint64_t arArbiter)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = (*reinterpret_cast<const uint64_t*>(arg1) & 0xfffffffffffffffeULL);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
+    *reinterpret_cast<uint64_t*>(arArbiter) = (*reinterpret_cast<const uint64_t*>(arArbiter) & 0xfffffffffffffffeULL);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arArbiter);
     reinterpret_cast<DispatchInterface_17*>((value2 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arArbiter);
     reinterpret_cast<DispatchInterface_27*>((value5 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arArbiter);
     reinterpret_cast<DispatchInterface_34*>((value8 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arArbiter);
     reinterpret_cast<DispatchInterface_41*>((value11 & 0xfffffffffffffffeULL))->Invoke();
     return 1;
 }

@@ -226,12 +226,12 @@ int hkbCpuUtils::computeSpuBytesForBehavior(hkbBehaviorGraph const& behavior)
 
 // @f4 0x142020df0
 namespace ns_hkbCpuUtils_computeSpuBytesForMirroredSkeleton {
-int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(int64_t argument1)
+int64_t hkbCpuUtils_computeSpuBytesForMirroredSkeleton(int64_t animationSkeleton)
 {
   return (uint64_t)
-         ((*(int *)(argument1 + 0x30) * 0x10 + 0x8fU & 0xffffff80) +
-         ((*(int *)(argument1 + 0x30) * 2 + 0x7fU & 0xffffff80) + 0x40) * 2) +
-         ((uint64_t)*(uint32_t *)(argument1 + 0x80) * 2 + 0x7f & 0xffffffffffffff80);
+         ((*(int *)(animationSkeleton + 0x30) * 0x10 + 0x8fU & 0xffffff80) +
+         ((*(int *)(animationSkeleton + 0x30) * 2 + 0x7fU & 0xffffff80) + 0x40) * 2) +
+         ((uint64_t)*(uint32_t *)(animationSkeleton + 0x80) * 2 + 0x7f & 0xffffffffffffff80);
 }
 }   // namespace ns_hkbCpuUtils_computeSpuBytesForMirroredSkeleton
 

@@ -17,6 +17,7 @@
 #include "shared/StackAlloc.h"
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
+#include "fields/hkcdDynamicAabbTree.h"
 
 // @f4 0x141f35040
 namespace ns_hkcdDynamicAabbTree_ctor {
@@ -533,9 +534,9 @@ void* hkcdDynamicAabbTree_queryAabb(Source* src, void* out, hkArray<unsigned int
 namespace ns_hkcdDynamicAabbTree_getClosestPoint {
 extern void hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkcdDynamicAabbTree_getClosestPoint(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+void hkcdDynamicAabbTree_getClosestPoint(int64_t self,uint64_t point,uint64_t maxDistance,uint64_t closestPointOut)
 {
-  hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage((uint64_t)(*(uint64_t *)(argument1 + 0x18)), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(0), (uint64_t)(argument4));
+  hkcdAabbTree_getClosestPoint_hkcdDynamicTree_DefaultTree48Storage((uint64_t)(*(uint64_t *)&((fields::hkcdDynamicAabbTree *)self)->m_treePtr), (uint64_t)(point), (uint64_t)(maxDistance), (uint64_t)(0), (uint64_t)(closestPointOut));
   return;
 }
 }   // namespace ns_hkcdDynamicAabbTree_getClosestPoint
@@ -2175,11 +2176,11 @@ void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAa
 // @f4 0x141f38210
 namespace ns_hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2 {
 void hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree(uint8_t*, uint8_t*);
-void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(uint64_t a0, uint64_t a1)
+void hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2(uint64_t treePtr, uint64_t collector)
 {
-    uint64_t t = a0;
-    a0 = a1;
-    hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree((uint8_t*)t, (uint8_t*)&a0);
+    uint64_t t = treePtr;
+    treePtr = collector;
+    hkcdTreeQueries_allPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree((uint8_t*)t, (uint8_t*)&treePtr);
 }
 }   // namespace ns_hkcdAabbTree_getAllPairs_hkcdDynamicTree_DefaultTree48Storage_hkcdDynamicAabbTree_2
 

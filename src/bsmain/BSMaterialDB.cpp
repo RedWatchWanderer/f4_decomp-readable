@@ -319,9 +319,9 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSMaterialDB_QueuedHan
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSMaterialDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-BSMaterialDB_QueuedHandles* ConstructBSMaterialDB_QueuedHandles(BSMaterialDB_QueuedHandles* handles, void* arg1, void* arg2)
+BSMaterialDB_QueuedHandles* ConstructBSMaterialDB_QueuedHandles(BSMaterialDB_QueuedHandles* handles, void* aePriority, void* apParent)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, arg1, arg2, false);
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BSMaterialDB_QueuedFile;
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSMaterialDB_IEntryDB;
     handles->queueState = 0x80000000;
@@ -2778,11 +2778,7 @@ struct Lock;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-#ifdef __clang__
     void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(Lock* self, void* arg);
-#else
-    void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(Lock* self, void* arg);
-#endif
 }
 
 struct Lock {

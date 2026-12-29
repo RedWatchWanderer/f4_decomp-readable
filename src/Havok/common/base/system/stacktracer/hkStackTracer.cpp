@@ -286,18 +286,18 @@ int CallTree::getCallStack(int id, unsigned __int64* addrs, int maxAddrs) const
 
 // @f4 0x1418e4740
 namespace ns_hkStackTracer_CallTree_getCallStackSize {
-int hkStackTracer_CallTree_getCallStackSize(int64_t *argument1,int argument2)
+int hkStackTracer_CallTree_getCallStackSize(int64_t *self,int id)
 {
-  int value1;
+  int index;
 
-  value1 = 0;
-  if (0 < argument2) {
+  index = 0;
+  if (0 < id) {
     do {
-      value1 = value1 + 1;
-      argument2 = *(int *)(*argument1 + 8 + (int64_t)argument2 * 0x18);
-    } while (0 < argument2);
+      index = index + 1;
+      id = *(int *)(*self + 8 + (int64_t)id * 0x18);
+    } while (0 < id);
   }
-  return value1;
+  return index;
 }
 }   // namespace ns_hkStackTracer_CallTree_getCallStackSize
 

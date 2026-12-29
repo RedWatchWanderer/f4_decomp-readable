@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hkMemoryStreamReader.h"
 
 // @f4 0x141935880
 namespace ns_hkMemoryStreamReader_dtor {
@@ -45,20 +46,20 @@ void hkMemoryStreamReader_dtor(Object* reader)
 namespace ns_hkMemoryStreamReader_read {
 extern void hkString_memCpy(uint64_t, uint64_t, uint32_t);
 
-int hkMemoryStreamReader_read(int64_t argument1,uint64_t argument2,int argument3)
+int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
 {
-  int value1;
+  int bufCurrent;
   int value2;
 
-  value1 = *(int *)(argument1 + 0x1c) - *(int *)(argument1 + 0x18);
-  value2 = argument3;
-  if (value1 < argument3) {
-    value2 = value1;
+  bufCurrent = ((fields::hkMemoryStreamReader *)self)->m_bufSize - ((fields::hkMemoryStreamReader *)self)->m_bufCurrent;
+  value2 = nbytes;
+  if (bufCurrent < nbytes) {
+    value2 = bufCurrent;
   }
-  hkString_memCpy((uint64_t)(argument2), (uint64_t)((int64_t)*(int *)(argument1 + 0x18) + *(int64_t *)(argument1 + 0x10)), (uint32_t)(value2));
-  *(int *)(argument1 + 0x18) = *(int *)(argument1 + 0x18) + value2;
-  if ((value2 == 0) && (argument3 != 0)) {
-    *(uint8_t *)(argument1 + 0x24) = 1;
+  hkString_memCpy((uint64_t)(buf), (uint64_t)((int64_t)((fields::hkMemoryStreamReader *)self)->m_bufCurrent + *(int64_t *)&((fields::hkMemoryStreamReader *)self)->m_buf), (uint32_t)(value2));
+  ((fields::hkMemoryStreamReader *)self)->m_bufCurrent = ((fields::hkMemoryStreamReader *)self)->m_bufCurrent + value2;
+  if ((value2 == 0) && (nbytes != 0)) {
+    *(uint8_t *)&((fields::hkMemoryStreamReader *)self)->m_hitEof_m_bool = 1;
   }
   return value2;
 }

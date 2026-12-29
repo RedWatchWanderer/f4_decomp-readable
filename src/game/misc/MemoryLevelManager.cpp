@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "TESForm.h"
+#include "fields/MemoryLevelManager.h"
 
 // @f4 0x140d54060
 namespace ns_MemoryLevelManager_lambda_3917b636_operator_call {
@@ -99,7 +100,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern uint32_t cbuffer_1112;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MemoryLevelManager_CheckMemoryLevel(char* arg0)
+void MemoryLevelManager_CheckMemoryLevel(char* self)
 {
     int value1 = MemoryManager_Instance_uiinitFence;
     if (value1 != 2) {
@@ -107,7 +108,7 @@ void MemoryLevelManager_CheckMemoryLevel(char* arg0)
     }
     uint32_t value3 = cbuffer_1112;
     bool value4 = value3 > 0;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x12)) = value4;
+    *reinterpret_cast<uint8_t*>((self + 0x12)) = value4;
     int value5 = MemoryManager_Instance_uiinitFence;
     if (value5 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -325,25 +326,25 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void IOManager_Pause(uint64_t);
 void BSGraphics_Renderer_Lock(uint64_t);
 
-void MemoryLevelManager_BeginMemoryFree(int64_t argument1,char *argument2,char argument3,char argument4)
+void MemoryLevelManager_BeginMemoryFree(int64_t self,char *aFreeData,char abLockRenderer,char abPauseIOManager)
 
 {
-  if ((argument4 != '\0') && (*(char *)(argument1 + 0x12) == '\0')) {
+  if ((abPauseIOManager != '\0') && (*(char *)&((fields::MemoryLevelManager *)self)->bBackgroundThreadOOM == '\0')) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     if (cbuffer_1112 == 0) {
       IOManager_Pause((uint64_t)(pIOManager_2));
-      argument2[1] = '\x01';
+      aFreeData[1] = '\x01';
       goto finish;
     }
   }
-  argument2[1] = '\0';
+  aFreeData[1] = '\0';
 finish:
-  if (argument3 != '\0') {
+  if (abLockRenderer != '\0') {
     BSGraphics_Renderer_Lock((uint64_t)(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer)));
   }
-  *argument2 = argument3;
+  *aFreeData = abLockRenderer;
   return;
 }
 }   // namespace ns_MemoryLevelManager_BeginMemoryFree

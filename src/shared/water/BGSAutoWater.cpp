@@ -449,7 +449,7 @@ uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-uint64_t BoundBuilder_ctor(uint64_t arg1)
+uint64_t BoundBuilder_ctor(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -457,12 +457,12 @@ uint64_t BoundBuilder_ctor(uint64_t arg1)
     };
     LocalHelperState1 localState1;
     BSTArrayHeapAllocator_ctor();
-    BSTArrayBase_ctor(arg1 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+    BSTArrayBase_ctor(self + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    localState1.value2 = arg1;
-    BSTArrayBase_InitialReserve(arg1 + 0x10, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(16) - 0x8), 16);
-    return arg1;
+    localState1.value2 = self;
+    BSTArrayBase_InitialReserve(self + 0x10, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(16) - 0x8), 16);
+    return self;
 }
 }   // namespace ns_BoundBuilder_ctor
 

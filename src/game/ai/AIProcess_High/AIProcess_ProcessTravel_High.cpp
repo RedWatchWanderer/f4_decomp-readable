@@ -30,9 +30,6 @@
 #include <new>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
-#include "stddef.h"
-#include "shared/BGSEquipIndex.h"
-#include "shared/ActorStance.h"
 
 void* AllocateDefaultAlignedBytes(uint64_t auiSize);
 
@@ -247,6 +244,7 @@ class BGSAnimationSequencer;
 struct BGSBehaviorRootData;
 class BGSDecalGroup;
 class BGSDialogueBranch;
+class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
 class BGSLocation;
@@ -573,7 +571,23 @@ enum ACTOR_STANCE
     STANCE_COUNT = 6
 };
 
+// src: PDB 1.10.155 (the equip slot index, a class with a constructor, so it is returned through an address)
+class BGSEquipIndex
+{
+public:
+    BGSEquipIndex() : uiIndex(0) {}
+    unsigned int uiIndex;
+};
 
+// src: PDB 1.10.155 (stance, modifier and mirror flag)
+class ActorStance
+{
+public:
+    ActorStance() : ucStance(0), ucStanceModifier(0), bMirrored(false) {}
+    unsigned char ucStance;
+    unsigned char ucStanceModifier;
+    bool bMirrored;
+};
 
 // src: PDB 1.10.155 (the collision filter info word)
 class CFilter
@@ -627,8 +641,8 @@ public:
     uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
     uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0;
     uint32_t unk2c8;
-    uint16_t WeaponData_usRank;
-    uint8_t WeaponData_cAccuracyBonus;
+    uint16_t unk2cc;
+    uint8_t unk2ce;
     uint8_t eType;
 };
 
@@ -1110,7 +1124,7 @@ public:
     void SetAIControlledPackage(bool abControlled);
 
     uint64_t unk490[0x12d];
-    uint32_t CharGenHUDMode;
+    uint32_t unkdf8;
     uint16_t unkdfc;
     uint8_t ucControlFlags;             // 0xdfe
 };
@@ -1190,10 +1204,10 @@ public:
     unsigned int uiPackageFlags;        // 0x20
     char cPackageType;                  // 0x24
     uint64_t unk28;
-    uint64_t pPackData;
+    uint64_t unk30;
     PackageLocation* pPackLoc;          // 0x38
     void* pPackTarget;                  // 0x40
-    uint64_t pIdleCollection;
+    uint64_t unk48;
     PackageSchedule Schedule;           // 0x50
     uint64_t unk60[12];
     PACKAGE_PROCEDURE_TYPE eProcedureType;   // 0xc0
@@ -1215,9 +1229,9 @@ public:
     virtual ~IMovementParameters();
     virtual void Unk08() const;
     virtual void Unk10() const;
-    virtual void GetDeceleration() const;
-    virtual void GetAngleAcceleration() const;
-    virtual void GetRotationSpeedMult() const;
+    virtual void Unk18() const;
+    virtual void Unk20() const;
+    virtual void Unk28() const;
     virtual unsigned int GetType() const;
 };
 
@@ -1382,7 +1396,7 @@ public:
     PathingRequestFlyLand();
 
     ObjectRefHandle hLandingMarker;     // 0x160
-    unsigned int GroundLocation_x;
+    unsigned int unk164;
     uint64_t unk168;
     LAND_TYPE eLandType;                // 0x170
     uint64_t unk178;
@@ -1506,22 +1520,22 @@ struct MiddleHighProcessData
     NiPoint3 MountPosition;             // 0xd0
     NiPoint3 FurnitureEntryPoint;       // 0xdc
     NiPoint3 LastFollowPosition;        // 0xe8
-    unsigned int hBleedoutAttacker_iBits;
+    unsigned int unkf4;
     uint64_t unkf8[85];
-    unsigned int fHeadHeightOffset;
+    unsigned int unk3a0;
     ObjectRefHandle hCurrentFurniture;  // 0x3a4
     uint64_t unk3a8[14];
     float fFurnitureAngle;              // 0x418
-    unsigned int fFurnitureEntryFootstepDeltaTarget;
+    unsigned int unk41c;
     float fPackageIdleTimer;            // 0x420
-    unsigned int fEquippedWeight;
+    unsigned int unk424;
     uint64_t unk428[10];
     int iFurnitureMarkerID;             // 0x478
-    unsigned int iOccupiedFurnitureMarkerId;
+    unsigned int unk47c;
     uint64_t unk480[2];
     unsigned int unk490;
     short sAnimActionSuccess;           // 0x494
-    unsigned short usUpdate3DModel;
+    unsigned short unk496;
     unsigned int unk498;
     bool bClothesChanged;               // 0x49c
 };
@@ -1537,12 +1551,12 @@ struct HighProcessData
 {
     uint64_t unk00[111];
     float fPackageEvalTimer;            // 0x378
-    unsigned int fUseItemTimer;
+    unsigned int unk37c;
     uint64_t unk380[59];
     unsigned int unk558;
     COMMAND_TYPE eCommandType;          // 0x55c
     uint64_t unk560[5];
-    unsigned char bProcedureDoesEquip;
+    unsigned char unk588;
     bool bForceRotate;                  // 0x589
 };
 static_assert(offsetof(HighProcessData, eCommandType) == 0x55c, "command type");

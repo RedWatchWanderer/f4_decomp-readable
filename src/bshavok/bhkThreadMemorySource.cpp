@@ -640,12 +640,12 @@ bool bhkThreadMemorySource_ShouldTrySmallBlockPools(bhkThreadMemorySource* objec
 
 // @f4 0x141e229b0
 namespace ns_bhkThreadMemorySource_BlockPage_PopBlock {
-uint64_t bhkThreadMemorySource_BlockPage_PopBlock(uint64_t arg1)
+uint64_t bhkThreadMemorySource_BlockPage_PopBlock(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value2;
-    *reinterpret_cast<uint16_t*>(arg1 + 0x1a) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x1a) + static_cast<uint16_t>(0xffff));
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value2;
+    *reinterpret_cast<uint16_t*>(self + 0x1a) = (*reinterpret_cast<const uint16_t*>(self + 0x1a) + static_cast<uint16_t>(0xffff));
     return value1;
 }
 }   // namespace ns_bhkThreadMemorySource_BlockPage_PopBlock

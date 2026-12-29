@@ -64,6 +64,8 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/BSTArrayIterator.h"
+#include "fields/TESObjectCELL.h"
+#include "fields/EXTERIOR_DATA.h"
 
 // @f4 0x1403ac1f0
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
@@ -345,24 +347,24 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BGSTerrainVisibilityData_dtor(uint64_t);
 
-void EXTERIOR_DATA_dtor(int64_t argument1)
+void EXTERIOR_DATA_dtor(int64_t self)
 
 {
-  uint64_t value1;
-  int64_t value2;
+  uint64_t pMaxHeightData2;
+  int64_t pLODVisData2;
 
-  value1 = *(uint64_t *)(argument1 + 8);
+  pMaxHeightData2 = *(uint64_t *)&((fields::EXTERIOR_DATA *)self)->pMaxHeightData;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-  value2 = *(int64_t *)(argument1 + 0x10);
-  if (value2 != 0) {
-    BGSTerrainVisibilityData_dtor((uint64_t)(value2));
+  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(pMaxHeightData2),(uint64_t)(0));
+  pLODVisData2 = *(int64_t *)&((fields::EXTERIOR_DATA *)self)->pLODVisData;
+  if (pLODVisData2 != 0) {
+    BGSTerrainVisibilityData_dtor((uint64_t)(pLODVisData2));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
+    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(pLODVisData2),(uint64_t)(0));
   }
   return;
 }
@@ -2084,13 +2086,13 @@ void TESObjectCELL::GetFormDetailedString(char* buffer, unsigned int capacity) c
 
 // @f4 0x1403afeb0
 namespace ns_TESObjectCELL_GetExteriorData {
-uint64_t TESObjectCELL_GetExteriorData(uint64_t arg1)
+uint64_t TESObjectCELL_GetExteriorData(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x40);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
     if (!((value1 & 1) == 0)) {
         return static_cast<uint64_t>(0);
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     return value2;
 }
 }   // namespace ns_TESObjectCELL_GetExteriorData
@@ -2362,21 +2364,21 @@ uint32_t GetReferenceBaseFormID(TESObjectREFR* ref)
 
 // @f4 0x1403b02b0
 namespace ns_TESObjectCELL_SetDataDirectionalXY {
-void TESObjectCELL_SetDataDirectionalXY(uint64_t arg1, uint64_t arg2)
+void TESObjectCELL_SetDataDirectionalXY(uint64_t self, uint64_t aiVal)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x40);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
     if ((value1 & 1) == 0) {
         return;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0x41);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x41);
     if ((value2 & 1) != 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value3 == 0) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(value3 + 0x14) = (static_cast<uint32_t>(arg2) > 0x168) ? 0x168 : static_cast<uint32_t>(arg2);
+    *reinterpret_cast<uint32_t*>(value3 + 0x14) = (static_cast<uint32_t>(aiVal) > 0x168) ? 0x168 : static_cast<uint32_t>(aiVal);
     return;
 }
 }   // namespace ns_TESObjectCELL_SetDataDirectionalXY
@@ -2424,21 +2426,21 @@ uint32_t Object::TESObjectCELL_GetDataDirectionalZ()
 
 // @f4 0x1403b0320
 namespace ns_TESObjectCELL_SetDataDirectionalZ {
-void TESObjectCELL_SetDataDirectionalZ(uint64_t arg1, uint64_t arg2)
+void TESObjectCELL_SetDataDirectionalZ(uint64_t self, uint64_t aiVal)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x40);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
     if ((value1 & 1) == 0) {
         return;
     }
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg1 + 0x41);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x41);
     if ((value2 & 1) != 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x50);
     if (value3 == 0) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(value3 + 0x18) = (static_cast<uint32_t>(arg2) > 0x168) ? 0x168 : static_cast<uint32_t>(arg2);
+    *reinterpret_cast<uint32_t*>(value3 + 0x18) = (static_cast<uint32_t>(aiVal) > 0x168) ? 0x168 : static_cast<uint32_t>(aiVal);
     return;
 }
 }   // namespace ns_TESObjectCELL_SetDataDirectionalZ
@@ -3900,24 +3902,24 @@ extern "C" int32_t TESObjectCELL_GetDataY(TargetStruct* self)
 
 // @f4 0x1403b1080
 namespace ns_TESObjectCELL_GetDataXandY {
-uint32_t TESObjectCELL_GetDataXandY(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x40);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
     if (!((value1 & 1) != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
         if (!(value2 == 0)) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2);
-            *reinterpret_cast<uint32_t*>(arg2) = value3;
+            *reinterpret_cast<uint32_t*>(arX) = value3;
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
-            *reinterpret_cast<uint32_t*>(arg3) = value5;
+            *reinterpret_cast<uint32_t*>(arY) = value5;
             return value5;
         }
-        *reinterpret_cast<uint32_t*>(arg2) = 0;
-        *reinterpret_cast<uint32_t*>(arg3) = 0;
+        *reinterpret_cast<uint32_t*>(arX) = 0;
+        *reinterpret_cast<uint32_t*>(arY) = 0;
         return 0;
     }
-    *reinterpret_cast<uint32_t*>(arg2) = 0;
-    *reinterpret_cast<uint32_t*>(arg3) = 0;
+    *reinterpret_cast<uint32_t*>(arX) = 0;
+    *reinterpret_cast<uint32_t*>(arY) = 0;
     return 0;
 }
 }   // namespace ns_TESObjectCELL_GetDataXandY
@@ -3991,24 +3993,24 @@ extern "C" float TESObjectCELL_GetWorldY(Obj* self)
 
 // @f4 0x1403b10f0
 namespace ns_TESObjectCELL_GetWorldXandY {
-uint32_t TESObjectCELL_GetWorldXandY(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t TESObjectCELL_GetWorldXandY(uint64_t self, uint64_t arX, uint64_t arY)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x40);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
     if (!((value1 & 1) != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x50);
         if (!(value2 == 0)) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x1c);
-            *reinterpret_cast<uint32_t*>(arg2) = value3;
+            *reinterpret_cast<uint32_t*>(arX) = value3;
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value2 + 0x20);
-            *reinterpret_cast<uint32_t*>(arg3) = value5;
+            *reinterpret_cast<uint32_t*>(arY) = value5;
             return value5;
         }
-        *reinterpret_cast<uint32_t*>(arg2) = 0;
-        *reinterpret_cast<uint32_t*>(arg3) = 0;
+        *reinterpret_cast<uint32_t*>(arX) = 0;
+        *reinterpret_cast<uint32_t*>(arY) = 0;
         return 0;
     }
-    *reinterpret_cast<uint32_t*>(arg2) = 0;
-    *reinterpret_cast<uint32_t*>(arg3) = 0;
+    *reinterpret_cast<uint32_t*>(arX) = 0;
+    *reinterpret_cast<uint32_t*>(arY) = 0;
     return 0;
 }
 }   // namespace ns_TESObjectCELL_GetWorldXandY
@@ -5867,19 +5869,19 @@ namespace ns_TESObjectCELL_GetActorInLockList {
 __int64 ExtraDataList_GetLockList(__int64);
 __int64 Actor_GetActorBase(__int64);
 
-struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operator*() const { return *p; } Fl_32_48It& operator++() { ++p; return *this; } bool operator!=(const Fl_32_48It& o) const { return p != o.p; } }; struct Fl_32_48 { char p0[32]; __int64* data; char p1[8]; unsigned int count; bool empty() const { return count == 0; } Fl_32_48It begin() { return Fl_32_48It(empty() ? 0 : data); } Fl_32_48It end() { return Fl_32_48It(empty() ? 0 : data + count); } }; bool TESObjectCELL_GetActorInLockList(__int64 a0, __int64 a1)
+struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operator*() const { return *p; } Fl_32_48It& operator++() { ++p; return *this; } bool operator!=(const Fl_32_48It& o) const { return p != o.p; } }; struct Fl_32_48 { char p0[32]; __int64* data; char p1[8]; unsigned int count; bool empty() const { return count == 0; } Fl_32_48It begin() { return Fl_32_48It(empty() ? 0 : data); } Fl_32_48It end() { return Fl_32_48It(empty() ? 0 : data + count); } }; bool TESObjectCELL_GetActorInLockList(__int64 self, __int64 arActor)
 {
     __int64 v1004;
     ;
-    __int64 v1010;
+    __int64 lockList;
     __int64 v1019;
     unsigned int v1020;
     __int64 v1021;
-    __int64 v1026;
+    __int64 actorBase;
     unsigned char v1035;
     __int64 v1038;
     bool v1039;
-    __int64 v1044;
+    __int64 actorBase2;
     ;
     ;
     __int64 v1055;
@@ -5889,24 +5891,24 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
     ;
     unsigned char v1066;
     bool vret = false;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 72));
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 72));
     ;
-    v1010 = (__int64)ExtraDataList_GetLockList((__int64)(v1004));
-    v1019 = (__int64)(v1010);
-    if (v1010 != (__int64)0) {
-        v1020 = (unsigned int)(*(unsigned char*)((char*)(v1010) + 26));
+    lockList = (__int64)ExtraDataList_GetLockList((__int64)(v1004));
+    v1019 = (__int64)(lockList);
+    if (lockList != (__int64)0) {
+        v1020 = (unsigned int)(*(unsigned char*)((char*)(lockList) + 26));
         if (v1020 == (unsigned int)45) {
-            v1021 = (__int64)((a1));
-            v1026 = (__int64)Actor_GetActorBase((__int64)(v1021));
-            v1035 = (unsigned char)(v1026 == v1019);
+            v1021 = (__int64)((arActor));
+            actorBase = (__int64)Actor_GetActorBase((__int64)(v1021));
+            v1035 = (unsigned char)(actorBase == v1019);
             vret = (((unsigned char)(v1035)) != 0); goto L_ret;
         }
         if (v1020 == (unsigned int)94) {
-            v1038 = (__int64)((a1));
+            v1038 = (__int64)((arActor));
             v1039 = 0;
-            v1044 = (__int64)Actor_GetActorBase((__int64)(v1038));
+            actorBase2 = (__int64)Actor_GetActorBase((__int64)(v1038));
 
-            v1055 = (__int64)(v1044);
+            v1055 = (__int64)(actorBase2);
 
             for (__int64 fl_x53 : *(Fl_32_48*)(v1019)) {
 
@@ -6637,10 +6639,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void TESObjectCELL_FreeCellHfCollision(uint64_t arg1)
+void TESObjectCELL_FreeCellHfCollision(uint64_t self)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     const uint64_t callResult81 = ExtraDataList_GetCellHfCollision(value41);
     if (!(callResult81 == 0)) {
         outputValue1 = callResult81;
@@ -7478,17 +7480,17 @@ unsigned __int64 ExtraDataList_GetGodRays(unsigned __int64);
 
 unsigned __int64 TESObjectCELL_GetGodRays(Object* apThis)
 {
-	unsigned __int64 r0 = ExtraDataList_GetGodRays(apThis->u48);
+	unsigned __int64 u482 = ExtraDataList_GetGodRays(apThis->u48);
 	unsigned __int64 v2;
-	v2 = r0;
-	if (!r0)
+	v2 = u482;
+	if (!u482)
 	{
-	Type1_d8* v0 = apThis->pd8;
+	Type1_d8* pd82 = apThis->pd8;
 	unsigned __int64 v1;
-	v1 = r0;
-	if (v0)
+	v1 = u482;
+	if (pd82)
 	{
-	v1 = v0->ub0;
+	v1 = pd82->ub0;
 	}
 	v2 = v1;
 	}
@@ -9318,14 +9320,14 @@ uint64_t ProcessLists_ChangeProcessLevel(uint64_t, uint64_t, uint32_t, uint32_t)
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-uint64_t TESObjectCELL_ChangeProcessLevel(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t TESObjectCELL_ChangeProcessLevel(uint64_t self, uint64_t abChangeLevel, uint64_t abForceLastSeenTime)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     if (!(value1 == 0)) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x100d);
         if (!(value2 != 0)) {
             const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            return ProcessLists_ChangeProcessLevel(value3, arg1, static_cast<uint32_t>(static_cast<uint8_t>(arg2)), static_cast<uint32_t>(static_cast<uint8_t>(arg3)));
+            return ProcessLists_ChangeProcessLevel(value3, self, static_cast<uint32_t>(static_cast<uint8_t>(abChangeLevel)), static_cast<uint32_t>(static_cast<uint8_t>(abForceLastSeenTime)));
         }
         return value1;
     }
@@ -11242,23 +11244,23 @@ void TESForm_SetAltered();
 unsigned int TESObjectCELL_SetAltered(Object* apThis)
 {
 	TESForm_SetAltered();
-	unsigned int v0 = apThis->u10;
-	if (!((unsigned char)(v0 >> 0xe) & 1))
+	unsigned int u102 = apThis->u10;
+	if (!((unsigned char)(u102 >> 0xe) & 1))
 	{
-	if (((unsigned char)(v0 >> 1) & 1))
+	if (((unsigned char)(u102 >> 1) & 1))
 	{
 	if (!(apThis->u40 & 1))
 	{
-	Type1_c8* v1 = apThis->pc8;
-	if (v1)
+	Type1_c8* pc82 = apThis->pc8;
+	if (pc82)
 	{
-	return v1->V41(1);
+	return pc82->V41(1);
 
 	}
 	}
 	}
 	}
-	return v0 >> 0xe;
+	return u102 >> 0xe;
 }
 }   // namespace ns_TESObjectCELL_SetAltered
 
@@ -11778,46 +11780,46 @@ unsigned char TESObjectCELL_FindInFileFast(Object* apThis, Arg1* apArg1)
 {
 	if (apArg1)
 	{
-	unsigned char r0 = TESFile_GetMaster(apArg1);
-	if ((unsigned char)r0)
+	unsigned char master = TESFile_GetMaster(apArg1);
+	if ((unsigned char)master)
 	{
 	if ((apThis->u40 & 1))
 	{
-	unsigned int r1 = TESObjectCELL_GetInteriorOffset(apThis, apArg1);
+	unsigned int interiorOffset = TESObjectCELL_GetInteriorOffset(apThis, apArg1);
 	unsigned __int64 v0;
-	v0 = r1;
-	if ((unsigned int)r1)
+	v0 = interiorOffset;
+	if ((unsigned int)interiorOffset)
 	{
-	unsigned __int64 r2 = TESFile_SetOffset(apArg1, (unsigned int)r1);
-	v0 = r2;
+	unsigned __int64 setOffset = TESFile_SetOffset(apArg1, (unsigned int)interiorOffset);
+	v0 = setOffset;
 	}
 	}
 	else
 	{
-	unsigned __int64 v1 = apThis->uc8;
-	if (v1)
+	unsigned __int64 uc82 = apThis->uc8;
+	if (uc82)
 	{
-	Type1_50* v2 = apThis->p50;
+	Type1_50* p502 = apThis->p50;
 	unsigned int v4;
 	unsigned int v3;
-	if (v2)
+	if (p502)
 	{
-	v3 = v2->u0;
-	v4 = v2->u4;
+	v3 = p502->u0;
+	v4 = p502->u4;
 	}
 	else
 	{
 	v3 = 0;
 	v4 = 0;
 	}
-	TESWorldSpace_FindCellInFile(v1, apArg1, v3, v4);
+	TESWorldSpace_FindCellInFile(uc82, apArg1, v3, v4);
 	}
 	}
-	unsigned int r4 = TESFile_GetTESForm(apArg1);
-	if ((unsigned int)r4 == 0x3f)
+	unsigned int tESForm = TESFile_GetTESForm(apArg1);
+	if ((unsigned int)tESForm == 0x3f)
 	{
-	unsigned int v5 = apThis->u14;
-	if (apArg1->u2a8 == v5)
+	unsigned int u142 = apThis->u14;
+	if (apArg1->u2a8 == u142)
 	{
 	return 1;
 	}
@@ -12119,13 +12121,13 @@ extern unsigned __int64 appTimer_uiLastTime;
 
 unsigned char TESObjectCELL_QReadyToHideLOD(Object* apThis)
 {
-	Type1_d0* v0 = apThis->pd0;
-	if (v0)
+	Type1_d0* pd02 = apThis->pd0;
+	if (pd02)
 	{
-	unsigned __int64 v1 = v0->u1f8;
-	if (appTimer_uiLastTime > v1)
+	unsigned __int64 u1f82 = pd02->u1f8;
+	if (appTimer_uiLastTime > u1f82)
 	{
-	if (v0->u210)
+	if (pd02->u210)
 	{
 	return 1;
 	}
@@ -13380,45 +13382,45 @@ namespace ns_TESObjectCELL_UpdateAllRefsLoaded {
 void TESObjectREFR_Events_SendCellFullyLoaded();
 void TESObjectREFR_Events_SendCellReadyToApplyDecals(uint64_t);
 
-void TESObjectCELL_UpdateAllRefsLoaded(int64_t argument1)
+void TESObjectCELL_UpdateAllRefsLoaded(int64_t self)
 
 {
 
-  int64_t value1;
+  int64_t pLoadedData2;
 
-  value1 = *(int64_t *)(argument1 + 0xd0);
+  pLoadedData2 = *(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData;
 
-  if ((value1 != 0) && ((*(char *)(value1 + 0x215) == '\0' || (*(char *)(value1 + 0x214) != '\0')))) {
+  if ((pLoadedData2 != 0) && ((*(char *)(pLoadedData2 + 0x215) == '\0' || (*(char *)(pLoadedData2 + 0x214) != '\0')))) {
 
-    if ((*(int *)(value1 + 0x204) == 0) &&
+    if ((*(int *)(pLoadedData2 + 0x204) == 0) &&
 
-       (((*(int *)(value1 + 0x200) == 0 && (*(int *)(value1 + 0x210) != 0)) &&
+       (((*(int *)(pLoadedData2 + 0x200) == 0 && (*(int *)(pLoadedData2 + 0x210) != 0)) &&
 
-        (*(int *)(value1 + 0x20c) == 0)))) {
+        (*(int *)(pLoadedData2 + 0x20c) == 0)))) {
 
-      if (*(char *)(value1 + 0x215) == '\0') {
+      if (*(char *)(pLoadedData2 + 0x215) == '\0') {
 
         TESObjectREFR_Events_SendCellFullyLoaded();
 
       }
 
-      if (*(char *)(*(int64_t *)(argument1 + 0xd0) + 0x214) != '\0') {
+      if (*(char *)(*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData + 0x214) != '\0') {
 
-        TESObjectREFR_Events_SendCellReadyToApplyDecals((uint64_t)(argument1));
+        TESObjectREFR_Events_SendCellReadyToApplyDecals((uint64_t)(self));
 
       }
 
-      *(uint8_t *)(*(int64_t *)(argument1 + 0xd0) + 0x215) = 1;
+      *(uint8_t *)(*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData + 0x215) = 1;
 
-      *(uint8_t *)(*(int64_t *)(argument1 + 0xd0) + 0x214) = 0;
+      *(uint8_t *)(*(int64_t *)&((fields::TESObjectCELL *)self)->pLoadedData + 0x214) = 0;
 
       return;
 
     }
 
-    if (*(int *)(value1 + 0x20c) != 0) {
+    if (*(int *)(pLoadedData2 + 0x20c) != 0) {
 
-      *(int *)(value1 + 0x20c) = *(int *)(value1 + 0x20c) + -1;
+      *(int *)(pLoadedData2 + 0x20c) = *(int *)(pLoadedData2 + 0x20c) + -1;
 
     }
 
@@ -16494,7 +16496,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_TESObjectCELL(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -16519,7 +16521,7 @@ void hknpClosestPointFuncs_externMeshVsShape_TESObjectCELL(Walker* walker, const
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_TESObjectCELL
@@ -17792,8 +17794,8 @@ void CELLJobs_QueuePostRenderUpdate(unsigned __int64 auiArg0, Arg1* apArg1)
 	etMemContextS = 0x67;
 	float v2 = apArg1->f4;
 	kLocal10.u0 = v0;
-	unsigned int r0 = CELLJobs_AddJobData(v2, &kLocal10, auiArg0, 0);
-	BSJobs_JobList_AddJob(apArg1->u10, CELLJobs_PostRenderUpdateJob, (unsigned int)r0, 0);
+	unsigned int addJobData = CELLJobs_AddJobData(v2, &kLocal10, auiArg0, 0);
+	BSJobs_JobList_AddJob(apArg1->u10, CELLJobs_PostRenderUpdateJob, (unsigned int)addJobData, 0);
 	etMemContextS = v1;
 }
 }   // namespace ns_CELLJobs_QueuePostRenderUpdate
@@ -17822,14 +17824,14 @@ void CELLJobs_Init()
 namespace ns_TESObjectCELL_lambda_e6907606_operator_call {
 uint64_t TESForm_InitItem(uint64_t);
 
-uint32_t TESObjectCELL_lambda_e6907606_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectCELL_lambda_e6907606_operator_call(uint64_t self, uint64_t apRef)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apRef + 0x10);
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
         return 1;
     }
-    TESForm_InitItem(arg2);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg2 + 0x10) & 0xffdfffffu);
+    TESForm_InitItem(apRef);
+    *reinterpret_cast<uint32_t*>(apRef + 0x10) = (*reinterpret_cast<const uint32_t*>(apRef + 0x10) & 0xffdfffffu);
     return 1;
 }
 }   // namespace ns_TESObjectCELL_lambda_e6907606_operator_call
@@ -17838,14 +17840,14 @@ uint32_t TESObjectCELL_lambda_e6907606_operator_call(uint64_t arg1, uint64_t arg
 namespace ns_TESObjectCELL_lambda_e6907606_helper_func_cdecl {
 uint64_t TESForm_InitItem();
 
-uint32_t TESObjectCELL_lambda_e6907606_helper_func_cdecl(uint64_t arg1)
+uint32_t TESObjectCELL_lambda_e6907606_helper_func_cdecl(uint64_t apRef)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apRef + 0x10);
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
         return 1;
     }
     TESForm_InitItem();
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) & 0xffdfffffu);
+    *reinterpret_cast<uint32_t*>(apRef + 0x10) = (*reinterpret_cast<const uint32_t*>(apRef + 0x10) & 0xffdfffffu);
     return 1;
 }
 }   // namespace ns_TESObjectCELL_lambda_e6907606_helper_func_cdecl
@@ -17856,9 +17858,9 @@ uint64_t BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
-uint32_t TESObjectCELL_lambda_5848695d_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectCELL_lambda_5848695d_operator_call(uint64_t self, uint64_t arspNode)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspNode);
     if (value1 == 0) {
         return 1;
     }
@@ -17874,9 +17876,9 @@ uint64_t BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
-uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(uint64_t arg1)
+uint32_t TESObjectCELL_lambda_5848695d_helper_func_cdecl(uint64_t arspNode)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspNode);
     if (value1 == 0) {
         return 1;
     }
@@ -17956,11 +17958,11 @@ namespace ns_AttachTo {
 extern "C" void BSPortalGraph_DetachAlwaysRenderChild(void* a, void* b, void* c);
 extern "C" void TESObjectCELL_QueueAttachChild(void* a, void* b, void* c);
 
-extern "C" void AttachTo(void* a1, void* a2, void* a3, void* a4, void* a5)
+extern "C" void AttachTo(void* apCell, void* apRef, void* apNewParent, void* apChild, void* apPortalGraph)
 {
-    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(a4) + 0x28) != a3) {
-        BSPortalGraph_DetachAlwaysRenderChild(a5, a4, a3);
-        TESObjectCELL_QueueAttachChild(a2, a3, nullptr);
+    if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apChild) + 0x28) != apNewParent) {
+        BSPortalGraph_DetachAlwaysRenderChild(apPortalGraph, apChild, apNewParent);
+        TESObjectCELL_QueueAttachChild(apRef, apNewParent, nullptr);
     }
 }
 }   // namespace ns_AttachTo
@@ -18218,12 +18220,12 @@ bool AttachToPortalInRoom(TESObjectCELL *const apCell, BSMultiBoundNode *const a
 namespace ns_CheckRefAgainstBound {
 uint64_t TESObjectREFR_QBoundInsideMultibound(uint64_t, uint64_t);
 
-bool CheckRefAgainstBound(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+bool CheckRefAgainstBound(uint64_t apRef, uint64_t aspBoundRef, uint64_t aspBoundNode)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspBoundNode);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x140);
     if (!(value2 == 0)) {
-        const uint64_t callResult1 = TESObjectREFR_QBoundInsideMultibound(arg1, value2);
+        const uint64_t callResult1 = TESObjectREFR_QBoundInsideMultibound(apRef, value2);
         return static_cast<uint8_t>(callResult1) != 0;
     }
     return static_cast<bool>(0);
@@ -18514,25 +18516,25 @@ bool TESObjectREFR_HasNonStartsEnabledAlias(Obj* self);
 bool Actor_ShouldActorReset(Obj* self, int32_t which, bool flag);
 void Actor_RecalcLeveledActor(Obj* self, int32_t idx);
 
-void TESObjectCELL_lambda_a53cbaf1_operator_call(int32_t* a1, Obj* a2)
+void TESObjectCELL_lambda_a53cbaf1_operator_call(int32_t* self, Obj* arRef)
 {
-    int32_t kind = a2->other->type;
+    int32_t kind = arRef->other->type;
 
     if (kind == 0x1F || kind == 0x2A)
     {
-        a2->vtbl->fn588(a2, TESObjectREFR_GetRefRespawns(a2) == 0);
+        arRef->vtbl->fn588(arRef, TESObjectREFR_GetRefRespawns(arRef) == 0);
         return;
     }
     if (kind != 0x2D)
     {
-        TESObjectREFR_InitFromLeveledItemBase(a2, kind);
+        TESObjectREFR_InitFromLeveledItemBase(arRef, kind);
         return;
     }
 
-    Obj* target = (a2->type == 0x41) ? a2 : 0;
+    Obj* target = (arRef->type == 0x41) ? arRef : 0;
     if (target->field478 != 0)
     {
-        if (!Actor_ShouldActorReset(target, *a1, true))
+        if (!Actor_ShouldActorReset(target, *self, true))
             return;
     }
     if (TESObjectREFR_HasNonStartsEnabledAlias(target))
@@ -19721,16 +19723,16 @@ uint32_t TESObjectCELL_lambda_30bdec80_helper_func_cdecl(void* object)
 namespace ns_TESObjectCELL_lambda_2f03e60b_operator_call {
 uint64_t TESObjectCELL_AddReference_TESObjectCELL_Reference(uint64_t, uint64_t, uint32_t);
 
-uint32_t TESObjectCELL_lambda_2f03e60b_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectCELL_lambda_2f03e60b_operator_call(uint64_t self, uint64_t apRef)
 {
-    if (arg2 == 0) {
+    if (apRef == 0) {
         return 1;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0xb8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apRef + 0xb8);
     if (value1 == 0) {
         return 1;
     }
-    TESObjectCELL_AddReference_TESObjectCELL_Reference(value1, arg2, 0);
+    TESObjectCELL_AddReference_TESObjectCELL_Reference(value1, apRef, 0);
     return 1;
 }
 }   // namespace ns_TESObjectCELL_lambda_2f03e60b_operator_call
@@ -19739,16 +19741,16 @@ uint32_t TESObjectCELL_lambda_2f03e60b_operator_call(uint64_t arg1, uint64_t arg
 namespace ns_TESObjectCELL_lambda_2f03e60b_helper_func_cdecl {
 uint64_t TESObjectCELL_AddReference_TESObjectCELL_Reference(uint64_t, uint64_t, uint32_t);
 
-uint32_t TESObjectCELL_lambda_2f03e60b_helper_func_cdecl(uint64_t arg1)
+uint32_t TESObjectCELL_lambda_2f03e60b_helper_func_cdecl(uint64_t apRef)
 {
-    if (arg1 == 0) {
+    if (apRef == 0) {
         return 1;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xb8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apRef + 0xb8);
     if (value1 == 0) {
         return 1;
     }
-    TESObjectCELL_AddReference_TESObjectCELL_Reference(value1, arg1, 0);
+    TESObjectCELL_AddReference_TESObjectCELL_Reference(value1, apRef, 0);
     return 1;
 }
 }   // namespace ns_TESObjectCELL_lambda_2f03e60b_helper_func_cdecl
@@ -20227,22 +20229,22 @@ public:
 uint64_t BSMeshCombiner_AddTriShape(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t, uint32_t, uint64_t, uint64_t);
 uint64_t BSMeshCombiner_AddLODTriShape(uint64_t, uint64_t, uint32_t, uint64_t);
 
-uint32_t TESObjectCELL_lambda_9ff6a16c_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectCELL_lambda_9ff6a16c_operator_call(uint64_t self, uint64_t apGeometry)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(arg2)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apGeometry)->Invoke();
     if (!(callResult1 == 0)) {
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x158);
         if (!(value3 != 5)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t callResult2 = BSMeshCombiner_AddLODTriShape(value5, callResult1, 0, value6);
             return 0;
         }
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
         const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x160);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult2 = BSMeshCombiner_AddTriShape(value7, callResult1, 0, 0, value6, 0, value5, static_cast<uint64_t>(0));
         return 0;
     }
@@ -20936,16 +20938,16 @@ struct InterlockedWord4At28 {
     volatile long value;
 };
 
-uint32_t BSTObjectArena_Add_TESObjectREFR_64(uint64_t arg1, uint64_t arg2)
+uint32_t BSTObjectArena_Add_TESObjectREFR_64(uint64_t self, uint64_t aP0)
 {
     const uint64_t callResult161 = BSTObjectArena_Reserve_TESObjectREFR_64();
     if (!(callResult161 == 0)) {
-        *reinterpret_cast<uint64_t*>(callResult161) = arg2;
-        if (!(arg2 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(arg2)->value);
+        *reinterpret_cast<uint64_t*>(callResult161) = aP0;
+        if (!(aP0 == 0)) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(aP0)->value);
         }
     }
-    const uint32_t value381 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
+    const uint32_t value381 = *reinterpret_cast<const uint32_t*>(self + 0x38);
     return (value381 - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_TESObjectREFR_64

@@ -250,11 +250,11 @@ extern void hclCharacterUtils_calculateWorldDelta(void*, void*, float, float, vo
 extern void hclCharacterUtils_transferMotion_hclSimClothInstance(void*, void*);
 
 // Address-taken staging local (Q5 debt-free: plain array).
-void hclCharacterUtils_transferMotion_hclSimClothInstance_float(void* p1, void* p2, void* p3, float f4, float f5)
+void hclCharacterUtils_transferMotion_hclSimClothInstance_float(void* simClothInstance, void* previousLocation, void* newLocation, float f4, float f5)
 {
     uint64_t local[6];
-    hclCharacterUtils_calculateWorldDelta(p2, p3, f4, f5, local);
-    hclCharacterUtils_transferMotion_hclSimClothInstance(p1, local);
+    hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, f4, f5, local);
+    hclCharacterUtils_transferMotion_hclSimClothInstance(simClothInstance, local);
 }
 }   // namespace ns_hclCharacterUtils_transferMotion_hclSimClothInstance_float
 
@@ -290,9 +290,9 @@ void hclCharacterUtils_calculateWorldDelta(void* a, void* b, float c, float d, T
 void hkVector4f_setTransformedPos_hkQsTransformf(Vec4* out, const Transform* transform, const Vec4* in);
 
 // hclCharacterUtils_transferMotionPrevBufferOnly: builds a transform once, then applies it to every element.
-void hclCharacterUtils_transferMotionPrevBufferOnly(Context* context, void* arg2, void* arg3, float arg4, float arg5) {
+void hclCharacterUtils_transferMotionPrevBufferOnly(Context* context, void* previousLocation, void* newLocation, float blendAmountTranslation, float blendAmountRotation) {
     __declspec(align(16)) Transform local;
-    hclCharacterUtils_calculateWorldDelta(arg2, arg3, arg4, arg5, &local);
+    hclCharacterUtils_calculateWorldDelta(previousLocation, newLocation, blendAmountTranslation, blendAmountRotation, &local);
 
     uint32_t count = context->counts->count;
     for (int i = 0; (uint32_t)i < count; ++i) {

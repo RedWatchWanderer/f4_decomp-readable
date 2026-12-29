@@ -213,10 +213,10 @@ char* BSFixedString_QString(char*);
 void MiscStatManager_SetStat(uint32_t, char*, char*, uint32_t, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t MiscStatManager_RevertStatVisitor_Visit(char* arg0, char* arg1, char* arg2, uint32_t arg3)
+uint32_t MiscStatManager_RevertStatVisitor_Visit(char* self, char* arStatID, char* arDisplayName, uint32_t aeType)
 {
-    char* result1 = BSFixedString_QString(arg2);
-    MiscStatManager_SetStat(arg3, arg1, result1, 0, 0x1);
+    char* result1 = BSFixedString_QString(arDisplayName);
+    MiscStatManager_SetStat(aeType, arStatID, result1, 0, 0x1);
     return 1;
 }
 }   // namespace ns_MiscStatManager_RevertStatVisitor_Visit

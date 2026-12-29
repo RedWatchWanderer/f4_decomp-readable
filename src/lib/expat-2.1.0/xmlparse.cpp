@@ -628,8 +628,8 @@ struct Arg1
 
 void XML_GetParsingStatus(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->u380;
-	apArg1->u0 = v0;
+	unsigned __int64 u3802 = apThis->u380;
+	apArg1->u0 = u3802;
 }
 }   // namespace ns_XML_GetParsingStatus
 
@@ -827,10 +827,10 @@ struct TargetStruct {
 extern "C" void hashTableIterInit(TargetStruct* a, SourceStruct* b);
 
 void hashTableIterInit(TargetStruct* a, SourceStruct* b) {
-    uint64_t r8 = b->unk_field_0x00;
-    a->field_0x00 = r8;
+    uint64_t unk_field_0x002 = b->unk_field_0x00;
+    a->field_0x00 = unk_field_0x002;
     uint64_t rax = b->unk_field_0x10;
-    uint64_t rdx = r8 + (rax * 8);
+    uint64_t rdx = unk_field_0x002 + (rax * 8);
     a->field_0x08 = rdx;
 }
 }   // namespace ns_hashTableIterInit

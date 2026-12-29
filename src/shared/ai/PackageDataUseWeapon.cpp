@@ -172,35 +172,35 @@ Object* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(Object* apThis, A
 namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2 {
 extern unsigned char TESUseWeaponPackageData_vftable[];
 
-uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t arg1, uint64_t arg2)
+uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, uint64_t eDialData)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESUseWeaponPackageData_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
-    const uint8_t value241 = *reinterpret_cast<const uint8_t*>(arg2);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(value241));
-    const uint8_t value301 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x19) = static_cast<uint8_t>(static_cast<uint32_t>(value301));
-    const uint8_t value371 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = static_cast<uint8_t>(static_cast<uint32_t>(value371));
-    const uint8_t value441 = *reinterpret_cast<const uint8_t*>(arg2 + 0x3);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1b) = static_cast<uint8_t>(static_cast<uint32_t>(value441));
-    const uint8_t value511 = *reinterpret_cast<const uint8_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value511));
-    const uint16_t value581 = *reinterpret_cast<const uint16_t*>(arg2 + 0x6);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1d) = static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value511)) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value581 <= 0)));
-    const uint16_t value691 = *reinterpret_cast<const uint16_t*>(arg2 + 0x6);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x1e) = static_cast<uint16_t>(static_cast<uint32_t>(value691));
-    const uint16_t value771 = *reinterpret_cast<const uint16_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x20) = static_cast<uint16_t>(static_cast<uint32_t>(value771));
-    const uint16_t value851 = *reinterpret_cast<const uint16_t*>(arg2 + 0xa);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x22) = static_cast<uint16_t>(static_cast<uint32_t>(value851));
-    const uint32_t value931 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value931;
-    const uint32_t value991 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value991;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESUseWeaponPackageData_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
+    const uint8_t value241 = *reinterpret_cast<const uint8_t*>(eDialData);
+    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(value241));
+    const uint8_t value301 = *reinterpret_cast<const uint8_t*>(eDialData + 0x1);
+    *reinterpret_cast<uint8_t*>(self + 0x19) = static_cast<uint8_t>(static_cast<uint32_t>(value301));
+    const uint8_t value371 = *reinterpret_cast<const uint8_t*>(eDialData + 0x2);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = static_cast<uint8_t>(static_cast<uint32_t>(value371));
+    const uint8_t value441 = *reinterpret_cast<const uint8_t*>(eDialData + 0x3);
+    *reinterpret_cast<uint8_t*>(self + 0x1b) = static_cast<uint8_t>(static_cast<uint32_t>(value441));
+    const uint8_t value511 = *reinterpret_cast<const uint8_t*>(eDialData + 0x4);
+    *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value511));
+    const uint16_t value581 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
+    *reinterpret_cast<uint8_t*>(self + 0x1d) = static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value511)) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value581 <= 0)));
+    const uint16_t value691 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
+    *reinterpret_cast<uint16_t*>(self + 0x1e) = static_cast<uint16_t>(static_cast<uint32_t>(value691));
+    const uint16_t value771 = *reinterpret_cast<const uint16_t*>(eDialData + 0x8);
+    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(static_cast<uint32_t>(value771));
+    const uint16_t value851 = *reinterpret_cast<const uint16_t*>(eDialData + 0xa);
+    *reinterpret_cast<uint16_t*>(self + 0x22) = static_cast<uint16_t>(static_cast<uint32_t>(value851));
+    const uint32_t value931 = *reinterpret_cast<const uint32_t*>(eDialData + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = value931;
+    const uint32_t value991 = *reinterpret_cast<const uint32_t*>(eDialData + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = value991;
+    return self;
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2
 
@@ -218,21 +218,21 @@ uint64_t PackageTarget_InitItem(uint64_t);
 extern unsigned char TESObjectWEAP_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t TESUseWeaponPackageData_InitItem(uint64_t arg1)
+uint64_t TESUseWeaponPackageData_InitItem(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value1 == 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0x30);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x30);
         const uint64_t callResult1 = TESForm_GetFormByNumericID(value2);
         const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x30) = callResult2;
+        *reinterpret_cast<uint64_t*>(self + 0x30) = callResult2;
         return callResult2;
     }
     const uint64_t callResult1 = PackageTarget_InitItem(value1);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x30);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x30);
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectWEAP_RTTI_Type_Descriptor), 0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = callResult3;
+    *reinterpret_cast<uint64_t*>(self + 0x30) = callResult3;
     return callResult3;
 }
 }   // namespace ns_TESUseWeaponPackageData_InitItem

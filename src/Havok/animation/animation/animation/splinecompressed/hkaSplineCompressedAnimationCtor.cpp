@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "havok_base.h"
+#include "fields/hkaSplineCompressedAnimation.h"
 
 // @f4 0x141ec7b80
 namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_ctor {
@@ -942,22 +943,22 @@ void hkaSplineCompressedAnimation_handleEndianRotation(uint8_t, uint32_t, uint8_
 
 void hkaSplineCompressedAnimation_handleEndian(uint8_t *self)
 {
-    if (*(int *)(self + 0xa8) != 0) {
-        for (int i = 0; i < *(int *)(self + 0x3c); i++) {
-            uint8_t *p = (*(uint32_t **)(self + 0x58))[i] + *(uint8_t **)(self + 0x98);
-            uint8_t *out = p + *(int *)(self + 0x44);
-            for (int j = 0; j < *(int *)(self + 0x18); j++) {
+    if (((fields::hkaSplineCompressedAnimation *)self)->m_endian != 0) {
+        for (int i = 0; i < ((fields::hkaSplineCompressedAnimation *)self)->m_numBlocks; i++) {
+            uint8_t *p = (*(uint32_t * *)&((fields::hkaSplineCompressedAnimation *)self)->m_blockOffsets_m_data)[i] + *(uint8_t * *)&((fields::hkaSplineCompressedAnimation *)self)->m_data_m_data;
+            uint8_t *out = p + ((fields::hkaSplineCompressedAnimation *)self)->m_maskAndQuantizationSize;
+            for (int j = 0; j < ((fields::hkaSplineCompressedAnimation *)self)->m_numberOfTransformTracks; j++) {
                 uint8_t b = *p++;
                 hkaSplineCompressedAnimation_handleEndianScalar(*p++, b & 3, &out);
                 hkaSplineCompressedAnimation_handleEndianRotation(*p++, b >> 2 & 0xf, &out);
                 hkaSplineCompressedAnimation_handleEndianScalar(*p++, b >> 6, &out);
             }
-            for (int j = 0; j < *(int *)(self + 0x1c); j++) {
+            for (int j = 0; j < ((fields::hkaSplineCompressedAnimation *)self)->m_numberOfFloatTracks; j++) {
                 uint8_t b = *p++;
                 hkaSplineCompressedAnimation_handleEndianScalar(b & 0xf9, b >> 1 & 3, &out);
             }
         }
-        *(uint32_t *)(self + 0xa8) = 0;
+        *(uint32_t *)&((fields::hkaSplineCompressedAnimation *)self)->m_endian = 0;
     }
 }
 }   // namespace ns_hkaSplineCompressedAnimation_handleEndian

@@ -519,13 +519,13 @@ namespace ns_Scaleform_Render_ContextImpl_ContextCaptureNotify_dtor {
 extern uint8_t Scaleform_Render_ContextImpl_ContextCaptureNotify_vftable[];
 extern void Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify(uint64_t, uint64_t);
 
-void Scaleform_Render_ContextImpl_ContextCaptureNotify_dtor(uint64_t *argument1)
+void Scaleform_Render_ContextImpl_ContextCaptureNotify_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_Render_ContextImpl_ContextCaptureNotify_vftable);
-  if (argument1[3] == 0) {
+  *self = reinterpret_cast<uint64_t>(Scaleform_Render_ContextImpl_ContextCaptureNotify_vftable);
+  if (self[3] == 0) {
     return;
   }
-  Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify((uint64_t)(argument1[3]), (uint64_t)(argument1));
+  Scaleform_Render_ContextImpl_Context_RemoveCaptureNotify((uint64_t)(self[3]), (uint64_t)(self));
   return;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_ContextCaptureNotify_dtor
@@ -2104,25 +2104,25 @@ namespace Scaleform
 
 // @f4 0x14213f5c0
 namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ContextReleased {
-void Scaleform_Render_ContextImpl_RenderNotify_ContextReleased(uint64_t argument1,int64_t argument2)
+void Scaleform_Render_ContextImpl_RenderNotify_ContextReleased(uint64_t self,int64_t context)
 {
-  *(uint64_t *)(*(int64_t *)(argument2 + 0xa0) + 8) = *(uint64_t *)(argument2 + 0xa8);
-  **(uint64_t **)(argument2 + 0xa8) = *(uint64_t *)(argument2 + 0xa0);
-  *(uint64_t *)(argument2 + 0xa0) = 0xffffffffffffffff;
-  *(uint64_t *)(argument2 + 0xa8) = 0xffffffffffffffff;
-  *(uint64_t *)(argument2 + 0x88) = 0;
-  *(uint8_t *)(argument2 + 0x91) = 0;
+  *(uint64_t *)(*(int64_t *)(context + 0xa0) + 8) = *(uint64_t *)(context + 0xa8);
+  **(uint64_t **)(context + 0xa8) = *(uint64_t *)(context + 0xa0);
+  *(uint64_t *)(context + 0xa0) = 0xffffffffffffffff;
+  *(uint64_t *)(context + 0xa8) = 0xffffffffffffffff;
+  *(uint64_t *)(context + 0x88) = 0;
+  *(uint8_t *)(context + 0x91) = 0;
   return;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ContextReleased
 
 // @f4 0x14213f610
 namespace ns_Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify {
-void Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(int64_t argument1)
+void Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(int64_t self)
 {
   int64_t value1;
 
-  for (value1 = *(int64_t *)(argument1 + 0x10); value1 != argument1 + 8; value1 = *(int64_t *)(value1 + 8)
+  for (value1 = *(int64_t *)(self + 0x10); value1 != self + 8; value1 = *(int64_t *)(value1 + 8)
       ) {
     *(uint8_t *)(*(int64_t *)(value1 + 0x10) + 0x91) = 0;
   }
@@ -4708,84 +4708,84 @@ int Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Obje
 
 // @f4 0x142140cc0
 namespace ns_Scaleform_ListNode_RemoveNode_RenderNotify {
-void Scaleform_ListNode_RemoveNode_RenderNotify(int64_t *argument1)
+void Scaleform_ListNode_RemoveNode_RenderNotify(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 8) = argument1[1];
-  *(int64_t *)argument1[1] = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 8) = self[1];
+  *(int64_t *)self[1] = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_RemoveNode_RenderNotify
 
 // @f4 0x142140cf0
 namespace ns_Scaleform_ListNode_Scaleform_Render_ContextImpl_EntryPageBase_RemoveNode {
-void Scaleform_ListNode_Scaleform_Render_ContextImpl_EntryPageBase_RemoveNode(int64_t *argument1)
+void Scaleform_ListNode_Scaleform_Render_ContextImpl_EntryPageBase_RemoveNode(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 8) = argument1[1];
-  *(int64_t *)argument1[1] = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 8) = self[1];
+  *(int64_t *)self[1] = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_Scaleform_Render_ContextImpl_EntryPageBase_RemoveNode
 
 // @f4 0x142140d20
 namespace ns_Scaleform_ListNode_RemoveNode_RTHandle {
-void Scaleform_ListNode_RemoveNode_RTHandle(int64_t *argument1)
+void Scaleform_ListNode_RemoveNode_RTHandle(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 0x18) = argument1[1];
-  *(int64_t *)(argument1[1] + 0x10) = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 0x18) = self[1];
+  *(int64_t *)(self[1] + 0x10) = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_RemoveNode_RTHandle
 
 // @f4 0x142140d50
 namespace ns_Scaleform_ListNode_RemoveNode_Snapshot {
-void Scaleform_ListNode_RemoveNode_Snapshot(int64_t *argument1)
+void Scaleform_ListNode_RemoveNode_Snapshot(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 8) = argument1[1];
-  *(int64_t *)argument1[1] = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 8) = self[1];
+  *(int64_t *)self[1] = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_RemoveNode_Snapshot
 
 // @f4 0x142140d80
 namespace ns_Scaleform_ListNode_RemoveNode_Entry {
-void Scaleform_ListNode_RemoveNode_Entry(int64_t *argument1)
+void Scaleform_ListNode_RemoveNode_Entry(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 8) = argument1[1];
-  *(int64_t *)argument1[1] = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 8) = self[1];
+  *(int64_t *)self[1] = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_RemoveNode_Entry
 
 // @f4 0x142140db0
 namespace ns_Scaleform_ListNode_Scaleform_Render_ContextImpl_SnapshotPage_RemoveNode {
-void Scaleform_ListNode_Scaleform_Render_ContextImpl_SnapshotPage_RemoveNode(int64_t *argument1)
+void Scaleform_ListNode_Scaleform_Render_ContextImpl_SnapshotPage_RemoveNode(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 8) = argument1[1];
-  *(int64_t *)argument1[1] = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 8) = self[1];
+  *(int64_t *)self[1] = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_Scaleform_Render_ContextImpl_SnapshotPage_RemoveNode
 
 // @f4 0x142140de0
 namespace ns_Scaleform_ListNode_RemoveNode_ContextCaptureNotify {
-void Scaleform_ListNode_RemoveNode_ContextCaptureNotify(int64_t *argument1)
+void Scaleform_ListNode_RemoveNode_ContextCaptureNotify(int64_t *self)
 {
-  *(int64_t *)(*argument1 + 0x10) = argument1[1];
-  *(int64_t *)(argument1[1] + 8) = *argument1;
-  *argument1 = -1;
-  argument1[1] = -1;
+  *(int64_t *)(*self + 0x10) = self[1];
+  *(int64_t *)(self[1] + 8) = *self;
+  *self = -1;
+  self[1] = -1;
   return;
 }
 }   // namespace ns_Scaleform_ListNode_RemoveNode_ContextCaptureNotify
@@ -4824,18 +4824,18 @@ void Entry::SetChange(EntryChange* p) {
 
 // @f4 0x142140ec0
 namespace ns_Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit {
-void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(int64_t *argument1,uint64_t argument2)
+void Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit(int64_t *self,uint64_t arg)
 {
   uint64_t *value1;
   uint32_t value2;
   int64_t value3;
 
-  value2 = *(uint32_t *)(argument1 + 1);
-  value3 = *(int64_t *)(*argument1 + 0x20);
+  value2 = *(uint32_t *)(self + 1);
+  value3 = *(int64_t *)(*self + 0x20);
   value1 = (uint64_t *)(value3 + 0x28 + (uint64_t)value2 * 8);
   *value1 = *value1 & 1;
   value1 = (uint64_t *)(value3 + 0x28 + (uint64_t)value2 * 8);
-  *value1 = *value1 | argument2;
+  *value1 = *value1 | arg;
   return;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryRef_SetData_KeepDestroyedBit
@@ -5247,13 +5247,13 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(uint64_t);
 
-void Scaleform_Render_ContextImpl_Context_ShutdownRendering(int64_t argument1)
+void Scaleform_Render_ContextImpl_Context_ShutdownRendering(int64_t self)
 {
   int64_t value1;
 
-  value1 = *(int64_t *)(argument1 + 0x70);
+  value1 = *(int64_t *)(self + 0x70);
   EnterCriticalSection((void *)(value1 + 0x10));
-  Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock((uint64_t)(argument1));
+  Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock((uint64_t)(self));
                      LeaveCriticalSection((void *)(value1 + 0x10));
   return;
 }
@@ -6030,7 +6030,7 @@ namespace ns_Scaleform_Render_ContextImpl_Entry_getWritableData {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Snapshot_AddChangeItem(uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(int64_t *argument1,uint32_t argument2)
+uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(int64_t *self,uint32_t changeBits)
 {
   uint32_t *value1;
   int64_t value2;
@@ -6038,19 +6038,19 @@ uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(int64_t *argument1,u
   int64_t value4;
   uint64_t value5;
 
-  value5 = (uint64_t)argument1 & 0xfffffffffffff000;
+  value5 = (uint64_t)self & 0xfffffffffffff000;
   value2 = *(int64_t *)(value5 + 0x20) +
-          ((int64_t)((int64_t)argument1 + (-0x38 - value5)) / 0x38 & 0xffffffffU) * 8;
-  if (*argument1 == 0) {
+          ((int64_t)((int64_t)self + (-0x38 - value5)) / 0x38 & 0xffffffffU) * 8;
+  if (*self == 0) {
     value4 = *(int64_t *)(value5 + 0x18);
     value3 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value2 + 0x28) + 8)))((uint64_t)(*(int64_t **)(value2 + 0x28)), (uint64_t)(*(int64_t *)(value4 + 0x98) + 0x10));
     *(uint64_t *)(value2 + 0x28) = value3;
-    value4 = Scaleform_Render_ContextImpl_Snapshot_AddChangeItem((uint64_t)(value4), (uint64_t)(argument1), (uint64_t)(argument2));
-    *argument1 = value4;
+    value4 = Scaleform_Render_ContextImpl_Snapshot_AddChangeItem((uint64_t)(value4), (uint64_t)(self), (uint64_t)(changeBits));
+    *self = value4;
   }
   else {
-    value1 = (uint32_t *)(*argument1 + 8);
-    *value1 = *value1 | argument2;
+    value1 = (uint32_t *)(*self + 8);
+    *value1 = *value1 | changeBits;
   }
   return *(uint64_t *)(value2 + 0x28);
 }

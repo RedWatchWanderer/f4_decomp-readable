@@ -21,43 +21,43 @@ extern void BSTAlignedHeapArrayAllocatorBase_dtor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 extern void IMenu_dtor(uint64_t);
 
-void GameMenuBase_dtor(uint64_t *argument1)
+void GameMenuBase_dtor(uint64_t *self)
 {
   uint64_t *value1;
 
-  *argument1 = reinterpret_cast<uint64_t>(GameMenuBase_vftable_SWFToCodeFunctionHandler);
-  argument1[2] = reinterpret_cast<uint64_t>(GameMenuBase_vftable_BSInputEventUser);
-  if (*(char *)(argument1 + 0x1b) != '\0') {
-    BSFixedString_dtor((uint64_t)(argument1 + 0x1a));
-    *(uint8_t *)(argument1 + 0x1b) = 0;
+  *self = reinterpret_cast<uint64_t>(GameMenuBase_vftable_SWFToCodeFunctionHandler);
+  self[2] = reinterpret_cast<uint64_t>(GameMenuBase_vftable_BSInputEventUser);
+  if (*(char *)(self + 0x1b) != '\0') {
+    BSFixedString_dtor((uint64_t)(self + 0x1a));
+    *(uint8_t *)(self + 0x1b) = 0;
   }
-  if (argument1[0x16] != 0) {
-    BSTAlignedHeapArrayAllocatorBase_Deallocate((uint64_t)(argument1 + 0x16));
-    *(uint32_t *)(argument1 + 0x18) = 0;
+  if (self[0x16] != 0) {
+    BSTAlignedHeapArrayAllocatorBase_Deallocate((uint64_t)(self + 0x16));
+    *(uint32_t *)(self + 0x18) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x18));
-  BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(argument1 + 0x16));
-  if (argument1[0x13] != 0) {
-    BSTAlignedHeapArrayAllocatorBase_Deallocate((uint64_t)(argument1 + 0x13));
-    *(uint32_t *)(argument1 + 0x15) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 0x18));
+  BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(self + 0x16));
+  if (self[0x13] != 0) {
+    BSTAlignedHeapArrayAllocatorBase_Deallocate((uint64_t)(self + 0x13));
+    *(uint32_t *)(self + 0x15) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x15));
-  BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(argument1 + 0x13));
-  value1 = (uint64_t *)argument1[0x12];
+  BSTArrayBase_dtor((uint64_t)(self + 0x15));
+  BSTAlignedHeapArrayAllocatorBase_dtor((uint64_t)(self + 0x13));
+  value1 = (uint64_t *)self[0x12];
   if (value1 != (uint64_t *)0x0) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
   }
-  value1 = (uint64_t *)argument1[0x11];
+  value1 = (uint64_t *)self[0x11];
   if (value1 != (uint64_t *)0x0) {
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
   }
-  if (argument1[0xe] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0xe));
-    *(uint32_t *)(argument1 + 0x10) = 0;
+  if (self[0xe] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0xe));
+    *(uint32_t *)(self + 0x10) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x10));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0xe));
-  IMenu_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 0x10));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0xe));
+  IMenu_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_GameMenuBase_dtor
@@ -158,19 +158,19 @@ namespace ns_GameMenuBase_ClearMenuHUDMode {
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t SendHUDMessage_PopHudMode(uint64_t);
 
-void GameMenuBase_ClearMenuHUDMode(uint64_t arg1)
+void GameMenuBase_ClearMenuHUDMode(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1 + 0xd8);
+    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0xd8);
     if (!(value61 == 0)) {
-        const uint8_t value181 = *reinterpret_cast<const uint8_t*>(arg1 + 0x58);
+        const uint8_t value181 = *reinterpret_cast<const uint8_t*>(self + 0x58);
         if (!((value181 & 0x40) <= 0)) {
-            SendHUDMessage_PopHudMode((arg1 + 0xd0));
+            SendHUDMessage_PopHudMode((self + 0xd0));
         }
     }
-    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(arg1 + 0xd8);
+    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(self + 0xd8);
     if (!(value361 == 0)) {
-        BSFixedString_dtor(arg1 + 0xd0);
-        *reinterpret_cast<uint8_t*>(arg1 + 0xd8) = 0;
+        BSFixedString_dtor(self + 0xd0);
+        *reinterpret_cast<uint8_t*>(self + 0xd8) = 0;
     }
 }
 }   // namespace ns_GameMenuBase_ClearMenuHUDMode
@@ -733,17 +733,17 @@ void BSFixedString_ctor_2();
 void BSFixedString_operator_assign();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTOptional_HUDModeType_SetValue(char* arg0, char* arg1)
+void BSTOptional_HUDModeType_SetValue(char* self, char* arValue)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x8));
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x8));
     if (value1 != 0) {
-        if (arg0 != arg1) {
+        if (self != arValue) {
             BSFixedString_operator_assign();
         }
         return;
     }
     BSFixedString_ctor_2();
-    *reinterpret_cast<uint8_t*>((arg0 + 0x8)) = 1;
+    *reinterpret_cast<uint8_t*>((self + 0x8)) = 1;
 }
 }   // namespace ns_BSTOptional_HUDModeType_SetValue
 

@@ -19,6 +19,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/BSGFxDisplayObject.h"
+#include "fields/HUDComponentBase.h"
 
 // @f4 0x140a229d0
 namespace ns_HUDComponentBase_lambda_3917b636_operator_call {
@@ -206,15 +207,15 @@ void HUDComponentBase_EnableWidgetDisplayMS(StampTimer* timer, uint32_t duration
 
 // @f4 0x140a22d40
 namespace ns_HUDComponentBase_SetWidgetDisplayEnabled {
-void HUDComponentBase_SetWidgetDisplayEnabled(int64_t argument1,char argument2)
+void HUDComponentBase_SetWidgetDisplayEnabled(int64_t self,char aEnabled)
 {
-  if (argument2 != '\0') {
-    *(uint8_t *)(argument1 + 0xc0) = 0;
-    *(uint8_t *)(argument1 + 0xf1) = 1;
+  if (aEnabled != '\0') {
+    *(uint8_t *)&((fields::HUDComponentBase *)self)->FadeOutTimer_IsActive = 0;
+    *(uint8_t *)&((fields::HUDComponentBase *)self)->bWidgetDisplayEnabled = 1;
     return;
   }
-  *(uint8_t *)(argument1 + 0xc0) = 0;
-  *(uint8_t *)(argument1 + 0xf1) = 0;
+  *(uint8_t *)&((fields::HUDComponentBase *)self)->FadeOutTimer_IsActive = 0;
+  *(uint8_t *)&((fields::HUDComponentBase *)self)->bWidgetDisplayEnabled = 0;
   return;
 }
 }   // namespace ns_HUDComponentBase_SetWidgetDisplayEnabled

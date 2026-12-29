@@ -205,11 +205,11 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char DefaultObjectFormFactory_vftable[];
 
-uint64_t DefaultObjectFormFactory_ctor(uint64_t arg1)
+uint64_t DefaultObjectFormFactory_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DefaultObjectFormFactory_vftable);
-    IFormFactory_RegisterFormFactory(0x6f, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(DefaultObjectFormFactory_vftable);
+    IFormFactory_RegisterFormFactory(0x6f, self);
+    return self;
 }
 }   // namespace ns_DefaultObjectFormFactory_ctor
 
@@ -220,11 +220,11 @@ uint64_t IFormFactory_dtor(uint64_t);
 
 extern unsigned char DefaultObjectFormFactory_vftable[];
 
-uint64_t DefaultObjectFormFactory_dtor(uint64_t arg1)
+uint64_t DefaultObjectFormFactory_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DefaultObjectFormFactory_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(DefaultObjectFormFactory_vftable);
     IFormFactory_UnregisterFormFactory(0x6f);
-    return IFormFactory_dtor(arg1);
+    return IFormFactory_dtor(self);
 }
 }   // namespace ns_DefaultObjectFormFactory_dtor
 

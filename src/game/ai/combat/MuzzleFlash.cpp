@@ -244,24 +244,24 @@ void NiAVObject_Update(unsigned __int64, void*);
 void MuzzleFlash_Init(Object* apThis, unsigned __int64 auiArg1)
 {
 	Localm28 kLocalm28;
-	unsigned __int64 v0 = apThis->u10;
-	if (v0)
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	bhkUtilFunctions_RemoveHavokFromSceneGraph(v0);
+	bhkUtilFunctions_RemoveHavokFromSceneGraph(u102);
 	MuzzleFlash_Position3D(apThis, auiArg1, 0);
 	MuzzleFlash_AttachLight(apThis);
 	NiTimeController_StartAnimations(apThis->u10);
-	unsigned __int64 v1 = apThis->u10;
+	unsigned __int64 u103 = apThis->u10;
 	float v2 = fCellAppTime - 0.033f;
 	kLocalm28.u8 = 0;
 	kLocalm28.u10 = 1;
 	kLocalm28.f0 = v2;
 	kLocalm28.u18 = 0;
-	NiAVObject_Update(v1, &kLocalm28);
-	unsigned __int64 v3 = apThis->u10;
+	NiAVObject_Update(u103, &kLocalm28);
+	unsigned __int64 u104 = apThis->u10;
 	float v4 = fCellAppTime;
 	kLocalm28.f0 = v4;
-	NiAVObject_Update(v3, &kLocalm28);
+	NiAVObject_Update(u104, &kLocalm28);
 	}
 }
 }   // namespace ns_MuzzleFlash_Init
@@ -422,15 +422,15 @@ void MuzzleFlash_Update(Object* apArg1, float apArg2, void* apArg3)
 
 // @f4 0x140fc7920
 namespace ns_MuzzleFlash_Enable {
-__m128 MuzzleFlash_Enable(uint64_t arg1)
+__m128 MuzzleFlash_Enable(uint64_t self)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg1 + 0x4);
+    const float value1 = *reinterpret_cast<const float*>(self + 0x4);
     if (!(!(_mm_cvtss_f32(_mm_setzero_ps()) >= value1))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-        *reinterpret_cast<uint8_t*>(arg1) = 1;
-        *reinterpret_cast<uint8_t*>(arg1 + 0x2) = 1;
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x28);
+        *reinterpret_cast<uint8_t*>(self) = 1;
+        *reinterpret_cast<uint8_t*>(self + 0x2) = 1;
         const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value2 + 0xf8);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value5;
+        *reinterpret_cast<uint32_t*>(self + 0x8) = value5;
         return _mm_setzero_ps();
     }
     return _mm_setzero_ps();
@@ -595,19 +595,19 @@ public:
 
 extern uint64_t BSShaderManager_St;
 
-void MuzzleFlash_DetachLight(uint64_t arg1)
+void MuzzleFlash_DetachLight(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (value1 == 0) {
         return;
     }
     const uint64_t value2 = BSShaderManager_St;
     ShadowSceneNode_RemoveLight_NiLight(value2, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x20);
     if (value4 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
     const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue6 != 0) {
         return;

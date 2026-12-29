@@ -3214,7 +3214,7 @@ uint8_t* BSTArrayBase_ctor(uint8_t*);
 uint8_t* BSTArrayHeapAllocator_ctor(uint8_t*);
 void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
-uint8_t* TESRace_CreateFacialBoneRegion(uint8_t* self, int32_t a1, uint32_t a2)
+uint8_t* TESRace_CreateFacialBoneRegion(uint8_t* self, int32_t aeSex, uint32_t auiID)
 {
     uint64_t l18[2];
     uint8_t* v0;
@@ -3224,29 +3224,29 @@ uint8_t* TESRace_CreateFacialBoneRegion(uint8_t* self, int32_t a1, uint32_t a2)
     uint8_t* v4;
     uint8_t* v5;
     uint64_t t0;
-    uint8_t* r1;
+    uint8_t* allocate;
     uint8_t* r2;
-    uint8_t* r3;
+    uint8_t* allocate2;
     uint64_t t4;
-    uint8_t* r5;
+    uint8_t* allocate3;
     uint8_t* r6;
     uint64_t t7;
     uint64_t t8;
     uint32_t t9;
-    uint32_t r10;
-    t0 = *(uint64_t*)((self + (int64_t)a1 * 8) + 0x698);
+    uint32_t addUninitialized;
+    t0 = *(uint64_t*)((self + (int64_t)aeSex * 8) + 0x698);
     if ((t0 == (uint64_t)0)) {
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
-        r1 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x68, 0, false);
-        if (((uint64_t)r1 != (uint64_t)0)) {
-            r2 = TESRace_FaceRelatedData_ctor(r1);
+        allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x68, 0, false);
+        if (((uint64_t)allocate != (uint64_t)0)) {
+            r2 = TESRace_FaceRelatedData_ctor(allocate);
             v0 = r2;
         } else {
             v0 = 0;
         }
-        *(uint64_t*)((self + (int64_t)a1 * 8) + 0x698) = (uint64_t)v0;
+        *(uint64_t*)((self + (int64_t)aeSex * 8) + 0x698) = (uint64_t)v0;
         v1 = v0;
     } else {
         v1 = (uint8_t*)t0;
@@ -3255,15 +3255,15 @@ uint8_t* TESRace_CreateFacialBoneRegion(uint8_t* self, int32_t a1, uint32_t a2)
         if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
-        r3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x18, 0, false);
-        if (((uint64_t)r3 != (uint64_t)0)) {
-            BSTArrayHeapAllocator_ctor(r3);
-            BSTArrayBase_ctor((r3 + 0x10));
-            v2 = r3;
+        allocate2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x18, 0, false);
+        if (((uint64_t)allocate2 != (uint64_t)0)) {
+            BSTArrayHeapAllocator_ctor(allocate2);
+            BSTArrayBase_ctor((allocate2 + 0x10));
+            v2 = allocate2;
         } else {
             v2 = 0;
         }
-        t4 = *(uint64_t*)((self + (int64_t)a1 * 8) + 0x698);
+        t4 = *(uint64_t*)((self + (int64_t)aeSex * 8) + 0x698);
         *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x40) = (uint64_t)v2;
         v3 = (uint8_t*)t4;
     } else {
@@ -3272,24 +3272,24 @@ uint8_t* TESRace_CreateFacialBoneRegion(uint8_t* self, int32_t a1, uint32_t a2)
     if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    r5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x90, 0, false);
-    if (((uint64_t)r5 != (uint64_t)0)) {
-        r6 = BGSCharacterMorph_FacialBoneRegion_ctor(r5, a2);
+    allocate3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x90, 0, false);
+    if (((uint64_t)allocate3 != (uint64_t)0)) {
+        r6 = BGSCharacterMorph_FacialBoneRegion_ctor(allocate3, auiID);
         v4 = r6;
         v5 = r6;
     } else {
         v4 = 0;
         v5 = 0;
     }
-    t7 = *(uint64_t*)((self + (int64_t)a1 * 8) + 0x698);
+    t7 = *(uint64_t*)((self + (int64_t)aeSex * 8) + 0x698);
     t8 = *(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0x40);
     t9 = *(uint32_t*)((uint8_t*)(uint8_t*)t8 + 0x8);
     *(uint64_t*)((uint8_t*)l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     *(uint64_t*)((uint8_t*)l18 + 0x8) = t8;
-    r10 = BSTArrayBase_AddUninitialized((uint8_t*)(t8 + (uint64_t)0x10), ((uint8_t*)l18), t9, 8);
-    if ((r10 != 0xffffffffu)) {
-        if (((*(uint64_t*)((uint8_t*)(uint8_t*)t8) + ((uint64_t)r10 * (uint64_t)8)) != (uint64_t)0)) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t8) + ((uint64_t)r10 * (uint64_t)8))) = (uint64_t)v5;
+    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t8 + (uint64_t)0x10), ((uint8_t*)l18), t9, 8);
+    if ((addUninitialized != 0xffffffffu)) {
+        if (((*(uint64_t*)((uint8_t*)(uint8_t*)t8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t8) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)v5;
         }
     }
     return v5;
@@ -3521,16 +3521,16 @@ SEX TESRace::GetFacialBoneRegionSex(unsigned int auiID) const
 
 // @f4 0x140604a50
 namespace ns_TESRace_GetFacialBoneRegionByIndex {
-uint64_t TESRace_GetFacialBoneRegionByIndex(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t TESRace_GetFacialBoneRegionByIndex(uint64_t self, uint64_t aeSex, uint64_t auiIndex)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 8) + 0x698);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeSex)))) * 8) + 0x698);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x40);
         if (!(value2 == 0)) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x10);
-            if (!(static_cast<uint32_t>(arg3) >= value3)) {
+            if (!(static_cast<uint32_t>(auiIndex) >= value3)) {
                 const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(static_cast<uint32_t>(arg3)) * 8));
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
                 return value5;
             }
             return static_cast<uint64_t>(0);
@@ -5481,15 +5481,15 @@ struct TESRace_lambda_dd857c46_operator_call_Object {
     VFn_vtable_offset10 func;
 };
 
-int32_t TESRace_lambda_dd857c46_operator_call(void* param_rcx, void* param_rdx)
+int32_t TESRace_lambda_dd857c46_operator_call(void* self, void* apEntry)
 {
-    TESRace_lambda_dd857c46_operator_call_Object* obj_rdx = (TESRace_lambda_dd857c46_operator_call_Object*)param_rdx;
+    TESRace_lambda_dd857c46_operator_call_Object* obj_rdx = (TESRace_lambda_dd857c46_operator_call_Object*)apEntry;
     void* vtable_ptr = *(void**)obj_rdx;
-    void* param_rcx_deref = *(void**)param_rcx;
+    void* param_rcx_deref = *(void**)self;
     void* param_rcx_deref_2 = *(void**)param_rcx_deref;
 
     VFn_vtable_offset10* vtable = (VFn_vtable_offset10*)vtable_ptr;
-    vtable[0x10 / 8](param_rdx, param_rcx_deref_2);
+    vtable[0x10 / 8](apEntry, param_rcx_deref_2);
 
     return 1;
 }
@@ -5664,14 +5664,14 @@ inline void DeleteEntry(uint8_t *p)
     }
 }
 
-void TESRace_lambda_310336ca_operator_call(int64_t *a1)
+void TESRace_lambda_310336ca_operator_call(int64_t *self)
 {
     int64_t v1;
     uint8_t *v2;
     uint8_t *this_00;
     int v3;
 
-    v1 = *(int64_t *)(*a1 + 0x6a8 + (int64_t)*(int *)a1[1] * 8);
+    v1 = *(int64_t *)(*self + 0x6a8 + (int64_t)*(int *)self[1] * 8);
     if (v1 != 0) {
         this_00 = *(uint8_t **)(v1 + 0x28);
         if (this_00 != (uint8_t *)0x0) {
@@ -5695,9 +5695,9 @@ void TESRace_lambda_310336ca_operator_call(int64_t *a1)
         }
         *(uint32_t *)(v1 + 0x10) = *(uint32_t *)(v1 + 0xc);
         *(uint32_t *)(v1 + 0x14) = *(uint32_t *)(v1 + 0xc);
-        if (*(int *)(*(uint8_t **)(*a1 + 0x6a8 + (int64_t)*(int *)a1[1] * 8) + 0x3c) - *(int *)(*(uint8_t **)(*a1 + 0x6a8 + (int64_t)*(int *)a1[1] * 8) + 0x40) == 0) {
-            DeleteEntry(*(uint8_t **)(*a1 + 0x6a8 + (int64_t)*(int *)a1[1] * 8));
-            *(uint64_t *)(*a1 + 0x6a8 + (int64_t)*(int *)a1[1] * 8) = 0;
+        if (*(int *)(*(uint8_t **)(*self + 0x6a8 + (int64_t)*(int *)self[1] * 8) + 0x3c) - *(int *)(*(uint8_t **)(*self + 0x6a8 + (int64_t)*(int *)self[1] * 8) + 0x40) == 0) {
+            DeleteEntry(*(uint8_t **)(*self + 0x6a8 + (int64_t)*(int *)self[1] * 8));
+            *(uint64_t *)(*self + 0x6a8 + (int64_t)*(int *)self[1] * 8) = 0;
         }
     }
     return;
@@ -6050,10 +6050,10 @@ struct Array
     uint64_t** end() const { return empty() ? 0 : data + size; }
 };
 
-uint64_t TESRace_lambda_df889c68_operator_call(uint64_t* a1, void* a2)
+uint64_t TESRace_lambda_df889c68_operator_call(uint64_t* self, void* apGroup)
 {
-    Array* arr = (Array*)((uint8_t*)a2 + 0x10);
-    uint64_t* target = (uint64_t*)*a1;
+    Array* arr = (Array*)((uint8_t*)apGroup + 0x10);
+    uint64_t* target = (uint64_t*)*self;
     uint64_t result = 1;
     for (uint64_t* element : *arr)
     {
@@ -6475,7 +6475,7 @@ struct SlotArrayOwner
     Slot16* slots;
 };
 
-void BSTArray_EquipSlotData_BSTArrayHeapAllocator_ConstructItems_BGSEquipSlot(SlotArrayOwner* owner, uint32_t index, uint32_t count, void* arg1)
+void BSTArray_EquipSlotData_BSTArrayHeapAllocator_ConstructItems_BGSEquipSlot(SlotArrayOwner* owner, uint32_t index, uint32_t count, void* aP0)
 {
     Slot16* slot = &owner->slots[index];
     for (uint32_t i = 0; i < count; ++i)
@@ -6489,7 +6489,7 @@ void BSTArray_EquipSlotData_BSTArrayHeapAllocator_ConstructItems_BGSEquipSlot(Sl
                 BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
                 atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
             }
-            slot->unk00 = arg1;
+            slot->unk00 = aP0;
             BSFixedString_ctor_2(&slot->name, &BSFixedString_QEmptyString_empty);
         }
         ++slot;
@@ -7680,15 +7680,15 @@ struct TintContext {
 
 extern uint64_t BSTArray_ForEach_lambda_d338042d(uint64_t, TintContext*);
 
-uint64_t TESRace_ForEachTintGroupEntry_lambda_19096be8(int64_t argument1, uint64_t argument2, int argument3)
+uint64_t TESRace_ForEachTintGroupEntry_lambda_19096be8(int64_t self, uint64_t t, int aeSex)
 {
     uint32_t buffer;
     TintContext context;
 
-    context.value = argument2;
+    context.value = t;
     context.buffer = &buffer;
 
-    int64_t* group = *(int64_t**)(argument1 + 0x698 + (int64_t)argument3 * 8);
+    int64_t* group = *(int64_t**)(self + 0x698 + (int64_t)aeSex * 8);
     if (!group || !*group)
         return 1;
 
@@ -9183,16 +9183,16 @@ ConcreteFormFactory<TESRace, 17>::ConcreteFormFactory(const char* name)
 namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor_bool {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BShkbHkxDB_DBTraits_ArgsType_ctor_bool(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BShkbHkxDB_DBTraits_ArgsType_ctor_bool(uint64_t self, uint64_t apLoadedToken, uint64_t arDBDataType)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = arg2;
-    BSFixedString_ctor_2((arg1 + 8), arg3);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
+    *reinterpret_cast<uint64_t*>(self) = apLoadedToken;
+    BSFixedString_ctor_2((self + 8), arDBDataType);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     if (value3 == 0) {
-        return arg1;
+        return self;
     }
     *reinterpret_cast<uint8_t*>(value3) = 0;
-    return arg1;
+    return self;
 }
 }   // namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor_bool
 
@@ -10016,16 +10016,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -10033,11 +10033,11 @@ void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_dtor(int64_t *argum
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_dtor
@@ -12113,16 +12113,16 @@ void BSFixedString_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -12130,10 +12130,10 @@ void BSTArray_BGSCharacterMorph_Preset_BSTArrayHeapAllocator_Clear(int64_t *argu
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -12252,14 +12252,14 @@ struct Target {
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BoneBaseScales(Target* self, uint64_t a2, const void* a3, const uint64_t* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_BoneBaseScales(Target* self, uint64_t apNext, const void* aKey, const uint64_t* aValue)
 {
     if (self == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(&self->str, a3);
-    uint64_t v = *a4;
-    self->unk10 = a2;
+    BSFixedString_ctor_2(&self->str, aKey);
+    uint64_t v = *aValue;
+    self->unk10 = apNext;
     self->unk08 = v;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BoneBaseScales

@@ -10,6 +10,8 @@
 #include "shared/AllocatorStub.h"
 #include "shared/Member20_Object.h"
 #include "BSFixedString.h"
+#include "fields/IMenu.h"
+#include "fields/IDEvent.h"
 
 // @f4 0x14210ed80
 namespace ns_IMenu_dtor {
@@ -25,23 +27,23 @@ void Scaleform_GFx_Movie_Release(uint8_t*);
 void Scaleform_MemoryHeap_AssignToCurrentThread(uint8_t*);
 void SWFToCodeFunctionHandler_dtor(uint8_t*);
 
-void IMenu_dtor(uint8_t* a0)
+void IMenu_dtor(uint8_t* self)
 {
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    uint8_t* r2;
+    uint8_t* currentThreadId;
     uint64_t t3;
     uint64_t t4;
     uint64_t r5;
-    t0 = *(uint64_t*)(a0 + 0x40);
-    *(uint64_t*)(a0) = (uint64_t)IMenu_vftable_SWFToCodeFunctionHandler;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)IMenu_vftable_BSInputEventUser;
+    t0 = *(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject;
+    *(uint64_t*)(self) = (uint64_t)IMenu_vftable_SWFToCodeFunctionHandler;
+    *(uint64_t*)(self + 0x10) = (uint64_t)IMenu_vftable_BSInputEventUser;
     if ((t0 != (uint64_t)0)) {
         t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-        r2 = Scaleform_GetCurrentThreadId();
-        ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0xd8))(t0, r2);
-        t3 = *(uint64_t*)(a0 + 0x40);
+        currentThreadId = Scaleform_GetCurrentThreadId();
+        ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0xd8))(t0, currentThreadId);
+        t3 = *(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject;
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         r5 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x180))(t3);
         Scaleform_MemoryHeap_AssignToCurrentThread((uint8_t*)r5);
@@ -49,18 +51,18 @@ void IMenu_dtor(uint8_t* a0)
     } else {
         v0 = (uint64_t)0;
     }
-    BSFixedString_dtor((a0 + 0x50));
-    BSFixedString_dtor((a0 + 0x48));
-    if ((*(uint64_t*)(a0 + 0x40) != (uint64_t)0)) {
-        Scaleform_GFx_Movie_Release((uint8_t*)*(uint64_t*)(a0 + 0x40));
+    BSFixedString_dtor((self + 0x50));
+    BSFixedString_dtor((self + 0x48));
+    if ((*(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject != (uint64_t)0)) {
+        Scaleform_GFx_Movie_Release((uint8_t*)*(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject);
     }
-    if (((uint8_t)((uint8_t)(*(uint32_t*)(a0 + 0x28) >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0)) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)(a0 + 0x20), (a0 + 0x20), (uint8_t*)*(uint64_t*)(a0 + 0x30));
-        *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
+    if (((uint8_t)((uint8_t)(*(uint32_t *)&((fields::IMenu *)self)->MenuObj_Type >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0)) {
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t *)&((fields::IMenu *)self)->MenuObj_pObjectInterface, (self + 0x20), (uint8_t*)*(uint64_t*)(self + 0x30));
+        *(uint64_t *)&((fields::IMenu *)self)->MenuObj_pObjectInterface = (uint64_t)0;
     }
-    ((uint32_t*)(a0 + 0x28))[0] = 0;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)BSInputEventUser_vftable;
-    SWFToCodeFunctionHandler_dtor(a0);
+    ((uint32_t*)(self + 0x28))[0] = 0;
+    *(uint64_t*)(self + 0x10) = (uint64_t)BSInputEventUser_vftable;
+    SWFToCodeFunctionHandler_dtor(self);
 }
 }   // namespace ns_IMenu_dtor
 
@@ -518,7 +520,7 @@ struct Handle {
 
 extern "C" void IMenu_DisplayMenu(void* self, bool enable)
 {
-    void* obj = *(void**)((uint8_t*)self + 0x40);
+    void* obj = *(void* *)&((fields::IMenu *)self)->pUIMovie_pObject;
     if (obj) {
         Handle* src = ((Handle*(*)(void*))(*(void***)obj)[26])(obj);
         Handle h(*src);
@@ -759,20 +761,20 @@ public:
 uint64_t SWFToCodeFunctionHandler_UnregisterCodeObject(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
-uint32_t IMenu_ReleaseMenu(uint64_t arg1)
+uint32_t IMenu_ReleaseMenu(uint64_t self)
 {
-    reinterpret_cast<DispatchInterface_10*>(arg1)->Invoke();
-    SWFToCodeFunctionHandler_UnregisterCodeObject(arg1, arg1 + 0x20);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x28);
+    reinterpret_cast<DispatchInterface_10*>(self)->Invoke();
+    SWFToCodeFunctionHandler_UnregisterCodeObject(self, self + 0x20);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x28);
     if (!((static_cast<uint8_t>((value4 >> 6)) & 1) == 0)) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value6, arg1 + 0x20, value5);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x28) = 0;
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value6, self + 0x20, value5);
+        *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint32_t*>(self + 0x28) = 0;
         return 0;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0x28) = 0;
     return 0;
 }
 }   // namespace ns_IMenu_ReleaseMenu
@@ -884,10 +886,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t IMenu_CacheShaderFXQuadsForRenderer(uint64_t arg1)
+uint64_t IMenu_CacheShaderFXQuadsForRenderer(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
-    *reinterpret_cast<uint8_t*>(arg1 + 0x62) = static_cast<uint8_t>(callResult1);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->Invoke();
+    *reinterpret_cast<uint8_t*>(self + 0x62) = static_cast<uint8_t>(callResult1);
     return callResult1;
 }
 }   // namespace ns_IMenu_CacheShaderFXQuadsForRenderer
@@ -1134,7 +1136,7 @@ namespace ns_IDEvent_QDisabled {
 
 unsigned char IDEvent_QDisabled(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x34);
+    return *(unsigned char *)&((fields::IDEvent *)self)->bDisabled;
 }
 }   // namespace ns_IDEvent_QDisabled
 
@@ -1144,7 +1146,7 @@ namespace ns_IMenu_QPassesTopMenuTest {
 
 unsigned char IMenu_QPassesTopMenuTest(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x60);
+    return *(unsigned char *)&((fields::IMenu *)self)->bPassesTopMenuTest;
 }
 }   // namespace ns_IMenu_QPassesTopMenuTest
 

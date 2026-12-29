@@ -204,7 +204,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbSenseHandleModifier_ctor(uint64_t, uint64_t);
 
-void hkbSenseHandleModifier_cloneNode(uint64_t argument1)
+void hkbSenseHandleModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -213,7 +213,7 @@ void hkbSenseHandleModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbSenseHandleModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbSenseHandleModifier_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbSenseHandleModifier_cloneNode
@@ -1220,17 +1220,17 @@ struct Result {
 void hkVector4f_setTransformedInversePos_hkQsTransformf(Local20* out, Local30* in, void* context);
 void hkbClosestLocalFrameCollector_setRigidBody(Arg6* extra, void* target);
 
-void hkbSenseHandleModifier_senseInRigidBody(void* arg1, Arg2* arg2, void* arg3, float arg4, void* arg5, Arg6* arg6)
+void hkbSenseHandleModifier_senseInRigidBody(void* self, Arg2* physicsInterface, void* sensorPosWS, float maxDistance, void* rb, Arg6* collector)
 {
     Local20 local20;
     Local30 local30;
-    if (arg5 != 0) {
-        arg2->unk70(arg5, &local30);
-        Result* result = arg2->unk80(arg5);
-        hkVector4f_setTransformedInversePos_hkQsTransformf(&local20, &local30, arg3);
+    if (rb != 0) {
+        physicsInterface->unk70(rb, &local30);
+        Result* result = physicsInterface->unk80(rb);
+        hkVector4f_setTransformedInversePos_hkQsTransformf(&local20, &local30, sensorPosWS);
         if (result != 0) {
-            hkbClosestLocalFrameCollector_setRigidBody(arg6, arg5);
-            result->unk38(&local20, arg4, arg6);
+            hkbClosestLocalFrameCollector_setRigidBody(collector, rb);
+            result->unk38(&local20, maxDistance, collector);
         }
     }
 }

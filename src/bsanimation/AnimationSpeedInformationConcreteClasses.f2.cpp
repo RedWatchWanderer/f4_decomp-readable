@@ -148,7 +148,7 @@ unsigned char BSTArray_Add_AnimationSpeedInformationConcreteClasses(__int64, flo
 int BSFixedString_QLength(__int64);
 float NiPoint3_GetZAngleFromVector(__int64);
 
-unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl(__int64 a0, __int64 a1, __int64 a2)
+unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArraysImpl(__int64 self, __int64 arDirectionMinA, __int64 arDirectionMaxA)
 {
     __int64 v1008;
     float v1009;
@@ -156,7 +156,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     __int64 v1011;
     __int64 v1012;
     unsigned char v1013;
-    float v1021;
+    float zAngleFromVector;
     float v1027;
     float v1028;
     float v1029;
@@ -171,7 +171,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     float v1057;
     float v1063;
     __int64 v1064;
-    unsigned int v1069;
+    unsigned int length;
     float v1078;
     __int64 v1079;
     float v1080;
@@ -189,22 +189,22 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     float v1129;
     __int64 v1130;
     unsigned int v1131;
-    unsigned char v1136;
+    unsigned char animationSpeedInformationConcreteClasses;
     __int64 v_lh0;
-    v1008 = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(self));
     v1009 = (float)((float)0);
-    v1010 = (__int64)((__int64)(a0) + (__int64)88);
-    v1011 = (__int64)((__int64)(a2));
-    v1012 = (__int64)((__int64)(a1));
+    v1010 = (__int64)((__int64)(self) + (__int64)88);
+    v1011 = (__int64)((__int64)(arDirectionMaxA));
+    v1012 = (__int64)((__int64)(arDirectionMinA));
     if (!(v1009 != (float)*(float*)((char*)(v1010)))) {
         if (!(v1009 != (float)*(float*)((char*)(v1010) + 4))) {
             v1013 = (unsigned char)((unsigned char)0);
             goto LCopy;
         }
     }
-    v1021 = (float)NiPoint3_GetZAngleFromVector((__int64)(v1010));
+    zAngleFromVector = (float)NiPoint3_GetZAngleFromVector((__int64)(v1010));
     v1027 = (float)((float)(*(float*)real_40490fdb));
-    v1028 = (float)(v1021);
+    v1028 = (float)(zAngleFromVector);
     if (!(v1028 <= v1027)) {
         v1029 = (float)(v1028 - (float)(*(float*)real_c0490fdb));
         v1030 = (float)((float)(*(float*)real_40c90fdb));
@@ -225,8 +225,8 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     }
     LocalL:;
     v1064 = (__int64)(v1008 + (__int64)104);
-    v1069 = (int)BSFixedString_QLength((__int64)(v1064));
-    if (v1069 != (unsigned int)0) {
+    length = (int)BSFixedString_QLength((__int64)(v1064));
+    if (length != (unsigned int)0) {
         v1009 = (float)((float)(*(float*)fMaxSpeedAdjustmentPercentS_uValue_str));
     }
     v1078 = (float)((float)1.0f);
@@ -247,7 +247,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     v1129 = (float)(v1028);
     v1130 = (__int64)(v1011);
     v1131 = (unsigned int)(*(int*)((char*)(v1120)));
-    v1136 = (unsigned char)BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1130), (float)(v1129), (int)((int)(v1131)));
+    animationSpeedInformationConcreteClasses = (unsigned char)BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1130), (float)(v1129), (int)((int)(v1131)));
     v1013 = (unsigned char)((unsigned char)1);
     LCopy:;
     return (unsigned char)(v1013);

@@ -111,9 +111,9 @@ public:
     virtual void vf05();
     virtual void vf06();
     virtual void vf07();
-    virtual void GetFormComponentType();
+    virtual void vf08();
     virtual void vf09();
-    virtual void InitializeDataComponent();
+    virtual void vf10();
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
@@ -121,9 +121,9 @@ public:
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void ClearDataComponent();
+    virtual void vf18();
     virtual void vf19();
-    virtual void InitComponent();
+    virtual void vf20();
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
@@ -141,9 +141,9 @@ public:
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void InitializeData();
+    virtual void vf38();
     virtual void vf39();
-    virtual void ClearData();
+    virtual void vf40();
     virtual void vf41();
     virtual void vf42();
     virtual void vf43();
@@ -151,7 +151,7 @@ public:
     virtual void vf45();
     virtual void vf46();
     virtual void vf47();
-    virtual void Load();
+    virtual void vf48();
     virtual void vf49();
     virtual TESObjectREFR* IsReference();             // slot 51 (+0x198)
     virtual const TESObjectREFR* IsReference() const; // slot 50 (+0x190)
@@ -412,9 +412,9 @@ namespace BSScript
         virtual void vf05();
         virtual void vf06();
         virtual void vf07();
-        virtual void GetFormComponentType();
+        virtual void vf08();
         virtual void vf09();
-        virtual void InitializeDataComponent();
+        virtual void vf10();
         virtual void vf11();
         virtual void vf12();
         virtual void vf13();
@@ -422,9 +422,9 @@ namespace BSScript
         virtual void vf15();
         virtual void vf16();
         virtual void vf17();
-        virtual void ClearDataComponent();
+        virtual void vf18();
         virtual void vf19();
-        virtual void InitComponent();
+        virtual void vf20();
         virtual void vf21();
         virtual void vf22();
         virtual void vf23();
@@ -442,9 +442,9 @@ namespace BSScript
         virtual void vf35();
         virtual void vf36();
         virtual void vf37();
-        virtual void InitializeData();
+        virtual void vf38();
         virtual void vf39();
-        virtual void ClearData();
+        virtual void vf40();
         virtual void vf41();
         virtual void vf42();
         virtual void SendEvent(unsigned __int64 auiHandle, const BSFixedString& arsEvent, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<Variable>&)>& akArgs, const BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>&)>& akObjects, const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& aspCallback);

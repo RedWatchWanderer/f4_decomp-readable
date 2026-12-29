@@ -52,12 +52,12 @@ uint64_t TESForm_dtor(uint64_t);
 
 extern unsigned char BGSAttractionRule_vftable[];
 
-uint64_t BGSAttractionRule_dtor(uint64_t arg1)
+uint64_t BGSAttractionRule_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSAttractionRule_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSAttractionRule_vftable);
     TESForm_ClearData();
-    BSFixedString_dtor(arg1 + 0x30);
-    return TESForm_dtor(arg1);
+    BSFixedString_dtor(self + 0x30);
+    return TESForm_dtor(self);
 }
 }   // namespace ns_BGSAttractionRule_dtor
 

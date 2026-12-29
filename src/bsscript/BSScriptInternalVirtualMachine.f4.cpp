@@ -18961,7 +18961,7 @@ struct Table
 
 // Looks the key in *inOut up; when the lookup creates an entry, a node is taken from the free list (or allocated),
 // filled in and returned through inOut.
-bool Table::BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2(Node** inOut, void* arg3, void* arg4, void* value, bool flag)
+bool Table::BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2(Node** inOut, void* arpNode, void* arKey, void* value, bool flag)
 {
     void* key = *inOut;
     Handle handle;
@@ -18969,7 +18969,7 @@ bool Table::BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptI
     Request request;
     request.value = value;
     request.count = 1;
-    bool result = BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine(this, key, &created, &handle, arg3, arg4, &request, flag);
+    bool result = BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine(this, key, &created, &handle, arpNode, arKey, &request, flag);
     if (created)
     {
         Node* node = freeList;

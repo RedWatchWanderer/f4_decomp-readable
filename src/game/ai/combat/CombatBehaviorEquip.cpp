@@ -322,16 +322,16 @@ uint64_t CombatInventory_Equip(uint64_t, uint32_t, uint64_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-uint8_t CombatBehaviorEquipContext_EquipItem(uint64_t arg1)
+uint8_t CombatBehaviorEquipContext_EquipItem(uint64_t self)
 {
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value371 = CombatBehaviorController_pCurrentThread;
     const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value371 + 0x158);
-    const uint32_t value481 = *reinterpret_cast<const uint32_t*>(arg1);
+    const uint32_t value481 = *reinterpret_cast<const uint32_t*>(self);
     const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value411 + 0x68);
     const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value501 + 0x50);
     CombatInventory_Equip(value541, value481, value281);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
+    *reinterpret_cast<uint8_t*>(self + 0x10) = 1;
     return 1;
 }
 }   // namespace ns_CombatBehaviorEquipContext_EquipItem
@@ -343,18 +343,18 @@ uint64_t CombatInventoryItemSlot_GetSlotIndex(uint64_t, uint64_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
-uint32_t CombatBehaviorEquipContext_GetEquipmentType(uint64_t arg1)
+uint32_t CombatBehaviorEquipContext_GetEquipmentType(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value61 == 0)) {
         const uint64_t value401 = CombatBehaviorController_pCurrentThread;
         const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value401 + 0x158);
         const uint64_t value511 = *reinterpret_cast<const uint64_t*>(value441 + 0x68);
         const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value511 + 0x50);
-        const uint32_t value591 = *reinterpret_cast<const uint32_t*>(arg1);
+        const uint32_t value591 = *reinterpret_cast<const uint32_t*>(self);
         const uint64_t callResult611 = CombatInventory_GetEquipSlot(value551, value591);
         if (!(callResult611 == 0)) {
-            const uint64_t value711 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value711 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             const uint64_t callResult821 = CombatInventoryItemSlot_GetSlotIndex(value711 + 0x28, callResult611);
             if (!(static_cast<uint32_t>(callResult821) != 0)) {
                 const uint32_t value911 = *reinterpret_cast<const uint32_t*>(value711 + 0x24);
@@ -951,18 +951,18 @@ struct Context {
     void CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* arg2);
 };
 
-void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* arg2)
+void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* self)
 {
     void* arg1 = this;
     uint64_t local;
     ShapeList* list = (ShapeList*)BSTSingletonImplicit_QInstance_CombatBehaviorEquipContext(arg1);
-    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
+    uint32_t num = BGSLoadGameBuffer_LoadVariableSizedValue(self);
     if (num == 0) return;
 
     uint64_t count = num;
     do {
         BSFixedString_ctor(&local);
-        BGSLoadGameBuffer_LoadStringA_BSFixedString(arg2, &local);
+        BGSLoadGameBuffer_LoadStringA_BSFixedString(self, &local);
 
         uint32_t n = list->count;
         uint32_t index = 0xffffffff;
@@ -977,16 +977,16 @@ void Context::CombatStaticBlackboard_LoadGame_CombatBehaviorEquipContext(void* a
         else
             item = nullptr;
 
-        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(arg2);
-        uint32_t oldVal = ((ShapeOwner*)arg2)->value;
+        uint32_t newVal = BGSLoadGameBuffer_LoadVariableSizedValue(self);
+        uint32_t oldVal = ((ShapeOwner*)self)->value;
         if (item) {
             void** vt = *(void***)item;
             uintptr_t off = *(uint32_t*)((char*)item + 0x10) + (uintptr_t)arg1;
-            ((void(*)(void*, void*, uintptr_t))vt[7])(item, arg2, off);
+            ((void(*)(void*, void*, uintptr_t))vt[7])(item, self, off);
         }
         uint32_t total = oldVal + newVal;
-        if (((ShapeOwner*)arg2)->value < total)
-            ((ShapeOwner*)arg2)->value = total;
+        if (((ShapeOwner*)self)->value < total)
+            ((ShapeOwner*)self)->value = total;
 
         BSFixedString_dtor(&local);
     } while (--count != 0);

@@ -7605,17 +7605,17 @@ void std_swap_bnet_ElementNode(uint64_t, uint64_t);
 void std_Med3_bnet_ElementNode_lessThanKey(int64_t argument1,int64_t argument2,int64_t argument3)
 
 {
-  int value1;
+  int compare;
 
-  value1 = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument2 + 8),(uint64_t)(argument1 + 8)));
-  if (value1 < 0) {
+  compare = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument2 + 8),(uint64_t)(argument1 + 8)));
+  if (compare < 0) {
     std_swap_bnet_ElementNode((uint64_t)(argument2),(uint64_t)(argument1));
   }
-  value1 = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument3 + 8),(uint64_t)(argument2 + 8)));
-  if (value1 < 0) {
+  compare = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument3 + 8),(uint64_t)(argument2 + 8)));
+  if (compare < 0) {
     std_swap_bnet_ElementNode((uint64_t)(argument3),(uint64_t)(argument2));
-    value1 = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument2 + 8),(uint64_t)(argument1 + 8)));
-    if (value1 < 0) {
+    compare = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument2 + 8),(uint64_t)(argument1 + 8)));
+    if (compare < 0) {
       std_swap_bnet_ElementNode((uint64_t)(argument2),(uint64_t)(argument1));
     }
   }
@@ -12419,11 +12419,11 @@ namespace ns_BSTScatterTableDefaultKVStorage_ctor_SimpleValue {
 uint64_t BSFixedString_ctor_2();
 uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uint64_t);
 
-uint64_t BSTScatterTableDefaultKVStorage_ctor_SimpleValue(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableDefaultKVStorage_ctor_SimpleValue(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2();
-    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(arg1 + 0x8, arg3);
-    return arg1;
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(self + 0x8, aValue);
+    return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_SimpleValue
 
@@ -12442,15 +12442,15 @@ struct Result {
     void* unk10;
 };
 
-extern "C" Result* BSTScatterTableEntry_ctor_BoundScript_BSTSmartPointerIntrusiveRefCount(Result* self, void* param_rdx, const void* param_r8, RefCounted** param_r9)
+extern "C" Result* BSTScatterTableEntry_ctor_BoundScript_BSTSmartPointerIntrusiveRefCount(Result* self, void* apNext, const void* aKey, RefCounted** aValue)
 {
-    BSFixedString_ctor_2(&self->str, param_r8);
-    self->ref = *param_r9;
-    RefCounted* ref = *param_r9;
+    BSFixedString_ctor_2(&self->str, aKey);
+    self->ref = *aValue;
+    RefCounted* ref = *aValue;
     if (ref != nullptr) {
         _InterlockedIncrement(&ref->refCount);
     }
-    self->unk10 = param_rdx;
+    self->unk10 = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BoundScript_BSTSmartPointerIntrusiveRefCount
@@ -12462,23 +12462,23 @@ struct InterlockedWord4At0 {
     volatile long value;
 };
 
-uint64_t BSTScatterTableEntry_ctor_MergedBoundScript(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSTScatterTableEntry_ctor_MergedBoundScript(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    BSFixedString_ctor_2(arg1, arg3);
-    const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value321;
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg4);
+    BSFixedString_ctor_2(self, aKey);
+    const uint64_t value321 = *reinterpret_cast<const uint64_t*>(aValue);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value321;
+    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(aValue);
     if (!(value391 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value391)->value);
     }
-    const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg4 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value501;
-    const uint64_t value581 = *reinterpret_cast<const uint64_t*>(arg4 + 0x8);
+    const uint64_t value501 = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value501;
+    const uint64_t value581 = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
     if (!(value581 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value581)->value);
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_MergedBoundScript
 
@@ -12495,11 +12495,11 @@ struct Cls {
     void* unk20;
 };
 
-extern "C" Cls* BSTScatterTableEntry_ctor_SimpleValue(Cls* self, void* a2, const void* a3, void* a4)
+extern "C" Cls* BSTScatterTableEntry_ctor_SimpleValue(Cls* self, void* apNext, const void* aKey, void* aValue)
 {
-    BSFixedString_ctor_2(self, a3);
-    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(reinterpret_cast<uint8_t*>(self) + 8, a4);
-    self->unk20 = a2;
+    BSFixedString_ctor_2(self, aKey);
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(reinterpret_cast<uint8_t*>(self) + 8, aValue);
+    self->unk20 = apNext;
     return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_SimpleValue
@@ -12819,32 +12819,32 @@ namespace ns_BSTSmallSharedArray_operator_assign_BSTSmartPointer {
 void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(uint64_t, uint64_t);
 void BSTSmartPointer_scalar_deleting_dtor_BoundScript(uint64_t, uint64_t);
 
-int * BSTSmallSharedArray_operator_assign_BSTSmartPointer(int *arg1,int *arg2)
+int * BSTSmallSharedArray_operator_assign_BSTSmartPointer(int *self,int *arOther)
 {
   int *value1;
 
-  if (*arg2 == 1) {
-    if (*arg1 == 1) {
-      BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem((uint64_t)(arg1 + 2), (uint64_t)(arg2 + 2));
-      *arg1 = *arg2;
-      return arg1;
+  if (*arOther == 1) {
+    if (*self == 1) {
+      BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem((uint64_t)(self + 2), (uint64_t)(arOther + 2));
+      *self = *arOther;
+      return self;
     }
-    if (arg1 + 2 != (int *)0x0) {
-      *(uint64_t *)(arg1 + 2) = *(uint64_t *)(arg2 + 2);
-      value1 = *(int **)(arg2 + 2);
+    if (self + 2 != (int *)0x0) {
+      *(uint64_t *)(self + 2) = *(uint64_t *)(arOther + 2);
+      value1 = *(int **)(arOther + 2);
       if (value1 != (int *)0x0) {
         _InterlockedIncrement((long *)(value1));
       }
     }
   }
   else {
-    if (*arg1 == 1) {
-      BSTSmartPointer_scalar_deleting_dtor_BoundScript((uint64_t)(arg1 + 2), (uint64_t)(0));
+    if (*self == 1) {
+      BSTSmartPointer_scalar_deleting_dtor_BoundScript((uint64_t)(self + 2), (uint64_t)(0));
     }
-    *(uint64_t *)(arg1 + 2) = *(uint64_t *)(arg2 + 2);
+    *(uint64_t *)(self + 2) = *(uint64_t *)(arOther + 2);
   }
-  *arg1 = *arg2;
-  return arg1;
+  *self = *arOther;
+  return self;
 }
 }   // namespace ns_BSTSmallSharedArray_operator_assign_BSTSmartPointer
 
@@ -13430,9 +13430,9 @@ struct Type4_8
 
 unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScriptObjectBindPolicy(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{

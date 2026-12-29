@@ -531,12 +531,12 @@ namespace ns_RobotModMenu_ShowCurrent3D {
 void UIUtils_SetText(char*, char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void RobotModMenu_ShowCurrent3D(char* arg0)
+void RobotModMenu_ShowCurrent3D(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[44](arg0);
-    UIUtils_SetText((arg0 + 0x4A8), result2, 0, 0);
-    *reinterpret_cast<uint8_t*>((arg0 + 0x558)) = 1;
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[44](self);
+    UIUtils_SetText((self + 0x4A8), result2, 0, 0);
+    *reinterpret_cast<uint8_t*>((self + 0x558)) = 1;
 }
 }   // namespace ns_RobotModMenu_ShowCurrent3D
 
@@ -821,11 +821,11 @@ void BuildABot_InputHandler_HandleEvent(char*);
 extern char BuildABot_inputHandler_at_10[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void RobotModMenu_HandleEvent(char* arg0, void* arg1)
+void RobotModMenu_HandleEvent(char* self, void* apEvent)
 {
     BuildABot_InputHandler_HandleEvent(BuildABot_inputHandler_at_10);
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x100));
-    (*reinterpret_cast<void (***)(char*, void*)>((arg0 + 0x100)))[6]((arg0 + 0x100), arg1);
+    char* value2 = *reinterpret_cast<char**>((self + 0x100));
+    (*reinterpret_cast<void (***)(char*, void*)>((self + 0x100)))[6]((self + 0x100), apEvent);
 }
 }   // namespace ns_RobotModMenu_HandleEvent
 
@@ -1714,7 +1714,7 @@ int RobotModMenu_lambda_8feaaf77_operator_call(__int64 obj, __int64 obj2)
     __int64 ptr;
     __int64 ptr2;
     unsigned int value;
-    unsigned int value2;
+    unsigned int modRank;
     __int64 ptr3;
     __int64 ptr4;
     __int64 ptr5;
@@ -1723,10 +1723,10 @@ int RobotModMenu_lambda_8feaaf77_operator_call(__int64 obj, __int64 obj2)
     value = 0;
     again:
     if (ptr2 != 0) {
-        value2 = ExtraDataList_GetModRank(*(__int64*)((char*)ptr2 + 0x18));
+        modRank = ExtraDataList_GetModRank(*(__int64*)((char*)ptr2 + 0x18));
         ptr2 = *(__int64*)((char*)ptr2 + 0x10);
-        value = value2;
-        if (value2 == 0) goto again;
+        value = modRank;
+        if (modRank == 0) goto again;
     }
     if (*(unsigned char*)((char*)ptr + 0x1a) == 35) {
         if (((unsigned char)((unsigned int)*(int*)((char*)ptr + 0x10) >> 7) & 1) != 0) {
@@ -1750,12 +1750,12 @@ namespace ns_RobotModMenu_lambda_24e6f4dc_operator_call {
 uint32_t ExtraDataList_GetModRank(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_24e6f4dc_operator_call(char* arg0, char* arg1)
+uint32_t RobotModMenu_lambda_24e6f4dc_operator_call(char* self, char* arExtra)
 {
-    uint32_t result1 = ExtraDataList_GetModRank(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg0);
+    uint32_t result1 = ExtraDataList_GetModRank(arExtra);
+    char* value2 = *reinterpret_cast<char**>(self);
     *reinterpret_cast<uint32_t*>(value2) = result1;
-    char* value3 = *reinterpret_cast<char**>(arg0);
+    char* value3 = *reinterpret_cast<char**>(self);
     uint32_t value4 = *reinterpret_cast<uint32_t*>(value3);
     bool value5 = value4 <= 0;
     return value5;
@@ -2246,12 +2246,12 @@ namespace ns_RobotModMenu_lambda_8ec9fe3a_operator_call {
 void RobotModMenu_lambda_fcd8abc5_operator_call(char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_8ec9fe3a_operator_call(char* arg0, char* arg1)
+uint32_t RobotModMenu_lambda_8ec9fe3a_operator_call(char* self, char* apModNode)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    *reinterpret_cast<char**>(value1) = arg1;
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value1 = *reinterpret_cast<char**>(self);
+    *reinterpret_cast<char**>(value1) = apModNode;
+    char* value2 = *reinterpret_cast<char**>((self + 0x10));
+    char* value3 = *reinterpret_cast<char**>((self + 0x8));
     char* value4 = *reinterpret_cast<char**>(value2);
     RobotModMenu_lambda_fcd8abc5_operator_call(value3, value4);
     return 1;
@@ -2368,13 +2368,13 @@ void FavoritesManager_ToggleComponentFavorite(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_fec4ffef_operator_call(char* arg0, char* arg1)
+uint32_t RobotModMenu_lambda_fec4ffef_operator_call(char* self, char* RequiredItem)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value2 = *reinterpret_cast<char**>(RequiredItem);
     uint8_t result3 = FavoritesManager_IsComponentFavorite(value1, value2);
     if (result3 == 0) {
-        char* value4 = *reinterpret_cast<char**>(arg1);
+        char* value4 = *reinterpret_cast<char**>(RequiredItem);
         char* value5 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
         FavoritesManager_ToggleComponentFavorite(value5, value4);
     }
@@ -2389,9 +2389,9 @@ void FavoritesManager_ToggleComponentFavorite(char*, char*);
 extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_fec4ffef_helper_func_cdecl(char* arg0)
+uint32_t RobotModMenu_lambda_fec4ffef_helper_func_cdecl(char* RequiredItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(RequiredItem);
     char* value2 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
     uint8_t result3 = FavoritesManager_IsComponentFavorite(value2, value1);
     if (result3 == 0) {
@@ -2408,11 +2408,11 @@ char* BGSConstructibleObject_FindRecipe(char*);
 void BSTArray_Add_ExamineMenu(char*, char*, char*, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_573cf02c_operator_call(char* arg0, char* arg1, uint8_t arg2)
+uint32_t RobotModMenu_lambda_573cf02c_operator_call(char* self, char* arMod, uint8_t ucIdx)
 {
-    char* result1 = BGSConstructibleObject_FindRecipe(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    BSTArray_Add_ExamineMenu(value2, result1, arg1, arg2);
+    char* result1 = BGSConstructibleObject_FindRecipe(arMod);
+    char* value2 = *reinterpret_cast<char**>(self);
+    BSTArray_Add_ExamineMenu(value2, result1, arMod, ucIdx);
     return 1;
 }
 }   // namespace ns_RobotModMenu_lambda_573cf02c_operator_call
@@ -2422,11 +2422,11 @@ namespace ns_RobotModMenu_lambda_797c9c56_operator_call {
 void WorkbenchMenuBase_RemoveItemFromWorkshopContainers(char*, char*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t RobotModMenu_lambda_797c9c56_operator_call(char* arg0, char* arg1)
+uint32_t RobotModMenu_lambda_797c9c56_operator_call(char* self, char* pObject)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg1 + 0x8));
-    char* value2 = *reinterpret_cast<char**>(arg0);
-    char* value3 = *reinterpret_cast<char**>(arg1);
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((pObject + 0x8));
+    char* value2 = *reinterpret_cast<char**>(self);
+    char* value3 = *reinterpret_cast<char**>(pObject);
     WorkbenchMenuBase_RemoveItemFromWorkshopContainers(value2, value3, value1);
     return 1;
 }
@@ -2526,7 +2526,7 @@ void Scaleform_GFx_Value_ObjectInterface_PushBack(__int64, __int64, __int64);
 void Scaleform_GFx_Value_ObjectInterface_SetMember(__int64, __int64, __int64, __int64, unsigned char);
 void Scaleform_GFx_Movie_CreateObject(__int64, __int64, int, int, int);
 
-int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 a0, __int64 a1)
+int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 self, __int64 apForm)
 {
     struct { __int64 q[3]; } lframe;
     __int64 v1006;
@@ -2551,7 +2551,7 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 a0, __int64 a1)
     __int64 v1051;
     __int64 v1052;
     __int64 v1066;
-    __int64 v1071;
+    __int64 displayName;
     __int64 v1080;
     unsigned int v1081;
     __int64 v1082;
@@ -2593,9 +2593,9 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 a0, __int64 a1)
     unsigned char t12;
     unsigned char t24;
     unsigned char t38;
-    v1006 = (__int64)((__int64)(a0));
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-    v1008 = (__int64)((__int64)(a1));
+    v1006 = (__int64)((__int64)(self));
+    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1008 = (__int64)((__int64)(apForm));
     v1009 = (__int64)(*(__int64*)((char*)(v1007) + 64));
     v1010 = (__int64)(*(__int64*)((char*)(v1006) + 8));
     v1011 = (unsigned int)((unsigned int)0);
@@ -2624,10 +2624,10 @@ int RobotModMenu_lambda_ffce3b7b_operator_call(__int64 a0, __int64 a1)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease((__int64)(v1051), (__int64)(v1052), (__int64)(v1050));
     }
     v1066 = (__int64)(v1008);
-    v1071 = (__int64)BGSKeyword_GetDisplayName((__int64)(v1066));
+    displayName = (__int64)BGSKeyword_GetDisplayName((__int64)(v1066));
     v1080 = (__int64)(*(__int64*)((char*)(v1006) + 8));
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1011);
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1071);
+    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(displayName);
     *(int*)((char*)((__int64)&lframe) + 8) = (int)((int)6);
     v1081 = (unsigned int)(*(int*)((char*)(v1080) + 8));
     v1082 = (__int64)(*(__int64*)((char*)(v1080) + 16));
@@ -3255,9 +3255,9 @@ public:
     void* target;
 };
 
-int StandIn::RobotModMenu_lambda_9291efe4_operator_call(void* a2) {
-    if (a2) {
-        RobotModMenu_lambda_7a8aad27_operator_call(target, a2);
+int StandIn::RobotModMenu_lambda_9291efe4_operator_call(void* self) {
+    if (self) {
+        RobotModMenu_lambda_7a8aad27_operator_call(target, self);
     }
     return 1;
 }
@@ -3269,11 +3269,11 @@ extern "C" {
     void RobotModMenu_lambda_6541e57d_operator_call(void* param_rcx);
 }
 
-int32_t RobotModMenu_lambda_39a87ef5_operator_call(void* param_rcx, void* param_rdx)
+int32_t RobotModMenu_lambda_39a87ef5_operator_call(void* self, void* apAvailableMod)
 {
-    if (param_rdx != nullptr)
+    if (apAvailableMod != nullptr)
     {
-        void* val = *(void**)param_rcx;
+        void* val = *(void**)self;
         RobotModMenu_lambda_6541e57d_operator_call(val);
     }
 
@@ -3327,12 +3327,12 @@ extern void* BGSConstructibleObject_FindRecipe(Arg2* a2);
 extern void BSTArray_Add_ExamineMenu(void* p, void* r, Arg2* a2, uint8_t b04);
 
 // src: reasoned from disassembly
-int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, Arg2* a2, Arg3* a3) {
-    if (a3->b06 == 0 && (*obj->flag == 0 || !a2->HasBit7())) {
-        uint8_t b = a3->b04;
+int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, Arg2* arMod, Arg3* arData) {
+    if (arData->b06 == 0 && (*obj->flag == 0 || !arMod->HasBit7())) {
+        uint8_t b = arData->b04;
         void** p08 = obj->p08;
-        void* r = BGSConstructibleObject_FindRecipe(a2);
-        BSTArray_Add_ExamineMenu(*p08, r, a2, b);
+        void* r = BGSConstructibleObject_FindRecipe(arMod);
+        BSTArray_Add_ExamineMenu(*p08, r, arMod, b);
     }
     return 1;
 }
@@ -3364,12 +3364,12 @@ extern void* BGSConstructibleObject_FindRecipe(Arg2* a2);
 extern void BSTArray_Add_ExamineMenu(void* p, void* r, Arg2* a2, uint8_t b04);
 
 // src: reasoned from disassembly
-int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, Arg2* a2, Arg3* a3) {
-    if (a3->b06 == 0 && (*obj->flag == 0 || !a2->HasBit7())) {
-        uint8_t b = a3->b04;
+int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, Arg2* arMod, Arg3* arData) {
+    if (arData->b06 == 0 && (*obj->flag == 0 || !arMod->HasBit7())) {
+        uint8_t b = arData->b04;
         void** p08 = obj->p08;
-        void* r = BGSConstructibleObject_FindRecipe(a2);
-        BSTArray_Add_ExamineMenu(*p08, r, a2, b);
+        void* r = BGSConstructibleObject_FindRecipe(arMod);
+        BSTArray_Add_ExamineMenu(*p08, r, arMod, b);
     }
     return 1;
 }
@@ -6712,12 +6712,12 @@ void BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_Ro
 extern char FavoriteMissingComponentsConfirmCallback_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* FavoriteMissingComponentsConfirmCallback_ctor(char* arg0, char* arg1, void* arg2)
+char* FavoriteMissingComponentsConfirmCallback_ctor(char* self, char* apThisMenu, void* aRequiredItems)
 {
-    *reinterpret_cast<char**>((arg0 + 0x8)) = arg1;
-    *reinterpret_cast<char**>(arg0) = FavoriteMissingComponentsConfirmCallback_vftable;
-    BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_RobotModMenu((arg0 + 0x10), arg2);
-    return arg0;
+    *reinterpret_cast<char**>((self + 0x8)) = apThisMenu;
+    *reinterpret_cast<char**>(self) = FavoriteMissingComponentsConfirmCallback_vftable;
+    BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_RobotModMenu((self + 0x10), aRequiredItems);
+    return self;
 }
 }   // namespace ns_FavoriteMissingComponentsConfirmCallback_ctor
 
@@ -8105,18 +8105,18 @@ uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_BSTTuple_float_BSScrapArrayAllocator_RobotModMenu(char* arg0, uint32_t arg1)
+uint32_t BSTArray_InsertUninitialized_BSTTuple_float_BSScrapArrayAllocator_RobotModMenu(char* self, uint32_t aiIndex)
 {
     struct Local30 {
         char* f0;
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x8);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x8);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSTTuple_float_BSScrapArrayAllocator_RobotModMenu

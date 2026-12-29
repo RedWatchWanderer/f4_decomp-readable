@@ -145,9 +145,9 @@ extern "C" void BSFaceGenDB_TRI_DBTraits_Destroy(RefCounted** self)
 
 // @f4 0x14066b6c0
 namespace ns_BSFaceGenDB_TRI_DBTraits_IsReleasable {
-bool BSFaceGenDB_TRI_DBTraits_IsReleasable(uint64_t arg1, uint64_t arg2)
+bool BSFaceGenDB_TRI_DBTraits_IsReleasable(uint64_t arg1, uint64_t arspTriData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspTriData);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
         if (!(value2 == 0)) {
@@ -1632,10 +1632,10 @@ extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_FlushReleases_bool(vo
 
 // Applies both updates.
 // src: reasoned name
-void BSFaceGenDB_FlushReleases(unsigned char a1)
+void BSFaceGenDB_FlushReleases(unsigned char abAllBuckets)
 {
-    BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_TRI, a1);
-    BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG, a1);
+    BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_TRI, abAllBuckets);
+    BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG, abAllBuckets);
 }
 }   // namespace ns_BSFaceGenDB_FlushReleases
 
@@ -4681,12 +4681,12 @@ extern "C" Cls* BSFaceGenDB_TRI_DBTraits_ArgsType_ctor(Cls* self, Cls* other)
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_bool {
 uint64_t BSFixedString_ctor_2(uint64_t);
 
-uint64_t BSResource_EntryDBTraits_CArgs_ctor_bool(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSResource_EntryDBTraits_CArgs_ctor_bool(uint64_t self, uint64_t aNameText, uint64_t arUserArgs)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg3);
-    *reinterpret_cast<uint8_t*>((arg1 + 8) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
-    BSFixedString_ctor_2((arg1 + 8));
-    return arg1;
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arUserArgs);
+    *reinterpret_cast<uint8_t*>((self + 8) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
+    BSFixedString_ctor_2((self + 8));
+    return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_bool
 
@@ -4952,16 +4952,16 @@ extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(int64_t *self)
 {
   int64_t *value1;
   uint64_t value2;
   int64_t value3;
 
-  value3 = *argument1;
+  value3 = *self;
   if (value3 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       value1 = (int64_t *)(value3 + 0x10);
       do {
         if (*value1 != 0) {
@@ -4976,11 +4976,11 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(int64_t *argument1)
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor
@@ -6615,17 +6615,17 @@ FffTriStatMorphS_scalar_deleting_dtor_Object* FffTriStatMorphS_scalar_deleting_d
 namespace ns_BSResource_Streamer_AcquireEntry_CoordData {
 void BSFixedString_operator_assign(uint64_t, uint64_t);
 
-uint64_t BSResource_Streamer_AcquireEntry_CoordData(int64_t argument1,int64_t argument2,uint8_t *argument3)
+uint64_t BSResource_Streamer_AcquireEntry_CoordData(int64_t self,int64_t apReq,uint8_t *arArgs)
 
 {
   uint64_t value1;
   int64_t value2;
 
-  value1 = *(uint64_t *)(argument2 + 0x38);
-  value2 = (((((argument2 - argument1) + -0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
-  *argument3 = *(uint8_t *)(value2 + argument1);
-  BSFixedString_operator_assign((uint64_t)(argument3 + 8),(uint64_t)(value2 + argument1 + 8));
-  *(uint64_t *)(argument2 + 0x38) = 0;
+  value1 = *(uint64_t *)(apReq + 0x38);
+  value2 = (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
+  *arArgs = *(uint8_t *)(value2 + self);
+  BSFixedString_operator_assign((uint64_t)(arArgs + 8),(uint64_t)(value2 + self + 8));
+  *(uint64_t *)(apReq + 0x38) = 0;
   return value1;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_CoordData
@@ -6640,11 +6640,7 @@ struct Lock;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-#ifdef __clang__
     void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSTSmartPointer(Lock* self, void* arg);
-#else
-    void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSTSmartPointer(Lock* self, void* arg);
-#endif
 }
 
 struct Lock {

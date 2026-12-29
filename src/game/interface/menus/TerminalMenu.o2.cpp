@@ -99,11 +99,11 @@ void TerminalRunResultsCallback_Run(Object* apThis)
 	EnterCriticalSection(TerminalRunResultsCallback_RunCallbackCS);
 	if (apThis->u18)
 	{
-	unsigned int v0 = apThis->u10;
-	if (v0 < 8)
+	unsigned int u102 = apThis->u10;
+	if (u102 < 8)
 	{
-	unsigned __int64 r1 = InterfaceStrings_QTerminalMenu();
-	BSUIMessageData_SendUIStringUIntMessage(r1, 6, TerminalRunResultsCallback_sCallbackTypeC, v0);
+	unsigned __int64 terminalMenu = InterfaceStrings_QTerminalMenu();
+	BSUIMessageData_SendUIStringUIntMessage(terminalMenu, 6, TerminalRunResultsCallback_sCallbackTypeC, u102);
 	}
 	}
 	apThis->u10 = 0xffffffff;

@@ -6912,15 +6912,15 @@ namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Event {
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_Event(uint64_t argument1,uint64_t *argument2)
+void Scaleform_GFx_AS3_ConvertUnsafe_Event(uint64_t to,uint64_t *from)
 {
   uint64_t value1;
 
-  value1 = *argument2;
+  value1 = *from;
   if (value1 != 0) {
     *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(argument1), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
   if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
     return;
   }
@@ -6935,15 +6935,15 @@ namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_InteractiveObject {
 extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t);
 
-void Scaleform_GFx_AS3_ConvertUnsafe_InteractiveObject(uint64_t argument1,uint64_t *argument2)
+void Scaleform_GFx_AS3_ConvertUnsafe_InteractiveObject(uint64_t to,uint64_t *from)
 {
   uint64_t value1;
 
-  value1 = *argument2;
+  value1 = *from;
   if (value1 != 0) {
     *(uint32_t *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1U & 0x8fbfffff;
   }
-  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(argument1), (uint64_t)(value1));
+  Scaleform_GFx_AS3_Value_AssignUnsafe_Object((uint64_t)(to), (uint64_t)(value1));
   if (((value1 == 0) || ((value1 & 1) != 0)) || ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) == 0)) {
     return;
   }
@@ -9187,12 +9187,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_AccelerometerEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_AccelerometerEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_AccelerometerEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_AccelerometerEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_AccelerometerEvent_vftable);
-  argument1[10] = (uint64_t)"update";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_AccelerometerEvent_vftable);
+  self[10] = (uint64_t)"update";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_AccelerometerEvent_ctor
 
@@ -9306,12 +9306,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_vftable);
-  argument1[10] = (uint64_t)"activity";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_vftable);
+  self[10] = (uint64_t)"activity";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_ActivityEvent_ctor
 
@@ -9340,13 +9340,13 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_AppLifecycleEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_AppLifecycleEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_AppLifecycleEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_AppLifecycleEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_AppLifecycleEvent_vftable);
-  argument1[10] = (uint64_t)"onPause";
-  argument1[0xb] = (uint64_t)"onResume";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_AppLifecycleEvent_vftable);
+  self[10] = (uint64_t)"onPause";
+  self[0xb] = (uint64_t)"onResume";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_AppLifecycleEvent_ctor
 
@@ -9395,12 +9395,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_AsyncErrorEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_AsyncErrorEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_AsyncErrorEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_AsyncErrorEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_AsyncErrorEvent_vftable);
-  argument1[10] = (uint64_t)"asyncError";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_AsyncErrorEvent_vftable);
+  self[10] = (uint64_t)"asyncError";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_AsyncErrorEvent_ctor
 
@@ -9429,12 +9429,12 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_vftable[];
 extern void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_vftable);
-  argument1[0xe] = 0;
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_vftable);
+  self[0xe] = 0;
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AsyncErrorEvent_ctor
 
@@ -9463,13 +9463,13 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_ContextMenuEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_ContextMenuEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ContextMenuEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ContextMenuEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ContextMenuEvent_vftable);
-  argument1[10] = (uint64_t)"menuItemSelect";
-  argument1[0xb] = (uint64_t)"menuSelect";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ContextMenuEvent_vftable);
+  self[10] = (uint64_t)"menuItemSelect";
+  self[0xb] = (uint64_t)"menuSelect";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_ContextMenuEvent_ctor
 
@@ -9499,13 +9499,13 @@ extern uint8_t str_data_2[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_DataEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_DataEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_DataEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_DataEvent_vftable);
-  argument1[10] = reinterpret_cast<uint64_t>(str_data_2);
-  argument1[0xb] = (uint64_t)"uploadCompleteData";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_DataEvent_vftable);
+  self[10] = reinterpret_cast<uint64_t>(str_data_2);
+  self[0xb] = (uint64_t)"uploadCompleteData";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_DataEvent_ctor
 
@@ -9534,12 +9534,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_ErrorEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_ErrorEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ErrorEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ErrorEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ErrorEvent_vftable);
-  argument1[10] = (uint64_t)"error";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ErrorEvent_vftable);
+  self[10] = (uint64_t)"error";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_ErrorEvent_ctor
 
@@ -9611,49 +9611,49 @@ extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_Event_vftable[];
 extern uint8_t str_id3[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_Event_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_Event_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_Event_vftable);
-  argument1[10] = (uint64_t)"activate";
-  argument1[0xb] = (uint64_t)"added";
-  argument1[0xc] = (uint64_t)"addedToStage";
-  argument1[0xd] = (uint64_t)"cancel";
-  argument1[0xe] = (uint64_t)"change";
-  argument1[0xf] = (uint64_t)"close";
-  argument1[0x10] = (uint64_t)"closing";
-  argument1[0x11] = (uint64_t)"complete";
-  argument1[0x12] = (uint64_t)"connect";
-  argument1[0x13] = (uint64_t)"deactivate";
-  argument1[0x14] = (uint64_t)"displaying";
-  argument1[0x15] = (uint64_t)"enterFrame";
-  argument1[0x16] = (uint64_t)"exiting";
-  argument1[0x17] = (uint64_t)"exitFrame";
-  argument1[0x18] = (uint64_t)"frameConstructed";
-  argument1[0x19] = (uint64_t)"fullScreen";
-  argument1[0x1a] = (uint64_t)"htmlBoundsChange";
-  argument1[0x1b] = (uint64_t)"htmlDOMInitialize";
-  argument1[0x1c] = (uint64_t)"htmlRender";
-  argument1[0x1d] = reinterpret_cast<uint64_t>(str_id3);
-  argument1[0x1e] = reinterpret_cast<uint64_t>(str_init);
-  argument1[0x1f] = (uint64_t)"locationChange";
-  argument1[0x20] = (uint64_t)"mouseLeave";
-  argument1[0x21] = (uint64_t)"networkChange";
-  argument1[0x22] = reinterpret_cast<uint64_t>(str_open);
-  argument1[0x23] = (uint64_t)"removed";
-  argument1[0x24] = (uint64_t)"removedFromStage";
-  argument1[0x25] = (uint64_t)"render";
-  argument1[0x26] = (uint64_t)"resize";
-  argument1[0x27] = (uint64_t)"scroll";
-  argument1[0x28] = (uint64_t)"select";
-  argument1[0x29] = (uint64_t)"soundComplete";
-  argument1[0x2a] = (uint64_t)"tabChildrenChange";
-  argument1[0x2b] = (uint64_t)"tabEnabledChange";
-  argument1[0x2c] = (uint64_t)"tabIndexChange";
-  argument1[0x2d] = (uint64_t)"unload";
-  argument1[0x2e] = (uint64_t)"userIdle";
-  argument1[0x2f] = (uint64_t)"userPresent";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_Event_vftable);
+  self[10] = (uint64_t)"activate";
+  self[0xb] = (uint64_t)"added";
+  self[0xc] = (uint64_t)"addedToStage";
+  self[0xd] = (uint64_t)"cancel";
+  self[0xe] = (uint64_t)"change";
+  self[0xf] = (uint64_t)"close";
+  self[0x10] = (uint64_t)"closing";
+  self[0x11] = (uint64_t)"complete";
+  self[0x12] = (uint64_t)"connect";
+  self[0x13] = (uint64_t)"deactivate";
+  self[0x14] = (uint64_t)"displaying";
+  self[0x15] = (uint64_t)"enterFrame";
+  self[0x16] = (uint64_t)"exiting";
+  self[0x17] = (uint64_t)"exitFrame";
+  self[0x18] = (uint64_t)"frameConstructed";
+  self[0x19] = (uint64_t)"fullScreen";
+  self[0x1a] = (uint64_t)"htmlBoundsChange";
+  self[0x1b] = (uint64_t)"htmlDOMInitialize";
+  self[0x1c] = (uint64_t)"htmlRender";
+  self[0x1d] = reinterpret_cast<uint64_t>(str_id3);
+  self[0x1e] = reinterpret_cast<uint64_t>(str_init);
+  self[0x1f] = (uint64_t)"locationChange";
+  self[0x20] = (uint64_t)"mouseLeave";
+  self[0x21] = (uint64_t)"networkChange";
+  self[0x22] = reinterpret_cast<uint64_t>(str_open);
+  self[0x23] = (uint64_t)"removed";
+  self[0x24] = (uint64_t)"removedFromStage";
+  self[0x25] = (uint64_t)"render";
+  self[0x26] = (uint64_t)"resize";
+  self[0x27] = (uint64_t)"scroll";
+  self[0x28] = (uint64_t)"select";
+  self[0x29] = (uint64_t)"soundComplete";
+  self[0x2a] = (uint64_t)"tabChildrenChange";
+  self[0x2b] = (uint64_t)"tabEnabledChange";
+  self[0x2c] = (uint64_t)"tabIndexChange";
+  self[0x2d] = (uint64_t)"unload";
+  self[0x2e] = (uint64_t)"userIdle";
+  self[0x2f] = (uint64_t)"userPresent";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_Event_ctor
 
@@ -9896,15 +9896,15 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_FocusEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_FocusEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_FocusEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_FocusEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_FocusEvent_vftable);
-  argument1[10] = (uint64_t)"focusIn";
-  argument1[0xb] = (uint64_t)"focusOut";
-  argument1[0xc] = (uint64_t)"keyFocusChange";
-  argument1[0xd] = (uint64_t)"mouseFocusChange";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_FocusEvent_vftable);
+  self[10] = (uint64_t)"focusIn";
+  self[0xb] = (uint64_t)"focusOut";
+  self[0xc] = (uint64_t)"keyFocusChange";
+  self[0xd] = (uint64_t)"mouseFocusChange";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_FocusEvent_ctor
 
@@ -10055,12 +10055,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_FullScreenEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_FullScreenEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_FullScreenEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_FullScreenEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_FullScreenEvent_vftable);
-  argument1[10] = (uint64_t)"fullScreen";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_FullScreenEvent_vftable);
+  self[10] = (uint64_t)"fullScreen";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_FullScreenEvent_ctor
 
@@ -10089,12 +10089,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_GeolocationEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_GeolocationEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_GeolocationEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_GeolocationEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_GeolocationEvent_vftable);
-  argument1[10] = (uint64_t)"update";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_GeolocationEvent_vftable);
+  self[10] = (uint64_t)"update";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_GeolocationEvent_ctor
 
@@ -10208,12 +10208,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_GestureEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_GestureEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_GestureEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_GestureEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_GestureEvent_vftable);
-  argument1[10] = (uint64_t)"gestureTwoFingerTap";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_GestureEvent_vftable);
+  self[10] = (uint64_t)"gestureTwoFingerTap";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_GestureEvent_ctor
 
@@ -10418,15 +10418,15 @@ extern uint8_t str_end[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_vftable);
-  argument1[10] = reinterpret_cast<uint64_t>(str_all);
-  argument1[0xb] = (uint64_t)"begin";
-  argument1[0xc] = reinterpret_cast<uint64_t>(str_end);
-  argument1[0xd] = (uint64_t)"update";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_vftable);
+  self[10] = reinterpret_cast<uint64_t>(str_all);
+  self[0xb] = (uint64_t)"begin";
+  self[0xc] = reinterpret_cast<uint64_t>(str_end);
+  self[0xd] = (uint64_t)"update";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_GesturePhase_ctor
 
@@ -10455,13 +10455,13 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_HTTPStatusEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_HTTPStatusEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_HTTPStatusEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_HTTPStatusEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_HTTPStatusEvent_vftable);
-  argument1[10] = (uint64_t)"httpResponseStatus";
-  argument1[0xb] = (uint64_t)"httpStatus";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_HTTPStatusEvent_vftable);
+  self[10] = (uint64_t)"httpResponseStatus";
+  self[0xb] = (uint64_t)"httpStatus";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_HTTPStatusEvent_ctor
 
@@ -10510,12 +10510,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_IMEEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_IMEEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_IMEEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_IMEEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_IMEEvent_vftable);
-  argument1[10] = (uint64_t)"imeComposition";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_IMEEvent_vftable);
+  self[10] = (uint64_t)"imeComposition";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_IMEEvent_ctor
 
@@ -10584,12 +10584,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_IOErrorEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_IOErrorEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_IOErrorEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_IOErrorEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_IOErrorEvent_vftable);
-  argument1[10] = (uint64_t)"ioError";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_IOErrorEvent_vftable);
+  self[10] = (uint64_t)"ioError";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_IOErrorEvent_ctor
 
@@ -10618,18 +10618,18 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_vftable[];
 extern void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_ctor(uint64_t *self)
 {
   int *value1;
   int64_t value2;
 
   Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_vftable);
-  value2 = **(int64_t **)(*(int64_t *)(argument1[5] + 0x80) + 0x10);
-  argument1[0xe] = value2;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_vftable);
+  value2 = **(int64_t **)(*(int64_t *)(self[5] + 0x80) + 0x10);
+  self[0xe] = value2;
   value1 = (int *)(value2 + 0x18);
   *value1 = *value1 + 1;
-  return argument1;
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_ctor
 
@@ -10658,13 +10658,13 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_KeyboardEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_KeyboardEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_KeyboardEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_KeyboardEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_KeyboardEvent_vftable);
-  argument1[10] = (uint64_t)"keyDown";
-  argument1[0xb] = (uint64_t)"keyUp";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_KeyboardEvent_vftable);
+  self[10] = (uint64_t)"keyDown";
+  self[0xb] = (uint64_t)"keyUp";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_KeyboardEvent_ctor
 
@@ -10890,28 +10890,28 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_MouseEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_MouseEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_MouseEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_MouseEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_MouseEvent_vftable);
-  argument1[10] = (uint64_t)"click";
-  argument1[0xb] = (uint64_t)"contextMenu";
-  argument1[0xc] = (uint64_t)"doubleClick";
-  argument1[0xd] = (uint64_t)"middleClick";
-  argument1[0xe] = (uint64_t)"middleMouseDown";
-  argument1[0xf] = (uint64_t)"middleMouseUp";
-  argument1[0x10] = (uint64_t)"mouseDown";
-  argument1[0x11] = (uint64_t)"mouseMove";
-  argument1[0x12] = (uint64_t)"mouseOut";
-  argument1[0x13] = (uint64_t)"mouseOver";
-  argument1[0x14] = (uint64_t)"mouseUp";
-  argument1[0x15] = (uint64_t)"mouseWheel";
-  argument1[0x16] = (uint64_t)"rightClick";
-  argument1[0x17] = (uint64_t)"rightMouseDown";
-  argument1[0x18] = (uint64_t)"rightMouseUp";
-  argument1[0x19] = (uint64_t)"rollOut";
-  argument1[0x1a] = (uint64_t)"rollOver";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_MouseEvent_vftable);
+  self[10] = (uint64_t)"click";
+  self[0xb] = (uint64_t)"contextMenu";
+  self[0xc] = (uint64_t)"doubleClick";
+  self[0xd] = (uint64_t)"middleClick";
+  self[0xe] = (uint64_t)"middleMouseDown";
+  self[0xf] = (uint64_t)"middleMouseUp";
+  self[0x10] = (uint64_t)"mouseDown";
+  self[0x11] = (uint64_t)"mouseMove";
+  self[0x12] = (uint64_t)"mouseOut";
+  self[0x13] = (uint64_t)"mouseOver";
+  self[0x14] = (uint64_t)"mouseUp";
+  self[0x15] = (uint64_t)"mouseWheel";
+  self[0x16] = (uint64_t)"rightClick";
+  self[0x17] = (uint64_t)"rightMouseDown";
+  self[0x18] = (uint64_t)"rightMouseUp";
+  self[0x19] = (uint64_t)"rollOut";
+  self[0x1a] = (uint64_t)"rollOver";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_MouseEvent_ctor
 
@@ -11139,12 +11139,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_NetStatusEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_NetStatusEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_NetStatusEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_NetStatusEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_NetStatusEvent_vftable);
-  argument1[10] = (uint64_t)"netStatus";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_NetStatusEvent_vftable);
+  self[10] = (uint64_t)"netStatus";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_NetStatusEvent_ctor
 
@@ -11263,12 +11263,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_PressAndTapGestureEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_PressAndTapGestureEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_PressAndTapGestureEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_PressAndTapGestureEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_PressAndTapGestureEvent_vftable);
-  argument1[10] = (uint64_t)"gesturePressAndTap";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_PressAndTapGestureEvent_vftable);
+  self[10] = (uint64_t)"gesturePressAndTap";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_PressAndTapGestureEvent_ctor
 
@@ -11348,13 +11348,13 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_ProgressEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_ProgressEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ProgressEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_ProgressEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ProgressEvent_vftable);
-  argument1[10] = (uint64_t)"progress";
-  argument1[0xb] = (uint64_t)"socketData";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_ProgressEvent_vftable);
+  self[10] = (uint64_t)"progress";
+  self[0xb] = (uint64_t)"socketData";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_ProgressEvent_ctor
 
@@ -11480,12 +11480,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_SecurityErrorEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_SecurityErrorEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_SecurityErrorEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_SecurityErrorEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_SecurityErrorEvent_vftable);
-  argument1[10] = (uint64_t)"securityError";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_SecurityErrorEvent_vftable);
+  self[10] = (uint64_t)"securityError";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_SecurityErrorEvent_ctor
 
@@ -11514,16 +11514,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_StageOrientation_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_StageOrientation_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_StageOrientation_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_StageOrientation_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_StageOrientation_vftable);
-  argument1[10] = (uint64_t)"default";
-  argument1[0xb] = (uint64_t)"rotatedLeft";
-  argument1[0xc] = (uint64_t)"rotatedRight";
-  argument1[0xd] = (uint64_t)"unknown";
-  argument1[0xe] = (uint64_t)"upsideDown";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_StageOrientation_vftable);
+  self[10] = (uint64_t)"default";
+  self[0xb] = (uint64_t)"rotatedLeft";
+  self[0xc] = (uint64_t)"rotatedRight";
+  self[0xd] = (uint64_t)"unknown";
+  self[0xe] = (uint64_t)"upsideDown";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_StageOrientation_ctor
 
@@ -11552,13 +11552,13 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_StageOrientationEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_StageOrientationEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_StageOrientationEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_StageOrientationEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_StageOrientationEvent_vftable);
-  argument1[10] = (uint64_t)"orientationChange";
-  argument1[0xb] = (uint64_t)"orientationChanging";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_StageOrientationEvent_vftable);
+  self[10] = (uint64_t)"orientationChange";
+  self[0xb] = (uint64_t)"orientationChanging";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_StageOrientationEvent_ctor
 
@@ -11607,12 +11607,12 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_StatusEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_StatusEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_StatusEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_StatusEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_StatusEvent_vftable);
-  argument1[10] = (uint64_t)"status";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_StatusEvent_vftable);
+  self[10] = (uint64_t)"status";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_StatusEvent_ctor
 
@@ -11788,12 +11788,12 @@ extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_vftable[];
 extern uint8_t str_sync[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_vftable);
-  argument1[10] = reinterpret_cast<uint64_t>(str_sync);
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_vftable);
+  self[10] = reinterpret_cast<uint64_t>(str_sync);
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_SyncEvent_ctor
 
@@ -11823,13 +11823,13 @@ extern uint8_t str_link[];
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_TextEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_TextEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_TextEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_TextEvent_vftable);
-  argument1[10] = reinterpret_cast<uint64_t>(str_link);
-  argument1[0xb] = (uint64_t)"textInput";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_TextEvent_vftable);
+  self[10] = reinterpret_cast<uint64_t>(str_link);
+  self[0xb] = (uint64_t)"textInput";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_TextEvent_ctor
 
@@ -11957,13 +11957,13 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_TimerEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_TimerEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_TimerEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_TimerEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_TimerEvent_vftable);
-  argument1[10] = (uint64_t)"timer";
-  argument1[0xb] = (uint64_t)"timerComplete";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_TimerEvent_vftable);
+  self[10] = (uint64_t)"timer";
+  self[0xb] = (uint64_t)"timerComplete";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_TimerEvent_ctor
 
@@ -12075,19 +12075,19 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_TouchEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_TouchEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_TouchEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_TouchEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_TouchEvent_vftable);
-  argument1[10] = (uint64_t)"touchBegin";
-  argument1[0xb] = (uint64_t)"touchEnd";
-  argument1[0xc] = (uint64_t)"touchMove";
-  argument1[0xd] = (uint64_t)"touchOut";
-  argument1[0xe] = (uint64_t)"touchOver";
-  argument1[0xf] = (uint64_t)"touchRollOut";
-  argument1[0x10] = (uint64_t)"touchRollOver";
-  argument1[0x11] = (uint64_t)"touchTap";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_TouchEvent_vftable);
+  self[10] = (uint64_t)"touchBegin";
+  self[0xb] = (uint64_t)"touchEnd";
+  self[0xc] = (uint64_t)"touchMove";
+  self[0xd] = (uint64_t)"touchOut";
+  self[0xe] = (uint64_t)"touchOver";
+  self[0xf] = (uint64_t)"touchRollOut";
+  self[0x10] = (uint64_t)"touchRollOver";
+  self[0x11] = (uint64_t)"touchTap";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_TouchEvent_ctor
 
@@ -12237,15 +12237,15 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_TransformGestureEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_events_TransformGestureEvent_vftable[];
 extern void Scaleform_GFx_AS3_Class_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_events_TransformGestureEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_events_TransformGestureEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Class_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_TransformGestureEvent_vftable);
-  argument1[10] = (uint64_t)"gesturePan";
-  argument1[0xb] = (uint64_t)"gestureRotate";
-  argument1[0xc] = (uint64_t)"gestureSwipe";
-  argument1[0xd] = (uint64_t)"gestureZoom";
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_events_TransformGestureEvent_vftable);
+  self[10] = (uint64_t)"gesturePan";
+  self[0xb] = (uint64_t)"gestureRotate";
+  self[0xc] = (uint64_t)"gestureSwipe";
+  self[0xd] = (uint64_t)"gestureZoom";
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_TransformGestureEvent_ctor
 
@@ -12274,19 +12274,19 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_ctor {
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_vftable[];
 extern void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(void);
 
-uint64_t * Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_ctor(uint64_t *argument1)
+uint64_t * Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_ctor(uint64_t *self)
 {
   Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor();
-  argument1[0x15] = 0;
-  argument1[0x14] = 0;
-  *argument1 = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_vftable);
-  argument1[0x13] = 0;
-  argument1[0x17] = 0x3ff0000000000000;
-  argument1[0x16] = 0x3ff0000000000000;
-  argument1[0x12] = 0;
-  argument1[0x18] = 0;
-  *(uint8_t *)(argument1 + 0x19) = 0;
-  return argument1;
+  self[0x15] = 0;
+  self[0x14] = 0;
+  *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_vftable);
+  self[0x13] = 0;
+  self[0x17] = 0x3ff0000000000000;
+  self[0x16] = 0x3ff0000000000000;
+  self[0x12] = 0;
+  self[0x18] = 0;
+  *(uint8_t *)(self + 0x19) = 0;
+  return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TransformGestureEvent_ctor
 
@@ -15265,22 +15265,22 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor(uint64_t);
 
-int64_t * Scaleform_AutoPtr_operator_assign_fl_events(int64_t *argument1,int64_t argument2)
+int64_t * Scaleform_AutoPtr_operator_assign_fl_events(int64_t *self,int64_t p)
 {
   int64_t value1;
 
-  value1 = *argument1;
-  if (value1 != argument2) {
-    if ((value1 != 0) && ((char)argument1[1] != '\0')) {
-      *(uint8_t *)(argument1 + 1) = 0;
+  value1 = *self;
+  if (value1 != p) {
+    if ((value1 != 0) && ((char)self[1] != '\0')) {
+      *(uint8_t *)(self + 1) = 0;
       Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor((uint64_t)(value1 + 8));
       Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ListenersHash_dtor((uint64_t)(value1));
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value1));
     }
-    *argument1 = argument2;
+    *self = p;
   }
-  *(bool *)(argument1 + 1) = argument2 != 0;
-  return argument1;
+  *(bool *)(self + 1) = p != 0;
+  return self;
 }
 }   // namespace ns_Scaleform_AutoPtr_operator_assign_fl_events
 

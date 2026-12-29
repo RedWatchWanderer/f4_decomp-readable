@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "fields/BSDecalStructuredBufferManager.h"
 
 // @f4 0x1428dd770
 namespace ns_BSDecalStructuredBufferManager_AcquireBuffers {
@@ -119,23 +120,23 @@ void BSDecalStructuredBufferManager_InvalidateBuffers(HandleOwner* owner)
 
 // @f4 0x1428dd920
 namespace ns_BSDecalStructuredBufferManager_ctor {
-uint64_t * BSDecalStructuredBufferManager_ctor(uint64_t *argument1)
+uint64_t * BSDecalStructuredBufferManager_ctor(uint64_t *self)
 
 {
 
-  *(uint32_t *)(argument1 + 3) = 100;
+  *(uint32_t *)(self + 3) = 100;
 
-  *(uint32_t *)((int64_t)argument1 + 0x1c) = 100;
+  ((fields::BSDecalStructuredBufferManager *)self)->AverageSize = 100;
 
-  argument1[2] = 0;
+  self[2] = 0;
 
-  argument1[4] = 0x78;
+  self[4] = 0x78;
 
-  *argument1 = 0;
+  *self = 0;
 
-  argument1[1] = 0;
+  self[1] = 0;
 
-  return argument1;
+  return self;
 
 }
 }   // namespace ns_BSDecalStructuredBufferManager_ctor

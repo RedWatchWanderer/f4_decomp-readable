@@ -28,6 +28,7 @@
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
 #include "shared/TESCondition.h"
+#include "fields/BGSPerk.h"
 
 // @f4 0x14056f1c0
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
@@ -2194,15 +2195,15 @@ char BGSPerk_GetIsPlayable(int64_t) __asm__("?BGSPerk_GetIsPlayable@ns_BGSPerk_G
 #define F4_RESULT void
 #define F4_RETURN(value) return
 #endif
-F4_RESULT BGSPerk_GetIsPlayable(int64_t argument1)
+F4_RESULT BGSPerk_GetIsPlayable(int64_t self)
 
 {
   char value1;
   uint64_t *value2;
 
-  value1 = *(char *)(argument1 + 0x5b);
+  value1 = *(char *)&((fields::BGSPerk *)self)->Data_bPlayable;
   if (value1 != '\0') {
-    value2 = *(uint64_t **)(argument1 + 0x60);
+    value2 = *(uint64_t * *)&((fields::BGSPerk *)self)->PerkConditions_pHead;
     do {
       if (value2 == (uint64_t *)0x0) {
         F4_RETURN(value1);
@@ -5380,18 +5381,18 @@ uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-uint64_t BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_InsertUninitialized(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(arg2), 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
     return callResult1;
 }
 }   // namespace ns_BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_InsertUninitialized

@@ -221,25 +221,25 @@ public:
 extern unsigned char PathingCoverLocation_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
-uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t arg1, uint64_t arg2)
+uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t self, uint64_t apRef)
 {
     uint64_t outputValue1;
-    BSPathingLocation_ctor((arg1 + 8));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
+    BSPathingLocation_ctor((self + 8));
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
     outputValue1 = 0;
-    Pathing_GetPathingCell_TESObjectREFR(value3, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
-    BSPathingLocation_SetLocationAndCell(arg1 + 0x8, arg2 + 0xd0, reinterpret_cast<uintptr_t>(&outputValue1));
+    Pathing_GetPathingCell_TESObjectREFR(value3, apRef, reinterpret_cast<uintptr_t>(&outputValue1));
+    BSPathingLocation_SetLocationAndCell(self + 0x8, apRef + 0xd0, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
-        return arg1;
+        return self;
     }
     const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue8 != 0) {
-        return arg1;
+        return self;
     }
     reinterpret_cast<DispatchInterface_72*>(value7)->Invoke(1);
-    return arg1;
+    return self;
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESObjectREFR
 
@@ -257,25 +257,25 @@ public:
 extern unsigned char PathingCoverLocation_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
-uint64_t PathingCoverLocation_ctor_TESObjectCELL(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t PathingCoverLocation_ctor_TESObjectCELL(uint64_t self, uint64_t aLocation, uint64_t apCell)
 {
     uint64_t outputValue1;
-    BSPathingLocation_ctor((arg1 + 8));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
+    BSPathingLocation_ctor((self + 8));
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
     outputValue1 = 0;
-    Pathing_GetPathingCell_TESObjectCELL(value3, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
-    BSPathingLocation_SetLocationAndCell(arg1 + 0x8, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    Pathing_GetPathingCell_TESObjectCELL(value3, apCell, reinterpret_cast<uintptr_t>(&outputValue1));
+    BSPathingLocation_SetLocationAndCell(self + 0x8, aLocation, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
-        return arg1;
+        return self;
     }
     const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue8 != 0) {
-        return arg1;
+        return self;
     }
     reinterpret_cast<DispatchInterface_77*>(value7)->Invoke(1);
-    return arg1;
+    return self;
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESObjectCELL
 
@@ -293,25 +293,25 @@ public:
 extern unsigned char PathingCoverLocation_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
-uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t self, uint64_t aLocation, uint64_t apWorldSpace)
 {
     uint64_t outputValue1;
-    BSPathingLocation_ctor((arg1 + 8));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
+    BSPathingLocation_ctor((self + 8));
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
     outputValue1 = 0;
-    Pathing_GetPathingCell_NiPoint3_TESWorldSpace(value3, arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
-    BSPathingLocation_SetLocationAndCell(arg1 + 0x8, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    Pathing_GetPathingCell_NiPoint3_TESWorldSpace(value3, aLocation, apWorldSpace, reinterpret_cast<uintptr_t>(&outputValue1));
+    BSPathingLocation_SetLocationAndCell(self + 0x8, aLocation, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
-        return arg1;
+        return self;
     }
     const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue8 != 0) {
-        return arg1;
+        return self;
     }
     reinterpret_cast<DispatchInterface_7a*>(value7)->Invoke(1);
-    return arg1;
+    return self;
 }
 }   // namespace ns_PathingCoverLocation_ctor_TESWorldSpace
 
@@ -999,10 +999,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_unsigned_char_Read(__int64 a0)
+void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s8();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Read
@@ -1147,10 +1147,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_unsigned_char_Write(__int64 a0)
+void BSPathingStream_Trait_unsigned_char_Write(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s8();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Write

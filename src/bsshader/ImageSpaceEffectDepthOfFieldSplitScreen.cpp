@@ -4,6 +4,7 @@
 #include "shared/Texture.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/Shader.h"
+#include "fields/ImageSpaceEffectDepthOfFieldSplitScreen.h"
 
 // @f4 0x1428d1810
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
@@ -741,70 +742,70 @@ namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_DoStandard {
 void ImageSpaceEffectDepthOfFieldSplitScreen_DoStandard(uint8_t* self)
 {
     uint64_t v0;
-    if (((uint16_t)0x0 >= *(uint16_t*)(self + 0xc2))) {
-        *(uint16_t*)(self + 0xc2) = (uint16_t)(0 + 1);
-        *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+    if (((uint16_t)0x0 >= ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize)) {
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize = (uint16_t)(0 + 1);
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         v0 = 0;
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8)) == (uint8_t)0x0)) {
-            *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase) == (uint8_t)0x0)) {
+            ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
-        v0 = *(uint64_t*)(self + 0xb8);
+        v0 = *(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase;
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8)) = (uint8_t)(0 + 1);
-    if (((uint16_t)(0 + 1) >= *(uint16_t*)(self + 0xc2))) {
-        *(uint16_t*)(self + 0xc2) = (uint16_t)0x2;
-        *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase) = (uint8_t)(0 + 1);
+    if (((uint16_t)(0 + 1) >= ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize)) {
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize = (uint16_t)0x2;
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x1) == (uint8_t)0x0)) {
-            *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x1) == (uint8_t)0x0)) {
+            ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x1) = (uint8_t)(0 + 1);
-    if (((uint16_t)0x2 >= *(uint16_t*)(self + 0xc2))) {
-        *(uint16_t*)(self + 0xc2) = (uint16_t)0x3;
-        *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x1) = (uint8_t)(0 + 1);
+    if (((uint16_t)0x2 >= ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize)) {
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize = (uint16_t)0x3;
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x2) == (uint8_t)0x0)) {
-            *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x2) == (uint8_t)0x0)) {
+            ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x2) = (uint8_t)0x1;
-    if (((uint16_t)0x3 >= *(uint16_t*)(self + 0xc2))) {
-        *(uint16_t*)(self + 0xc2) = (uint16_t)0x4;
-        *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x2) = (uint8_t)0x1;
+    if (((uint16_t)0x3 >= ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize)) {
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize = (uint16_t)0x4;
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x3) == (uint8_t)0x0)) {
-            *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x3) == (uint8_t)0x0)) {
+            ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x3) = (uint8_t)0x1;
-    if (((uint16_t)0x4 >= *(uint16_t*)(self + 0xc2))) {
-        *(uint16_t*)(self + 0xc2) = (uint16_t)0x5;
-        *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x3) = (uint8_t)0x1;
+    if (((uint16_t)0x4 >= ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize)) {
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize = (uint16_t)0x5;
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x4) == (uint8_t)0x0)) {
-            *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0x1);
+        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x4) == (uint8_t)0x0)) {
+            ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x4) = (uint8_t)0x1;
-    if (((uint16_t)0x5 >= *(uint16_t*)(self + 0xc2))) {
-        *(uint16_t*)(self + 0xc2) = (uint16_t)0x6;
+    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x4) = (uint8_t)0x1;
+    if (((uint16_t)0x5 >= ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize)) {
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize = (uint16_t)0x6;
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x5) != (uint8_t)0x0)) {
-            *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0xffff);
+        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x5) != (uint8_t)0x0)) {
+            ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0xffff);
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x5) = (uint8_t)0x0;
-    if (((uint16_t)0x6 >= *(uint16_t*)(self + 0xc2))) {
-        *(uint16_t*)(self + 0xc2) = (uint16_t)0x7;
-        *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x6) = (uint8_t)0x0;
+    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x5) = (uint8_t)0x0;
+    if (((uint16_t)0x6 >= ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize)) {
+        ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usSize = (uint16_t)0x7;
+        *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x6) = (uint8_t)0x0;
         return;
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x6) != (uint8_t)0x0)) {
-            *(uint16_t*)(self + 0xc4) = (uint16_t)(*(uint16_t*)(self + 0xc4) + (uint16_t)0xffff);
+        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x6) != (uint8_t)0x0)) {
+            ((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_usESize + (uint16_t)0xffff);
         }
-        *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0xb8) + 0x6) = (uint8_t)0x0;
+        *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfFieldSplitScreen *)self)->pEffectOn_m_pBase + 0x6) = (uint8_t)0x0;
         return;
     }
 }

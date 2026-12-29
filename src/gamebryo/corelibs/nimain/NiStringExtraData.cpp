@@ -184,10 +184,10 @@ namespace ns_NiStringExtraData_SaveBinary {
 uint64_t NiExtraData_SaveBinary();
 uint64_t NiStream_SaveFixedString(uint64_t, uint64_t);
 
-uint64_t NiStringExtraData_SaveBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiStringExtraData_SaveBinary(uint64_t self, uint64_t stream)
 {
     NiExtraData_SaveBinary();
-    return NiStream_SaveFixedString(arg2, arg1 + 0x18);
+    return NiStream_SaveFixedString(stream, self + 0x18);
 }
 }   // namespace ns_NiStringExtraData_SaveBinary
 

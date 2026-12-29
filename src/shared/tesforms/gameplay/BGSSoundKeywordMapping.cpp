@@ -241,13 +241,13 @@ void* ScatterTableFindValue(Owner* table, uint32_t key)
 namespace ns_BGSSoundKeywordMapping_InitializeData {
 extern float fDefaultVATSDescriptorThreshold_uValue_str;
 
-float BGSSoundKeywordMapping_InitializeData(uint64_t arg1)
+float BGSSoundKeywordMapping_InitializeData(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x90) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x80) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x88) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x90) = static_cast<uint64_t>(0);
     const float value4 = fDefaultVATSDescriptorThreshold_uValue_str;
-    *reinterpret_cast<float*>(arg1 + 0x98) = value4;
+    *reinterpret_cast<float*>(self + 0x98) = value4;
     return value4;
 }
 }   // namespace ns_BGSSoundKeywordMapping_InitializeData
@@ -897,12 +897,12 @@ unsigned int BGSAudio_GetSoundKeywordPriority(unsigned __int64);
 
 unsigned int BGSSoundKeywordMapping_lambda_e2569c66_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned int r0 = BGSAudio_GetSoundKeywordPriority(auiArg1);
+	unsigned int soundKeywordPriority = BGSAudio_GetSoundKeywordPriority(auiArg1);
 	Type1_0* v0 = (Type1_0*)apThis->p0;
-	unsigned int v1 = v0->k0.capacity;
-	unsigned int v2 = (unsigned int)r0;
+	unsigned int capacity2 = v0->k0.capacity;
+	unsigned int v2 = (unsigned int)soundKeywordPriority;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->p0->k0);
-	unsigned int r1 = v0->k18.AddUninitialized(kLocalm18, v1, 0x10);
+	unsigned int r1 = v0->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if ((unsigned int)r1 != 0xffffffff)
 	{
 	Elem2_8* v3 = (Elem2_8*)&((Elem2_8*)v0->k0.data)[(unsigned __int64)((unsigned int)r1)];

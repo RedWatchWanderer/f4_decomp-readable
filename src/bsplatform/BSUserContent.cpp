@@ -107,14 +107,14 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 extern unsigned char str_empty[];
 
-uint64_t BSPlatform_BSUserContent_ReleaseNote_Clear(uint64_t arg1)
+uint64_t BSPlatform_BSUserContent_ReleaseNote_Clear(uint64_t self)
 {
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1, reinterpret_cast<uintptr_t>(str_empty), 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x10, reinterpret_cast<uintptr_t>(str_empty), 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x20, reinterpret_cast<uintptr_t>(str_empty), 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x30, reinterpret_cast<uintptr_t>(str_empty), 0);
-    const uint64_t callResult5 = BSStringT_char_1_DynamicMemoryManagementPol_Set(arg1 + 0x40, reinterpret_cast<uintptr_t>(str_empty), 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x50) = 0;
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x10, reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x20, reinterpret_cast<uintptr_t>(str_empty), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, reinterpret_cast<uintptr_t>(str_empty), 0);
+    const uint64_t callResult5 = BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x40, reinterpret_cast<uintptr_t>(str_empty), 0);
+    *reinterpret_cast<uint32_t*>(self + 0x50) = 0;
     return callResult5;
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_Clear
@@ -3687,8 +3687,8 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(Object*, void*,
 
 void BSPlatform_BNetImage_Clear(Object* apThis)
 {
-	unsigned __int64 r0 = BSStringT_char_1_DynamicMemoryManagementPol_Set(apThis, str_empty, 0);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(apThis, str_empty, 0);
+	unsigned __int64 v0 = set;
 	apThis->u10 = 0;
 }
 }   // namespace ns_BSPlatform_BNetImage_Clear
@@ -5460,80 +5460,80 @@ unsigned __int64 bnet_ArrayView_bnet_VCCS_Price_cend(Object* apThis)
 
 // @f4 0x142571c30
 namespace ns_bnet_impl_FixedVector_cend_FixedString_16 {
-int64_t * bnet_impl_FixedVector_cend_FixedString_16(int64_t *argument1)
+int64_t * bnet_impl_FixedVector_cend_FixedString_16(int64_t *self)
 
 {
 
-  if (*argument1 != argument1[1]) {
+  if (*self != self[1]) {
 
-    return (int64_t *)(argument1[3] * 0x30 + *argument1);
+    return (int64_t *)(self[3] * 0x30 + *self);
 
   }
 
-  return argument1 + argument1[3] * 6 + 4;
+  return self + self[3] * 6 + 4;
 
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_FixedString_16
 
 // @f4 0x142571c60
 namespace ns_bnet_impl_FixedVector_cend_64_40 {
-int64_t * bnet_impl_FixedVector_cend_64_40(int64_t *argument1)
+int64_t * bnet_impl_FixedVector_cend_64_40(int64_t *self)
 
 {
 
-  if (*argument1 != argument1[1]) {
+  if (*self != self[1]) {
 
-    return (int64_t *)(argument1[3] * 0x60 + *argument1);
+    return (int64_t *)(self[3] * 0x60 + *self);
 
   }
 
-  return argument1 + argument1[3] * 0xc + 4;
+  return self + self[3] * 0xc + 4;
 
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_64_40
 
 // @f4 0x142571c90
 namespace ns_bnet_impl_FixedVector_cend_128_16 {
-int64_t * bnet_impl_FixedVector_cend_128_16(int64_t *argument1)
+int64_t * bnet_impl_FixedVector_cend_128_16(int64_t *self)
 
 {
 
-  if (*argument1 != argument1[1]) {
+  if (*self != self[1]) {
 
-    return (int64_t *)(argument1[3] * 0xa0 + *argument1);
+    return (int64_t *)(self[3] * 0xa0 + *self);
 
   }
 
-  return argument1 + argument1[3] * 0x14 + 4;
+  return self + self[3] * 0x14 + 4;
 
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_128_16
 
 // @f4 0x142571cc0
 namespace ns_bnet_impl_FixedVector_cend_MediaImage {
-uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t arg1)
+uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value2 == value3)) {
         return ((value1 * 0x4f0) + value2);
     }
-    return (((value1 * 0x4f0) + 0x20) + arg1);
+    return (((value1 * 0x4f0) + 0x20) + self);
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_MediaImage
 
 // @f4 0x142571ce0
 namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote {
-uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t arg1)
+uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value2 == value3)) {
         return ((value1 * 0x330) + value2);
     }
-    return (((value1 * 0x330) + 0x20) + arg1);
+    return (((value1 * 0x330) + 0x20) + self);
 }
 }   // namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote
 

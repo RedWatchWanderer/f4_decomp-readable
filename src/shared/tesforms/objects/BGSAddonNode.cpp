@@ -225,8 +225,8 @@ void BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(uns
 
 void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 auiArg0)
 {
-	Result0* r0 = BSXFlags_Find();
-	Result0* v0 = r0;
+	Result0* find = BSXFlags_Find();
+	Result0* v0 = find;
 	if (v0)
 	{
 	if (((unsigned char)(v0->u18 >> 4) & 1))
@@ -261,7 +261,7 @@ extern "C" void* BGSAddonNodeSoundHandleExtra_pTag;
 
 // Constructs the object and initialises it from the two arguments.
 // src: reasoned name
-Object* BGSAddonNodeSoundHandleExtra_ctor(Object* self, void* a2, void* a3)
+Object* BGSAddonNodeSoundHandleExtra_ctor(Object* self, void* arRoot, void* arSound)
 {
     NiExtraData_ctor_BSFixedString(self, BGSAddonNodeSoundHandleExtra_pTag);
 
@@ -271,7 +271,7 @@ Object* BGSAddonNodeSoundHandleExtra_ctor(Object* self, void* a2, void* a3)
     self->field1c = 0;
     self->field1d = 0;
 
-    InitAddonLoopingSound(self, a2, a3);
+    InitAddonLoopingSound(self, arRoot, arSound);
     return self;
 }
 }   // namespace ns_BGSAddonNodeSoundHandleExtra_ctor
@@ -535,7 +535,7 @@ void BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra(__in
 void BSSoundHandle_Stop(__int64);
 void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 
-void KillAddonLoopingSound(__int64 a0)
+void KillAddonLoopingSound(__int64 arNodeExtra)
 {
     __int64 v1002;
     __int64 v1003;
@@ -557,8 +557,8 @@ void KillAddonLoopingSound(__int64 a0)
     int v_w_rax;
     __int64 t17;
     int t19;
-    v1002 = (__int64)((__int64)(a0));
-    v1003 = (__int64)((__int64)(a0) + (__int64)24);
+    v1002 = (__int64)((__int64)(arNodeExtra));
+    v1003 = (__int64)((__int64)(arNodeExtra) + (__int64)24);
     BSSoundHandle_Stop((__int64)(v1003));
     v1017 = (__int64)((__int64)AddonLoopLock);
     v1018 = (unsigned int)((unsigned int)0);
@@ -570,7 +570,7 @@ void KillAddonLoopingSound(__int64 a0)
     v1048 = (unsigned int)(v_lh2);
     v1049 = (__int64)((__int64)(*(__int64*)AddonLoopingSoundMap_pTable));
     v1050 = (__int64)((__int64)&v_lh1);
-    v1051 = (__int64)((__int64)&a0);
+    v1051 = (__int64)((__int64)&arNodeExtra);
     v1052 = (__int64)((__int64)AddonLoopingSoundMap_at_8);
     BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra((__int64)(v1052), (__int64)(v1049), (int)((int)(v1048)), (__int64)(v1051), (__int64)(v1050));
     v1066 = (unsigned int)((int)(*(int*)AddonLoopLock_uiLockCount));
@@ -703,15 +703,15 @@ int BGSAddonNode_lambda_a2bb76b9_operator_call(Lambda* self, void* __formal, Add
 namespace ns_BGSAddonNode_lambda_d0d89476_operator_call {
 uint64_t BSSoundHandle_Stop(uint64_t);
 
-uint32_t BGSAddonNode_lambda_d0d89476_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSAddonNode_lambda_d0d89476_operator_call(uint64_t self, uint64_t apEntry)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg2 + 0x24);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apEntry + 0x24);
     if (value1 == 0) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apEntry + 0x10);
     BSSoundHandle_Stop((value2 + 0x18));
-    *reinterpret_cast<uint8_t*>(arg2 + 0x24) = 0;
+    *reinterpret_cast<uint8_t*>(apEntry + 0x24) = 0;
     return 1;
 }
 }   // namespace ns_BGSAddonNode_lambda_d0d89476_operator_call
@@ -720,15 +720,15 @@ uint32_t BGSAddonNode_lambda_d0d89476_operator_call(uint64_t arg1, uint64_t arg2
 namespace ns_BGSAddonNode_lambda_d0d89476_helper_func_cdecl {
 uint64_t BSSoundHandle_Stop(uint64_t);
 
-uint32_t BGSAddonNode_lambda_d0d89476_helper_func_cdecl(uint64_t arg1)
+uint32_t BGSAddonNode_lambda_d0d89476_helper_func_cdecl(uint64_t apEntry)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x24);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apEntry + 0x24);
     if (value1 == 0) {
         return 1;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apEntry + 0x10);
     BSSoundHandle_Stop((value2 + 0x18));
-    *reinterpret_cast<uint8_t*>(arg1 + 0x24) = 0;
+    *reinterpret_cast<uint8_t*>(apEntry + 0x24) = 0;
     return 1;
 }
 }   // namespace ns_BGSAddonNode_lambda_d0d89476_helper_func_cdecl
@@ -1400,7 +1400,7 @@ inline uint32_t decref_21(int64_t * v1, int64_t * v3)
     return count;
 }
 
-void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t a1,vfunc_t *a2,char a3)
+void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfunc_t *aFunctor,char abFreeMemory)
 {
     int64_t *v1;
     int *v2;
@@ -1409,13 +1409,13 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t a1,vfunc
     int v5;
     int64_t v6;
 
-    v6 = *(int64_t *)(a1 + 0x20);
+    v6 = *(int64_t *)(self + 0x20);
     if (v6 != 0) {
-        v5 = *(int *)(a1 + 4);
+        v5 = *(int *)(self + 4);
         while (v5 != 0) {
             v5 = v5 + -1;
             if (*(int64_t *)(v6 + 0x10) != 0) {
-                ((void (*)(int64_t, int64_t))(a2))(v6,v6 + 8);
+                ((void (*)(int64_t, int64_t))(aFunctor))(v6,v6 + 8);
                 v2 = *(int **)(v6 + 8);
                 *(uint64_t *)(v6 + 0x10) = 0;
                 if (v2 != (int *)0x0) {
@@ -1434,21 +1434,21 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t a1,vfunc
             }
             v6 = v6 + 0x18;
         }
-        if (a3 != '\0') {
-            v4 = *(uint8_t **)(a1 + 0x20);
+        if (abFreeMemory != '\0') {
+            v4 = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
             }
             ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
-            *(uint32_t *)(a1 + 4) = 0;
-            *(uint64_t *)(a1 + 0x20) = 0;
+            *(uint32_t *)(self + 4) = 0;
+            *(uint64_t *)(self + 0x20) = 0;
         }
     }
     else {
-        *(uint32_t *)(a1 + 4) = 0;
+        *(uint32_t *)(self + 4) = 0;
     }
-    *(uint32_t *)(a1 + 8) = *(uint32_t *)(a1 + 4);
-    *(uint32_t *)(a1 + 0xc) = *(uint32_t *)(a1 + 4);
+    *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
+    *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
     return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra
@@ -1863,12 +1863,12 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char ConcreteFormFactory_BGSAddonNode_97_vftable[];
 
-uint64_t ConcreteFormFactory_BGSAddonNode_97_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t ConcreteFormFactory_BGSAddonNode_97_ctor(uint64_t self, uint64_t apName)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSAddonNode_97_vftable);
-    IFormFactory_RegisterFormFactory(0x61, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apName;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_BGSAddonNode_97_vftable);
+    IFormFactory_RegisterFormFactory(0x61, self);
+    return self;
 }
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_ctor
 

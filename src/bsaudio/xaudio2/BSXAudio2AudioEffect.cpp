@@ -1069,8 +1069,8 @@ void BSStateVariableFilter_XAPO_DoApplyParams(Object* apThis, Arg1* apArg1)
 	apThis->u70 = apArg1->u8;
 	float v0 = 1.0f / apArg1->fc;
 	apThis->f78 = v0;
-	unsigned int v1 = apArg1->u10;
-	apThis->u80 = v1;
+	unsigned int u102 = apArg1->u10;
+	apThis->u80 = u102;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_DoApplyParams
 
@@ -1327,10 +1327,10 @@ struct AudioInfo
 
 void CXAPOBase_LockForProcess(BufferHolder* holder, uint32_t arg2, AudioInfo** info, uint32_t arg4, uint32_t arg5);
 
-void BSDelayEffect_XAPO_LockForProcess(BufferHolder* holder, uint32_t arg2, AudioInfo** info, uint32_t arg4, uint32_t arg5)
+void BSDelayEffect_XAPO_LockForProcess(BufferHolder* holder, uint32_t auiInputParamCount, AudioInfo** info, uint32_t auiOutputParamCount, uint32_t apOutputParams)
 {
     AudioInfo* audio;
-    if (arg2 != 0 && info != 0 && (audio = *info) != 0 &&
+    if (auiInputParamCount != 0 && info != 0 && (audio = *info) != 0 &&
         audio->channels <= 2 && audio->sampleRate <= 48000 && holder->count != 0)
     {
         size_t pos = audio->channels * holder->count * audio->sampleRate / 1000;
@@ -1342,7 +1342,7 @@ void BSDelayEffect_XAPO_LockForProcess(BufferHolder* holder, uint32_t arg2, Audi
         holder->mode = 0;
         holder->bufferPtr = &holder->buffer[12];
     }
-    CXAPOBase_LockForProcess(holder, arg2, info, arg4, arg5);
+    CXAPOBase_LockForProcess(holder, auiInputParamCount, info, auiOutputParamCount, apOutputParams);
 }
 }   // namespace ns_BSDelayEffect_XAPO_LockForProcess
 
@@ -1350,20 +1350,20 @@ void BSDelayEffect_XAPO_LockForProcess(BufferHolder* holder, uint32_t arg2, Audi
 namespace ns_BSOverdrive_XAPO_LockForProcess {
 uint64_t CXAPOBase_LockForProcess(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSOverdrive_XAPO_LockForProcess(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSOverdrive_XAPO_LockForProcess(uint64_t self, uint64_t auiInputParamCount, uint64_t apInputParams, uint64_t auiOutputParamCount)
 {
-    if (!(static_cast<uint32_t>(arg2) == 0)) {
-        if (!(arg3 == 0)) {
-            const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
+    if (!(static_cast<uint32_t>(auiInputParamCount) == 0)) {
+        if (!(apInputParams == 0)) {
+            const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apInputParams);
             const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x2);
-            *reinterpret_cast<uint32_t*>(arg1 + 0x30) = static_cast<uint32_t>(value2);
-            return CXAPOBase_LockForProcess(arg1, arg2, arg3, arg4);
+            *reinterpret_cast<uint32_t*>(self + 0x30) = static_cast<uint32_t>(value2);
+            return CXAPOBase_LockForProcess(self, auiInputParamCount, apInputParams, auiOutputParamCount);
         }
-        *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 0;
-        return CXAPOBase_LockForProcess(arg1, arg2, arg3, arg4);
+        *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+        return CXAPOBase_LockForProcess(self, auiInputParamCount, apInputParams, auiOutputParamCount);
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 0;
-    return CXAPOBase_LockForProcess(arg1, arg2, arg3, arg4);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    return CXAPOBase_LockForProcess(self, auiInputParamCount, apInputParams, auiOutputParamCount);
 }
 }   // namespace ns_BSOverdrive_XAPO_LockForProcess
 
@@ -1943,9 +1943,9 @@ struct Self
 
 // Stores the scaled sine of the ratio.
 // src: reasoned name
-void BSStateVariableFilter_XAPO_SetFrequencyControl(Self* self, float a2, float a3)
+void BSStateVariableFilter_XAPO_SetFrequencyControl(Self* self, float afCenterFreq, float afSampleRate)
 {
-    self->m_f74 = sinf(a2 * 3.14159274f / a3) * 2.0f;
+    self->m_f74 = sinf(afCenterFreq * 3.14159274f / afSampleRate) * 2.0f;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_SetFrequencyControl
 

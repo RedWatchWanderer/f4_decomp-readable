@@ -84,15 +84,15 @@ struct Cls {
     uint32_t field20;
 };
 
-extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(Cls* self, void* arg2, void* arg3, uint32_t* arg4)
+extern "C" bool WeaponAnimationGraphManagerHolder_CreateWeaponManager(Cls* self, void* apProjectPath, void* arParentHolder, uint32_t* ahOwner)
 {
-    self->field20 = *arg4;
-    if (arg2 != nullptr) {
-        if (IAnimationGraphManagerHolder_CreateAnimationGraphManager_char(self, arg2)) {
+    self->field20 = *ahOwner;
+    if (apProjectPath != nullptr) {
+        if (IAnimationGraphManagerHolder_CreateAnimationGraphManager_char(self, apProjectPath)) {
             void* vtable = self->vtable;
             typedef bool (*Fn)(Cls*, void*);
             Fn fn = *reinterpret_cast<Fn*>(reinterpret_cast<uint8_t*>(vtable) + 0xd0);
-            fn(self, arg3);
+            fn(self, arParentHolder);
             return true;
         }
     }
@@ -295,12 +295,12 @@ public:
 
 extern void BSAnimationGraphManager_AddDependentManager(void*, void*, bool);
 
-void WeaponAnimationGraphManagerHolder_SetManagerAsDependent(Obj* p1, Obj* p2)
+void WeaponAnimationGraphManagerHolder_SetManagerAsDependent(Obj* self, Obj* arParentHolder)
 {
     void* out1 = 0;
     void* out2 = 0;
-    if (p2->Slot4(&out1)) {
-        if (p1->Slot4(&out2)) {
+    if (arParentHolder->Slot4(&out1)) {
+        if (self->Slot4(&out2)) {
             BSAnimationGraphManager_AddDependentManager(out1, &out2, true);
         }
     }

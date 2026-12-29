@@ -12,6 +12,7 @@
 #include "shared/Vector4.h"
 #include "shared/hkObj.h"
 #include "shared/hkpSolverResults.h"
+#include "fields/hkpLimitedHingeConstraintData.h"
 
 // @f4 0x14192a690
 namespace ns_hkMath_quadReciprocalSquareRoot_hkpLimitedHingeConstraintData {
@@ -252,15 +253,15 @@ void hkpLimitedHingeConstraintData_setMotor(Object* apArg1, void* apArg2)
 
 // @f4 0x14192ad30
 namespace ns_hkpLimitedHingeConstraintData_setMotorEnabled {
-void hkpLimitedHingeConstraintData_setMotorEnabled(int64_t argument1,uint64_t *argument2,char argument3)
+void hkpLimitedHingeConstraintData_setMotorEnabled(int64_t self,uint64_t *runtimeIn,char isEnabled)
 {
-  *(char *)(argument1 + 0xc2) = argument3;
-  *(bool *)(argument1 + 0xea) = argument3 == '\0';
-  if (argument2 != (uint64_t *)0x0) {
-    *argument2 = 0;
-    argument2[1] = 0;
-    argument2[2] = 0;
-    argument2[3] = 0;
+  ((fields::hkpLimitedHingeConstraintData *)self)->m_atoms_m_angMotor_m_isEnabled_m_bool = isEnabled;
+  *(bool *)&((fields::hkpLimitedHingeConstraintData *)self)->m_atoms_m_angFriction_m_isEnabled = isEnabled == '\0';
+  if (runtimeIn != (uint64_t *)0x0) {
+    *runtimeIn = 0;
+    runtimeIn[1] = 0;
+    runtimeIn[2] = 0;
+    runtimeIn[3] = 0;
   }
   return;
 }

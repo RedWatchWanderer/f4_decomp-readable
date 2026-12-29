@@ -534,18 +534,18 @@ int __fastcall bnet_Fingerprint_retrieveMacAddress(unsigned __int64 *a1)
     {
         // Obtain a pointer from the executable’s static data at address DAT_1465A34B8,
         // offset by 448 * SizePointer bytes (the game stores an array of IP_ADAPTER_ADDRESSES_LH there).
-        struct IP_ADAPTER_ADDRESSES_LH *v3 = (struct IP_ADAPTER_ADDRESSES_LH *)bnet_impl_Memory_s_allocator_address(448LL * SizePointer);
+        struct IP_ADAPTER_ADDRESSES_LH *address = (struct IP_ADAPTER_ADDRESSES_LH *)bnet_impl_Memory_s_allocator_address(448LL * SizePointer);
 
         // Second call: actually query the adapter list into the allocated buffer.
-        if (GetAdaptersAddresses(0, 0x20u, 0, (unsigned __int64)v3, (unsigned __int64)&SizePointer) == 0)
+        if (GetAdaptersAddresses(0, 0x20u, 0, (unsigned __int64)address, (unsigned __int64)&SizePointer) == 0)
         {
             // Process the adapter name extracted from the returned structure.
-            int ret = bnet_impl_StringUtil_CodePointLength_char(v3->AdapterName);
+            int ret = bnet_impl_StringUtil_CodePointLength_char(address->AdapterName);
             // Pass the original argument a1, the adapter name, and the return value of the previous call.
-            CryptLibrary_Hasher_160_AddData(a1, (unsigned __int64 *)v3->AdapterName, ret);
+            CryptLibrary_Hasher_160_AddData(a1, (unsigned __int64 *)address->AdapterName, ret);
         }
         // Return the value stored at DAT_1465A34C0, indexed/translated through v3.
-        return (int)bnet_impl_detail_ToValue_ctor_helper(v3);
+        return (int)bnet_impl_detail_ToValue_ctor_helper(address);
     }
     // If the first call did not return 0x6f, just propagate the result.
     return (int)result;

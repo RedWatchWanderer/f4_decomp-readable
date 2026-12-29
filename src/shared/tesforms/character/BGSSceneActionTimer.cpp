@@ -295,11 +295,11 @@ void BGSSceneActionTimer_Copy(Object* apThis, Arg1* apArg1)
 {
 	BGSSceneAction_Copy();
 	apThis->u20 = apArg1->u20;
-	unsigned int v0 = apArg1->u20;
-	unsigned short r1 = BGSSceneActionTimer_GetQuestStage(apArg1);
-	BGSSceneActionTimer_SetQuestStage(apThis, (unsigned short)r1);
-	unsigned int v1 = apArg1->u24;
-	apThis->u24 = v1;
+	unsigned int u202 = apArg1->u20;
+	unsigned short questStage = BGSSceneActionTimer_GetQuestStage(apArg1);
+	BGSSceneActionTimer_SetQuestStage(apThis, (unsigned short)questStage);
+	unsigned int u242 = apArg1->u24;
+	apThis->u24 = u242;
 }
 }   // namespace ns_BGSSceneActionTimer_Copy
 

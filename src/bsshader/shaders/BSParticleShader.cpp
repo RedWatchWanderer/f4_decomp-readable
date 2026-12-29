@@ -14,14 +14,14 @@ extern unsigned char BSParticleShader_vftable_NiRefObject[];
 extern unsigned char BSParticleShader_vftable_BSReloadShaderI[];
 extern uint64_t BSParticleShader_pInstance;
 
-uint64_t BSParticleShader_ctor(uint64_t arg1)
+uint64_t BSParticleShader_ctor(uint64_t self)
 {
-    BSShader_ctor(arg1, reinterpret_cast<uintptr_t>(str_Particle));
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 3;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSParticleShader_vftable_NiRefObject);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(BSParticleShader_vftable_BSReloadShaderI);
-    BSParticleShader_pInstance = arg1;
-    return arg1;
+    BSShader_ctor(self, reinterpret_cast<uintptr_t>(str_Particle));
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 3;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSParticleShader_vftable_NiRefObject);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(BSParticleShader_vftable_BSReloadShaderI);
+    BSParticleShader_pInstance = self;
+    return self;
 }
 }   // namespace ns_BSParticleShader_ctor
 

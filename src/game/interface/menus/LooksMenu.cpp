@@ -76,9 +76,9 @@ bool HolderStub::LooksMenu_lambda_3763db3e_operator_call(void **item)
 namespace ns_LooksMenu_lambda_3917b636_ctor {
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
-void* LooksMenu_lambda_3917b636_ctor(void* self, void* a2, void* a3, void* a4)
+void* LooksMenu_lambda_3917b636_ctor(void* self, void* _AeNewPriority, void* a3, void* a4)
 {
-    *(int*)((char*)self + 0) = *(int*)((char*)a2 + 0);
+    *(int*)((char*)self + 0) = *(int*)((char*)_AeNewPriority + 0);
     return self;
 }
 }   // namespace ns_LooksMenu_lambda_3917b636_ctor
@@ -2194,13 +2194,13 @@ void IDEvent_ctor(char*);
 extern char ButtonEvent_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ButtonEvent_ctor_LooksMenu(char* p0)
+char* ButtonEvent_ctor_LooksMenu(char* self)
 {
-    IDEvent_ctor(p0);
-    *reinterpret_cast<char**>(p0) = ButtonEvent_vftable;
-    *reinterpret_cast<char**>((p0 + 0x38)) = 0;
-    *reinterpret_cast<uint32_t*>((p0 + 0x10)) = 0;
-    return p0;
+    IDEvent_ctor(self);
+    *reinterpret_cast<char**>(self) = ButtonEvent_vftable;
+    *reinterpret_cast<char**>((self + 0x38)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x10)) = 0;
+    return self;
 }
 }   // namespace ns_ButtonEvent_ctor_LooksMenu
 
@@ -2354,10 +2354,10 @@ void BSFixedString_dtor(char*);
 extern char InputEvent_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonEvent_dtor(char* arg0)
+void ButtonEvent_dtor(char* self)
 {
-    BSFixedString_dtor((arg0 + 0x28));
-    *reinterpret_cast<char**>(arg0) = InputEvent_vftable;
+    BSFixedString_dtor((self + 0x28));
+    *reinterpret_cast<char**>(self) = InputEvent_vftable;
 }
 }   // namespace ns_ButtonEvent_dtor
 
@@ -2367,10 +2367,10 @@ void BSFixedString_dtor(char*);
 extern char InputEvent_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void IDEvent_dtor(char* arg0)
+void IDEvent_dtor(char* self)
 {
-    BSFixedString_dtor((arg0 + 0x28));
-    *reinterpret_cast<char**>(arg0) = InputEvent_vftable;
+    BSFixedString_dtor((self + 0x28));
+    *reinterpret_cast<char**>(self) = InputEvent_vftable;
 }
 }   // namespace ns_IDEvent_dtor
 
@@ -3684,11 +3684,11 @@ namespace ns_LooksMenuEventHelper_SendEvent {
 void BSTEventSource_LooksMenuEvent_Notify(char*, uint32_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void LooksMenuEventHelper_SendEvent(char* arg0, uint32_t arg1)
+void LooksMenuEventHelper_SendEvent(char* self, uint32_t aeType)
 {
     uint32_t out1;
-    out1 = arg1;
-    BSTEventSource_LooksMenuEvent_Notify((arg0 + 0x8), &out1);
+    out1 = aeType;
+    BSTEventSource_LooksMenuEvent_Notify((self + 0x8), &out1);
 }
 }   // namespace ns_LooksMenuEventHelper_SendEvent
 

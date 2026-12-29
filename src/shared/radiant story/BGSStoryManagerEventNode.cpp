@@ -76,13 +76,13 @@ void TESFile_NextChunk(unsigned __int64);
 unsigned char BGSStoryManagerEventNode_Load(Object* apThis, unsigned __int64 auiArg1)
 {
 	Local18 kLocal18;
-	unsigned char r0 = BGSStoryManagerNodeBase_Load();
-	if (!(unsigned char)r0)
+	unsigned char load = BGSStoryManagerNodeBase_Load();
+	if (!(unsigned char)load)
 	{
-	return (unsigned char)r0;
+	return (unsigned char)load;
 	}
-	unsigned int r1 = TESFile_GetTESChunk(auiArg1);
-	if ((unsigned int)r1 == 0x4d414e45)
+	unsigned int tESChunk = TESFile_GetTESChunk(auiArg1);
+	if ((unsigned int)tESChunk == 0x4d414e45)
 	{
 	kLocal18.u0 = 0;
 	TESFile_GetChunkData_uint(auiArg1, &kLocal18, 4);

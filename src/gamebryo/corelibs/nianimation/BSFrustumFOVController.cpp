@@ -272,7 +272,7 @@ struct Obj {
 
 extern Rtti NiCamera_ms_RTTI;
 
-bool BSFrustumFOVController_InterpTargetIsCorrectType(void* a1, Obj* obj)
+bool BSFrustumFOVController_InterpTargetIsCorrectType(void* self, Obj* obj)
 {
     if (!obj)
         return false;

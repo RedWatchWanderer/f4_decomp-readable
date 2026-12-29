@@ -1369,12 +1369,12 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void BSTScatterTableHeapAllocator_Allocate_BSScaleformImageLoader(uint64_t argument1,uint32_t argument2)
+void BSTScatterTableHeapAllocator_Allocate_BSScaleformImageLoader(uint64_t self,uint32_t auiCount)
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)argument2 * 0x28), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount * 0x28), (uint64_t)(0), (uint64_t)(0));
   return;
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScaleformImageLoader
@@ -1533,12 +1533,12 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader {
 extern void BSCRC32_GenerateCRC_2(uint64_t, uint64_t, uint64_t);
 extern void BSTScatterTableKernel_GetAt_BSScaleformImageLoader(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader(int64_t argument1,uint32_t *argument2,uint64_t argument3)
+void BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader(int64_t self,uint32_t *aKey,uint64_t aValue)
 {
   uint32_t buffer8 [2];
 
-  BSCRC32_GenerateCRC_2((uint64_t)(buffer8), (uint64_t)(*argument2), (uint64_t)(0));
-  BSTScatterTableKernel_GetAt_BSScaleformImageLoader((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(argument2), (uint64_t)(argument3));
+  BSCRC32_GenerateCRC_2((uint64_t)(buffer8), (uint64_t)(*aKey), (uint64_t)(0));
+  BSTScatterTableKernel_GetAt_BSScaleformImageLoader((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(aValue));
   return;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScaleformImageLoader

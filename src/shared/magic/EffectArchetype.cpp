@@ -92,9 +92,9 @@ struct Entry40 {
 
 extern "C" Entry40 EffectArchetypes_Archetypes_0_eAssociatedForm[];
 
-int EffectArchetypes_GetAssociatedFormType(int a1)
+int EffectArchetypes_GetAssociatedFormType(int aeID)
 {
-    return EffectArchetypes_Archetypes_0_eAssociatedForm[a1].value;
+    return EffectArchetypes_Archetypes_0_eAssociatedForm[aeID].value;
 }
 }   // namespace ns_EffectArchetypes_GetAssociatedFormType
 

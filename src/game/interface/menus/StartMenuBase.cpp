@@ -285,12 +285,12 @@ extern char StartMenuBase_PopulateSaveLoadListForContinueCharacter_address[];
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_OnSaveLoadPress(char* arg0, char* arg1, char* arg2, uint8_t arg3)
+void StartMenuBase_OnSaveLoadPress(char* self, char* arSaveList, char* auiBatchSize, uint8_t aSetContinueCharacter)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
     UISaveLoadManager_SetSaveLoadListParams(value1);
     char* value3 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    char* value4 = arg3 != 0 ? StartMenuBase_PopulateSaveLoadListForContinueCharacter_address : StartMenuBase_PopulateSaveLoadList_address;
+    char* value4 = aSetContinueCharacter != 0 ? StartMenuBase_PopulateSaveLoadListForContinueCharacter_address : StartMenuBase_PopulateSaveLoadList_address;
     UISaveLoadManager_PerformSaveValidityChecks(value3, value4, 0);
 }
 }   // namespace ns_StartMenuBase_OnSaveLoadPress
@@ -350,14 +350,14 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, uint32_t, const ch
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_PrepSaveGameScreenshot(char* arg0, char* arg1, char* arg2)
+void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* arSaveEntry)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(value1, arg1, arg2, 0);
+    uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(value1, aiSaveIndex, arSaveEntry, 0);
     if (result2 != 0) {
-        uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x208));
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x210));
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x200));
+        uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x208));
+        char* value4 = *reinterpret_cast<char**>((self + 0x210));
+        char* value5 = *reinterpret_cast<char**>((self + 0x200));
         uint32_t value6 = value3 & 0x8f;
         bool value7 = value6 == 0xA;
         Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "ShowScreenshot", 0, 0, value7);

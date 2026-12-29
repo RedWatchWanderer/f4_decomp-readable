@@ -244,7 +244,7 @@ void padUp(void* target, uint32_t count, uint32_t flags);
 void hkOArchive_dtor(Output* output);
 void hkRelocationInfo_dtor(RangeSet* ranges);
 
-void saveFileHeader(Owner* owner, void* target, Config* config, uint32_t arg4)
+void saveFileHeader(Owner* owner, void* target, Config* config, uint32_t numSections)
 {
     Descriptor descriptor;
     hkString_memSet(&descriptor, -1, 0x40);
@@ -256,7 +256,7 @@ void saveFileHeader(Owner* owner, void* target, Config* config, uint32_t arg4)
     descriptor.value08 = config->unk00;
     descriptor.count0c = 0xb;
     hkString_memCpy(descriptor.data10, &config->part04, 4);
-    descriptor.arg14 = arg4;
+    descriptor.arg14 = numSections;
     descriptor.unk3c = 0x15;
     uint16_t raw = static_cast<uint16_t>(config->count20);
     descriptor.unk3e = static_cast<uint16_t>((raw + raw + 15) & 0xfff0);
@@ -291,17 +291,17 @@ void saveFileHeader(Owner* owner, void* target, Config* config, uint32_t arg4)
 namespace ns_hkArrayUtil_construct_hkPackfileSectionHeader {
 extern void hkString_memSet(uint64_t, uint64_t, uint64_t);
 
-void hkArrayUtil_construct_hkPackfileSectionHeader(int64_t argument1,uint32_t argument2)
+void hkArrayUtil_construct_hkPackfileSectionHeader(int64_t t,uint32_t n)
 {
   uint64_t value1;
 
-  if (0 < (int)argument2) {
-    value1 = (uint64_t)argument2;
+  if (0 < (int)n) {
+    value1 = (uint64_t)n;
     do {
-      if (argument1 != 0) {
-        hkString_memSet((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(8));
+      if (t != 0) {
+        hkString_memSet((uint64_t)(t), (uint64_t)(0), (uint64_t)(8));
       }
-      argument1 = argument1 + 0x40;
+      t = t + 0x40;
       value1 = value1 - 1;
     } while (value1 != 0);
   }
@@ -2120,10 +2120,10 @@ extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isVal
 
 uint64_t hkStringMap_unsigned_int_hkContainerHeapAllocator_hasKey(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t value1;
+  uint64_t findKey;
 
-  value1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1));
+  findKey = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey((uint64_t)(argument1), (uint64_t)(argument3));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(findKey));
   return argument2;
 }
 }   // namespace ns_hkStringMap_unsigned_int_hkContainerHeapAllocator_hasKey
@@ -2652,60 +2652,60 @@ template void hkArray<hkRelocationInfo, hkContainerHeapAllocator>::setSize(int n
 
 // @f4 0x1417e28e0
 namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_swap {
-void hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Finish_hkContainerHeapAllocator_swap
 
 // @f4 0x1417e2910
 namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_swap {
-void hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Global_hkContainerHeapAllocator_swap
 
 // @f4 0x1417e2940
 namespace ns_hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap {
-void hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkRelocationInfo_Import_hkContainerHeapAllocator_swap

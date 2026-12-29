@@ -216,12 +216,8 @@ TESObjectARMA::TESObjectARMA()
     BSTArrayHeapAllocator_ctor(&additionalRacesAlloc);
     BSTArrayBase_ctor(&additionalRacesBase);
     formType = 0x69;
-#ifdef __clang__
     // The reduced class declaration omits virtual slots before InitializeData.
     TESObjectARMA::InitializeData();
-#else
-    InitializeData();
-#endif
 }
 }   // namespace ns_TESObjectARMA_ctor
 
@@ -345,15 +341,15 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t TESObjectARMA_ClearData(uint64_t arg1)
+uint64_t TESObjectARMA_ClearData(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x50);
-    (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x18))((arg1 + 0x50));
-    reinterpret_cast<DispatchInterface_1e*>(arg1 + 0x90)->Invoke();
-    reinterpret_cast<DispatchInterface_2b*>(arg1 + 0xd0)->Invoke();
-    reinterpret_cast<DispatchInterface_38*>(arg1 + 0x110)->Invoke();
-    reinterpret_cast<DispatchInterface_45*>(arg1 + 0x150)->Invoke();
-    return reinterpret_cast<DispatchInterface_57*>(arg1 + 0x190)->Invoke();
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x18))((self + 0x50));
+    reinterpret_cast<DispatchInterface_1e*>(self + 0x90)->Invoke();
+    reinterpret_cast<DispatchInterface_2b*>(self + 0xd0)->Invoke();
+    reinterpret_cast<DispatchInterface_38*>(self + 0x110)->Invoke();
+    reinterpret_cast<DispatchInterface_45*>(self + 0x150)->Invoke();
+    return reinterpret_cast<DispatchInterface_57*>(self + 0x190)->Invoke();
 }
 }   // namespace ns_TESObjectARMA_ClearData
 

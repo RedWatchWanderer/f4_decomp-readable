@@ -58,11 +58,11 @@ static __forceinline void DecRefCount(uint8_t *obj)
     }
 }
 
-void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4)
+void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHandleToSet, uint64_t *arpMarkerPath)
 {
     uint8_t *v2;
     uint8_t *v3;
-    uint8_t *v4;
+    uint8_t *createHandle;
     uint8_t *v5;
     uint8_t *self;
     uint8_t *this_00;
@@ -72,7 +72,7 @@ void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4)
     uint8_t *s38 [2];
 
     s38[0] = (uint8_t *)0x0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(a3,(uint8_t *)s38);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arRefHandleToSet,(uint8_t *)s38);
     this_00 = s38[0];
     v6 = false;
     if (s38[0] == (uint8_t *)0x0) {
@@ -88,27 +88,27 @@ void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4)
                 s38[0] = v3;
             }
         }
-        v4 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)(&home_10),(uint8_t *)this_00);
-        *(uint32_t *)a3 = *(uint32_t *)v4;
+        createHandle = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)(&home_10),(uint8_t *)this_00);
+        *(uint32_t *)arRefHandleToSet = *(uint32_t *)createHandle;
         (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)this_00 + 0x550))(this_00,pXMarkerHeading);
         ((TESForm *)(this_00))->SetTemporary();
     }
-    *(uint32_t *)(this_00 + 0xd0) = *a1;
-    *(uint32_t *)(this_00 + 0xd4) = a1[1];
-    *(uint32_t *)(this_00 + 0xd8) = a1[2];
-    if (a2 != (uint8_t *)0x0) {
-        if (a2[0x1a] == (uint8_t)0x3f) {
-            *(uint8_t **)(this_00 + 0xb8) = a2;
+    *(uint32_t *)(this_00 + 0xd0) = *arLocation;
+    *(uint32_t *)(this_00 + 0xd4) = arLocation[1];
+    *(uint32_t *)(this_00 + 0xd8) = arLocation[2];
+    if (apSpace != (uint8_t *)0x0) {
+        if (apSpace[0x1a] == (uint8_t)0x3f) {
+            *(uint8_t **)(this_00 + 0xb8) = apSpace;
             v6 = true;
         }
-        else if (a2[0x1a] == (uint8_t)0x4a) {
-            v5 = ((uint8_t *)(((TESWorldSpace *)(a2))->GetPersistentCell()));
+        else if (apSpace[0x1a] == (uint8_t)0x4a) {
+            v5 = ((uint8_t *)(((TESWorldSpace *)(apSpace))->GetPersistentCell()));
             if (v5 != (uint8_t *)0x0) {
                 *(uint8_t **)(this_00 + 0xb8) = v5;
             }
         }
     }
-    ((TESObjectREFR *)(pPlayer_2))->BuildPathToTarget((TESObjectREFR *)((uint8_t *)this_00), (TeleportPath *)((uint8_t *)*a4), false, v6);
+    ((TESObjectREFR *)(pPlayer_2))->BuildPathToTarget((TESObjectREFR *)((uint8_t *)this_00), (TeleportPath *)((uint8_t *)*arpMarkerPath), false, v6);
     self = (uint8_t *)CustomMarkerUpdate_QEventSource();
     BSTEventSource_CustomMarkerUpdate_Event_Notify(self,(uint8_t *)(&home_8));
     if (this_00 > 0) {
@@ -140,8 +140,8 @@ void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, Arg1*, 
 
 unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1* apArg1)
 {
-	unsigned char r0 = TESObjectREFR_CanUnequipObject(apThis->u0, apArg1, apArg1->u10);
-	if ((unsigned char)r0)
+	unsigned char u102 = TESObjectREFR_CanUnequipObject(apThis->u0, apArg1, apArg1->u10);
+	if ((unsigned char)u102)
 	{
 	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->u0, apArg1, 1, apArg1->u10, 0xffffffff, 1, 0, 1, 0, 0);
 	}
@@ -154,39 +154,39 @@ namespace ns_PlayerCharacter_lambda_6b9492dc_operator_call {
 void BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint64_t);
 void BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(uint64_t *arg1,uint64_t *arg2,uint32_t *arg3)
+uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(uint64_t *self,uint64_t *pfaction,uint32_t *crimegoldData)
 {
   uint32_t value1;
   int64_t value2;
   uint32_t value3;
 
-  BGSSaveGameBuffer_SaveFormID_TESForm((uint64_t)(*(uint64_t *)*arg1), (uint64_t)(*arg2), (uint64_t)(0));
-  value1 = *arg3;
-  value2 = *(int64_t *)*arg1;
+  BGSSaveGameBuffer_SaveFormID_TESForm((uint64_t)(*(uint64_t *)*self), (uint64_t)(*pfaction), (uint64_t)(0));
+  value1 = *crimegoldData;
+  value2 = *(int64_t *)*self;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
-  value2 = *(int64_t *)*arg1;
-  value1 = arg3[1];
+  value2 = *(int64_t *)*self;
+  value1 = crimegoldData[1];
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
-  value2 = *(int64_t *)*arg1;
-  value1 = arg3[2];
+  value2 = *(int64_t *)*self;
+  value1 = crimegoldData[2];
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
-  value2 = *(int64_t *)*arg1;
-  value1 = arg3[3];
+  value2 = *(int64_t *)*self;
+  value1 = crimegoldData[3];
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
     BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
@@ -218,26 +218,26 @@ struct Pair {
     uint32_t second;
 };
 
-extern "C" uint32_t PlayerCharacter_lambda_b978f028_operator_call(Holder** self, void** arg2, Pair* arg3)
+extern "C" uint32_t PlayerCharacter_lambda_b978f028_operator_call(Holder** self, void** pfaction, Pair* stolenvalueData)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm((*self)->buf, *arg2, nullptr);
+    BGSSaveGameBuffer_SaveFormID_TESForm((*self)->buf, *pfaction, nullptr);
     Buf* buf = (*self)->buf;
-    uint32_t v0 = arg3->first;
+    uint32_t first2 = stolenvalueData->first;
     uint32_t newSize = buf->size + 4;
     if (newSize > buf->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(buf, newSize);
     }
     uint32_t off = buf->size;
-    *reinterpret_cast<uint32_t*>(buf->data + off) = v0;
+    *reinterpret_cast<uint32_t*>(buf->data + off) = first2;
     buf->size = newSize;
     Buf* buf2 = (*self)->buf;
-    uint32_t v1 = arg3->second;
+    uint32_t second2 = stolenvalueData->second;
     uint32_t newSize2 = buf2->size + 4;
     if (newSize2 > buf2->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(buf2, newSize2);
     }
     uint32_t off2 = buf2->size;
-    *reinterpret_cast<uint32_t*>(buf2->data + off2) = v1;
+    *reinterpret_cast<uint32_t*>(buf2->data + off2) = second2;
     buf2->size = newSize2;
     return true;
 }
@@ -256,16 +256,16 @@ struct BGSSaveGameBuffer {
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const TESForm* form, int32_t a3); // BGSSaveGameBuffer::SaveFormID
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);                // BGSSaveGameBuffer::ExpandBuffer
 
-int64_t PlayerCharacter_lambda_5584a889_operator_call(BGSSaveGameBuffer*** buffer, const TESForm** ownerFactionData, int16_t* a3) {
+int64_t PlayerCharacter_lambda_5584a889_operator_call(BGSSaveGameBuffer*** buffer, const TESForm** ownerFactionData, int16_t* ownerfactionData) {
     BGSSaveGameBuffer_SaveFormID_TESForm(**buffer, *ownerFactionData, 0);
     for (int64_t i = 4; i != 0; --i) {
         BGSSaveGameBuffer* saveBuffer = **buffer;
-        int16_t val = *a3;
+        int16_t val = *ownerfactionData;
         uint32_t newPos = saveBuffer->iBufferPosition + 2;
         if (newPos > saveBuffer->iBufferSize) {
             BGSSaveGameBuffer_ExpandBuffer(saveBuffer, newPos);
         }
-        ++a3;
+        ++ownerfactionData;
         *(int16_t*)((uint8_t*)saveBuffer->pBuffer + saveBuffer->iBufferPosition) = val;
         saveBuffer->iBufferPosition = newPos;
     }
@@ -586,7 +586,7 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
     __int64 value4;
     __int64 value5;
     __int64 ptr4;
-    unsigned int value6;
+    unsigned int interlockedDecrement;
     unsigned int result;
     __int64 ptr5;
     unsigned int value7;
@@ -610,8 +610,8 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
     if (ptr3 != 0) {
         ptr4 = ptr3 + 32;
         ptr5 = (__int64)(int*)((char*)ptr4 + 8);
-        value6 = (int)_InterlockedDecrement((long*)ptr5);
-        value7 = value6 & 1023;
+        interlockedDecrement = (int)_InterlockedDecrement((long*)ptr5);
+        value7 = interlockedDecrement & 1023;
         if (value7 == 0) {
             *(__int64*)ptr4;
             ((VObject*)ptr4)->Unk_01();

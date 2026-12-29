@@ -468,20 +468,20 @@ extern unsigned char Precipitation_vftable[];
 extern float real_45800000;
 extern float Precipitation_fCurrentCubeSize;
 
-uint64_t Precipitation_ctor(uint64_t arg1)
+uint64_t Precipitation_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = reinterpret_cast<uintptr_t>(Precipitation_vftable);
-    Precipitation_OcclusionMapData_ctor((arg1 + 16));
-    BSFixedString_ctor(arg1 + 0x70);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = reinterpret_cast<uintptr_t>(Precipitation_vftable);
+    Precipitation_OcclusionMapData_ctor((self + 16));
+    BSFixedString_ctor(self + 0x70);
+    *reinterpret_cast<uint64_t*>(self + 0x78) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x80) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x88) = static_cast<uint64_t>(0);
     const float value7 = real_45800000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x90) = 0x45800000;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x94) = 0x3f800000;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(self + 0x90) = 0x45800000;
+    *reinterpret_cast<uint32_t*>(self + 0x94) = 0x3f800000;
+    *reinterpret_cast<uint64_t*>(self + 0x98) = 0x3f800000;
     Precipitation_fCurrentCubeSize = value7;
-    return arg1;
+    return self;
 }
 }   // namespace ns_Precipitation_ctor
 
@@ -2081,30 +2081,30 @@ extern "C" void BSTObjectArena_RemoveHeadPage_CullingJob(List* self, uint8_t fla
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage {
 uint64_t BSCullingGroup_CullerArenaAlloc_Deallocate(uint64_t);
 
-uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage(uint64_t arg1, uint64_t arg2)
+uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPage(uint64_t self, uint64_t abFreeMemory)
 {
     uint64_t result;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value131 + 0x3a70);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(value131 != value231)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg1;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = self;
+        *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
     } else {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x28) = value161;
+        *reinterpret_cast<uint64_t*>(self + 0x28) = value161;
     }
-    if (!(static_cast<uint8_t>(arg2) == 0)) {
+    if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
         const uint64_t callResult571 = BSCullingGroup_CullerArenaAlloc_Deallocate(value131);
-        *reinterpret_cast<uint64_t*>(arg1) = value161;
+        *reinterpret_cast<uint64_t*>(self) = value161;
         result = callResult571;
     } else {
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         *reinterpret_cast<uint64_t*>(value131 + 0x3a70) = value761;
-        const uint64_t value871 = *reinterpret_cast<const uint64_t*>(arg1);
-        *reinterpret_cast<uint64_t*>(arg1) = value161;
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value871;
+        const uint64_t value871 = *reinterpret_cast<const uint64_t*>(self);
+        *reinterpret_cast<uint64_t*>(self) = value161;
+        *reinterpret_cast<uint64_t*>(self + 0x18) = value871;
         result = value871;
     }
     return result;

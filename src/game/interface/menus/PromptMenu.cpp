@@ -48,11 +48,11 @@ void BSFixedStringCS_dtor(char*);
 extern char IPromptMenuRequest_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void IPromptMenuRequest_dtor(char* arg0)
+void IPromptMenuRequest_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((arg0 + 0x18) - 0x18)) = IPromptMenuRequest_vftable;
-    BSFixedStringCS_dtor((arg0 + 0x18));
-    BSFixedString_dtor((arg0 + 0x10));
+    *reinterpret_cast<char**>(((self + 0x18) - 0x18)) = IPromptMenuRequest_vftable;
+    BSFixedStringCS_dtor((self + 0x18));
+    BSFixedString_dtor((self + 0x10));
 }
 }   // namespace ns_IPromptMenuRequest_dtor
 
@@ -71,23 +71,23 @@ bool IPromptMenuRequest_Continue(const nsLevelUpMenu::LevelUpPromptRequest*)
 // @f4 0x140ba9050
 namespace ns_PromptMenu_AcquireRequestObject {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PromptMenu_AcquireRequestObject(char* arg0, char* arg1)
+void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg1))[2](arg1);
+    char* value1 = *reinterpret_cast<char**>(arMessage);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[2](arMessage);
     if (result2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(arg1);
-        char* result4 = (*reinterpret_cast<char* (***)(char*)>(arg1))[2](arg1);
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x100));
+        char* value3 = *reinterpret_cast<char**>(arMessage);
+        char* result4 = (*reinterpret_cast<char* (***)(char*)>(arMessage))[2](arMessage);
+        char* value5 = *reinterpret_cast<char**>((self + 0x100));
         char* value6 = *reinterpret_cast<char**>((result4 + 0x18));
         if (value6 != value5) {
             if (value6 != 0) {
-                long value7 = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
+                long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
             }
-            *reinterpret_cast<char**>((arg0 + 0x100)) = value6;
+            *reinterpret_cast<char**>((self + 0x100)) = value6;
             if (value5 != 0) {
-                long value8 = _InterlockedDecrement(reinterpret_cast<long*>((value5 + 0x8)));
-                if (value8 == 0) {
+                long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value5 + 0x8)));
+                if (interlockedDecrement == 0) {
                     char* value9 = *reinterpret_cast<char**>(value5);
                     (*reinterpret_cast<void (***)(char*, uint32_t)>(value5))[0](value5, 1);
                 }
@@ -146,7 +146,7 @@ unsigned char PromptMenu_ShouldHandleEvent(Object* apThis, Arg1* apArg1)
 	unsigned char r0 = apArg1->V1();
 	if ((unsigned char)r0)
 	{
-	Type2_f0* v0 = apThis->pf0;
+	Type2_f0* pf02 = apThis->pf0;
 	if (apArg1->u28 == apThis->pf0->u10)
 	{
 	return 1;
@@ -340,16 +340,16 @@ namespace ns_PromptMenuData_ctor {
 extern uint8_t PromptMenuData_vftable[];
 void UIMessage_ctor();
 
-uint64_t * PromptMenuData_ctor(uint64_t *argument1,int64_t argument2)
+uint64_t * PromptMenuData_ctor(uint64_t *self,int64_t apRequestObj)
 
 {
   UIMessage_ctor();
-  *argument1 = (uint64_t)PromptMenuData_vftable;
-  argument1[3] = argument2;
-  if (argument2 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument2 + 8)));
+  *self = (uint64_t)PromptMenuData_vftable;
+  self[3] = apRequestObj;
+  if (apRequestObj != 0) {
+        _InterlockedIncrement((long *)((int *)(apRequestObj + 8)));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_PromptMenuData_ctor
 
@@ -359,18 +359,18 @@ void UIMessage_dtor(char*);
 extern char IUIMessageData_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PromptMenuData_dtor(char* arg0)
+void PromptMenuData_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value1 = *reinterpret_cast<char**>((self + 0x18));
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value3 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
     }
-    *reinterpret_cast<char**>(arg0) = IUIMessageData_vftable;
-    UIMessage_dtor(arg0);
+    *reinterpret_cast<char**>(self) = IUIMessageData_vftable;
+    UIMessage_dtor(self);
 }
 }   // namespace ns_PromptMenuData_dtor
 

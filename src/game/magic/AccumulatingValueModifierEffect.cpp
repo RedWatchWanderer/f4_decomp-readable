@@ -197,10 +197,10 @@ namespace ns_AccumulatingValueModifierEffect_BeginHold {
 extern float fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void AccumulatingValueModifierEffect_BeginHold(char* arg0)
+void AccumulatingValueModifierEffect_BeginHold(char* self)
 {
     float value1 = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
-    *reinterpret_cast<float*>((arg0 + 0xB0)) = value1;
+    *reinterpret_cast<float*>((self + 0xB0)) = value1;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_BeginHold
 

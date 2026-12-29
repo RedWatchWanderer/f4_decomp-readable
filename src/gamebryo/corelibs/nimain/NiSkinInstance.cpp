@@ -21,6 +21,7 @@
 #include "NiAVObject.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "NiObject.h"
+#include "fields/NiSkinInstance.h"
 
 // @f4 0x141bcdab0
 namespace ns_NiSkinInstance_CreateClone {
@@ -34,8 +35,8 @@ void NiSkinInstance_PostCopy(unsigned __int64, unsigned __int64, unsigned __int6
 
 unsigned __int64 NiSkinInstance_CreateClone(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	unsigned char r0 = NiSkinInstance_NeedClone();
-	if (!(unsigned char)r0)
+	unsigned char needClone = NiSkinInstance_NeedClone();
+	if (!(unsigned char)needClone)
 	{
 	return auiArg0;
 	}
@@ -132,7 +133,7 @@ uint8_t* NiMalloc_uint64(uint64_t);
 uint8_t* NiStream_GetObjectFromLinkID(uint8_t*);
 void NiObject_LinkObject();
 
-void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* a1)
+void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* kStream)
 {
     uint8_t* v0;
     uint8_t* v1;
@@ -144,90 +145,90 @@ void NiSkinInstance_LinkObject(uint8_t* self, uint8_t* a1)
     uint64_t v7;
     uint64_t v8;
     uint64_t v9;
-    uint8_t* r0;
+    uint8_t* objectFromLinkID;
     uint64_t t1;
-    int32_t r2;
-    uint8_t* r3;
+    int32_t interlockedDecrement;
+    uint8_t* objectFromLinkID2;
     uint64_t t4;
-    int32_t r5;
-    uint8_t* r6;
-    uint32_t r7;
-    uint8_t* r8;
-    uint8_t* r9;
+    int32_t interlockedDecrement2;
+    uint8_t* objectFromLinkID3;
+    uint32_t numberOfLinkIDs;
+    uint8_t* uint;
+    uint8_t* objectFromLinkID4;
     uint64_t t10;
     uint32_t t11;
-    uint8_t* r12;
+    uint8_t* uint2;
     NiObject_LinkObject();
-    r0 = NiStream_GetObjectFromLinkID(a1);
-    t1 = *(uint64_t*)(self + 0x10);
-    if ((t1 != (uint64_t)r0)) {
-        if (((uint64_t)r0 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)(r0 + 0x8));
-            v0 = r0;
+    objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
+    t1 = *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinData_m_pObject;
+    if ((t1 != (uint64_t)objectFromLinkID)) {
+        if (((uint64_t)objectFromLinkID != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(objectFromLinkID + 0x8));
+            v0 = objectFromLinkID;
         } else {
             v0 = 0;
         }
-        *(uint64_t*)(self + 0x10) = (uint64_t)v0;
+        *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinData_m_pObject = (uint64_t)v0;
         if ((t1 != (uint64_t)0)) {
-            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-            if ((r2 == 0)) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            if ((interlockedDecrement == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
             }
         }
     }
-    r3 = NiStream_GetObjectFromLinkID(a1);
-    t4 = *(uint64_t*)(self + 0x18);
-    if ((t4 != (uint64_t)r3)) {
-        if (((uint64_t)r3 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)(r3 + 0x8));
-            v1 = r3;
+    objectFromLinkID2 = NiStream_GetObjectFromLinkID(kStream);
+    t4 = *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinPartition_m_pObject;
+    if ((t4 != (uint64_t)objectFromLinkID2)) {
+        if (((uint64_t)objectFromLinkID2 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(objectFromLinkID2 + 0x8));
+            v1 = objectFromLinkID2;
         } else {
             v1 = 0;
         }
-        *(uint64_t*)(self + 0x18) = (uint64_t)v1;
+        *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinPartition_m_pObject = (uint64_t)v1;
         if ((t4 != (uint64_t)0)) {
-            r5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
-            if ((r5 == 0)) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+            if ((interlockedDecrement2 == 0)) {
                 ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))();
             }
         }
     }
-    r6 = NiStream_GetObjectFromLinkID(a1);
-    *(uint64_t*)(self + 0x20) = (uint64_t)r6;
-    r7 = NiStream_GetNumberOfLinkIDs(a1);
-    r8 = NiMalloc_uint64(((uint64_t)r7 * (uint64_t)8));
-    *(uint64_t*)(self + 0x28) = (uint64_t)r8;
-    if ((r7 != 0)) {
+    objectFromLinkID3 = NiStream_GetObjectFromLinkID(kStream);
+    *(uint64_t *)&((fields::NiSkinInstance *)self)->m_pkRootParent = (uint64_t)objectFromLinkID3;
+    numberOfLinkIDs = NiStream_GetNumberOfLinkIDs(kStream);
+    uint = NiMalloc_uint64(((uint64_t)numberOfLinkIDs * (uint64_t)8));
+    *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones = (uint64_t)uint;
+    if ((numberOfLinkIDs != 0)) {
         v2 = 0;
-        v3 = (uint64_t)r7;
+        v3 = (uint64_t)numberOfLinkIDs;
         do {
-            r9 = NiStream_GetObjectFromLinkID(a1);
-            *(uint64_t*)(((uint8_t*)(uint8_t*)(v2 + (uint64_t)8) + *(uint64_t*)(self + 0x28)) - 0x8) = (uint64_t)r9;
+            objectFromLinkID4 = NiStream_GetObjectFromLinkID(kStream);
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(v2 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones) - 0x8) = (uint64_t)objectFromLinkID4;
             v2 = (v2 + (uint64_t)8);
             v3 = (v3 - (uint64_t)1);
         } while ((v3 != (uint64_t)0));
         v4 = v3;
         v5 = v2;
-        v6 = r9;
+        v6 = objectFromLinkID4;
     } else {
         v4 = 0;
         v5 = 0;
-        v6 = r8;
+        v6 = uint;
     }
-    t10 = *(uint64_t*)(self + 0x10);
+    t10 = *(uint64_t *)&((fields::NiSkinInstance *)self)->m_spSkinData_m_pObject;
     t11 = *(uint32_t*)((uint8_t*)(uint8_t*)t10 + 0x58);
-    r12 = NiMalloc_uint64(((uint64_t)t11 * (uint64_t)8));
-    *(uint64_t*)(self + 0x30) = (uint64_t)r12;
+    uint2 = NiMalloc_uint64(((uint64_t)t11 * (uint64_t)8));
+    *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms = (uint64_t)uint2;
     if ((t11 != 0)) {
         v7 = 0;
         v8 = (uint64_t)t11;
         do {
-            if ((*(uint64_t*)(((uint8_t*)(uint8_t*)v7 + *(uint64_t*)(self + 0x28))) != (uint64_t)0)) {
-                v9 = (*(uint64_t*)(((uint8_t*)(uint8_t*)v7 + *(uint64_t*)(self + 0x28))) + (uint64_t)0x70);
+            if ((*(uint64_t*)(((uint8_t*)(uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) != (uint64_t)0)) {
+                v9 = (*(uint64_t*)(((uint8_t*)(uint8_t*)v7 + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBones)) + (uint64_t)0x70);
             } else {
                 v9 = (uint64_t)0;
             }
-            *(uint64_t*)(((uint8_t*)(uint8_t*)(v7 + (uint64_t)8) + *(uint64_t*)(self + 0x30)) - 0x8) = v9;
+            *(uint64_t*)(((uint8_t*)(uint8_t*)(v7 + (uint64_t)8) + *(uint64_t *)&((fields::NiSkinInstance *)self)->m_ppkBoneWorldTransforms) - 0x8) = v9;
             v7 = (v7 + (uint64_t)8);
             v8 = (v8 - (uint64_t)1);
         } while ((v8 != (uint64_t)0));

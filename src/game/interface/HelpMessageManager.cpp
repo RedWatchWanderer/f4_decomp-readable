@@ -9,6 +9,7 @@
 #include <new>
 #include "Setting.h"
 #include "BSTEventSink.h"
+#include "fields/HelpMessageManager.h"
 
 // @f4 0x141276af0
 namespace ns_HelpMessageManager_ResetHelpMessage {
@@ -497,12 +498,12 @@ namespace ns_HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm {
 uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm(char* arg0)
+void HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        uint32_t result2 = BGSMessage_GetConvertedDescription(value1, (arg0 + 0x10));
-        *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = result2;
+        uint32_t result2 = BGSMessage_GetConvertedDescription(value1, (self + 0x10));
+        *reinterpret_cast<uint32_t*>((self + 0x30)) = result2;
     }
 }
 }   // namespace ns_HelpMessageManager_Data_GetConvertedDescriptionFromMessageForm
@@ -653,12 +654,12 @@ namespace ns_HelpMessageManager_lambda_94bd1de9_operator_call {
 uint32_t BGSMessage_GetConvertedDescription(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t HelpMessageManager_lambda_94bd1de9_operator_call(char* arg0, char* arg1)
+uint32_t HelpMessageManager_lambda_94bd1de9_operator_call(char* self, char* arData)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(arData);
     if (value1 != 0) {
-        uint32_t result2 = BGSMessage_GetConvertedDescription(value1, (arg1 + 0x10));
-        *reinterpret_cast<uint32_t*>((arg1 + 0x30)) = result2;
+        uint32_t result2 = BGSMessage_GetConvertedDescription(value1, (arData + 0x10));
+        *reinterpret_cast<uint32_t*>((arData + 0x30)) = result2;
     }
     return 1;
 }
@@ -796,32 +797,32 @@ struct SpinLockGuard {
 };
 
 
-uint32_t HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(int64_t argument1,int64_t *argument2)
+uint32_t HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(int64_t self,int64_t *aTargetValue)
 {
   uint32_t *value1;
-  uint32_t value2;
-  int64_t value3;
+  uint32_t activeArray_iSize;
+  int64_t index2;
   uint32_t value4;
-  uint32_t value5;
+  uint32_t index;
 
-  value1 = (uint32_t *)(argument1 + 0x40);
+  value1 = (uint32_t *)(self + 0x40);
   SpinLockGuard guard((BSSpinLock *)(value1));
-  value2 = *(uint32_t *)(argument1 + 0x30);
+  activeArray_iSize = ((fields::HelpMessageManager *)self)->ActiveArray_iSize;
   value4 = 0xffffffff;
-  value5 = 0;
-  if (value2 != 0) {
-    value3 = 0;
+  index = 0;
+  if (activeArray_iSize != 0) {
+    index2 = 0;
     do {
       if (value4 != 0xffffffff) break;
-      if (*(int64_t *)(value3 + *(int64_t *)(argument1 + 0x20)) == *argument2) {
-        value4 = value5;
+      if (*(int64_t *)(index2 + *(int64_t *)&((fields::HelpMessageManager *)self)->ActiveArray_pBuffer) == *aTargetValue) {
+        value4 = index;
       }
-      value5 = value5 + 1;
-      value3 = value3 + 0x40;
-    } while (value5 < value2);
+      index = index + 1;
+      index2 = index2 + 0x40;
+    } while (index < activeArray_iSize);
   }
-  if (value4 < value2) {
-    *(uint8_t *)((uint64_t)value4 * 0x40 + 0x39 + *(int64_t *)(argument1 + 0x20)) = 0;
+  if (value4 < activeArray_iSize) {
+    *(uint8_t *)((uint64_t)value4 * 0x40 + 0x39 + *(int64_t *)&((fields::HelpMessageManager *)self)->ActiveArray_pBuffer) = 0;
   }
 
   return value4;
@@ -956,30 +957,30 @@ namespace ns_HelpMessageManager_Data_ctor {
 void BSFixedString_ctor_2(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* HelpMessageManager_Data_ctor(char* arg0, char* arg1)
+char* HelpMessageManager_Data_ctor(char* self, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(arg0) = value1;
-    BSFixedString_ctor_2((arg0 + 0x8), (arg1 + 0x8));
-    BSFixedString_ctor_2((arg0 + 0x10), (arg1 + 0x10));
-    BSFixedString_ctor_2((arg0 + 0x18), (arg1 + 0x18));
+    *reinterpret_cast<char**>(self) = value1;
+    BSFixedString_ctor_2((self + 0x8), (arg1 + 0x8));
+    BSFixedString_ctor_2((self + 0x10), (arg1 + 0x10));
+    BSFixedString_ctor_2((self + 0x18), (arg1 + 0x18));
     uint32_t value5 = *reinterpret_cast<uint32_t*>((arg1 + 0x20));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x20)) = value5;
+    *reinterpret_cast<uint32_t*>((self + 0x20)) = value5;
     uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x24));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x24)) = value6;
+    *reinterpret_cast<uint32_t*>((self + 0x24)) = value6;
     uint32_t value7 = *reinterpret_cast<uint32_t*>((arg1 + 0x28));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = value7;
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = value7;
     uint32_t value8 = *reinterpret_cast<uint32_t*>((arg1 + 0x2C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x2C)) = value8;
+    *reinterpret_cast<uint32_t*>((self + 0x2C)) = value8;
     uint32_t value9 = *reinterpret_cast<uint32_t*>((arg1 + 0x30));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = value9;
+    *reinterpret_cast<uint32_t*>((self + 0x30)) = value9;
     uint32_t value10 = *reinterpret_cast<uint32_t*>((arg1 + 0x34));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x34)) = value10;
+    *reinterpret_cast<uint32_t*>((self + 0x34)) = value10;
     uint8_t value11 = *reinterpret_cast<uint8_t*>((arg1 + 0x38));
-    *reinterpret_cast<uint8_t*>((arg0 + 0x38)) = value11;
+    *reinterpret_cast<uint8_t*>((self + 0x38)) = value11;
     uint8_t value12 = *reinterpret_cast<uint8_t*>((arg1 + 0x39));
-    *reinterpret_cast<uint8_t*>((arg0 + 0x39)) = value12;
-    return arg0;
+    *reinterpret_cast<uint8_t*>((self + 0x39)) = value12;
+    return self;
 }
 }   // namespace ns_HelpMessageManager_Data_ctor
 

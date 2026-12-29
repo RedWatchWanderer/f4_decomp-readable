@@ -765,15 +765,15 @@ void NiExtraData_dtor(Object*);
 
 void BSFaceGenBaseMorphExtraData_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u18;
+	unsigned __int64 u182 = apThis->u18;
 	apThis->pVtable = BSFaceGenBaseMorphExtraData_vftable;
-	if (v0)
+	if (u182)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
 	}
 	NiExtraData_dtor(apThis);
 }

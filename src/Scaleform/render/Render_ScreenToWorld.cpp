@@ -327,28 +327,28 @@ template void Matrix4x4<float>::SetInverse(const Matrix4x4<float>& m);
 
 // @f4 0x14239d720
 namespace ns_Scaleform_Render_ScreenToWorld_VectorMult {
-void Scaleform_Render_ScreenToWorld_VectorMult(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4, float arg5, float arg6, float arg7)
+void Scaleform_Render_ScreenToWorld_VectorMult(uint64_t self, uint64_t po, uint64_t pa, float x, float y, float z, float w)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg3);
-    const float value2 = *reinterpret_cast<const float*>(arg3 + 0x4);
-    const float value3 = *reinterpret_cast<const float*>(arg3 + 0x8);
-    const float value4 = *reinterpret_cast<const float*>(arg3 + 0xc);
-    *reinterpret_cast<float*>(arg2) = ((((arg5 * value2) + (arg4 * value1)) + (arg6 * value3)) + (arg7 * value4));
-    const float value6 = *reinterpret_cast<const float*>(arg3 + 0x14);
-    const float value7 = *reinterpret_cast<const float*>(arg3 + 0x18);
-    const float value8 = *reinterpret_cast<const float*>(arg3 + 0x10);
-    const float value9 = *reinterpret_cast<const float*>(arg3 + 0x1c);
-    *reinterpret_cast<float*>(arg2 + 0x4) = ((((arg4 * value8) + (arg5 * value6)) + (arg6 * value7)) + (arg7 * value9));
-    const float value11 = *reinterpret_cast<const float*>(arg3 + 0x20);
-    const float value12 = *reinterpret_cast<const float*>(arg3 + 0x24);
-    const float value13 = *reinterpret_cast<const float*>(arg3 + 0x28);
-    const float value14 = *reinterpret_cast<const float*>(arg3 + 0x2c);
-    *reinterpret_cast<float*>(arg2 + 0x8) = ((((arg4 * value11) + (arg5 * value12)) + (arg6 * value13)) + (arg7 * value14));
-    const float value16 = *reinterpret_cast<const float*>(arg3 + 0x30);
-    const float value17 = *reinterpret_cast<const float*>(arg3 + 0x34);
-    const float value18 = *reinterpret_cast<const float*>(arg3 + 0x38);
-    const float value19 = *reinterpret_cast<const float*>(arg3 + 0x3c);
-    *reinterpret_cast<float*>(arg2 + 0xc) = ((((arg4 * value16) + (arg5 * value17)) + (arg6 * value18)) + (arg7 * value19));
+    const float value1 = *reinterpret_cast<const float*>(pa);
+    const float value2 = *reinterpret_cast<const float*>(pa + 0x4);
+    const float value3 = *reinterpret_cast<const float*>(pa + 0x8);
+    const float value4 = *reinterpret_cast<const float*>(pa + 0xc);
+    *reinterpret_cast<float*>(po) = ((((y * value2) + (x * value1)) + (z * value3)) + (w * value4));
+    const float value6 = *reinterpret_cast<const float*>(pa + 0x14);
+    const float value7 = *reinterpret_cast<const float*>(pa + 0x18);
+    const float value8 = *reinterpret_cast<const float*>(pa + 0x10);
+    const float value9 = *reinterpret_cast<const float*>(pa + 0x1c);
+    *reinterpret_cast<float*>(po + 0x4) = ((((x * value8) + (y * value6)) + (z * value7)) + (w * value9));
+    const float value11 = *reinterpret_cast<const float*>(pa + 0x20);
+    const float value12 = *reinterpret_cast<const float*>(pa + 0x24);
+    const float value13 = *reinterpret_cast<const float*>(pa + 0x28);
+    const float value14 = *reinterpret_cast<const float*>(pa + 0x2c);
+    *reinterpret_cast<float*>(po + 0x8) = ((((x * value11) + (y * value12)) + (z * value13)) + (w * value14));
+    const float value16 = *reinterpret_cast<const float*>(pa + 0x30);
+    const float value17 = *reinterpret_cast<const float*>(pa + 0x34);
+    const float value18 = *reinterpret_cast<const float*>(pa + 0x38);
+    const float value19 = *reinterpret_cast<const float*>(pa + 0x3c);
+    *reinterpret_cast<float*>(po + 0xc) = ((((x * value16) + (y * value17)) + (z * value18)) + (w * value19));
     return;
 }
 }   // namespace ns_Scaleform_Render_ScreenToWorld_VectorMult

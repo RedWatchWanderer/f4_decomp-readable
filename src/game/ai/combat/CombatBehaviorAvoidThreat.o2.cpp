@@ -13,6 +13,7 @@
 #include "shared/SourceStruct.h"
 #include "shared/BehaviorFrame.h"
 #include "shared/BehaviorFrames.h"
+#include "fields/CombatBehaviorTreeNode.h"
 
 // @f4 0x1410f1210
 namespace ns_CombatPathT_StartRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyAvoidThreat {
@@ -286,11 +287,11 @@ extern float AITimer_fTimer;
 extern __declspec(thread) uint32_t CombatBehaviorController_pCurrentThread;
 extern void CombatBehaviorThread_Ascend(uint64_t);
 
-void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Update(uint64_t argument1,int64_t *argument2)
+void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Update(uint64_t self,int64_t *apThread)
 {
 
-  if (*(float *)((uint64_t)*(uint32_t *)(argument2 + 0x24) + 0x14 + *argument2) <=
-      AITimer_fTimer - *(float *)((uint64_t)*(uint32_t *)(argument2 + 0x24) + 0x10 + *argument2)) {
+  if (*(float *)((uint64_t)*(uint32_t *)(apThread + 0x24) + 0x14 + *apThread) <=
+      AITimer_fTimer - *(float *)((uint64_t)*(uint32_t *)(apThread + 0x24) + 0x10 + *apThread)) {
     CombatBehaviorThread_Ascend((uint64_t)(*(uint64_t *)
                    &CombatBehaviorController_pCurrentThread));
     return;
@@ -569,14 +570,14 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat {
 // CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat(void* self, void* other) { return *(int*)((char*)other + 0x20) == 1; }
+bool CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_Validate_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410f1680
 namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat {
 // CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat: true if the dword at 0x20 of arg2 equals 1.
 // src: reasoned â€” cmp immediate + sete bool test on second arg (L34, Q4).
-bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat(void* self, void* other) { return *(int*)((char*)other + 0x20) == 1; }
+bool CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat(void* self, void* other) { return *(int *)&((fields::CombatBehaviorTreeNode *)other)->uiChildCount == 1; }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Validate_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410f1690

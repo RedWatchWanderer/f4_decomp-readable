@@ -13,6 +13,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "BSTArray_inst.h"
+#include "fields/BSCompoundFrustum.h"
 
 // @f4 0x141cf06f0
 namespace ns_BSCompoundFrustum_ctor {
@@ -711,15 +712,15 @@ uint64_t BSOcclusionBox_UpdateVertices(uint64_t);
 uint64_t BSCompoundFrustum_ProcessMultiBound(uint64_t, uint64_t);
 uint64_t BSCompoundFrustum_ProcessPlane(uint64_t, uint64_t);
 
-uint64_t BSCompoundFrustum_ProcessOcclusionShape(uint64_t arg1, uint64_t arg2)
+uint64_t BSCompoundFrustum_ProcessOcclusionShape(uint64_t self, uint64_t apShape)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apShape)->Invoke();
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        return BSCompoundFrustum_ProcessPlane(arg1, arg2);
+        return BSCompoundFrustum_ProcessPlane(self, apShape);
     }
-    BSOcclusionBox_UpdateVertices(arg2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x1d0);
-    return BSCompoundFrustum_ProcessMultiBound(arg1, value4);
+    BSOcclusionBox_UpdateVertices(apShape);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apShape + 0x1d0);
+    return BSCompoundFrustum_ProcessMultiBound(self, value4);
 }
 }   // namespace ns_BSCompoundFrustum_ProcessOcclusionShape
 
@@ -778,8 +779,8 @@ void BSCompoundFrustum_SetCamera(Object* apThis, Arg1* apArg1)
 	NiFrustumPlanes_Set_NiFrustum(&apThis->k30, &apArg1->k160, &apArg1->k70);
 	apThis->ua0 = apArg1->ua0;
 	apThis->ua4 = apArg1->ua4;
-	unsigned int v0 = apArg1->ua8;
-	apThis->ua8 = v0;
+	unsigned int ua82 = apArg1->ua8;
+	apThis->ua8 = ua82;
 	}
 	apThis->pb0 = apArg1;
 	apThis->uc0 = 0;
@@ -1687,7 +1688,7 @@ void Object_BSCompoundFrustum_RemoveEmptyGroups::BSCompoundFrustum_RemoveEmptyGr
 namespace ns_BSCompoundFrustum_VerifyGroups {
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 
-void BSCompoundFrustum_VerifyGroups(int64_t a1)
+void BSCompoundFrustum_VerifyGroups(int64_t self)
 {
     int op;
     int balance;
@@ -1695,9 +1696,9 @@ void BSCompoundFrustum_VerifyGroups(int64_t a1)
 
     balance = 0;
     index = 0;
-    if (0 < *(int*)(a1 + 0xc4)) {
+    if (0 < ((fields::BSCompoundFrustum *)self)->iFreeOp) {
         do {
-            op = *(int*)(*(int64_t*)(a1 + 0x18) + (uint64_t)index * 0xc);
+            op = *(int*)(*(int64_t *)&((fields::BSCompoundFrustum *)self)->kFunctionOperators_pBuffer + (uint64_t)index * 0xc);
             if ((unsigned int)(op - 4) > 1) {
                 if (op == 6) {
                     balance = balance - 1;
@@ -1713,7 +1714,7 @@ void BSCompoundFrustum_VerifyGroups(int64_t a1)
                 DebugBreak();
             }
             index = index + 1;
-        } while ((int)index < *(int*)(a1 + 0xc4));
+        } while ((int)index < ((fields::BSCompoundFrustum *)self)->iFreeOp);
         if (balance != 0) {
             DebugBreak();
         }

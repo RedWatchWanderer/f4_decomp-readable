@@ -384,7 +384,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbClipGenerator_ctor(uint64_t, uint64_t);
 
-void hkbClipGenerator_cloneNode(uint64_t argument1)
+void hkbClipGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -393,7 +393,7 @@ void hkbClipGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbClipGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbClipGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbClipGenerator_cloneNode
@@ -3943,10 +3943,10 @@ struct hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate_St
     uint32_t unk0c;
 };
 
-extern "C" void hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate(hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate_Struct* self, void* param_rdx)
+extern "C" void hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate(hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate_Struct* self, void* alloc)
 {
     uint32_t flags = self->unk0c;
-    void* obj = param_rdx;
+    void* obj = alloc;
     self->unk08 = 0;
     if ((int32_t)flags >= 0)
     {

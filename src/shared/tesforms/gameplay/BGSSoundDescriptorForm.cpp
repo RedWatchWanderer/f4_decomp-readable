@@ -1411,10 +1411,10 @@ struct vc0 {
 };
 
 
-void BGSSoundDescriptor_GetIsLoop(__int64 a0)
+void BGSSoundDescriptor_GetIsLoop(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s9();
     return;
 }
 }   // namespace ns_BGSSoundDescriptor_GetIsLoop
@@ -1434,10 +1434,10 @@ struct vc0 {
 };
 
 
-void BGSSoundDescriptor_GetMaxAudibleDistance(__int64 a0)
+void BGSSoundDescriptor_GetMaxAudibleDistance(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s8();
     return;
 }
 }   // namespace ns_BGSSoundDescriptor_GetMaxAudibleDistance
@@ -1453,10 +1453,10 @@ struct vc0 {
 };
 
 
-void BSISoundDescriptor_GetMultiResolves(__int64 a0)
+void BSISoundDescriptor_GetMultiResolves(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s4();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_BSISoundDescriptor_GetMultiResolves
@@ -1518,10 +1518,10 @@ struct vc0 {
 };
 
 
-void BGSSoundDescriptor_GetType(__int64 a0)
+void BGSSoundDescriptor_GetType(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s7();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s7();
     return;
 }
 }   // namespace ns_BGSSoundDescriptor_GetType
@@ -1543,10 +1543,10 @@ struct vc0 {
 };
 
 
-void BGSSoundDescriptor_HasChildForm(__int64 a0)
+void BGSSoundDescriptor_HasChildForm(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s10();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s10();
     return;
 }
 }   // namespace ns_BGSSoundDescriptor_HasChildForm

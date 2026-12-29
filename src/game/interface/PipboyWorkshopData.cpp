@@ -1120,13 +1120,13 @@ namespace ns_BSTScatterTableEntry_ctor_int_TESObjectREFR {
 void BSFixedStringCS_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_int(char* arg0, char* arg1, void* arg2, char* arg3)
+char* BSTScatterTableEntry_ctor_int(char* self, char* apNext, void* aKey, char* aValue)
 {
-    BSFixedStringCS_ctor_2(arg0, arg2);
-    char* value2 = *reinterpret_cast<char**>(arg3);
-    *reinterpret_cast<char**>((arg0 + 0x8)) = value2;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
-    return arg0;
+    BSFixedStringCS_ctor_2(self, aKey);
+    char* value2 = *reinterpret_cast<char**>(aValue);
+    *reinterpret_cast<char**>((self + 0x8)) = value2;
+    *reinterpret_cast<char**>((self + 0x10)) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_int_TESObjectREFR
 
@@ -1135,13 +1135,13 @@ namespace ns_BSTScatterTableEntry_ctor_BSFixedStringCS_TESObjectREFR {
 void BSFixedStringCS_ctor_2(char*, void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSTScatterTableEntry_ctor_BSFixedStringCS_TESObjectREFR(char* arg0, char* arg1, void* arg2, char* arg3)
+char* BSTScatterTableEntry_ctor_BSFixedStringCS_TESObjectREFR(char* self, char* apNext, void* aKey, char* aValue)
 {
-    BSFixedStringCS_ctor_2(arg0, arg2);
-    char* value2 = *reinterpret_cast<char**>(arg3);
-    *reinterpret_cast<char**>((arg0 + 0x8)) = value2;
-    *reinterpret_cast<char**>((arg0 + 0x10)) = arg1;
-    return arg0;
+    BSFixedStringCS_ctor_2(self, aKey);
+    char* value2 = *reinterpret_cast<char**>(aValue);
+    *reinterpret_cast<char**>((self + 0x8)) = value2;
+    *reinterpret_cast<char**>((self + 0x10)) = apNext;
+    return self;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_BSFixedStringCS_TESObjectREFR
 

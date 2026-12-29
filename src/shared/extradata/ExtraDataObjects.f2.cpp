@@ -391,7 +391,7 @@ struct vc0 {
 
 extern unsigned char real_3f800000[];
 
-unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 a0)
+unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 self)
 {
     __int64 v1002;
     __int64 v1003;
@@ -406,7 +406,7 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 a0)
     {
     unsigned char t2;
     unsigned char t6;
-    v1002 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+    v1002 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     if (v1002 != (__int64)0) {
         __int64 v1018;
           v1003 = (unsigned int)(*(unsigned int*)((char*)(v1002) + 264));

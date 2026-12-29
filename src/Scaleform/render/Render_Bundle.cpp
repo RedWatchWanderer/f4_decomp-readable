@@ -802,7 +802,7 @@ struct vc0 {
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
 extern "C" void* memmove(void*, const void*, __int64);
 
-void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 a0, __int64 a1, __int64 a2)
+void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 self, __int64 index, __int64 num)
 {
     __int64 v1004;
     __int64 v1005;
@@ -823,16 +823,16 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 a0, __int64 a1, __
     __int64 t3;
     __int64 t10;
     __int64 t11;
-    v1004 = (__int64)((__int64)(a2));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
-    v1006 = (__int64)((__int64)(a1));
-    v1007 = (__int64)((__int64)(a0));
+    v1004 = (__int64)((__int64)(num));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 8));
+    v1006 = (__int64)((__int64)(index));
+    v1007 = (__int64)((__int64)(self));
     if (v1005 == v1004) {
         v1008 = (unsigned int)((unsigned int)0);
         if (v1005 != (__int64)0) {
-            t3 = (__int64)((__int64)*(__int64*)((char*)((__int64)(a0)) + 16) & (__int64)(-2));
+            t3 = (__int64)((__int64)*(__int64*)((char*)((__int64)(self)) + 16) & (__int64)(-2));
             if ((unsigned __int64)(t3) > (unsigned __int64)0) {
-                v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+                v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
@@ -848,9 +848,9 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 a0, __int64 a1, __
         } while (v1004 != (__int64)0);
         return;
     }
-    v1026 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-    v1027 = (__int64)(v1005 - (__int64)(a1));
-    v1028 = (__int64)((__int64)(a1) + v1004);
+    v1026 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1027 = (__int64)(v1005 - (__int64)(index));
+    v1028 = (__int64)((__int64)(index) + v1004);
     t10 = (__int64)(v1028 << (int)3);
     v1029 = (__int64)(v1026 + t10);
     v1030 = (__int64)(v1027 - v1004);
@@ -1084,18 +1084,18 @@ public:
 uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
 uint64_t Scaleform_Render_Bundle_UpdateChain(uint64_t, uint64_t);
 
-uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Scaleform_Render_BundleEntry_UpdateBundleEntry(uint64_t self, uint64_t tr, uint64_t r, uint64_t ibundles)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    reinterpret_cast<DispatchInterface_24*>(value91)->Invoke(value241, arg1, arg2, arg3, arg4);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    reinterpret_cast<DispatchInterface_24*>(value91)->Invoke(value241, self, tr, r, ibundles);
+    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value391 == 0)) {
         *reinterpret_cast<uint32_t*>(value391 + 0x8) = (*reinterpret_cast<const uint32_t*>(value391 + 0x8) + 1);
-        const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+        const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self + 0x28);
         const uint8_t value601 = *reinterpret_cast<const uint8_t*>(value561 + 0x30);
         if (!(value601 == 0)) {
-            Scaleform_Render_Bundle_UpdateChain(value561, arg1);
+            Scaleform_Render_Bundle_UpdateChain(value561, self);
         }
         Scaleform_RefCountNTSImpl_Release(value561);
     }

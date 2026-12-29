@@ -499,13 +499,13 @@ public:
   uint64_t unk2d8;
   uint64_t unk2e0;
   uint64_t unk2e8;
-  uint64_t pEditorLocForm;
-  uint64_t pEditorLocation;
-  uint64_t pCurrentProcess;
-  uint64_t pActorMover;
-  uint64_t pSpeakingAnimArchType;
-  uint64_t spMovementController_pPtr;
-  uint64_t pInitialPackage;
+  uint64_t unk2f0;
+  uint64_t unk2f8;
+  uint64_t unk300;
+  uint64_t unk308;
+  uint64_t unk310;
+  uint64_t unk318;
+  uint64_t unk320;
   CombatController* pCombatController;
 };
 class PlayerCharacter : public Actor

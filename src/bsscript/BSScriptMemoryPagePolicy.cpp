@@ -211,11 +211,11 @@ void BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Pool::BSScript_SimpleAlloc
 namespace ns_BSScript_MemoryPage_ctor {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-uint64_t BSScript_MemoryPage_ctor(uint64_t arg1, uint64_t arg2)
+uint64_t BSScript_MemoryPage_ctor(uint64_t self, uint64_t auiSizeInBytes)
 {
-    *reinterpret_cast<uint32_t*>(arg1) = static_cast<uint32_t>(arg2);
-    memset_2((arg1 + 4), 0, static_cast<uint32_t>(arg2));
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self) = static_cast<uint32_t>(auiSizeInBytes);
+    memset_2((self + 4), 0, static_cast<uint32_t>(auiSizeInBytes));
+    return self;
 }
 }   // namespace ns_BSScript_MemoryPage_ctor
 

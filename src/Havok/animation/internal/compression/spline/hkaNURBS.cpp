@@ -1918,50 +1918,50 @@ static __forceinline void Help_1(float& v1063, float& v1062, __int64& v1012, flo
     v1077 = (float)(v1063 + v1071);
 }
 
-void hkaCGSolver_float_ScaleAdd_hkaNURBS_2(__int64 a0, __int64 a1, __int64 a2, __int64 a3)
+void hkaCGSolver_float_ScaleAdd_hkaNURBS_2(__int64 c, __int64 a, __int64 u, __int64 b)
 {
     __int64 v1009;
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
     __int64 v1013;
-    unsigned int v1018;
+    unsigned int size;
     unsigned int v1027;
     unsigned int v1028;
     unsigned int v1029;
     __int64 v1030;
-    __int64 v1035;
+    __int64 hkaNURBS;
     unsigned int v1044;
     __int64 v1045;
     __int64 v1046;
-    float v1054;
+    float hkaNURBS2;
     unsigned int v1060;
     __int64 v1061;
     float v1062;
     float v1063;
     float v1071;
     float v1077;
-    v1009 = (__int64)((__int64)(a0));
-    v1010 = (__int64)((__int64)(a1));
-    v1011 = (__int64)((__int64)(a3));
-    v1012 = (__int64)((__int64)(a2));
-    v1018 = (int)hkaMatrix_float_Size((__int64)(v1010));
-    v1013 = (__int64)((__int64)(a1));
+    v1009 = (__int64)((__int64)(c));
+    v1010 = (__int64)((__int64)(a));
+    v1011 = (__int64)((__int64)(b));
+    v1012 = (__int64)((__int64)(u));
+    size = (int)hkaMatrix_float_Size((__int64)(v1010));
+    v1013 = (__int64)((__int64)(a));
 
     v1027 = (unsigned int)((unsigned int)0);
-    v1028 = (unsigned int)(v1018);
-    if ((int)(v1018) > (int)0) {
+    v1028 = (unsigned int)(size);
+    if ((int)(size) > (int)0) {
         do {
             v1029 = (unsigned int)(v1027);
             v1030 = (__int64)(v1009);
-            v1035 = (__int64)hkaMatrix_float_operator_call_hkaNURBS((__int64)(v1030), (int)((int)(v1029)));
+            hkaNURBS = (__int64)hkaMatrix_float_operator_call_hkaNURBS((__int64)(v1030), (int)((int)(v1029)));
             v1044 = (unsigned int)(v1027);
             v1045 = (__int64)(v1011);
-            v1046 = (__int64)(v1035);
-            v1054 = (float)hkaMatrix_float_operator_call_hkaNURBS_3((__int64)(v1045), (int)((int)(v1044)));
+            v1046 = (__int64)(hkaNURBS);
+            hkaNURBS2 = (float)hkaMatrix_float_operator_call_hkaNURBS_3((__int64)(v1045), (int)((int)(v1044)));
             v1060 = (unsigned int)(v1027);
             v1061 = (__int64)(v1013);
-            v1062 = (float)(v1054);
+            v1062 = (float)(hkaNURBS2);
             Help_1(v1063, v1062, v1012, v1071, v1061, v1060, v1027, v1077);
             *(float*)((char*)(v1046)) = (float)(v1077);
         } while ((int)(v1027) < (int)(v1028));

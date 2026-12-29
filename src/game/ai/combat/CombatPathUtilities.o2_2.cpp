@@ -8731,9 +8731,9 @@ char* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow(char*);
 void CombatPathingGoalPolicyFollow_Update(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_CloneRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(char* arg0)
+char* CombatPathT_CloneRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(char* self)
 {
-    char* result1 = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow((arg0 + 0x118));
+    char* result1 = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow((self + 0x118));
     CombatPathingGoalPolicyFollow_Update((result1 + 0x168), result1);
     return result1;
 }
@@ -9033,9 +9033,9 @@ char* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow(char*);
 void CombatPathingGoalPolicyFollow_Update(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(char* arg0)
+char* CombatPathT_CloneRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(char* self)
 {
-    char* result1 = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow((arg0 + 0xE0));
+    char* result1 = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow((self + 0xE0));
     CombatPathingGoalPolicyFollow_Update((result1 + 0x168), result1);
     return result1;
 }
@@ -9335,9 +9335,9 @@ char* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow(char*);
 void CombatPathingGoalPolicyFollow_Update(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(char* arg0)
+char* CombatPathT_CloneRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(char* self)
 {
-    char* result1 = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow((arg0 + 0xC0));
+    char* result1 = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow((self + 0xC0));
     CombatPathingGoalPolicyFollow_Update((result1 + 0x168), result1);
     return result1;
 }
@@ -9637,9 +9637,9 @@ char* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow(char*);
 void CombatPathingGoalPolicyFollow_Update(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(char* arg0)
+char* CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(char* self)
 {
-    char* result1 = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow((arg0 + 0x88));
+    char* result1 = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow((self + 0x88));
     CombatPathingGoalPolicyFollow_Update((result1 + 0x168), result1);
     return result1;
 }
@@ -9939,16 +9939,16 @@ void CombatPathingRequest_CopyTo(char*);
 void CombatPathingGoalPolicyFollow_operator_assign(char*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFollow(char* p0, char* p1)
+void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFollow(char* self, char* apRequest)
 {
-    CombatPathingRequest_CopyTo(p0);
-    CombatPathingGoalPolicyFollow_operator_assign((p1 + 0x168), (p0 + 0x168));
-    char* v3 = *reinterpret_cast<char**>((p0 + 0x1D0));
-    *reinterpret_cast<char**>((p1 + 0x1D0)) = v3;
-    char* v4 = *reinterpret_cast<char**>((p0 + 0x1D8));
-    *reinterpret_cast<char**>((p1 + 0x1D8)) = v4;
-    char* v5 = *reinterpret_cast<char**>((p0 + 0x1E0));
-    *reinterpret_cast<char**>((p1 + 0x1E0)) = v5;
+    CombatPathingRequest_CopyTo(self);
+    CombatPathingGoalPolicyFollow_operator_assign((apRequest + 0x168), (self + 0x168));
+    char* v3 = *reinterpret_cast<char**>((self + 0x1D0));
+    *reinterpret_cast<char**>((apRequest + 0x1D0)) = v3;
+    char* v4 = *reinterpret_cast<char**>((self + 0x1D8));
+    *reinterpret_cast<char**>((apRequest + 0x1D8)) = v4;
+    char* v5 = *reinterpret_cast<char**>((self + 0x1E0));
+    *reinterpret_cast<char**>((apRequest + 0x1E0)) = v5;
 }
 }   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFollow
 

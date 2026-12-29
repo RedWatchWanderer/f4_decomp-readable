@@ -133,16 +133,16 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSMusicTrack_dtor(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u10;
+	unsigned __int64 u102 = apThis->u10;
 	apThis->pVtable = BGSMusicTrack_vftable;
-	if (v0)
+	if (u102)
 	{
-	TESCondition_dtor(v0);
+	TESCondition_dtor(u102);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
 	apThis->pVtable = BSIMusicTrack_vftable;
 	return;
 	}
@@ -198,15 +198,15 @@ void TESCondition_LoadCompact(unsigned __int64, unsigned __int64);
 
 void BGSMusicTrack_LoadConditions(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 v0 = apThis->u10;
-	if (v0)
+	unsigned __int64 u102 = apThis->u10;
+	if (u102)
 	{
-	TESCondition_dtor(v0);
+	TESCondition_dtor(u102);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{

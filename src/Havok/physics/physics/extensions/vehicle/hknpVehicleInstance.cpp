@@ -25,6 +25,7 @@
 #include "shared/hkSignal.h"
 #include "shared/hknpBroadPhase.h"
 #include "hkbGeneratorOutput.h"
+#include "fields/hknpVehicleInstance.h"
 
 // @f4 0x141f96f80
 namespace ns_hkMath_quadReciprocal_hknpVehicleInstance {
@@ -1572,12 +1573,12 @@ void hknpVehicleInstance::updateWheels(float deltaTime, const hknpVehicleWheelCo
 namespace ns_hknpVehicleInstance_updateDriverInput {
 typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpVehicleInstance_updateDriverInput(int64_t argument1,uint64_t argument2,int64_t argument3)
+void hknpVehicleInstance_updateDriverInput(int64_t self,uint64_t deltaTime,int64_t filteredDriverInputInfo)
 {
-  *(uint8_t *)(argument3 + 0xd) = *(uint8_t *)(argument1 + 0xf4);
-  ((Callback5V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x30) + 0x20)))((uint64_t)(*(int64_t **)(argument1 + 0x30)), (uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0xd8)), (uint64_t)(argument3))
+  *(uint8_t *)(filteredDriverInputInfo + 0xd) = *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_tryingToReverse_m_bool;
+  ((Callback5V)(*(uint64_t *)(**(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_driverInput + 0x20)))((uint64_t)(*(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_driverInput), (uint64_t)(deltaTime), (uint64_t)(self), (uint64_t)(*(uint64_t *)&((fields::hknpVehicleInstance *)self)->m_deviceStatus), (uint64_t)(filteredDriverInputInfo))
   ;
-  *(uint8_t *)(argument1 + 0xf4) = *(uint8_t *)(argument3 + 0xd);
+  *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_tryingToReverse_m_bool = *(uint8_t *)(filteredDriverInputInfo + 0xd);
   return;
 }
 }   // namespace ns_hknpVehicleInstance_updateDriverInput
@@ -1586,21 +1587,21 @@ void hknpVehicleInstance_updateDriverInput(int64_t argument1,uint64_t argument2,
 namespace ns_hknpVehicleInstance_updateTransmission {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpVehicleInstance_updateTransmission(int64_t argument1,uint64_t argument2,int64_t argument3)
+void hknpVehicleInstance_updateTransmission(int64_t self,uint64_t deltaTime,int64_t transmissionInfo)
 {
   uint8_t value1;
 
-  value1 = *(uint8_t *)(*(int64_t *)(argument1 + 0x28) + 0x20);
-  *(uint8_t *)(argument3 + 0x10) = value1;
-  *(uint8_t *)(argument3 + 0x11) = *(uint8_t *)(argument1 + 0x118);
-  *(uint8_t *)(argument3 + 0x12) = *(uint8_t *)(argument1 + 0x119);
-  *(uint8_t *)(argument3 + 0x13) = *(uint8_t *)(argument1 + 0x11a);
-  *(uint32_t *)(argument3 + 0x14) = *(uint32_t *)(argument1 + 0x11c);
-  ((Callback4V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x48) + 0x20)))((uint64_t)(*(int64_t **)(argument1 + 0x48)), (uint64_t)(value1), (uint64_t)(argument1), (uint64_t)(argument3));
-  *(uint8_t *)(argument1 + 0x118) = *(uint8_t *)(argument3 + 0x11);
-  *(uint8_t *)(argument1 + 0x119) = *(uint8_t *)(argument3 + 0x12);
-  *(uint8_t *)(argument1 + 0x11a) = *(uint8_t *)(argument3 + 0x13);
-  *(uint32_t *)(argument1 + 0x11c) = *(uint32_t *)(argument3 + 0x14);
+  value1 = *(uint8_t *)(*(int64_t *)&((fields::hknpVehicleInstance *)self)->m_data + 0x20);
+  *(uint8_t *)(transmissionInfo + 0x10) = value1;
+  *(uint8_t *)(transmissionInfo + 0x11) = *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_isReversing_m_bool;
+  *(uint8_t *)(transmissionInfo + 0x12) = *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_currentGear;
+  *(uint8_t *)(transmissionInfo + 0x13) = *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_delayed_m_bool;
+  *(uint32_t *)(transmissionInfo + 0x14) = *(uint32_t *)&((fields::hknpVehicleInstance *)self)->m_clutchDelayCountdown;
+  ((Callback4V)(*(uint64_t *)(**(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_transmission + 0x20)))((uint64_t)(*(int64_t * *)&((fields::hknpVehicleInstance *)self)->m_transmission), (uint64_t)(value1), (uint64_t)(self), (uint64_t)(transmissionInfo));
+  *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_isReversing_m_bool = *(uint8_t *)(transmissionInfo + 0x11);
+  *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_currentGear = *(uint8_t *)(transmissionInfo + 0x12);
+  *(uint8_t *)&((fields::hknpVehicleInstance *)self)->m_delayed_m_bool = *(uint8_t *)(transmissionInfo + 0x13);
+  *(uint32_t *)&((fields::hknpVehicleInstance *)self)->m_clutchDelayCountdown = *(uint32_t *)(transmissionInfo + 0x14);
   return;
 }
 }   // namespace ns_hknpVehicleInstance_updateTransmission

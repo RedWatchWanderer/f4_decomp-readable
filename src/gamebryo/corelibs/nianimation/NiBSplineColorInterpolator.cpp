@@ -44,8 +44,8 @@ void NiBSplineColorInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u34 = apThis->u34;
 	apArg1->u38 = apThis->u38;
 	apArg1->u3c = apThis->u3c;
-	unsigned int v0 = apThis->u40;
-	apArg1->u40 = v0;
+	unsigned int u402 = apThis->u40;
+	apArg1->u40 = u402;
 }
 }   // namespace ns_NiBSplineColorInterpolator_CopyMembers
 
@@ -217,15 +217,15 @@ extern uint8_t NiBSplineColorInterpolator_vftable[];
 void NiBSplineInterpolator_ctor(uint64_t, uint64_t, uint64_t);
 
 uint64_t *
-NiBSplineColorInterpolator_ctor_NiBSplineData(uint64_t *argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4)
+NiBSplineColorInterpolator_ctor_NiBSplineData(uint64_t *self,uint64_t pkData,uint32_t kColorACPHandle,uint64_t pkBasisData)
 
 {
-  NiBSplineInterpolator_ctor((uint64_t)(argument1),(uint64_t)(argument2),(uint64_t)(argument4));
-  *argument1 = (uint64_t)NiBSplineColorInterpolator_vftable;
-  argument1[6] = 0;
-  argument1[7] = 0;
-  *(uint32_t *)(argument1 + 8) = argument3;
-  return argument1;
+  NiBSplineInterpolator_ctor((uint64_t)(self),(uint64_t)(pkData),(uint64_t)(pkBasisData));
+  *self = (uint64_t)NiBSplineColorInterpolator_vftable;
+  self[6] = 0;
+  self[7] = 0;
+  *(uint32_t *)(self + 8) = kColorACPHandle;
+  return self;
 }
 }   // namespace ns_NiBSplineColorInterpolator_ctor_NiBSplineData
 

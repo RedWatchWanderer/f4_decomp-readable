@@ -3571,12 +3571,12 @@ void BSTScatterTableKernel_NoOpFunctor_BSAttachTechniques()
 namespace ns_BGSHavokGeometryAttach_AttachPolicy_Process {
 uint64_t bhkWorld_AddObjects(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint8_t, uint64_t);
 
-uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t arg1, uint64_t arg2)
+uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x30);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arData + 0x30);
     if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x38);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x38);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
         bhkWorld_AddObjects(value1, value3, 1, 0, value2, 0, 0);
         return 1;
     }

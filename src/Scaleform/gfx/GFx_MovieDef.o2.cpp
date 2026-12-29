@@ -563,14 +563,14 @@ namespace ns_Scaleform_ArrayBase_PushBack_String {
 extern void Scaleform_String_ctor_SF_String(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_String(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_String(int64_t *argument1,uint64_t argument2)
+void Scaleform_ArrayBase_PushBack_String(int64_t *self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_String((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = *argument1 + (argument1[1] + -1) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_String((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = *self + (self[1] + -1) * 8;
   if (value1 != 0) {
-    Scaleform_String_ctor_SF_String((uint64_t)(value1), (uint64_t)(argument2));
+    Scaleform_String_ctor_SF_String((uint64_t)(value1), (uint64_t)(val));
   }
   return;
 }
@@ -856,14 +856,14 @@ namespace ns_Scaleform_ArrayData_PushBack_String {
 extern void Scaleform_String_ctor_SF_String(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_String(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_String(int64_t *argument1,uint64_t argument2)
+void Scaleform_ArrayData_PushBack_String(int64_t *self,uint64_t val)
 {
   int64_t value1;
 
-  Scaleform_ArrayDataBase_ResizeNoConstruct_String((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(argument1[1] + 1));
-  value1 = *argument1 + (argument1[1] + -1) * 8;
+  Scaleform_ArrayDataBase_ResizeNoConstruct_String((uint64_t)(self), (uint64_t)(self), (uint64_t)(self[1] + 1));
+  value1 = *self + (self[1] + -1) * 8;
   if (value1 != 0) {
-    Scaleform_String_ctor_SF_String((uint64_t)(value1), (uint64_t)(argument2));
+    Scaleform_String_ctor_SF_String((uint64_t)(value1), (uint64_t)(val));
   }
   return;
 }
@@ -1849,25 +1849,25 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_ConstructorMov_DestructArray_SceneInfo(uint64_t, uint64_t);
 
-void Scaleform_AutoPtr_Reset_MovieDataDef(int64_t *argument1,uint64_t *argument2,char argument3)
+void Scaleform_AutoPtr_Reset_MovieDataDef(int64_t *self,uint64_t *p,char owner)
 {
   uint64_t *value1;
 
-  value1 = (uint64_t *)*argument1;
-  if (value1 != argument2) {
-    if ((value1 != (uint64_t *)0x0) && ((char)argument1[1] != '\0')) {
-      *(uint8_t *)(argument1 + 1) = 0;
+  value1 = (uint64_t *)*self;
+  if (value1 != p) {
+    if ((value1 != (uint64_t *)0x0) && ((char)self[1] != '\0')) {
+      *(uint8_t *)(self + 1) = 0;
       Scaleform_ConstructorMov_DestructArray_SceneInfo((uint64_t)(*value1), (uint64_t)(value1[1]));
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(*value1));
       ((Callback2V)(*(uint64_t *)(*Scaleform_Memory_pGlobalHeap + 0x60)))((uint64_t)(Scaleform_Memory_pGlobalHeap), (uint64_t)(value1));
     }
-    *argument1 = (int64_t)argument2;
+    *self = (int64_t)p;
   }
-  if ((argument2 == (uint64_t *)0x0) || (argument3 == '\0')) {
-    *(uint8_t *)(argument1 + 1) = 0;
+  if ((p == (uint64_t *)0x0) || (owner == '\0')) {
+    *(uint8_t *)(self + 1) = 0;
   }
   else {
-    *(uint8_t *)(argument1 + 1) = 1;
+    *(uint8_t *)(self + 1) = 1;
   }
   return;
 }
@@ -2956,15 +2956,15 @@ void Scaleform_StringHashLH_SetCaseInsensitive_GFx(StringLHHashSet* hashSet, con
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata(int64_t argument1,uint64_t argument2,uint32_t argument3)
+void Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata(int64_t self,uint64_t pdata,uint32_t size)
 {
   int64_t value1;
 
-  value1 = ((Callback3R)(*(uint64_t *)(**(int64_t **)(argument1 + 0x38) + 0x50)))((uint64_t)(*(int64_t **)(argument1 + 0x38)), (uint64_t)(argument3), (uint64_t)(0));
-  *(int64_t *)(argument1 + 0xd8) = value1;
+  value1 = ((Callback3R)(*(uint64_t *)(**(int64_t **)(self + 0x38) + 0x50)))((uint64_t)(*(int64_t **)(self + 0x38)), (uint64_t)(size), (uint64_t)(0));
+  *(int64_t *)(self + 0xd8) = value1;
   if (value1 != 0) {
-    *(uint32_t *)(argument1 + 0xe0) = argument3;
-    memcpy((void *)(value1), (const void *)(argument2), (size_t)(argument3));
+    *(uint32_t *)(self + 0xe0) = size;
+    memcpy((void *)(value1), (const void *)(pdata), (size_t)(size));
   }
   return;
 }
@@ -2975,11 +2975,11 @@ namespace ns_Scaleform_GFx_ResourceBinding_SetOwnerDefImpl {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-void Scaleform_GFx_ResourceBinding_SetOwnerDefImpl(int64_t argument1,uint64_t argument2)
+void Scaleform_GFx_ResourceBinding_SetOwnerDefImpl(int64_t self,uint64_t powner)
 {
-  EnterCriticalSection((void *)(argument1 + 0x18));
-  *(uint64_t *)(argument1 + 0x48) = argument2;
-                     LeaveCriticalSection((void *)(argument1 + 0x18));
+  EnterCriticalSection((void *)(self + 0x18));
+  *(uint64_t *)(self + 0x48) = powner;
+                     LeaveCriticalSection((void *)(self + 0x18));
   return;
 }
 }   // namespace ns_Scaleform_GFx_ResourceBinding_SetOwnerDefImpl
@@ -3549,7 +3549,7 @@ void Scaleform_Mutex_DoLock(uint8_t*);
 void Scaleform_WaitCondition_NotifyAll(uint8_t*);
 void Scaleform_Mutex_Unlock(uint8_t*);
 
-void Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState(uint8_t* self, uint32_t a1, int32_t a2)
+void Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState(uint8_t* self, uint32_t loadingFrame, int32_t loadState)
 {
     uint64_t v0;
     uint64_t t0;
@@ -3558,14 +3558,14 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState(uint8_t* self, uint
     if ((t0 != (uint64_t)0)) {
         Scaleform_Mutex_DoLock((uint8_t*)(t0 + (uint64_t)0x10));
         t1 = *(uint64_t*)(self + 0xf8);
-        *(uint32_t*)(self + 0xe8) = a1;
-        *(uint32_t*)(self + 0xe4) = (uint32_t)a2;
+        *(uint32_t*)(self + 0xe8) = loadingFrame;
+        *(uint32_t*)(self + 0xe4) = (uint32_t)loadState;
         Scaleform_WaitCondition_NotifyAll((uint8_t*)(t1 + (uint64_t)0x38));
         Scaleform_Mutex_Unlock((uint8_t*)(t0 + (uint64_t)0x10));
         v0 = t0;
     } else {
-        *(uint32_t*)(self + 0xe8) = a1;
-        *(uint32_t*)(self + 0xe4) = (uint32_t)a2;
+        *(uint32_t*)(self + 0xe8) = loadingFrame;
+        *(uint32_t*)(self + 0xe4) = (uint32_t)loadState;
         v0 = (uint64_t)0;
     }
 }
@@ -3624,10 +3624,9 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
     flag2 = 0;
     done2:
     if (flag == 0) {
-        if (flag2 == 0) goto done3;
+        if (flag2 == 0) return;
     }
     ((VObject2*)*(__int64*)((char*)obj + 8))->Unk_02(value, value2);
-    done3:
     return;
 }
 }   // namespace ns_Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit

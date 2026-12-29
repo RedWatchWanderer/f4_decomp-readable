@@ -13,6 +13,7 @@
 #include "shared/hkbVariableValue.h"
 #include "shared/OwnedObject.h"
 #include "BSScrapArray.h"
+#include "fields/BSAnimationGraphVariableCache.h"
 
 // @f4 0x141721220
 namespace ns_BSAnimationGraphVariableCacheNS_InitSDM {
@@ -197,9 +198,9 @@ BSAnimationGraphVariableCache::~BSAnimationGraphVariableCache()
 namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool {
 extern void GetGraphVariableFromCacheHelper_bool(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool(int64_t self,uint64_t arVariable,uint64_t arbOut)
 {
-  GetGraphVariableFromCacheHelper_bool((uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument1), (uint64_t)(argument1 + 0x38), (uint64_t)(*(uint64_t *)(argument1 + 0x30)));
+  GetGraphVariableFromCacheHelper_bool((uint64_t)(arVariable), (uint64_t)(arbOut), (uint64_t)(self), (uint64_t)(self + 0x38), (uint64_t)(*(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock));
   return;
 }
 }   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool
@@ -208,9 +209,9 @@ void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_bool(int64_t a
 namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int {
 extern void GetGraphVariableFromCacheHelper_int(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(int64_t self,uint64_t arVariable,uint64_t ariOut)
 {
-  GetGraphVariableFromCacheHelper_int((uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument1), (uint64_t)(argument1 + 0x38), (uint64_t)(*(uint64_t *)(argument1 + 0x30)));
+  GetGraphVariableFromCacheHelper_int((uint64_t)(arVariable), (uint64_t)(ariOut), (uint64_t)(self), (uint64_t)(self + 0x38), (uint64_t)(*(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock));
   return;
 }
 }   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int
@@ -219,9 +220,9 @@ void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_int(int64_t ar
 namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float {
 extern void GetGraphVariableFromCacheHelper_float(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float(int64_t argument1,uint64_t argument2,uint64_t argument3)
+void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float(int64_t self,uint64_t arVariable,uint64_t arfOut)
 {
-  GetGraphVariableFromCacheHelper_float((uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument1), (uint64_t)(argument1 + 0x38), (uint64_t)(*(uint64_t *)(argument1 + 0x30)));
+  GetGraphVariableFromCacheHelper_float((uint64_t)(arVariable), (uint64_t)(arfOut), (uint64_t)(self), (uint64_t)(self + 0x38), (uint64_t)(*(uint64_t *)&((fields::BSAnimationGraphVariableCache *)self)->rLock));
   return;
 }
 }   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float
@@ -409,21 +410,21 @@ extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
 uint8_t BSFixedString_ctor_2(uint8_t *, uint8_t *);
 
-uint32_t BSTArray_Add_AnimVariableCacheInfo(uint8_t *self,uint8_t *a1, uint8_t *a2)
+uint32_t BSTArray_Add_AnimVariableCacheInfo(uint8_t *self,uint8_t *aP0, uint8_t *aP1)
 {
-    uint32_t v1;
+    uint32_t addUninitialized;
     uint8_t *this_00;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     m_s18.f1 = self;
-    v1 = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x10);
+    addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x10);
     m_s18.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-    if ((v1 != 0xffffffff) && (this_00 = (uint8_t *)((uint64_t)v1 * 0x10 + *(int64_t *)self), this_00 != (uint8_t *)0x0)) {
-        BSFixedString_ctor_2(this_00,a1);
-        *(uint8_t **)(this_00 + 8) = a2;
+    if ((addUninitialized != 0xffffffff) && (this_00 = (uint8_t *)((uint64_t)addUninitialized * 0x10 + *(int64_t *)self), this_00 != (uint8_t *)0x0)) {
+        BSFixedString_ctor_2(this_00,aP0);
+        *(uint8_t **)(this_00 + 8) = aP1;
     }
-    return v1;
+    return addUninitialized;
 }
 }   // namespace ns_BSTArray_Add_AnimVariableCacheInfo
 
@@ -582,14 +583,14 @@ extern void BSTArrayBase_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(void);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor(int64_t *self)
 {
-  if (*argument1 != 0) {
+  if (*self != 0) {
     BSTArrayHeapAllocator_Deallocate();
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_hkbVariableValue_BSTArrayHeapAllocator_dtor
@@ -601,26 +602,26 @@ extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSTArrayHeapAllocator_dtor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_dtor(int64_t *self)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1));
         value1 = value1 + 0x10;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_dtor
@@ -835,25 +836,25 @@ namespace ns_BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Clear {
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
-void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1));
         value1 = value1 + 0x10;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }

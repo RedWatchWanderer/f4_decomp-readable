@@ -455,25 +455,25 @@ uint64_t BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandl
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-uint32_t PackageLocation_SetLocReference(uint64_t arg1, uint64_t arg2)
+uint32_t PackageLocation_SetLocReference(uint64_t self, uint64_t apRef)
 {
     uint32_t outputValue1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 0;
-    if (!(arg2 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
+    *reinterpret_cast<uint8_t*>(self + 0x8) = 0;
+    if (!(apRef == 0)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apRef + 0x28);
         if (!((value2 & 0x3ff) != 0)) {
             const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
-            *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value3;
+            *reinterpret_cast<uint32_t*>(self + 0x18) = value3;
             return value3;
         }
         const uint64_t callResult1 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
         const uint32_t value4 = outputValue1;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value4;
+        *reinterpret_cast<uint32_t*>(self + 0x18) = value4;
         return value4;
     }
     const uint64_t callResult1 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value3;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = value3;
     return value3;
 }
 }   // namespace ns_PackageLocation_SetLocReference

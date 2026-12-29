@@ -673,13 +673,13 @@ struct Local {
     uint32_t unk0c;
 };
 
-extern "C" void hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindings(void* a1, void* a2)
+extern "C" void hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindings(void* from, void* to)
 {
     Local local;
     local.unk00 = nullptr;
     local.unk08 = 0;
     local.unk0c = 0xFFFFFFFF;
-    hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindingsInternal(a1, a2, &local);
+    hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindingsInternal(from, to, &local);
     hkMapBase_clearAndDeallocate_uint64(&local, &hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(&local);
 }
@@ -1129,17 +1129,17 @@ namespace ns_hkArrayUtil_construct_hkbBehaviorLinkingUtils_BundleBindingInfo {
 
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint64_t, hkStringMapOperations);
 
-void hkArrayUtil_construct_hkbBehaviorLinkingUtils_BundleBindingInfo(int64_t argument1,uint32_t argument2)
+void hkArrayUtil_construct_hkbBehaviorLinkingUtils_BundleBindingInfo(int64_t t,uint32_t n)
 {
   uint64_t value1;
 
-  if (0 < (int)argument2) {
-    value1 = (uint64_t)argument2;
+  if (0 < (int)n) {
+    value1 = (uint64_t)n;
     do {
-      if (argument1 != 0) {
-        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor((uint64_t)(argument1 + 8), hkStringMapOperations());
+      if (t != 0) {
+        hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor((uint64_t)(t + 8), hkStringMapOperations());
       }
-      argument1 = argument1 + 0x20;
+      t = t + 0x20;
       value1 = value1 - 1;
     } while (value1 != 0);
   }

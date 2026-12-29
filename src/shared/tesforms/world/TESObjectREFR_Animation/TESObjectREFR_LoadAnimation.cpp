@@ -195,9 +195,9 @@ public:
     virtual void Unk005();
     virtual void Unk006();
     virtual void Unk007();
-    virtual void GetFormComponentType();
+    virtual void Unk008();
     virtual void Unk009();
-    virtual void InitializeDataComponent();
+    virtual void Unk010();
     virtual void Unk011();
     virtual void Unk012();
     virtual void Unk013();
@@ -205,9 +205,9 @@ public:
     virtual void Unk015();
     virtual void Unk016();
     virtual void Unk017();
-    virtual void ClearDataComponent();
+    virtual void Unk018();
     virtual void Unk019();
-    virtual void InitComponent();
+    virtual void Unk020();
     virtual void Unk021();
     virtual void Unk022();
     virtual void Unk023();
@@ -225,9 +225,9 @@ public:
     virtual void Unk035();
     virtual void Unk036();
     virtual void Unk037();
-    virtual void InitializeData();
+    virtual void Unk038();
     virtual void Unk039();
-    virtual void ClearData();
+    virtual void Unk040();
     virtual void Unk041();
     virtual void Unk042();
     virtual void Unk043();
@@ -235,9 +235,9 @@ public:
     virtual void Unk045();
     virtual void Unk046();
     virtual void Unk047();
-    virtual void Load();
+    virtual void Unk048();
     virtual void Unk049();
-    virtual void LoadPartial();
+    virtual void Unk050();
     virtual void Unk051();
     virtual void Unk052();
     virtual void Unk053();
@@ -245,9 +245,9 @@ public:
     virtual void Unk055();
     virtual void Unk056();
     virtual void Unk057();
-    virtual void LoadEdit();
+    virtual void Unk058();
     virtual void Unk059();
-    virtual void CreateDuplicateForm();
+    virtual void Unk060();
     virtual void Unk061();
     virtual void Unk062();
     virtual void Unk063();
@@ -255,9 +255,9 @@ public:
     virtual void Unk065();
     virtual void Unk066();
     virtual void Unk067();
-    virtual void AddChange();
+    virtual void Unk068();
     virtual void Unk069();
-    virtual void RemoveChange();
+    virtual void Unk070();
     virtual void Unk071();
     virtual void Unk072();
     virtual void Unk073();
@@ -265,9 +265,9 @@ public:
     virtual void Unk075();
     virtual void Unk076();
     virtual void Unk077();
-    virtual void FindInFileFast();
+    virtual void Unk078();
     virtual void Unk079();
-    virtual void CheckSaveGame();
+    virtual void Unk080();
     virtual void Unk081();
     virtual void Unk082();
     virtual void Unk083();
@@ -275,9 +275,9 @@ public:
     virtual void Unk085();
     virtual void Unk086();
     virtual void Unk087();
-    virtual void SaveGame();
+    virtual void Unk088();
     virtual void Unk089();
-    virtual void LoadGame();
+    virtual void Unk090();
     virtual void Unk091();
     virtual void Unk092();
     virtual void Unk093();
@@ -285,9 +285,9 @@ public:
     virtual void Unk095();
     virtual void Unk096();
     virtual void Unk097();
-    virtual void InitLoadGame();
+    virtual void Unk098();
     virtual void Unk099();
-    virtual void GetDangerous();
+    virtual void Unk100();
     virtual void Unk101();
     virtual void Unk102();
     virtual void Unk103();
@@ -295,9 +295,9 @@ public:
     virtual void Unk105();
     virtual void Unk106();
     virtual void Unk107();
-    virtual void QHasCurrents();
+    virtual void Unk108();
     virtual void Unk109();
-    virtual void GetObstacle();
+    virtual void Unk110();
     virtual void Unk111();
     virtual void Unk112();
     virtual void Unk113();
@@ -305,9 +305,9 @@ public:
     virtual void Unk115();
     virtual void Unk116();
     virtual void Unk117();
-    virtual void QIsLODLandObject();
+    virtual void Unk118();
     virtual void Unk119();
-    virtual void GetOnLocalMap();
+    virtual void Unk120();
     virtual void Unk121();
     virtual void Unk122();
     virtual void Unk123();
@@ -315,9 +315,9 @@ public:
     virtual void Unk125();
     virtual void Unk126();
     virtual void Unk127();
-    virtual void GetMustUpdate();
+    virtual void Unk128();
     virtual void Unk129();
-    virtual void SetOnLocalMap();
+    virtual void Unk130();
     virtual void Unk131();
     virtual void Unk132();
     virtual void Unk133();
@@ -325,7 +325,7 @@ public:
     virtual void Unk135();
     virtual void Unk136();
     virtual void Unk137();
-    virtual void GetIgnoredBySandbox();
+    virtual void Unk138();
     virtual void Unk139();
     virtual NiAVObject* GetCurrent3D() const;
 
@@ -448,9 +448,9 @@ public:
     virtual void Unk145();
     virtual void Unk146();
     virtual void Unk147();
-    virtual void SetAltered();
+    virtual void Unk148();
     virtual void Unk149();
-    virtual void SaveObjectBound();
+    virtual void Unk150();
     virtual void Unk151();
     virtual void Unk152();
     virtual void Unk153();
@@ -458,9 +458,9 @@ public:
     virtual void Unk155();
     virtual void Unk156();
     virtual void Unk157();
-    virtual void LoadObjectBound();
+    virtual void Unk158();
     virtual void Unk159();
-    virtual void SavePreviewTransform();
+    virtual void Unk160();
     virtual const BipedPointer& GetBiped(bool abFirstPerson) const;
 
     virtual NiAVObject* Get3D() const;

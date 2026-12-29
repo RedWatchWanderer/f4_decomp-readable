@@ -149,13 +149,13 @@ void TESWeather_SpellData_LoadFrom(RecordData* record, RecordReader* reader)
 
 // @f4 0x14048c060
 namespace ns_TESWeather_CheckApplySpell {
-uint64_t TESWeather_CheckApplySpell(uint64_t arg1, uint64_t arg2, float arg3)
+uint64_t TESWeather_CheckApplySpell(uint64_t self, uint64_t aeContext, float afData)
 {
     uint64_t result;
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(arg2)) >= static_cast<int32_t>(2))) {
-        const float value181 = *reinterpret_cast<const float*>(arg1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) + 0xdb + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) + 0xdb) * 8));
-        if (!(!(arg3 >= value181))) {
-            const uint64_t value271 = *reinterpret_cast<const uint64_t*>(arg1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2))))) * 8) + 0xda8);
+    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeContext)) >= static_cast<int32_t>(2))) {
+        const float value181 = *reinterpret_cast<const float*>(self + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext)))) + 0xdb + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext)))) + 0xdb) * 8));
+        if (!(!(afData >= value181))) {
+            const uint64_t value271 = *reinterpret_cast<const uint64_t*>(self + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext))))) * 8) + 0xda8);
             result = value271;
         } else {
             result = static_cast<uint64_t>(0);

@@ -32,19 +32,19 @@ extern "C" void BSJobs_JobListLocal_Register(Object** out);
 
 // Allocates and constructs the object, applies the flag and registers it.
 // src: reasoned name
-Object** BSJobs_JobList_ctor(Object** out, void* a2, bool a3, int32_t a4,
-                       uint32_t a5, uint32_t a6, bool a7, uint64_t a8, bool a9)
+Object** BSJobs_JobList_ctor(Object** out, void* arName, bool aPriority, int32_t aNumThreads,
+                       uint32_t auiMaxJobs, uint32_t auiMaxSyncs, bool abStatic, uint64_t apEventFlag, bool abFavorSecondaryIfAvailable)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     Object* object = (Object*)((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0xd0, 0, false);
     if (object != NULL)
-        object = BSJobs_JobListLocal_ctor(object, a2, a3, a4, a5, a6, a8, a9);
+        object = BSJobs_JobListLocal_ctor(object, arName, aPriority, aNumThreads, auiMaxJobs, auiMaxSyncs, apEventFlag, abFavorSecondaryIfAvailable);
 
     *out = object;
 
-    if (a7)
+    if (abStatic)
         object->fieldc8 |= 0x10;
     else
         object->fieldc8 &= ~0x10;
@@ -999,9 +999,9 @@ struct Elem1_0
 
 unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_unsigned_int(Object* apThis, unsigned int auiArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

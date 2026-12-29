@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTEventSource.h"
 #include "NiPointer.h"
+#include "stddef.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_bhkCharRigidBodyController[16 * 4];
 
 // @f4 0x141dca1a0
@@ -208,12 +209,10 @@ public:
     bhkCharacterRigidBody CharRigidBody;   // 460
 };
 
-#if defined(__clang__) && defined(_WIN32)
-static_assert(__builtin_offsetof(bhkCharacterController, kMoveFinishEventSource) == 0x30, "movement lock");
-static_assert(__builtin_offsetof(bhkCharacterController, kVelocityMod) == 0x190, "velocity");
-static_assert(__builtin_offsetof(bhkCharacterController, uiFlags) == 0x300, "flags");
-static_assert(__builtin_offsetof(bhkCharRigidBodyController, CharRigidBody) == 0x460, "rigid body");
-#endif
+static_assert(offsetof(bhkCharacterController, kMoveFinishEventSource) == 0x30, "movement lock");
+static_assert(offsetof(bhkCharacterController, kVelocityMod) == 0x190, "velocity");
+static_assert(offsetof(bhkCharacterController, uiFlags) == 0x300, "flags");
+static_assert(offsetof(bhkCharRigidBodyController, CharRigidBody) == 0x460, "rigid body");
 
 // src: PC_PDB_2019 0x141dca1a0
 void bhkCharRigidBodyController::AfterWholePhysicsUpdate(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>* apDeferredReleaseColObjs)

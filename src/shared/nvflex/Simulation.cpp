@@ -2145,13 +2145,13 @@ template uint32_t BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::Add
 namespace ns_BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add {
 uint64_t BSTArray_ConstructItems_Simulation(uint64_t, uint32_t, uint32_t, uint64_t);
 
-uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t arg1, uint64_t arg2)
+uint32_t BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(arg1));
-    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((arg1 + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
+    const uint32_t callResult571 = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
     if (!(callResult571 == 0xffffffffu)) {
-        BSTArray_ConstructItems_Simulation(arg1, callResult571, 1, arg2);
+        BSTArray_ConstructItems_Simulation(self, callResult571, 1, aValue);
     }
     return callResult571;
 }
@@ -2205,17 +2205,17 @@ uint64_t BSTArrayBase_AddUninitialized(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 
-uint64_t BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized(uint64_t arg1)
+uint64_t BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), value1, 0x2c);
+    const uint64_t callResult1 = BSTArrayBase_AddUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value1, 0x2c);
     return callResult1;
 }
 }   // namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_AddUninitialized
@@ -2742,16 +2742,16 @@ uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable[];
 
-uint64_t BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_InitialReserve(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_InitialReserve(uint64_t self, uint64_t aiReserveSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    localState1.value2 = arg1;
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(arg2), 12);
+    const uint64_t callResult1 = BSTArrayBase_InitialReserve((self + 16), reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(aiReserveSize), 12);
     return callResult1;
 }
 }   // namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_InitialReserve

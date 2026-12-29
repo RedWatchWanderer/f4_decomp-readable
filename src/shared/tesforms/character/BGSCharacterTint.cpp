@@ -1153,8 +1153,8 @@ void BGSCharacterTint_Entry_CopyData(Object* apThis, Arg1* apArg1)
 {
 	apArg1->V5();
 	apThis->V5();
-	unsigned char v0 = apArg1->u12;
-	apThis->u12 = (unsigned char)v0;
+	unsigned char u122 = apArg1->u12;
+	apThis->u12 = (unsigned char)u122;
 }
 }   // namespace ns_BGSCharacterTint_Entry_CopyData
 
@@ -1785,9 +1785,9 @@ void __fastcall BGSCharacterTint_Template_Entry_CopyData(Entry *pThis, Entry *ar
     if (eSlot >= Slot_Palettes_Start) {
         v6 = (eSlot >= Slot_Textures_Start) + 1;
     }
-    EntrySlot v7 = (EntrySlot)pThis->slot;
-    if (v7 >= Slot_Palettes_Start) {
-        v2 = (v7 >= Slot_Textures_Start) + 1;
+    EntrySlot slot2 = (EntrySlot)pThis->slot;
+    if (slot2 >= Slot_Palettes_Start) {
+        v2 = (slot2 >= Slot_Textures_Start) + 1;
     }
     if (v2 == v6) {
         BSFixedStringCS_operator_assign(&pThis->name, &arCopy->name);
@@ -6436,14 +6436,14 @@ void OwnedItemArray::BGSCharacterTint_Entries_Clear()
 
 // @f4 0x1402aaa40
 namespace ns_BSTArray_ConstructDefaultItems_BGSCharacterTint {
-void BSTArray_ConstructDefaultItems_BGSCharacterTint(uint8_t *self, uint32_t a1,uint32_t a2)
+void BSTArray_ConstructDefaultItems_BGSCharacterTint(uint8_t *self, uint32_t aiStartIndex,uint32_t aiCount)
 {
     struct { uint64_t v; } w_v1;
     uint64_t *v2;
 
-    v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)a1 * 0x18);
-    if (a2 != 0) {
-        w_v1.v = (uint64_t)a2;
+    v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)aiStartIndex * 0x18);
+    if (aiCount != 0) {
+        w_v1.v = (uint64_t)aiCount;
         do {
             if (v2 != (uint64_t *)0x0) {
                 *v2 = 0;

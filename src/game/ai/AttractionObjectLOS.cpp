@@ -132,10 +132,10 @@ unsigned __int64 BSTScatterTableBase_dtor_AttractionObjectLOSUtils(void*);
 void AttractionObjectLOSManager_dtor(Object* apThis)
 {
 	AttractionObjectLOSManager_Clear();
-	unsigned __int64 r1 = BSTArray_dtor_AttractionObjectLOSUtils(&apThis->k38);
-	unsigned __int64 v0 = r1;
-	unsigned __int64 r2 = BSTScatterTableBase_dtor_AttractionObjectLOSUtils(&apThis->k10);
-	unsigned __int64 v1 = r2;
+	unsigned __int64 k382 = BSTArray_dtor_AttractionObjectLOSUtils(&apThis->k38);
+	unsigned __int64 v0 = k382;
+	unsigned __int64 k102 = BSTScatterTableBase_dtor_AttractionObjectLOSUtils(&apThis->k10);
+	unsigned __int64 v1 = k102;
 	BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager = 0;
 }
 }   // namespace ns_AttractionObjectLOSManager_dtor

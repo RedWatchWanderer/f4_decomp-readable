@@ -188,25 +188,25 @@ uint64_t IOManager_RemoveTask(uint64_t, uint64_t, uint32_t);
 
 extern uint64_t pIOManager_2;
 
-void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t arg1)
+void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x34);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x34);
     if (!(value1 > 1)) {
         uint32_t atomicValue2 = value1;
-        const bool atomicSuccess3 = reinterpret_cast<std::atomic<uint32_t>*>(arg1 + 0x34)->compare_exchange_strong(atomicValue2, 3);
+        const bool atomicSuccess3 = reinterpret_cast<std::atomic<uint32_t>*>(self + 0x34)->compare_exchange_strong(atomicValue2, 3);
         if (!(!atomicSuccess3)) {
             _mm_mfence();
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x78);
+            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x78);
             if (!(value5 != 0)) {
-                *reinterpret_cast<uint32_t*>(arg1 + 0x34) = 5;
+                *reinterpret_cast<uint32_t*>(self + 0x34) = 5;
                 if (!(value1 != 1)) {
                     const uint64_t value7 = pIOManager_2;
-                    IOManager_RemoveTask(value7, arg1, 3);
+                    IOManager_RemoveTask(value7, self, 3);
                     return;
                 }
                 return;
             }
-            *reinterpret_cast<uint32_t*>(arg1 + 0x34) = value1;
+            *reinterpret_cast<uint32_t*>(self + 0x34) = value1;
             return;
         }
         return;
@@ -414,10 +414,10 @@ struct vc0 {
 };
 
 
-void BSQueuedResourceCollectionBase_DoOnTaskFinished(__int64 a0)
+void BSQueuedResourceCollectionBase_DoOnTaskFinished(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s14();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s14();
     return;
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_DoOnTaskFinished

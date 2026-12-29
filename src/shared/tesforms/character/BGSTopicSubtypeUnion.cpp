@@ -143,15 +143,15 @@ extern "C" void* BGSTopicSubtypeUnion_QTopicSpecific(TargetStruct* self)
 
 // @f4 0x1405a0f50
 namespace ns_BGSTopicSubtypeUnion_SetTopic {
-uint32_t BGSTopicSubtypeUnion_SetTopic(uint64_t arg1, uint64_t arg2)
+uint32_t BGSTopicSubtypeUnion_SetTopic(uint64_t self, uint64_t apTopic)
 {
-    *reinterpret_cast<uint32_t*>(arg1) = 0;
-    if (arg2 == 0) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0;
+    *reinterpret_cast<uint32_t*>(self) = 0;
+    if (apTopic == 0) {
+        *reinterpret_cast<uint32_t*>(self + 0x4) = 0;
         return 0;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value2;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(apTopic + 0x14);
+    *reinterpret_cast<uint32_t*>(self + 0x4) = value2;
     return value2;
 }
 }   // namespace ns_BGSTopicSubtypeUnion_SetTopic
@@ -405,15 +405,15 @@ namespace ns_BGSTopicSubtypeUnion_SaveGame {
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 uint64_t BGSSaveGameBuffer_SaveFormID(uint64_t, uint32_t, uint32_t);
 
-uint64_t BGSTopicSubtypeUnion_SaveGame(uint64_t arg1, uint64_t arg2)
+uint64_t BGSTopicSubtypeUnion_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveDataEndian(arg2, arg1, 4, 4, 0);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self, 4, 4, 0);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
     if (!(value2 != 0)) {
-        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
-        return BGSSaveGameBuffer_SaveFormID(arg2, value3, 0);
+        const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x4);
+        return BGSSaveGameBuffer_SaveFormID(apSaveGameBuffer, value3, 0);
     }
-    const uint64_t callResult2 = BGSSaveGameBuffer_SaveDataEndian(arg2, arg1 + 0x4, 4, 4, 0);
+    const uint64_t callResult2 = BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self + 0x4, 4, 4, 0);
     return callResult2;
 }
 }   // namespace ns_BGSTopicSubtypeUnion_SaveGame
@@ -423,13 +423,13 @@ namespace ns_BGSTopicSubtypeUnion_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t, uint64_t);
 
-uint64_t BGSTopicSubtypeUnion_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t BGSTopicSubtypeUnion_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    BGSLoadGameBuffer_LoadDataEndian(arg2, arg1, 4, 4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self);
     if (!(value2 != 0)) {
-        return BGSLoadGameBuffer_LoadFormID(arg2, arg1 + 0x4);
+        return BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, self + 0x4);
     }
-    return BGSLoadGameBuffer_LoadDataEndian(arg2, arg1 + 0x4, 4, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4, 4, 4);
 }
 }   // namespace ns_BGSTopicSubtypeUnion_LoadGame

@@ -166,9 +166,9 @@ extern char Actor_RTTI_Type_Descriptor[];
 extern char MagicTarget_RTTI_Type_Descriptor[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool CheckDispelEffectTarget(char* arg0)
+bool CheckDispelEffectTarget(char* arArgs)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(arArgs);
     char* result2 = RTDynamicCast(value1, 0, MagicTarget_RTTI_Type_Descriptor, Actor_RTTI_Type_Descriptor, 0);
     bool value3 = result2 != 0;
     return value3;

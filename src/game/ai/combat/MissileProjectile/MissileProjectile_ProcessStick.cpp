@@ -48,7 +48,7 @@ public:
     NiTransform m_kWorld;
     NiTransform m_kPreviousWorld;
     NiPoint4 kWorldBound;
-    uint64_t m_spCollisionObject_m_pObject;
+    uint64_t unk100;
     uint64_t uiFlags;
 };
 
@@ -140,7 +140,7 @@ public:
     uint64_t padding000[39];
     BGSKeywordForm Keywords;
     uint64_t padding140[5];
-    uint32_t data_uiHealth;
+    uint32_t unk168;
     uint8_t ucFlags;
 };
 
@@ -443,12 +443,12 @@ public:
     uint64_t unk128;
     NiTransform kFollowTransform;
     NiPointer<bhkNPCollisionObject> spCollisionObject;
-    uint64_t spDroppedRefr_m_pObject;
+    uint64_t unk178;
     NiPoint3 kVelocity;
-    uint32_t Velocity_x;
+    uint32_t unk18c;
     uint64_t padding190[3];
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hShooter;
-    uint32_t hDesiredTarget_iBits;
+    uint32_t unk1ac;
     uint64_t padding1b0[19];
     TESAmmo* pAmmoSource;
     uint64_t padding250[2];

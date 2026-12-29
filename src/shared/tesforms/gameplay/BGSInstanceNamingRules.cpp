@@ -60,12 +60,12 @@ uint64_t BSTArrayBase_ctor(uint64_t);
 
 extern unsigned char BGSInstanceNamingRules_vftable[];
 
-uint64_t BGSInstanceNamingRules_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BGSInstanceNamingRules_ctor(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    TESForm_ctor(arg1, arg2, arg3, arg4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSInstanceNamingRules_vftable);
-    uint64_t loopValue1 = arg1 + 0x28;
+    TESForm_ctor(self, arg2, arg3, arg4);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSInstanceNamingRules_vftable);
+    uint64_t loopValue1 = self + 0x28;
     uint32_t loopValue2 = 9;
     for (;;) {
         BSTArrayHeapAllocator_ctor(loopValue1);
@@ -76,10 +76,10 @@ uint64_t BGSInstanceNamingRules_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3
             break;
         }
     }
-    BSTArrayHeapAllocator_ctor(arg1 + 0x118);
-    BSTArrayBase_ctor(arg1 + 0x128);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x93;
-    return arg1;
+    BSTArrayHeapAllocator_ctor(self + 0x118);
+    BSTArrayBase_ctor(self + 0x128);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x93;
+    return self;
 }
 }   // namespace ns_BGSInstanceNamingRules_ctor
 
@@ -98,10 +98,10 @@ struct vc0 {
 };
 
 
-void BGSInstanceNamingRules_InitializeData(__int64 a0)
+void BGSInstanceNamingRules_InitializeData(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s8();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s8();
     return;
 }
 }   // namespace ns_BGSInstanceNamingRules_InitializeData
@@ -555,23 +555,23 @@ uint64_t BSFixedStringCS_ctor_2();
 uint64_t BGSKeywordForm_ctor(uint64_t);
 typedef uint64_t (*MemberCallback_52)(uint64_t, uint64_t);
 
-uint64_t BGSInstanceNamingRules_RuleData_ctor_2(uint64_t arg1, uint64_t arg2)
+uint64_t BGSInstanceNamingRules_RuleData_ctor_2(uint64_t self, uint64_t arCopy)
 {
     BSFixedStringCS_ctor_2();
-    BGSKeywordForm_ctor(arg1 + 0x8);
-    const uint32_t value351 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value351;
-    const uint8_t value451 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2c);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value451));
-    const uint8_t value561 = *reinterpret_cast<const uint8_t*>(arg2 + 0x2d);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x2d) = static_cast<uint8_t>(static_cast<uint32_t>(value561));
-    const uint16_t value631 = *reinterpret_cast<const uint16_t*>(arg2 + 0x2e);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x2e) = static_cast<uint16_t>(static_cast<uint32_t>(value631));
-    const uint8_t value711 = *reinterpret_cast<const uint8_t*>(arg2 + 0x30);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x30) = static_cast<uint8_t>(static_cast<uint32_t>(value711));
-    const uint64_t value781 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    (*reinterpret_cast<const MemberCallback_52*>(value781 + 0x30))(arg1 + 0x8, arg2 + 0x8);
-    return arg1;
+    BGSKeywordForm_ctor(self + 0x8);
+    const uint32_t value351 = *reinterpret_cast<const uint32_t*>(arCopy + 0x28);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = value351;
+    const uint8_t value451 = *reinterpret_cast<const uint8_t*>(arCopy + 0x2c);
+    *reinterpret_cast<uint8_t*>(self + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value451));
+    const uint8_t value561 = *reinterpret_cast<const uint8_t*>(arCopy + 0x2d);
+    *reinterpret_cast<uint8_t*>(self + 0x2d) = static_cast<uint8_t>(static_cast<uint32_t>(value561));
+    const uint16_t value631 = *reinterpret_cast<const uint16_t*>(arCopy + 0x2e);
+    *reinterpret_cast<uint16_t*>(self + 0x2e) = static_cast<uint16_t>(static_cast<uint32_t>(value631));
+    const uint8_t value711 = *reinterpret_cast<const uint8_t*>(arCopy + 0x30);
+    *reinterpret_cast<uint8_t*>(self + 0x30) = static_cast<uint8_t>(static_cast<uint32_t>(value711));
+    const uint64_t value781 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    (*reinterpret_cast<const MemberCallback_52*>(value781 + 0x30))(self + 0x8, arCopy + 0x8);
+    return self;
 }
 }   // namespace ns_BGSInstanceNamingRules_RuleData_ctor_2
 
@@ -1165,16 +1165,16 @@ void BGSKeywordForm_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t argument1,int64_t *argument2)
+uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t self,int64_t *arRuleSet)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument2;
+  value1 = *arRuleSet;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument2 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument2 + 2);
+    if (*(uint32_t *)(arRuleSet + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(arRuleSet + 2);
       do {
         BGSKeywordForm_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -1182,8 +1182,8 @@ uint64_t BGSInstanceNamingRules_lambda_d40a7e52_operator_call(uint64_t argument1
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument2));
-    *(uint32_t *)(argument2 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(arRuleSet));
+    *(uint32_t *)(arRuleSet + 2) = 0;
   }
   return 1;
 }
@@ -2705,16 +2705,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BGSKeywordForm_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -2722,11 +2722,11 @@ void BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor(int64_t
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_BGSInstanceNamingRules_RuleData_BSTArrayHeapAllocator_dtor

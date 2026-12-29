@@ -30,6 +30,7 @@
 #include "shared/Factory.h"
 #include "shared/BGSEquipIndex.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "fields/ButtonEvent.h"
 
 // @f4 0x140f42340
 namespace ns_HeldStateHandler_UpdateHeldStateActive {
@@ -2497,12 +2498,12 @@ extern uint32_t Actor_GetWantSprinting(uint64_t);
 extern uint32_t Actor_GetMobilityCrippled(uint64_t);
 extern void PlayerCharacter_ToggleControllerSprint(uint64_t);
 
-void SprintHandler_HandleEvent(uint64_t argument1,int64_t argument2)
+void SprintHandler_HandleEvent(uint64_t self,int64_t apEvent)
 {
   char value1;
 
-  if ((*(float *)(argument2 + 0x38) == 0.0) || (*(float *)(argument2 + 0x3c) != 0.0)) {
-    *(uint32_t *)(argument2 + 0x24) = 2;
+  if ((((fields::ButtonEvent *)apEvent)->fValue == 0.0) || (((fields::ButtonEvent *)apEvent)->fHeldDownSecs != 0.0)) {
+    *(uint32_t *)&((fields::ButtonEvent *)apEvent)->eHandled = 2;
     return;
   }
   Actor_StopSneaking((uint64_t)(pPlayer_2));
@@ -2513,7 +2514,7 @@ void SprintHandler_HandleEvent(uint64_t argument1,int64_t argument2)
   }
   PlayerCharacter_ToggleControllerSprint((uint64_t)(pPlayer_2));
 finish:
-  *(uint32_t *)(argument2 + 0x24) = 2;
+  *(uint32_t *)&((fields::ButtonEvent *)apEvent)->eHandled = 2;
   return;
 }
 }   // namespace ns_SprintHandler_HandleEvent
@@ -2701,18 +2702,18 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
 
 // @f4 0x140f4a510
 namespace ns_ToggleRunHandler_HandleEvent {
-__m128 ToggleRunHandler_HandleEvent(uint64_t arg1, uint64_t arg2)
+__m128 ToggleRunHandler_HandleEvent(uint64_t self, uint64_t apEvent)
 {
-    const float value31 = *reinterpret_cast<const float*>(arg2 + 0x38);
+    const float value31 = *reinterpret_cast<const float*>(apEvent + 0x38);
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) != value31)) {
-        const float value91 = *reinterpret_cast<const float*>(arg2 + 0x3c);
+        const float value91 = *reinterpret_cast<const float*>(apEvent + 0x3c);
         if (!(_mm_cvtss_f32(_mm_setzero_ps()) > value91)) {
-            const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+            const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x10);
             const uint8_t value191 = *reinterpret_cast<const uint8_t*>(value151 + 0x45);
             *reinterpret_cast<uint8_t*>(value151 + 0x45) = static_cast<uint8_t>(value191 == 0);
         }
     }
-    *reinterpret_cast<uint32_t*>(arg2 + 0x24) = 2;
+    *reinterpret_cast<uint32_t*>(apEvent + 0x24) = 2;
     return _mm_setzero_ps();
 }
 }   // namespace ns_ToggleRunHandler_HandleEvent
@@ -3057,16 +3058,16 @@ void ActivateHandler_HandleLoopingActivate(Object* apThis, Arg1* apArg1)
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x176, 2);
 	apThis->u34 = 1;
 	Type* v0 = (Type*)pPlayer_2;
-	Result1* r1 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
-	v0->ua5c = r1->u0;
+	Result1* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
+	v0->ua5c = activatePickRef->u0;
 	apArg1->u24 = 2;
 	if (!apThis->p28)
 	{
 	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &apThis->p28, str_Activation_Handler_Disable);
-	Type5_28* v1 = (Type5_28*)apThis->p28;
-	if (v1)
+	Type5_28* p282 = (Type5_28*)apThis->p28;
+	if (p282)
 	{
-	BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, v1->u0, 0x100, 0, 2);
+	BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p282->u0, 0x100, 0, 2);
 	}
 	}
 	}

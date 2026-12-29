@@ -556,25 +556,25 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 uint64_t ScrapHeap_Allocate(uint64_t, uint64_t, uint64_t);
 
-uint64_t * BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor(uint64_t *argument1,uint64_t argument2)
+uint64_t * BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor(uint64_t *self,uint64_t auiBufferSize)
 
 {
   uint64_t value1;
 
-  *(uint32_t *)(argument1 + 1) = 0;
-  argument1[2] = 0;
-  *(uint8_t *)(argument1 + 3) = 0;
-  argument1[5] = 0;
-  argument1[6] = 0;
-  *argument1 = (uint64_t)BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable;
-  argument1[4] = argument2;
+  *(uint32_t *)(self + 1) = 0;
+  self[2] = 0;
+  *(uint8_t *)(self + 3) = 0;
+  self[5] = 0;
+  self[6] = 0;
+  *self = (uint64_t)BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable;
+  self[4] = auiBufferSize;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
   value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-  value1 = ScrapHeap_Allocate((uint64_t)(value1),(uint64_t)(argument2),(uint64_t)(8));
-  argument1[6] = value1;
-  return argument1;
+  value1 = ScrapHeap_Allocate((uint64_t)(value1),(uint64_t)(auiBufferSize),(uint64_t)(8));
+  self[6] = value1;
+  return self;
 }
 }   // namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor
 

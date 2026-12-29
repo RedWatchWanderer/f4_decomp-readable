@@ -19,6 +19,8 @@
 #include "shared/NiColorA.h"
 #include "shared/RefObject.h"
 #include "shared/RefCounted.h"
+#include "fields/BSLightingShaderMaterialFace.h"
+#include "fields/BSLightingShaderMaterialMultiLayerParallax.h"
 
 // @f4 0x142825a00
 namespace ns_BSLightingShaderMaterialBase_ctor {
@@ -7269,18 +7271,18 @@ namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet {
 extern uint64_t BSGraphics_gState_pDefaultTextureWhite_m_pObject;
 extern uint64_t BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 
-void BSLightingShaderMaterialFace_OnLoadTextureSet(uint8_t* self, uint8_t* a1)
+void BSLightingShaderMaterialFace_OnLoadTextureSet(uint8_t* self, uint8_t* apTextureSet)
 {
     uint64_t v0;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x158))(a1, 0, (self + 0x48), (uint8_t)0x1);
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x158))(a1, (0 + 1), (self + 0x50), 0);
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x158))(a1, (0 + 2), (self + 0x58), 0);
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x158))(a1, (0 + 7), (self + 0x60), 0);
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x158))(a1, 3, (self + 0x68), (uint8_t)0x1);
-    t0 = *(uint64_t*)(self + 0x60);
+    int32_t interlockedDecrement;
+    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, 0, (self + 0x48), (uint8_t)0x1);
+    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, (0 + 1), (self + 0x50), 0);
+    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, (0 + 2), (self + 0x58), 0);
+    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, (0 + 7), (self + 0x60), 0);
+    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, 3, (self + 0x68), (uint8_t)0x1);
+    t0 = *(uint64_t *)&((fields::BSLightingShaderMaterialFace *)self)->spSmoothnessSpecMaskTexture_m_pObject;
     if ((t0 == BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)) {
         t1 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
         if ((t0 != t1)) {
@@ -7290,16 +7292,16 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet(uint8_t* self, uint8_t* a1)
             } else {
                 v0 = (uint64_t)0;
             }
-            *(uint64_t*)(self + 0x60) = v0;
+            *(uint64_t *)&((fields::BSLightingShaderMaterialFace *)self)->spSmoothnessSpecMaskTexture_m_pObject = v0;
             if ((t0 != (uint64_t)0)) {
-                r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-                if ((r2 == 0)) {
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+                if ((interlockedDecrement == 0)) {
                     ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
                 }
             }
         }
     }
-    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(a1) + 0x158))(a1, (0 + 5), (self + 0xc0), 0);
+    ((void (*)(uint8_t*, uint32_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apTextureSet) + 0x158))(apTextureSet, (0 + 5), (self + 0xc0), 0);
 }
 }   // namespace ns_BSLightingShaderMaterialFace_OnLoadTextureSet
 
@@ -9053,37 +9055,37 @@ extern uint64_t BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
 extern uint64_t BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 void BSLightingShaderMaterialBase_ctor();
 
-uint64_t * BSLightingShaderMaterialMultiLayerParallax_ctor(uint64_t *argument1)
+uint64_t * BSLightingShaderMaterialMultiLayerParallax_ctor(uint64_t *self)
 
 {
   int64_t value1;
 
   BSLightingShaderMaterialBase_ctor();
-  *argument1 = (uint64_t)BSLightingShaderMaterialMultiLayerParallax_vftable;
-  argument1[0x18] = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+  *self = (uint64_t)BSLightingShaderMaterialMultiLayerParallax_vftable;
+  self[0x18] = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
   value1 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
   if (BSGraphics_gState_pDefaultTextureNormalMap_m_pObject != 0) {
         _InterlockedIncrement((long *)((int *)(BSGraphics_gState_pDefaultTextureNormalMap_m_pObject + 8)));
   }
-  argument1[0x18] = value1;
-  argument1[0x19] = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
+  self[0x18] = value1;
+  self[0x19] = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
   value1 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
   if (BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject != 0) {
         _InterlockedIncrement((long *)((int *)(BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject + 8)));
   }
-  argument1[0x19] = value1;
-  argument1[0x1a] = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+  self[0x19] = value1;
+  self[0x1a] = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
   value1 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
   if (BSGraphics_gState_pDefaultTextureNormalMap_m_pObject != 0) {
         _InterlockedIncrement((long *)((int *)(BSGraphics_gState_pDefaultTextureNormalMap_m_pObject + 8)));
   }
-  argument1[0x1a] = value1;
-  *(uint32_t *)(argument1 + 0x1b) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0xdc) = 0x3f800000;
-  *(uint32_t *)(argument1 + 0x1c) = 0x3f800000;
-  *(uint32_t *)((int64_t)argument1 + 0xe4) = 0x3f800000;
-  *(uint32_t *)(argument1 + 0x1d) = 0x3f800000;
-  return argument1;
+  self[0x1a] = value1;
+  *(uint32_t *)(self + 0x1b) = 0;
+  *(uint32_t *)&((fields::BSLightingShaderMaterialMultiLayerParallax *)self)->fParallaxRefractionScale = 0x3f800000;
+  *(uint32_t *)(self + 0x1c) = 0x3f800000;
+  *(uint32_t *)&((fields::BSLightingShaderMaterialMultiLayerParallax *)self)->fParallaxInnerLayerVScale = 0x3f800000;
+  *(uint32_t *)(self + 0x1d) = 0x3f800000;
+  return self;
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_ctor
 
@@ -9760,30 +9762,30 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, uint64_t kStream)
 {
     BSLightingShaderMaterialBase_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(value2)->Invoke(arg1 + 0xd8, 4);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(value2)->Invoke(self + 0xd8, 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_55*>(value6)->Invoke(arg1 + 0xdc, 4);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_55*>(value6)->Invoke(self + 0xdc, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_76*>(value10)->Invoke(arg1 + 0xe0, 4);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_76*>(value10)->Invoke(self + 0xe0, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
-    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_97*>(value14)->Invoke(arg1 + 0xe4, 4);
+    const uint64_t value14 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_97*>(value14)->Invoke(self + 0xe4, 4);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
-    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    const uint32_t value18 = *reinterpret_cast<const uint32_t*>(kStream + 0x8);
     if (!(value18 <= 0x4a)) {
-        const uint64_t value19 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
+        const uint64_t value19 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
         const uint64_t value20 = *reinterpret_cast<const uint64_t*>(value19);
-        const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->Invoke(arg1 + 0xe8, 4);
+        const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->Invoke(self + 0xe8, 4);
         *reinterpret_cast<uint64_t*>(value19 + 0x8) = (*reinterpret_cast<const uint64_t*>(value19 + 0x8) + callResult6);
         return callResult6;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0xe8) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0xe8) = 0;
     return callResult5;
 }
 }   // namespace ns_BSLightingShaderMaterialMultiLayerParallax_LoadBinary
@@ -11007,19 +11009,19 @@ public:
 extern uint64_t BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 extern uint64_t BSGraphics_gState_pDefaultTextureWhite_m_pObject;
 
-void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t arg1, uint64_t arg2)
+void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTextureSet)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_24*>(value151 + 0x158))(arg2, 0, arg1 + 0x48, 1);
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_3b*>(value421 + 0x158))(arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), arg1 + 0x50, 0);
-    const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_52*>(value651 + 0x158))(arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), arg1 + 0x58, 0);
-    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_69*>(value881 + 0x158))(arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), arg1 + 0x60, 0);
-    const uint64_t value1111 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_81*>(value1111 + 0x158))(arg2, 3, arg1 + 0x68, 1);
-    const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_24*>(value151 + 0x158))(apTextureSet, 0, self + 0x48, 1);
+    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_3b*>(value421 + 0x158))(apTextureSet, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), self + 0x50, 0);
+    const uint64_t value651 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_52*>(value651 + 0x158))(apTextureSet, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), self + 0x58, 0);
+    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_69*>(value881 + 0x158))(apTextureSet, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), self + 0x60, 0);
+    const uint64_t value1111 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_81*>(value1111 + 0x158))(apTextureSet, 3, self + 0x68, 1);
+    const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     const uint64_t value1391 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (!(value1351 != value1391)) {
         const uint64_t value1481 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
@@ -11027,7 +11029,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t arg1, uint64_t arg2)
             if (!(value1481 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1481)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg1 + 0x60) = value1481;
+            *reinterpret_cast<uint64_t*>(self + 0x60) = value1481;
             if (!(value1351 == 0)) {
                 const uint32_t atomicValue1781 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1351)->value));
                 if (!(atomicValue1781 != 0)) {
@@ -11060,19 +11062,19 @@ public:
 extern uint64_t BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 extern uint64_t BSGraphics_gState_pDefaultTextureWhite_m_pObject;
 
-void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uint64_t apTextureSet, uint64_t apInHandles)
 {
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_33*>(value211 + 0x150))(arg2, arg3, 0, arg1 + 0x48, 1);
-    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_52*>(value571 + 0x150))(arg2, arg3 + 0x8, 1, arg1 + 0x50, 0);
-    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_71*>(value881 + 0x150))(arg2, arg3 + 0x10, 2, arg1 + 0x58, 0);
-    const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_90*>(value1191 + 0x150))(arg2, arg3 + 0x38, 7, arg1 + 0x60, 0);
-    const uint64_t value1501 = *reinterpret_cast<const uint64_t*>(arg2);
-    (*reinterpret_cast<const MemberCallback_af*>(value1501 + 0x150))(arg2, arg3 + 0x18, 3, arg1 + 0x68, 1);
-    const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_33*>(value211 + 0x150))(apTextureSet, apInHandles, 0, self + 0x48, 1);
+    const uint64_t value571 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_52*>(value571 + 0x150))(apTextureSet, apInHandles + 0x8, 1, self + 0x50, 0);
+    const uint64_t value881 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_71*>(value881 + 0x150))(apTextureSet, apInHandles + 0x10, 2, self + 0x58, 0);
+    const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_90*>(value1191 + 0x150))(apTextureSet, apInHandles + 0x38, 7, self + 0x60, 0);
+    const uint64_t value1501 = *reinterpret_cast<const uint64_t*>(apTextureSet);
+    (*reinterpret_cast<const MemberCallback_af*>(value1501 + 0x150))(apTextureSet, apInHandles + 0x18, 3, self + 0x68, 1);
+    const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self + 0x60);
     const uint64_t value1851 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
     if (!(value1811 != value1851)) {
         const uint64_t value1941 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
@@ -11080,7 +11082,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t arg1, uin
             if (!(value1941 == 0)) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value1941)->value);
             }
-            *reinterpret_cast<uint64_t*>(arg1 + 0x60) = value1941;
+            *reinterpret_cast<uint64_t*>(self + 0x60) = value1941;
             if (!(value1811 == 0)) {
                 const uint32_t atomicValue2241 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1811)->value));
                 if (!(atomicValue2241 != 0)) {

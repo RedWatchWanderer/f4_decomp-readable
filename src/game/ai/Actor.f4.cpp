@@ -42,6 +42,7 @@
 #include "shared/IAIWorldLocation.h"
 #include "shared/IAIWorldLocationHandle.h"
 #include "shared/NiTFlags.h"
+#include "fields/Actor.h"
 
 // @f4 0x140d6ddb0
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -9552,10 +9553,10 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *a1)
+void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *apTarget)
 {
     int64_t v3;
-    char v4;
+    char pParentCell2;
     uint8_t *v5;
     uint8_t *this_00;
     uint8_t *v6;
@@ -9566,17 +9567,17 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *a1)
     uint8_t s40[40];
 
     MemoryContextScope ctx0(0x6d);
-    if ((a1 != (uint8_t *)0x0) && (v4 = (*(char (**)(uint8_t *, uint64_t))(*(int64_t *)a1 + 0x600))(a1,0), v4 != '\0')) {
-        v5 = TESObjectCELL_GetLocation(*(uint8_t **)(self + 0xb8));
-        BGSDiscoverDeadBodyEvent_ctor(s68,(uint8_t *)self,(uint8_t *)a1,v5);
+    if ((apTarget != (uint8_t *)0x0) && (pParentCell2 = (*(char (**)(uint8_t *, uint64_t))(*(int64_t *)apTarget + 0x600))(apTarget,0), pParentCell2 != '\0')) {
+        v5 = TESObjectCELL_GetLocation(*(uint8_t * *)&((fields::Actor *)self)->pParentCell);
+        BGSDiscoverDeadBodyEvent_ctor(s68,(uint8_t *)self,(uint8_t *)apTarget,v5);
         this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
         BGSStoryEventManager_AddEvent(this_00,BGSDiscoverDeadBodyEvent_uiIndex,s68);
-        if (!((*(uint8_t **)(self + 0xe0) == (uint8_t *)0x0) || (v6 = TESNPC_ComputeCorpseOverrideInteruptPackage(*(uint8_t **)(self + 0xe0),self), v6 == (uint8_t *)0x0))) {
+        if (!((*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference == (uint8_t *)0x0) || (v6 = TESNPC_ComputeCorpseOverrideInteruptPackage(*(uint8_t * *)&((fields::Actor *)self)->data_pObjectReference,self), v6 == (uint8_t *)0x0))) {
             Actor_EndInterruptPackage(self,false);
             TESPackage_InitializeChosenPackage(v6,self);
-            AIProcess_SetCurrentPackage(*(uint8_t **)(self + 0x300),v6,self);
-            if ((v6[0x24] == (uint8_t)0x12) && (v3 = *(int64_t *)(*(int64_t *)(self + 0x300) + 0x28), v3 != 0)) {
-                v7 = TESObjectREFR_GetHandle((uint8_t *)a1,(uint8_t *)(&home_10));
+            AIProcess_SetCurrentPackage(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess,v6,self);
+            if ((v6[0x24] == (uint8_t)0x12) && (v3 = *(int64_t *)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x28), v3 != 0)) {
+                v7 = TESObjectREFR_GetHandle((uint8_t *)apTarget,(uint8_t *)(&home_10));
                 BGSPackageDataList_RemapInterruptData((uint8_t *)(v3 + 8),1,1,(uint64_t)v7);
             }
         }
@@ -9585,24 +9586,24 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *a1)
             *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 0x400006;
             PackageLocation_ctor(s40);
             PackageLocation_SetLocType(s40,0);
-            PackageLocation_SetLocReference(s40,(uint8_t *)a1);
+            PackageLocation_SetLocReference(s40,(uint8_t *)apTarget);
             PackageLocation_SetRadius(s40,100);
             TESPackage_SetPackageLocation(v6,s40);
             PackageTarget_ctor((uint8_t *)s58);
             TESPackage_SetPackageTarget(v6,s58);
             *(uint32_t *)(v6 + 0xc0) = 0x10;
             PackageTarget_SetTargType(*(uint8_t **)(v6 + 0x40),0);
-            PackageTarget_SetTargReference(*(uint8_t **)(v6 + 0x40),(uint8_t *)a1);
+            PackageTarget_SetTargReference(*(uint8_t **)(v6 + 0x40),(uint8_t *)apTarget);
             TESPackage_SetIsCreated(v6,true);
-            AIProcess_ComputeLastTimeProcessed(*(uint8_t **)(self + 0x300));
-            if (*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20) != (uint8_t *)0x0) {
-                TESPackage_CopyAllFlags(v6,*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20));
+            AIProcess_ComputeLastTimeProcessed(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess);
+            if (*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20) != (uint8_t *)0x0) {
+                TESPackage_CopyAllFlags(v6,*(uint8_t **)(*(int64_t *)&((fields::Actor *)self)->pCurrentProcess + 0x20));
             }
             (*(void (**)(uint8_t *, uint8_t *, char, bool, uint8_t))(*(int64_t *)self + 2000))(self,v6,1,true,0);
-            if (*(uint8_t **)(a1 + 0x300) != (uint8_t *)0x0) {
-                AIProcess_SetGreetingFlag(*(uint8_t **)(a1 + 0x300),true);
+            if (*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess != (uint8_t *)0x0) {
+                AIProcess_SetGreetingFlag(*(uint8_t * *)&((fields::Actor *)apTarget)->pCurrentProcess,true);
             }
-            *(float *)(a1 + 0x388) = fCheckDeadBodyTimer_uValue_str;
+            ((fields::Actor *)apTarget)->fCheckMyDeadBodyTimer = fCheckDeadBodyTimer_uValue_str;
             PackageTarget_dtor(s58);
             PackageLocation_dtor(s40);
         }

@@ -186,9 +186,9 @@ public:
 	uint64_t unk30;
 	uint64_t unk38;
 	uint64_t unk40;
-	uint64_t IndexToFormIDMap_pTerminator;
+	uint64_t unk48;
 	uint64_t unk50;
-	uint64_t IndexToFormIDMap_pTable;
+	uint64_t unk58;
 	uint64_t unk60;
 };
 

@@ -11,6 +11,7 @@
 #include <string.h>
 #include "NiAVObject.h"
 #include "NiPoint4.h"
+#include "fields/NiOBBox.h"
 
 // @f4 0x141c03560
 namespace ns_NiOBBNode_dtor {
@@ -27,15 +28,15 @@ public:
 
 extern unsigned char NiOBBNode_vftable[];
 
-uint64_t NiOBBNode_dtor(uint64_t arg1)
+uint64_t NiOBBNode_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x88);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x88);
     if (value2 == 0) {
         return reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value2)->Invoke(1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x90);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x90);
     if (value5 == 0) {
         return callResult1;
     }
@@ -348,21 +349,21 @@ struct RayNode
     int m_0x88;
     int NiOBBNode_FindIntersections(void* a1, void* a2, void* a3, void* a4, void* a5, int a6);
 };
-int RayNode::NiOBBNode_FindIntersections(void* a1, void* a2, void* a3, void* a4, void* a5, int a6)
+int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, void* pick, void* bIntersects, int pObj)
 
 {
 
-    if (a6 != m_0x88)
+    if (pObj != m_0x88)
 
     {
 
-        context.NiOBBox_Transform((char*)a5 + 0x70);
+        context.NiOBBox_Transform((char*)bIntersects + 0x70);
 
-        m_0x88 = a6;
+        m_0x88 = pObj;
 
     }
 
-    if (!context.NiOBBox_TestIntersection_NiPoint3(a1, a2))
+    if (!context.NiOBBox_TestIntersection_NiPoint3(self, origin))
 
         return 0;
 
@@ -372,7 +373,7 @@ int RayNode::NiOBBNode_FindIntersections(void* a1, void* a2, void* a3, void* a4,
 
     {
 
-        result = m_0x80->Test(a1, a2, a3, a4, a5, a6);
+        result = m_0x80->Test(self, origin, dir, pick, bIntersects, pObj);
 
         if (result >= 1)
 
@@ -384,7 +385,7 @@ int RayNode::NiOBBNode_FindIntersections(void* a1, void* a2, void* a3, void* a4,
 
     {
 
-        result = m_0x84->Test(a1, a2, a3, a4, a5, a6);
+        result = m_0x84->Test(self, origin, dir, pick, bIntersects, pObj);
 
         if (result >= 1)
 
@@ -796,9 +797,9 @@ void NiOBBNode_SetChangeStamp(Obj* self, int v) { self->m_value = v; }
 namespace ns_NiOBBox_SetRoot {
 // mov qword ptr [rcx + 0x78], rdx. // src: reasoned name
 
-void NiOBBox_SetRoot(void* self, void* a2, void* a3, void* a4)
+void NiOBBox_SetRoot(void* self, void* pRoot, void* a3, void* a4)
 {
-    *(void**)((char*)self + 0x78) = a2;
+    *(void* *)&((fields::NiOBBox *)self)->m_pRoot = pRoot;
 }
 }   // namespace ns_NiOBBox_SetRoot
 

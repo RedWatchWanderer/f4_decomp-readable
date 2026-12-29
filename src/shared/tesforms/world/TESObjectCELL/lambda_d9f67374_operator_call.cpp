@@ -649,54 +649,54 @@ struct LOADED_CELL_DATA {
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t EmittanceSourceRefMap_pTerminator;
+    uint64_t unk018;
     uint64_t unk020;
-    uint64_t EmittanceSourceRefMap_pTable;
+    uint64_t unk028;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t EmittanceLightRefMap_pTerminator;
+    uint64_t unk048;
     uint64_t unk050;
-    uint64_t EmittanceLightRefMap_pTable;
+    uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
     uint64_t unk070;
-    uint64_t MultiboundRefMap_pTerminator;
+    uint64_t unk078;
     uint64_t unk080;
-    uint64_t MultiboundRefMap_pTable;
+    uint64_t unk088;
     uint64_t unk090;
     uint64_t unk098;
     uint64_t unk0A0;
-    uint64_t RefMultiboundMap_pTerminator;
+    uint64_t unk0A8;
     uint64_t unk0B0;
-    uint64_t RefMultiboundMap_pTable;
+    uint64_t unk0B8;
     BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator> CombinedGeometryA;   // 0C0
-    uint64_t AttachedTransitionCellA_pBuffer;
+    uint64_t unk0D8;
     uint64_t unk0E0;
     uint64_t unk0E8;
-    uint64_t AnimatedRefA_pBuffer;
+    uint64_t unk0F0;
     uint64_t unk0F8;
     uint64_t unk100;
-    uint64_t FlickeringLightA_pBuffer;
+    uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t MovingRefs_pBuffer;
+    uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
-    uint64_t DecalRefsA_pBuffer;
+    uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    uint64_t SkyActorsA_pBuffer;
+    uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t FlightAvoidAreasA_pBuffer;
+    uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
     BSReadWriteLock kWaterLock;                                             // 180
     BGSCombinedCellGeometryDB::Handle hCombinedGeometry;                    // 188
     NiPointer<QueuedFile> spCombinedGeometryFile;                           // 190
     uint64_t unk198;
-    uint64_t ActivatingRefs_m_pkNext;
+    uint64_t unk1A0;
     BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > WaterRefs;   // 1A8
     BSPortalGraph* pPortalGraph;                                            // 1B8
 };
@@ -723,9 +723,9 @@ public:
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unkA0;
-    uint64_t WaterSet_pTerminator;
+    uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t WaterSet_pTable;
+    uint64_t unkB8;
     BSSpinLock kSpinLock;                   // C0
     TESWorldSpace* pWorldSpace;             // C8
     LOADED_CELL_DATA* pLoadedData;          // D0

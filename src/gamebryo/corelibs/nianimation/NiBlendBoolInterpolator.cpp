@@ -28,8 +28,8 @@ void NiBlendInterpolator_CopyMembers();
 void NiBlendBoolInterpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiBlendInterpolator_CopyMembers();
-	unsigned char v0 = apThis->u48;
-	apArg1->u48 = (unsigned char)v0;
+	unsigned char u482 = apThis->u48;
+	apArg1->u48 = (unsigned char)u482;
 }
 }   // namespace ns_NiBlendBoolInterpolator_CopyMembers
 

@@ -197,7 +197,7 @@ struct Cls {
     float unk18;
 };
 
-extern "C" void BGSEntryPointFunction_MultiplyValueFunction(void* self, uint32_t count, uint8_t flag, void** items, void* arg5)
+extern "C" void BGSEntryPointFunction_MultiplyValueFunction(void* self, uint32_t count, uint8_t flag, void** items, void* apData)
 {
     if (count != 0) {
         return;
@@ -218,7 +218,7 @@ extern "C" void BGSEntryPointFunction_MultiplyValueFunction(void* self, uint32_t
             ++rax;
         } while (edx < r8d);
     }
-    Cls* rbx = static_cast<Cls*>(arg5);
+    Cls* rbx = static_cast<Cls*>(apData);
     if (rbx != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(rbx);
         int r = reinterpret_cast<int(*)(void*)>(vtbl[1])(rbx);
@@ -656,18 +656,18 @@ extern "C" int BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 extern "C" __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
 extern "C" __m128 xmm_80000000800000008000000080000000;
 
-extern "C" void BGSEntryPointFunction_NegativeAbsoluteValueFunction(int a1, int a2, uint8_t a3, void** a4, void* a5)
+extern "C" void BGSEntryPointFunction_NegativeAbsoluteValueFunction(int apPerkOwner, int aeFunctionType, uint8_t acArgumentCount, void** apFunctionArgument, void* apData)
 {
-    if (a2 != 0) {
+    if (aeFunctionType != 0) {
         return;
     }
-    uint32_t edx = a3;
+    uint32_t edx = acArgumentCount;
     if (BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount != (int)edx) {
         return;
     }
     uint32_t ecx = 0;
-    if (a3 != 0) {
-        void** rax = a4;
+    if (acArgumentCount != 0) {
+        void** rax = apFunctionArgument;
         do {
             if (*rax == nullptr) {
                 return;
@@ -676,14 +676,14 @@ extern "C" void BGSEntryPointFunction_NegativeAbsoluteValueFunction(int a1, int 
             ++rax;
         } while (ecx < edx);
     }
-    if (a5 != nullptr) {
-        void** vtable = *static_cast<void***>(a5);
-        int result = reinterpret_cast<int(__fastcall*)(void*)>(vtable[1])(a5);
+    if (apData != nullptr) {
+        void** vtable = *static_cast<void***>(apData);
+        int result = reinterpret_cast<int(__fastcall*)(void*)>(vtable[1])(apData);
         if (result != 0) {
             return;
         }
     }
-    float* rax = static_cast<float*>(*a4);
+    float* rax = static_cast<float*>(*apFunctionArgument);
     __m128 xmm0 = _mm_load_ss(rax);
     xmm0 = _mm_and_ps(xmm0, xmm_7fffffff7fffffff7fffffff7fffffff);
     xmm0 = _mm_xor_ps(xmm0, xmm_80000000800000008000000080000000);
@@ -787,18 +787,18 @@ struct Cls {
     void* unk18;
 };
 
-extern "C" void BGSEntryPointFunction_SelectSpellFunction(void* a1, int a2, uint8_t a3, void** a4, Cls* a5)
+extern "C" void BGSEntryPointFunction_SelectSpellFunction(void* apPerkOwner, int aeFunctionType, uint8_t acArgumentCount, void** apFunctionArgument, Cls* apData)
 {
-    if (a2 != 4) {
+    if (aeFunctionType != 4) {
         return;
     }
-    uint32_t edx = a3;
+    uint32_t edx = acArgumentCount;
     if (BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount_4 != static_cast<int>(edx)) {
         return;
     }
     uint32_t ecx = 0;
-    if (a3 != 0) {
-        void** rax = a4;
+    if (acArgumentCount != 0) {
+        void** rax = apFunctionArgument;
         do {
             if (*rax == nullptr) {
                 return;
@@ -807,13 +807,13 @@ extern "C" void BGSEntryPointFunction_SelectSpellFunction(void* a1, int a2, uint
             ++rax;
         } while (ecx < edx);
     }
-    if (a5 != nullptr) {
-        int r = reinterpret_cast<int(*)(Cls*)>((*reinterpret_cast<void***>(a5))[1])(a5);
+    if (apData != nullptr) {
+        int r = reinterpret_cast<int(*)(Cls*)>((*reinterpret_cast<void***>(apData))[1])(apData);
         if (r != 5) {
             return;
         }
     }
-    *static_cast<void**>(*a4) = a5->unk18;
+    *static_cast<void**>(*apFunctionArgument) = apData->unk18;
 }
 }   // namespace ns_BGSEntryPointFunction_SelectSpellFunction
 
@@ -1187,19 +1187,19 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char ActorValueInfo_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t arg1, uint64_t arg2)
+void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t self, uint64_t apOwner)
 {
     uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x18);
     outputValue1 = value61;
     if (!(value61 == 0)) {
-        if (!(arg2 == 0)) {
-            const uint64_t callResult341 = TESForm_GetFile(arg2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+        if (!(apOwner == 0)) {
+            const uint64_t callResult341 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint32_t value521 = outputValue1;
             const uint64_t callResult561 = TESForm_GetFormByNumericID(value521);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(ActorValueInfo_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult881;
+            *reinterpret_cast<uint64_t*>(self + 0x18) = callResult881;
         }
     }
 }
@@ -1372,19 +1372,19 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char SpellItem_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-void BGSEntryPointFunctionDataSpellItem_InitItem(uint64_t arg1, uint64_t arg2)
+void BGSEntryPointFunctionDataSpellItem_InitItem(uint64_t self, uint64_t apOwner)
 {
     uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x18);
     outputValue1 = value61;
     if (!(value61 == 0)) {
-        if (!(arg2 == 0)) {
-            const uint64_t callResult341 = TESForm_GetFile(arg2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+        if (!(apOwner == 0)) {
+            const uint64_t callResult341 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
             const uint32_t value521 = outputValue1;
             const uint64_t callResult561 = TESForm_GetFormByNumericID(value521);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult881;
+            *reinterpret_cast<uint64_t*>(self + 0x18) = callResult881;
         }
     }
 }
@@ -1515,11 +1515,11 @@ struct EntryPointData {
 };
 
 // Builds the text with the thread-local form type overridden.  src: reasoned name
-bool BGSEntryPointFunctionDataText_LoadImpl(EntryPointData* self, void* a2)
+bool BGSEntryPointFunctionDataText_LoadImpl(EntryPointData* self, void* apFile)
 {
     int saved = etMemContextS;
     etMemContextS = 0x62;
-    BGSLocalizedString_LoadChunk((char*)self + 0x18, a2);
+    BGSLocalizedString_LoadChunk((char*)self + 0x18, apFile);
     etMemContextS = saved;
     return true;
 }

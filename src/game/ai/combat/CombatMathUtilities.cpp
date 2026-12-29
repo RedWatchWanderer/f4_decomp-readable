@@ -447,23 +447,23 @@ unsigned char CombatMathUtilities_CheckIntersection_SweptShape_Capsule(Object* a
 	Localm38 kLocalm38;
 	float v0 = apThis->fc;
 	kLocalm38.f0 = apThis->f8;
-	float v1 = apThis->f10;
+	float f102 = apThis->f10;
 	kLocalm38.f4 = v0;
-	float v2 = apThis->f14;
-	kLocalm38.f8 = v1;
-	float v3 = apThis->f18;
-	kLocalm38.fc = v2;
-	float v4 = apThis->f1c;
-	kLocalm38.f10 = v3;
-	float v5 = apThis->f20;
-	kLocalm38.f14 = v4;
-	float v6 = apThis->f28;
-	kLocalm38.f18 = v5;
-	float v7 = apThis->f2c;
-	kLocalm38.f1c = v6;
-	float v8 = apThis->f30;
-	kLocalm38.f20 = v7;
-	kLocalm38.f24 = v8;
+	float f142 = apThis->f14;
+	kLocalm38.f8 = f102;
+	float f182 = apThis->f18;
+	kLocalm38.fc = f142;
+	float f1c2 = apThis->f1c;
+	kLocalm38.f10 = f182;
+	float f202 = apThis->f20;
+	kLocalm38.f14 = f1c2;
+	float f282 = apThis->f28;
+	kLocalm38.f18 = f202;
+	float f2c2 = apThis->f2c;
+	kLocalm38.f1c = f282;
+	float f302 = apThis->f30;
+	kLocalm38.f20 = f2c2;
+	kLocalm38.f24 = f302;
 	float r0 = CombatMathUtilities_CalculateDistanceSquared_Parallelogram(&kLocalm38, &apArg1->k4);
 	return ((apThis->f24 + apArg1->f20) * (apThis->f24 + apArg1->f20)) >= r0;
 }
@@ -19503,16 +19503,16 @@ struct Vec146 {
 extern void CombatMathUtilities_CalculateSupport_Capsule(void*, void*, void*);
 extern void CombatMathUtilities_CalculateSupport_Cone(void*, void*, void*);
 
-Vec146 CombatMathUtilities_CalculateSupport_Capsule_Cone(void* p2, void* p3, Vec146* v)
+Vec146 CombatMathUtilities_CalculateSupport_Capsule_Cone(void* arShape1, void* arShape2, Vec146* v)
 {
     Vec146 o1;
-    CombatMathUtilities_CalculateSupport_Capsule(&o1, p2, v);
+    CombatMathUtilities_CalculateSupport_Capsule(&o1, arShape1, v);
     Vec146 o2;
     o2.x = -v->x;
     o2.y = -v->y;
     o2.z = -v->z;
     Vec146 o3;
-    CombatMathUtilities_CalculateSupport_Cone(&o3, p3, &o2);
+    CombatMathUtilities_CalculateSupport_Cone(&o3, arShape2, &o2);
     Vec146 r;
     r.x = o1.x - o3.x;
     r.y = o1.y - o3.y;

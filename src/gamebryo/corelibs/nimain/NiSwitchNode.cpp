@@ -55,8 +55,8 @@ void NiSwitchNode_CopyMembers(Object* apThis, Arg1* apArg1, unsigned __int64 aui
 	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&apArg1->k150, apThis->u162);
 	NiNode_CopyMembers(apThis, apArg1, auiArg2);
 	apArg1->u140 = (unsigned short)apThis->u140;
-	unsigned int v0 = apThis->u144;
-	apArg1->u144 = v0;
+	unsigned int u1442 = apThis->u144;
+	apArg1->u144 = u1442;
 }
 }   // namespace ns_NiSwitchNode_CopyMembers
 
@@ -82,16 +82,16 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiSwitchNode_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t NiSwitchNode_LoadBinary(uint64_t self, uint64_t kStream)
 {
     NiNode_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba7350_39*>(value2)->Invoke(arg1 + 0x140, 2);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba7350_39*>(value2)->Invoke(self + 0x140, 2);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141ba7350_5a*>(value6)->Invoke(arg1 + 0x144, 4);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(kStream + 0x398);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141ba7350_5a*>(value6)->Invoke(self + 0x144, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x140) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x140) | 2);
+    *reinterpret_cast<uint16_t*>(self + 0x140) = (*reinterpret_cast<const uint16_t*>(self + 0x140) | 2);
     return callResult3;
 }
 }   // namespace ns_NiSwitchNode_LoadBinary
@@ -449,12 +449,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiSwitchNode_DetachChild(uint64_t arg1, uint64_t arg2)
+uint64_t NiSwitchNode_DetachChild(uint64_t self, uint64_t pkChild)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7680_15*>(value41 + 0x1e0))(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7680_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;
@@ -484,12 +484,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiSwitchNode_DetachChildAt(uint64_t arg1, uint64_t arg2)
+uint64_t NiSwitchNode_DetachChildAt(uint64_t self, uint64_t i)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7800_15*>(value41 + 0x1f0))(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7800_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;
@@ -600,12 +600,12 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiSwitchNode_SetAt(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t NiSwitchNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
     uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
     outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7960_15*>(value41 + 0x200))(arg1, arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7960_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value271 = outputValue1;
     if (value271 == 0) {
         return callResult211;
@@ -1778,12 +1778,12 @@ uint64_t NiNode_dtor(uint64_t);
 
 extern unsigned char NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable[];
 
-uint64_t NiSwitchNode_dtor(uint64_t arg1)
+uint64_t NiSwitchNode_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x150) = reinterpret_cast<uintptr_t>(NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x158);
+    *reinterpret_cast<uint64_t*>(self + 0x150) = reinterpret_cast<uintptr_t>(NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x158);
     NiFree_NiMemoryDefines(value2);
-    return NiNode_dtor(arg1);
+    return NiNode_dtor(self);
 }
 }   // namespace ns_NiSwitchNode_dtor
 

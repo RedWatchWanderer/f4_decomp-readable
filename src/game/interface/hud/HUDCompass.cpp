@@ -309,23 +309,23 @@ uint64_t BSGFxDisplayObjectScopedUpdate_ctor(uint64_t, uint64_t);
 void BSGFxDisplayObjectScopedUpdate_SetVisible(uint64_t, uint64_t);
 void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t);
 
-uint64_t * PowerArmorHUDCompass_ctor(uint64_t *argument1,uint64_t argument2,uint64_t argument3)
+uint64_t * PowerArmorHUDCompass_ctor(uint64_t *self,uint64_t arFlashObject,uint64_t apMemberName)
 
 {
   uint64_t value1;
   uint8_t value2 [464];
 
   value1 = nsHUDModes_QPowerArmorGeometryModesA();
-  HUDCompassBase_ctor((uint64_t)(argument1),(uint64_t)(argument2),(uint64_t)(argument3),(uint64_t)(value1));
-  *argument1 = (uint64_t)PowerArmorHUDCompass_vftable_BSGFxDisplayObject;
-  argument1[10] = (uint64_t)PowerArmorHUDCompass_vftable_BSTEventSink;
-  value1 = BSGFxDisplayObjectScopedUpdate_ctor((uint64_t)(value2),(uint64_t)(argument1 + 0x1f));
+  HUDCompassBase_ctor((uint64_t)(self),(uint64_t)(arFlashObject),(uint64_t)(apMemberName),(uint64_t)(value1));
+  *self = (uint64_t)PowerArmorHUDCompass_vftable_BSGFxDisplayObject;
+  self[10] = (uint64_t)PowerArmorHUDCompass_vftable_BSTEventSink;
+  value1 = BSGFxDisplayObjectScopedUpdate_ctor((uint64_t)(value2),(uint64_t)(self + 0x1f));
   BSGFxDisplayObjectScopedUpdate_SetVisible((uint64_t)(value1),(uint64_t)(0));
   BSGFxDisplayObjectScopedUpdate_dtor((uint64_t)(value2));
-  value1 = BSGFxDisplayObjectScopedUpdate_ctor((uint64_t)(value2),(uint64_t)(argument1 + 0x35));
+  value1 = BSGFxDisplayObjectScopedUpdate_ctor((uint64_t)(value2),(uint64_t)(self + 0x35));
   BSGFxDisplayObjectScopedUpdate_SetVisible((uint64_t)(value1),(uint64_t)(0));
   BSGFxDisplayObjectScopedUpdate_dtor((uint64_t)(value2));
-  return argument1;
+  return self;
 }
 }   // namespace ns_PowerArmorHUDCompass_ctor
 

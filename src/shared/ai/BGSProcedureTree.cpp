@@ -28,6 +28,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "shared/IAIWorldLocation.h"
 #include "AIProcess.h"
+#include "fields/BGSProcedureTreeBranch.h"
 
 // @f4 0x140705700
 namespace ns_BGSProcedureTree_lambda_3763db3e_ctor {
@@ -1491,31 +1492,31 @@ namespace ns_BGSProcedureTreeBranch_InitItem {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
 void TESCondition_InitItem(uint64_t);
 
-void BGSProcedureTreeBranch_InitItem(int64_t argument1,uint64_t argument2)
+void BGSProcedureTreeBranch_InitItem(int64_t self,uint64_t apForm)
 
 {
 
-  int64_t *value1;
+  int64_t *childrenA_pBuffer;
 
-  int64_t value2;
+  int64_t index;
 
   uint64_t value3;
 
-  TESCondition_InitItem((uint64_t)(argument1 + 8));
+  TESCondition_InitItem((uint64_t)(self + 8));
 
-  if (*(uint32_t *)(argument1 + 0x20) != 0) {
+  if (((fields::BGSProcedureTreeBranch *)self)->ChildrenA_iSize != 0) {
 
-    value3 = (uint64_t)*(uint32_t *)(argument1 + 0x20);
+    value3 = (uint64_t)((fields::BGSProcedureTreeBranch *)self)->ChildrenA_iSize;
 
-    value2 = 0;
+    index = 0;
 
     do {
 
-      value1 = *(int64_t **)(value2 + *(int64_t *)(argument1 + 0x10));
+      childrenA_pBuffer = *(int64_t **)(index + *(int64_t *)&((fields::BGSProcedureTreeBranch *)self)->ChildrenA_pBuffer);
 
-      (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x10)))((uint64_t)(value1), (uint64_t)(argument2));
+      (*reinterpret_cast<const StoredCallback1*>((*childrenA_pBuffer + 0x10)))((uint64_t)(childrenA_pBuffer), (uint64_t)(apForm));
 
-      value2 = value2 + 8;
+      index = index + 8;
 
       value3 = value3 - 1;
 
@@ -1849,19 +1850,19 @@ public:
 
 extern unsigned char str_empty[];
 
-uint64_t BGSProcedureTreeOneChildExecState_SaveGame(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSaveGameBuffer, uint64_t apCustomData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_24*>(value1)->Invoke();
         const uint64_t callResult2 = BSFixedString_QString(callResult1);
-        BGSSaveGameBuffer_SaveString(arg2, callResult2, 0);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult2, 0);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
-        return reinterpret_cast<DispatchInterface_59*>(value6)->Invoke(arg2, arg3);
+        return reinterpret_cast<DispatchInterface_59*>(value6)->Invoke(apSaveGameBuffer, apCustomData);
     }
-    return BGSSaveGameBuffer_SaveString(arg2, reinterpret_cast<uintptr_t>(str_empty), 0);
+    return BGSSaveGameBuffer_SaveString(apSaveGameBuffer, reinterpret_cast<uintptr_t>(str_empty), 0);
 }
 }   // namespace ns_BGSProcedureTreeOneChildExecState_SaveGame
 
@@ -3818,10 +3819,10 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
     if (((unsigned int)(apSaveGameBuffer->m14 + 4)) > apSaveGameBuffer->m10)
     {
         int value2 = apSaveGameBuffer->m14 + 4;
-        int value3 = apThis->iPermutationArrayIndex;
+        int iPermutationArrayIndex2 = apThis->iPermutationArrayIndex;
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->m14 + 4);
         value5 = value2;
-        value6 = value3;
+        value6 = iPermutationArrayIndex2;
     }
     (*(int*)((uint8_t*)apSaveGameBuffer->m8 + ((unsigned int)apSaveGameBuffer->m14))) = value6;
     apSaveGameBuffer->m14 = value5;

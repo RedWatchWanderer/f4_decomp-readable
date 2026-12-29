@@ -756,11 +756,11 @@ namespace ns_BGSGameScriptProfiler_lambda_9744c104_operator_call {
 void BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSGameScriptProfiler_lambda_9744c104_operator_call(char* arg0, char* arg1, char* arg2)
+uint32_t BGSGameScriptProfiler_lambda_9744c104_operator_call(char* self, char* arg1, char* apLog)
 {
-    if (arg2 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(value1, arg2);
+    if (apLog != 0) {
+        char* value1 = *reinterpret_cast<char**>(self);
+        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(value1, apLog);
     }
     return 1;
 }
@@ -776,11 +776,11 @@ struct TargetContainer {
     void* unk_field_0;
 };
 
-int32_t BGSGameScriptProfiler_lambda_626e4db4_operator_call(TargetContainer* self, void* param_rdx, void* param_r8)
+int32_t BGSGameScriptProfiler_lambda_626e4db4_operator_call(TargetContainer* self, void* param_rdx, void* apLog)
 {
-    if (param_r8 != nullptr)
+    if (apLog != nullptr)
     {
-        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(self->unk_field_0, param_r8);
+        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(self->unk_field_0, apLog);
     }
 
     return 1;
@@ -797,11 +797,11 @@ struct TargetContainer {
     void* unk_field_0;
 };
 
-int32_t BGSGameScriptProfiler_lambda_047ca443_operator_call(TargetContainer* self, void* param_rdx, void* param_r8)
+int32_t BGSGameScriptProfiler_lambda_047ca443_operator_call(TargetContainer* self, void* param_rdx, void* apLog)
 {
-    if (param_r8 != nullptr)
+    if (apLog != nullptr)
     {
-        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(self->unk_field_0, param_r8);
+        BGSGameScriptProfiler_lambda_4b4d6ab8_operator_call(self->unk_field_0, apLog);
     }
 
     return 1;
@@ -812,15 +812,15 @@ int32_t BGSGameScriptProfiler_lambda_047ca443_operator_call(TargetContainer* sel
 namespace ns_BGSGameScriptProfiler_lambda_19d7f555_ctor {
 uint64_t BSFixedString_ctor_2();
 
-uint64_t BGSGameScriptProfiler_lambda_19d7f555_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t BGSGameScriptProfiler_lambda_19d7f555_ctor(uint64_t self, uint64_t _ScriptName, uint64_t _EmptyHandle, uint64_t _SelfHandle, uint64_t _RetVal)
 {
     BSFixedString_ctor_2();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value4;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg5;
-    return arg1;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(_EmptyHandle);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(_SelfHandle);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = value4;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = _RetVal;
+    return self;
 }
 }   // namespace ns_BGSGameScriptProfiler_lambda_19d7f555_ctor
 
@@ -2583,12 +2583,12 @@ void BSFixedString_dtor(char*);
 void BSScript_Variable_Cleanup(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void GameScript_RawProfileCallQuery_dtor(char* p0)
+void GameScript_RawProfileCallQuery_dtor(char* self)
 {
-    BSFixedString_dtor((p0 + 0x28));
-    BSFixedString_dtor((p0 + 0x20));
-    BSFixedString_dtor((p0 + 0x18));
-    BSScript_Variable_Cleanup((p0 + 0x8));
+    BSFixedString_dtor((self + 0x28));
+    BSFixedString_dtor((self + 0x20));
+    BSFixedString_dtor((self + 0x18));
+    BSScript_Variable_Cleanup((self + 0x8));
 }
 }   // namespace ns_GameScript_RawProfileCallQuery_dtor
 
@@ -3377,10 +3377,10 @@ namespace ns_GameScript_ProfileCallQueryTranslator_GetFunctionName {
 void GameScript_ProfileCallQueryTranslator_CallQuery(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_ProfileCallQueryTranslator_GetFunctionName(char* p0)
+char* GameScript_ProfileCallQueryTranslator_GetFunctionName(char* self)
 {
-    GameScript_ProfileCallQueryTranslator_CallQuery(p0);
-    return (p0 + 0x38);
+    GameScript_ProfileCallQueryTranslator_CallQuery(self);
+    return (self + 0x38);
 }
 }   // namespace ns_GameScript_ProfileCallQueryTranslator_GetFunctionName
 
@@ -3406,10 +3406,10 @@ uint64_t BSTimer_GetHighPrecisionTime();
 
 extern uint64_t BSTimer_uiFrequency;
 
-uint64_t BSTimer_GetHighPrecisionTickCountMicroseconds(uint64_t arg1)
+uint64_t BSTimer_GetHighPrecisionTickCountMicroseconds(uint64_t self)
 {
     const uint64_t callResult91 = BSTimer_GetHighPrecisionTime();
-    const uint64_t value161 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value161 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value261 = BSTimer_uiFrequency;
     return (((callResult91 - value161) * 0xf4240) / value261);
 }
@@ -3534,10 +3534,10 @@ namespace ns_GameScript_ProfileCallQueryTranslator_GetScriptName {
 void GameScript_ProfileCallQueryTranslator_CallQuery(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_ProfileCallQueryTranslator_GetScriptName(char* p0)
+char* GameScript_ProfileCallQueryTranslator_GetScriptName(char* self)
 {
-    GameScript_ProfileCallQueryTranslator_CallQuery(p0);
-    return (p0 + 0x28);
+    GameScript_ProfileCallQueryTranslator_CallQuery(self);
+    return (self + 0x28);
 }
 }   // namespace ns_GameScript_ProfileCallQueryTranslator_GetScriptName
 
@@ -3562,9 +3562,9 @@ extern "C" {
     void BSScript_Variable_Assign(void* param1, void* param2);
 }
 
-void GameScript_ProfileCallQueryTranslator_GetSelfVariable(void* param_rcx, void* param_rdx) {
-    void* param_rbx = param_rcx;
-    void* param_rdi = param_rdx;
+void GameScript_ProfileCallQueryTranslator_GetSelfVariable(void* self, void* arkVar) {
+    void* param_rbx = self;
+    void* param_rdi = arkVar;
 
     GameScript_ProfileCallQueryTranslator_CallQuery(param_rbx);
 
@@ -3591,10 +3591,10 @@ namespace ns_GameScript_ProfileCallQueryTranslator_GetStateName {
 void GameScript_ProfileCallQueryTranslator_CallQuery(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* GameScript_ProfileCallQueryTranslator_GetStateName(char* p0)
+char* GameScript_ProfileCallQueryTranslator_GetStateName(char* self)
 {
-    GameScript_ProfileCallQueryTranslator_CallQuery(p0);
-    return (p0 + 0x30);
+    GameScript_ProfileCallQueryTranslator_CallQuery(self);
+    return (self + 0x30);
 }
 }   // namespace ns_GameScript_ProfileCallQueryTranslator_GetStateName
 

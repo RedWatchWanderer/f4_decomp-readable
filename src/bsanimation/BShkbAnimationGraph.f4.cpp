@@ -5530,18 +5530,18 @@ namespace ns_hkArrayUtil_constructWithArray_hkStringPtr {
 inline void* operator new(size_t, void* address) { return address; }
 inline void operator delete(void*, void*) {}
 
-void hkArrayUtil_constructWithArray_hkStringPtr(int64_t argument1,uint32_t argument2,int64_t argument3)
+void hkArrayUtil_constructWithArray_hkStringPtr(int64_t t,uint32_t n,int64_t tcopy)
 {
   uint64_t value1;
 
-  if (0 < (int)argument2) {
-    const char* delta = (const char*)(argument3 - argument1);
-    value1 = (uint64_t)argument2;
+  if (0 < (int)n) {
+    const char* delta = (const char*)(tcopy - t);
+    value1 = (uint64_t)n;
     do {
-      if (argument1 != 0) {
-        new ((void*)argument1) hkStringPtr(*(const hkStringPtr*)(delta + argument1));
+      if (t != 0) {
+        new ((void*)t) hkStringPtr(*(const hkStringPtr*)(delta + t));
       }
-      argument1 = argument1 + 8;
+      t = t + 8;
       value1 = value1 - 1;
     } while (value1 != 0);
   }

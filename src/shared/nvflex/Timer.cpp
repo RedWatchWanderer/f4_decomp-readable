@@ -370,14 +370,14 @@ uint64_t* CopyEntriesBackward(const uint64_t* first, const uint64_t* last, uint6
 namespace ns_std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar {
 uint64_t std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t, uint32_t, uint64_t, uint64_t, uint8_t);
 
-uint64_t std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t _First, uint64_t _Last, uint64_t _Pred)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 - 0x8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(_Last - 0x8);
     outputValue1 = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(arg2 - 0x8) = value3;
-    const uint64_t callResult1 = std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(arg1, 0, static_cast<uint64_t>((static_cast<int64_t>(((arg2 - arg1) - 8)) >> 3)), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint8_t>(arg3));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(_First);
+    *reinterpret_cast<uint64_t*>(_Last - 0x8) = value3;
+    const uint64_t callResult1 = std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, static_cast<uint64_t>((static_cast<int64_t>(((_Last - _First) - 8)) >> 3)), reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint8_t>(_Pred));
     return callResult1;
 }
 }   // namespace ns_std_Pop_heap_char_NVFlex_printTimerInfo_6_compCharStar
@@ -405,12 +405,12 @@ void std_Pop_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t*
 namespace ns_std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar {
 extern void std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(void*, int, int64_t, void*, uint8_t);
 
-void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* p1, uint64_t* p2, uint8_t flag)
+void std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar(uint64_t* _First, uint64_t* _Last, uint8_t flag)
 {
-    uint64_t hdr = p2[-1];
-    p2[-1] = p1[0];
-    int64_t cnt = ((char*)p2 - (char*)p1 - 8) >> 3;
-    std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(p1, 0, cnt, &hdr, flag);
+    uint64_t hdr = _Last[-1];
+    _Last[-1] = _First[0];
+    int64_t cnt = ((char*)_Last - (char*)_First - 8) >> 3;
+    std_Adjust_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(_First, 0, cnt, &hdr, flag);
 }
 }   // namespace ns_std_Pop_heap_0_char_char_NVFlex_printTimerInfo_6_compCharStar
 
@@ -1734,18 +1734,18 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void std_list_clear(int64_t *argument1)
+void std_list_clear(int64_t *self)
 
 {
   int64_t *destination1;
   int64_t *value2;
 
-  destination1 = (int64_t *)*argument1;
+  destination1 = (int64_t *)*self;
   value2 = (int64_t *)*destination1;
   *destination1 = (int64_t)destination1;
-  *(int64_t *)(*argument1 + 8) = *argument1;
-  argument1[1] = 0;
-  if (value2 != (int64_t *)*argument1) {
+  *(int64_t *)(*self + 8) = *self;
+  self[1] = 0;
+  if (value2 != (int64_t *)*self) {
     do {
       destination1 = (int64_t *)*value2;
       if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1753,7 +1753,7 @@ void std_list_clear(int64_t *argument1)
       }
       MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
       value2 = destination1;
-    } while (destination1 != (int64_t *)*argument1);
+    } while (destination1 != (int64_t *)*self);
   }
   return;
 }

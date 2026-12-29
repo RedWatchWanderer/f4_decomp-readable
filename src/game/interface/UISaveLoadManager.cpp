@@ -325,25 +325,25 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 auiArg1)
 	if ((int)((unsigned int)auiArg1) >= 0)
 	{
 	Type* v0 = (Type*)pSaveLoadManager;
-	unsigned int v1 = v0->u18;
-	if ((int)((unsigned int)auiArg1) < (int)v1)
+	unsigned int u182 = v0->u18;
+	if ((int)((unsigned int)auiArg1) < (int)u182)
 	{
-	unsigned __int64 v2 = v0->p8->a0[(unsigned __int64)((v1 - (unsigned int)auiArg1) - 1)];
+	unsigned __int64 v2 = v0->p8->a0[(unsigned __int64)((u182 - (unsigned int)auiArg1) - 1)];
 	unsigned __int64 v4;
 	v4 = (unsigned __int64)v0->p8;
 	if (v2)
 	{
-	unsigned char r0 = BGSSaveLoadFileEntry_IsCorrupt(v2, auiArg1, v0);
+	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, auiArg1, v0);
 	unsigned __int64 v3;
-	v3 = r0;
-	if (!(unsigned char)r0)
+	v3 = corrupt;
+	if (!(unsigned char)corrupt)
 	{
-	unsigned char r1 = BGSSaveLoadFileEntry_GetNeedsSync(v2);
-	if (!(unsigned char)r1)
+	unsigned char needsSync = BGSSaveLoadFileEntry_GetNeedsSync(v2);
+	if (!(unsigned char)needsSync)
 	{
 	return 1;
 	}
-	v3 = r1;
+	v3 = needsSync;
 	}
 	v4 = v3;
 	}

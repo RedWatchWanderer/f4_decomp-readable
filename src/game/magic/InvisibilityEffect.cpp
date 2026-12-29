@@ -237,10 +237,10 @@ struct Result {
 };
 
 // Resets the effect and applies the context.  src: reasoned name
-void InvisibilityEffect_Revert(void* self, void* a2)
+void InvisibilityEffect_Revert(void* self, void* apLoadGameBuffer)
 {
-    Result* r = (Result*)BGSLoadFormData_GetActor((char*)a2 + 0x28);
-    ActiveEffect_Revert(self, a2);
+    Result* r = (Result*)BGSLoadFormData_GetActor((char*)apLoadGameBuffer + 0x28);
+    ActiveEffect_Revert(self, apLoadGameBuffer);
     r->m_pVTable->m_pMethod232(r, true, 0.0f);
 }
 }   // namespace ns_InvisibilityEffect_Revert

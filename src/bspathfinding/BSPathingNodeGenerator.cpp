@@ -298,10 +298,10 @@ struct Source {
     uint8_t unkDC;
 };
 
-extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(GroundPathPathingNodeGenerator* self, Source* src, void* a3, void* a4)
+extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(GroundPathPathingNodeGenerator* self, Source* src, void* arArcParameters, void* arOutNodes)
 {
-    self->unk08 = a4;
-    self->unk10 = a3;
+    self->unk08 = arOutNodes;
+    self->unk10 = arArcParameters;
     self->vtable = &GroundPathPathingNodeGenerator_vftable;
     self->unk18 = src->unkC0;
     self->unk1c = src->unkC4;
@@ -412,7 +412,7 @@ Object* WaterPathPathingNodeGenerator_ctor(Object* apThis, Arg1* apArg1, unsigne
 namespace ns_WaterPathPathingNodeGenerator_GenerateNodesForArc {
 uint64_t GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t arArc, uint64_t arPOV, uint64_t arEntryLocation, uint64_t arExitLocation)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -424,13 +424,13 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t arg1, uint64_t a
         uint64_t value2;
     };
     LocalHelperState2 localState2;
-    localState1.value1 = arg1 + 0x20;
-    localState1.value2 = arg1 + 0x2c;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    localState1.value1 = self + 0x20;
+    localState1.value2 = self + 0x2c;
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     localState2.value1 = value3;
     localState2.value2 = reinterpret_cast<uintptr_t>(&localState1);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arg2, arg3, arg4, arg5, value6, reinterpret_cast<uintptr_t>(&localState2));
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, value6, reinterpret_cast<uintptr_t>(&localState2));
     return;
 }
 }   // namespace ns_WaterPathPathingNodeGenerator_GenerateNodesForArc

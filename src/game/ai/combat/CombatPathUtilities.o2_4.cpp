@@ -89,7 +89,7 @@ extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(void* self, int auiType)
 {
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
@@ -98,9 +98,9 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestFlight_CombatPa
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
-    if (CombatPathDestinationActor_GetClassType_uiclassType == a2 && a1 != nullptr)
+    if (CombatPathDestinationActor_GetClassType_uiclassType == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x40;
+        return static_cast<char*>(self) + 0x40;
     }
     return nullptr;
 }
@@ -391,7 +391,7 @@ extern int CombatPathDestinationActor_GetClassType_local_static_guard;
 extern int CombatPathDestinationActor_GetClassType_uiclassType;
 int CombatObjectBase_GenerateClassType(const char*);
 
-void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor(void* a1, int a2)
+void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor(void* self, int auiType)
 {
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
@@ -400,9 +400,9 @@ void* CombatPathT_GetPathDestination_CombatPath_CombatPathRequestStandard_Combat
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
-    if (CombatPathDestinationActor_GetClassType_uiclassType == a2 && a1 != nullptr)
+    if (CombatPathDestinationActor_GetClassType_uiclassType == auiType && self != nullptr)
     {
-        return static_cast<char*>(a1) + 0x40;
+        return static_cast<char*>(self) + 0x40;
     }
     return nullptr;
 }
@@ -565,8 +565,8 @@ typedef unsigned int Result;
 #endif
 Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
 {
-	unsigned int r0 = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
-	if ((unsigned int)r0 == (unsigned int)auiArg1)
+	unsigned int combatPathingGoalPolicyFollow = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
+	if ((unsigned int)combatPathingGoalPolicyFollow == (unsigned int)auiArg1)
 	{
 	if (apThis)
 	{
@@ -1009,8 +1009,8 @@ typedef unsigned int Result;
 #endif
 Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
 {
-	unsigned int r0 = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
-	if ((unsigned int)r0 == (unsigned int)auiArg1)
+	unsigned int combatPathingGoalPolicyFollow = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
+	if ((unsigned int)combatPathingGoalPolicyFollow == (unsigned int)auiArg1)
 	{
 	if (apThis)
 	{
@@ -1479,8 +1479,8 @@ typedef unsigned int Result;
 #endif
 Result CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(Object* apThis, unsigned int auiArg1)
 {
-	unsigned int r0 = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
-	if ((unsigned int)r0 == (unsigned int)auiArg1)
+	unsigned int combatPathingGoalPolicyFollow = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
+	if ((unsigned int)combatPathingGoalPolicyFollow == (unsigned int)auiArg1)
 	{
 	if (apThis)
 	{
@@ -7389,18 +7389,18 @@ uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_NiPoint3_float(char* arg0, uint32_t arg1)
+uint32_t BSTArray_InsertUninitialized_NiPoint3_float(char* self, uint32_t aiIndex)
 {
     struct Local30 {
         char* f0;
         char* f8;
     };
     Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-    out1.f8 = arg0;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
+    out1.f8 = self;
     out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x10);
+    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
     return result3;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_NiPoint3_float
@@ -7464,11 +7464,11 @@ void CombatPathingGoalPolicyFollow_LoadGame(char*, void*);
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFollow(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow(char* p0, void* p1)
+void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow(char* self, void* apLoadGameBuffer)
 {
-    CombatPathRequest_LoadGame_CombatPathingGoalPolicyFollow(p0);
-    CombatPathingGoalPolicyFollow_LoadGame((p0 + 0x8), p1);
-    CombatPathingSearchPolicyStandard_LoadGame((p0 + 0x70), p1);
+    CombatPathRequest_LoadGame_CombatPathingGoalPolicyFollow(self);
+    CombatPathingGoalPolicyFollow_LoadGame((self + 0x8), apLoadGameBuffer);
+    CombatPathingSearchPolicyStandard_LoadGame((self + 0x70), apLoadGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow
 

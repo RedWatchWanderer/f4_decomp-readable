@@ -633,13 +633,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint8_t g_vectorfConstants_29_m128_f32_0[];
 extern void hknpShapeUtil_buildAabbMassProperties(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpShape_buildMassProperties(int64_t *argument1,uint64_t argument2,uint64_t argument3)
+void hknpShape_buildMassProperties(int64_t *self,uint64_t massConfig,uint64_t massPropertiesOut)
 {
   uint8_t buffer8 [8];
   uint8_t buffer28 [32];
 
-  ((Callback3V)(*(uint64_t *)(*argument1 + 0x30)))((uint64_t)(argument1), (uint64_t)(g_vectorfConstants_29_m128_f32_0), (uint64_t)(buffer28));
-  hknpShapeUtil_buildAabbMassProperties((uint64_t)(buffer8), (uint64_t)(argument2), (uint64_t)(buffer28), (uint64_t)(argument3));
+  ((Callback3V)(*(uint64_t *)(*self + 0x30)))((uint64_t)(self), (uint64_t)(g_vectorfConstants_29_m128_f32_0), (uint64_t)(buffer28));
+  hknpShapeUtil_buildAabbMassProperties((uint64_t)(buffer8), (uint64_t)(massConfig), (uint64_t)(buffer28), (uint64_t)(massPropertiesOut));
   return;
 }
 }   // namespace ns_hknpShape_buildMassProperties

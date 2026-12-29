@@ -332,11 +332,11 @@ extern "C" void MemoryHeap_DecommitPages(Cls_141b1a4e0* self, uint8_t* obj)
 namespace ns_MemoryHeap_BlockIsInHeap {
 struct Self { void** m_pVtable; };
 typedef bool (*VFunc)(void* self);
-bool MemoryHeap_BlockIsInHeap(Self* self, uint8_t* arg2)
+bool MemoryHeap_BlockIsInHeap(Self* self, uint8_t* apPointer)
 {
     if (((VFunc*)*(void***)self)[10](self))
     {
-        uint64_t flags = *(uint64_t*)(arg2 - 0x20);
+        uint64_t flags = *(uint64_t*)(apPointer - 0x20);
         uint32_t hi = (uint32_t)(flags >> 0x3e);
         if ((hi & 1) == 0)
             return true;

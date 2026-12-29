@@ -28,14 +28,14 @@ void BSFixedStringCS_ctor_char(char*, void*);
 extern char ExamineConfirmMenu_InitData_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ExamineConfirmMenu_InitData_ctor(char* p0, void* p1, void* p2, uint8_t p3)
+char* ExamineConfirmMenu_InitData_ctor(char* self, void* apConfirmQuestion, void* apButtonLabel, uint8_t aHasCancelButton)
 {
-    *reinterpret_cast<char**>(((p0 + 0x8) - 0x8)) = ExamineConfirmMenu_InitData_vftable;
-    BSFixedString_ctor_char((p0 + 0x8));
-    BSFixedStringCS_ctor_char((p0 + 0x10), p2);
-    *reinterpret_cast<uint8_t*>((p0 + 0x1C)) = p3;
-    *reinterpret_cast<uint32_t*>((p0 + 0x18)) = 0x0;
-    return p0;
+    *reinterpret_cast<char**>(((self + 0x8) - 0x8)) = ExamineConfirmMenu_InitData_vftable;
+    BSFixedString_ctor_char((self + 0x8));
+    BSFixedStringCS_ctor_char((self + 0x10), apButtonLabel);
+    *reinterpret_cast<uint8_t*>((self + 0x1C)) = aHasCancelButton;
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = 0x0;
+    return self;
 }
 }   // namespace ns_ExamineConfirmMenu_InitData_ctor
 
@@ -50,20 +50,20 @@ uint64_t BSTArray_CopyTo_Workshop(uint64_t, uint64_t);
 extern unsigned char ExamineConfirmMenu_InitData_vftable[];
 extern unsigned char ExamineConfirmMenu_InitDataBuild_vftable[];
 
-uint64_t ExamineConfirmMenu_InitDataBuild_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t ExamineConfirmMenu_InitDataBuild_ctor(uint64_t self, uint64_t apConfirmQuestion, uint64_t apButtonLabel, uint64_t arRequiredItemsA, uint64_t arConsumedItemsA)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(ExamineConfirmMenu_InitData_vftable);
-    BSFixedString_ctor_char((arg1 + 8));
-    BSFixedStringCS_ctor_char(arg1 + 0x10, arg3);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ExamineConfirmMenu_InitDataBuild_vftable);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1c) = 1;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = arg4;
-    BSTArrayHeapAllocator_ctor(arg1 + 0x28);
-    BSTArrayBase_ctor(arg1 + 0x38);
-    BSTArray_CopyTo_Workshop(arg5, arg1 + 0x28);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 1;
-    return arg1;
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(ExamineConfirmMenu_InitData_vftable);
+    BSFixedString_ctor_char((self + 8));
+    BSFixedStringCS_ctor_char(self + 0x10, apButtonLabel);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExamineConfirmMenu_InitDataBuild_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x1c) = 1;
+    *reinterpret_cast<uint64_t*>(self + 0x20) = arRequiredItemsA;
+    BSTArrayHeapAllocator_ctor(self + 0x28);
+    BSTArrayBase_ctor(self + 0x38);
+    BSTArray_CopyTo_Workshop(arConsumedItemsA, self + 0x28);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 1;
+    return self;
 }
 }   // namespace ns_ExamineConfirmMenu_InitDataBuild_ctor
 
@@ -78,20 +78,20 @@ uint64_t BSTArray_CopyTo_ExamineConfirmMenu(uint64_t, uint64_t);
 extern unsigned char ExamineConfirmMenu_InitData_vftable[];
 extern unsigned char ExamineConfirmMenu_InitDataScrap_vftable[];
 
-uint64_t ExamineConfirmMenu_InitDataScrap_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t ExamineConfirmMenu_InitDataScrap_ctor(uint64_t self, uint64_t apConfirmQuestion, uint64_t apButtonLabel, uint64_t apScrapSourceName, uint64_t arScrapResultsA)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(ExamineConfirmMenu_InitData_vftable);
-    BSFixedString_ctor_char((arg1 + 8));
-    BSFixedStringCS_ctor_char(arg1 + 0x10, arg3);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ExamineConfirmMenu_InitDataScrap_vftable);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1c) = 1;
-    BSFixedStringCS_ctor_char(arg1 + 0x20, arg4);
-    BSTArrayHeapAllocator_ctor(arg1 + 0x28);
-    BSTArrayBase_ctor(arg1 + 0x38);
-    BSTArray_CopyTo_ExamineConfirmMenu(arg5, arg1 + 0x28);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 2;
-    return arg1;
+    *reinterpret_cast<uint64_t*>((self + 8) - 0x8) = reinterpret_cast<uintptr_t>(ExamineConfirmMenu_InitData_vftable);
+    BSFixedString_ctor_char((self + 8));
+    BSFixedStringCS_ctor_char(self + 0x10, apButtonLabel);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ExamineConfirmMenu_InitDataScrap_vftable);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0x1c) = 1;
+    BSFixedStringCS_ctor_char(self + 0x20, apScrapSourceName);
+    BSTArrayHeapAllocator_ctor(self + 0x28);
+    BSTArrayBase_ctor(self + 0x38);
+    BSTArray_CopyTo_ExamineConfirmMenu(arScrapResultsA, self + 0x28);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = 2;
+    return self;
 }
 }   // namespace ns_ExamineConfirmMenu_InitDataScrap_ctor
 
@@ -1585,11 +1585,11 @@ void BSFixedStringCS_dtor(char*);
 extern char ExamineConfirmMenu_InitData_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ExamineConfirmMenu_InitData_dtor(char* p0)
+void ExamineConfirmMenu_InitData_dtor(char* self)
 {
-    *reinterpret_cast<char**>(((p0 + 0x10) - 0x10)) = ExamineConfirmMenu_InitData_vftable;
-    BSFixedStringCS_dtor((p0 + 0x10));
-    BSFixedString_dtor((p0 + 0x8));
+    *reinterpret_cast<char**>(((self + 0x10) - 0x10)) = ExamineConfirmMenu_InitData_vftable;
+    BSFixedStringCS_dtor((self + 0x10));
+    BSFixedString_dtor((self + 0x8));
 }
 }   // namespace ns_ExamineConfirmMenu_InitData_dtor
 
@@ -1675,12 +1675,12 @@ void BSFixedStringCS_dtor(char*);
 extern char ExamineConfirmMenu_InitData_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ExamineConfirmMenu_InitDataRepairFailure_dtor(char* p0)
+void ExamineConfirmMenu_InitDataRepairFailure_dtor(char* self)
 {
-    BSTScatterTableBase_dtor_ExamineConfirmMenu((p0 + 0x30));
-    *reinterpret_cast<char**>(p0) = ExamineConfirmMenu_InitData_vftable;
-    BSFixedStringCS_dtor((p0 + 0x10));
-    BSFixedString_dtor((p0 + 0x8));
+    BSTScatterTableBase_dtor_ExamineConfirmMenu((self + 0x30));
+    *reinterpret_cast<char**>(self) = ExamineConfirmMenu_InitData_vftable;
+    BSFixedStringCS_dtor((self + 0x10));
+    BSFixedString_dtor((self + 0x8));
 }
 }   // namespace ns_ExamineConfirmMenu_InitDataRepairFailure_dtor
 

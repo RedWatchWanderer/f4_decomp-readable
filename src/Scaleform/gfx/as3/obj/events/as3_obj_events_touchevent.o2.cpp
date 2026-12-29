@@ -3585,23 +3585,23 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 SPtr_Event TouchEvent::Clone() const
 {
     SPtr_Event result = Scaleform_GFx_AS3_Instances_fl_events_Event_Clone();
-    TouchEvent* value2 = result.pObject;
+    TouchEvent* pObject2 = result.pObject;
     result.pObject->m60 = this->m60;
-    value2->m61 = this->m61;
-    value2->m62 = this->m62;
-    value2->m63 = this->m63;
-    value2->m64 = this->m64;
-    value2->ma0 = this->ma0;
+    pObject2->m61 = this->m61;
+    pObject2->m62 = this->m62;
+    pObject2->m63 = this->m63;
+    pObject2->m64 = this->m64;
+    pObject2->ma0 = this->ma0;
     Object4* value9 = (Object4*)&this->m68;
-    Object6* value10 = (Object6*)&value2->m68;
-    if ((void*)&this->m68 != (void*)&value2->m68)
+    Object6* value10 = (Object6*)&pObject2->m68;
+    if ((void*)&this->m68 != (void*)&pObject2->m68)
     {
         Object4* sub = (Object4*)&this->m68;
         if (sub->m0 != 0)
         {
             sub->m0->m20 = (sub->m0->m20 + 1) & 0x8fbfffff;
         }
-        Object6* sub2 = (Object6*)&value2->m68;
+        Object6* sub2 = (Object6*)&pObject2->m68;
         if (sub2->m0 != 0)
         {
             if ((((unsigned __int64)sub2->m0) & 1) != 0)
@@ -3622,15 +3622,15 @@ SPtr_Event TouchEvent::Clone() const
         value9 = sub;
         value10 = sub2;
     }
-    value2->m70 = this->m70;
-    value2->m78 = this->m78;
-    value2->m90 = this->m90;
-    value2->m98 = this->m98;
-    value2->m80 = this->m80;
-    value2->m88 = this->m88;
-    value2->ma8 = this->ma8;
-    value2->mac = this->mac;
-    value2->mad = this->mad;
+    pObject2->m70 = this->m70;
+    pObject2->m78 = this->m78;
+    pObject2->m90 = this->m90;
+    pObject2->m98 = this->m98;
+    pObject2->m80 = this->m80;
+    pObject2->m88 = this->m88;
+    pObject2->ma8 = this->ma8;
+    pObject2->mac = this->mac;
+    pObject2->mad = this->mad;
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_Clone
@@ -4048,10 +4048,10 @@ extern void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateIOErrorEve
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t value1;
+  uint64_t all;
 
-  value1 = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All((uint64_t)(*(uint64_t *)(argument1 + 0x28)));
-  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateIOErrorEventObject((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(argument3));
+  all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All((uint64_t)(*(uint64_t *)(argument1 + 0x28)));
+  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateIOErrorEventObject((uint64_t)(all), (uint64_t)(argument2), (uint64_t)(argument3));
   return argument2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject
@@ -4205,10 +4205,10 @@ extern void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateMouseCurso
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateMouseCursorEventObject(int64_t argument1,uint64_t argument2,uint64_t argument3,uint32_t argument4)
 {
-  uint64_t value1;
+  uint64_t all;
 
-  value1 = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All((uint64_t)(*(uint64_t *)(argument1 + 0x28)));
-  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateMouseCursorEventObject((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
+  all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All((uint64_t)(*(uint64_t *)(argument1 + 0x28)));
+  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateMouseCursorEventObject((uint64_t)(all), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
   return argument2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateMouseCursorEventObject
@@ -4220,10 +4220,10 @@ extern void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateNetStatusE
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateNetStatusEvent(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
 {
-  uint64_t value1;
+  uint64_t all;
 
-  value1 = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All((uint64_t)(*(uint64_t *)(argument1 + 0x28)));
-  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateNetStatusEvent((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
+  all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All((uint64_t)(*(uint64_t *)(argument1 + 0x28)));
+  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateNetStatusEvent((uint64_t)(all), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
   return argument2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateNetStatusEvent
@@ -4235,10 +4235,10 @@ extern void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateProgressEv
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateProgressEventObject(int64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  uint64_t value1;
+  uint64_t all;
 
-  value1 = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All((uint64_t)(*(uint64_t *)(argument1 + 0x28)));
-  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateProgressEventObject((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(argument3));
+  all = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All((uint64_t)(*(uint64_t *)(argument1 + 0x28)));
+  Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateProgressEventObject((uint64_t)(all), (uint64_t)(argument2), (uint64_t)(argument3));
   return argument2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateProgressEventObject
@@ -4442,11 +4442,11 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_e
 extern void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DoDispatchEvent(uint64_t, uint64_t, uint64_t);
 
-uint8_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(uint64_t argument1,int64_t argument2,uint64_t argument3)
+uint8_t Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(uint64_t self,int64_t evtObj,uint64_t dispObject)
 {
-  Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr((uint64_t)(argument2 + 0x50), (uint64_t)(argument1));
-  Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DoDispatchEvent((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3));
-  return ~(*(uint8_t *)(argument2 + 0x5c) >> 2) & 1;
+  Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr((uint64_t)(evtObj + 0x50), (uint64_t)(self));
+  Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DoDispatchEvent((uint64_t)(self), (uint64_t)(evtObj), (uint64_t)(dispObject));
+  return ~(*(uint8_t *)(evtObj + 0x5c) >> 2) & 1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events
 
@@ -4694,14 +4694,14 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_Event_ForEachChild_GC {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 
-void Scaleform_GFx_AS3_Instances_fl_events_Event_ForEachChild_GC(int64_t argument1,uint64_t argument2,Callback2V argument3)
+void Scaleform_GFx_AS3_Instances_fl_events_Event_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
-  if (*(int64_t *)(argument1 + 0x48) != 0) {
-    (*argument3)((uint64_t)(argument2), (uint64_t)(argument1 + 0x48));
+  if (*(int64_t *)(self + 0x48) != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x48));
   }
-  if (*(int64_t *)(argument1 + 0x50) != 0) {
-    (*argument3)((uint64_t)(argument2), (uint64_t)(argument1 + 0x50));
+  if (*(int64_t *)(self + 0x50) != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x50));
   }
   return;
 }
@@ -4712,14 +4712,14 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Class_ForEachChild_GC(void);
 
-void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC(int64_t argument1,uint64_t argument2,Callback2V argument3)
+void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   Scaleform_GFx_AS3_Class_ForEachChild_GC();
-  if (*(int64_t *)(argument1 + 0x50) != 0) {
-    (*argument3)((uint64_t)(argument2), (uint64_t)(argument1 + 0x50));
+  if (*(int64_t *)(self + 0x50) != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x50));
   }
-  if (*(int64_t *)(argument1 + 0x58) != 0) {
-    (*argument3)((uint64_t)(argument2), (uint64_t)(argument1 + 0x58));
+  if (*(int64_t *)(self + 0x58) != 0) {
+    (*op)((uint64_t)(prcc), (uint64_t)(self + 0x58));
   }
   return;
 }
@@ -8581,32 +8581,32 @@ uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 void Scaleform_GFx_AS3_Value_Pick_Object(uint8_t*, uint8_t*);
 void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(uint8_t*, uint8_t*);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_IOErrorEvent_MakeObject(uint8_t* self, uint8_t* a1, uint8_t* a2)
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_IOErrorEvent_MakeObject(uint8_t* self, uint8_t* result, uint8_t* t)
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint8_t* r0;
+    uint8_t* alloc;
     uint64_t t1;
     uint64_t t2;
     uint64_t t3;
     uint64_t t4;
-    r0 = Scaleform_GFx_AS3_Traits_Alloc(a2);
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(r0, a2);
-        *(uint64_t*)(r0) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_vftable;
-        t1 = *(uint64_t*)(r0 + 0x28);
+    alloc = Scaleform_GFx_AS3_Traits_Alloc(t);
+    if (((uint64_t)alloc != (uint64_t)0)) {
+        Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(alloc, t);
+        *(uint64_t*)(alloc) = (uint64_t)Scaleform_GFx_AS3_Instances_fl_events_IOErrorEvent_vftable;
+        t1 = *(uint64_t*)(alloc + 0x28);
         t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x80);
         t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x10);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        *(uint64_t*)(r0 + 0x70) = t4;
+        *(uint64_t*)(alloc + 0x70) = t4;
         *(uint32_t*)((uint8_t*)(uint8_t*)t4 + 0x18) = (*(uint32_t*)((uint8_t*)(uint8_t*)t4 + 0x18) + 1);
-        v0 = r0;
+        v0 = alloc;
         v1 = (uint8_t*)t3;
     } else {
         v0 = 0;
         v1 = 0;
     }
-    Scaleform_GFx_AS3_Value_Pick_Object(a1, v0);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, v0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_IOErrorEvent_MakeObject
 
@@ -8663,12 +8663,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
 void* Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(void*,void*);
 void Scaleform_GFx_AS3_Value_Pick_Object(void* target, void* object);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_events_PressAndTapGestureEvent_MakeObject(void* target, void* arg1, void* arg2)
+void Scaleform_GFx_AS3_InstanceTraits_fl_events_PressAndTapGestureEvent_MakeObject(void* target, void* result, void* t)
 {
-    void* object = Scaleform_GFx_AS3_Traits_Alloc(arg2);
+    void* object = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (object != 0)
     {
-        Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(object, arg2);
+        Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(object, t);
         *(void**)object = &Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_vftable;
         *(void**)((char*)object + 0x98) = 0;
         *(void**)((char*)object + 0x90) = 0;
@@ -8680,7 +8680,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_events_PressAndTapGestureEvent_MakeObje
     {
         object = 0;
     }
-    Scaleform_GFx_AS3_Value_Pick_Object(arg1, object);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, object);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_events_PressAndTapGestureEvent_MakeObject
 
@@ -11070,25 +11070,25 @@ void Scaleform_GFx_AS3_Instances_fl_events_StatusEvent_SetLevel(StatusEvent_x* s
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_events {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_events
 
@@ -11096,25 +11096,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(uint64_t* arg1, uint64_t arg2)
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject
 
@@ -15876,7 +15876,7 @@ struct State {
     Region** slots;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(State* state, void* unused, Context* context, void* arg4, bool flag)
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(State* state, void* unused, Context* context, void* listener, bool flag)
 {
     Region** slot = state->slots;
     if (!slot)
@@ -15904,7 +15904,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_removeEventListener(S
     for (uint64_t i = 0; i < count; ++i)
     {
         Element* element = &collection->elements[i];
-        if (Scaleform_GFx_AS3_Value_IsValidWeakRef(&element->field08) && Scaleform_GFx_AS3_StrictEqual(&element->field08, arg4))
+        if (Scaleform_GFx_AS3_Value_IsValidWeakRef(&element->field08) && Scaleform_GFx_AS3_StrictEqual(&element->field08, listener))
         {
             Scaleform_ArrayBase_RemoveAt_fl_events((Container*)collection, i);
             Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_OnRemoveEventListener(state, context, flag, collection->count);
@@ -16581,9 +16581,9 @@ struct Object {
 
 void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(Object* obj, uint32_t arg2, double value);
 
-void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXSet(Object* obj, uint32_t arg2, double value)
+void Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXSet(Object* obj, uint32_t result, double value)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(obj, arg2, value);
+    Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_InitLocalCoords(obj, result, value);
     obj->unk90 = value * 20.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_tapLocalXSet

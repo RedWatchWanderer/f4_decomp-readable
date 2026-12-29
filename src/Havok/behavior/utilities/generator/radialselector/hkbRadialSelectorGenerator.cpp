@@ -14,6 +14,7 @@
 #include "shared/hkObj.h"
 #include "hkbGeneratorOutput.h"
 #include "shared/hkbEvent.h"
+#include "fields/hkbRadialSelectorGenerator.h"
 
 // @f4 0x141f53110
 namespace ns_hkbRadialSelectorGenerator_ctor {
@@ -80,31 +81,31 @@ void hkbRadialSelectorGenerator_activate(Object* apArg1)
 
 // @f4 0x141f53500
 namespace ns_hkbRadialSelectorGenerator_getMaxNumChildren {
-int hkbRadialSelectorGenerator_getMaxNumChildren(int64_t argument1,uint64_t argument2)
+int hkbRadialSelectorGenerator_getMaxNumChildren(int64_t self,uint64_t flags)
 {
-  int value1;
+  int index;
   int64_t *value2;
   int64_t value3;
 
-  value1 = 0;
-  if ((argument2 & 1) != 0) {
-    return (*(int *)(argument1 + 0xa4) == -1) + 1;
+  index = 0;
+  if ((flags & 1) != 0) {
+    return (((fields::hkbRadialSelectorGenerator *)self)->m_currentEndpointIndex == -1) + 1;
   }
-  value3 = (int64_t)*(int *)(argument1 + 0x90);
+  value3 = (int64_t)((fields::hkbRadialSelectorGenerator *)self)->m_generatorPairs_m_size;
   if (0 < value3) {
-    value2 = *(int64_t **)(argument1 + 0x88);
+    value2 = *(int64_t * *)&((fields::hkbRadialSelectorGenerator *)self)->m_generatorPairs_m_data;
     do {
       if (*value2 != 0) {
-        value1 = value1 + 1;
+        index = index + 1;
       }
       if (value2[2] != 0) {
-        value1 = value1 + 1;
+        index = index + 1;
       }
       value2 = value2 + 5;
       value3 = value3 + -1;
     } while (value3 != 0);
   }
-  return value1;
+  return index;
 }
 }   // namespace ns_hkbRadialSelectorGenerator_getMaxNumChildren
 
@@ -250,7 +251,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbRadialSelectorGenerator_ctor_2(uint64_t, uint64_t);
 
-void hkbRadialSelectorGenerator_cloneNode(uint64_t argument1)
+void hkbRadialSelectorGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -259,7 +260,7 @@ void hkbRadialSelectorGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbRadialSelectorGenerator_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkbRadialSelectorGenerator_ctor_2((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbRadialSelectorGenerator_cloneNode

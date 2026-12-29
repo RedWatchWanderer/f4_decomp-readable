@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "fields/hkbGeneratorTransitionEffect.h"
 
 // @f4 0x1419be8c0
 namespace ns_hkbGeneratorTransitionEffect_createInternalState {
@@ -49,36 +50,36 @@ void* hkbGeneratorTransitionEffect_createInternalState()
 
 // @f4 0x1419be910
 namespace ns_hkbGeneratorTransitionEffect_getInternalState {
-void hkbGeneratorTransitionEffect_getInternalState(int64_t argument1,int64_t argument2)
+void hkbGeneratorTransitionEffect_getInternalState(int64_t self,int64_t internalStateOut)
 {
-  *(uint32_t *)(argument2 + 0x10) = *(uint32_t *)(argument1 + 0xbc);
-  *(uint32_t *)(argument2 + 0x14) = *(uint32_t *)(argument1 + 0xc0);
-  *(uint32_t *)(argument2 + 0x18) = *(uint32_t *)(argument1 + 0xc4);
-  *(uint32_t *)(argument2 + 0x1c) = *(uint32_t *)(argument1 + 200);
-  *(uint8_t *)(argument2 + 0x20) = *(uint8_t *)(argument1 + 0xcc);
-  *(uint8_t *)(argument2 + 0x21) = *(uint8_t *)(argument1 + 0xcd);
-  *(uint8_t *)(argument2 + 0x22) = *(uint8_t *)(argument1 + 0xce);
-  *(uint8_t *)(argument2 + 0x23) = *(uint8_t *)(argument1 + 0xcf);
-  *(uint8_t *)(argument2 + 0x24) = *(uint8_t *)(argument1 + 0xd0);
-  *(uint8_t *)(argument2 + 0x25) = *(uint8_t *)(argument1 + 0xd1);
+  *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition;
+  *(uint32_t *)(internalStateOut + 0x14) = *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_duration;
+  *(uint32_t *)(internalStateOut + 0x18) = *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_effectiveBlendInDuration;
+  *(uint32_t *)(internalStateOut + 0x1c) = *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_effectiveBlendOutDuration;
+  *(uint8_t *)(internalStateOut + 0x20) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorState_m_storage;
+  *(uint8_t *)(internalStateOut + 0x21) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_echoTransitionGenerator_m_bool;
+  *(uint8_t *)(internalStateOut + 0x22) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorSelfTransitionMode_m_storage;
+  *(uint8_t *)(internalStateOut + 0x23) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_justActivated_m_bool;
+  *(uint8_t *)(internalStateOut + 0x24) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_updateActiveNodes_m_bool;
+  *(uint8_t *)(internalStateOut + 0x25) = *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_stage_m_storage;
   return;
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_getInternalState
 
 // @f4 0x1419be980
 namespace ns_hkbGeneratorTransitionEffect_setInternalState {
-void hkbGeneratorTransitionEffect_setInternalState(int64_t argument1,int64_t argument2)
+void hkbGeneratorTransitionEffect_setInternalState(int64_t self,int64_t internalStateIn)
 {
-  *(uint32_t *)(argument1 + 0xbc) = *(uint32_t *)(argument2 + 0x10);
-  *(uint32_t *)(argument1 + 0xc0) = *(uint32_t *)(argument2 + 0x14);
-  *(uint32_t *)(argument1 + 0xc4) = *(uint32_t *)(argument2 + 0x18);
-  *(uint32_t *)(argument1 + 200) = *(uint32_t *)(argument2 + 0x1c);
-  *(uint8_t *)(argument1 + 0xcc) = *(uint8_t *)(argument2 + 0x20);
-  *(uint8_t *)(argument1 + 0xcd) = *(uint8_t *)(argument2 + 0x21);
-  *(uint8_t *)(argument1 + 0xce) = *(uint8_t *)(argument2 + 0x22);
-  *(uint8_t *)(argument1 + 0xcf) = *(uint8_t *)(argument2 + 0x23);
-  *(uint8_t *)(argument1 + 0xd0) = *(uint8_t *)(argument2 + 0x24);
-  *(uint8_t *)(argument1 + 0xd1) = *(uint8_t *)(argument2 + 0x25);
+  *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_timeInTransition = *(uint32_t *)(internalStateIn + 0x10);
+  *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_duration = *(uint32_t *)(internalStateIn + 0x14);
+  *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_effectiveBlendInDuration = *(uint32_t *)(internalStateIn + 0x18);
+  *(uint32_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_effectiveBlendOutDuration = *(uint32_t *)(internalStateIn + 0x1c);
+  *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorState_m_storage = *(uint8_t *)(internalStateIn + 0x20);
+  *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_echoTransitionGenerator_m_bool = *(uint8_t *)(internalStateIn + 0x21);
+  *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_toGeneratorSelfTransitionMode_m_storage = *(uint8_t *)(internalStateIn + 0x22);
+  *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_justActivated_m_bool = *(uint8_t *)(internalStateIn + 0x23);
+  *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_updateActiveNodes_m_bool = *(uint8_t *)(internalStateIn + 0x24);
+  *(uint8_t *)&((fields::hkbGeneratorTransitionEffect *)self)->m_stage_m_storage = *(uint8_t *)(internalStateIn + 0x25);
   return;
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_setInternalState

@@ -1907,22 +1907,22 @@ void ModelReferenceEffect_RestoreLoadedAnimationData(char*);
 void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ModelReferenceEffect_FinishArtReady(char* arg0)
+void ModelReferenceEffect_FinishArtReady(char* self)
 {
     uint8_t result1 = ModelReferenceEffect_AttachHitEffectArt();
     if (result1 != 0) {
-        *reinterpret_cast<uint32_t*>((arg0 + 0xD0)) |= 0x1;
+        *reinterpret_cast<uint32_t*>((self + 0xD0)) |= 0x1;
     } else {
-        *reinterpret_cast<uint32_t*>((arg0 + 0xD0)) &= 0xFFFFFFFE;
+        *reinterpret_cast<uint32_t*>((self + 0xD0)) &= 0xFFFFFFFE;
     }
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0xD0));
+    uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0xD0));
     if ((value2 & 1) == 0) {
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[64](arg0);
+        char* value3 = *reinterpret_cast<char**>(self);
+        (*reinterpret_cast<void (***)(char*)>(self))[64](self);
     }
-    ModelReferenceEffect_RestoreLoadedAnimationData(arg0);
-    SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((arg0 + 0x48));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xD0)) |= 0x10;
+    ModelReferenceEffect_RestoreLoadedAnimationData(self);
+    SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask((self + 0x48));
+    *reinterpret_cast<uint32_t*>((self + 0xD0)) |= 0x10;
 }
 }   // namespace ns_ModelReferenceEffect_FinishArtReady
 
@@ -2168,11 +2168,11 @@ uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 extern unsigned char ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable[];
 extern unsigned char ITempEffectFactory_vftable[];
 
-uint64_t ConcreteTempEffectFactory_ModelReferenceEffect_9_dtor(uint64_t arg1)
+uint64_t ConcreteTempEffectFactory_ModelReferenceEffect_9_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable);
     ITempEffectFactory_UnregisterFactory(9);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
     return reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
 }
 }   // namespace ns_ConcreteTempEffectFactory_ModelReferenceEffect_9_dtor
@@ -2340,9 +2340,9 @@ void ConcreteTempEffectFactory_ModelReferenceEffect_9_Create()
 // @f4 0x140c76cb0
 namespace ns_ReferenceEffect_GetClearWhenCellIsUnloaded {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* arg0)
+bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x30));
+    char* value1 = *reinterpret_cast<char**>((self + 0x30));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         return (*reinterpret_cast<bool (***)(char*)>(value1))[22](value1);
@@ -2354,9 +2354,9 @@ bool ReferenceEffect_GetClearWhenCellIsUnloaded(char* arg0)
 // @f4 0x140c76cd0
 namespace ns_ReferenceEffect_GetManagerHandlesSaveLoad {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ReferenceEffect_GetManagerHandlesSaveLoad(char* arg0)
+bool ReferenceEffect_GetManagerHandlesSaveLoad(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x30));
+    char* value1 = *reinterpret_cast<char**>((self + 0x30));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         return (*reinterpret_cast<bool (***)(char*)>(value1))[14](value1);

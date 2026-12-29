@@ -15,6 +15,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
 #include "shared/hkCachedHashMap.h"
+#include "fields/hkaMirroredSkeleton.h"
 
 // @f4 0x141986bf0
 namespace ns_hkaMirroredSkeleton_ctor {
@@ -100,23 +101,23 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(uint64_t);
 
-void hkaMirroredSkeleton_dtor(uint64_t *argument1)
+void hkaMirroredSkeleton_dtor(uint64_t *self)
 {
   uint64_t value1;
   int64_t value2;
 
-  value1 = argument1[3];
-  *argument1 = reinterpret_cast<uint64_t>(hkaMirroredSkeleton_vftable);
+  value1 = self[3];
+  *self = reinterpret_cast<uint64_t>(hkaMirroredSkeleton_vftable);
   value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
-  value1 = argument1[2];
+  value1 = self[2];
   value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
-  value1 = argument1[7];
+  value1 = self[7];
   value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
   hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(value1));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((uint64_t)(argument1 + 8));
-  *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((uint64_t)(self + 8));
+  *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   return;
 }
 }   // namespace ns_hkaMirroredSkeleton_dtor
@@ -274,16 +275,16 @@ void hkaMirroredSkeleton_setPartitionPairMap(Holder* holder, int index, int coun
 namespace ns_hkaMirroredSkeleton_getPartitionPair {
 // src: PC_PDB_2019 0x141987640
 unsigned int hkaMirroredSkeleton_getPartitionPair(void* self, short index) {
-    if (index < 0) return 0xFFFFFFFF; unsigned short* table = *(unsigned short**)((char*)self + 0x18); return table[index];
+    if (index < 0) return 0xFFFFFFFF; unsigned short* table = *(unsigned short* *)&((fields::hkaMirroredSkeleton *)self)->m_partitionPairMap; return table[index];
 }
 }   // namespace ns_hkaMirroredSkeleton_getPartitionPair
 
 // @f4 0x141987660
 namespace ns_hkaMirroredSkeleton_setBonePair {
-void hkaMirroredSkeleton_setBonePair(int64_t argument1,short argument2,short argument3)
+void hkaMirroredSkeleton_setBonePair(int64_t self,short bi,short bj)
 {
-  *(short *)(*(int64_t *)(argument1 + 0x10) + (int64_t)argument2 * 2) = argument3;
-  *(short *)(*(int64_t *)(argument1 + 0x10) + (int64_t)argument3 * 2) = argument2;
+  *(short *)(*(int64_t *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap + (int64_t)bi * 2) = bj;
+  *(short *)(*(int64_t *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap + (int64_t)bj * 2) = bi;
   return;
 }
 }   // namespace ns_hkaMirroredSkeleton_setBonePair
@@ -310,7 +311,7 @@ namespace ns_hkaMirroredSkeleton_getBonePair {
 // src: PC_PDB_2019 0x1419876b0
 unsigned int hkaMirroredSkeleton_getBonePair(void* self, short index) {
     if (index < 0) return 0xFFFFFFFF;
-    unsigned short* table = *(unsigned short**)((char*)self + 0x10);
+    unsigned short* table = *(unsigned short* *)&((fields::hkaMirroredSkeleton *)self)->m_bonePairMap;
     return table[index];
 }
 }   // namespace ns_hkaMirroredSkeleton_getBonePair
@@ -319,10 +320,10 @@ unsigned int hkaMirroredSkeleton_getBonePair(void* self, short index) {
 namespace ns_hkaMirroredSkeleton_setAnnotationPair {
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(uint64_t, uint64_t, uint64_t);
 
-void hkaMirroredSkeleton_setAnnotationPair(int64_t argument1,int64_t argument2,int64_t argument3)
+void hkaMirroredSkeleton_setAnnotationPair(int64_t self,int64_t ai,int64_t aj)
 {
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(argument1 + 0x40), (uint64_t)(*(uint64_t *)(argument2 + 8) & 0xfffffffffffffffe), (uint64_t)(*(uint64_t *)(argument3 + 8) & 0xfffffffffffffffe));
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(argument1 + 0x40), (uint64_t)(*(uint64_t *)(argument3 + 8) & 0xfffffffffffffffe), (uint64_t)(*(uint64_t *)(argument2 + 8) & 0xfffffffffffffffe));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), (uint64_t)(*(uint64_t *)(ai + 8) & 0xfffffffffffffffe), (uint64_t)(*(uint64_t *)(aj + 8) & 0xfffffffffffffffe));
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)(self + 0x40), (uint64_t)(*(uint64_t *)(aj + 8) & 0xfffffffffffffffe), (uint64_t)(*(uint64_t *)(ai + 8) & 0xfffffffffffffffe));
   return;
 }
 }   // namespace ns_hkaMirroredSkeleton_setAnnotationPair
@@ -782,12 +783,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkAlignedDeallocate_short(uint64_t argument1)
+void hkAlignedDeallocate_short(uint64_t ptr)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(argument1));
+  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
   return;
 }
 }   // namespace ns_hkAlignedDeallocate_short
@@ -798,12 +799,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkAlignedDeallocate_hkQuaternionf(uint64_t argument1)
+void hkAlignedDeallocate_hkQuaternionf(uint64_t ptr)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(argument1));
+  hkMemoryRouter_alignedFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
   return;
 }
 }   // namespace ns_hkAlignedDeallocate_hkQuaternionf

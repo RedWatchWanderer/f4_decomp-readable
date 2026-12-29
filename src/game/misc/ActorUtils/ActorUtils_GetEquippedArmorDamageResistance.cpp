@@ -146,7 +146,7 @@ public:
 
     BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA; // 0x58
     float fCachedWeight; // 0x70
-    uint32_t hOwner_iBits; // 0x74
+    uint32_t unk74; // 0x74
     mutable BSReadWriteLock RWLock; // 0x78
 };
 

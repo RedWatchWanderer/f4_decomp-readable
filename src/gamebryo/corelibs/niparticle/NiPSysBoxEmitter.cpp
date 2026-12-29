@@ -41,8 +41,8 @@ void NiPSysBoxEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 	NiPSysVolumeEmitter_CopyMembers();
 	apArg1->u78 = apThis->u78;
 	apArg1->u7c = apThis->u7c;
-	unsigned int v0 = apThis->u80;
-	apArg1->u80 = v0;
+	unsigned int u802 = apThis->u80;
+	apArg1->u80 = u802;
 }
 }   // namespace ns_NiPSysBoxEmitter_CopyMembers
 

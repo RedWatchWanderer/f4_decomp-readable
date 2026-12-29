@@ -730,16 +730,16 @@ namespace ns_NiLookAtController_ctor {
 extern uint8_t NiLookAtController_vftable[];
 void NiTimeController_ctor();
 
-uint64_t * NiLookAtController_ctor(uint64_t *argument1)
+uint64_t * NiLookAtController_ctor(uint64_t *self)
 
 {
   NiTimeController_ctor();
-  *argument1 = (uint64_t)NiLookAtController_vftable;
-  *(uint16_t *)(argument1 + 9) = 0;
-  argument1[10] = 0;
-  *(uint16_t *)(argument1 + 9) = *(uint16_t *)(argument1 + 9) & 0xfff8;
-  *(uint16_t *)(argument1 + 2) = *(uint16_t *)(argument1 + 2) & 0xffbf;
-  return argument1;
+  *self = (uint64_t)NiLookAtController_vftable;
+  *(uint16_t *)(self + 9) = 0;
+  self[10] = 0;
+  *(uint16_t *)(self + 9) = *(uint16_t *)(self + 9) & 0xfff8;
+  *(uint16_t *)(self + 2) = *(uint16_t *)(self + 2) & 0xffbf;
+  return self;
 }
 }   // namespace ns_NiLookAtController_ctor
 

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <new>
+#include "fields/hkbManualSelectorTransitionEffect.h"
 
 // @f4 0x141fd2ae0
 namespace ns_hkbManualSelectorTransitionEffect_createInternalState {
@@ -35,7 +36,7 @@ namespace ns_hkbManualSelectorTransitionEffect_getInternalState {
 
 void hkbManualSelectorTransitionEffect_getInternalState(void* apSource, void* apDest)
 {
-	unsigned char uValue = *(unsigned char*)((char*)apSource + 0xc8);
+	unsigned char uValue = ((fields::hkbManualSelectorTransitionEffect *)apSource)->m_currentTransitionEffectIndex;
 	*(unsigned char*)((char*)apDest + 0x10) = uValue;
 }
 }   // namespace ns_hkbManualSelectorTransitionEffect_getInternalState

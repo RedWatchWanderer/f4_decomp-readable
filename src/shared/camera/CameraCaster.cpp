@@ -847,7 +847,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_CameraCaster(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -872,7 +872,7 @@ void hknpClosestPointFuncs_externMeshVsShape_CameraCaster(Walker* walker, const 
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_CameraCaster
@@ -2353,10 +2353,10 @@ namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCast
 void hknpCompressedMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
-void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* unused7, bool a8, void* a9,
-                   void* a10)
+void hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused7, bool queryAndTargetSwapped, void* collector,
+                   void* startCollector)
 {
-    hknpCompressedMeshShape_castShapeImpl(a1, a2, a3, a4, a5, a6, a8, a9, a10);
+    hknpCompressedMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpCompressedMeshShape_CameraCaster
 
@@ -2365,10 +2365,10 @@ namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCas
 void hknpDynamicCompoundShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
-void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCaster(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* unused7, bool a8, void* a9,
-                   void* a10)
+void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused7, bool queryAndTargetSwapped, void* collector,
+                   void* startCollector)
 {
-    hknpDynamicCompoundShape_castShapeImpl(a1, a2, a3, a4, a5, a6, a8, a9, a10);
+    hknpDynamicCompoundShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_CameraCaster
 
@@ -2377,10 +2377,10 @@ namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_CameraCaster {
 void hknpExternMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
-void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_CameraCaster(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* unused7, bool a8, void* a9,
-                   void* a10)
+void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused7, bool queryAndTargetSwapped, void* collector,
+                   void* startCollector)
 {
-    hknpExternMeshShape_castShapeImpl(a1, a2, a3, a4, a5, a6, a8, a9, a10);
+    hknpExternMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_CameraCaster
 
@@ -2389,10 +2389,10 @@ namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster 
 void hknpHeightFieldShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
-void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* unused7, bool a8, void* a9,
-                   void* a10)
+void hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused7, bool queryAndTargetSwapped, void* collector,
+                   void* startCollector)
 {
-    hknpHeightFieldShape_castShapeImpl(a1, a2, a3, a4, a5, a6, a8, a9, a10);
+    hknpHeightFieldShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpHeightFieldShape_CameraCaster
 
@@ -2401,10 +2401,10 @@ namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCast
 void hknpStaticCompoundShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a8, void* a9, void* a10);  // the call forwarded to
 
 // src: reasoned name. Forwards the call, leaving out the seventh argument this overload does not use.
-void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* unused7, bool a8, void* a9,
-                   void* a10)
+void hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused7, bool queryAndTargetSwapped, void* collector,
+                   void* startCollector)
 {
-    hknpStaticCompoundShape_castShapeImpl(a1, a2, a3, a4, a5, a6, a8, a9, a10);
+    hknpStaticCompoundShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 }   // namespace ns_hknpCastShapeFuncs_castShapeFunc_hknpStaticCompoundShape_CameraCaster
 

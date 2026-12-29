@@ -421,9 +421,9 @@ extern "C" {
     bool Actor_DoesFly(void* param1);
 }
 
-void BGSProcedureOrbit_InitActorAnimPose(void* param1, void** param2) {
-    void* arg_rax_ptr = *param2;
-    void* arg_rbx_ptr = param2;
+void BGSProcedureOrbit_InitActorAnimPose(void* self, void** arContext) {
+    void* arg_rax_ptr = *arContext;
+    void* arg_rbx_ptr = arContext;
 
     void* arg_rcx_ptr = *(void**)arg_rax_ptr;
     if (Actor_DoesFly(arg_rcx_ptr)) {

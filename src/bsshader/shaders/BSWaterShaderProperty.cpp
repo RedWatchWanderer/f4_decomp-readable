@@ -17,6 +17,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "Setting.h"
+#include "fields/BSWaterShaderProperty.h"
 
 // @f4 0x1428316e0
 namespace ns_BSWaterShaderProperty_CreateClone {
@@ -146,23 +147,23 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_GetThreadScrapHeap(uint64_t);
 void ScrapHeap_Deallocate(uint64_t, uint64_t);
 
-void BSWaterShaderProperty_LinkObject(int64_t argument1)
+void BSWaterShaderProperty_LinkObject(int64_t self)
 
 {
-  uint64_t *value1;
-  uint64_t value2;
+  uint64_t *pMaterial2;
+  uint64_t threadScrapHeap;
 
   BSShaderProperty_LinkObject();
-  value1 = *(uint64_t **)(argument1 + 0x58);
-  *(uint64_t *)(argument1 + 0x58) = 0;
-  BSShaderProperty_SetMaterial((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(0));
-  if (value1 != (uint64_t *)0x0) {
-    (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(0));
+  pMaterial2 = *(uint64_t * *)&((fields::BSWaterShaderProperty *)self)->pMaterial;
+  *(uint64_t *)&((fields::BSWaterShaderProperty *)self)->pMaterial = 0;
+  BSShaderProperty_SetMaterial((uint64_t)(self),(uint64_t)(pMaterial2),(uint64_t)(0));
+  if (pMaterial2 != (uint64_t *)0x0) {
+    (*reinterpret_cast<const StoredCallback1*>(*pMaterial2))((uint64_t)(pMaterial2), (uint64_t)(0));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
-    value2 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(value2),(uint64_t)(value1));
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
+    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(pMaterial2));
   }
   return;
 }
@@ -947,10 +948,10 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t arg1)
+void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
 {
-    const uint8_t value101 = *reinterpret_cast<const uint8_t*>(arg1 + 0x70);
-    const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint8_t value101 = *reinterpret_cast<const uint8_t*>(self + 0x70);
+    const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     if (!((value101 & 0x40) > 0)) {
         const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value141 + 0x38);
         if (!(value231 == 0)) {
@@ -962,7 +963,7 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t arg1)
             }
         }
     }
-    const uint32_t value521 = *reinterpret_cast<const uint32_t*>(arg1 + 0x70);
+    const uint32_t value521 = *reinterpret_cast<const uint32_t*>(self + 0x70);
     if (!((value521 & 0x1000) > 0)) {
         *reinterpret_cast<uint8_t*>(value141 + 0x160) = 0;
     }

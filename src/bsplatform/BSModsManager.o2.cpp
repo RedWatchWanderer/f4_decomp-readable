@@ -904,11 +904,11 @@ void std_Pmf_wrap_operator_call_BSStringT_char_1_DynamicMemoryManagementPol(cons
 
 // @f4 0x142592bb0
 namespace ns_std_Pmf_wrap_operator_call_BSTArray_BSUserContent {
-extern "C" void std_Pmf_wrap_operator_call_BSTArray_BSUserContent(void* self, void* a2, uint32_t a3, void* a4, void* a5, void* a6, void* a7)
+extern "C" void std_Pmf_wrap_operator_call_BSTArray_BSUserContent(void* self, void* _Pfnobj, uint32_t _V0, void* _V1, void* _V2, void* _V3, void* _V4)
 {
     typedef void (*Fn)(void*, uint32_t, void*, void*, void*, void*);
     Fn fn = *reinterpret_cast<Fn*>(self);
-    fn(a2, a3, a4, a5, a6, a7);
+    fn(_Pfnobj, _V0, _V1, _V2, _V3, _V4);
 }
 }   // namespace ns_std_Pmf_wrap_operator_call_BSTArray_BSUserContent
 
@@ -947,9 +947,9 @@ struct DispatchObject
     void (*handler)(void* target, int index, void* arg4, void* arg5, void* arg6);
 };
 
-void std_Pmf_wrap_operator_call_BSModsManager_char(DispatchObject* self, void* target, int index, void* arg4, void* arg5, void* arg6)
+void std_Pmf_wrap_operator_call_BSModsManager_char(DispatchObject* self, void* target, int index, void* _V1, void* _V2, void* _V3)
 {
-    self->handler(target, index, arg4, arg5, arg6);
+    self->handler(target, index, _V1, _V2, _V3);
 }
 }   // namespace ns_std_Pmf_wrap_operator_call_BSModsManager_char
 
@@ -9144,11 +9144,11 @@ namespace ns_bnet_impl_FixedVector_clear_32_16 {
 void bnet_impl_FixedVector_ClearStaticBuffer_32_16();
 void std_vector_clear_FixedString_32(void* a1);
 
-void bnet_impl_FixedVector_clear_32_16(void* a1)
+void bnet_impl_FixedVector_clear_32_16(void* self)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    void* ptr1 = *(void**)((char*)self + 8);
+    void* ptr2 = self;
+    if (*(void**)self == ptr1)
     {
         bnet_impl_FixedVector_ClearStaticBuffer_32_16();
         *(void**)((char*)ptr2 + 0x18) = nullptr;
@@ -9166,11 +9166,11 @@ namespace ns_bnet_impl_FixedVector_clear_64_40 {
 void bnet_impl_FixedVector_ClearStaticBuffer_64_40();
 void std_vector_clear_FixedString_64(void* a1);
 
-void bnet_impl_FixedVector_clear_64_40(void* a1)
+void bnet_impl_FixedVector_clear_64_40(void* self)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    void* ptr1 = *(void**)((char*)self + 8);
+    void* ptr2 = self;
+    if (*(void**)self == ptr1)
     {
         bnet_impl_FixedVector_ClearStaticBuffer_64_40();
         *(void**)((char*)ptr2 + 0x18) = nullptr;
@@ -9188,11 +9188,11 @@ namespace ns_bnet_impl_FixedVector_clear_128_16 {
 void bnet_impl_FixedVector_ClearStaticBuffer_128_16();
 void std_vector_clear_FixedString_128(void* a1);
 
-void bnet_impl_FixedVector_clear_128_16(void* a1)
+void bnet_impl_FixedVector_clear_128_16(void* self)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    void* ptr1 = *(void**)((char*)self + 8);
+    void* ptr2 = self;
+    if (*(void**)self == ptr1)
     {
         bnet_impl_FixedVector_ClearStaticBuffer_128_16();
         *(void**)((char*)ptr2 + 0x18) = nullptr;
@@ -10046,12 +10046,12 @@ uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocat
 
 extern unsigned char str_vector_T_too_long[];
 
-uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(uint64_t arg1, uint64_t arg2)
+uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(uint64_t self, uint64_t _Count)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(static_cast<uint64_t>((static_cast<int64_t>((value1 - value2)) >> 2)) >= arg2)) {
-        if (!(arg2 <= 0x3fffffffffffffffULL)) {
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    if (!(static_cast<uint64_t>((static_cast<int64_t>((value1 - value2)) >> 2)) >= _Count)) {
+        if (!(_Count <= 0x3fffffffffffffffULL)) {
             std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(str_vector_T_too_long)));
         }
         return std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate();

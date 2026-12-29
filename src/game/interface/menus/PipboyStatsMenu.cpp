@@ -509,8 +509,8 @@ void PipboyStatsMenu_UseRadaway()
     ActorEquipManager_EquipObject(value4, value3, &out1, 0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0);
     char* value6 = out1.f8;
     if (value6 != 0) {
-        long value7 = _InterlockedDecrement(reinterpret_cast<long*>((value6 + 0x8)));
-        if (value7 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value6 + 0x8)));
+        if (interlockedDecrement == 0) {
             char* value8 = *reinterpret_cast<char**>(value6);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value6))[0](value6, 1);
         }

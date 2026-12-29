@@ -439,7 +439,7 @@ struct BSTArrayAllocatorFunctor {
     void* m_allocator;
 };
 
-void ActorKnowledge_QueueDetectionListenerUpdate(uint64_t a1) {
+void ActorKnowledge_QueueDetectionListenerUpdate(uint64_t apKnowledge) {
     BSSpinLock_Lock(&ActorKnowledge_QueuedDetectionListenerLock, 0);
     uint32_t size = ActorKnowledge_QueuedDetectionListenerArray_iSize;
     uint32_t found = 0xFFFFFFFF;
@@ -450,7 +450,7 @@ void ActorKnowledge_QueueDetectionListenerUpdate(uint64_t a1) {
             if (found != 0xFFFFFFFF) {
                 break;
             }
-            if (*data == a1) {
+            if (*data == apKnowledge) {
                 found = i;
             }
             ++i;
@@ -468,9 +468,9 @@ void ActorKnowledge_QueueDetectionListenerUpdate(uint64_t a1) {
         if (idx != 0xFFFFFFFF) {
             uint64_t* dst = ActorKnowledge_QueuedDetectionListenerArray + idx;
             if (dst) {
-                *dst = a1;
-                if (a1) {
-                    _InterlockedIncrement((long*)((char*)a1 + 8));
+                *dst = apKnowledge;
+                if (apKnowledge) {
+                    _InterlockedIncrement((long*)((char*)apKnowledge + 8));
                 }
             }
         }
@@ -496,9 +496,9 @@ struct Cls {
     int* unk18;
 };
 
-extern "C" int ActorKnowledge_lambda_9a28fc3d_operator_call(Cls* self, void** a2, uint8_t* a3)
+extern "C" int ActorKnowledge_lambda_9a28fc3d_operator_call(Cls* self, void** splistener, uint8_t* abRemove)
 {
-    void* rcx = *a2;
+    void* rcx = *splistener;
     void* rax = self->unk00;
     void** r9 = *reinterpret_cast<void***>(rcx);
     void* rdx = *reinterpret_cast<void**>(rax);
@@ -509,11 +509,11 @@ extern "C" int ActorKnowledge_lambda_9a28fc3d_operator_call(Cls* self, void** a2
             *rcx2 = eax;
         }
     } else {
-        void* rcx3 = *a2;
+        void* rcx3 = *splistener;
         void* rdx3 = self->unk10;
         void** rax3 = *reinterpret_cast<void***>(rcx3);
         reinterpret_cast<void(*)(void*, void*)>(rax3[4])(rcx3, rdx3);
-        *a3 = 1;
+        *abRemove = 1;
     }
     return 1;
 }

@@ -750,12 +750,12 @@ int32_t TESObjectREFR_GetFirstFreeMarkerIndex(Obj* self, void* arg2, bool arg3);
 void TESObjectREFR_SetMarkerUsed(Obj* self, int32_t idx, void* arg2, bool arg4, bool arg5);
 }
 
-int32_t TESObjectREFR_SetFirstFreeMarkerUsed(Obj* self, void* arg2, bool arg3) {
+int32_t TESObjectREFR_SetFirstFreeMarkerUsed(Obj* self, void* arActor, bool abIgnoreReservations) {
     AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(self->ptr100 + 0x20));
     self->v68(0x80000000u);
-    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(self, arg2, arg3);
+    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(self, arActor, abIgnoreReservations);
     if (idx != -1) {
-        TESObjectREFR_SetMarkerUsed(self, idx, arg2, true, true);
+        TESObjectREFR_SetMarkerUsed(self, idx, arActor, true, true);
     }
     return idx;
 }
@@ -802,12 +802,12 @@ int32_t TESObjectREFR_GetFirstFreeMarkerIndex(Obj* self, void* arg2, bool arg3);
 void TESObjectREFR_SetMarkerReserved(Obj* self, int32_t idx, void* arg2, bool arg4, bool arg5);
 }
 
-int32_t TESObjectREFR_SetFirstFreeMarkerReserved(Obj* self, void* arg2, bool arg3) {
+int32_t TESObjectREFR_SetFirstFreeMarkerReserved(Obj* self, void* apActor, bool abIgnoreReservations) {
     AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(self->ptr100 + 0x20));
     self->v68(0x80000000u);
-    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(self, arg2, arg3);
+    int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(self, apActor, abIgnoreReservations);
     if (idx != -1) {
-        TESObjectREFR_SetMarkerReserved(self, idx, arg2, true, false);
+        TESObjectREFR_SetMarkerReserved(self, idx, apActor, true, false);
     }
     return idx;
 }

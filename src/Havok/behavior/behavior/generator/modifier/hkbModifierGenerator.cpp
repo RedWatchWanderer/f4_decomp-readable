@@ -12,6 +12,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "hkbGeneratorOutput.h"
+#include "fields/hkbModifierGenerator.h"
 
 // @f4 0x141eef6c0
 namespace ns_hkbModifierGenerator_ctor_hkbModifier {
@@ -229,14 +230,14 @@ void hkbModifierGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
 namespace ns_hkbModifierGenerator_isValid {
 extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
-uint8_t hkbModifierGenerator_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
+uint8_t hkbModifierGenerator_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
-  if (*(int64_t *)(argument1 + 0x90) == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(argument3), (uint64_t)("You must specify a child generator."));
+  if (*(int64_t *)&((fields::hkbModifierGenerator *)self)->m_generator_m_pntr == 0) {
+    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a child generator."));
     return 0;
   }
-  if (*(int64_t *)(argument1 + 0x88) == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(argument3), (uint64_t)("You must specify a child modifier."));
+  if (*(int64_t *)&((fields::hkbModifierGenerator *)self)->m_modifier_m_pntr == 0) {
+    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must specify a child modifier."));
     return 0;
   }
   return 1;
@@ -250,7 +251,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbModifierGenerator_ctor(uint64_t, uint64_t);
 
-void hkbModifierGenerator_cloneNode(uint64_t argument1)
+void hkbModifierGenerator_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -259,7 +260,7 @@ void hkbModifierGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbModifierGenerator_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbModifierGenerator_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbModifierGenerator_cloneNode

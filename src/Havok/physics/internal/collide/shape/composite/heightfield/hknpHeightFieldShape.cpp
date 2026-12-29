@@ -2592,7 +2592,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -2617,7 +2617,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* walker
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape
@@ -3311,7 +3311,7 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-void hknpAabbQueryUtil_addHit_hknpHeightFieldShape(void* arg1, void* arg2, int32_t value, IntArray* array)
+void hknpAabbQueryUtil_addHit_hknpHeightFieldShape(void* queryBody, void* targetBody, int32_t value, IntArray* array)
 {
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
@@ -3482,7 +3482,7 @@ struct IntArray_f9270 {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hknpAabbQueryUtil_addHit_hknpQueryFilterData(void* arg1, void* arg2, void* arg3, int32_t value, void* arg5, IntArray_f9270* array)
+void hknpAabbQueryUtil_addHit_hknpQueryFilterData(void* queryBody, void* queryShapeFilterData, void* targetBody, int32_t value, void* targetShapeFilterData, IntArray_f9270* array)
 {
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 4);
@@ -4739,9 +4739,9 @@ void TriangleEvaluator<hknpHeightFieldShape, HeightCacheT<3> >::gatherHeightsAnd
 namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_NoCacheT {
 typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo(uint64_t *argument1,uint64_t argument2,uint64_t argument3)
+void hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo(uint64_t *self,uint64_t x,uint64_t z)
 {
-  ((Callback6V)(*(uint64_t *)(*(int64_t *)*argument1 + 0xf0)))((uint64_t)((int64_t *)*argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument1 + 2), (uint64_t)(argument1 + 4), (uint64_t)((int64_t)argument1 + 0x24));
+  ((Callback6V)(*(uint64_t *)(*(int64_t *)*self + 0xf0)))((uint64_t)((int64_t *)*self), (uint64_t)(x), (uint64_t)(z), (uint64_t)(self + 2), (uint64_t)(self + 4), (uint64_t)((int64_t)self + 0x24));
   return;
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_TriangleEvaluator_gatherHeightsAndInfo_NoCacheT

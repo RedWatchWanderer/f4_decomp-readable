@@ -23,6 +23,7 @@
 #include "NiPointer.h"
 #include "shared/NiTNewInterface.h"
 #include "shared/RefCounted.h"
+#include "fields/BSEffectShaderData.h"
 
 // @f4 0x1401ce9f0
 namespace ns_GlobalFunc_lambda_3763db3e_ctor {
@@ -400,13 +401,13 @@ int UnTintScenegraph(void* object)
 namespace ns_GetTintColor {
 uint64_t BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(uint64_t, uint64_t);
 
-bool GetTintColor(uint64_t arg1, uint64_t arg2)
+bool GetTintColor(uint64_t apRoot, uint64_t arColor)
 {
     uint64_t outputValue1;
-    outputValue1 = arg2;
-    *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = static_cast<uint64_t>(0);
-    const uint64_t callResult1 = BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = arColor;
+    *reinterpret_cast<uint64_t*>(arColor) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arColor + 0x8) = static_cast<uint64_t>(0);
+    const uint64_t callResult1 = BSVisit_TraverseScenegraphGeometries_lambda_f103ab6d(apRoot, reinterpret_cast<uintptr_t>(&outputValue1));
     return static_cast<uint32_t>(callResult1) == 1;
 }
 }   // namespace ns_GetTintColor
@@ -606,14 +607,14 @@ int32_t FindOptionalKeyIndex(void *owner, const void *key, bool firstOption,
 namespace ns_GetObjectByIndexInSceneGraph {
 uint64_t RecurseAndGetObjectByIndexInSceneGraph(uint64_t, uint64_t);
 
-uint64_t GetObjectByIndexInSceneGraph(uint64_t arg1, uint64_t arg2)
+uint64_t GetObjectByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex)
 {
     uint32_t outputValue1;
-    if (!(static_cast<uint32_t>(arg2) != 0xffffffffu)) {
+    if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
-    outputValue1 = static_cast<uint32_t>(arg2);
-    const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = static_cast<uint32_t>(aiIndex);
+    const uint64_t callResult1 = RecurseAndGetObjectByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_GetObjectByIndexInSceneGraph
@@ -746,14 +747,14 @@ uint32_t GetGeometryIndexInSceneGraph_BSShaderProperty(uint64_t object, void* co
 namespace ns_GetGeometryByIndexInSceneGraph {
 uint64_t RecurseAndGetGeometryByIndexInSceneGraph(uint64_t, uint64_t, uint64_t, uint64_t, uint8_t);
 
-uint64_t GetGeometryByIndexInSceneGraph(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t GetGeometryByIndexInSceneGraph(uint64_t apRoot, uint64_t aiIndex, uint64_t abIgnoreDecals, uint64_t abRestrictToBlocks, uint64_t abIgnoreSkinnedDecals)
 {
     uint32_t outputValue1;
-    if (!(static_cast<uint32_t>(arg2) != 0xffffffffu)) {
+    if (!(static_cast<uint32_t>(aiIndex) != 0xffffffffu)) {
         return static_cast<uint64_t>(0);
     }
-    outputValue1 = static_cast<uint32_t>(arg2);
-    const uint64_t callResult1 = RecurseAndGetGeometryByIndexInSceneGraph(arg1, reinterpret_cast<uintptr_t>(&outputValue1), arg3, arg4, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg5))));
+    outputValue1 = static_cast<uint32_t>(aiIndex);
+    const uint64_t callResult1 = RecurseAndGetGeometryByIndexInSceneGraph(apRoot, reinterpret_cast<uintptr_t>(&outputValue1), abIgnoreDecals, abRestrictToBlocks, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abIgnoreSkinnedDecals))));
     return callResult1;
 }
 }   // namespace ns_GetGeometryByIndexInSceneGraph
@@ -1030,18 +1031,18 @@ void SetPhase(const SceneObject* object, float phase)
 
 // @f4 0x1401cfa70
 namespace ns_GetLocationCellOrWorld {
-bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+bool GetLocationCellOrWorld_TESForm_TESObjectCELL(uint64_t apLocation, uint64_t arpCell, uint64_t arpWorld)
 {
-    *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg3) = static_cast<uint64_t>(0);
-    if (!(arg1 == 0)) {
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1a);
+    *reinterpret_cast<uint64_t*>(arpCell) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arpWorld) = static_cast<uint64_t>(0);
+    if (!(apLocation == 0)) {
+        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(apLocation + 0x1a);
         if (!(static_cast<uint8_t>(static_cast<uint32_t>(value3)) != 0x4a)) {
-            *reinterpret_cast<uint64_t*>(arg3) = arg1;
+            *reinterpret_cast<uint64_t*>(arpWorld) = apLocation;
             return static_cast<bool>(1);
         }
         if (!(static_cast<uint8_t>(static_cast<uint32_t>(value3)) != 0x3f)) {
-            *reinterpret_cast<uint64_t*>(arg2) = arg1;
+            *reinterpret_cast<uint64_t*>(arpCell) = apLocation;
             return static_cast<bool>(1);
         }
         return static_cast<bool>(0);
@@ -1268,9 +1269,9 @@ struct Container {
     Obj* unk138;
 };
 
-extern "C" int32_t GlobalFunc_lambda_986b3433_operator_call(Container* self, Container* param_rdx)
+extern "C" int32_t GlobalFunc_lambda_986b3433_operator_call(Container* self, Container* apGeometry)
 {
-    Obj* obj = param_rdx->unk138;
+    Obj* obj = apGeometry->unk138;
     if (obj == nullptr) {
         return 0;
     }
@@ -2696,30 +2697,30 @@ void* std_allocator_Json_Reader_ErrorInfo_ctor(void* self) { return self; }
 namespace ns_BSEffectShaderData_ctor {
 // src: PC_PDB_2019 0x1401d10c0 (declaration types; members are read and written at byte offsets)
 
-uint64_t BSEffectShaderData_ctor(uint8_t* a0)
+uint64_t BSEffectShaderData_ctor(uint8_t* self)
 {
-    *(uint32_t*)(a0) = 0;
-    *(uint64_t*)(a0 + 0x8) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x18) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    ((uint64_t*)(a0 + 0x28))[0] = (uint64_t)3;
-    *(uint64_t*)(a0 + 0x30) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x38) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x40) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x48) = 0;
-    *(uint32_t*)(a0 + 0x5c) = 0;
-    *(uint32_t*)(a0 + 0x80) = 0;
-    *(uint32_t*)(a0 + 0x4c) = 0x3f800000;
-    *(uint32_t*)(a0 + 0x50) = 0x3f800000;
-    *(uint64_t*)(a0 + 0x54) = (uint64_t)0x3f800000;
-    *(uint32_t*)(a0 + 0x60) = 0x3f800000;
-    *(uint32_t*)(a0 + 0x64) = 0x3f800000;
-    *(uint64_t*)(a0 + 0x68) = (uint64_t)0x3f800000;
-    *(uint32_t*)(a0 + 0x70) = 6;
-    *(uint32_t*)(a0 + 0x74) = 7;
-    *(uint64_t*)(a0 + 0x78) = (uint64_t)1;
-    return (uint64_t)a0;
+    *(uint32_t*)(self) = 0;
+    *(uint64_t *)&((fields::BSEffectShaderData *)self)->pNodeFilterFunction = (uint64_t)0;
+    *(uint64_t *)&((fields::BSEffectShaderData *)self)->spBaseTexture_m_pObject = (uint64_t)0;
+    *(uint64_t *)&((fields::BSEffectShaderData *)self)->spPaletteTexture_m_pObject = (uint64_t)0;
+    *(uint64_t *)&((fields::BSEffectShaderData *)self)->spBlockOutTexture_m_pObject = (uint64_t)0;
+    ((uint64_t*)(self + 0x28))[0] = (uint64_t)3;
+    *(uint64_t*)(self + 0x30) = (uint64_t)0;
+    *(uint64_t*)(self + 0x38) = (uint64_t)0;
+    *(uint64_t*)(self + 0x40) = (uint64_t)0;
+    *(uint32_t *)&((fields::BSEffectShaderData *)self)->RimColor_a = 0;
+    *(uint32_t *)&((fields::BSEffectShaderData *)self)->fVOffset = 0;
+    *(uint32_t*)(self + 0x80) = 0;
+    *(uint32_t *)&((fields::BSEffectShaderData *)self)->fBaseFillScale = 0x3f800000;
+    *(uint32_t *)&((fields::BSEffectShaderData *)self)->fBaseFillAlpha = 0x3f800000;
+    *(uint64_t*)(self + 0x54) = (uint64_t)0x3f800000;
+    *(uint32_t *)&((fields::BSEffectShaderData *)self)->fUScale = 0x3f800000;
+    *(uint32_t *)&((fields::BSEffectShaderData *)self)->fVScale = 0x3f800000;
+    *(uint64_t*)(self + 0x68) = (uint64_t)0x3f800000;
+    *(uint32_t *)&((fields::BSEffectShaderData *)self)->eSrcBlend = 6;
+    *(uint32_t *)&((fields::BSEffectShaderData *)self)->eDestBlend = 7;
+    *(uint64_t*)(self + 0x78) = (uint64_t)1;
+    return (uint64_t)self;
 }
 }   // namespace ns_BSEffectShaderData_ctor
 
@@ -2836,18 +2837,18 @@ Object* NiAlphaProperty_ctor(Object* apThis)
 namespace ns_NiFrustumPlanes_ctor {
 uint64_t NiPlane_ctor(uint64_t);
 
-uint64_t NiFrustumPlanes_ctor(uint64_t arg1)
+uint64_t NiFrustumPlanes_ctor(uint64_t self)
 {
-    uint64_t loopValue1 = arg1;
+    uint64_t loopValue1 = self;
     uint32_t loopValue2 = 5;
     do {
         NiPlane_ctor(loopValue1);
         loopValue1 = (loopValue1 + 16);
         loopValue2 = (loopValue2 - 1);
     } while (static_cast<int32_t>(loopValue2) >= 0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x60) = 0x3f;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x64) = 0x3f;
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self + 0x60) = 0x3f;
+    *reinterpret_cast<uint32_t*>(self + 0x64) = 0x3f;
+    return self;
 }
 }   // namespace ns_NiFrustumPlanes_ctor
 
@@ -3471,28 +3472,28 @@ unsigned __int64 BSstristr_BGSModelMaterialSwap(unsigned __int64, void*);
 
 unsigned int EditorMarkerRemover_operator_call(void*, Arg1* apArg1)
 {
-	unsigned __int64 r0 = BSFixedString_QString(&apArg1->k10);
+	unsigned __int64 k102 = BSFixedString_QString(&apArg1->k10);
 	unsigned __int64 v1;
-	v1 = r0;
-	if (r0)
+	v1 = k102;
+	if (k102)
 	{
-	unsigned __int64 r1 = BSFixedString_QString(&apArg1->k10);
-	unsigned __int64 r2 = BSstristr_BGSModelMaterialSwap(r1, str_EditorMarker);
-	if (r2)
+	unsigned __int64 k103 = BSFixedString_QString(&apArg1->k10);
+	unsigned __int64 bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap(k103, str_EditorMarker);
+	if (bGSModelMaterialSwap)
 	{
 	if (bLoadMarkers_uValue_str)
 	{
 	apArg1->V45(!bShowMarkersGame_uValue_str);
 	return 2;
 	}
-	Type1_28* v0 = apArg1->p28;
-	if (v0)
+	Type1_28* p282 = apArg1->p28;
+	if (p282)
 	{
-	v0->V61(apArg1);
+	p282->V61(apArg1);
 	}
 	return 2;
 	}
-	v1 = r2;
+	v1 = bGSModelMaterialSwap;
 	}
 	return 0;
 }
@@ -4001,10 +4002,10 @@ void SharedDataUser_SetBlock(SharedDataUser* user, SharedDataBlock* block)
 
 // @f4 0x1401d1ec0
 namespace ns_NiAlphaProperty_SetSrcBlendMode {
-uint32_t NiAlphaProperty_SetSrcBlendMode(uint64_t arg1, uint64_t arg2)
+uint32_t NiAlphaProperty_SetSrcBlendMode(uint64_t self, uint64_t eSrcBlend)
 {
-    *reinterpret_cast<uint16_t*>(arg1 + 0x28) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x28) & static_cast<uint16_t>(0xffe1));
-    *reinterpret_cast<uint16_t*>(arg1 + 0x28) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x28) | (static_cast<uint16_t>(arg2) + static_cast<uint16_t>(arg2)));
+    *reinterpret_cast<uint16_t*>(self + 0x28) = (*reinterpret_cast<const uint16_t*>(self + 0x28) & static_cast<uint16_t>(0xffe1));
+    *reinterpret_cast<uint16_t*>(self + 0x28) = (*reinterpret_cast<const uint16_t*>(self + 0x28) | (static_cast<uint16_t>(eSrcBlend) + static_cast<uint16_t>(eSrcBlend)));
     return 0xffe1;
 }
 }   // namespace ns_NiAlphaProperty_SetSrcBlendMode
@@ -4256,13 +4257,13 @@ void EntryDeque_1401d2200::std_deque_Json_Reader_ErrorInfo_std_allocator_Json_Re
 namespace ns_std_char_traits_char_copy {
 uint64_t memcpy_2();
 
-uint64_t std_char_traits_char_copy(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t std_char_traits_char_copy(uint64_t _First1, uint64_t _First2, uint64_t _Count)
 {
-    if (arg3 == 0) {
-        return arg1;
+    if (_Count == 0) {
+        return _First1;
     }
     memcpy_2();
-    return arg1;
+    return _First1;
 }
 }   // namespace ns_std_char_traits_char_copy
 

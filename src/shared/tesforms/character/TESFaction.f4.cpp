@@ -143,12 +143,8 @@ TESFaction::TESFaction()
 {
     m_rankDataList.m_item = 0;
     m_rankDataList.m_pkNext = 0;
-#ifdef __clang__
     // The reduced class declaration omits virtual slots before InitializeData.
     TESFaction::InitializeData();
-#else
-    InitializeData();
-#endif
     formType = 0xe;
 }
 }   // namespace ns_TESFaction_ctor

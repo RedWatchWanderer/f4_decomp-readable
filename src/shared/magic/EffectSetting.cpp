@@ -1182,14 +1182,14 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 uint8_t* EffectSetting_CreateFilter()
 {
     uint8_t* v0;
-    uint8_t* r0;
+    uint8_t* allocate;
     uint8_t* r1;
     if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    r0 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x1b0, 0, false);
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        r1 = EffectSetting_ctor(r0);
+    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x1b0, 0, false);
+    if (((uint64_t)allocate != (uint64_t)0)) {
+        r1 = EffectSetting_ctor(allocate);
         v0 = r1;
     } else {
         v0 = 0;
@@ -2156,85 +2156,85 @@ EffectSettingRecord* EffectSettingDataSaveStruct_ctor(EffectSettingRecord* recor
 
 // @f4 0x140070580
 namespace ns_EffectSettingDataSaveStruct_CopyTo {
-void EffectSettingDataSaveStruct_CopyTo(uint32_t *argument1,uint32_t *argument2)
+void EffectSettingDataSaveStruct_CopyTo(uint32_t *self,uint32_t *apData)
 
 {
 
-  *argument2 = *argument1;
+  *apData = *self;
 
-  argument2[1] = argument1[1];
+  apData[1] = self[1];
 
-  *(uint64_t *)(argument2 + 2) = (uint64_t)(uint32_t)argument1[2];
+  *(uint64_t *)(apData + 2) = (uint64_t)(uint32_t)self[2];
 
-  *(uint64_t *)(argument2 + 4) = (uint64_t)(uint32_t)argument1[3];
+  *(uint64_t *)(apData + 4) = (uint64_t)(uint32_t)self[3];
 
-  *(uint64_t *)(argument2 + 6) = (uint64_t)(uint32_t)argument1[4];
+  *(uint64_t *)(apData + 6) = (uint64_t)(uint32_t)self[4];
 
-  *(uint16_t *)(argument2 + 8) = *(uint16_t *)(argument1 + 5);
+  *(uint16_t *)(apData + 8) = *(uint16_t *)(self + 5);
 
-  *(uint64_t *)(argument2 + 10) = (uint64_t)(uint32_t)argument1[6];
+  *(uint64_t *)(apData + 10) = (uint64_t)(uint32_t)self[6];
 
-  argument2[0xc] = argument1[7];
+  apData[0xc] = self[7];
 
-  *(uint64_t *)(argument2 + 0xe) = (uint64_t)(uint32_t)argument1[8];
+  *(uint64_t *)(apData + 0xe) = (uint64_t)(uint32_t)self[8];
 
-  *(uint64_t *)(argument2 + 0x10) = (uint64_t)(uint32_t)argument1[9];
+  *(uint64_t *)(apData + 0x10) = (uint64_t)(uint32_t)self[9];
 
-  argument2[0x12] = argument1[10];
+  apData[0x12] = self[10];
 
-  argument2[0x13] = argument1[0xb];
+  apData[0x13] = self[0xb];
 
-  argument2[0x14] = argument1[0xc];
+  apData[0x14] = self[0xc];
 
-  argument2[0x15] = argument1[0xd];
+  apData[0x15] = self[0xd];
 
-  argument2[0x16] = argument1[0xe];
+  apData[0x16] = self[0xe];
 
-  argument2[0x17] = argument1[0xf];
+  apData[0x17] = self[0xf];
 
-  argument2[0x18] = argument1[0x10];
+  apData[0x18] = self[0x10];
 
-  *(uint64_t *)(argument2 + 0x1a) = (uint64_t)(uint32_t)argument1[0x11];
+  *(uint64_t *)(apData + 0x1a) = (uint64_t)(uint32_t)self[0x11];
 
-  *(uint64_t *)(argument2 + 0x1c) = (uint64_t)(uint32_t)argument1[0x12];
+  *(uint64_t *)(apData + 0x1c) = (uint64_t)(uint32_t)self[0x12];
 
-  *(uint64_t *)(argument2 + 0x1e) = (uint64_t)(uint32_t)argument1[0x13];
+  *(uint64_t *)(apData + 0x1e) = (uint64_t)(uint32_t)self[0x13];
 
-  argument2[0x20] = argument1[0x14];
+  apData[0x20] = self[0x14];
 
-  argument2[0x21] = argument1[0x15];
+  apData[0x21] = self[0x15];
 
-  *(uint64_t *)(argument2 + 0x22) = (uint64_t)(uint32_t)argument1[0x16];
+  *(uint64_t *)(apData + 0x22) = (uint64_t)(uint32_t)self[0x16];
 
-  *(uint64_t *)(argument2 + 0x24) = (uint64_t)(uint32_t)argument1[0x17];
+  *(uint64_t *)(apData + 0x24) = (uint64_t)(uint32_t)self[0x17];
 
-  *(uint64_t *)(argument2 + 0x26) = (uint64_t)(uint32_t)argument1[0x18];
+  *(uint64_t *)(apData + 0x26) = (uint64_t)(uint32_t)self[0x18];
 
-  *(uint64_t *)(argument2 + 0x28) = (uint64_t)(uint32_t)argument1[0x19];
+  *(uint64_t *)(apData + 0x28) = (uint64_t)(uint32_t)self[0x19];
 
-  argument2[0x2a] = argument1[0x1a];
+  apData[0x2a] = self[0x1a];
 
-  *(uint64_t *)(argument2 + 0x2c) = (uint64_t)(uint32_t)argument1[0x1b];
+  *(uint64_t *)(apData + 0x2c) = (uint64_t)(uint32_t)self[0x1b];
 
-  argument2[0x2e] = argument1[0x1c];
+  apData[0x2e] = self[0x1c];
 
-  *(uint64_t *)(argument2 + 0x30) = (uint64_t)(uint32_t)argument1[0x1d];
+  *(uint64_t *)(apData + 0x30) = (uint64_t)(uint32_t)self[0x1d];
 
-  *(uint64_t *)(argument2 + 0x32) = (uint64_t)(uint32_t)argument1[0x1e];
+  *(uint64_t *)(apData + 0x32) = (uint64_t)(uint32_t)self[0x1e];
 
-  *(uint64_t *)(argument2 + 0x34) = (uint64_t)(uint32_t)argument1[0x1f];
+  *(uint64_t *)(apData + 0x34) = (uint64_t)(uint32_t)self[0x1f];
 
-  *(uint64_t *)(argument2 + 0x36) = (uint64_t)(uint32_t)argument1[0x20];
+  *(uint64_t *)(apData + 0x36) = (uint64_t)(uint32_t)self[0x20];
 
-  *(uint64_t *)(argument2 + 0x38) = (uint64_t)(uint32_t)argument1[0x21];
+  *(uint64_t *)(apData + 0x38) = (uint64_t)(uint32_t)self[0x21];
 
-  *(uint64_t *)(argument2 + 0x3a) = (uint64_t)(uint32_t)argument1[0x22];
+  *(uint64_t *)(apData + 0x3a) = (uint64_t)(uint32_t)self[0x22];
 
-  argument2[0x3c] = argument1[0x23];
+  apData[0x3c] = self[0x23];
 
-  argument2[0x3d] = argument1[0x24];
+  apData[0x3d] = self[0x24];
 
-  argument2[0x3e] = argument1[0x25];
+  apData[0x3e] = self[0x25];
 
   return;
 
@@ -2368,9 +2368,9 @@ struct Elem1_0
 
 unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	if ((unsigned int)r0 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];

@@ -69,27 +69,27 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* SummonCreatureEffect_ctor(char* arg0)
+char* SummonCreatureEffect_ctor(char* self)
 {
-    ActiveEffect_ctor(arg0);
-    *reinterpret_cast<char**>(arg0) = SummonCreatureEffect_vftable;
-    *reinterpret_cast<uint32_t*>((arg0 + 0xB0)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0xB8)) = 0;
-    *reinterpret_cast<uint16_t*>((arg0 + 0xC0)) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint8_t*>((arg0 + 0xC2)) = static_cast<uint8_t>(0);
+    ActiveEffect_ctor(self);
+    *reinterpret_cast<char**>(self) = SummonCreatureEffect_vftable;
+    *reinterpret_cast<uint32_t*>((self + 0xB0)) = 0;
+    *reinterpret_cast<char**>((self + 0xB8)) = 0;
+    *reinterpret_cast<uint16_t*>((self + 0xC0)) = static_cast<uint16_t>(0);
+    *reinterpret_cast<uint8_t*>((self + 0xC2)) = static_cast<uint8_t>(0);
     float value2 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((arg0 + 0x98)) = value2;
+    *reinterpret_cast<float*>((self + 0x98)) = value2;
     float value3 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((arg0 + 0x9C)) = value3;
+    *reinterpret_cast<float*>((self + 0x9C)) = value3;
     float value4 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((arg0 + 0xA0)) = value4;
+    *reinterpret_cast<float*>((self + 0xA0)) = value4;
     float value5 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((arg0 + 0xA4)) = value5;
+    *reinterpret_cast<float*>((self + 0xA4)) = value5;
     float value6 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((arg0 + 0xA8)) = value6;
+    *reinterpret_cast<float*>((self + 0xA8)) = value6;
     float value7 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((arg0 + 0xAC)) = value7;
-    return arg0;
+    *reinterpret_cast<float*>((self + 0xAC)) = value7;
+    return self;
 }
 }   // namespace ns_SummonCreatureEffect_ctor
 
@@ -135,18 +135,18 @@ namespace ns_SummonCreatureEffect_ClearTargetImpl {
 void ActiveEffect_ClearTargetImpl(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void SummonCreatureEffect_ClearTargetImpl(char* arg0)
+void SummonCreatureEffect_ClearTargetImpl(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0xB8));
+    char* value1 = *reinterpret_cast<char**>((self + 0xB8));
     if (value1 != 0) {
         *reinterpret_cast<char**>((value1 + 0x30)) = 0;
     }
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x58));
+    char* value2 = *reinterpret_cast<char**>((self + 0x58));
     if (value2 != 0) {
         char* value3 = *reinterpret_cast<char**>(value2);
-        (*reinterpret_cast<void (***)(char*, char*)>(value2))[5](value2, arg0);
+        (*reinterpret_cast<void (***)(char*, char*)>(value2))[5](value2, self);
     }
-    ActiveEffect_ClearTargetImpl(arg0);
+    ActiveEffect_ClearTargetImpl(self);
 }
 }   // namespace ns_SummonCreatureEffect_ClearTargetImpl
 
@@ -254,18 +254,18 @@ int Actor_GetProcessLevel(__int64);
 void Actor_CleanupCommandedActor(__int64, __int64);
 void AIProcess_FadeAndDelete(__int64, __int64);
 
-void SummonCreatureEffect_Finish(__int64 a0)
+void SummonCreatureEffect_Finish(__int64 self)
 {
     __int64 v1004;
     __int64 v1005;
-    __int64 v1010;
+    __int64 targetAsActor;
     __int64 v1019;
     unsigned int v1020;
     __int64 v1036;
     unsigned int v1037;
     unsigned int v1038;
     __int64 v1039;
-    unsigned int v1044;
+    unsigned int processLevel;
     __int64 v1053;
     unsigned int v1054;
     __int64 v1055;
@@ -295,11 +295,11 @@ void SummonCreatureEffect_Finish(__int64 a0)
     __int64 t37;
     unsigned int t39;
     int count;
-    v1004 = (__int64)((__int64)(a0));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 88));
+    v1004 = (__int64)((__int64)(self));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 88));
     if (v1005 != (__int64)0) {
-        v1010 = (__int64)MagicTarget_GetTargetAsActor((__int64)(v1005));
-        v1019 = (__int64)(v1010);
+        targetAsActor = (__int64)MagicTarget_GetTargetAsActor((__int64)(v1005));
+        v1019 = (__int64)(targetAsActor);
     } else {
         v1019 = (unsigned int)((unsigned int)0);
     }
@@ -324,8 +324,8 @@ void SummonCreatureEffect_Finish(__int64 a0)
             if (t7 == (unsigned char)0) {
                 if ((__int64)*(__int64*)((char*)(v1036) + 768) != (__int64)0) {
                     v1039 = (__int64)(v1036);
-                    v1044 = (int)Actor_GetProcessLevel((__int64)(v1039));
-                    if (v1044 == (unsigned int)0) {
+                    processLevel = (int)Actor_GetProcessLevel((__int64)(v1039));
+                    if (processLevel == (unsigned int)0) {
                         v1053 = (__int64)(*(__int64*)((char*)(v1036)));
                         v1054 = (unsigned int)((unsigned int)0);
                         v1055 = (__int64)(v1036);
@@ -1075,29 +1075,29 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint8_t SummonPlacementEffect_Init(uint64_t arg1)
+uint8_t SummonPlacementEffect_Init(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (!(value1 == 0)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
         const float callResult1 = reinterpret_cast<DispatchInterface_15*>(value1)->Invoke();
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-        *reinterpret_cast<float*>(arg1 + 0x20) = callResult1;
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        *reinterpret_cast<float*>(self + 0x20) = callResult1;
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_24*>(value4)->Invoke();
-        *reinterpret_cast<uint8_t*>(arg1 + 0x40) = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+        *reinterpret_cast<uint8_t*>(self + 0x40) = static_cast<uint8_t>(static_cast<uint8_t>(callResult2) == 0);
+        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x68);
         if (!(value9 == 0)) {
-            BGSArtObjectCloneTask_Create(arg1 + 0x90, value9);
-            SummonPlacementEffect_CheckArtReady(arg1);
+            BGSArtObjectCloneTask_Create(self + 0x90, value9);
+            SummonPlacementEffect_CheckArtReady(self);
             return 1;
         }
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x68);
     if (!(value2 == 0)) {
-        const uint64_t callResult1 = BGSArtObjectCloneTask_Create(arg1 + 0x90, value2);
-        const uint64_t callResult2 = SummonPlacementEffect_CheckArtReady(arg1);
+        const uint64_t callResult1 = BGSArtObjectCloneTask_Create(self + 0x90, value2);
+        const uint64_t callResult2 = SummonPlacementEffect_CheckArtReady(self);
         return 1;
     }
     return 0;
@@ -1823,40 +1823,40 @@ struct SoundHandle {
     SoundHandle() : id(0xffffffff), flag(0), state(0) {}
 };
 
-uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *a1, uint8_t *a2)
+uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uint8_t *a2)
 {
     int64_t *v1;
     int64_t v2;
     uint32_t v3;
     uint8_t *v4;
-    uint8_t *v5;
+    uint8_t *instance;
     char *v6;
     float v7;
 
     v1 = *(int64_t **)(self + -0x30);
     if (v1 != (int64_t *)0x0) {
-        (*(vfunc_t *)(*(vfunc_t **)(*v1 + 8)))(v1,a1 + 8);
+        (*(vfunc_t *)(*(vfunc_t **)(*v1 + 8)))(v1,arEventC + 8);
     }
-    if (*(int64_t *)(a1 + 8) == FixedStrings_strEndAnim) {
+    if (*(int64_t *)(arEventC + 8) == FixedStrings_strEndAnim) {
         *(uint64_t *)(self + -0x30) = 0;
         self[0x38] = (uint8_t)0x1;
     }
     v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
-    if (*(int64_t *)v4 == *(int64_t *)(a1 + 8)) {
-        v3 = ((BSFixedString *)((uint8_t *)(a1 + 0x10)))->QLength();
+    if (*(int64_t *)v4 == *(int64_t *)(arEventC + 8)) {
+        v3 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength();
         if (v3 != 0) {
             v2 = *(int64_t *)(self + 0x20);
             if (v2 != 0) {
-                v5 = (uint8_t *)BSAudioManager_QInstance();
-                v7 = ((BSAudioManager *)(v5))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v2 + 0xa0)));
+                instance = (uint8_t *)BSAudioManager_QInstance();
+                v7 = ((BSAudioManager *)(instance))->GetListenerDistance(*(NiPoint3 const *)((uint8_t *)(v2 + 0xa0)));
             }
             else {
                 v7 = 0.0f;
             }
             SoundHandle home_8;
-            v6 = ((char *)(((BSFixedString *)((uint8_t *)(a1 + 0x10)))->QString()));
-            v5 = (uint8_t *)BSAudioManager_QInstance();
-            ((BSAudioManager *)(v5))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&home_8), (char const *)(v6), v7, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
+            v6 = ((char *)(((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QString()));
+            instance = (uint8_t *)BSAudioManager_QInstance();
+            ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&home_8), (char const *)(v6), v7, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
             ((BSSoundHandle *)((uint8_t *)&home_8))->SetObjectToFollow((NiAVObject *)(*(uint8_t **)(self + 0x20)));
             ((BSSoundHandle *)((uint8_t *)&home_8))->Play();
             return 0;
@@ -2212,12 +2212,12 @@ struct ComparableItem {
 };
 
 // Form-type comparer for equipped items.  // src: PDB 1.10.155
-__int64 SummonCreatureEffect_lambda_11ed4f80_operator_call(const ComparableItem* a1, const ComparableItem* a2)
+__int64 SummonCreatureEffect_lambda_11ed4f80_operator_call(const ComparableItem* self, const ComparableItem* arEquippedItem)
 {
-    const ComparableForm* form1 = a1->pObject;
-    const ComparableForm* form2 = a2->pObject;
+    const ComparableForm* form1 = self->pObject;
+    const ComparableForm* form2 = arEquippedItem->pObject;
     if (form2->cFormType == form1->vtableLowByte)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(a1->pInstanceData->pArray, a2);
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(self->pInstanceData->pArray, arEquippedItem);
     return 1;
 }
 }   // namespace ns_SummonCreatureEffect_lambda_11ed4f80_operator_call
@@ -2282,19 +2282,19 @@ extern char SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder[];
 extern char SummonPlacementEffect_vftable_BSTEventSink[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* SummonPlacementEffect_ctor_SummonCreatureEffect(char* arg0)
+char* SummonPlacementEffect_ctor_SummonCreatureEffect(char* self)
 {
-    ReferenceEffect_ctor(arg0);
-    SimpleAnimationGraphManagerHolder_ctor((arg0 + 0x48));
-    *reinterpret_cast<char**>(arg0) = SummonPlacementEffect_vftable_ReferenceEffect;
-    *reinterpret_cast<char**>((arg0 + 0x48)) = SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
-    *reinterpret_cast<char**>((arg0 + 0x60)) = SummonPlacementEffect_vftable_BSTEventSink;
-    *reinterpret_cast<char**>((arg0 + 0x68)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x80)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x88)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0x90)) = 0;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x98)) = static_cast<uint8_t>(0);
-    return arg0;
+    ReferenceEffect_ctor(self);
+    SimpleAnimationGraphManagerHolder_ctor((self + 0x48));
+    *reinterpret_cast<char**>(self) = SummonPlacementEffect_vftable_ReferenceEffect;
+    *reinterpret_cast<char**>((self + 0x48)) = SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
+    *reinterpret_cast<char**>((self + 0x60)) = SummonPlacementEffect_vftable_BSTEventSink;
+    *reinterpret_cast<char**>((self + 0x68)) = 0;
+    *reinterpret_cast<char**>((self + 0x80)) = 0;
+    *reinterpret_cast<char**>((self + 0x88)) = 0;
+    *reinterpret_cast<char**>((self + 0x90)) = 0;
+    *reinterpret_cast<uint8_t*>((self + 0x98)) = static_cast<uint8_t>(0);
+    return self;
 }
 }   // namespace ns_SummonPlacementEffect_ctor_SummonCreatureEffect
 
@@ -2305,11 +2305,11 @@ uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
 extern unsigned char ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable[];
 extern unsigned char ITempEffectFactory_vftable[];
 
-uint64_t ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor(uint64_t arg1)
+uint64_t ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable);
     ITempEffectFactory_UnregisterFactory(11);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
     return reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
 }
 }   // namespace ns_ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor

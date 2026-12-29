@@ -826,28 +826,28 @@ void BSNavmeshMath::RandomPointOnTriangle(const NiPoint3& first, const NiPoint3&
 
 // @f4 0x1424c9680
 namespace ns_BSNavmeshMath_SqrLengthFromVerticalSegment {
-float BSNavmeshMath_SqrLengthFromVerticalSegment(uint64_t arg1, uint64_t arg2, float arg3)
+float BSNavmeshMath_SqrLengthFromVerticalSegment(uint64_t arPoint, uint64_t arSegmentMidPoint, float afSegmentHalfHeight)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg2 + 0x8);
-    const float value2 = *reinterpret_cast<const float*>(arg1 + 0x8);
-    if (!(value2 >= (value1 - arg3))) {
-        const float value3 = *reinterpret_cast<const float*>(arg2);
-        const float value4 = *reinterpret_cast<const float*>(arg2 + 0x4);
-        const float value5 = *reinterpret_cast<const float*>(arg1 + 0x4);
-        const float value6 = *reinterpret_cast<const float*>(arg1);
-        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 - arg3) - value2) * ((value1 - arg3) - value2)));
+    const float value1 = *reinterpret_cast<const float*>(arSegmentMidPoint + 0x8);
+    const float value2 = *reinterpret_cast<const float*>(arPoint + 0x8);
+    if (!(value2 >= (value1 - afSegmentHalfHeight))) {
+        const float value3 = *reinterpret_cast<const float*>(arSegmentMidPoint);
+        const float value4 = *reinterpret_cast<const float*>(arSegmentMidPoint + 0x4);
+        const float value5 = *reinterpret_cast<const float*>(arPoint + 0x4);
+        const float value6 = *reinterpret_cast<const float*>(arPoint);
+        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 - afSegmentHalfHeight) - value2) * ((value1 - afSegmentHalfHeight) - value2)));
     }
-    if (!(!(value2 > (value1 + arg3)))) {
-        const float value3 = *reinterpret_cast<const float*>(arg2);
-        const float value4 = *reinterpret_cast<const float*>(arg2 + 0x4);
-        const float value5 = *reinterpret_cast<const float*>(arg1 + 0x4);
-        const float value6 = *reinterpret_cast<const float*>(arg1);
-        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 + arg3) - value2) * ((value1 + arg3) - value2)));
+    if (!(!(value2 > (value1 + afSegmentHalfHeight)))) {
+        const float value3 = *reinterpret_cast<const float*>(arSegmentMidPoint);
+        const float value4 = *reinterpret_cast<const float*>(arSegmentMidPoint + 0x4);
+        const float value5 = *reinterpret_cast<const float*>(arPoint + 0x4);
+        const float value6 = *reinterpret_cast<const float*>(arPoint);
+        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 + afSegmentHalfHeight) - value2) * ((value1 + afSegmentHalfHeight) - value2)));
     }
-    const float value3 = *reinterpret_cast<const float*>(arg1);
-    const float value4 = *reinterpret_cast<const float*>(arg1 + 0x4);
-    const float value5 = *reinterpret_cast<const float*>(arg2 + 0x4);
-    const float value6 = *reinterpret_cast<const float*>(arg2);
+    const float value3 = *reinterpret_cast<const float*>(arPoint);
+    const float value4 = *reinterpret_cast<const float*>(arPoint + 0x4);
+    const float value5 = *reinterpret_cast<const float*>(arSegmentMidPoint + 0x4);
+    const float value6 = *reinterpret_cast<const float*>(arSegmentMidPoint);
     return (((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6)));
 }
 }   // namespace ns_BSNavmeshMath_SqrLengthFromVerticalSegment

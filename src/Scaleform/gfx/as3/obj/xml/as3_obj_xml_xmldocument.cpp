@@ -1281,13 +1281,13 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
 void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(void*,void*);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* target, void* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject(void* target, void* arg1, void* arg2)
+void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject(void* target, void* result, void* t)
 {
-    void* saved = arg1;
-    void* object = Scaleform_GFx_AS3_Traits_Alloc(arg2);
+    void* saved = result;
+    void* object = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (object)
     {
-        Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(object, arg2);
+        Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(object, t);
         *(void**)object = &Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_vftable;
         *(void**)((char*)object + 0x80) = 0;
         *(void**)((char*)object + 0x88) = 0;

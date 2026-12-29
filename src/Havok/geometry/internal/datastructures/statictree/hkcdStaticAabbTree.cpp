@@ -2902,9 +2902,9 @@ struct Outer {
     float values[4];
 };
 
-void hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdStaticTree(Outer* outer, Arg2* arg2)
+void hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdStaticTree(Outer* outer, Arg2* leaf)
 {
-    Packed* packed = arg2->packed;
+    Packed* packed = leaf->packed;
     __m128 initial = _mm_load_ps(outer->values);
     Middle* middle = outer->middle;
     Target* target = middle->target;
@@ -2912,7 +2912,7 @@ void hkcdTreeQueries_RayCastWrapper_processLeaf_hkcdStaticTree(Outer* outer, Arg
     __m128 buffer = broadcast;
 
     uint32_t value = ((uint32_t)packed->alpha << 16) | packed->color;
-    uint32_t result = target->unk08(value, arg2, &buffer);
+    uint32_t result = target->unk08(value, leaf, &buffer);
     middle->flags |= result;
 
     __m128 original = _mm_load_ps(outer->values);
@@ -3636,11 +3636,11 @@ struct Wrapper {
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: reasoned name
-hkSimdFloat32 hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, const __m128& v3, void* collector) {
+hkSimdFloat32 hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, const __m128& radius, void* collector) {
     Wrapper w;
     w.collector = collector;
     w.ray = ray;
-    w.v3 = v3;
+    w.v3 = radius;
     w.pad50 = 0xffffffffu;
     {
         hkLocalArray stack(0x40);

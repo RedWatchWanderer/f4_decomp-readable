@@ -89,13 +89,13 @@ public:
 extern unsigned char GameScript_TeleportEventHandler_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 
-uint64_t GameScript_TeleportEventHandler_dtor(uint64_t arg1)
+uint64_t GameScript_TeleportEventHandler_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(GameScript_TeleportEventHandler_vftable);
-    BSTArray_Clear_BSScript_Object((arg1 + 0x20), 1);
-    BSTArrayBase_dtor(arg1 + 0x30);
-    const uint64_t callResult3 = BSTArrayHeapAllocator_dtor(arg1 + 0x20);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(GameScript_TeleportEventHandler_vftable);
+    BSTArray_Clear_BSScript_Object((self + 0x20), 1);
+    BSTArrayBase_dtor(self + 0x30);
+    const uint64_t callResult3 = BSTArrayHeapAllocator_dtor(self + 0x20);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (value5 == 0) {
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
@@ -339,7 +339,7 @@ void BSScript_ICachedErrorMessage_ctor(uint8_t*);
 void BSScript_ICachedErrorMessage_dtor(uint8_t*);
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(uint8_t*, uint8_t*, int32_t);
 
-void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_t* a1, uint64_t a2, uint8_t* a3, uint8_t* a4)
+void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_t* apLinePrefix, uint64_t aObject, uint8_t* aScriptName, uint8_t* arLogger)
 {
     uint64_t l78[2];
     uint64_t l68[2];
@@ -347,16 +347,16 @@ void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, ui
     uint64_t h8;
     *(uint64_t*)((uint8_t*)l58 + 0x40) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l58 + 0x48) = 0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(((uint8_t*)l58), str_s_7, a1);
-    h8 = (uint64_t)a1;
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(((uint8_t*)l58), str_s_7, apLinePrefix);
+    h8 = (uint64_t)apLinePrefix;
     BSScript_ICachedErrorMessage_ctor(((uint8_t*)l78));
     *(uint64_t*)((uint8_t*)l78) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
     *(uint64_t*)((uint8_t*)l78 + 0x8) = (uint64_t)(uint8_t*)&h8;
     BSFixedString_ctor(((uint8_t*)l68));
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t*)a4, ((uint8_t*)l78), 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t*)arLogger, ((uint8_t*)l78), 0);
     BSFixedString_dtor(((uint8_t*)l68));
     BSScript_ICachedErrorMessage_dtor(((uint8_t*)l78));
-    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x18), (uint8_t*)((*(uint64_t*)((uint8_t*)l58 + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)l58 + 0x40) : (uint64_t)str_empty), str_teleport, a2, (uint8_t*)a3, (uint8_t*)a4);
+    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x18), (uint8_t*)((*(uint64_t*)((uint8_t*)l58 + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)l58 + 0x40) : (uint64_t)str_empty), str_teleport, aObject, (uint8_t*)aScriptName, (uint8_t*)arLogger);
 }
 }   // namespace ns_GameScript_TeleportEventHandler_DumpEventInformationToLog
 

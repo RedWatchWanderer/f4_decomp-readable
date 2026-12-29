@@ -306,24 +306,24 @@ void BSTerrainEffect_ApplyAdjustments(Object*);
 unsigned int BSTerrainEffect_Update(Object* apThis, float afArg1)
 {
 	Localm38 kLocalm38;
-	Type4_88* v0 = apThis->p88;
-	if (v0)
+	Type4_88* p882 = apThis->p88;
+	if (p882)
 	{
-	Result0* r0 = NiControllerManager_GetNiControllerManager(v0);
-	if (r0)
+	Result0* niControllerManager = NiControllerManager_GetNiControllerManager(p882);
+	if (niControllerManager)
 	{
-	Type2_50* v1 = r0->p50;
-	if (r0->p50->u0)
+	Type2_50* p502 = niControllerManager->p50;
+	if (niControllerManager->p50->u0)
 	{
-	Type4_88* v2 = apThis->p88;
-	float v3 = afArg1 + apThis->f20;
+	Type4_88* p883 = apThis->p88;
+	float f202 = afArg1 + apThis->f20;
 	kLocalm38.u10 = 1;
 	kLocalm38.u8 = 0;
 	kLocalm38.u18 = 0;
-	apThis->f20 = v3;
+	apThis->f20 = f202;
 	float v4 = fCellAppTime;
 	kLocalm38.f0 = v4;
-	v2->V40(&kLocalm38);
+	p883->V40(&kLocalm38);
 	BSTerrainEffect_SampleAdjustments(apThis, &apThis->k70);
 	BSTerrainEffect_ApplyAdjustments(apThis);
 	}
@@ -351,13 +351,13 @@ unsigned int BSTerrainEffect_GetManagerHandlesSaveLoad(UnkObject* self) {
 
 // @f4 0x14073b810
 namespace ns_BSTerrainEffect_ProcessEvent {
-uint32_t BSTerrainEffect_ProcessEvent(uint64_t arg1, uint64_t arg2)
+uint32_t BSTerrainEffect_ProcessEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
     if (value1 != 0) {
         return 0;
     }
-    *reinterpret_cast<uint8_t*>(arg1 - 0xc) = static_cast<uint8_t>(0);
+    *reinterpret_cast<uint8_t*>(self - 0xc) = static_cast<uint8_t>(0);
     return 0;
 }
 }   // namespace ns_BSTerrainEffect_ProcessEvent
@@ -547,10 +547,10 @@ extern "C" {
     void BSTArray_Add_BSTerrainEffect(void* param_rcx, void* param_rdx);
 }
 
-int32_t BSTerrainEffect_lambda_905efc90_operator_call(void* param_rcx, void* param_rdx)
+int32_t BSTerrainEffect_lambda_905efc90_operator_call(void* self, void* apBone)
 {
-    void* param_rcx_deref_1 = *(void**)param_rcx;
-    void* param_rdx_deref = *(void**)param_rdx;
+    void* param_rcx_deref_1 = *(void**)self;
+    void* param_rdx_deref = *(void**)apBone;
     void* param_rcx_deref_2 = *(void**)param_rcx_deref_1;
 
     BSTArray_Add_BSTerrainEffect(param_rcx_deref_2, param_rdx_deref);

@@ -98,17 +98,17 @@ extern unsigned char NiTArray_vftable_BSGraphics[];
 extern unsigned char NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable[];
 extern unsigned char ImageSpaceEffectParam_vftable[];
 
-uint64_t ImageSpaceShaderParam_dtor(uint64_t arg1)
+uint64_t ImageSpaceShaderParam_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ImageSpaceShaderParam_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ImageSpaceShaderParam_vftable);
     ImageSpaceShaderParam_ClearConstantGroup();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x70);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(NiTArray_vftable_BSGraphics);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x70);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(NiTArray_vftable_BSGraphics);
     NiFree_NiMemoryDefines(value3);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = reinterpret_cast<uintptr_t>(NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable);
     NiTNewInterface_NiPointer_NiTexture_Deallocate(value6);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ImageSpaceEffectParam_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ImageSpaceEffectParam_vftable);
     return reinterpret_cast<uintptr_t>(ImageSpaceEffectParam_vftable);
 }
 }   // namespace ns_ImageSpaceShaderParam_dtor
@@ -133,25 +133,25 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void ImageSpaceShaderParam_ClearConstantGroup(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u30;
-	if (v0)
+	unsigned __int64 u302 = apThis->u30;
+	if (u302)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
 	apThis->u30 = 0;
 	apThis->u38 = 0;
 	}
-	unsigned __int64 v1 = apThis->u40;
-	if (v1)
+	unsigned __int64 u402 = apThis->u40;
+	if (u402)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u402, false);
 	apThis->u40 = 0;
 	apThis->u48 = 0;
 	}

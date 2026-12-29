@@ -15,6 +15,7 @@
 #include "shared/hkaRaycastInterface.h"
 #include "shared/hkbSpatialQueryInterface.h"
 #include "shared/hkbProjectData.h"
+#include "fields/hkbCharacter.h"
 
 // @f4 0x14187e160
 namespace ns_hkbCharacter_getName {
@@ -423,9 +424,9 @@ void hkbCharacter::deactivate(bool cleanupOutput)
     uint8_t *this_00;
     uint64_t *v1;
     uint8_t *v2;
-    uint8_t *v3;
+    uint8_t *listeners;
     uint8_t * v4;
-    int v5;
+    int index;
     int64_t v6;
     uint8_t s68[96];
 
@@ -448,17 +449,17 @@ void hkbCharacter::deactivate(bool cleanupOutput)
         }
         this_00 = *(uint8_t **)(self + 0xa0);
         if (this_00 != (uint8_t *)0x0) {
-            v5 = 0;
-            v3 = hkbWorld_getListeners(this_00);
-            if (0 < *(int *)(v3 + 8)) {
+            index = 0;
+            listeners = hkbWorld_getListeners(this_00);
+            if (0 < *(int *)(listeners + 8)) {
                 v6 = 0;
                 do {
-                    v3 = hkbWorld_getListeners(this_00);
-                    (*(void (**)(int64_t *, uint8_t *))(**(int64_t **)(v6 + *(int64_t *)v3) + 0x30))(*(int64_t **)(v6 + *(int64_t *)v3),self);
-                    v5 = v5 + 1;
+                    listeners = hkbWorld_getListeners(this_00);
+                    (*(void (**)(int64_t *, uint8_t *))(**(int64_t **)(v6 + *(int64_t *)listeners) + 0x30))(*(int64_t **)(v6 + *(int64_t *)listeners),self);
+                    index = index + 1;
                     v6 = v6 + 8;
-                    v3 = hkbWorld_getListeners(this_00);
-                } while (v5 < *(int *)(v3 + 8));
+                    listeners = hkbWorld_getListeners(this_00);
+                } while (index < *(int *)(listeners + 8));
             }
         }
         hkbContext_dtor(s68);
@@ -543,15 +544,15 @@ namespace ns_hkbCharacter_optimizeCapabilities {
 extern void hkbCharacter_clearUnsupportedBits(uint64_t, uint64_t, uint8_t);
 extern void hkbCharacter_refreshOutput(uint64_t);
 
-void hkbCharacter_optimizeCapabilities(int64_t argument1)
+void hkbCharacter_optimizeCapabilities(int64_t self)
 {
-  int value1;
+  int effectiveCapabilities;
 
-  value1 = *(int *)(argument1 + 0xd4);
-  *(uint32_t *)(argument1 + 0xd4) = *(uint32_t *)(argument1 + 0xd0);
-  hkbCharacter_clearUnsupportedBits((uint64_t)(argument1), (uint64_t)(argument1 + 0xd4), (uint8_t)(1));
-  if (value1 != *(int *)(argument1 + 0xd4)) {
-    hkbCharacter_refreshOutput((uint64_t)(argument1));
+  effectiveCapabilities = ((fields::hkbCharacter *)self)->m_effectiveCapabilities;
+  *(uint32_t *)&((fields::hkbCharacter *)self)->m_effectiveCapabilities = *(uint32_t *)&((fields::hkbCharacter *)self)->m_capabilities;
+  hkbCharacter_clearUnsupportedBits((uint64_t)(self), (uint64_t)(self + 0xd4), (uint8_t)(1));
+  if (effectiveCapabilities != ((fields::hkbCharacter *)self)->m_effectiveCapabilities) {
+    hkbCharacter_refreshOutput((uint64_t)(self));
   }
   return;
 }
@@ -839,52 +840,52 @@ void* hkbCharacter_getLuaState(Object* apArg1)
 namespace ns_hkbCharacter_clearUnsupportedBits {
 extern void hkbCharacter_ensureDriversSupportCapabilities(uint64_t, uint64_t);
 
-void hkbCharacter_clearUnsupportedBits(int64_t argument1,uint32_t *argument2,char argument3)
+void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,char ensureDriverSupport)
 {
   int64_t value1;
 
-  if (*(int64_t *)(argument1 + 0x48) == 0) {
-    *argument2 = *argument2 & 0xffffffdf;
+  if (*(int64_t *)&((fields::hkbCharacter *)self)->m_ragdollInterface_m_pntr == 0) {
+    *capabilities = *capabilities & 0xffffffdf;
   }
-  if ((*(int64_t *)(argument1 + 0x78) == 0) ||
-     (value1 = *(int64_t *)(*(int64_t *)(argument1 + 0x78) + 0x40), value1 == 0)) {
-    *argument2 = *argument2 & 0xffffffa5;
+  if ((*(int64_t *)&((fields::hkbCharacter *)self)->m_setup_m_pntr == 0) ||
+     (value1 = *(int64_t *)(*(int64_t *)&((fields::hkbCharacter *)self)->m_setup_m_pntr + 0x40), value1 == 0)) {
+    *capabilities = *capabilities & 0xffffffa5;
   }
   else {
     if (*(int64_t *)(value1 + 0x30) == 0) {
-      *argument2 = *argument2 & 0xffffffef;
+      *capabilities = *capabilities & 0xffffffef;
     }
     if (*(int64_t *)(value1 + 0x98) == 0) {
-      *argument2 = *argument2 & 0xffffffbf;
+      *capabilities = *capabilities & 0xffffffbf;
     }
     if (*(int64_t *)(value1 + 0xa0) == 0) {
-      *argument2 = *argument2 & 0xfffffff7;
+      *capabilities = *capabilities & 0xfffffff7;
     }
     if (*(int64_t *)(value1 + 0xb8) == 0) {
-      *argument2 = *argument2 & 0xfffffffd;
+      *capabilities = *capabilities & 0xfffffffd;
     }
   }
-  if (argument3 != '\0') {
-    hkbCharacter_ensureDriversSupportCapabilities((uint64_t)(argument1), (uint64_t)(*argument2));
+  if (ensureDriverSupport != '\0') {
+    hkbCharacter_ensureDriversSupportCapabilities((uint64_t)(self), (uint64_t)(*capabilities));
     return;
   }
-  if (*(int64_t *)(argument1 + 0x40) == 0) {
-    *argument2 = *argument2 & 0xffffffdf;
+  if (*(int64_t *)&((fields::hkbCharacter *)self)->m_ragdollDriver_m_pntr == 0) {
+    *capabilities = *capabilities & 0xffffffdf;
   }
-  if (*(int64_t *)(argument1 + 0x50) == 0) {
-    *argument2 = *argument2 & 0xffffffef;
+  if (*(int64_t *)&((fields::hkbCharacter *)self)->m_characterControllerDriver_m_pntr == 0) {
+    *capabilities = *capabilities & 0xffffffef;
   }
-  if (*(int64_t *)(argument1 + 0x58) == 0) {
-    *argument2 = *argument2 & 0xffffffbf;
+  if (*(int64_t *)&((fields::hkbCharacter *)self)->m_footIkDriver_m_pntr == 0) {
+    *capabilities = *capabilities & 0xffffffbf;
   }
-  if (*(int64_t *)(argument1 + 0x60) == 0) {
-    *argument2 = *argument2 & 0xfffffff7;
+  if (*(int64_t *)&((fields::hkbCharacter *)self)->m_handIkDriver_m_pntr == 0) {
+    *capabilities = *capabilities & 0xfffffff7;
   }
-  if (*(int64_t *)(argument1 + 0x68) == 0) {
-    *argument2 = *argument2 & 0xfffffffb;
+  if (*(int64_t *)&((fields::hkbCharacter *)self)->m_dockingDriver_m_pntr == 0) {
+    *capabilities = *capabilities & 0xfffffffb;
   }
-  if (*(int64_t *)(argument1 + 0x70) == 0) {
-    *argument2 = *argument2 & 0xffffff7f;
+  if (*(int64_t *)&((fields::hkbCharacter *)self)->m_aiControlDriver_m_pntr == 0) {
+    *capabilities = *capabilities & 0xffffff7f;
   }
   return;
 }

@@ -820,13 +820,13 @@ namespace ns_BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeywor
 char* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword(char* arg0, char* arg1)
+uint32_t BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Add_BGSKeyword(char* self, char* aP0)
 {
     char* result1 = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve();
     if (result1 != 0) {
-        *reinterpret_cast<char**>(result1) = arg1;
+        *reinterpret_cast<char**>(result1) = aP0;
     }
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x38));
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((self + 0x38));
     uint32_t value3 = value2 - 1;
     return value3;
 }

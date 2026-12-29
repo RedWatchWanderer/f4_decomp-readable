@@ -415,8 +415,8 @@ void TESPackage_dtor(Object* apThis)
 	--apThis->uc4;
 	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	}
-	unsigned char r1 = TESDataHandler_IsFormIDCreated(v0, apThis->u14);
-	if ((unsigned char)r1)
+	unsigned char u142 = TESDataHandler_IsFormIDCreated(v0, apThis->u14);
+	if ((unsigned char)u142)
 	{
 	apThis->u20 = apThis->u20 & 0xfffff7ff;
 	}
@@ -1003,12 +1003,12 @@ bool ret = false; if ((PackData.cPackType == 15 || PackData.cPackType == 28) && 
 namespace ns_TESPackage_GetDialogueFOV {
 extern float real_3f800000;
 
-float TESPackage_GetDialogueFOV(uint64_t arg1)
+float TESPackage_GetDialogueFOV(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x24);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x24);
     const float value2 = real_3f800000;
     if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) == 15) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
         if (value3 == 0) {
             return value2;
         }
@@ -1018,7 +1018,7 @@ float TESPackage_GetDialogueFOV(uint64_t arg1)
     if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) != 0x1c) {
         return value2;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (value3 == 0) {
         return value2;
     }
@@ -1621,11 +1621,11 @@ struct Self
 
 // Assigns the value, defaulting it when absent.
 // src: reasoned name
-void TESPackage_SetPackageSchedule(Self* self, const Local* a2)
+void TESPackage_SetPackageSchedule(Self* self, const Local* apPackSched)
 {
-    if (a2 != NULL)
+    if (apPackSched != NULL)
     {
-        PackageSchedule_Copy((char*)self + 0x50, a2);
+        PackageSchedule_Copy((char*)self + 0x50, apPackSched);
     }
     else
     {
@@ -1662,11 +1662,11 @@ struct Self
 
 // Assigns the value, defaulting it when absent.
 // src: reasoned name
-void TESPackage_SetPackageConditions(Self* self, const Local* a2)
+void TESPackage_SetPackageConditions(Self* self, const Local* apPackCond)
 {
-    if (a2 != NULL)
+    if (apPackCond != NULL)
     {
-        TESCondition_Copy((char*)self + 0x60, a2, 0);
+        TESCondition_Copy((char*)self + 0x60, apPackCond, 0);
     }
     else
     {
@@ -2379,30 +2379,30 @@ void TESForm_ClearData(Object*);
 
 void TESPackage_ClearData(Object* apThis)
 {
-	Type1_38* v0 = apThis->p38;
-	if (v0)
+	Type1_38* p382 = apThis->p38;
+	if (p382)
 	{
-	v0->V0(1);
+	p382->V0(1);
 	}
-	unsigned __int64 v1 = apThis->u40;
-	if (v1)
+	unsigned __int64 u402 = apThis->u40;
+	if (u402)
 	{
-	PackageTarget_dtor(v1);
+	PackageTarget_dtor(u402);
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v1, false);
+	MemoryManager_Instance_cbuffer.Deallocate((void*)u402, false);
 	}
-	Type2_48* v2 = apThis->p48;
-	if (v2)
+	Type2_48* p482 = apThis->p48;
+	if (p482)
 	{
-	v2->V0(1);
+	p482->V0(1);
 	}
-	Type3_30* v3 = apThis->p30;
-	if (v3)
+	Type3_30* p302 = apThis->p30;
+	if (p302)
 	{
-	v3->V0(1);
+	p302->V0(1);
 	}
 	TESCondition_ClearAllConditionItems(&apThis->k60);
 	TESForm_ClearData(apThis);
@@ -3668,20 +3668,20 @@ unsigned int PackageLocation_GetRadius(unsigned __int64);
 
 unsigned int TESPackage_GetLocationBoundingRadius(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u38;
-	if (v0)
+	unsigned __int64 u382 = apThis->u38;
+	if (u382)
 	{
-	Result0* r0 = PackageLocation_GetRunningPackageLocReference(v0);
-	if (r0)
+	Result0* runningPackageLocReference = PackageLocation_GetRunningPackageLocReference(u382);
+	if (runningPackageLocReference)
 	{
-	Type2_e0* v1 = r0->pe0;
-	if (r0->pe0->u1a == 0x1b)
+	Type2_e0* pe02 = runningPackageLocReference->pe0;
+	if (runningPackageLocReference->pe0->u1a == 0x1b)
 	{
-	float r1 = TESBoundObject_GetBoundSize(v1);
-	return (unsigned int)(__int64)(r1);
+	float boundSize = TESBoundObject_GetBoundSize(pe02);
+	return (unsigned int)(__int64)(boundSize);
 	}
 	}
-	return PackageLocation_GetRadius(v0);
+	return PackageLocation_GetRadius(u382);
 
 	}
 	return 0;
@@ -4291,8 +4291,8 @@ void TESPackage_GetSecondLocationCell(Object*, unsigned __int64);
 
 void TESPackage_GetSearchLocationCell(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned __int64 r0 = TESPackage_GetPackageSearchLocation();
-	if (r0 == apThis->u38)
+	unsigned __int64 packageSearchLocation = TESPackage_GetPackageSearchLocation();
+	if (packageSearchLocation == apThis->u38)
 	{
 	TESPackage_GetLocationCell(apThis, auiArg1);
 	return;
@@ -4347,17 +4347,17 @@ Result2* TESPackage_GetSecondLocationCoord(Object*, void*, unsigned __int64);
 Arg1* TESPackage_GetSearchLocationCoord(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
 {
 	Localm28 kLocalm28;
-	unsigned __int64 r0 = TESPackage_GetPackageSearchLocation();
+	unsigned __int64 packageSearchLocation = TESPackage_GetPackageSearchLocation();
 	Result2* v0;
-	if (r0 == apThis->u38)
+	if (packageSearchLocation == apThis->u38)
 	{
-	unsigned __int64 r1 = TESPackage_GetLocationCoord(apThis, &kLocalm28, auiArg2);
-	v0 = (Result2*)r1;
+	unsigned __int64 locationCoord = TESPackage_GetLocationCoord(apThis, &kLocalm28, auiArg2);
+	v0 = (Result2*)locationCoord;
 	}
 	else
 	{
-	Result2* r2 = TESPackage_GetSecondLocationCoord(apThis, &kLocalm28.kc, auiArg2);
-	v0 = (Result2*)r2;
+	Result2* secondLocationCoord = TESPackage_GetSecondLocationCoord(apThis, &kLocalm28.kc, auiArg2);
+	v0 = (Result2*)secondLocationCoord;
 	}
 	apArg1->u0 = v0->u0;
 	apArg1->u4 = v0->u4;
@@ -5893,8 +5893,8 @@ unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64, unsigned int);
 
 void TESPackage_Revert(Object* apThis, Arg1* apArg1)
 {
-	unsigned char r0 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->u14);
-	if (!(unsigned char)r0)
+	unsigned char u142 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->u14);
+	if (!(unsigned char)u142)
 	{
 	if ((apArg1->u44 & 0x80000000))
 	{
@@ -7183,11 +7183,11 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char PackageCreator_vftable[];
 
-uint64_t PackageCreator_ctor(uint64_t arg1)
+uint64_t PackageCreator_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PackageCreator_vftable);
-    IFormFactory_RegisterFormFactory(0x52, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PackageCreator_vftable);
+    IFormFactory_RegisterFormFactory(0x52, self);
+    return self;
 }
 }   // namespace ns_PackageCreator_ctor
 
@@ -7198,11 +7198,11 @@ uint64_t IFormFactory_dtor(uint64_t);
 
 extern unsigned char PackageCreator_vftable[];
 
-uint64_t PackageCreator_dtor(uint64_t arg1)
+uint64_t PackageCreator_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PackageCreator_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PackageCreator_vftable);
     IFormFactory_UnregisterFormFactory(0x52);
-    return IFormFactory_dtor(arg1);
+    return IFormFactory_dtor(self);
 }
 }   // namespace ns_PackageCreator_dtor
 

@@ -111,12 +111,12 @@ public:
 void hkcdWingedEdge::Triangle::calculateTriangleData()
 {
     const hkVector4f& first = m_edge[0].m_start->m_position;
-    const hkVector4f& v1 = m_edge[1].m_start->m_position;
-    const hkVector4f& v2 = m_edge[2].m_start->m_position;
+    const hkVector4f& position = m_edge[1].m_start->m_position;
+    const hkVector4f& position2 = m_edge[2].m_start->m_position;
     hkVector4f a;
-    a.setSub(first, v1);
+    a.setSub(first, position);
     hkVector4f b;
-    b.setSub(v1, v2);
+    b.setSub(position, position2);
 
     hkVector4f normal;
     normal.setCross(a, b);

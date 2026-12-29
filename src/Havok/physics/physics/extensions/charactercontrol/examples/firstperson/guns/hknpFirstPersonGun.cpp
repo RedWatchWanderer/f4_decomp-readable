@@ -235,10 +235,10 @@ struct vc0 {
 };
 
 
-void hknpFirstPersonGun_quitGun(__int64 a0)
+void hknpFirstPersonGun_quitGun(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s9();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s9();
     return;
 }
 }   // namespace ns_hknpFirstPersonGun_quitGun

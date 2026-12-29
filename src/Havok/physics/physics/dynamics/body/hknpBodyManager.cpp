@@ -47,9 +47,9 @@ void Help_1(int* rdx, int ebp, int a2)
     rdx[4] = a2;
 }
 
-void* hknpBodyManager_PropertyBuffer_construct(int a1, int a2, void* a3)
+void* hknpBodyManager_PropertyBuffer_construct(int propertySize, int capacity, void* source)
 {
-    int ebp = (a2 + 0x1f) >> 5;
+    int ebp = (capacity + 0x1f) >> 5;
     int r13d = ebp * 4;
     int eax = r13d + 0x28;
     int edi = 0x10;
@@ -59,7 +59,7 @@ void* hknpBodyManager_PropertyBuffer_construct(int a1, int a2, void* a3)
         edi = (edi - t) & 0x8000000f;
         if (edi < 0) { edi = (edi - 0x1) | 0xfffffff0; edi++; }
     }
-    int ebx = r13d + 0x28 + a1 * a2 + edi;
+    int ebx = r13d + 0x28 + propertySize * capacity + edi;
     void* rax = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* rcx = *(void**)((uint8_t*)rax + 0x58);
     void* rsi = ((void*(*)(void*, int))(*(void***)rcx)[1])(rcx, ebx);
@@ -67,19 +67,19 @@ void* hknpBodyManager_PropertyBuffer_construct(int a1, int a2, void* a3)
 
     *(int*)rsi = ebx;
 
-    *((int*)rsi + 1) = a1;
+    *((int*)rsi + 1) = propertySize;
     int* rdx = (int*)((uint8_t*)rsi + 8);
     if (rdx != 0)
     {
         *(2 + rdx) = ebp;
         *(void**)rdx = (bool*)rsi + 0x28;
-        Help_1(rdx, ebp, a2);
+        Help_1(rdx, ebp, capacity);
     }
     *(void**)((uint8_t*)rsi + 0x20) = (uint8_t*)rsi + (int64_t)edi + (int64_t)r13d + 0x28;
-    if (a3 != 0)
+    if (source != 0)
     {
-        uint32_t* pu6 = *(unsigned int**)((uint8_t*)a3 + 8);
-        int count = (int)*(uint32_t*)((uint8_t*)a3 + 0x10);
+        uint32_t* pu6 = *(unsigned int**)((uint8_t*)source + 8);
+        int count = (int)*(uint32_t*)((uint8_t*)source + 0x10);
         if (rdx[2] < count) count = rdx[2];
         {
           int* srcPtr = (int*)pu6;
@@ -91,9 +91,9 @@ void* hknpBodyManager_PropertyBuffer_construct(int a1, int a2, void* a3)
               srcPtr++;
           }
         }
-        int i10 = *(int*)((uint8_t*)a3 + 0x18);
+        int i10 = *(int*)((uint8_t*)source + 0x18);
         if (*((int*)rsi + 6) < i10) i10 = *((uint32_t*)rsi + 6);
-        hkString_memCpy(*(void**)((uint8_t*)rsi + 0x20), *(void**)((uint8_t*)a3 + 0x20), i10 * a1);
+        hkString_memCpy(*(void**)((uint8_t*)rsi + 0x20), *(void**)((uint8_t*)source + 0x20), i10 * propertySize);
     }
     return rsi;
 }
@@ -1986,10 +1986,10 @@ struct vc0 {
 };
 
 
-void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 a0)
+void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char
@@ -2003,10 +2003,10 @@ struct vc0 {
 };
 
 
-void hkMemoryAllocator_blockFree_unsigned_char(__int64 a0)
+void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s2();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s2();
     return;
 }
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
@@ -2445,37 +2445,37 @@ void hkArrayBase_hkAabb16_setSize(hkArray16* self, void* alloc, int numElem) {
 
 // @f4 0x1416e5b50
 namespace ns_hkMapBase_clear_ushort {
-void hkMapBase_clear_ushort(int64_t *argument1)
+void hkMapBase_clear_ushort(int64_t *self)
 
 {
 
   int value1;
 
-  int64_t value2;
+  int64_t index;
 
   int64_t value3;
 
-  value1 = *(int *)((int64_t)argument1 + 0xc) + 1;
+  value1 = *(int *)((int64_t)self + 0xc) + 1;
 
   value3 = (int64_t)value1;
 
   if (0 < value1) {
 
-    value2 = 0;
+    index = 0;
 
     do {
 
-      *(uint16_t *)(value2 + *argument1) = 0xffff;
+      *(uint16_t *)(index + *self) = 0xffff;
 
       value3 = value3 + -1;
 
-      value2 = value2 + 0x10;
+      index = index + 0x10;
 
     } while (value3 != 0);
 
   }
 
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument1 + 1) & 0x80000000;
+  *(uint32_t *)(self + 1) = *(uint32_t *)(self + 1) & 0x80000000;
 
   return;
 
@@ -3090,14 +3090,14 @@ int32_t* hkArray_hknpBodyId_hkContainerHeapAllocator_reserve(hkArray32* self, in
 namespace ns_hkMapBase_reserve_ushort {
 void* hkMapBase_resizeTable_ushort(void* a1, int* out, void* a2, int cap);
 
-void* hkMapBase_reserve_ushort(void* a1, void* a2, int a3)
+void* hkMapBase_reserve_ushort(void* self, void* alloc, int numElements)
 {
-    int n = a3 * 2;
+    int n = numElements * 2;
     int cap = 8;
     while (cap < n)
         cap *= 2;
     int out;
-    return hkMapBase_resizeTable_ushort(a1, &out, a2, cap);
+    return hkMapBase_resizeTable_ushort(self, &out, alloc, cap);
 }
 }   // namespace ns_hkMapBase_reserve_ushort
 

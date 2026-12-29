@@ -719,10 +719,10 @@ public:
 
 unsigned char BSProceduralLightningController_TargetIsRequiredType(Object* apThis)
 {
-	Type1_38* v0 = apThis->p38;
-	if (v0)
+	Type1_38* p382 = apThis->p38;
+	if (p382)
 	{
-	unsigned __int64 r0 = v0->V4();
+	unsigned __int64 r0 = p382->V4();
 	unsigned __int64 v1 = r0;
 	if (v1)
 	{
@@ -1029,7 +1029,7 @@ void NiTimeController_ProcessClone();
 struct Hold16 { __int64 p; __int64 q; };
 inline Hold16 hold16(__int64 p) { Hold16 r; r.p = p; r.q = 0; return r; }
 
-void BSProceduralLightningController_ProcessClone(__int64 a0, __int64 a1)
+void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arCloning)
 {
     __int64 v1005;
     __int64 v1006;
@@ -1066,8 +1066,8 @@ void BSProceduralLightningController_ProcessClone(__int64 a0, __int64 a1)
     int t39;
     __int64 t43;
     int t45;
-    v1005 = (__int64)((__int64)(a1));
-    v1006 = (__int64)((__int64)(a0));
+    v1005 = (__int64)((__int64)(arCloning));
+    v1006 = (__int64)((__int64)(self));
     NiTimeController_ProcessClone();
     v1020 = (__int64)(v1006 + (__int64)296);
     v1021 = (unsigned int)((int)9);
@@ -1452,12 +1452,12 @@ void BSProceduralLightningController_UpdateProcessParams(ControllerOwner* owner,
 namespace ns_BSProceduralLightningController_SendGeomEvent {
 uint64_t BSTEventSource_BSProceduralGeomEvent_Notify(uint64_t, uint64_t);
 
-uint64_t BSProceduralLightningController_SendGeomEvent(uint64_t arg1)
+uint64_t BSProceduralLightningController_SendGeomEvent(uint64_t self)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xa0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xa0);
     outputValue1 = value1;
-    const uint64_t callResult1 = BSTEventSource_BSProceduralGeomEvent_Notify((arg1 + 0x48), reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = BSTEventSource_BSProceduralGeomEvent_Notify((self + 0x48), reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
 }   // namespace ns_BSProceduralLightningController_SendGeomEvent
@@ -1769,34 +1769,34 @@ uint64_t BSProceduralGeometry_Lightning_Instance_ctor(uint64_t);
 
 extern unsigned char BSProceduralLightningTasklet_vftable[];
 
-uint64_t BSProceduralLightningTasklet_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSProceduralLightningTasklet_ctor(uint64_t self, uint64_t arGenParams, uint64_t arProcParams)
 {
     BSTaskJobber_Task_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSProceduralLightningTasklet_vftable);
-    BSProceduralGeometry_Lightning_Instance_ctor(arg1 + 0x20);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x90) = static_cast<uint64_t>(0);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x98) = value5;
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x9c) = static_cast<uint16_t>(static_cast<uint32_t>(value7));
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg3);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg3 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa4) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arg3 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa8) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(arg3 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xac) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(arg3 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arg3 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb4) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg3 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xbc) = 0;
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb8) = value21;
-    *reinterpret_cast<uint8_t*>(arg1 + 0xbb) = 1;
-    *reinterpret_cast<uint8_t*>(arg1 + 0xc0) = static_cast<uint8_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSProceduralLightningTasklet_vftable);
+    BSProceduralGeometry_Lightning_Instance_ctor(self + 0x20);
+    *reinterpret_cast<uint64_t*>(self + 0x90) = static_cast<uint64_t>(0);
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arGenParams);
+    *reinterpret_cast<uint32_t*>(self + 0x98) = value5;
+    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(arGenParams + 0x4);
+    *reinterpret_cast<uint16_t*>(self + 0x9c) = static_cast<uint16_t>(static_cast<uint32_t>(value7));
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arProcParams);
+    *reinterpret_cast<uint32_t*>(self + 0xa0) = value9;
+    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0xa4) = value11;
+    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0xa8) = value13;
+    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(arProcParams + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0xac) = value15;
+    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0xb0) = value17;
+    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x14);
+    *reinterpret_cast<uint32_t*>(self + 0xb4) = value19;
+    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arProcParams + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0xbc) = 0;
+    *reinterpret_cast<uint32_t*>(self + 0xb8) = value21;
+    *reinterpret_cast<uint8_t*>(self + 0xbb) = 1;
+    *reinterpret_cast<uint8_t*>(self + 0xc0) = static_cast<uint8_t>(0);
+    return self;
 }
 }   // namespace ns_BSProceduralLightningTasklet_ctor
 

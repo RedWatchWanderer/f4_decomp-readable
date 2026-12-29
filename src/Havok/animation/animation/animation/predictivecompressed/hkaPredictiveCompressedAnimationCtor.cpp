@@ -12,6 +12,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
+#include "fields/hkaPredictiveCompressedAnimation.h"
 
 // @f4 0x141fa3a80
 namespace ns_hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding_hkaSkeleton {
@@ -258,10 +259,10 @@ namespace ns_hkaPredictiveCompressedAnimation_addArray_ushort {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayBase_unsigned_short_append(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkaPredictiveCompressedAnimation_addArray_ushort(int64_t argument1,uint64_t *argument2,int argument3)
+void hkaPredictiveCompressedAnimation_addArray_ushort(int64_t self,uint64_t *arr,int idx)
 {
-  *(uint32_t *)(argument1 + 0x58 + (int64_t)argument3 * 4) = *(uint32_t *)(argument1 + 0x50);
-  hkArrayBase_unsigned_short_append((uint64_t)(argument1 + 0x48), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(*argument2), (uint64_t)(*(uint32_t *)(argument2 + 1)));
+  *(uint32_t *)(self + 0x58 + (int64_t)idx * 4) = *(uint32_t *)&((fields::hkaPredictiveCompressedAnimation *)self)->m_intData_m_size;
+  hkArrayBase_unsigned_short_append((uint64_t)(self + 0x48), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(*arr), (uint64_t)(*(uint32_t *)(arr + 1)));
   return;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_addArray_ushort
@@ -271,10 +272,10 @@ namespace ns_hkaPredictiveCompressedAnimation_addArray_float {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayBase_float_append(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkaPredictiveCompressedAnimation_addArray_float(int64_t argument1,uint64_t *argument2,int argument3)
+void hkaPredictiveCompressedAnimation_addArray_float(int64_t self,uint64_t *arr,int idx)
 {
-  *(uint32_t *)(argument1 + 0x90 + (int64_t)argument3 * 4) = *(uint32_t *)(argument1 + 0x88);
-  hkArrayBase_float_append((uint64_t)(argument1 + 0x80), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(*argument2), (uint64_t)(*(uint32_t *)(argument2 + 1)));
+  *(uint32_t *)(self + 0x90 + (int64_t)idx * 4) = *(uint32_t *)&((fields::hkaPredictiveCompressedAnimation *)self)->m_floatData_m_size;
+  hkArrayBase_float_append((uint64_t)(self + 0x80), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(*arr), (uint64_t)(*(uint32_t *)(arr + 1)));
   return;
 }
 }   // namespace ns_hkaPredictiveCompressedAnimation_addArray_float
@@ -1629,11 +1630,11 @@ float hkaPredictiveCompressedAnimationUtil_Remapper_getTransformChannel(uint8_t 
 float hkaPredictiveCompressedAnimationUtil::Remapper::frameValue(int frame, int channel)
 {
     uint8_t *self = (uint8_t *)this;
-    float v1;
+    float transformChannel;
 
     if (channel < *(int *)(*(int64_t *)self + 0x30) * 9) {
-        v1 = hkaPredictiveCompressedAnimationUtil_Remapper_getTransformChannel((uint8_t *)((int64_t) (*(int *)(*(int64_t *)(self + 0x20) + (int64_t)(channel / 9) * 4) + *(int *)(*(int64_t *)(self + 0x10) + 0x18) * frame) * 0x30 + *(int64_t *)(*(int64_t *)(self + 0x10) + 0x38)),channel % 9);
-        return v1;
+        transformChannel = hkaPredictiveCompressedAnimationUtil_Remapper_getTransformChannel((uint8_t *)((int64_t) (*(int *)(*(int64_t *)(self + 0x20) + (int64_t)(channel / 9) * 4) + *(int *)(*(int64_t *)(self + 0x10) + 0x18) * frame) * 0x30 + *(int64_t *)(*(int64_t *)(self + 0x10) + 0x38)),channel % 9);
+        return transformChannel;
     }
     return *(float *)(*(int64_t *)(*(int64_t *)(self + 0x10) + 0x48) + ((int64_t) *(int *)(*(int64_t *)(self + 0x30) + ((int64_t)channel + (int64_t)*(int *)(*(int64_t *)self + 0x30) * -9) * 4) + (int64_t)*(int *)(*(int64_t *)(self + 0x10) + 0x1c) * (int64_t)frame) * 4);
 }

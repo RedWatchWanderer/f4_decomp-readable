@@ -100,7 +100,7 @@ struct hknpQueryResult {
 class hknpCollisionQueryCollector {
 public:
     virtual ~hknpCollisionQueryCollector();
-    int m_hints;
+    int m08;
     __m128 aabb;
 };
 
@@ -227,9 +227,9 @@ public:
     virtual void vf005();
     virtual void vf006();
     virtual void vf007();
-    virtual void GetFormComponentType();
+    virtual void vf008();
     virtual void vf009();
-    virtual void InitializeDataComponent();
+    virtual void vf010();
     virtual void vf011();
     virtual void vf012();
     virtual void vf013();
@@ -237,9 +237,9 @@ public:
     virtual void vf015();
     virtual void vf016();
     virtual void vf017();
-    virtual void ClearDataComponent();
+    virtual void vf018();
     virtual void vf019();
-    virtual void InitComponent();
+    virtual void vf020();
     virtual void vf021();
     virtual void vf022();
     virtual void vf023();
@@ -257,9 +257,9 @@ public:
     virtual void vf035();
     virtual void vf036();
     virtual void vf037();
-    virtual void InitializeData();
+    virtual void vf038();
     virtual void vf039();
-    virtual void ClearData();
+    virtual void vf040();
     virtual void vf041();
     virtual void vf042();
     virtual void vf043();
@@ -267,9 +267,9 @@ public:
     virtual void vf045();
     virtual void vf046();
     virtual void vf047();
-    virtual void Load();
+    virtual void vf048();
     virtual void vf049();
-    virtual void LoadPartial();
+    virtual void vf050();
     virtual void vf051();
     virtual void vf052();
     virtual void vf053();
@@ -277,9 +277,9 @@ public:
     virtual void vf055();
     virtual void vf056();
     virtual void vf057();
-    virtual void LoadEdit();
+    virtual void vf058();
     virtual void vf059();
-    virtual void CreateDuplicateForm();
+    virtual void vf060();
     virtual void vf061();
     virtual void vf062();
     virtual void vf063();
@@ -287,9 +287,9 @@ public:
     virtual void vf065();
     virtual void vf066();
     virtual void vf067();
-    virtual void AddChange();
+    virtual void vf068();
     virtual void vf069();
-    virtual void RemoveChange();
+    virtual void vf070();
     virtual void vf071();
     virtual void vf072();
     virtual void vf073();
@@ -297,9 +297,9 @@ public:
     virtual void vf075();
     virtual void vf076();
     virtual void vf077();
-    virtual void FindInFileFast();
+    virtual void vf078();
     virtual void vf079();
-    virtual void CheckSaveGame();
+    virtual void vf080();
     virtual void vf081();
     virtual void vf082();
     virtual void vf083();
@@ -307,9 +307,9 @@ public:
     virtual void vf085();
     virtual void vf086();
     virtual void vf087();
-    virtual void SaveGame();
+    virtual void vf088();
     virtual void vf089();
-    virtual void LoadGame();
+    virtual void vf090();
     virtual void vf091();
     virtual void vf092();
     virtual void vf093();
@@ -317,9 +317,9 @@ public:
     virtual void vf095();
     virtual void vf096();
     virtual void vf097();
-    virtual void InitLoadGame();
+    virtual void vf098();
     virtual void vf099();
-    virtual void GetDangerous();
+    virtual void vf100();
     virtual void vf101();
     virtual void vf102();
     virtual void vf103();
@@ -327,9 +327,9 @@ public:
     virtual void vf105();
     virtual void vf106();
     virtual void vf107();
-    virtual void QHasCurrents();
+    virtual void vf108();
     virtual void vf109();
-    virtual void GetObstacle();
+    virtual void vf110();
     virtual void vf111();
     virtual void vf112();
     virtual void vf113();
@@ -337,9 +337,9 @@ public:
     virtual void vf115();
     virtual void vf116();
     virtual void vf117();
-    virtual void QIsLODLandObject();
+    virtual void vf118();
     virtual void vf119();
-    virtual void GetOnLocalMap();
+    virtual void vf120();
     virtual void vf121();
     virtual void vf122();
     virtual void vf123();
@@ -347,9 +347,9 @@ public:
     virtual void vf125();
     virtual void vf126();
     virtual void vf127();
-    virtual void GetMustUpdate();
+    virtual void vf128();
     virtual void vf129();
-    virtual void SetOnLocalMap();
+    virtual void vf130();
     virtual void vf131();
     virtual void vf132();
     virtual void vf133();
@@ -357,7 +357,7 @@ public:
     virtual void vf135();
     virtual void vf136();
     virtual void vf137();
-    virtual void GetIgnoredBySandbox();
+    virtual void vf138();
     virtual void vf139();
     virtual CollisionShapeObj* GetCollisionShape();
     virtual void vf141();
@@ -367,9 +367,9 @@ public:
     virtual void vf145();
     virtual void vf146();
     virtual void vf147();
-    virtual void SetAltered();
+    virtual void vf148();
     virtual void vf149();
-    virtual void SaveObjectBound();
+    virtual void vf150();
     virtual void vf151();
     virtual void vf152();
     virtual void vf153();
@@ -377,9 +377,9 @@ public:
     virtual void vf155();
     virtual void vf156();
     virtual void vf157();
-    virtual void LoadObjectBound();
+    virtual void vf158();
     virtual void vf159();
-    virtual void SavePreviewTransform();
+    virtual void vf160();
     virtual void vf161();
     virtual void vf162();
     virtual void vf163();
@@ -387,9 +387,9 @@ public:
     virtual void vf165();
     virtual void vf166();
     virtual void vf167();
-    virtual void LoadPreviewTransform();
+    virtual void vf168();
     virtual void vf169();
-    virtual void IsBoundObject();
+    virtual void vf170();
     virtual void vf171();
     virtual void vf172();
     virtual void vf173();
@@ -397,9 +397,9 @@ public:
     virtual void vf175();
     virtual void vf176();
     virtual void vf177();
-    virtual void IsObject();
+    virtual void vf178();
     virtual void vf179();
-    virtual void IsMagicItem();
+    virtual void vf180();
     virtual void vf181();
     virtual void vf182();
     virtual void vf183();
@@ -407,7 +407,7 @@ public:
     virtual void vf185();
     virtual void vf186();
     virtual void vf187();
-    virtual void IsWater();
+    virtual void vf188();
     virtual void vf189();
     virtual void vf190();
     virtual void vf191();
@@ -427,9 +427,9 @@ public:
     virtual void vf205();
     virtual void vf206();
     virtual void vf207();
-    virtual void SetFormID();
+    virtual void vf208();
     virtual void vf209();
-    virtual void GetObjectTypeName();
+    virtual void vf210();
     virtual void vf211();
     virtual void vf212();
     virtual void vf213();
@@ -437,9 +437,9 @@ public:
     virtual void vf215();
     virtual void vf216();
     virtual void vf217();
-    virtual void QAvailableInGame();
+    virtual void vf218();
     virtual void vf219();
-    virtual void GetObjectTemplate();
+    virtual void vf220();
     virtual void vf221();
     virtual void vf222();
     virtual void vf223();
@@ -447,9 +447,9 @@ public:
     virtual void vf225();
     virtual void vf226();
     virtual void vf227();
-    virtual void GetPreviewTransform();
+    virtual void vf228();
     virtual void vf229();
-    virtual void GetSoundTagComponent();
+    virtual void vf230();
     virtual void vf231();
     virtual void vf232();
     virtual void vf233();
@@ -457,9 +457,9 @@ public:
     virtual void vf235();
     virtual void vf236();
     virtual void vf237();
-    virtual void GetFilledSlots();
+    virtual void vf238();
     virtual void vf239();
-    virtual void GetFilledSlotsImpl();
+    virtual void vf240();
     virtual void vf241();
     virtual void vf242();
     virtual void vf243();
@@ -482,7 +482,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
     uint8_t pad110[0x300 - 0x110];
-    void* pCurrentProcess;
+    void* unk300;
     bool GetGhost() const;
 };
 
@@ -660,7 +660,7 @@ void Explosion::FindTargets()
                     ptargetEntry = pplayerEntry;
                 else
                     bvalid = false;
-                if (bvalid && ptargetEntry && !ptargetEntry->IsProcessed() && pactor && pactor->pCurrentProcess && GetDamage() > 0.0f)
+                if (bvalid && ptargetEntry && !ptargetEntry->IsProcessed() && pactor && pactor->unk300 && GetDamage() > 0.0f)
                 {
                     FindTargetsVisitor visitor = { &pactor, &pquerySphere, &query, &pphysicsWorld, &queryTransf, this, &ptargetEntry };
                     BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(pnode, visitor);

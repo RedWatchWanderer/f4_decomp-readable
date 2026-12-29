@@ -15,6 +15,7 @@
 #include <string.h>
 #include "shared/BGSMovableStatic.h"
 #include "shared/IFormFactory.h"
+#include "fields/BGSMovableStatic.h"
 
 // @f4 0x1402f0c20
 namespace ns_BGSMovableStatic_ctor {
@@ -29,23 +30,23 @@ void TESObjectSTAT_ctor();
 void BGSDestructibleObjectForm_ctor(uint64_t);
 void BGSKeywordForm_ctor(uint64_t);
 
-uint64_t * BGSMovableStatic_ctor(uint64_t *argument1)
+uint64_t * BGSMovableStatic_ctor(uint64_t *self)
 
 {
   TESObjectSTAT_ctor();
-  BGSDestructibleObjectForm_ctor((uint64_t)(argument1 + 0x1d));
-  BGSKeywordForm_ctor((uint64_t)(argument1 + 0x1f));
-  *argument1 = (uint64_t)BGSMovableStatic_vftable_TESBoundObject;
-  argument1[0xd] = (uint64_t)BGSMovableStatic_vftable_BGSModelMaterialSwap;
-  argument1[0x15] = (uint64_t)BGSMovableStatic_vftable_BGSPropertySheet;
-  argument1[0x17] = (uint64_t)BGSMovableStatic_vftable_BGSForcedLocRefType;
-  argument1[0x1d] = (uint64_t)BGSMovableStatic_vftable;
-  argument1[0x1f] = (uint64_t)BGSMovableStatic_vftable_BaseFormComponent;
-  argument1[0x20] = (uint64_t)BGSMovableStatic_vftable_IKeywordFormBase;
-  *(uint8_t *)(argument1 + 0x24) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x1a) = 0x26;
-  argument1[0x23] = 0;
-  return argument1;
+  BGSDestructibleObjectForm_ctor((uint64_t)(self + 0x1d));
+  BGSKeywordForm_ctor((uint64_t)(self + 0x1f));
+  *self = (uint64_t)BGSMovableStatic_vftable_TESBoundObject;
+  self[0xd] = (uint64_t)BGSMovableStatic_vftable_BGSModelMaterialSwap;
+  self[0x15] = (uint64_t)BGSMovableStatic_vftable_BGSPropertySheet;
+  self[0x17] = (uint64_t)BGSMovableStatic_vftable_BGSForcedLocRefType;
+  self[0x1d] = (uint64_t)BGSMovableStatic_vftable;
+  self[0x1f] = (uint64_t)BGSMovableStatic_vftable_BaseFormComponent;
+  self[0x20] = (uint64_t)BGSMovableStatic_vftable_IKeywordFormBase;
+  *(uint8_t *)(self + 0x24) = 0;
+  ((fields::BGSMovableStatic *)self)->cFormType = 0x26;
+  self[0x23] = 0;
+  return self;
 }
 }   // namespace ns_BGSMovableStatic_ctor
 
@@ -159,21 +160,21 @@ uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t BGSAudio_GetSoundDescriptor_uint(uint32_t);
 
-void BGSMovableStatic_InitItemImpl(uint64_t arg1, uint64_t arg2)
+void BGSMovableStatic_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
-    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
+    const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
-        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(arg1 + 0x118);
+        const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x118);
         outputValue1 = value191;
         if (!(value191 == 0)) {
-            const uint64_t callResult361 = TESForm_GetFile(arg1, (static_cast<uint32_t>(arg2) | 0xffffffffu));
+            const uint64_t callResult361 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult361);
             const uint32_t value541 = outputValue1;
             const uint64_t callResult581 = BGSAudio_GetSoundDescriptor_uint(value541);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x118) = callResult581;
+            *reinterpret_cast<uint64_t*>(self + 0x118) = callResult581;
         }
-        TESForm_SetInitialized(arg1, 1);
+        TESForm_SetInitialized(self, 1);
     }
 }
 }   // namespace ns_BGSMovableStatic_InitItemImpl

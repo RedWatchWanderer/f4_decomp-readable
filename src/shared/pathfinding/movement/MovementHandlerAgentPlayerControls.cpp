@@ -17,6 +17,7 @@
 #include "BSReadWriteLock.h"
 #include "shared/MovementAgent.h"
 #include "Setting.h"
+#include "fields/MovementHandlerAgentPlayerControls.h"
 
 // @f4 0x1402835a0
 namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls {
@@ -225,28 +226,28 @@ extern unsigned char MovementHandlerAgentPlayerControls_vftable_IMovementTweener
 extern unsigned char IMovementSetPlayerControls_TypeString[];
 extern unsigned char IMovementQueryDesiredDeltas_TypeString[];
 
-uint64_t MovementHandlerAgentPlayerControls_dtor(uint64_t arg1)
+uint64_t MovementHandlerAgentPlayerControls_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_MovementAgent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementHandlerAgent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementSetPlayerControls);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementQueryDesiredDeltas);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementTweenerAgent);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_MovementAgent);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementHandlerAgent);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementSetPlayerControls);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementQueryDesiredDeltas);
+    *reinterpret_cast<uint64_t*>(self + 0x30) = reinterpret_cast<uintptr_t>(MovementHandlerAgentPlayerControls_vftable_IMovementTweenerAgent);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     if (value6 == 0) {
-        const uint64_t callResult1 = IPipelineStageInterface_dtor(arg1 + 0x30);
-        const uint64_t callResult2 = IMovementQueryDesiredDeltas_dtor(arg1 + 0x28);
-        const uint64_t callResult3 = IMovementInterface_dtor(arg1 + 0x20);
-        return MovementHandlerAgent_dtor(arg1);
+        const uint64_t callResult1 = IPipelineStageInterface_dtor(self + 0x30);
+        const uint64_t callResult2 = IMovementQueryDesiredDeltas_dtor(self + 0x28);
+        const uint64_t callResult3 = IMovementInterface_dtor(self + 0x20);
+        return MovementHandlerAgent_dtor(self);
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_61*>(value6)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetPlayerControls_TypeString));
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x58);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_72*>(value9)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryDesiredDeltas_TypeString));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
-    const uint64_t callResult3 = IPipelineStageInterface_dtor(arg1 + 0x30);
-    IMovementQueryDesiredDeltas_dtor(arg1 + 0x28);
-    IMovementInterface_dtor(arg1 + 0x20);
-    return MovementHandlerAgent_dtor(arg1);
+    *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
+    const uint64_t callResult3 = IPipelineStageInterface_dtor(self + 0x30);
+    IMovementQueryDesiredDeltas_dtor(self + 0x28);
+    IMovementInterface_dtor(self + 0x20);
+    return MovementHandlerAgent_dtor(self);
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_dtor
 
@@ -596,30 +597,30 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t arg1, uint64_t arg2)
+uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
 {
     uint8_t outputValue1;
     uint32_t outputValue2;
-    reinterpret_cast<DispatchInterface_1b*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue2));
+    reinterpret_cast<DispatchInterface_1b*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue2));
     const uint32_t value301 = outputValue2;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x68) = value301;
-    reinterpret_cast<DispatchInterface_2f*>(arg2)->Invoke(arg1 + 0x74);
-    const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arg2)->Invoke();
+    *reinterpret_cast<uint32_t*>(self + 0x68) = value301;
+    reinterpret_cast<DispatchInterface_2f*>(arStream)->Invoke(self + 0x74);
+    const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arStream)->Invoke();
     if (!(static_cast<uint32_t>(callResult561) >= 9)) {
-        *reinterpret_cast<uint32_t*>(arg1 + 0x74) = 0x3f800000;
+        *reinterpret_cast<uint32_t*>(self + 0x74) = 0x3f800000;
     }
     outputValue1 = 0;
-    const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arg2)->Invoke();
+    const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arStream)->Invoke();
     if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
-        const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arg2);
-        reinterpret_cast<DispatchInterface_6b*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+        const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arStream);
+        reinterpret_cast<DispatchInterface_6b*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     }
-    const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arg2)->Invoke();
+    const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arStream)->Invoke();
     if (static_cast<uint32_t>(callResult1161) >= 2) {
         return callResult1161;
     } else {
-        const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+        const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arStream);
+        const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arStream)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult1381;
     }
 }
@@ -630,7 +631,7 @@ namespace ns_MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier 
 // Stores a float in the object's field at offset 0x54.
 void MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier(void* self, float value)
 {
-    *(float*)((uint8_t*)self + 0x54) = value;
+    ((fields::MovementHandlerAgentPlayerControls *)self)->DisableLargeDeltaTimer = value;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier
 
@@ -1395,10 +1396,10 @@ struct vc0 {
 };
 
 
-void IMovementState_GetCurrentMaxSpeeds(__int64 a0)
+void IMovementState_GetCurrentMaxSpeeds(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s10();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s10();
     return;
 }
 }   // namespace ns_IMovementState_GetCurrentMaxSpeeds
@@ -1414,10 +1415,10 @@ struct vc0 {
 };
 
 
-void IMovementState_GetEulerAngles(__int64 a0)
+void IMovementState_GetEulerAngles(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s4();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s4();
     return;
 }
 }   // namespace ns_IMovementState_GetEulerAngles
@@ -1604,10 +1605,10 @@ struct vc0 {
 };
 
 
-void BSPathingStream_Trait_bool_Read(__int64 a0)
+void BSPathingStream_Trait_bool_Read(__int64 arStream)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s10();
+    (*(__int64*)((char*)((__int64)(arStream))));
+    ((vc0*)((__int64)(arStream)))->s10();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_bool_Read

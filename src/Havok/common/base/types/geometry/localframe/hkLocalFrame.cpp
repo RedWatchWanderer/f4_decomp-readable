@@ -58,16 +58,16 @@ typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void hkVector4f_setTransformedPos_hkTransformf(uint64_t, uint64_t, uint64_t);
 
-void hkLocalFrame_getPositionInRoot(int64_t *argument1,uint64_t argument2)
+void hkLocalFrame_getPositionInRoot(int64_t *self,uint64_t position)
 {
   int64_t *value1;
   uint8_t buffer48 [64];
 
-  ((Callback0V)(*(uint64_t *)(*argument1 + 0x30)))();
-  for (value1 = (int64_t *)((Callback1R)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1)); value1 != (int64_t *)0x0;
+  ((Callback0V)(*(uint64_t *)(*self + 0x30)))();
+  for (value1 = (int64_t *)((Callback1R)(*(uint64_t *)(*self + 0x48)))((uint64_t)(self)); value1 != (int64_t *)0x0;
       value1 = (int64_t *)((Callback1R)(*(uint64_t *)(*value1 + 0x48)))((uint64_t)(value1))) {
     ((Callback2V)(*(uint64_t *)(*value1 + 0x20)))((uint64_t)(value1), (uint64_t)(buffer48));
-    hkVector4f_setTransformedPos_hkTransformf((uint64_t)(argument2), (uint64_t)(buffer48), (uint64_t)(argument2));
+    hkVector4f_setTransformedPos_hkTransformf((uint64_t)(position), (uint64_t)(buffer48), (uint64_t)(position));
   }
   return;
 }

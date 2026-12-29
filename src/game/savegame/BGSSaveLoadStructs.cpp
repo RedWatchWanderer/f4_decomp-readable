@@ -118,9 +118,9 @@ extern char cSaveGameFormTypes[];
 extern uint32_t iSaveGameFormTypeCount;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSSaveLoadFormInfo_GetFormType(char* arg0)
+uint32_t BGSSaveLoadFormInfo_GetFormType(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>(arg0);
+    uint8_t value1 = *reinterpret_cast<uint8_t*>(self);
     uint8_t value2 = value1 & 0x3f;
     uint32_t value3 = iSaveGameFormTypeCount;
     if (value2 < value3) {
@@ -611,7 +611,7 @@ struct StatsObject
 };
 
 // src: PC_PDB_2019 0x140cffc70
-void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* filename, uint32_t arg2)
+void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* filename, uint32_t auiOutputStats)
 {
     Map map;
     char path[0x104];
@@ -626,7 +626,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* filename, uint32_t arg2
     map.unk20 = 0;
     map.unk28 = 0;
     map.stats = 0;
-    map.arg2 = arg2;
+    map.arg2 = auiOutputStats;
 
     imp_strcpy_s(path, 0x104, filename);
     imp_strcat_s(path, 0x104, str_txt);
@@ -665,14 +665,14 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* filename, uint32_t arg2
 // @f4 0x140cffe00
 namespace ns_BGSSaveLoadStatsMap_CloseFile {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadStatsMap_CloseFile(char* arg0)
+void BGSSaveLoadStatsMap_CloseFile(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x30));
+    char* value1 = *reinterpret_cast<char**>((self + 0x30));
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
     }
-    *reinterpret_cast<char**>((arg0 + 0x30)) = 0;
+    *reinterpret_cast<char**>((self + 0x30)) = 0;
 }
 }   // namespace ns_BGSSaveLoadStatsMap_CloseFile
 
@@ -2466,11 +2466,11 @@ void NiFree_NiMemoryDefines(char*);
 extern char NiTMapBase_vftable_ENUM_FORM_ID[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void NiTMapBase_dtor_ENUM_FORM_ID(char* arg0)
+void NiTMapBase_dtor_ENUM_FORM_ID(char* self)
 {
-    *reinterpret_cast<char**>(arg0) = NiTMapBase_vftable_ENUM_FORM_ID;
-    NiTMapBase_RemoveAll_ENUM_FORM_ID(arg0);
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
+    *reinterpret_cast<char**>(self) = NiTMapBase_vftable_ENUM_FORM_ID;
+    NiTMapBase_RemoveAll_ENUM_FORM_ID(self);
+    char* value2 = *reinterpret_cast<char**>((self + 0x10));
     NiFree_NiMemoryDefines(value2);
 }
 }   // namespace ns_NiTMapBase_dtor_ENUM_FORM_ID
@@ -3031,21 +3031,21 @@ void NiTMapBase_ClearValue_ENUM_FORM_ID(NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID
 
 // @f4 0x140d04a80
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSFormChanges {
-void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *argument1,uint64_t argument2,uint32_t *argument3,uint32_t *argument4)
+void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
 
 {
 
-  if (argument1 != (uint32_t *)0x0) {
+  if (apEntry != (uint32_t *)0x0) {
 
-    *argument1 = *argument3;
+    *apEntry = *aKey;
 
-    argument1[2] = *argument4;
+    apEntry[2] = *aValue;
 
-    *(uint64_t *)(argument1 + 4) = 0;
+    *(uint64_t *)(apEntry + 4) = 0;
 
-    *(uint64_t *)(argument1 + 4) = *(uint64_t *)(argument4 + 2);
+    *(uint64_t *)(apEntry + 4) = *(uint64_t *)(aValue + 2);
 
-    *(uint64_t *)(argument1 + 6) = argument2;
+    *(uint64_t *)(apEntry + 6) = apNext;
 
   }
 
@@ -3057,18 +3057,18 @@ void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *argument1,uin
 // @f4 0x140d04ab0
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats(char* arg0, char* arg1, char* arg2, char* arg3)
+void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats(char* apEntry, char* apNext, char* aKey, char* aValue)
 {
-    if (arg0 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg2);
-        *reinterpret_cast<char**>(arg0) = value1;
-        char* value2 = *reinterpret_cast<char**>(arg3);
-        *reinterpret_cast<char**>((arg0 + 0x8)) = value2;
-        char* value3 = *reinterpret_cast<char**>((arg3 + 0x8));
-        *reinterpret_cast<char**>((arg0 + 0x10)) = value3;
-        char* value4 = *reinterpret_cast<char**>((arg3 + 0x10));
-        *reinterpret_cast<char**>((arg0 + 0x20)) = arg1;
-        *reinterpret_cast<char**>((arg0 + 0x18)) = value4;
+    if (apEntry != 0) {
+        char* value1 = *reinterpret_cast<char**>(aKey);
+        *reinterpret_cast<char**>(apEntry) = value1;
+        char* value2 = *reinterpret_cast<char**>(aValue);
+        *reinterpret_cast<char**>((apEntry + 0x8)) = value2;
+        char* value3 = *reinterpret_cast<char**>((aValue + 0x8));
+        *reinterpret_cast<char**>((apEntry + 0x10)) = value3;
+        char* value4 = *reinterpret_cast<char**>((aValue + 0x10));
+        *reinterpret_cast<char**>((apEntry + 0x20)) = apNext;
+        *reinterpret_cast<char**>((apEntry + 0x18)) = value4;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats
@@ -4339,10 +4339,10 @@ void BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats_BSTScatter
 // @f4 0x140d06210
 namespace ns_NiTMapBase_SetValue_ENUM_FORM_ID {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void NiTMapBase_SetValue_ENUM_FORM_ID(void* arg0, char* arg1, uint32_t arg2, char* arg3)
+void NiTMapBase_SetValue_ENUM_FORM_ID(void* self, char* pkItem, uint32_t key, char* val)
 {
-    *reinterpret_cast<uint32_t*>((arg1 + 0x8)) = arg2;
-    *reinterpret_cast<char**>((arg1 + 0x10)) = arg3;
+    *reinterpret_cast<uint32_t*>((pkItem + 0x8)) = key;
+    *reinterpret_cast<char**>((pkItem + 0x10)) = val;
 }
 }   // namespace ns_NiTMapBase_SetValue_ENUM_FORM_ID
 

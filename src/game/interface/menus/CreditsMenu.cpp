@@ -28,30 +28,30 @@ public:
 extern unsigned char CreditsMenu_vftable_SWFToCodeFunctionHandler[];
 extern unsigned char CreditsMenu_vftable_BSInputEventUser[];
 
-uint64_t CreditsMenu_dtor(uint64_t arg1)
+uint64_t CreditsMenu_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_SWFToCodeFunctionHandler);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_BSInputEventUser);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_SWFToCodeFunctionHandler);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_BSInputEventUser);
     const uint64_t callResult1 = InterfaceStrings_QMainMenu();
     BSUIMessageData_SendUIBoolMessage(callResult1, 0, 1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe8);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
     if (value5 == 0) {
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
         if (value6 == 0) {
-            return GameMenuBase_dtor(arg1);
+            return GameMenuBase_dtor(self);
         }
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5a*>(value6)->Invoke(1);
-        return GameMenuBase_dtor(arg1);
+        return GameMenuBase_dtor(self);
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_44*>(value5)->Invoke(1);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     if (value8 == 0) {
-        return GameMenuBase_dtor(arg1);
+        return GameMenuBase_dtor(self);
     }
     reinterpret_cast<DispatchInterface_5a*>(value8)->Invoke(1);
-    return GameMenuBase_dtor(arg1);
+    return GameMenuBase_dtor(self);
 }
 }   // namespace ns_CreditsMenu_dtor
 

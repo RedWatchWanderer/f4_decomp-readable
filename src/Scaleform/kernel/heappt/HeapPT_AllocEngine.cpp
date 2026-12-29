@@ -599,22 +599,22 @@ void* Scaleform_HeapPT_AllocEngine_GetFootprint(Object* apArg1)
 namespace ns_Scaleform_HeapPT_AllocEngine_GetHeapOtherStats {
 extern uint64_t Scaleform_HeapPT_AllocEngine_calcDynaSize(void);
 
-void Scaleform_HeapPT_AllocEngine_GetHeapOtherStats(int64_t argument1,int64_t *argument2)
+void Scaleform_HeapPT_AllocEngine_GetHeapOtherStats(int64_t self,int64_t *otherStats)
 {
   int64_t value1;
   int64_t value2;
 
   value2 = 0;
-  *argument2 = 0;
-  argument2[1] = 0;
+  *otherStats = 0;
+  otherStats[1] = 0;
   value1 = Scaleform_HeapPT_AllocEngine_calcDynaSize();
-  argument2[2] = value1;
-  argument2[3] = *(int64_t *)(argument1 + 0x728);
-  for (value1 = *(int64_t *)(argument1 + 0x660); value1 != argument1 + 0x658;
+  otherStats[2] = value1;
+  otherStats[3] = *(int64_t *)(self + 0x728);
+  for (value1 = *(int64_t *)(self + 0x660); value1 != self + 0x658;
       value1 = *(int64_t *)(value1 + 8)) {
-    *argument2 = *argument2 + 1;
+    *otherStats = *otherStats + 1;
     value2 = value2 + *(int64_t *)(value1 + 0x10);
-    argument2[1] = value2;
+    otherStats[1] = value2;
   }
   return;
 }
@@ -809,30 +809,30 @@ void Scaleform_List_PushBack_HeapPT(ListNode* node, ListNode* other)
 
 // @f4 0x1422f5140
 namespace ns_Scaleform_List_PushFront_Heap {
-void Scaleform_List_PushFront_Heap(int64_t argument1,int64_t *argument2)
+void Scaleform_List_PushFront_Heap(int64_t self,int64_t *p)
 {
   int64_t value1;
 
-  value1 = *(int64_t *)(argument1 + 8);
-  *argument2 = argument1;
-  argument2[1] = value1;
-  **(uint64_t **)(argument1 + 8) = (uint64_t)argument2;
-  *(int64_t **)(argument1 + 8) = argument2;
+  value1 = *(int64_t *)(self + 8);
+  *p = self;
+  p[1] = value1;
+  **(uint64_t **)(self + 8) = (uint64_t)p;
+  *(int64_t **)(self + 8) = p;
   return;
 }
 }   // namespace ns_Scaleform_List_PushFront_Heap
 
 // @f4 0x1422f5160
 namespace ns_Scaleform_List_PushFront_HeapPT {
-void Scaleform_List_PushFront_HeapPT(int64_t argument1,int64_t *argument2)
+void Scaleform_List_PushFront_HeapPT(int64_t self,int64_t *p)
 {
   int64_t value1;
 
-  value1 = *(int64_t *)(argument1 + 8);
-  *argument2 = argument1;
-  argument2[1] = value1;
-  **(uint64_t **)(argument1 + 8) = (uint64_t)argument2;
-  *(int64_t **)(argument1 + 8) = argument2;
+  value1 = *(int64_t *)(self + 8);
+  *p = self;
+  p[1] = value1;
+  **(uint64_t **)(self + 8) = (uint64_t)p;
+  *(int64_t **)(self + 8) = p;
   return;
 }
 }   // namespace ns_Scaleform_List_PushFront_HeapPT
@@ -1019,12 +1019,12 @@ int Scaleform_HeapPT_AllocEngine_ReleaseCachedMem(Object* apArg1)
 namespace ns_Scaleform_HeapPT_AllocEngine_SetLimit {
 extern uint64_t Scaleform_HeapPT_AllocEngine_calcDynaSize(void);
 
-uint64_t Scaleform_HeapPT_AllocEngine_SetLimit(int64_t argument1,int64_t argument2)
+uint64_t Scaleform_HeapPT_AllocEngine_SetLimit(int64_t self,int64_t lim)
 {
-  uint64_t value1;
+  uint64_t calcDynaSize;
 
-  value1 = Scaleform_HeapPT_AllocEngine_calcDynaSize();
-  return *(uint64_t *)(argument1 + 0x740) = ((argument2 + -1 + value1) / value1) * value1;
+  calcDynaSize = Scaleform_HeapPT_AllocEngine_calcDynaSize();
+  return *(uint64_t *)(self + 0x740) = ((lim + -1 + calcDynaSize) / calcDynaSize) * calcDynaSize;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_SetLimit
 
@@ -1268,15 +1268,15 @@ namespace ns_Scaleform_HeapPT_AllocEngine_VisitSegments {
 typedef void (*Callback5V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_HeapPT_FreeBin_VisitUnused(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_HeapPT_AllocEngine_VisitSegments(int64_t argument1,int64_t *argument2)
+void Scaleform_HeapPT_AllocEngine_VisitSegments(int64_t self,int64_t *visitor)
 {
   int64_t value1;
 
-  for (value1 = *(int64_t *)(argument1 + 0x660); value1 != argument1 + 0x658;
+  for (value1 = *(int64_t *)(self + 0x660); value1 != self + 0x658;
       value1 = *(int64_t *)(value1 + 8)) {
-    ((Callback5V)(*(uint64_t *)(*argument2 + 8)))((uint64_t)(argument2), (uint64_t)(5), (uint64_t)(*(uint64_t *)(value1 + 0x28)), (uint64_t)(*(uint64_t *)(value1 + 0x38)), (uint64_t)(*(int64_t *)(value1 + 0x30) + 0xfffU & 0xfffffffffffff000));
+    ((Callback5V)(*(uint64_t *)(*visitor + 8)))((uint64_t)(visitor), (uint64_t)(5), (uint64_t)(*(uint64_t *)(value1 + 0x28)), (uint64_t)(*(uint64_t *)(value1 + 0x38)), (uint64_t)(*(int64_t *)(value1 + 0x30) + 0xfffU & 0xfffffffffffff000));
   }
-  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(argument1 + 0x38), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0x28)), (uint64_t)(0x85));
+  Scaleform_HeapPT_FreeBin_VisitUnused((uint64_t)(self + 0x38), (uint64_t)(visitor), (uint64_t)(*(uint64_t *)(self + 0x28)), (uint64_t)(0x85));
   return;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_VisitSegments
@@ -1351,24 +1351,24 @@ int64_t Scaleform_HeapPT_AllocBitSet2_Alloc(uint64_t *a1, uint64_t a2, int64_t *
 uint64_t Scaleform_HeapPT_AllocEngine_calcDynaSize(int64_t a1);
 int64_t Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(int64_t a1, int64_t a2, uint64_t a3, uint64_t a4, char *a5);
 
-int64_t Scaleform_HeapPT_AllocEngine_allocBitSet_2(int64_t a1, uint64_t a2)
+int64_t Scaleform_HeapPT_AllocEngine_allocBitSet_2(int64_t self, uint64_t size)
 {
   int64_t seg;
   char ok[8];
   ok[0] = '\0';
   do {
-    int64_t l1 = Scaleform_HeapPT_AllocBitSet2_Alloc((uint64_t *)(a1 + 0x28), a2, &seg);
-    if (l1 != 0) {
+    int64_t alloc = Scaleform_HeapPT_AllocBitSet2_Alloc((uint64_t *)(self + 0x28), size, &seg);
+    if (alloc != 0) {
       *(int64_t *)(seg + 0x20) = *(int64_t *)(seg + 0x20) + 1;
-      return l1;
+      return alloc;
     }
-    uint64_t mask = *(uint64_t *)(a1 + 0x20);
-    int64_t l3 = Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(a1, a2, mask + 1, Scaleform_HeapPT_AllocEngine_calcDynaSize(a1), ok);
-    if (l3 == 0) {
+    uint64_t mask = *(uint64_t *)(self + 0x20);
+    int64_t allocSegmentBitSet = Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(self, size, mask + 1, Scaleform_HeapPT_AllocEngine_calcDynaSize(self), ok);
+    if (allocSegmentBitSet == 0) {
       if (ok[0] == '\0') {
         return 0;
       }
-      Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(a1, a2, mask + 1, *(uint64_t *)(a1 + 0x6f8), ok);
+      Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(self, size, mask + 1, *(uint64_t *)(self + 0x6f8), ok);
     }
   } while (ok[0] != '\0');
   return 0;
@@ -1502,14 +1502,14 @@ struct Object {
 void* Scaleform_HeapPT_AllocEngine_calcDynaSize(void* self);
 void* Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(void* self, void* arg2, void* arg3, void* arg4, uint8_t* flag);
 
-void* Scaleform_HeapPT_AllocEngine_allocSegmentBitSet_2(Object* self, void* arg2, void* arg3, uint8_t* flag)
+void* Scaleform_HeapPT_AllocEngine_allocSegmentBitSet_2(Object* self, void* size, void* alignSize, uint8_t* flag)
 {
     void* result = Scaleform_HeapPT_AllocEngine_calcDynaSize(self);
-    void* found = Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(self, arg2, arg3, result, flag);
+    void* found = Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(self, size, alignSize, result, flag);
     if (found != 0)
         return found;
     if (*flag != 0)
-        return Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(self, arg2, arg3, self->unk6f8, flag);
+        return Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(self, size, alignSize, self->unk6f8, flag);
     return 0;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_allocSegmentBitSet_2
@@ -2171,13 +2171,13 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 extern void Scaleform_HeapPT_AllocEngine_freeSegment(uint64_t, uint64_t);
 
-void Scaleform_HeapPT_AllocEngine_freeSegmentLocked(uint64_t argument1,uint64_t argument2)
+void Scaleform_HeapPT_AllocEngine_freeSegmentLocked(uint64_t self,uint64_t seg)
 {
   int64_t value1;
 
   value1 = Scaleform_HeapPT_GlobalRoot;
   EnterCriticalSection((void *)(Scaleform_HeapPT_GlobalRoot + 0x888));
-  Scaleform_HeapPT_AllocEngine_freeSegment((uint64_t)(argument1), (uint64_t)(argument2));
+  Scaleform_HeapPT_AllocEngine_freeSegment((uint64_t)(self), (uint64_t)(seg));
                      LeaveCriticalSection((void *)(value1 + 0x888));
   return;
 }

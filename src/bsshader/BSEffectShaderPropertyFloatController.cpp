@@ -473,14 +473,14 @@ bool Controller::BSEffectShaderPropertyFloatController_InterpTargetIsCorrectType
 namespace ns_BSEffectShaderPropertyFloatController_GetTargetFloatValue {
 extern unsigned char BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[];
 
-uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(uint64_t arg1, uint64_t arg2)
+uint32_t BSEffectShaderPropertyFloatController_GetTargetFloatValue(uint64_t self, uint64_t fValue)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x50);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x50);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(value1) * 4));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x58);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + (static_cast<uint64_t>(value2) * 4));
-    *reinterpret_cast<uint32_t*>(arg2) = value5;
+    *reinterpret_cast<uint32_t*>(fValue) = value5;
     return value5;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_GetTargetFloatValue

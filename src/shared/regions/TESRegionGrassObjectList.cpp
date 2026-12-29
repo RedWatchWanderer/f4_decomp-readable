@@ -41,15 +41,15 @@ void TESRegionGrassObjectList_dtor(void* this_) {
 namespace ns_TESRegionGrassObjectList_Add {
 void TESRegionGrassObjectList_AddTailSimple();
 
-uint8_t TESRegionGrassObjectList_Add(int64_t argument1,int64_t argument2)
+uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
 
 {
 
   int64_t *destination1;
 
-  if (argument2 != 0) {
+  if (apObject != 0) {
 
-    destination1 = (int64_t *)(argument1 + 8);
+    destination1 = (int64_t *)(self + 8);
 
     while( true ) {
 
@@ -61,7 +61,7 @@ uint8_t TESRegionGrassObjectList_Add(int64_t argument1,int64_t argument2)
 
       }
 
-      if (*destination1 == argument2) break;
+      if (*destination1 == apObject) break;
 
       destination1 = (int64_t *)destination1[1];
 

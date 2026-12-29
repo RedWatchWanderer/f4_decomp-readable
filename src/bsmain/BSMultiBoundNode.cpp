@@ -55,17 +55,17 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint32_t BSMultiBoundNode_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSMultiBoundNode_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arCloneData)
 {
     BSNiNode_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x140);
-    const uint64_t callResult421 = reinterpret_cast<DispatchInterface141cd84e0_2a*>(value291)->Invoke(arg3);
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arg2 + 0x140);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x140);
+    const uint64_t callResult421 = reinterpret_cast<DispatchInterface141cd84e0_2a*>(value291)->Invoke(arCloneData);
+    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(pDest + 0x140);
     if (!(value481 == callResult421)) {
         if (!(callResult421 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg2 + 0x140) = callResult421;
+        *reinterpret_cast<uint64_t*>(pDest + 0x140) = callResult421;
         if (!(value481 == 0)) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
             if (!(atomicValue811 != 0)) {
@@ -74,8 +74,8 @@ uint32_t BSMultiBoundNode_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg
             }
         }
     }
-    const uint32_t value931 = *reinterpret_cast<const uint32_t*>(arg1 + 0x148);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x148) = value931;
+    const uint32_t value931 = *reinterpret_cast<const uint32_t*>(self + 0x148);
+    *reinterpret_cast<uint32_t*>(pDest + 0x148) = value931;
     return value931;
 }
 }   // namespace ns_BSMultiBoundNode_CopyMembers
@@ -94,16 +94,16 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSMultiBoundNode_LoadBinary(uint64_t arg1, uint64_t arg2)
+uint64_t BSMultiBoundNode_LoadBinary(uint64_t self, uint64_t arStream)
 {
     NiNode_LoadBinary();
-    const uint64_t callResult2 = NiStream_ReadLinkID(arg2);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    const uint64_t callResult2 = NiStream_ReadLinkID(arStream);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arStream + 0x8);
     if (value3 < 0x4e) {
         return callResult2;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cd8560_3d*>(value4)->Invoke(arg1 + 0x148, 4);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arStream + 0x398);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141cd8560_3d*>(value4)->Invoke(self + 0x148, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult3);
     return callResult3;
 }
@@ -123,18 +123,18 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSMultiBoundNode_LinkObject(uint64_t arg1, uint64_t arg2)
+uint64_t BSMultiBoundNode_LinkObject(uint64_t self, uint64_t arStream)
 {
     NiNode_LinkObject();
-    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arg2);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x140);
+    const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arStream);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x140);
     if (value291 == callResult241) {
         return callResult241;
     } else {
         if (!(callResult241 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x140) = callResult241;
+        *reinterpret_cast<uint64_t*>(self + 0x140) = callResult241;
         if (value291 == 0) {
             return callResult241;
         } else {
@@ -337,14 +337,10 @@ BSMultiBoundNode* BSMultiBoundNode_CreateObject()
     BSMultiBoundNode* node = static_cast<BSMultiBoundNode*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, true));
     if (node) {
         node->BSNiNode_ctor();
-#ifdef __clang__
         // The empty destructor emits no vptr store under Clang. The loader
         // must dispatch to BSMultiBoundNode to consume its two extra fields.
         extern void* BSMultiBoundNode_vftable[];
         *reinterpret_cast<void***>(node) = BSMultiBoundNode_vftable;
-#else
-        node->BSMultiBoundNode::~BSMultiBoundNode();
-#endif
         node->multiBound = 0;
         *reinterpret_cast<unsigned long long*>(&node->cullingMode) = 0;
         return node;

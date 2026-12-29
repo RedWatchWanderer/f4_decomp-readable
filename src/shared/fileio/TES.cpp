@@ -30,6 +30,8 @@
 #include "shared/RbTree.h"
 #include "shared/RefCounted.h"
 #include "shared/TreeNode.h"
+#include "fields/TES.h"
+#include "fields/BSCullingProcess.h"
 
 // @f4 0x1400f52e0
 namespace ns_TES_InitVars {
@@ -3914,13 +3916,13 @@ uint64_t ExteriorCellLoader_QueueCellLoad(uint64_t, uint64_t, uint32_t, uint32_t
 
 extern uint64_t pExteriorCellLoader;
 
-void TES_PreloadInterior(uint64_t arg1, uint64_t arg2)
+void TES_PreloadInterior(uint64_t self, uint64_t apCell)
 {
-    if (arg2 == 0) {
+    if (apCell == 0) {
         return;
     }
     const uint64_t value1 = pExteriorCellLoader;
-    ExteriorCellLoader_QueueCellLoad(value1, arg2, 0, 0, static_cast<uint16_t>(0), 1, 5, static_cast<uint8_t>(0));
+    ExteriorCellLoader_QueueCellLoad(value1, apCell, 0, 0, static_cast<uint16_t>(0), 1, 5, static_cast<uint8_t>(0));
     return;
 }
 }   // namespace ns_TES_PreloadInterior
@@ -4306,13 +4308,13 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void TES_UnloadAddonNodes(uint64_t arg1)
+void TES_UnloadAddonNodes(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xf8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xf8);
     if (value1 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf8) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0xf8) = 0;
     const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         return;
@@ -4343,20 +4345,20 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void TES_UnloadDefaultModels(uint64_t arg1)
+void TES_UnloadDefaultModels(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x110);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x110);
     if (!(value131 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x110) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x110) = 0;
         const uint32_t atomicValue361 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value131)->value));
         if (!(atomicValue361 != 0)) {
             const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_32*>(value131)->Invoke(1);
         }
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1 + 0x100);
+    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x100);
     if (!(value521 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x100) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x100) = 0;
         const uint32_t atomicValue751 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue751 != 0)) {
             const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value521);
@@ -4374,13 +4376,13 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void TES_UnPreloadForms(uint64_t arg1)
+void TES_UnPreloadForms(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x108);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x108);
     if (value1 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x108) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x108) = 0;
     const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x30)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         return;
@@ -4528,7 +4530,7 @@ int TES_GetUnusedCachedParticleObject(int64_t self, int64_t key, int64_t* outSlo
         ((NiRefObject*)cursor)->DecRefCount();
     }
     result = 0;
-    cursor = *(int64_t**)(self + 0x118);
+    cursor = *(int64_t* *)&((fields::TES *)self)->pParticleCacheHead;
     while (cursor != (int64_t*)0) {
         if (*cursor == key) {
             result = 1;
@@ -5158,7 +5160,7 @@ inline uint32_t decref_34(int64_t * v1, int64_t * v4)
     return count;
 }
 
-void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *a1,bool a2,bool a3)
+void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *apCullingProcess,bool abLandscape,bool abRooms)
 {
     int64_t *v1;
     uint64_t *v2;
@@ -5166,7 +5168,7 @@ void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *a1,bool a2,bool a3)
     int64_t *v4;
     uint32_t v5;
 
-    ((BSPortalGraphEntry *)(*(uint8_t **)(a1 + 0x150)))->ResetRoomAccumList();
+    ((BSPortalGraphEntry *)(*(uint8_t * *)&((fields::BSCullingProcess *)apCullingProcess)->pPortalGraphEntry))->ResetRoomAccumList();
     if (*(int64_t *)(BSShaderManager_St + 0x238) != 0) {
         v2 = *(uint64_t **)(*(int64_t *)(BSShaderManager_St + 0x238) + 0x10);
         while (v2 != (uint64_t *)0x0) {
@@ -5178,7 +5180,7 @@ void TES_ResetAllMultiBoundNodes(uint8_t *self,uint8_t *a1,bool a2,bool a3)
         }
         v3 = *(int64_t *)(BSShaderManager_St + 0x238);
         for (v5 = 0; v5 < *(uint32_t *)(v3 + 0x50); v5 = v5 + 1) {
-            if (!a3) {
+            if (!abRooms) {
                 return;
             }
             v4 = *(int64_t **)(*(int64_t *)(v3 + 0x40) + (uint64_t)v5 * 8);
@@ -5602,7 +5604,7 @@ namespace ns_TES_IncrementPlaceableWaterCount {
 
 void TES_IncrementPlaceableWaterCount(void* self, void* a2)
 {
-    ++(*(int*)((char*)self + 0x120));
+    ++(*(int *)&((fields::TES *)self)->iPlaceableWaterCount);
 }
 }   // namespace ns_TES_IncrementPlaceableWaterCount
 
@@ -5612,7 +5614,7 @@ namespace ns_TES_DecrementPlaceableWaterCount {
 
 void TES_DecrementPlaceableWaterCount(void* self, void* a2)
 {
-    --(*(int*)((char*)self + 0x120));
+    --(*(int *)&((fields::TES *)self)->iPlaceableWaterCount);
 }
 }   // namespace ns_TES_DecrementPlaceableWaterCount
 
@@ -7526,12 +7528,12 @@ __int64 TESWorldSpace_GetTerrainManager(__int64, int);
 void BSShaderProperty_SetFlag(__int64, int, char);
 typedef unsigned __int64 u64;
 
-void TES_HideUnneededLandPasses(__int64 a1)
+void TES_HideUnneededLandPasses(__int64 self)
 {
-    u64 v2 = *(u64*)(a1 + 0xd8);
+    u64 v2 = *(u64*)(self + 0xd8);
     if (v2 != 0 && *(unsigned char*)(TESWorldSpace_GetTerrainManager((__int64)v2, 0) + 0x3d) != 0 && uGridsToLoad_uValue_str == 5)
     {
-        u64 v3 = *(u64*)(a1 + 0x18);
+        u64 v3 = *(u64*)(self + 0x18);
         unsigned int v4 = 0;
         unsigned int v5 = *(unsigned int*)(v3 + 0x10);
         if (v5 != 0)
@@ -7568,12 +7570,12 @@ void TES_HideUnneededLandPasses(__int64 a1)
                                 }
                             }
                         }
-                        v3 = *(u64*)(a1 + 0x18);
+                        v3 = *(u64*)(self + 0x18);
                         ++v6;
                     }
                     while (v6 < *(unsigned int*)(v3 + 0x10));
                 }
-                v3 = *(u64*)(a1 + 0x18);
+                v3 = *(u64*)(self + 0x18);
                 ++v4;
                 v5 = *(unsigned int*)(v3 + 0x10);
             }
@@ -7795,10 +7797,10 @@ namespace ns_LoadingStatusChanged_RaiseLoadingStatusChangedEvent {
 uint64_t LoadingStatusChanged_QEventSource();
 uint64_t BSTEventSource_LoadingStatusChanged_Event_Notify(uint64_t, uint64_t);
 
-uint64_t LoadingStatusChanged_RaiseLoadingStatusChangedEvent(uint64_t arg1)
+uint64_t LoadingStatusChanged_RaiseLoadingStatusChangedEvent(uint64_t abisLoading)
 {
     uint8_t outputValue1;
-    outputValue1 = static_cast<uint8_t>(arg1);
+    outputValue1 = static_cast<uint8_t>(abisLoading);
     const uint64_t callResult1 = LoadingStatusChanged_QEventSource();
     const uint64_t callResult2 = BSTEventSource_LoadingStatusChanged_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
@@ -8142,18 +8144,18 @@ int TES_lambda_9f930c2e_helper_func_cdecl(void* apArg1)
 namespace ns_TES_lambda_48b4e6ef_operator_call {
 uint64_t ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundShape(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint32_t TES_lambda_48b4e6ef_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TES_lambda_48b4e6ef_operator_call(uint64_t self, uint64_t apDecal)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x68);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apDecal + 0x68);
     if (value1 == 0) {
         return 1;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
     *reinterpret_cast<uint32_t*>(value2 + 0x10) = 0;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x68);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(apDecal + 0x68);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value4);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value6 + 0x18);
@@ -11032,7 +11034,7 @@ static inline void Help_3(__int64& v1004, __int64 a0, __int64& v1003, __int64 a1
     v1003 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
 }
 
-int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64 a0, __int64 a1, int a2)
+int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64 self, __int64 aspRef, int a2)
 {
 
     __int64 v1004;
@@ -11048,13 +11050,13 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
     unsigned int v1027;
     unsigned int v1030;
     __int64 v1003;
-    v1004 = (__int64)((__int64)(a0));
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
+    v1004 = (__int64)((__int64)(self));
+    v1003 = (__int64)(*(__int64*)((char*)((__int64)(aspRef))));
     __int64 v1011;
     if (v1003 != (__int64)0) {
         __int64 v1010;
         unsigned int v1006;
-        v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
+        v1005 = (__int64)(*(__int64*)((char*)((__int64)(self))));
         v1006 = (unsigned int)((int)(-1));
         v1007 = (unsigned int)((unsigned int)0);
         {
@@ -11083,7 +11085,7 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
             }
             v1012 = (__int64)(*(__int64*)((char*)(v1004) + 8));
             v1013 = (__int64)(*(__int64*)((char*)(v1012)));
-            BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add((__int64)(v1013), (__int64)((__int64)(a1)));
+            BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add((__int64)(v1013), (__int64)((__int64)(aspRef)));
         }
         ;
         v1027 = (unsigned int)((int)1);

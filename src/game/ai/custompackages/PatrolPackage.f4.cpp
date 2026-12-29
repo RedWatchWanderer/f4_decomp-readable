@@ -14,6 +14,7 @@
 #include "TESFileContainer.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "stddef.h"
 
 // @f4 0x140f57660
 namespace ns_PatrolActorPackageData_SetNextReferenceForPatrol {
@@ -286,7 +287,7 @@ extern TESObjectREFR* PackageLocation_GetLocReference(PackageLocation*);
 uint32_t * PatrolActorPackageData_GetInitialReferenceForSetup(uint32_t *argument1,TESObjectREFR *argument2,int64_t argument3)
 {
   ScopedRefPtr ref;
-  uint32_t *value4;
+  uint32_t *handle;
   uint8_t buffer8 [8];
 
   *argument1 = 0;
@@ -297,8 +298,8 @@ uint32_t * PatrolActorPackageData_GetInitialReferenceForSetup(uint32_t *argument
     ref = TESObjectREFR_GetLinkedRef(argument2, (BGSKeyword *)0x0);
   }
   if (ref.p != (TESObjectREFR *)0x0) {
-    value4 = (uint32_t *)TESObjectREFR_GetHandle((uint64_t)(ref.p), (uint64_t)(buffer8));
-    *argument1 = *value4;
+    handle = (uint32_t *)TESObjectREFR_GetHandle((uint64_t)(ref.p), (uint64_t)(buffer8));
+    *argument1 = *handle;
   }
   return argument1;
 }

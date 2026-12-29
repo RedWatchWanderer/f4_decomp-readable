@@ -215,22 +215,22 @@ uint64_t TESFile_NextChunk(uint64_t);
 uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 uint64_t BGSTopicSubtypeUnion_SetTopic(uint64_t, uint32_t);
 
-uint64_t BGSPackageDataTopic_Load(uint64_t arg1, uint64_t arg2)
+uint64_t BGSPackageDataTopic_Load(uint64_t self, uint64_t apFile)
 {
     uint32_t outputValue1;
     BGSNamedPackageData_IPackageData_Load();
-    const uint64_t callResult2 = TESFile_GetTESChunk(arg2);
+    const uint64_t callResult2 = TESFile_GetTESChunk(apFile);
     if (!(static_cast<uint32_t>(callResult2) != 0x43495054)) {
         outputValue1 = 0;
-        const uint64_t callResult3 = TESFile_GetChunkData_uint(arg2, reinterpret_cast<uintptr_t>(&outputValue1), 4);
-        const uint64_t callResult4 = TESFile_NextChunk(arg2);
+        const uint64_t callResult3 = TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 4);
+        const uint64_t callResult4 = TESFile_NextChunk(apFile);
         const uint32_t value6 = outputValue1;
-        const uint64_t callResult5 = BGSTopicSubtypeUnion_SetTopic(arg1 + 0x10, value6);
+        const uint64_t callResult5 = BGSTopicSubtypeUnion_SetTopic(self + 0x10, value6);
         return callResult5;
     }
     if (!(static_cast<uint32_t>(callResult2) != 0x4f544450)) {
-        const uint64_t callResult3 = BGSTopicSubtypeUnion_Load(arg1 + 0x10, arg2);
-        const uint64_t callResult4 = TESFile_NextChunk(arg2);
+        const uint64_t callResult3 = BGSTopicSubtypeUnion_Load(self + 0x10, apFile);
+        const uint64_t callResult4 = TESFile_NextChunk(apFile);
         return callResult4;
     }
     return callResult2;

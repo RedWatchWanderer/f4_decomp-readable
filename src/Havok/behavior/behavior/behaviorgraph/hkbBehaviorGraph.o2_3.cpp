@@ -296,14 +296,14 @@ namespace ns_hkbNodeInternalStateInfo_ctor_hkbBehaviorGraph {
 extern uint8_t hkbNodeInternalStateInfo_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 
-uint64_t * hkbNodeInternalStateInfo_ctor(uint64_t *argument1)
+uint64_t * hkbNodeInternalStateInfo_ctor(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(hkbNodeInternalStateInfo_vftable);
-  argument1[2] = 0;
-  hkStringPtr_ctor((uint64_t)(argument1 + 3));
-  argument1[4] = 0;
-  return argument1;
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *self = reinterpret_cast<uint64_t>(hkbNodeInternalStateInfo_vftable);
+  self[2] = 0;
+  hkStringPtr_ctor((uint64_t)(self + 3));
+  self[4] = 0;
+  return self;
 }
 }   // namespace ns_hkbNodeInternalStateInfo_ctor_hkbBehaviorGraph
 

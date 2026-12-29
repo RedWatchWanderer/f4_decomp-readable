@@ -787,10 +787,10 @@ void Scaleform_RefCountImplCore_dtor(Object*);
 
 void Scaleform_Render_DisplacementMapFilter_dtor(Object* apThis)
 {
-	Type1_18* v0 = apThis->p18;
-	if (v0)
+	Type1_18* p182 = apThis->p18;
+	if (p182)
 	{
-	v0->V2();
+	p182->V2();
 	}
 	Scaleform_RefCountImplCore_dtor(apThis);
 }
@@ -1178,9 +1178,9 @@ void Owner::Scaleform_Render_FilterSet_AddFilter(Value* value)
 
 // @f4 0x142328340
 namespace ns_Scaleform_Render_BevelFilter_CanCacheAcrossTransform {
-extern "C" bool Scaleform_Render_BevelFilter_CanCacheAcrossTransform(void* arg1, void* arg2, uint8_t arg3, uint8_t arg4)
+extern "C" bool Scaleform_Render_BevelFilter_CanCacheAcrossTransform(void* self, void* deltaTrans, uint8_t deltaRot, uint8_t deltaScale)
 {
-    if (arg3 != 0 || arg4 != 0)
+    if (deltaRot != 0 || deltaScale != 0)
     {
         return false;
     }
@@ -1191,9 +1191,9 @@ extern "C" bool Scaleform_Render_BevelFilter_CanCacheAcrossTransform(void* arg1,
 // @f4 0x142328350
 namespace ns_Scaleform_Render_BlurFilterImpl_CanCacheAcrossTransform {
 // Returns true when the low byte of the fourth argument is zero.
-bool Scaleform_Render_BlurFilterImpl_CanCacheAcrossTransform(int a1, int a2, int a3, unsigned char a4)
+bool Scaleform_Render_BlurFilterImpl_CanCacheAcrossTransform(int self, int deltaTrans, int deltaRot, unsigned char deltaScale)
 {
-    return a4 == 0;
+    return deltaScale == 0;
 }
 }   // namespace ns_Scaleform_Render_BlurFilterImpl_CanCacheAcrossTransform
 
@@ -1252,9 +1252,9 @@ bool Scaleform_Render_FilterSet_CanCacheAcrossTransform(ChildList14232* list, bo
 
 // @f4 0x142328420
 namespace ns_Scaleform_Render_ShadowFilter_CanCacheAcrossTransform {
-extern "C" bool Scaleform_Render_ShadowFilter_CanCacheAcrossTransform(void* arg1, void* arg2, uint8_t arg3, uint8_t arg4)
+extern "C" bool Scaleform_Render_ShadowFilter_CanCacheAcrossTransform(void* self, void* deltaTrans, uint8_t deltaRot, uint8_t deltaScale)
 {
-    if (arg3 != 0 || arg4 != 0)
+    if (deltaRot != 0 || deltaScale != 0)
     {
         return false;
     }
@@ -1703,8 +1703,8 @@ struct Object
 
 unsigned char Scaleform_Render_BlurFilter_IsContributing(Object* apThis)
 {
-	float v0 = apThis->f24;
-	if (apThis->f20 > 20.0f || v0 > 20.0f)
+	float f242 = apThis->f24;
+	if (apThis->f20 > 20.0f || f242 > 20.0f)
 	{
 	if (apThis->u1c > 0)
 	{
@@ -1730,10 +1730,10 @@ uint64_t memcmp_2(uint64_t, uint64_t, uint32_t, uint64_t);
 
 extern unsigned char ColorMatrix_Identity[];
 
-bool Scaleform_Render_ColorMatrixFilter_IsContributing(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+bool Scaleform_Render_ColorMatrixFilter_IsContributing(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = memcmp_2((arg1 + 0x18), reinterpret_cast<uintptr_t>(ColorMatrix_Identity), 0x50, arg4);
-    return static_cast<uint32_t>(value1) != 0;
+    const uint64_t memcmp = memcmp_2((self + 0x18), reinterpret_cast<uintptr_t>(ColorMatrix_Identity), 0x50, arg4);
+    return static_cast<uint32_t>(memcmp) != 0;
 }
 }   // namespace ns_Scaleform_Render_ColorMatrixFilter_IsContributing
 

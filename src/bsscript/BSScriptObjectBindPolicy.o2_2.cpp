@@ -28,23 +28,23 @@ struct InterlockedWord4At0 {
     volatile long value;
 };
 
-void BSTScatterTableKernel_ConstructEntry_MergedBoundScript(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSTScatterTableKernel_ConstructEntry_MergedBoundScript(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(arg1 == 0)) {
-        BSFixedString_ctor_2(arg1, arg3);
-        const uint64_t value371 = *reinterpret_cast<const uint64_t*>(arg4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value371;
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg4);
+    if (!(apEntry == 0)) {
+        BSFixedString_ctor_2(apEntry, aKey);
+        const uint64_t value371 = *reinterpret_cast<const uint64_t*>(aValue);
+        *reinterpret_cast<uint64_t*>(apEntry + 0x8) = value371;
+        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(aValue);
         if (!(value441 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value441)->value);
         }
-        const uint64_t value551 = *reinterpret_cast<const uint64_t*>(arg4 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value551;
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg4 + 0x8);
+        const uint64_t value551 = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
+        *reinterpret_cast<uint64_t*>(apEntry + 0x10) = value551;
+        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(aValue + 0x8);
         if (!(value631 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value631)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
+        *reinterpret_cast<uint64_t*>(apEntry + 0x18) = apNext;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_MergedBoundScript
@@ -54,13 +54,13 @@ namespace ns_BSTScatterTableKernel_ConstructEntry_SimpleValue {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(void* self, void* arg);
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_SimpleValue(void* self, void* a2, void* a3, void* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_SimpleValue(void* self, void* apNext, void* aKey, void* aValue)
 {
     if (self == nullptr)
         return;
-    BSFixedString_ctor_2(self, a3);
-    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(reinterpret_cast<uint8_t*>(self) + 8, a4);
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20) = a2;
+    BSFixedString_ctor_2(self, aKey);
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(reinterpret_cast<uint8_t*>(self) + 8, aValue);
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20) = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_SimpleValue
 
@@ -544,12 +544,12 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_MergedBoundScript(TargetSt
 
 // @f4 0x1426ea850
 namespace ns_BSTScatterTableKernel_HashToEntry_SimpleValue {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_SimpleValue(void* a1, uint64_t a2, uint32_t a3)
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_SimpleValue(void* self, uint64_t apTable, uint32_t auiHashValue)
 {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(a1) + 4);
-    uint64_t masked = static_cast<uint64_t>(val - 1) & a3;
+    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 4);
+    uint64_t masked = static_cast<uint64_t>(val - 1) & auiHashValue;
     uint64_t offset = masked + (masked * 4);
-    return a2 + (offset * 8);
+    return apTable + (offset * 8);
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_SimpleValue
 
@@ -2065,9 +2065,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void* param_rcx, void* param_rdx);
 }
 
-void BSTScatterTableDefaultKVStorage_SetValue_MergedBoundScript(void* param_rcx, void* param_rdx) {
-    void* rbx = (uint8_t*)param_rcx + 8;
-    void* rdi = param_rdx;
+void BSTScatterTableDefaultKVStorage_SetValue_MergedBoundScript(void* self, void* aValue) {
+    void* rbx = (uint8_t*)self + 8;
+    void* rdi = aValue;
 
     BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(rbx, rdi);
 
@@ -2081,9 +2081,9 @@ extern "C" {
     void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void* param_rcx, void* param_rdx);
 }
 
-void BSTScatterTableEntry_SetValue_MergedBoundScript(void* param_rcx, void* param_rdx) {
-    void* rbx = (uint8_t*)param_rcx + 8;
-    void* rdi = param_rdx;
+void BSTScatterTableEntry_SetValue_MergedBoundScript(void* self, void* aValue) {
+    void* rbx = (uint8_t*)self + 8;
+    void* rdi = aValue;
 
     BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(rbx, rdi);
 

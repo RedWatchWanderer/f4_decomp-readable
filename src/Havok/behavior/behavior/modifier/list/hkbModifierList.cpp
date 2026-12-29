@@ -11,6 +11,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "shared/HeapAllocator.h"
+#include "fields/hkbModifierList.h"
 
 // @f4 0x141ef0470
 namespace ns_hkbModifierList_dtor {
@@ -96,10 +97,10 @@ hkbModifierList::~hkbModifierList()
 
 // @f4 0x141ef0550
 namespace ns_hkbModifierList_getMaxNumChildren {
-uint32_t hkbModifierList_getMaxNumChildren(int64_t argument1,uint8_t argument2)
+uint32_t hkbModifierList_getMaxNumChildren(int64_t self,uint8_t flags)
 {
-  if (((argument2 & 4) == 0) && (*(char *)(argument1 + 0x50) != '\0')) {
-    return *(uint32_t *)(argument1 + 0x60);
+  if (((flags & 4) == 0) && (((fields::hkbModifierList *)self)->m_enable_m_bool != '\0')) {
+    return *(uint32_t *)&((fields::hkbModifierList *)self)->m_modifiers_m_size;
   }
   return 0;
 }
@@ -187,7 +188,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbModifierList_ctor(uint64_t, uint64_t);
 
-void hkbModifierList_cloneNode(uint64_t argument1)
+void hkbModifierList_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -196,7 +197,7 @@ void hkbModifierList_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbModifierList_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  hkbModifierList_ctor((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbModifierList_cloneNode
@@ -421,12 +422,12 @@ Object* hkbBehaviorGraph_getNodeClone(Context* context, void* element);
 void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
 
-void hkbModifierList_modifySyncInfo(Arg1* arg1, Arg2* arg2, void* third)
+void hkbModifierList_modifySyncInfo(Arg1* self, Arg2* arg2, void* third)
 {
-    int count = arg1->count;
+    int count = self->count;
     for (int index = 0; index < count; ++index)
     {
-        void** slot = &arg1->entries[index];
+        void** slot = &self->entries[index];
 
         Context* context = arg2->directContext;
         if (!context)

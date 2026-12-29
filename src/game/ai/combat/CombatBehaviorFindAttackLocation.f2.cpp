@@ -507,14 +507,14 @@ extern "C" {
     float CombatUtilities_CalculateDistanceSquared_NiPoint3(void* param);
 }
 
-extern "C" float CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_NiPoint3(void* param_rcx)
+extern "C" float CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_NiPoint3(void* arArg1)
 {
     struct UnkStruct {
         uint64_t unk00;
         void* unk08;
     };
 
-    UnkStruct* self = (UnkStruct*)param_rcx;
+    UnkStruct* self = (UnkStruct*)arArg1;
     return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(self->unk08));
 }
 }   // namespace ns_CombatUtilities_CalculateDistance_CombatHandlePtr_Actor_NiPoint3
@@ -1226,7 +1226,7 @@ struct NavSearchNode {
     void* CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(const NavSrc* src, float arg3);
 };
 
-void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(const NavSrc* src, float arg3) {
+void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel(const NavSrc* src, float arStartNode) {
     NavSub* sub = this->p170;
     uint32_t hit = (sub->p158 && CombatPathingSearchArea_CheckPreferredLocation(sub->p158, const_cast<NavVec3*>(&src->pos), sub->fC0)) ? 1 : 0;
     uint8_t fl = ((uint8_t)hit) ? 4 : 0;
@@ -1258,7 +1258,7 @@ void* NavSearchNode::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyFi
             dist = 0.0f;
         }
     }
-    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arg3, dist);
+    void* res = AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_AddNode(this, packed, &st, arStartNode, dist);
     if (!this->p120) this->p120 = res;
     return res;
 }

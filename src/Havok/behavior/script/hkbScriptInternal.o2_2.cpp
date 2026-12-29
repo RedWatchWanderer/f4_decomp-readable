@@ -1185,12 +1185,12 @@ namespace ns_hkbInternal_hks_io_write_file {
 extern uint64_t hkbInternal_luaL_checkudata(uint64_t, uint64_t, uint64_t);
 extern void hkbInternal_hks_write_file(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_io_write_file(int64_t argument1)
+void hkbInternal_hks_io_write_file(int64_t s)
 {
-  uint64_t *value1;
+  uint64_t *checkudata;
 
-  value1 = (uint64_t *)hkbInternal_luaL_checkudata((uint64_t)(argument1), (uint64_t)(1), (uint64_t)("FILE*"));
-  hkbInternal_hks_write_file((uint64_t)(argument1), (uint64_t)(*value1), (uint64_t)(2), (uint64_t)((*(int64_t *)(argument1 + 0x48) - *(int64_t *)(argument1 + 0x50)) >> 4));
+  checkudata = (uint64_t *)hkbInternal_luaL_checkudata((uint64_t)(s), (uint64_t)(1), (uint64_t)("FILE*"));
+  hkbInternal_hks_write_file((uint64_t)(s), (uint64_t)(*checkudata), (uint64_t)(2), (uint64_t)((*(int64_t *)(s + 0x48) - *(int64_t *)(s + 0x50)) >> 4));
   return;
 }
 }   // namespace ns_hkbInternal_hks_io_write_file
@@ -1247,12 +1247,12 @@ namespace ns_hkbInternal_hks_io_flush {
 extern void hkbInternal_hksf_fflush(uint64_t);
 extern uint64_t hkbInternal_hks_getDefaultFile(uint64_t, uint64_t);
 
-uint64_t hkbInternal_hks_io_flush(uint64_t argument1)
+uint64_t hkbInternal_hks_io_flush(uint64_t s)
 {
-  uint64_t value1;
+  uint64_t defaultFile;
 
-  value1 = hkbInternal_hks_getDefaultFile((uint64_t)(argument1), (uint64_t)(2));
-  hkbInternal_hksf_fflush((uint64_t)(value1));
+  defaultFile = hkbInternal_hks_getDefaultFile((uint64_t)(s), (uint64_t)(2));
+  hkbInternal_hksf_fflush((uint64_t)(defaultFile));
   return 0;
 }
 }   // namespace ns_hkbInternal_hks_io_flush
@@ -3614,12 +3614,12 @@ namespace ns_hkbInternal_hks_os_sleep {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
 extern uint64_t hkbInternal_luaL_checkinteger(uint64_t, uint64_t);
 
-uint64_t hkbInternal_hks_os_sleep(uint64_t argument1)
+uint64_t hkbInternal_hks_os_sleep(uint64_t s)
 {
-  int value1;
+  int checkinteger;
 
-  value1 = (int)hkbInternal_luaL_checkinteger((uint64_t)(argument1), (uint64_t)(1));
-  Sleep((uint32_t)(value1 * 1000));
+  checkinteger = (int)hkbInternal_luaL_checkinteger((uint64_t)(s), (uint64_t)(1));
+  Sleep((uint32_t)(checkinteger * 1000));
   return 0;
 }
 }   // namespace ns_hkbInternal_hks_os_sleep
@@ -3676,14 +3676,14 @@ int hkbInternal_hks_os_clock(hkbInternal::lua_State* object)
 
 // @f4 0x141a3cfc0
 namespace ns_hkbInternal_hks_os_clockpersecond {
-uint64_t hkbInternal_hks_os_clockpersecond(int64_t argument1)
+uint64_t hkbInternal_hks_os_clockpersecond(int64_t s)
 {
   uint32_t *value1;
 
-  value1 = *(uint32_t **)(argument1 + 0x48);
+  value1 = *(uint32_t **)(s + 0x48);
   value1[2] = 0x447a0000;
   *value1 = 3;
-  *(uint32_t **)(argument1 + 0x48) = value1 + 4;
+  *(uint32_t **)(s + 0x48) = value1 + 4;
   return 1;
 }
 }   // namespace ns_hkbInternal_hks_os_clockpersecond
@@ -4755,22 +4755,22 @@ extern uint64_t hkbInternal_hks_getNextFile(uint64_t, uint64_t, uint64_t, uint64
 extern uint64_t hkbInternal_hks_load_dll(uint64_t, uint64_t, uint64_t);
 extern void hkbInternal_hks_createFunctionName(uint64_t);
 
-uint64_t hkbInternal_hks_general_c_loader(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4)
+uint64_t hkbInternal_hks_general_c_loader(uint64_t s,uint64_t name,uint64_t pname,uint64_t searchPath)
 {
-  int value1;
-  int64_t value2;
+  int dll;
+  int64_t nextFile;
   uint8_t buffer208 [256];
   uint8_t buffer108 [256];
 
   hkbInternal_hks_createFunctionName((uint64_t)(buffer108));
-  value2 = hkbInternal_hks_getNextFile((uint64_t)(argument4), (uint64_t)(buffer208), (uint64_t)(argument3), (uint64_t)(0));
+  nextFile = hkbInternal_hks_getNextFile((uint64_t)(searchPath), (uint64_t)(buffer208), (uint64_t)(pname), (uint64_t)(0));
   while( true ) {
-    if (value2 == -1) {
+    if (nextFile == -1) {
       return 0;
     }
-    value1 = (int)hkbInternal_hks_load_dll((uint64_t)(argument1), (uint64_t)(buffer208), (uint64_t)(buffer108));
-    if (value1 != 0) break;
-    value2 = hkbInternal_hks_getNextFile((uint64_t)(argument4), (uint64_t)(buffer208), (uint64_t)(argument3), (uint64_t)(value2));
+    dll = (int)hkbInternal_hks_load_dll((uint64_t)(s), (uint64_t)(buffer208), (uint64_t)(buffer108));
+    if (dll != 0) break;
+    nextFile = hkbInternal_hks_getNextFile((uint64_t)(searchPath), (uint64_t)(buffer208), (uint64_t)(pname), (uint64_t)(nextFile));
   }
   return 1;
 }
@@ -5796,16 +5796,16 @@ int hkbInternal_hks_bitmap_clear(Object* apArg1)
 
 // @f4 0x141a3f9c0
 namespace ns_hkbInternal_hks_bitmap_union {
-void hkbInternal_hks_bitmap_union(uint32_t *argument1,uint32_t *argument2)
+void hkbInternal_hks_bitmap_union(uint32_t *m1,uint32_t *m2)
 {
-  *argument1 = *argument1 | *argument2;
-  argument1[1] = argument1[1] | argument2[1];
-  argument1[2] = argument1[2] | argument2[2];
-  argument1[3] = argument1[3] | argument2[3];
-  argument1[4] = argument1[4] | argument2[4];
-  argument1[5] = argument1[5] | argument2[5];
-  argument1[6] = argument1[6] | argument2[6];
-  argument1[7] = argument1[7] | argument2[7];
+  *m1 = *m1 | *m2;
+  m1[1] = m1[1] | m2[1];
+  m1[2] = m1[2] | m2[2];
+  m1[3] = m1[3] | m2[3];
+  m1[4] = m1[4] | m2[4];
+  m1[5] = m1[5] | m2[5];
+  m1[6] = m1[6] | m2[6];
+  m1[7] = m1[7] | m2[7];
   return;
 }
 }   // namespace ns_hkbInternal_hks_bitmap_union
@@ -5837,16 +5837,16 @@ void hkbInternal_hks_bitmap_set_range(void* m, int from, int to)
 
 // @f4 0x141a3fa60
 namespace ns_hkbInternal_hks_bitmap_negate {
-void hkbInternal_hks_bitmap_negate(uint32_t *argument1,uint32_t *argument2)
+void hkbInternal_hks_bitmap_negate(uint32_t *m1,uint32_t *m2)
 {
-  *argument1 = ~*argument2;
-  argument1[1] = ~argument2[1];
-  argument1[2] = ~argument2[2];
-  argument1[3] = ~argument2[3];
-  argument1[4] = ~argument2[4];
-  argument1[5] = ~argument2[5];
-  argument1[6] = ~argument2[6];
-  argument1[7] = ~argument2[7];
+  *m1 = ~*m2;
+  m1[1] = ~m2[1];
+  m1[2] = ~m2[2];
+  m1[3] = ~m2[3];
+  m1[4] = ~m2[4];
+  m1[5] = ~m2[5];
+  m1[6] = ~m2[6];
+  m1[7] = ~m2[7];
   return;
 }
 }   // namespace ns_hkbInternal_hks_bitmap_negate
@@ -5944,18 +5944,18 @@ LinkedNode* hkbInternal_hks_findPrevious(LinkedNode* node, LinkedNode* target)
 
 // @f4 0x141a3fb70
 namespace ns_hkbInternal_hks_findRPrevious {
-int64_t hkbInternal_hks_findRPrevious(int64_t argument1,int64_t argument2)
+int64_t hkbInternal_hks_findRPrevious(int64_t start,int64_t current)
 {
-  for (; (argument1 != 0 && (*(int64_t *)(argument1 + 0x18) != argument2));
-      argument1 = *(int64_t *)(argument1 + 0x10)) {
+  for (; (start != 0 && (*(int64_t *)(start + 0x18) != current));
+      start = *(int64_t *)(start + 0x10)) {
   }
-  return argument1;
+  return start;
 }
 }   // namespace ns_hkbInternal_hks_findRPrevious
 
 // @f4 0x141a3fb90
 namespace ns_hkbInternal_hks_check_capture {
-uint32_t hkbInternal_hks_check_capture(int *argument1,int argument2)
+uint32_t hkbInternal_hks_check_capture(int *rgs,int num)
 {
   uint32_t value1;
   uint32_t value2;
@@ -5963,34 +5963,34 @@ uint32_t hkbInternal_hks_check_capture(int *argument1,int argument2)
   value1 = 0;
   value2 = 0;
   do {
-    if (argument1 == (int *)0x0) {
+    if (rgs == (int *)0x0) {
 finish:
       return value2 & value1;
     }
-    if ((*argument1 == 0x11e) && (argument1[1] == argument2)) {
+    if ((*rgs == 0x11e) && (rgs[1] == num)) {
       value1 = 1;
     }
-    if ((*argument1 == 0x11f) && (argument1[1] == argument2)) {
+    if ((*rgs == 0x11f) && (rgs[1] == num)) {
       value2 = 1;
       goto finish;
     }
-    argument1 = *(int **)(argument1 + 4);
+    rgs = *(int **)(rgs + 4);
   } while( true );
 }
 }   // namespace ns_hkbInternal_hks_check_capture
 
 // @f4 0x141a3fbe0
 namespace ns_hkbInternal_hks_patchout_handling {
-void hkbInternal_hks_patchout_handling(int64_t *argument1,uint64_t argument2,int64_t argument3,int64_t argument4)
+void hkbInternal_hks_patchout_handling(int64_t *list,uint64_t out,int64_t out0,int64_t out1)
 {
-  if ((uint64_t *)*argument1 != (uint64_t *)0x0) {
-    *(uint64_t *)*argument1 = argument2;
+  if ((uint64_t *)*list != (uint64_t *)0x0) {
+    *(uint64_t *)*list = out;
   }
-  if ((uint64_t *)argument1[1] != (uint64_t *)0x0) {
-    *(uint64_t *)argument1[1] = argument2;
+  if ((uint64_t *)list[1] != (uint64_t *)0x0) {
+    *(uint64_t *)list[1] = out;
   }
-  argument1[1] = argument4;
-  *argument1 = argument3;
+  list[1] = out1;
+  *list = out0;
   return;
 }
 }   // namespace ns_hkbInternal_hks_patchout_handling
@@ -7568,13 +7568,13 @@ int hkbInternal_hks_struct_totable(LocalOwner* owner)
 namespace ns_hkbInternal_hks_struct_name {
 extern void hkbInternal_luaL_checktype(uint64_t, uint64_t, uint64_t);
 
-uint64_t hkbInternal_hks_struct_name(int64_t argument1)
+uint64_t hkbInternal_hks_struct_name(int64_t s)
 {
-  hkbInternal_luaL_checktype((uint64_t)(argument1), (uint64_t)(1), (uint64_t)(0xc));
-  *(uint64_t *)(*(int64_t *)(argument1 + 0x50) + 8) =
+  hkbInternal_luaL_checktype((uint64_t)(s), (uint64_t)(1), (uint64_t)(0xc));
+  *(uint64_t *)(*(int64_t *)(s + 0x50) + 8) =
        *(uint64_t *)
-        (*(int64_t *)(*(int64_t *)(*(int64_t *)(argument1 + 0x50) + 8) + 0x18) + 0x18);
-  **(uint32_t **)(argument1 + 0x50) = 4;
+        (*(int64_t *)(*(int64_t *)(*(int64_t *)(s + 0x50) + 8) + 0x18) + 0x18);
+  **(uint32_t **)(s + 0x50) = 4;
   return 1;
 }
 }   // namespace ns_hkbInternal_hks_struct_name
@@ -8286,7 +8286,7 @@ void hkbInternal_hksL_checktable(__int64, int);
 
 int hkbInternal_hks_table_remove(__int64 obj)
 {
-    __int64 value2;
+    __int64 objlen;
     __int64 value5;
     __int64 value6;
     __int64 value7;
@@ -8301,19 +8301,19 @@ int hkbInternal_hks_table_remove(__int64 obj)
     hkbInternal_hksL_checktable(obj, 1);
     __int64 value = *(__int64*)((char*)obj + 0x50);
     if ((unsigned __int64)value >= (unsigned __int64)*(__int64*)((char*)obj + 0x48)) {
-        value2 = 0;
+        objlen = 0;
     } else {
-        value2 = hkbInternal_hks_obj_objlen(obj, value);
+        objlen = hkbInternal_hks_obj_objlen(obj, value);
     }
-    unsigned int value3 = hkbInternal_luaL_optinteger(obj, 2, (unsigned int)value2);
-    unsigned int value4 = value3;
-    if ((int)value3 >= 1) {
-        if ((int)value3 <= (int)(unsigned int)value2) {
+    unsigned int optinteger = hkbInternal_luaL_optinteger(obj, 2, (unsigned int)objlen);
+    unsigned int value4 = optinteger;
+    if ((int)optinteger >= 1) {
+        if ((int)optinteger <= (int)(unsigned int)objlen) {
             value5 = *(__int64*)((char*)obj + 0x50);
             value6 = *(__int64*)((char*)obj + 0x48);
-            hkbInternal_hks_obj_rawgeti(obj, value5, value3, value6);
+            hkbInternal_hks_obj_rawgeti(obj, value5, optinteger, value6);
             *(__int64*)((char*)obj + 0x48) = value6 + 16;
-            if ((int)value4 < (int)(unsigned int)value2) {
+            if ((int)value4 < (int)(unsigned int)objlen) {
                 do {
                     value7 = *(__int64*)((char*)obj + 0x48);
                     value8 = *(__int64*)((char*)obj + 0x50);
@@ -8325,10 +8325,10 @@ int hkbInternal_hks_table_remove(__int64 obj)
                     hkbInternal_hks_obj_rawseti(obj, value10, value4, value11 + -16);
                     *(__int64*)((char*)obj + 0x48) += (__int64)-16;
                     value4 = value9;
-                } while ((int)value9 < (int)(unsigned int)value2);
+                } while ((int)value9 < (int)(unsigned int)objlen);
             }
             ptr = *(__int64*)((char*)obj + 0x48);
-            value12 = (unsigned int)value2;
+            value12 = (unsigned int)objlen;
             value13 = ptr + 16;
             *(int*)ptr = 0;
             value14 = *(__int64*)((char*)obj + 0x50);
@@ -8493,12 +8493,12 @@ int table_maxn(lua_State* s)
 namespace ns_hkbInternal_hks_swap {
 extern void hkbInternal_hks_obj_rawseti(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_swap(int64_t argument1,uint32_t argument2,uint32_t argument3)
+void hkbInternal_hks_swap(int64_t s,uint32_t i,uint32_t j)
 {
-  hkbInternal_hks_obj_rawseti((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x50)), (uint64_t)(argument2), (uint64_t)(*(int64_t *)(argument1 + 0x48) + -0x10));
-  *(int64_t *)(argument1 + 0x48) = *(int64_t *)(argument1 + 0x48) + -0x10;
-  hkbInternal_hks_obj_rawseti((uint64_t)(argument1), (uint64_t)(*(uint64_t *)(argument1 + 0x50)), (uint64_t)(argument3), (uint64_t)(*(int64_t *)(argument1 + 0x48) + -0x10));
-  *(int64_t *)(argument1 + 0x48) = *(int64_t *)(argument1 + 0x48) + -0x10;
+  hkbInternal_hks_obj_rawseti((uint64_t)(s), (uint64_t)(*(uint64_t *)(s + 0x50)), (uint64_t)(i), (uint64_t)(*(int64_t *)(s + 0x48) + -0x10));
+  *(int64_t *)(s + 0x48) = *(int64_t *)(s + 0x48) + -0x10;
+  hkbInternal_hks_obj_rawseti((uint64_t)(s), (uint64_t)(*(uint64_t *)(s + 0x50)), (uint64_t)(j), (uint64_t)(*(int64_t *)(s + 0x48) + -0x10));
+  *(int64_t *)(s + 0x48) = *(int64_t *)(s + 0x48) + -0x10;
   return;
 }
 }   // namespace ns_hkbInternal_hks_swap
@@ -8998,19 +8998,19 @@ void* hkbInternal_bufferReader(void* apArg1, Object* apArg2, Object2* apArg3)
 
 // @f4 0x141a42cb0
 namespace ns_hkbInternal_getluaL_RegSize {
-int hkbInternal_getluaL_RegSize(int64_t *argument1)
+int hkbInternal_getluaL_RegSize(int64_t *l)
 {
   int64_t value1;
-  int value2;
+  int index;
 
-  value2 = 0;
-  value1 = *argument1;
+  index = 0;
+  value1 = *l;
   while (value1 != 0) {
-    argument1 = argument1 + 2;
-    value2 = value2 + 1;
-    value1 = *argument1;
+    l = l + 2;
+    index = index + 1;
+    value1 = *l;
   }
-  return value2;
+  return index;
 }
 }   // namespace ns_hkbInternal_getluaL_RegSize
 
@@ -9520,11 +9520,11 @@ void* hkLuaMemoryCallback(void* apArg1, void* apArg2, void* apArg3, void* apArg4
 namespace ns_hkbInternal_hks_endianSwap_hkbInternal_hksInstruction {
 extern void hkbInternal_hks_endianSwap(uint64_t, uint64_t);
 
-uint32_t hkbInternal_hks_endianSwap_hkbInternal_hksInstruction(uint32_t argument1)
+uint32_t hkbInternal_hks_endianSwap_hkbInternal_hksInstruction(uint32_t x)
 {
 
-  hkbInternal_hks_endianSwap((uint64_t)(&argument1), (uint64_t)(4));
-  return argument1;
+  hkbInternal_hks_endianSwap((uint64_t)(&x), (uint64_t)(4));
+  return x;
 }
 }   // namespace ns_hkbInternal_hks_endianSwap_hkbInternal_hksInstruction
 
@@ -12171,12 +12171,12 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkMemHeapBlockFree_char(uint64_t argument1,uint32_t argument2)
+void hkMemHeapBlockFree_char(uint64_t t,uint32_t n)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(argument2));
+                     ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(t), (uint64_t)(n));
   return;
 }
 }   // namespace ns_hkMemHeapBlockFree_char
@@ -16526,12 +16526,12 @@ namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Closu
 typedef void (*Callback0V)(void);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Closure(int64_t *argument1,uint64_t argument2)
+void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Closure(int64_t *self,uint64_t obj)
 {
-  ((Callback0V)(*(uint64_t *)(*argument1 + 400)))();
-  ((Callback2V)(*(uint64_t *)(*argument1 + 0x2c8)))((uint64_t)(argument1), (uint64_t)(argument2));
-  ((Callback2V)(*(uint64_t *)(*argument1 + 0x58)))((uint64_t)(argument1), (uint64_t)(argument2));
-                     ((Callback2V)(*(uint64_t *)(*argument1 + 0x400)))((uint64_t)(argument1), (uint64_t)(argument2));
+  ((Callback0V)(*(uint64_t *)(*self + 400)))();
+  ((Callback2V)(*(uint64_t *)(*self + 0x2c8)))((uint64_t)(self), (uint64_t)(obj));
+  ((Callback2V)(*(uint64_t *)(*self + 0x58)))((uint64_t)(self), (uint64_t)(obj));
+                     ((Callback2V)(*(uint64_t *)(*self + 0x400)))((uint64_t)(self), (uint64_t)(obj));
   return;
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_ResumeData_Closure
@@ -19304,12 +19304,12 @@ namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StringTable {
 typedef void (*Callback0V)(void);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 
-void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StringTable(int64_t *argument1,uint64_t argument2)
+void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StringTable(int64_t *self,uint64_t obj)
 {
-  ((Callback0V)(*(uint64_t *)(*argument1 + 0x1e8)))();
-  ((Callback2V)(*(uint64_t *)(*argument1 + 800)))((uint64_t)(argument1), (uint64_t)(argument2));
-  ((Callback2V)(*(uint64_t *)(*argument1 + 0xb0)))((uint64_t)(argument1), (uint64_t)(argument2));
-                     ((Callback2V)(*(uint64_t *)(*argument1 + 0x458)))((uint64_t)(argument1), (uint64_t)(argument2));
+  ((Callback0V)(*(uint64_t *)(*self + 0x1e8)))();
+  ((Callback2V)(*(uint64_t *)(*self + 800)))((uint64_t)(self), (uint64_t)(obj));
+  ((Callback2V)(*(uint64_t *)(*self + 0xb0)))((uint64_t)(self), (uint64_t)(obj));
+                     ((Callback2V)(*(uint64_t *)(*self + 0x458)))((uint64_t)(self), (uint64_t)(obj));
   return;
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StringTable
@@ -19665,14 +19665,13 @@ void hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StructProto(__int64 obj,
             }
             flag = value2 == value3;
             done:
-            if (flag != 0) goto done2;
+            if (flag != 0) return;
         }
         hkbInternal_hks_Visitor_addToVisitedList(obj, value2);
         ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x288))(obj, (__int64)&value);
         ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x18))(obj, (__int64)&value);
         ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x3c0))(obj, (__int64)&value);
     }
-    done2:
     return;
 }
 }   // namespace ns_hkbInternal_hks_Visitor_visit_item_hkbInternal_hks_StructProto
@@ -20147,17 +20146,17 @@ void* hkbInternal_hks_CompilerToken_ctor(Object* apArg1, Object2* apArg2, int ap
 namespace ns_hkbInternal_hks_DebugInstance_restorePC_ctor {
 extern uint64_t hkbInternal_hks_CallStack_getPC(uint64_t, uint64_t, uint64_t);
 
-int64_t * hkbInternal_hks_DebugInstance_restorePC_ctor(int64_t *argument1,int64_t argument2)
+int64_t * hkbInternal_hks_DebugInstance_restorePC_ctor(int64_t *self,int64_t s)
 {
   uint32_t value1;
   int64_t value2;
 
-  *argument1 = argument2;
-  value1 = (uint32_t)((*(int64_t *)(argument2 + 0x28) - *(int64_t *)(argument2 + 0x18)) / 0x18);
-  *(uint32_t *)(argument1 + 1) = value1;
-  value2 = hkbInternal_hks_CallStack_getPC((uint64_t)(argument2 + 0x18), (uint64_t)(argument2), (uint64_t)(value1));
-  argument1[2] = value2;
-  return argument1;
+  *self = s;
+  value1 = (uint32_t)((*(int64_t *)(s + 0x28) - *(int64_t *)(s + 0x18)) / 0x18);
+  *(uint32_t *)(self + 1) = value1;
+  value2 = hkbInternal_hks_CallStack_getPC((uint64_t)(s + 0x18), (uint64_t)(s), (uint64_t)(value1));
+  self[2] = value2;
+  return self;
 }
 }   // namespace ns_hkbInternal_hks_DebugInstance_restorePC_ctor
 
@@ -20180,19 +20179,19 @@ public:
 }
 }
 
-uint8_t * hkbInternal_hks_Debugger_manageEntryPC_ctor(uint8_t *self,uint8_t *a1,uint8_t *a2)
+uint8_t * hkbInternal_hks_Debugger_manageEntryPC_ctor(uint8_t *self,uint8_t *dbg,uint8_t *s)
 {
     int v1;
     uint8_t *v2;
 
     v2 = (uint8_t *)0x0;
-    if (*(int64_t *)(a1 + 8) == 0) {
-        *(uint8_t **)self = a1;
-        v1 = (int)((*(int64_t *)(a2 + 0x28) - *(int64_t *)(a2 + 0x18)) / 0x18);
+    if (*(int64_t *)(dbg + 8) == 0) {
+        *(uint8_t **)self = dbg;
+        v1 = (int)((*(int64_t *)(s + 0x28) - *(int64_t *)(s + 0x18)) / 0x18);
         if (v1 >= 0) {
-            v2 = ((uint8_t *)(((hkbInternal::hks::CallStack *)((uint8_t *)(a2 + 0x18)))->getPC((hkbInternal::lua_State *)(a2), v1)));
+            v2 = ((uint8_t *)(((hkbInternal::hks::CallStack *)((uint8_t *)(s + 0x18)))->getPC((hkbInternal::lua_State *)(s), v1)));
         }
-        *(uint8_t **)(a1 + 8) = (v2 == (uint8_t *)0x0 ? (uint8_t *)0xffffffffffffffff : v2);
+        *(uint8_t **)(dbg + 8) = (v2 == (uint8_t *)0x0 ? (uint8_t *)0xffffffffffffffff : v2);
         return self;
     }
     *(uint64_t *)self = 0;
@@ -20478,17 +20477,17 @@ void* hkbInternal_LuaPlus_LuaTableIterator_ctor(Object2* apArg1, Object* apArg2)
 
 // @f4 0x141a49330
 namespace ns_hkbInternal_hks_GettableProfiler_NodeC_ctor {
-uint64_t * hkbInternal_hks_GettableProfiler_NodeC_ctor(uint64_t *argument1)
+uint64_t * hkbInternal_hks_GettableProfiler_NodeC_ctor(uint64_t *self)
 {
   int64_t value1;
   uint64_t *value2;
 
-  value2 = argument1;
+  value2 = self;
   for (value1 = 0xe; value1 != 0; value1 = value1 + -1) {
     *value2 = 0;
     value2 = value2 + 1;
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkbInternal_hks_GettableProfiler_NodeC_ctor
 
@@ -21214,7 +21213,7 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_LoopState(hkbInternal::hks::V
 namespace ns_hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription {
 void hkbInternal_hks_MemoryManager_release(__int64, __int64, int, int);
 
-void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(__int64 a0)
+void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(__int64 self)
 {
     __int64 v1003;
     __int64 v1004;
@@ -21228,9 +21227,9 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(__int64 a0
     unsigned int v1012;
     __int64 v1013;
     unsigned int v1014;
-    v1003 = (__int64)((__int64)(a0));
-    if ((__int64)*(__int64*)((char*)((__int64)(a0)) + 176) != (__int64)0) {
-        v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 160));
+    v1003 = (__int64)((__int64)(self));
+    if ((__int64)*(__int64*)((char*)((__int64)(self)) + 176) != (__int64)0) {
+        v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 160));
         v1005 = (__int64)(*(__int64*)((char*)(v1004) + 128));
         if (v1005 != (__int64)0) {
             LocalL:;
@@ -21362,15 +21361,15 @@ template class HksDynamicVector<unsigned short, 16, 2>;
 namespace ns_hkbInternal_hks_HksDynamicVector_unsigned_int_256_2_dtor {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_unsigned_int_256_2_dtor(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_unsigned_int_256_2_dtor(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x84] + 0x408);
+  value2 = *(int64_t *)(self[0x84] + 0x408);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x408);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x418), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x418), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21418,15 +21417,15 @@ void hkbInternal_hks_HksDynamicVector_hkbInternal_hks_Method_8_2_dtor(Root* root
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_Action {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_dtor_Action(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_dtor_Action(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0xc4] + 0x608);
+  value2 = *(int64_t *)(self[0xc4] + 0x608);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x608);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x618), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x618), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21437,15 +21436,15 @@ void hkbInternal_hks_HksDynamicVector_dtor_Action(int64_t *argument1)
 namespace ns_hkbInternal_hks_HksDynamicVector_hkbInternal_HksObject_32_2_dtor {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_hkbInternal_HksObject_32_2_dtor(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_hkbInternal_HksObject_32_2_dtor(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x44] + 0x208);
+  value2 = *(int64_t *)(self[0x44] + 0x208);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x208);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x218), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x218), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21456,15 +21455,15 @@ void hkbInternal_hks_HksDynamicVector_hkbInternal_HksObject_32_2_dtor(int64_t *a
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_Method {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_dtor_Method(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_dtor_Method(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x24] + 0x108);
+  value2 = *(int64_t *)(self[0x24] + 0x108);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x108);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x118), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x118), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21513,15 +21512,15 @@ void hkbInternal_hks_HksDynamicVector_dtor_NamePart(Root* root)
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_Statement {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_dtor_Statement(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_dtor_Statement(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x330] + 0x1968);
+  value2 = *(int64_t *)(self[0x330] + 0x1968);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x1968);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x1978), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x1978), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21532,15 +21531,15 @@ void hkbInternal_hks_HksDynamicVector_dtor_Statement(int64_t *argument1)
 namespace ns_hkbInternal_hks_HksDynamicVector_hkbInternal_hksInstruction_256_2_dtor {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_hkbInternal_hksInstruction_256_2_dtor(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_hkbInternal_hksInstruction_256_2_dtor(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x84] + 0x408);
+  value2 = *(int64_t *)(self[0x84] + 0x408);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x408);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x418), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x418), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21551,15 +21550,15 @@ void hkbInternal_hks_HksDynamicVector_hkbInternal_hksInstruction_256_2_dtor(int6
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_BlockState {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_dtor_BlockState(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_dtor_BlockState(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x24] + 0x108);
+  value2 = *(int64_t *)(self[0x24] + 0x108);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x108);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x118), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x118), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21570,15 +21569,15 @@ void hkbInternal_hks_HksDynamicVector_dtor_BlockState(int64_t *argument1)
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_ConstructorState {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_dtor_ConstructorState(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_dtor_ConstructorState(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x8c] + 0x448);
+  value2 = *(int64_t *)(self[0x8c] + 0x448);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x448);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x458), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x458), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21589,15 +21588,15 @@ void hkbInternal_hks_HksDynamicVector_dtor_ConstructorState(int64_t *argument1)
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_ExpDescription_4 {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_dtor_ExpDescription_4(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_dtor_ExpDescription_4(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x3c] + 0x1c8);
+  value2 = *(int64_t *)(self[0x3c] + 0x1c8);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x1c8);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x1d8), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x1d8), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21608,15 +21607,15 @@ void hkbInternal_hks_HksDynamicVector_dtor_ExpDescription_4(int64_t *argument1)
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_ExpDescription_8 {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_dtor_ExpDescription_8(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_dtor_ExpDescription_8(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x74] + 0x388);
+  value2 = *(int64_t *)(self[0x74] + 0x388);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x388);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x398), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x398), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21627,15 +21626,15 @@ void hkbInternal_hks_HksDynamicVector_dtor_ExpDescription_8(int64_t *argument1)
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_ExpListEntry {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_dtor_ExpListEntry(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_dtor_ExpListEntry(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0xb0] + 0x568);
+  value2 = *(int64_t *)(self[0xb0] + 0x568);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x568);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x578), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x578), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -21771,15 +21770,15 @@ void hkbInternal_hks_HksDynamicVector_dtor_FunctionGenerationState_TypeInfo_4(Ve
 namespace ns_hkbInternal_hks_HksDynamicVector_dtor_TypeInfo_16 {
 extern void hkbInternal_hks_MemoryManager_release(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_HksDynamicVector_dtor_FunctionGenerationState_TypeInfo_16(int64_t *argument1)
+void hkbInternal_hks_HksDynamicVector_dtor_FunctionGenerationState_TypeInfo_16(int64_t *self)
 {
   int64_t value1;
   int64_t value2;
 
-  value2 = *(int64_t *)(argument1[0x34] + 0x188);
+  value2 = *(int64_t *)(self[0x34] + 0x188);
   while (value2 != 0) {
     value1 = *(int64_t *)(value2 + 0x188);
-    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*argument1 + 0x10)), (uint64_t)(value2), (uint64_t)(0x198), (uint64_t)(0x21));
+    hkbInternal_hks_MemoryManager_release((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(value2), (uint64_t)(0x198), (uint64_t)(0x21));
     value2 = value1;
   }
   return;
@@ -22551,9 +22550,9 @@ namespace hks
 
 // @f4 0x141a4b130
 namespace ns_hkbInternal_hks_HksStaticVector_operator_index {
-int64_t hkbInternal_hks_HksStaticVector_operator_index(int64_t argument1,uint64_t argument2)
+int64_t hkbInternal_hks_HksStaticVector_operator_index(int64_t self,uint64_t index)
 {
-  return *(int64_t *)(argument1 + 0x168) + (argument2 & 0xffffffff) * 0x18;
+  return *(int64_t *)(self + 0x168) + (index & 0xffffffff) * 0x18;
 }
 }   // namespace ns_hkbInternal_hks_HksStaticVector_operator_index
 
@@ -23344,17 +23343,17 @@ void* hkbInternal_LuaPlus_LuaState_GetGlobals(void* apArg1, void* apArg2)
 namespace ns_hkbInternal_hks_Breakpoint_Init {
 extern void hkbInternal_hkss_stringCopy(uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_Breakpoint_Init(int64_t argument1,uint64_t argument2,uint32_t argument3)
+void hkbInternal_hks_Breakpoint_Init(int64_t self,uint64_t file,uint32_t line)
 {
-  hkbInternal_hkss_stringCopy((uint64_t)(argument1), (uint64_t)(0x200), (uint64_t)(argument2));
-  *(uint32_t *)(argument1 + 0x420) = argument3;
-  *(uint8_t *)(argument1 + 0x200) = 0;
-  *(uint64_t *)(argument1 + 0x400) = 0;
-  *(uint64_t *)(argument1 + 0x408) = 0;
-  *(uint64_t *)(argument1 + 0x410) = 0;
-  *(uint64_t *)(argument1 + 0x418) = 0;
-  *(uint64_t *)(argument1 + 0x424) = 0;
-  *(uint32_t *)(argument1 + 0x42c) = 2;
+  hkbInternal_hkss_stringCopy((uint64_t)(self), (uint64_t)(0x200), (uint64_t)(file));
+  *(uint32_t *)(self + 0x420) = line;
+  *(uint8_t *)(self + 0x200) = 0;
+  *(uint64_t *)(self + 0x400) = 0;
+  *(uint64_t *)(self + 0x408) = 0;
+  *(uint64_t *)(self + 0x410) = 0;
+  *(uint64_t *)(self + 0x418) = 0;
+  *(uint64_t *)(self + 0x424) = 0;
+  *(uint32_t *)(self + 0x42c) = 2;
   return;
 }
 }   // namespace ns_hkbInternal_hks_Breakpoint_Init
@@ -23748,15 +23747,15 @@ namespace hkbInternal
 namespace ns_hkbInternal_hks_MemoryBuffer_Write {
 extern void hkbInternal_hks_MemoryBuffer_grow(uint64_t);
 
-uint64_t hkbInternal_hks_MemoryBuffer_Write(uint64_t argument1,uint8_t *argument2,int64_t argument3,int64_t *argument4)
+uint64_t hkbInternal_hks_MemoryBuffer_Write(uint64_t s,uint8_t *data,int64_t numBytes,int64_t *writer)
 {
-  for (; argument3 != 0; argument3 = argument3 + -1) {
-    if (argument4[2] == argument4[1]) {
-      hkbInternal_hks_MemoryBuffer_grow((uint64_t)(argument4));
+  for (; numBytes != 0; numBytes = numBytes + -1) {
+    if (writer[2] == writer[1]) {
+      hkbInternal_hks_MemoryBuffer_grow((uint64_t)(writer));
     }
-    *(uint8_t *)(argument4[2] + *argument4) = *argument2;
-    argument4[2] = argument4[2] + 1;
-    argument2 = argument2 + 1;
+    *(uint8_t *)(writer[2] + *writer) = *data;
+    writer[2] = writer[2] + 1;
+    data = data + 1;
   }
   return 0;
 }
@@ -24022,27 +24021,27 @@ namespace ns_hkbInternal_hks_callCFunction {
 typedef void (*Callback1V)(uint64_t);
 extern void hkbInternal_hksi_luaL_error(uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_callCFunction(int64_t argument1,int64_t argument2)
+void hkbInternal_hks_callCFunction(int64_t s,int64_t cc)
 {
   uint64_t value1;
 
-  value1 = *(uint64_t *)(argument2 + 0x10);
-  *(int *)(argument1 + 0x98) = *(int *)(argument1 + 0x98) + 1;
-  if (0x80 < *(int *)(argument1 + 0x98)) {
-    hkbInternal_hksi_luaL_error((uint64_t)(argument1), (uint64_t)("C stack overflow: too many (%d) nested C function calls.\n"), (uint64_t)(0x80));
+  value1 = *(uint64_t *)(cc + 0x10);
+  *(int *)(s + 0x98) = *(int *)(s + 0x98) + 1;
+  if (0x80 < *(int *)(s + 0x98)) {
+    hkbInternal_hksi_luaL_error((uint64_t)(s), (uint64_t)("C stack overflow: too many (%d) nested C function calls.\n"), (uint64_t)(0x80));
   }
-  ((Callback1V)(value1))((uint64_t)(argument1));
-  *(int *)(argument1 + 0x98) = *(int *)(argument1 + 0x98) + -1;
+  ((Callback1V)(value1))((uint64_t)(s));
+  *(int *)(s + 0x98) = *(int *)(s + 0x98) + -1;
   return;
 }
 }   // namespace ns_hkbInternal_hks_callCFunction
 
 // @f4 0x141a4cdc0
 namespace ns_hkbInternal_hks_HksStaticVector_canPush {
-uint64_t hkbInternal_hks_HksStaticVector_canPush(int64_t argument1)
+uint64_t hkbInternal_hks_HksStaticVector_canPush(int64_t self)
 {
-  if ((*(uint64_t *)(argument1 + 0x170) < *(uint64_t *)(argument1 + 0x168)) ||
-     ((uint32_t)((int64_t)(*(uint64_t *)(argument1 + 0x170) - *(uint64_t *)(argument1 + 0x168)) / 0x18) <
+  if ((*(uint64_t *)(self + 0x170) < *(uint64_t *)(self + 0x168)) ||
+     ((uint32_t)((int64_t)(*(uint64_t *)(self + 0x170) - *(uint64_t *)(self + 0x168)) / 0x18) <
       0xe)) {
     return 1;
   }
@@ -25753,9 +25752,9 @@ void hkbInternal_hks_HksDynamicVector_destructDecrement(Object* apArg1)
 namespace ns_hkbInternal_hks_FrequencyProfiler_dump {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_FrequencyProfiler_dump(int64_t argument1,uint64_t argument2,Callback4V UNRECOVERED_JUMPTABLE)
+void hkbInternal_hks_FrequencyProfiler_dump(int64_t self,uint64_t s,Callback4V UNRECOVERED_JUMPTABLE)
 {
-                     (*UNRECOVERED_JUMPTABLE)((uint64_t)(argument2), (uint64_t)("[%10llu] %s\n"), (uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(*(uint64_t *)(argument1 + 8)));
+                     (*UNRECOVERED_JUMPTABLE)((uint64_t)(s), (uint64_t)("[%10llu] %s\n"), (uint64_t)(*(uint64_t *)(self + 0x10)), (uint64_t)(*(uint64_t *)(self + 8)));
   return;
 }
 }   // namespace ns_hkbInternal_hks_FrequencyProfiler_dump
@@ -25887,20 +25886,20 @@ void hkbInternal_hksi_luaL_error(Arg2* arg2, void* data, uint32_t arg5, void* in
 void* hkbInternal_hks_HashTable_Create(Arg2* arg2, uint32_t arg3, uint32_t arg4);
 void hkbInternal_hks_GarbageCollector_writeBarrier(Target* target, Context* context, Local* local);
 
-void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(Context* context, Arg2* arg2, uint32_t arg3, uint32_t arg4, uint32_t arg5)
+void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(Context* context, Arg2* s, uint32_t arraySize, uint32_t hashSize, uint32_t index)
 {
     void* result = context->cachedResult;
     if (result == 0) {
         Sub* sub = context->sub;
         if (sub->unk0c == 0)
-            hkbInternal_hksi_luaL_error(arg2, &str_Cannot_set_value_for_a_numeric_key_d_on, arg5, &sub->inner->unk14);
+            hkbInternal_hksi_luaL_error(s, &str_Cannot_set_value_for_a_numeric_key_d_on, index, &sub->inner->unk14);
 
-        result = hkbInternal_hks_HashTable_Create(arg2, arg3, arg4);
+        result = hkbInternal_hks_HashTable_Create(s, arraySize, hashSize);
 
         Local local;
         local.unk00 = 5;
         context->cachedResult = result;
-        Holder* holder = arg2->holder;
+        Holder* holder = s->holder;
         local.result = result;
 
         Target* target = &holder->target;

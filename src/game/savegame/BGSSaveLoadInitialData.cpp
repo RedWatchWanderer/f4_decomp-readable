@@ -98,18 +98,18 @@ uint32_t BGSSaveLoadFormIDMap_GetFormID(char*, uint16_t);
 extern char* pSaveLoadGame;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* arg0, char* arg1)
+void CellInitialData_Initialize_ExteriorCellInitialDataShort(char* self, char* apExteriorCellInitialDataShort)
 {
-    int16_t value1 = *reinterpret_cast<int16_t*>((arg1 + 0x2));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x4)) = value1;
-    int16_t value2 = *reinterpret_cast<int16_t*>((arg1 + 0x4));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0x6));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xC)) = value3;
+    int16_t value1 = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x2));
+    *reinterpret_cast<uint32_t*>((self + 0x4)) = value1;
+    int16_t value2 = *reinterpret_cast<int16_t*>((apExteriorCellInitialDataShort + 0x4));
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = value2;
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((apExteriorCellInitialDataShort + 0x6));
+    *reinterpret_cast<uint32_t*>((self + 0xC)) = value3;
     char* value4 = pSaveLoadGame;
-    uint16_t value5 = *reinterpret_cast<uint16_t*>(arg1);
+    uint16_t value5 = *reinterpret_cast<uint16_t*>(apExteriorCellInitialDataShort);
     uint32_t result6 = BGSSaveLoadFormIDMap_GetFormID((value4 + 0x30), value5);
-    *reinterpret_cast<uint32_t*>(arg0) = result6;
+    *reinterpret_cast<uint32_t*>(self) = result6;
 }
 }   // namespace ns_CellInitialData_Initialize_ExteriorCellInitialDataShort
 
@@ -118,21 +118,21 @@ namespace ns_ReferenceInitialData_Initialize_ReferenceLocationInitialData {
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ReferenceInitialData_Initialize_ReferenceLocationInitialData(char* arg0, char* arg1)
+void ReferenceInitialData_Initialize_ReferenceLocationInitialData(char* self, char* apReferenceLocationInitialData)
 {
-    uint32_t result1 = BGSNumericIDIndex_GetNumericID(arg1);
-    *reinterpret_cast<uint32_t*>(arg0) = result1;
-    *reinterpret_cast<char**>((arg0 + 0x4)) = 0;
-    *reinterpret_cast<char**>((arg0 + 0xC)) = 0;
-    char* value2 = *reinterpret_cast<char**>((arg1 + 0x3));
-    *reinterpret_cast<char**>((arg0 + 0x14)) = value2;
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg1 + 0xB));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x1C)) = value3;
-    char* value4 = *reinterpret_cast<char**>((arg1 + 0xF));
-    *reinterpret_cast<char**>((arg0 + 0x20)) = value4;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg1 + 0x17));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = value5;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x2C)) = 0;
+    uint32_t result1 = BGSNumericIDIndex_GetNumericID(apReferenceLocationInitialData);
+    *reinterpret_cast<uint32_t*>(self) = result1;
+    *reinterpret_cast<char**>((self + 0x4)) = 0;
+    *reinterpret_cast<char**>((self + 0xC)) = 0;
+    char* value2 = *reinterpret_cast<char**>((apReferenceLocationInitialData + 0x3));
+    *reinterpret_cast<char**>((self + 0x14)) = value2;
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((apReferenceLocationInitialData + 0xB));
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value3;
+    char* value4 = *reinterpret_cast<char**>((apReferenceLocationInitialData + 0xF));
+    *reinterpret_cast<char**>((self + 0x20)) = value4;
+    uint32_t value5 = *reinterpret_cast<uint32_t*>((apReferenceLocationInitialData + 0x17));
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = value5;
+    *reinterpret_cast<uint8_t*>((self + 0x2C)) = 0;
 }
 }   // namespace ns_ReferenceInitialData_Initialize_ReferenceLocationInitialData
 
@@ -141,24 +141,24 @@ namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData {
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ReferenceInitialData_Initialize_CreatedReferenceInitialData(char* arg0, char* arg1)
+void ReferenceInitialData_Initialize_CreatedReferenceInitialData(char* self, char* apCreatedReferenceInitialData)
 {
-    uint32_t result1 = BGSNumericIDIndex_GetNumericID(arg1);
-    *reinterpret_cast<uint32_t*>(arg0) = result1;
-    uint32_t result2 = BGSNumericIDIndex_GetNumericID((arg1 + 0x1C));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x4)) = result2;
-    *reinterpret_cast<char**>((arg0 + 0x8)) = 0;
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = 0;
-    char* value3 = *reinterpret_cast<char**>((arg1 + 0x3));
-    *reinterpret_cast<char**>((arg0 + 0x14)) = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>((arg1 + 0xB));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x1C)) = value4;
-    char* value5 = *reinterpret_cast<char**>((arg1 + 0xF));
-    *reinterpret_cast<char**>((arg0 + 0x20)) = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x17));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = value6;
-    uint8_t value7 = *reinterpret_cast<uint8_t*>((arg1 + 0x1B));
-    *reinterpret_cast<uint8_t*>((arg0 + 0x2C)) = value7;
+    uint32_t result1 = BGSNumericIDIndex_GetNumericID(apCreatedReferenceInitialData);
+    *reinterpret_cast<uint32_t*>(self) = result1;
+    uint32_t result2 = BGSNumericIDIndex_GetNumericID((apCreatedReferenceInitialData + 0x1C));
+    *reinterpret_cast<uint32_t*>((self + 0x4)) = result2;
+    *reinterpret_cast<char**>((self + 0x8)) = 0;
+    *reinterpret_cast<uint32_t*>((self + 0x10)) = 0;
+    char* value3 = *reinterpret_cast<char**>((apCreatedReferenceInitialData + 0x3));
+    *reinterpret_cast<char**>((self + 0x14)) = value3;
+    uint32_t value4 = *reinterpret_cast<uint32_t*>((apCreatedReferenceInitialData + 0xB));
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value4;
+    char* value5 = *reinterpret_cast<char**>((apCreatedReferenceInitialData + 0xF));
+    *reinterpret_cast<char**>((self + 0x20)) = value5;
+    uint32_t value6 = *reinterpret_cast<uint32_t*>((apCreatedReferenceInitialData + 0x17));
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = value6;
+    uint8_t value7 = *reinterpret_cast<uint8_t*>((apCreatedReferenceInitialData + 0x1B));
+    *reinterpret_cast<uint8_t*>((self + 0x2C)) = value7;
 }
 }   // namespace ns_ReferenceInitialData_Initialize_CreatedReferenceInitialData
 
@@ -167,26 +167,26 @@ namespace ns_ReferenceInitialData_Initialize_MovedReferenceInitialData {
 uint32_t BGSNumericIDIndex_GetNumericID(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ReferenceInitialData_Initialize_MovedReferenceInitialData(char* arg0, char* arg1)
+void ReferenceInitialData_Initialize_MovedReferenceInitialData(char* self, char* apMovedReferenceInitialData)
 {
-    uint32_t result1 = BGSNumericIDIndex_GetNumericID(arg1);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x4)) = 0;
-    *reinterpret_cast<uint32_t*>(arg0) = result1;
-    uint32_t result2 = BGSNumericIDIndex_GetNumericID((arg1 + 0x1B));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x8)) = result2;
-    int16_t value3 = *reinterpret_cast<int16_t*>((arg1 + 0x1E));
-    *reinterpret_cast<uint32_t*>((arg0 + 0xC)) = value3;
-    int16_t value4 = *reinterpret_cast<int16_t*>((arg1 + 0x20));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x10)) = value4;
-    char* value5 = *reinterpret_cast<char**>((arg1 + 0x3));
-    *reinterpret_cast<char**>((arg0 + 0x14)) = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0xB));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x1C)) = value6;
-    char* value7 = *reinterpret_cast<char**>((arg1 + 0xF));
-    *reinterpret_cast<char**>((arg0 + 0x20)) = value7;
-    uint32_t value8 = *reinterpret_cast<uint32_t*>((arg1 + 0x17));
-    *reinterpret_cast<uint32_t*>((arg0 + 0x28)) = value8;
-    *reinterpret_cast<uint8_t*>((arg0 + 0x2C)) = 0;
+    uint32_t result1 = BGSNumericIDIndex_GetNumericID(apMovedReferenceInitialData);
+    *reinterpret_cast<uint32_t*>((self + 0x4)) = 0;
+    *reinterpret_cast<uint32_t*>(self) = result1;
+    uint32_t result2 = BGSNumericIDIndex_GetNumericID((apMovedReferenceInitialData + 0x1B));
+    *reinterpret_cast<uint32_t*>((self + 0x8)) = result2;
+    int16_t value3 = *reinterpret_cast<int16_t*>((apMovedReferenceInitialData + 0x1E));
+    *reinterpret_cast<uint32_t*>((self + 0xC)) = value3;
+    int16_t value4 = *reinterpret_cast<int16_t*>((apMovedReferenceInitialData + 0x20));
+    *reinterpret_cast<uint32_t*>((self + 0x10)) = value4;
+    char* value5 = *reinterpret_cast<char**>((apMovedReferenceInitialData + 0x3));
+    *reinterpret_cast<char**>((self + 0x14)) = value5;
+    uint32_t value6 = *reinterpret_cast<uint32_t*>((apMovedReferenceInitialData + 0xB));
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = value6;
+    char* value7 = *reinterpret_cast<char**>((apMovedReferenceInitialData + 0xF));
+    *reinterpret_cast<char**>((self + 0x20)) = value7;
+    uint32_t value8 = *reinterpret_cast<uint32_t*>((apMovedReferenceInitialData + 0x17));
+    *reinterpret_cast<uint32_t*>((self + 0x28)) = value8;
+    *reinterpret_cast<uint8_t*>((self + 0x2C)) = 0;
 }
 }   // namespace ns_ReferenceInitialData_Initialize_MovedReferenceInitialData
 
@@ -361,19 +361,19 @@ bool GetLocationCellOrWorld_TESForm_TESObjectCELL(char*, char*, char*);
 char* TESWorldSpace_GetCellFromKey(char*, uint32_t, uint16_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* arg0, char* arg1, char* arg2)
+bool ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, char* arpCell, char* arpWorld)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
     char* result2 = TESForm_GetFormByNumericID(value1);
-    bool result3 = GetLocationCellOrWorld_TESForm_TESObjectCELL(result2, arg1, arg2);
-    char* value4 = *reinterpret_cast<char**>(arg2);
+    bool result3 = GetLocationCellOrWorld_TESForm_TESObjectCELL(result2, arpCell, arpWorld);
+    char* value4 = *reinterpret_cast<char**>(arpWorld);
     if (value4 != 0) {
-        int16_t value5 = *reinterpret_cast<int16_t*>((arg0 + 0xC));
-        uint16_t value6 = *reinterpret_cast<uint16_t*>((arg0 + 0x10));
+        int16_t value5 = *reinterpret_cast<int16_t*>((self + 0xC));
+        uint16_t value6 = *reinterpret_cast<uint16_t*>((self + 0x10));
         uint32_t value7 = value5 << 0x10;
         uint32_t value8 = value7 | value6;
         char* result9 = TESWorldSpace_GetCellFromKey(value4, value8, value6);
-        *reinterpret_cast<char**>(arg1) = result9;
+        *reinterpret_cast<char**>(arpCell) = result9;
     }
     return result3;
 }
@@ -625,17 +625,17 @@ extern uint8_t BGSSaveLoadInitialData_iInitialDataTypeData[];
 void BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_char(uint64_t, uint32_t, uint64_t);
 
-uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer(uint64_t argument1,int argument2,uint64_t argument3)
+uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer(uint64_t apLoadGameBuffer,int aeType,uint64_t apInitialDataBuffer)
 
 {
   uint64_t value1;
   uint8_t value2 [128];
 
-  if (argument2 == 0) {
+  if (aeType == 0) {
     return 0;
   }
-  BGSLoadGameBuffer_LoadDataEndian((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(*(uint8_t *)((int64_t)argument2 * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))),(uint64_t)(1));
-  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(value2),(uint32_t)(argument2),(uint64_t)(argument3));
+  BGSLoadGameBuffer_LoadDataEndian((uint64_t)(apLoadGameBuffer),(uint64_t)(value2),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))),(uint64_t)(1));
+  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(value2),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
   return value1;
 }
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer
@@ -646,17 +646,17 @@ extern uint8_t BGSSaveLoadInitialData_iInitialDataTypeData[];
 void BGSUnloadedFormBuffer_CopyData(uint64_t, uint64_t, uint64_t);
 uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_char(uint64_t, uint32_t, uint64_t);
 
-uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(uint64_t argument1,int argument2,uint64_t argument3)
+uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(uint64_t arUnloadedFormBuffer,int aeType,uint64_t apInitialDataBuffer)
 
 {
   uint64_t value1;
   uint8_t value2 [128];
 
-  if (argument2 == 0) {
+  if (aeType == 0) {
     return 0;
   }
-  BGSUnloadedFormBuffer_CopyData((uint64_t)(argument1),(uint64_t)(value2),(uint64_t)(*(uint8_t *)((int64_t)argument2 * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))));
-  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(value2),(uint32_t)(argument2),(uint64_t)(argument3));
+  BGSUnloadedFormBuffer_CopyData((uint64_t)(arUnloadedFormBuffer),(uint64_t)(value2),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))));
+  value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(value2),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
   return value1;
 }
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer

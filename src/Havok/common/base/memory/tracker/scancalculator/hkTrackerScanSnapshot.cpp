@@ -14,6 +14,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "shared/HkReferencedObject.h"
+#include "fields/hkTrackerScanSnapshot.h"
 
 // @f4 0x141aba020
 namespace ns_hkTrackerScanSnapshot_addBlock {
@@ -102,13 +103,13 @@ hkTrackerScanSnapshot::Block* hkTrackerScanSnapshot::addBlock(const hkTrackerTyp
 namespace ns_hkTrackerScanSnapshot_findBlock {
 extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
 
-void hkTrackerScanSnapshot_findBlock(int64_t argument1,int64_t argument2)
+void hkTrackerScanSnapshot_findBlock(int64_t self,int64_t ptr)
 {
-  int64_t value1;
+  int64_t uint;
 
-  value1 = hkMapBase_getWithDefault_uint64((uint64_t)(argument1 + 0x20), (uint64_t)(argument2), (uint64_t)(0));
-  if (value1 == 0) {
-    hkMapBase_getWithDefault_uint64((uint64_t)(argument1 + 0x20), (uint64_t)(argument2 - 0x10U & 0xfffffffffffffffe), (uint64_t)(0));
+  uint = hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x20), (uint64_t)(ptr), (uint64_t)(0));
+  if (uint == 0) {
+    hkMapBase_getWithDefault_uint64((uint64_t)(self + 0x20), (uint64_t)(ptr - 0x10U & 0xfffffffffffffffe), (uint64_t)(0));
   }
   return;
 }
@@ -452,7 +453,7 @@ struct TrackerScanSnapshot : public hkReferencedObject
 
 TrackerScanSnapshot* hkTrackerScanSnapshot_ctor(TrackerScanSnapshot* self, const TrackerSnapshot* snapshot, TrackerLayoutCalculator* layoutCalc)
 {
-    *(uint32_t*)((uint8_t*)self + 8) = 0xffff0001;
+    ((fields::hkTrackerScanSnapshot *)self)->m_memSizeAndRefCount = 0xffff0001;
     ((void**)self)[0] = hkTrackerScanSnapshot_vftable;
     self->m_blocks._setDataUnchecked(0, 0, 0x80000000);
     self->m_blockMap.m_elem = 0;

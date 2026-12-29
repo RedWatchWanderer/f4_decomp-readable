@@ -508,8 +508,8 @@ void BSPathing_AddExpiredNavmesh(unsigned __int64, unsigned __int64);
 
 void NavMeshArray_RemoveNavMeshByIndexInternal(Object* apThis, unsigned int auiArg1)
 {
-	unsigned char r0 = BSPathing_TryLockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);
-	if ((unsigned char)r0)
+	unsigned char tryLockExpiredNavMeshesForWrite = BSPathing_TryLockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);
+	if ((unsigned char)tryLockExpiredNavMeshesForWrite)
 	{
 	BSTArray_Remove_NavMesh(apThis, (unsigned int)auiArg1, 1);
 	BSPathing_UnlockExpiredNavMeshesForWrite(BSTSingletonSDMBase_pinstanceS_Pathing);

@@ -61,21 +61,21 @@ extern unsigned char BGSComponent_vftable_TESFullName[];
 extern unsigned char BGSComponent_vftable_TESValueForm[];
 extern unsigned char BGSComponent_vftable_BGSCraftingUseSound[];
 
-uint64_t BGSComponent_ctor(uint64_t arg1)
+uint64_t BGSComponent_ctor(uint64_t self)
 {
     TESBoundObject_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
-    BGSLocalizedString_ctor(arg1 + 0x70);
-    TESValueForm_ctor(arg1 + 0x78);
-    BGSCraftingUseSound_ctor(arg1 + 0x88);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESBoundObject);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 8;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESFullName);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESValueForm);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_BGSCraftingUseSound);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xa0) = static_cast<uint64_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
+    BGSLocalizedString_ctor(self + 0x70);
+    TESValueForm_ctor(self + 0x78);
+    BGSCraftingUseSound_ctor(self + 0x88);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESBoundObject);
+    *reinterpret_cast<uint8_t*>(self + 0x1a) = 8;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESFullName);
+    *reinterpret_cast<uint64_t*>(self + 0x78) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_TESValueForm);
+    *reinterpret_cast<uint64_t*>(self + 0x88) = reinterpret_cast<uintptr_t>(BGSComponent_vftable_BGSCraftingUseSound);
+    *reinterpret_cast<uint64_t*>(self + 0x98) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0xa0) = static_cast<uint64_t>(0);
+    return self;
 }
 }   // namespace ns_BGSComponent_ctor
 

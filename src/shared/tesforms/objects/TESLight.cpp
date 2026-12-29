@@ -854,12 +854,12 @@ extern "C" void BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(void* aSelf, voi
 
 // Runs the operation with a context holding the self pointer.
 // src: reasoned name
-void* FindOrCreateNodeByName(void* self, void* a2)
+void* FindOrCreateNodeByName(void* self, void* arName)
 {
     void* result = NULL;
     void* context[3];
     context[0] = &result;
-    context[1] = a2;
+    context[1] = arName;
     context[2] = &self;
     BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(self, context);
     return result;
@@ -1383,9 +1383,9 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSLensFlare_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t TESForm_DefaultFormIDResolver_BGSLensFlare_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t TESForm_DefaultFormIDResolver_BGSLensFlare_operator_call(uint64_t self, uint64_t auiID)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiID);
     const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSLensFlare_RTTI_Type_Descriptor), 0);
     return callResult2;

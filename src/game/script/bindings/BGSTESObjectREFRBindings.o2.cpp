@@ -5214,28 +5214,28 @@ void TESObjectREFR_GetHandle(uint64_t, uint64_t);
 void GameScript_SetFadeStatus(uint64_t, uint64_t);
 
 uint64_t *
-GameScript_EnableFunctor_ctor(uint64_t *argument1,int64_t argument2,char argument3,char argument4,int64_t argument5,
-             uint32_t argument6)
+GameScript_EnableFunctor_ctor(uint64_t *self,int64_t arRef,char abWaitToFade,char abLatent,int64_t apVM,
+             uint32_t auiStackID)
 
 {
-  *(uint32_t *)(argument1 + 1) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0xc) = argument6;
-  *argument1 = (uint64_t)GameScript_EnableFunctor_vftable;
-  argument1[2] = argument5;
-  if (argument5 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument5 + 8)));
+  *(uint32_t *)(self + 1) = 0;
+  *(uint32_t *)((int64_t)self + 0xc) = auiStackID;
+  *self = (uint64_t)GameScript_EnableFunctor_vftable;
+  self[2] = apVM;
+  if (apVM != 0) {
+        _InterlockedIncrement((long *)((int *)(apVM + 8)));
   }
-  TESObjectREFR_GetHandle((uint64_t)(argument2),(uint64_t)(argument1 + 4));
-  *(uint8_t *)((int64_t)argument1 + 0x24) = 4;
-  if (argument3 != '\0') {
-    *(uint8_t *)((int64_t)argument1 + 0x24) = 5;
+  TESObjectREFR_GetHandle((uint64_t)(arRef),(uint64_t)(self + 4));
+  *(uint8_t *)((int64_t)self + 0x24) = 4;
+  if (abWaitToFade != '\0') {
+    *(uint8_t *)((int64_t)self + 0x24) = 5;
   }
-  if (argument4 != '\0') {
-    *(uint8_t *)((int64_t)argument1 + 0x24) = *(uint8_t *)((int64_t)argument1 + 0x24) | 2;
+  if (abLatent != '\0') {
+    *(uint8_t *)((int64_t)self + 0x24) = *(uint8_t *)((int64_t)self + 0x24) | 2;
   }
-  argument1[3] = appTimer_uiLastTime;
-  GameScript_SetFadeStatus((uint64_t)(*(uint32_t *)(argument2 + 0x14)),(uint64_t)(1));
-  return argument1;
+  self[3] = appTimer_uiLastTime;
+  GameScript_SetFadeStatus((uint64_t)(*(uint32_t *)(arRef + 0x14)),(uint64_t)(1));
+  return self;
 }
 }   // namespace ns_GameScript_EnableFunctor_ctor
 
@@ -5255,16 +5255,16 @@ extern char GameScript_WaitFor3DFunctor_vftable;
 
 void TESObjectREFR_GetHandle(void* arg2, void* field, void* arg3);
 
-WaitFunctor* GameScript_WaitFor3DFunctor_ctor(WaitFunctor* self, void* arg2, RefCounted* arg3, int value)
+WaitFunctor* GameScript_WaitFor3DFunctor_ctor(WaitFunctor* self, void* arRef, RefCounted* apVM, int value)
 {
     long* refSlot = &self->refCount;
     *refSlot = 0;
     self->unk0c = value;
     self->vtable = &GameScript_WaitFor3DFunctor_vftable;
-    TESObjectREFR_GetHandle(arg2, &self->unk10, arg3);
-    self->object = arg3;
-    if (arg3)
-        _InterlockedIncrement(&arg3->refCount);
+    TESObjectREFR_GetHandle(arRef, &self->unk10, apVM);
+    self->object = apVM;
+    if (apVM)
+        _InterlockedIncrement(&apVM->refCount);
     self->unk20 = 0;
     return self;
 }
@@ -6141,10 +6141,10 @@ extern "C" {
     extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 }
 
-void GameScript_AnimCallbackMgr_dtor(void* param_rcx)
+void GameScript_AnimCallbackMgr_dtor(void* self)
 {
     void* param_rdx = (void*)BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks;
-    void* param_rcx_adj = (void*)((uint8_t*)param_rcx + 0x18);
+    void* param_rcx_adj = (void*)((uint8_t*)self + 0x18);
     uint8_t param_r8b = 1;
 
     BSTScatterTableBase_KillTable_AnimationCallbacks(param_rcx_adj, param_rdx, param_r8b);
@@ -12325,16 +12325,16 @@ struct Array {
 extern uint32_t BSTArrayBase_AddUninitialized(void* a1, Functor* a2, uint32_t a3, uint32_t a4);
 extern void BSFixedString_ctor_2(void* a1, const void* a2);
 
-uint32_t BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_Add_BGSTESObjectREFRBindings(Array* a1, const Elem* a2) {
+uint32_t BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_Add_BGSTESObjectREFRBindings(Array* self, const Elem* amValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.m_o08 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a1->m_o10, &functor, a1->m_o08, 0x10);
+    functor.m_o08 = self;
+    uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o10, &functor, self->m_o08, 0x10);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    Elem* dst = a1->m_o00 + idx;
+    Elem* dst = self->m_o00 + idx;
     if (dst) {
-        dst->m_o00 = a2->m_o00;
-        BSFixedString_ctor_2(&dst->m_o08, &a2->m_o08);
+        dst->m_o00 = amValue->m_o00;
+        BSFixedString_ctor_2(&dst->m_o08, &amValue->m_o08);
     }
     return idx;
 }
@@ -14189,12 +14189,12 @@ extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
 typedef void (*Callback)(void*, uint32_t, void*, void*, void*);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocationRefType(void* a1, Callback cb, void* a3, void* a4, void* a5, uint32_t a6, Node* a7)
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocationRefType(void* arSelf, Callback cb, void* p1, void* p2, void* apVM, uint32_t auiStackID, Node* arRetValue)
 {
     bool ok = true;
-    void* p = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(a1, a5);
+    void* p = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arSelf, apVM);
     if (p)
-        cb(a5, a6, p, a3, a4);
+        cb(apVM, auiStackID, p, p1, p2);
     else
         ok = false;
 
@@ -14213,13 +14213,13 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocationRefType(void* a1, 
     BSScript_Variable_Assign(&local, &BSScript_Variable_QNoneValue_noneVar);
 
     void* h = local.head;
-    void* o = a7->head;
-    void* o2 = a7->tail;
-    a7->head = h;
+    void* o = arRetValue->head;
+    void* o2 = arRetValue->tail;
+    arRetValue->head = h;
     local.head = o;
     void* t = local.tail;
     local.tail = o2;
-    a7->tail = t;
+    arRetValue->tail = t;
     BSScript_Variable_Cleanup(&local);
     return ok;
 }

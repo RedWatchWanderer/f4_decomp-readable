@@ -153,7 +153,7 @@ namespace ns_BGSProcedureActivate_InitExecState {
 uint8_t* BGSProcedureBase_ParameterArray_GetParam_2(uint8_t*, uint32_t, uint8_t*);
 void BGSProcedureActivateExecState_SetLocationFromTarget(uint8_t*, uint8_t*);
 
-void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* a1)
+void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* arContext)
 {
     uint64_t l18[2];
     uint8_t* v0;
@@ -168,7 +168,7 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* a1)
     uint64_t t2;
     uint64_t t3;
     uint64_t t4;
-    uint8_t* r5;
+    uint8_t* param;
     uint64_t t6;
     uint64_t t7;
     uint64_t r8;
@@ -179,18 +179,18 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* a1)
     uint64_t t13;
     uint64_t t14;
     uint64_t t15;
-    uint8_t* r16;
-    t0 = *(uint64_t*)(a1);
+    uint8_t* param2;
+    t0 = *(uint64_t*)(arContext);
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
     t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    t3 = *(uint64_t*)(a1 + 0x8);
+    t3 = *(uint64_t*)(arContext + 0x8);
     *(uint64_t*)((uint8_t*)l18) = t2;
     *(uint64_t*)((uint8_t*)l18 + 0x8) = t1;
     if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) == (uint64_t)0)) {
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
-        r5 = BGSProcedureBase_ParameterArray_GetParam_2((self + 0x8), 0, (uint8_t*)t4);
-        if (((uint64_t)r5 != (uint64_t)0)) {
-            v0 = (r5 - 0x8);
+        param = BGSProcedureBase_ParameterArray_GetParam_2((self + 0x8), 0, (uint8_t*)t4);
+        if (((uint64_t)param != (uint64_t)0)) {
+            v0 = (param - 0x8);
         } else {
             v0 = 0;
         }
@@ -220,22 +220,22 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* a1)
         r12 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t11 + 0x98))(t10);
         if (((uint8_t)r12 == (uint8_t)0x0)) {
             if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0)) {
-                BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, a1);
+                BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, arContext);
             }
         }
     } else {
         t13 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30);
         if ((t13 != (uint64_t)0)) {
-            BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, a1);
+            BGSProcedureActivateExecState_SetLocationFromTarget((uint8_t*)t3, arContext);
         }
     }
     if (((int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x58) < 0)) {
-        t14 = *(uint64_t*)(a1);
+        t14 = *(uint64_t*)(arContext);
         t15 = *(uint64_t*)((uint8_t*)(uint8_t*)t14 + 0x10);
-        r16 = BGSProcedureBase_ParameterArray_GetParam_2((self + 0x8), 1, (uint8_t*)t15);
-        if (((uint64_t)r16 != (uint64_t)0)) {
-            v4 = *(uint32_t*)(r16 + 0x10);
-            v5 = r16;
+        param2 = BGSProcedureBase_ParameterArray_GetParam_2((self + 0x8), 1, (uint8_t*)t15);
+        if (((uint64_t)param2 != (uint64_t)0)) {
+            v4 = *(uint32_t*)(param2 + 0x10);
+            v5 = param2;
         } else {
             v4 = 1;
             v5 = 0;
@@ -243,7 +243,7 @@ void BGSProcedureActivate_InitExecState(uint8_t* self, uint8_t* a1)
         *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x58) = v4;
         v6 = (uint8_t*)v4;
     } else {
-        v6 = a1;
+        v6 = arContext;
     }
 }
 }   // namespace ns_BGSProcedureActivate_InitExecState
@@ -280,7 +280,7 @@ struct Arg {
     Inner* inner;
 };
 
-extern "C" void BGSProcedureActivate_InitActorLocation(Obj* self, Arg* arg, void* param3)
+extern "C" void BGSProcedureActivate_InitActorLocation(Obj* self, Arg* arg, void* arVisitor)
 {
     Inner* inner = arg->inner;
     void* obj40 = inner->unk40;
@@ -297,7 +297,7 @@ extern "C" void BGSProcedureActivate_InitActorLocation(Obj* self, Arg* arg, void
     if (obj40b != nullptr) {
         VTable* vt = *reinterpret_cast<VTable**>(obj40b);
         if (vt->func98(obj40b)) {
-            BGSVisitProceduresInitActorLocation_SetInitialLocation(param3, inner->unk40);
+            BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, inner->unk40);
         }
     }
 }
@@ -595,28 +595,28 @@ void BGSProcedureActivateExecState_dtor(Object* apThis)
 	apThis->pVtable8 = BGSProcedureActivateExecState_vftable_AttachReference;
 	apThis->pVtable10 = BGSProcedureActivateExecState_vftable_TESFurnitureEvent;
 	BGSProcedureActivateExecState_RecycleChildren();
-	Type1_48* v0 = apThis->p48;
-	if (v0)
+	Type1_48* p482 = apThis->p48;
+	if (p482)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&p482->u8))
 	{
-	v0->V0(1);
+	p482->V0(1);
 	}
 	}
-	Type2_20* v1 = apThis->p20;
-	if (v1)
+	Type2_20* p202 = apThis->p20;
+	if (p202)
 	{
-	if (!_InterlockedDecrement(&v1->u8))
+	if (!_InterlockedDecrement(&p202->u8))
 	{
-	v1->V0(1);
+	p202->V0(1);
 	}
 	}
-	Type3_18* v2 = apThis->p18;
-	if (v2)
+	Type3_18* p182 = apThis->p18;
+	if (p182)
 	{
-	if (!_InterlockedDecrement(&v2->u0))
+	if (!_InterlockedDecrement(&p182->u0))
 	{
-	BSActorPathingMessageQueue_scalar_deleting_dtor(v2, 1);
+	BSActorPathingMessageQueue_scalar_deleting_dtor(p182, 1);
 	}
 	}
 	apThis->pVtable10 = BSTEventSink_TESFurnitureEvent_vftable;

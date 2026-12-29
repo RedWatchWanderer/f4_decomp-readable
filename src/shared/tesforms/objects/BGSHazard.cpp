@@ -10,6 +10,7 @@
 #include "shared/PoolState.h"
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
+#include "fields/BGSHazard.h"
 
 // @f4 0x1402ee370
 namespace ns_BGSHazard_lambda_3763db3e_ctor {
@@ -238,24 +239,24 @@ void* BGSHazard_ctor(void* rsi)
     *(void**)((uint8_t*)rsi + 0xb0) = (void*)BGSHazard_vftable_TESImageSpaceModifiableForm;
     uint64_t rax = 0;
     (&*(uint64_t*)((uint8_t*)rsi + 0xd0))[0] = rax;
-    (&*(uint64_t*)((uint8_t*)rsi + 0xd8))[0] = rax;
-    (&*(uint64_t*)((uint8_t*)rsi + 0xe0))[0] = rax;
-    (&*(uint64_t*)((uint8_t*)rsi + 0xe8))[0] = rax;
-    (&*(uint64_t*)((uint8_t*)rsi + 0xf0))[0] = rax;
+    (&*(uint64_t *)&((fields::BGSHazard *)rsi)->Data_pSpell)[0] = rax;
+    (&*(uint64_t *)&((fields::BGSHazard *)rsi)->Data_pLight)[0] = rax;
+    (&*(uint64_t *)&((fields::BGSHazard *)rsi)->Data_pImpactDataSet)[0] = rax;
+    (&*(uint64_t *)&((fields::BGSHazard *)rsi)->Data_pSound)[0] = rax;
     (&*(uint64_t*)((uint8_t*)rsi + 0xf8))[0] = rax;
-    *(uint32_t*)((uint8_t*)rsi + 0x100) = 0;
-    (&*(uint8_t*)((uint8_t*)rsi + 0x1a))[0] = 0x34;
+    *(uint32_t *)&((fields::BGSHazard *)rsi)->Data_fTaperCurve = 0;
+    (&((fields::BGSHazard *)rsi)->cFormType)[0] = 0x34;
     *(uint64_t*)((uint8_t*)rsi + 0xc0) = rax;
     *(uint64_t*)((uint8_t*)rsi + 0xc8) = rax;
     float xmm0 = fHazardDefaultTargetInterval_uValue_str;
     *(uint64_t*)((uint8_t*)rsi + 0xfc) = rax;
-    *(uint32_t*)((uint8_t*)rsi + 0xf8) = 0;
-    (&*(float*)((uint8_t*)rsi + 0xd0))[0] = xmm0;
-    *(uint32_t*)((uint8_t*)rsi + 0xd4) = 0;
-    *(uint64_t*)((uint8_t*)rsi + 0xd8) = rax;
-    *(uint64_t*)((uint8_t*)rsi + 0xe0) = rax;
-    *(uint64_t*)((uint8_t*)rsi + 0xf0) = rax;
-    *(uint64_t*)((uint8_t*)rsi + 0xe8) = rax;
+    *(uint32_t *)&((fields::BGSHazard *)rsi)->Data_fFullEffectRadius = 0;
+    (&((fields::BGSHazard *)rsi)->Data_fTargetInterval)[0] = xmm0;
+    ((fields::BGSHazard *)rsi)->Data_uiFlags = 0;
+    *(uint64_t *)&((fields::BGSHazard *)rsi)->Data_pSpell = rax;
+    *(uint64_t *)&((fields::BGSHazard *)rsi)->Data_pLight = rax;
+    *(uint64_t *)&((fields::BGSHazard *)rsi)->Data_pSound = rax;
+    *(uint64_t *)&((fields::BGSHazard *)rsi)->Data_pImpactDataSet = rax;
     return rsi;
 }
 }   // namespace ns_BGSHazard_ctor
@@ -648,9 +649,9 @@ void Object::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned id;id=(unsi
 namespace ns_BGSHazard_GetDecalTextureSet {
 uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
 
-uint64_t BGSHazard_GetDecalTextureSet(uint64_t arg1)
+uint64_t BGSHazard_GetDecalTextureSet(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe8);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
     if (!(value1 == 0)) {
         const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1);
         if (!(callResult1 == 0)) {

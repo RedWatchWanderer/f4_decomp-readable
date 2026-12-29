@@ -97,18 +97,18 @@ struct Obj {
     void* unk28;
 };
 
-extern "C" Obj* Scaleform_Render_ImageSwizzlerContext_ctor(Obj* self, void* arg1, void* arg2)
+extern "C" Obj* Scaleform_Render_ImageSwizzlerContext_ctor(Obj* self, void* swizzler, void* d)
 {
-    self->unk00 = arg1;
-    self->unk10 = arg2;
+    self->unk00 = swizzler;
+    self->unk10 = d;
     self->unk08 = nullptr;
     self->unk18 = 0;
     self->unk20 = nullptr;
     self->unk28 = nullptr;
-    void** vtable = *reinterpret_cast<void***>(arg1);
+    void** vtable = *reinterpret_cast<void***>(swizzler);
     typedef void (*VFunc)(void*, Obj*);
     VFunc func = reinterpret_cast<VFunc>(vtable[1]);
-    func(arg1, self);
+    func(swizzler, self);
     return self;
 }
 }   // namespace ns_Scaleform_Render_ImageSwizzlerContext_ctor

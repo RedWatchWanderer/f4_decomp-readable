@@ -93,13 +93,13 @@ public:
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-uint32_t hkMonitorStream_clear(uint64_t arg1)
+uint32_t hkMonitorStream_clear(uint64_t self)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value101 == 0)) {
-        const uint8_t value211 = *reinterpret_cast<const uint8_t*>(arg1 + 0x20);
+        const uint8_t value211 = *reinterpret_cast<const uint8_t*>(self + 0x20);
         if (!(value211 == 0)) {
-            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+            const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x10);
             const uint32_t value361 = hkMemoryRouter_s_memoryRouter;
             const uint64_t callResult421 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value361)));
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult421 + 0x60);
@@ -107,11 +107,11 @@ uint32_t hkMonitorStream_clear(uint64_t arg1)
             reinterpret_cast<DispatchInterface_3f*>(value531)->Invoke(value101, (static_cast<uint32_t>(value321) - static_cast<uint32_t>(value101)));
         }
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x20) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint8_t*>(self + 0x20) = 0;
+    *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     return 0;
 }
 }   // namespace ns_hkMonitorStream_clear
@@ -267,17 +267,17 @@ public:
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-uint64_t hkMemDebugBufAlloc_char(uint64_t arg1)
+uint64_t hkMemDebugBufAlloc_char(uint64_t reqInOut)
 {
     uint32_t outputValue1;
     const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
     const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x60);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(reqInOut);
     outputValue1 = value4;
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_27*>(value3)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value8 = outputValue1;
-    *reinterpret_cast<uint32_t*>(arg1) = value8;
+    *reinterpret_cast<uint32_t*>(reqInOut) = value8;
     return callResult2;
 }
 }   // namespace ns_hkMemDebugBufAlloc_char

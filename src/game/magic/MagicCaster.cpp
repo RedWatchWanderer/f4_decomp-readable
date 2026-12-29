@@ -29,6 +29,7 @@
 #include "BSPointerHandle.h"
 #include "NiAVObject.h"
 #include "MagicTarget.h"
+#include "fields/TESObjectREFR.h"
 
 // @f4 0x140c62cf0
 namespace ns_MagicCaster_lambda_3917b636_operator_call {
@@ -993,18 +994,18 @@ namespace ns_MagicCaster_CastWornEnchantment {
 void MagicCaster_FindTargets_uint(char*, float, uint32_t*, char*, uint8_t, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_CastWornEnchantment(char* arg0, char* arg1, char* arg2, uint8_t arg3)
+void MagicCaster_CastWornEnchantment(char* self, char* apSpell, char* apSource, uint8_t abLoadCast)
 {
     uint32_t out1;
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<char**>((arg0 + 0x28)) = arg1;
-        (*reinterpret_cast<void (***)(char*)>(arg0))[21](arg0);
-        char* value3 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 0;
-        (*reinterpret_cast<void (***)(char*, char*)>(arg0))[17](arg0, arg1);
+    if (apSpell != 0) {
+        char* value1 = *reinterpret_cast<char**>(self);
+        *reinterpret_cast<char**>((self + 0x28)) = apSpell;
+        (*reinterpret_cast<void (***)(char*)>(self))[21](self);
+        char* value3 = *reinterpret_cast<char**>(self);
+        *reinterpret_cast<uint32_t*>((self + 0x30)) = 0;
+        (*reinterpret_cast<void (***)(char*, char*)>(self))[17](self, apSpell);
         out1 = 0x0;
-        MagicCaster_FindTargets_uint(arg0, 0.0f, &out1, arg2, arg3, 0x0);
+        MagicCaster_FindTargets_uint(self, 0.0f, &out1, apSource, abLoadCast, 0x0);
     }
 }
 }   // namespace ns_MagicCaster_CastWornEnchantment
@@ -1165,22 +1166,22 @@ void BSSoundHandle_Stop(char*);
 void MagicCaster_FinishCast(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_InterruptCast(char* arg0)
+void MagicCaster_InterruptCast(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x28));
+    char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[9](arg0);
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x8));
+        char* value2 = *reinterpret_cast<char**>(self);
+        (*reinterpret_cast<void (***)(char*)>(self))[9](self);
+        char* value4 = *reinterpret_cast<char**>((self + 0x8));
         BSSoundHandle_Stop((value4 + 0x8));
-        char* value6 = *reinterpret_cast<char**>((arg0 + 0x8));
+        char* value6 = *reinterpret_cast<char**>((self + 0x8));
         BSSoundHandle_Stop((value6 + 0x10));
-        char* value8 = *reinterpret_cast<char**>((arg0 + 0x8));
+        char* value8 = *reinterpret_cast<char**>((self + 0x8));
         BSSoundHandle_Stop((value8 + 0x20));
-        char* value10 = *reinterpret_cast<char**>(arg0);
-        *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 9;
-        (*reinterpret_cast<void (***)(char*, uint32_t, uint32_t, uint32_t)>(arg0))[10](arg0, 0, 0, 0);
-        MagicCaster_FinishCast(arg0);
+        char* value10 = *reinterpret_cast<char**>(self);
+        *reinterpret_cast<uint32_t*>((self + 0x30)) = 9;
+        (*reinterpret_cast<void (***)(char*, uint32_t, uint32_t, uint32_t)>(self))[10](self, 0, 0, 0);
+        MagicCaster_FinishCast(self);
     }
 }
 }   // namespace ns_MagicCaster_InterruptCast
@@ -1592,9 +1593,9 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t MagicCaster_GetMagicCasterFormID(uint64_t arg1)
+uint64_t MagicCaster_GetMagicCasterFormID(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_9*>(arg1)->Invoke(0);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_9*>(self)->Invoke(0);
     if (!(callResult1 == 0)) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x14);
         return static_cast<uint64_t>(value3);
@@ -1811,20 +1812,20 @@ void* MagicCaster_GetMagicCasterByNumericID()
 // @f4 0x140c66260
 namespace ns_MagicCaster_SetCurrentSpell {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_SetCurrentSpell(char* arg0, char* arg1)
+void MagicCaster_SetCurrentSpell(char* self, char* apSpell)
 {
-    *reinterpret_cast<char**>((arg0 + 0x28)) = arg1;
-    if (arg1 != 0) {
-        char* value1 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*)>(arg0))[21](arg0);
+    *reinterpret_cast<char**>((self + 0x28)) = apSpell;
+    if (apSpell != 0) {
+        char* value1 = *reinterpret_cast<char**>(self);
+        (*reinterpret_cast<void (***)(char*)>(self))[21](self);
     } else {
-        *reinterpret_cast<uint32_t*>((arg0 + 0x40)) = 0;
-        *reinterpret_cast<uint32_t*>((arg0 + 0x34)) = 0;
-        *reinterpret_cast<uint32_t*>((arg0 + 0x38)) = 0x3F800000;
+        *reinterpret_cast<uint32_t*>((self + 0x40)) = 0;
+        *reinterpret_cast<uint32_t*>((self + 0x34)) = 0;
+        *reinterpret_cast<uint32_t*>((self + 0x38)) = 0x3F800000;
     }
-    char* value3 = *reinterpret_cast<char**>(arg0);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 0;
-    (*reinterpret_cast<void (***)(char*, char*)>(arg0))[17](arg0, arg1);
+    char* value3 = *reinterpret_cast<char**>(self);
+    *reinterpret_cast<uint32_t*>((self + 0x30)) = 0;
+    (*reinterpret_cast<void (***)(char*, char*)>(self))[17](self, apSpell);
 }
 }   // namespace ns_MagicCaster_SetCurrentSpell
 
@@ -1996,24 +1997,24 @@ public:
 };
 uint64_t MagicCaster_FinishCast(uint64_t);
 
-uint64_t MagicCaster_DeselectSpell(uint64_t arg1)
+uint64_t MagicCaster_DeselectSpell(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value61 == 0)) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(arg1);
-        reinterpret_cast<DispatchInterface_15*>(arg1)->Invoke(1);
-        const uint64_t value241 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(self);
+        reinterpret_cast<DispatchInterface_15*>(self)->Invoke(1);
+        const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         BSSoundHandle_Stop((value241 + 8));
-        const uint64_t value371 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value371 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         BSSoundHandle_Stop((value371 + 16));
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         BSSoundHandle_Stop((value501 + 0x20));
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg1);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x30) = 9;
-        reinterpret_cast<DispatchInterface_54*>(arg1)->Invoke(0, 0, 0);
-        MagicCaster_FinishCast(arg1);
+        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(self);
+        *reinterpret_cast<uint32_t*>(self + 0x30) = 9;
+        reinterpret_cast<DispatchInterface_54*>(self)->Invoke(0, 0, 0);
+        MagicCaster_FinishCast(self);
     }
-    return reinterpret_cast<DispatchInterface_6a*>(arg1)->Invoke();
+    return reinterpret_cast<DispatchInterface_6a*>(self)->Invoke();
 }
 }   // namespace ns_MagicCaster_DeselectSpell
 
@@ -2059,8 +2060,8 @@ extern "C" void MagicCaster_SetCastingTimerForCharge(Cls* self)
             } else {
                 arg = nullptr;
             }
-            float v2 = MagicFormulas_CalcDualCastingTime(arg, self->f34);
-            self->f34 = v2;
+            float f342 = MagicFormulas_CalcDualCastingTime(arg, self->f34);
+            self->f34 = f342;
         }
     }
 }
@@ -2070,11 +2071,11 @@ extern "C" void MagicCaster_SetCastingTimerForCharge(Cls* self)
 namespace ns_MagicCaster_SetNextTargetUpdate {
 float MagicSystem_GetMagicCasterTargetUpdateInterval();
 
-float MagicCaster_SetNextTargetUpdate(uint64_t arg1)
+float MagicCaster_SetNextTargetUpdate(uint64_t self)
 {
-    const float value111 = *reinterpret_cast<const float*>(arg1 + 0x34);
+    const float value111 = *reinterpret_cast<const float*>(self + 0x34);
     const float callResult191 = MagicSystem_GetMagicCasterTargetUpdateInterval();
-    *reinterpret_cast<float*>(arg1 + 0x40) = (callResult191 + value111);
+    *reinterpret_cast<float*>(self + 0x40) = (callResult191 + value111);
     return (callResult191 + value111);
 }
 }   // namespace ns_MagicCaster_SetNextTargetUpdate
@@ -2411,13 +2412,13 @@ void BSSoundHandle_Stop(Type1_8*);
 
 void MagicCaster_StopCastingSounds(Object* apThis)
 {
-	unsigned int v0;
-	v0 = 0;
+	unsigned int index;
+	index = 0;
 	do
 	{
-	BSSoundHandle_Stop(&apThis->p8[(unsigned __int64)v0]);
-	v0 = v0 + 1;
-	} while ((int)(v0) <= 4);
+	BSSoundHandle_Stop(&apThis->p8[(unsigned __int64)index]);
+	index = index + 1;
+	} while ((int)(index) <= 4);
 }
 }   // namespace ns_MagicCaster_StopCastingSounds
 
@@ -2819,13 +2820,13 @@ namespace ns_MagicCaster_StartCharge {
 void MagicCaster_PlaySound(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_StartCharge(char* arg0)
+void MagicCaster_StartCharge(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 2;
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[5](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    *reinterpret_cast<uint32_t*>((self + 0x30)) = 2;
+    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(self))[5](self);
     if (result2 != 0) {
-        MagicCaster_PlaySound(arg0, 1);
+        MagicCaster_PlaySound(self, 1);
     }
 }
 }   // namespace ns_MagicCaster_StartCharge
@@ -2835,14 +2836,14 @@ namespace ns_MagicCaster_StartReady {
 void MagicCaster_PlaySound(char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_StartReady(char* arg0)
+void MagicCaster_StartReady(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 3;
-    (*reinterpret_cast<void (***)(char*)>(arg0))[6](arg0);
-    uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
+    char* value1 = *reinterpret_cast<char**>(self);
+    *reinterpret_cast<uint32_t*>((self + 0x30)) = 3;
+    (*reinterpret_cast<void (***)(char*)>(self))[6](self);
+    uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x30));
     if (value3 == 3) {
-        MagicCaster_PlaySound(arg0, 2);
+        MagicCaster_PlaySound(self, 2);
     }
 }
 }   // namespace ns_MagicCaster_StartReady
@@ -2850,17 +2851,17 @@ void MagicCaster_StartReady(char* arg0)
 // @f4 0x140c66c10
 namespace ns_MagicCaster_StartCast {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_StartCast(char* arg0)
+void MagicCaster_StartCast(char* self)
 {
-    *reinterpret_cast<uint32_t*>((arg0 + 0x30)) = 4;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x28));
+    *reinterpret_cast<uint32_t*>((self + 0x30)) = 4;
+    char* value1 = *reinterpret_cast<char**>((self + 0x28));
     char* value2 = *reinterpret_cast<char**>(value1);
     uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*)>(value1))[105](value1);
     if (result3 == 2) {
-        *reinterpret_cast<uint32_t*>((arg0 + 0x44)) = 0;
+        *reinterpret_cast<uint32_t*>((self + 0x44)) = 0;
     }
-    char* value4 = *reinterpret_cast<char**>(arg0);
-    (*reinterpret_cast<void (***)(char*)>(arg0))[7](arg0);
+    char* value4 = *reinterpret_cast<char**>(self);
+    (*reinterpret_cast<void (***)(char*)>(self))[7](self);
 }
 }   // namespace ns_MagicCaster_StartCast
 
@@ -2869,39 +2870,39 @@ namespace ns_MagicCaster_GetDefaultProjectileOrigin {
 typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t);
 
-void MagicCaster_GetDefaultProjectileOrigin(int64_t *argument1,uint32_t *argument2,int64_t argument3)
+void MagicCaster_GetDefaultProjectileOrigin(int64_t *self,uint32_t *arResult,int64_t apCasterREFR)
 
 {
 
   int64_t value1;
 
-  if (argument3 == 0) {
+  if (apCasterREFR == 0) {
 
-    argument3 = (*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x70)))((uint64_t)(argument1), (uint64_t)(0));
+    apCasterREFR = (*reinterpret_cast<const StoredCallback1*>((*self + 0x70)))((uint64_t)(self), (uint64_t)(0));
 
   }
 
-  value1 = (*reinterpret_cast<const StoredCallback2*>((*argument1 + 0x78)))((uint64_t)(argument1));
+  value1 = (*reinterpret_cast<const StoredCallback2*>((*self + 0x78)))((uint64_t)(self));
 
   if (value1 != 0) {
 
-    *argument2 = *(uint32_t *)(value1 + 0xa0);
+    *arResult = *(uint32_t *)(value1 + 0xa0);
 
-    argument2[1] = *(uint32_t *)(value1 + 0xa4);
+    arResult[1] = *(uint32_t *)(value1 + 0xa4);
 
-    argument2[2] = *(uint32_t *)(value1 + 0xa8);
+    arResult[2] = *(uint32_t *)(value1 + 0xa8);
 
     return;
 
   }
 
-  if (argument3 != 0) {
+  if (apCasterREFR != 0) {
 
-    *argument2 = *(uint32_t *)(argument3 + 0xd0);
+    *arResult = *(uint32_t *)&((fields::TESObjectREFR *)apCasterREFR)->data_Location_x;
 
-    argument2[1] = *(uint32_t *)(argument3 + 0xd4);
+    arResult[1] = *(uint32_t *)&((fields::TESObjectREFR *)apCasterREFR)->data_Location_y;
 
-    argument2[2] = *(uint32_t *)(argument3 + 0xd8);
+    arResult[2] = *(uint32_t *)&((fields::TESObjectREFR *)apCasterREFR)->data_Location_z;
 
   }
 
@@ -3949,11 +3950,11 @@ void SlotWalker::EffectSetting_ForEachCastingSound_ReleaseSoundFunctor()
 namespace ns_EffectSetting_ForEachCastingSound_StopSoundFunctor {
 uint64_t BSSoundHandle_Stop(uint64_t, uint64_t);
 
-uint64_t EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t arg1)
+uint64_t EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
 {
     uint32_t loopValue1 = 0;
     for (;;) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(functor);
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
         const uint64_t callResult271 = BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(loopValue1) * 8), value191);
         loopValue1 = (loopValue1 + 1);
@@ -4243,10 +4244,10 @@ namespace ns_bhkCharacterController_GetCollisionGroup {
 char* bhkNPCollisionObject_GetCollisionFilterInfo(void*, uint64_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t bhkCharacterController_GetCollisionGroup(void* arg0)
+uint32_t bhkCharacterController_GetCollisionGroup(void* self)
 {
     uint64_t out1;
-    char* result1 = bhkNPCollisionObject_GetCollisionFilterInfo(arg0, &out1);
+    char* result1 = bhkNPCollisionObject_GetCollisionFilterInfo(self, &out1);
     uint16_t value2 = *reinterpret_cast<uint16_t*>((result1 + 0x2));
     return value2;
 }

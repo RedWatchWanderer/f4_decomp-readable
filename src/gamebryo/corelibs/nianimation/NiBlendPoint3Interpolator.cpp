@@ -34,8 +34,8 @@ void NiBlendPoint3Interpolator_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u48 = apThis->u48;
 	apArg1->u4c = apThis->u4c;
 	apArg1->u50 = apThis->u50;
-	unsigned char v0 = apThis->u54;
-	apArg1->u54 = (unsigned char)v0;
+	unsigned char u542 = apThis->u54;
+	apArg1->u54 = (unsigned char)u542;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_CopyMembers
 
@@ -68,9 +68,9 @@ extern "C" {
     void NiPoint3_SaveBinary(void* param1, void* param2);
 }
 
-void NiBlendPoint3Interpolator_SaveBinary(void* param_rcx, void* param_rdx) {
-    void* rbx = param_rcx;
-    void* rdi = param_rdx;
+void NiBlendPoint3Interpolator_SaveBinary(void* self, void* kStream) {
+    void* rbx = self;
+    void* rdi = kStream;
 
     NiBlendInterpolator_SaveBinary(rbx, rdi);
 

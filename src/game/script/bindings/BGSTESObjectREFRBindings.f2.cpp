@@ -693,10 +693,10 @@ int BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(Lambda* self, Arg* ar
     } else goto ok;
     if (self->state->mode >= 2) { ++*self->counter2; goto ok; }
     {
-        TESObjectREFR* r2 = self->holder->refr;
-        if (r2) _InterlockedIncrement(&r2->refCount);
+        TESObjectREFR* refr2 = self->holder->refr;
+        if (refr2) _InterlockedIncrement(&refr2->refCount);
         typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > Handle;
-        Handle h(r2);
+        Handle h(refr2);
         ((BSTArray<TESObjectREFR*, BSScrapArrayAllocator>*)self->state->array)->Add(h);
         result = 0;
     }

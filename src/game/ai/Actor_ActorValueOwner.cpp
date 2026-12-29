@@ -946,7 +946,7 @@ float Actor::GetBaseActorValue(const ActorValueInfo& info) const
 namespace ns_Actor_SetBaseActorValue {
 uint64_t Actor_AlterActorValue_SetBaseActorValueFunctor(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t Actor_SetBaseActorValue(uint64_t arg1, uint64_t arg2, float arg3)
+uint64_t Actor_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -954,10 +954,10 @@ uint64_t Actor_SetBaseActorValue(uint64_t arg1, uint64_t arg2, float arg3)
         float value3;
     };
     LocalHelperState1 localState1;
-    localState1.value3 = arg3;
-    localState1.value2 = arg2;
-    localState1.value1 = (arg1 + 0xffffffffffffffa8ULL);
-    const uint64_t callResult1 = Actor_AlterActorValue_SetBaseActorValueFunctor((arg1 + 0xffffffffffffffa8ULL), arg2, reinterpret_cast<uintptr_t>(&localState1), 0);
+    localState1.value3 = afValue;
+    localState1.value2 = arInfo;
+    localState1.value1 = (self + 0xffffffffffffffa8ULL);
+    const uint64_t callResult1 = Actor_AlterActorValue_SetBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
     return callResult1;
 }
 }   // namespace ns_Actor_SetBaseActorValue
@@ -966,7 +966,7 @@ uint64_t Actor_SetBaseActorValue(uint64_t arg1, uint64_t arg2, float arg3)
 namespace ns_Actor_ModBaseActorValue {
 uint64_t Actor_AlterActorValue_ModBaseActorValueFunctor(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t Actor_ModBaseActorValue(uint64_t arg1, uint64_t arg2, float arg3)
+uint64_t Actor_ModBaseActorValue(uint64_t self, uint64_t arInfo, float afDelta)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -974,10 +974,10 @@ uint64_t Actor_ModBaseActorValue(uint64_t arg1, uint64_t arg2, float arg3)
         float value3;
     };
     LocalHelperState1 localState1;
-    localState1.value3 = arg3;
-    localState1.value2 = arg2;
-    localState1.value1 = (arg1 + 0xffffffffffffffa8ULL);
-    const uint64_t callResult1 = Actor_AlterActorValue_ModBaseActorValueFunctor((arg1 + 0xffffffffffffffa8ULL), arg2, reinterpret_cast<uintptr_t>(&localState1), 0);
+    localState1.value3 = afDelta;
+    localState1.value2 = arInfo;
+    localState1.value1 = (self + 0xffffffffffffffa8ULL);
+    const uint64_t callResult1 = Actor_AlterActorValue_ModBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
     return callResult1;
 }
 }   // namespace ns_Actor_ModBaseActorValue
@@ -987,9 +987,9 @@ namespace ns_Actor_ModActorValue_Actor_ActorValueOwner {
 void Actor_ModActorValue_Actor_ActorValueOwner_2(char*, void*, void*, void*, uint64_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void Actor_ModActorValue_Actor_ActorValueOwner(char* p0, void* p1, void* p2, void* p3)
+void Actor_ModActorValue_Actor_ActorValueOwner(char* self, void* aeModifier, void* arInfo, void* afDelta)
 {
-    Actor_ModActorValue_Actor_ActorValueOwner_2((p0 - 0x58), p1, p2, p3, 0x0);
+    Actor_ModActorValue_Actor_ActorValueOwner_2((self - 0x58), aeModifier, arInfo, afDelta, 0x0);
 }
 }   // namespace ns_Actor_ModActorValue_Actor_ActorValueOwner
 
@@ -1019,11 +1019,11 @@ char* Actor_GetLocalModifiers();
 void ActorValueStorage_GetModifiers(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_GetModifiers(char* arg0, char* arg1)
+void Actor_GetModifiers(char* self, char* arInfo)
 {
     char* result1 = Actor_GetLocalModifiers();
     if (result1 == 0) {
-        ActorValueStorage_GetModifiers((arg0 + 0x338), arg1);
+        ActorValueStorage_GetModifiers((self + 0x338), arInfo);
     }
 }
 }   // namespace ns_Actor_GetModifiers
@@ -1034,11 +1034,11 @@ char* Actor_GetLocalModifiers();
 void ActorValueStorage_AddModifiers(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_AddModifiers(char* arg0, char* arg1)
+void Actor_AddModifiers(char* self, char* arInfo)
 {
     char* result1 = Actor_GetLocalModifiers();
     if (result1 == 0) {
-        ActorValueStorage_AddModifiers((arg0 + 0x338), arg1);
+        ActorValueStorage_AddModifiers((self + 0x338), arInfo);
     }
 }
 }   // namespace ns_Actor_AddModifiers
@@ -1049,11 +1049,11 @@ char* Actor_GetLocalModifiers();
 void ActorValueStorage_DeleteModifiers(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_DeleteModifiers(char* arg0, char* arg1)
+void Actor_DeleteModifiers(char* self, char* arInfo)
 {
     char* result1 = Actor_GetLocalModifiers();
     if (result1 == 0) {
-        ActorValueStorage_DeleteModifiers((arg0 + 0x338), arg1);
+        ActorValueStorage_DeleteModifiers((self + 0x338), arInfo);
     }
 }
 }   // namespace ns_Actor_DeleteModifiers
@@ -1064,14 +1064,14 @@ void AIProcess_ClearCachedActorValues(char*);
 void ActorValueStorage_ClearBaseValues(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ClearCachedActorValues(char* arg0, uint8_t arg1)
+void Actor_ClearCachedActorValues(char* self, uint8_t abResetBaseValues)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x300));
+    char* value1 = *reinterpret_cast<char**>((self + 0x300));
     if (value1 != 0) {
         AIProcess_ClearCachedActorValues(value1);
     }
-    if (arg1 != 0) {
-        ActorValueStorage_ClearBaseValues((arg0 + 0x338));
+    if (abResetBaseValues != 0) {
+        ActorValueStorage_ClearBaseValues((self + 0x338));
     }
 }
 }   // namespace ns_Actor_ClearCachedActorValues
@@ -1425,12 +1425,12 @@ void PowerArmor_HandleActionPointsModified(unsigned __int64, float, float);
 void Actor_APModifiedCallback(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afArg2, float afArg3)
 {
 	Actor_CheckActorValueDamaged_float();
-	unsigned __int64 r1 = Actor_NotifyOfActorValueChanged(auiArg0, auiArg1);
-	unsigned __int64 v0 = r1;
-	unsigned char r2 = PowerArmor_QActorInPowerArmor(auiArg0);
-	if ((unsigned char)r2)
+	unsigned __int64 notifyOfActorValueChanged = Actor_NotifyOfActorValueChanged(auiArg0, auiArg1);
+	unsigned __int64 v0 = notifyOfActorValueChanged;
+	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(auiArg0);
+	if ((unsigned char)actorInPowerArmor)
 	{
-	unsigned __int64 v1 = r2;
+	unsigned __int64 v1 = actorInPowerArmor;
 	PowerArmor_HandleActionPointsModified(auiArg0, afArg2, afArg3);
 	}
 }
@@ -1561,14 +1561,14 @@ extern char* TESObjectREFR_pPlayerRefr;
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ExperienceModifiedCallback(char* arg0, char* arg1, float arg2, float arg3)
+void Actor_ExperienceModifiedCallback(char* apActor, char* arInfo, float afOriginalValue, float afDelta)
 {
     char* value1 = TESObjectREFR_pPlayerRefr;
-    if (arg0 == value1) {
+    if (apActor == value1) {
         char* value2 = pPlayer_2;
-        PlayerCharacter_OnExperienceModified(value2, arg2, arg3);
+        PlayerCharacter_OnExperienceModified(value2, afOriginalValue, afDelta);
     }
-    Actor_NotifyOfActorValueChanged(arg0, arg1);
+    Actor_NotifyOfActorValueChanged(apActor, arInfo);
 }
 }   // namespace ns_Actor_ExperienceModifiedCallback
 
@@ -1593,32 +1593,32 @@ struct EffectList {
 };
 
 // src: PC_PDB_2019 0x140df8010
-void Actor_WardPowerModifiedCallback(uint8_t *a1,uint8_t *a2,float a3,float a4,uint8_t *a5)
+void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOriginalValue,float afDelta,uint8_t *a5)
 {
-    if (a3 > 0.0f && !(a3 + a4 > 0.0f)) {
-        uint8_t **v9 = (uint8_t **)(a1 + 0x3c8);
-        int64_t v8 = 4;
+    if (afOriginalValue > 0.0f && !(afOriginalValue + afDelta > 0.0f)) {
+        uint8_t **v9 = (uint8_t **)(apActor + 0x3c8);
+        int64_t index = 4;
         do {
             uint8_t *self = *v9;
             EffectList *v4;
             uint64_t v2;
             if (((self != (uint8_t *)0x0) && (v4 = *(EffectList **)(self + 0x28), v4 != (EffectList *)0x0)) && (v2 = (*(uint64_t (**)(EffectList *))(*(int64_t *)v4 + 0x348))(v4), (int)v2 == 2)) {
-                uint8_t *v3 = BSTSingletonImplicit_ActorValue_QInstance();
-                if (MagicItem_HasActorValueEffect(*(uint8_t **)(self + 0x28), *(uint8_t **)(v3 + 0x270))) {
+                uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
+                if (MagicItem_HasActorValueEffect(*(uint8_t **)(self + 0x28), *(uint8_t **)(instance + 0x270))) {
                     MagicCaster_InterruptCast(self, false);
                 }
             }
             v9 = v9 + 1;
-            v8 = v8 - 1;
-        } while (v8 != 0);
-        int64_t *vt = *(int64_t **)(a1 + 0x58);
-        float v10 = (*(float (**)(uint8_t *, uint32_t, uint8_t *))((uint8_t *)vt + 0x38))(a1 + 0x58, 2, a2);
-        (*(void (**)(uint8_t *, uint32_t, uint8_t *, float))((uint8_t *)vt + 0x30))(a1 + 0x58, 2, a2, -v10);
-        Actor_SetWardState(a1, 0);
+            index = index - 1;
+        } while (index != 0);
+        int64_t *vt = *(int64_t **)(apActor + 0x58);
+        float v10 = (*(float (**)(uint8_t *, uint32_t, uint8_t *))((uint8_t *)vt + 0x38))(apActor + 0x58, 2, arInfo);
+        (*(void (**)(uint8_t *, uint32_t, uint8_t *, float))((uint8_t *)vt + 0x30))(apActor + 0x58, 2, arInfo, -v10);
+        Actor_SetWardState(apActor, 0);
     }
     else {
-        if (!(a4 >= 0.0f)) {
-            EffectList *v4 = (EffectList *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)(a1 + 0x110) + 0x38))(a1 + 0x110);
+        if (!(afDelta >= 0.0f)) {
+            EffectList *v4 = (EffectList *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)(apActor + 0x110) + 0x38))(apActor + 0x110);
             if (v4 != (EffectList *)0x0) {
                 v4->busy = v4->busy + 1;
                 uint8_t **it = v4->begin();
@@ -1626,11 +1626,11 @@ void Actor_WardPowerModifiedCallback(uint8_t *a1,uint8_t *a2,float a3,float a4,u
                 if (it != end) {
                     do {
                         if (((uint8_t *)*it != (uint8_t *)0x0)) {
-                            uint8_t *v5 = ActiveEffect_QEffectSetting((uint8_t *)*it);
-                            if (*(int *)(v5 + 0xd0) == 0x20) {
+                            uint8_t *effectSetting = ActiveEffect_QEffectSetting((uint8_t *)*it);
+                            if (*(int *)(effectSetting + 0xd0) == 0x20) {
                                 uint8_t *this_00 = (uint8_t *)*it;
-                                uint8_t *v3 = BSTSingletonImplicit_ActorValue_QInstance();
-                                if (*(int64_t *)(this_00 + 0x98) == *(int64_t *)(v3 + 0x270)) {
+                                uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
+                                if (*(int64_t *)(this_00 + 0x98) == *(int64_t *)(instance + 0x270)) {
                                     AccumulatingValueModifierEffect_BeginHold(this_00);
                                 }
                             }
@@ -1701,8 +1701,8 @@ void Actor_CombatHealthRegenMultModifiedCallback(Object* apThis, void*, void*, f
 	{
 	if (afArg3 > 0.0f)
 	{
-	Result0* r0 = BSTSingletonImplicit_ActorValue_QInstance();
-	AIProcess_SetRegenDelay(apThis->u300, r0->ud8, 0.0f);
+	Result0* instance = BSTSingletonImplicit_ActorValue_QInstance();
+	AIProcess_SetRegenDelay(apThis->u300, instance->ud8, 0.0f);
 	}
 	}
 }
@@ -2165,27 +2165,27 @@ void Actor::ClearBaseSkillsAndAttributes() {
 namespace ns_Actor_GetLocalModifiers {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
-uint64_t Actor_GetLocalModifiers(uint64_t arg1, uint64_t arg2)
+uint64_t Actor_GetLocalModifiers(uint64_t self, uint64_t arInfo)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_ActorValue_QInstance();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0xd8);
-    if (!(arg2 != value2)) {
-        return arg1 + 0x444;
+    if (!(arInfo != value2)) {
+        return self + 0x444;
     }
     const uint64_t callResult2 = BSTSingletonImplicit_ActorValue_QInstance();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(callResult2 + 0x8);
-    if (!(arg2 != value4)) {
-        return arg1 + 0x450;
+    if (!(arInfo != value4)) {
+        return self + 0x450;
     }
     const uint64_t callResult3 = BSTSingletonImplicit_ActorValue_QInstance();
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(callResult3 + 0x240);
-    if (!(arg2 != value6)) {
-        return arg1 + 0x45c;
+    if (!(arInfo != value6)) {
+        return self + 0x45c;
     }
     const uint64_t callResult4 = BSTSingletonImplicit_ActorValue_QInstance();
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult4 + 0x1d0);
-    if (!(arg2 != value8)) {
-        return arg1 + 0x468;
+    if (!(arInfo != value8)) {
+        return self + 0x468;
     }
     return static_cast<uint64_t>(0);
 }
@@ -2258,21 +2258,21 @@ namespace ns_Actor_SetCachedActorValueDirty {
 uint64_t CachedValues_SetPermanentActorValueDirty(uint64_t, uint64_t);
 uint64_t CachedValues_SetActorValueDirty(uint64_t);
 
-void Actor_SetCachedActorValueDirty(uint64_t arg1, uint64_t arg2)
+void Actor_SetCachedActorValueDirty(uint64_t self, uint64_t arInfo)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x300);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x300);
     if (!(value131 == 0)) {
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131 + 0x58);
         if (!(value281 == 0)) {
-            const uint32_t value371 = *reinterpret_cast<const uint32_t*>(arg2 + 0x16c);
+            const uint32_t value371 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
             if (!((static_cast<uint8_t>((value371 >> 4)) & 1) == 0)) {
                 CachedValues_SetActorValueDirty(value281);
             }
-            const uint32_t value551 = *reinterpret_cast<const uint32_t*>(arg2 + 0x16c);
+            const uint32_t value551 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
             if (!((static_cast<uint8_t>((value551 >> 5)) & 1) == 0)) {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(arg1 + 0x300);
+                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x300);
                 const uint64_t value781 = *reinterpret_cast<const uint64_t*>(value681 + 0x58);
-                CachedValues_SetPermanentActorValueDirty(value781, arg2);
+                CachedValues_SetPermanentActorValueDirty(value781, arInfo);
             }
         }
     }
@@ -2617,27 +2617,27 @@ void DragonSoulGained_NotifyOfDragonSoulGained()
 namespace ns_SetCachedValueFlag {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
-void SetCachedValueFlag(int64_t argument1,int64_t argument2,char argument3)
+void SetCachedValueFlag(int64_t arActor,int64_t arInfo,char abSet)
 
 {
 
   int64_t value1;
 
-  int64_t value2;
+  int64_t instance;
 
-  value1 = *(int64_t *)(argument1 + 0x300);
+  value1 = *(int64_t *)(arActor + 0x300);
 
   if (value1 != 0) {
 
-    value2 = BSTSingletonImplicit_ActorValue_QInstance();
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-    if (argument2 == *(int64_t *)(value2 + 0xd8)) {
+    if (arInfo == *(int64_t *)(instance + 0xd8)) {
 
       value1 = *(int64_t *)(value1 + 0x58);
 
       if (value1 != 0) {
 
-        if (argument3 != '\0') {
+        if (abSet != '\0') {
 
           *(uint32_t *)(value1 + 0x2c) = *(uint32_t *)(value1 + 0x2c) | 0x200000;
 
@@ -2655,15 +2655,15 @@ void SetCachedValueFlag(int64_t argument1,int64_t argument2,char argument3)
 
     else {
 
-      value2 = BSTSingletonImplicit_ActorValue_QInstance();
+      instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-      if (argument2 == *(int64_t *)(value2 + 8)) {
+      if (arInfo == *(int64_t *)(instance + 8)) {
 
         value1 = *(int64_t *)(value1 + 0x58);
 
         if (value1 != 0) {
 
-          if (argument3 != '\0') {
+          if (abSet != '\0') {
 
             *(uint32_t *)(value1 + 0x2c) = *(uint32_t *)(value1 + 0x2c) | 0x400000;
 
@@ -2681,15 +2681,15 @@ void SetCachedValueFlag(int64_t argument1,int64_t argument2,char argument3)
 
       else {
 
-        value2 = BSTSingletonImplicit_ActorValue_QInstance();
+        instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-        if (argument2 == *(int64_t *)(value2 + 0x240)) {
+        if (arInfo == *(int64_t *)(instance + 0x240)) {
 
           value1 = *(int64_t *)(value1 + 0x58);
 
           if (value1 != 0) {
 
-            if (argument3 != '\0') {
+            if (abSet != '\0') {
 
               *(uint32_t *)(value1 + 0x2c) = *(uint32_t *)(value1 + 0x2c) | 0x800000;
 
@@ -2707,13 +2707,13 @@ void SetCachedValueFlag(int64_t argument1,int64_t argument2,char argument3)
 
         else {
 
-          value2 = BSTSingletonImplicit_ActorValue_QInstance();
+          instance = BSTSingletonImplicit_ActorValue_QInstance();
 
-          if ((argument2 == *(int64_t *)(value2 + 0x1d0)) &&
+          if ((arInfo == *(int64_t *)(instance + 0x1d0)) &&
 
              (value1 = *(int64_t *)(value1 + 0x58), value1 != 0)) {
 
-            if (argument3 != '\0') {
+            if (abSet != '\0') {
 
               *(uint32_t *)(value1 + 0x2c) = *(uint32_t *)(value1 + 0x2c) | 0x1000000;
 
@@ -2744,11 +2744,11 @@ void BShkbAnimationGraph_SetVariableImpl_float(char*, char*, float);
 extern char FixedStrings_strReloadSpeedMult[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_ActorValueOwner_lambda_c2498440_operator_call(char* arg0, char* arg1)
+uint32_t Actor_ActorValueOwner_lambda_c2498440_operator_call(char* self, char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(aspGraph);
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
+        char* value2 = *reinterpret_cast<char**>(self);
         float value3 = *reinterpret_cast<float*>(value2);
         BShkbAnimationGraph_SetVariableImpl_float(value1, FixedStrings_strReloadSpeedMult, value3);
     }
@@ -3609,24 +3609,24 @@ uint64_t ActorValueStorage_RemoveBaseActorValue(uint64_t, uint64_t);
 uint64_t CachedValues_SetActorValueDirty(uint64_t, uint64_t);
 uint64_t CachedValues_SetPermanentActorValueDirty(uint64_t, uint64_t);
 
-uint32_t Actor_ActorValueOwner_lambda_14b1c3db_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t Actor_ActorValueOwner_lambda_14b1c3db_operator_call(uint64_t self, uint64_t arInfo)
 {
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg2 + 0x16c);
+    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
     if (!((static_cast<uint8_t>((value101 >> 15)) & 1) == 0)) {
-        const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value291 + 0x300);
         if (!(value321 == 0)) {
             const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value321 + 0x58);
             if (!(value441 == 0)) {
-                CachedValues_SetActorValueDirty(value441, arg2);
-                const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arg1);
+                CachedValues_SetActorValueDirty(value441, arInfo);
+                const uint64_t value611 = *reinterpret_cast<const uint64_t*>(self);
                 const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value611 + 0x300);
                 const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value671 + 0x58);
-                CachedValues_SetPermanentActorValueDirty(value741, arg2);
+                CachedValues_SetPermanentActorValueDirty(value741, arInfo);
             }
         }
-        const uint64_t value831 = *reinterpret_cast<const uint64_t*>(arg1);
-        ActorValueStorage_RemoveBaseActorValue((value831 + 0x338), arg2);
+        const uint64_t value831 = *reinterpret_cast<const uint64_t*>(self);
+        ActorValueStorage_RemoveBaseActorValue((value831 + 0x338), arInfo);
     }
     return 1;
 }
@@ -3638,24 +3638,24 @@ uint64_t ActorValueStorage_RemoveBaseActorValue(uint64_t);
 uint64_t CachedValues_SetPermanentActorValueDirty(uint64_t, uint64_t);
 uint64_t CachedValues_SetActorValueDirty(uint64_t, uint64_t);
 
-uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t Actor_ActorValueOwner_lambda_2af2606a_operator_call(uint64_t self, uint64_t arInfo)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
     ActorValueStorage_RemoveBaseActorValue((value131 + 0x338));
-    const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value311 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value311 + 0x300);
     if (!(value341 == 0)) {
         const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value341 + 0x58);
         if (!(value461 == 0)) {
-            const uint32_t value551 = *reinterpret_cast<const uint32_t*>(arg2 + 0x16c);
+            const uint32_t value551 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
             if (!((static_cast<uint8_t>((value551 >> 4)) & 1) == 0)) {
-                CachedValues_SetActorValueDirty(value461, arg2);
+                CachedValues_SetActorValueDirty(value461, arInfo);
             }
-            const uint32_t value761 = *reinterpret_cast<const uint32_t*>(arg2 + 0x16c);
+            const uint32_t value761 = *reinterpret_cast<const uint32_t*>(arInfo + 0x16c);
             if (!((static_cast<uint8_t>((value761 >> 5)) & 1) == 0)) {
                 const uint64_t value891 = *reinterpret_cast<const uint64_t*>(value311 + 0x300);
                 const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value891 + 0x58);
-                CachedValues_SetPermanentActorValueDirty(value991, arg2);
+                CachedValues_SetPermanentActorValueDirty(value991, arInfo);
             }
         }
     }

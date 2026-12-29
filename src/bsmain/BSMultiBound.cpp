@@ -52,17 +52,17 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t BSMultiBound_CopyMembers(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSMultiBound_CopyMembers(uint64_t self, uint64_t pDest, uint64_t arCloneData)
 {
     NiObject_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t callResult391 = reinterpret_cast<DispatchInterface_27*>(value291)->Invoke(arg3);
-    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg2 + 0x18);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t callResult391 = reinterpret_cast<DispatchInterface_27*>(value291)->Invoke(arCloneData);
+    const uint64_t value451 = *reinterpret_cast<const uint64_t*>(pDest + 0x18);
     if (!(value451 == callResult391)) {
         if (!(callResult391 == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult391)->value);
         }
-        *reinterpret_cast<uint64_t*>(arg2 + 0x18) = callResult391;
+        *reinterpret_cast<uint64_t*>(pDest + 0x18) = callResult391;
         if (!(value451 == 0)) {
             const uint32_t atomicValue721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value451)->value));
             if (!(atomicValue721 != 0)) {
@@ -211,8 +211,8 @@ unsigned char BSMultiBound_IsEqual(Object* apThis, Arg1* apArg1)
 	NiObject_IsEqual();
 	if (apThis->u18 == apArg1->u18)
 	{
-	unsigned int v0 = apArg1->u10;
-	if (apThis->u10 == v0)
+	unsigned int u102 = apArg1->u10;
+	if (apThis->u10 == u102)
 	{
 	return 1;
 	}
@@ -299,19 +299,19 @@ extern unsigned char BSMultiBound_vftable[];
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
 
-uint64_t BSMultiBound_dtor(uint64_t arg1)
+uint64_t BSMultiBound_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSMultiBound_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSMultiBound_vftable);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(value231 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = 0;
+        *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue401 != 0)) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<DispatchInterface_31*>(value231)->Invoke();
         }
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (!(value521 == 0)) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
         if (!(atomicValue611 != 0)) {
@@ -319,7 +319,7 @@ uint64_t BSMultiBound_dtor(uint64_t arg1)
             reinterpret_cast<DispatchInterface_46*>(value521)->Invoke();
         }
     }
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);
 }

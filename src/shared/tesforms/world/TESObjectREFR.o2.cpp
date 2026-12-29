@@ -82,6 +82,8 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/HandleManager.h"
+#include "fields/NiNode.h"
+#include "fields/NiAVObject.h"
 
 // @f4 0x140414390
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -967,15 +969,15 @@ typedef uint64_t (*MemberCallback_19)(uint64_t);
 uint64_t bhkNPCollisionObject_ResetSim(uint64_t, uint8_t);
 uint64_t NiAVObject_Update(uint64_t, uint64_t);
 
-uint32_t TESObjectREFR_lambda_175eca6d_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectREFR_lambda_175eca6d_operator_call(uint64_t self, uint64_t apRefr)
 {
-    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(arg2 == value91)) {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arg2);
-        const uint64_t callResult251 = (*reinterpret_cast<const MemberCallback_19*>(value141 + 0x460))(arg2);
+    const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self);
+    if (!(apRefr == value91)) {
+        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apRefr);
+        const uint64_t callResult251 = (*reinterpret_cast<const MemberCallback_19*>(value141 + 0x460))(apRefr);
         if (!(callResult251 == 0)) {
             bhkNPCollisionObject_ResetSim(callResult251, 1);
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             NiAVObject_Update(callResult251, value491);
         }
     }
@@ -1325,14 +1327,14 @@ int TESObjectREFR_lambda_6f3742e5_operator_call(Context* context, Object* object
 namespace ns_TESObjectREFR_lambda_caabe569_operator_call {
 uint64_t TESObjectREFR_lambda_4d9bb533_operator_call(uint64_t);
 
-uint32_t TESObjectREFR_lambda_caabe569_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectREFR_lambda_caabe569_operator_call(uint64_t self, uint64_t apColObj)
 {
-    if (arg2 == 0) {
+    if (apColObj == 0) {
         return 0;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     TESObjectREFR_lambda_4d9bb533_operator_call(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint32_t*>(value3 + 0x6c) = (*reinterpret_cast<const uint32_t*>(value3 + 0x6c) + 1);
     return 0;
 }
@@ -1814,9 +1816,9 @@ int TESObjectREFR_lambda_1f41b6ff_operator_call(CallContext* ctx, StateObject** 
 namespace ns_TESObjectREFR_lambda_e4ebf25c_operator_call {
 uint64_t TESObjectREFR_AttachEmbeddedWeapon(uint64_t, uint64_t, uint64_t);
 
-uint32_t TESObjectREFR_lambda_e4ebf25c_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectREFR_lambda_e4ebf25c_operator_call(uint64_t self, uint64_t arItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arItem);
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x1a);
     if (value2 != 0x2b) {
         return 1;
@@ -1829,8 +1831,8 @@ uint32_t TESObjectREFR_lambda_e4ebf25c_operator_call(uint64_t arg1, uint64_t arg
     if (value4 == 0) {
         return 1;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value5);
     TESObjectREFR_AttachEmbeddedWeapon(value6, value1, value7);
     return 1;
@@ -2192,15 +2194,15 @@ extern uint8_t BSValueNode_ms_RTTI[];
 extern uint64_t BSShaderManager_St;
 void ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
 
-uint64_t TESObjectREFR_lambda_6436565b_operator_call(uint64_t argument1,int64_t *argument2)
+uint64_t TESObjectREFR_lambda_6436565b_operator_call(uint64_t self,int64_t *apObj)
 
 {
 
   int64_t value1;
 
-  if (argument2 != (int64_t *)0x0) {
+  if (apObj != (int64_t *)0x0) {
 
-    for (value1 = (*reinterpret_cast<const StoredCallback1*>((*argument2 + 0x10)))((uint64_t)(argument2)); value1 != 0;
+    for (value1 = (*reinterpret_cast<const StoredCallback1*>((*apObj + 0x10)))((uint64_t)(apObj)); value1 != 0;
 
         value1 = *(int64_t *)(value1 + 8)) {
 
@@ -2212,7 +2214,7 @@ uint64_t TESObjectREFR_lambda_6436565b_operator_call(uint64_t argument1,int64_t 
 
     }
 
-    value1 = (*reinterpret_cast<const StoredCallback2*>((*argument2 + 0xa0)))((uint64_t)(argument2));
+    value1 = (*reinterpret_cast<const StoredCallback2*>((*apObj + 0xa0)))((uint64_t)(apObj));
 
     if (value1 != 0) {
 
@@ -2297,22 +2299,22 @@ uint64_t AIProcess_StoreNodes(uint64_t, uint64_t, uint64_t);
 extern uint64_t FixedStrings_strLimbNodeName;
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t self, uint64_t apChild)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arg2)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(apChild)->Invoke();
     if (!(callResult1 == 0)) {
         const uint64_t value3 = FixedStrings_strLimbNodeName;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apChild + 0x10);
         if (!(value4 != value3)) {
             const uint64_t value5 = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueNodeDetach(value5, arg2);
-            const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+            TaskQueueInterface_QueueNodeDetach(value5, apChild);
+            const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self);
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7);
             if (!(value8 == 0)) {
                 const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + 0x300);
                 if (!(value9 == 0)) {
                     const uint64_t callResult3 = Actor_GetBodyPartData(value8);
-                    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+                    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
                     AIProcess_StoreNodes(value9, value12, callResult3);
                     return 0;
@@ -2590,29 +2592,29 @@ extern uint64_t BSShaderManager_St;
 bool TESObjectREFR_ShouldAttachLightsFor3D(uint8_t*);
 uint8_t* ShadowSceneNode_AddLight_NiLight(uint8_t*, uint8_t*, bool);
 
-uint32_t TESObjectREFR_lambda_d7f8d49d_operator_call(uint64_t a0, uint8_t* a1)
+uint32_t TESObjectREFR_lambda_d7f8d49d_operator_call(uint64_t self, uint8_t* apObj)
 {
     uint8_t* v0;
     uint64_t t0;
     uint64_t r1;
     uint8_t* t2;
-    bool r3;
+    bool shouldAttachLightsFor3D;
     uint64_t t4;
-    uint8_t* r5;
-    if (((uint64_t)a1 != (uint64_t)0)) {
-        t0 = *(uint64_t*)(a1);
-        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0xa0))(a1);
+    uint8_t* niLight;
+    if (((uint64_t)apObj != (uint64_t)0)) {
+        t0 = *(uint64_t*)(apObj);
+        r1 = ((uint64_t (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0xa0))(apObj);
         t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0xa0);
         if ((r1 != (uint64_t)0)) {
-            if (((uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0)) + 0xc2) & (uint8_t)0x1) != (uint8_t)0x0)) {
+            if (((uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self)) + 0xc2) & (uint8_t)0x1) != (uint8_t)0x0)) {
                 ((uint64_t (*)(uint64_t, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)r1) + 0x168))(r1, (uint8_t)0x1);
                 return 0;
             } else {
-                r3 = TESObjectREFR_ShouldAttachLightsFor3D(a1);
-                if (((uint8_t)r3 != (uint8_t)0x0)) {
+                shouldAttachLightsFor3D = TESObjectREFR_ShouldAttachLightsFor3D(apObj);
+                if (((uint8_t)shouldAttachLightsFor3D != (uint8_t)0x0)) {
                     t4 = BSShaderManager_St;
-                    r5 = ShadowSceneNode_AddLight_NiLight((uint8_t*)t4, (uint8_t*)r1, true);
-                    v0 = r5;
+                    niLight = ShadowSceneNode_AddLight_NiLight((uint8_t*)t4, (uint8_t*)r1, true);
+                    v0 = niLight;
                 } else {
                     v0 = 0;
                 }
@@ -2818,12 +2820,12 @@ uint64_t ShadowSceneNode_RemoveLight_NiLight(uint64_t, uint64_t);
 
 extern uint64_t BSShaderManager_St;
 
-uint32_t TESObjectREFR_lambda_6ff0289a_helper_func_cdecl(uint64_t arg1)
+uint32_t TESObjectREFR_lambda_6ff0289a_helper_func_cdecl(uint64_t apObj)
 {
-    if (arg1 == 0) {
+    if (apObj == 0) {
         return 0;
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(apObj)->Invoke();
     if (callResult1 == 0) {
         return 0;
     }
@@ -3533,13 +3535,13 @@ void Owner::StopLoopingSoundOnRefr(uint16_t value)
 namespace ns_TESObjectREFR_lambda_95acb38f_helper_func_cdecl {
 extern "C" void TESObjectREFR_lambda_95acb38f_operator_call(uint32_t param_rcx, uint32_t* param_rdx, void* param_r8, void* param_r9);
 
-void TESObjectREFR_lambda_95acb38f_helper_func_cdecl(void* param_rcx, void* param_rdx, void* param_r8)
+void TESObjectREFR_lambda_95acb38f_helper_func_cdecl(void* aRefHndl, void* arEntry, void* arRemove)
 {
-    uint32_t param_rcx_val = *(uint32_t*)param_rcx;
-    void* param_r9_val = param_r8;
+    uint32_t param_rcx_val = *(uint32_t*)aRefHndl;
+    void* param_r9_val = arRemove;
     uint32_t out_val = param_rcx_val;
 
-    TESObjectREFR_lambda_95acb38f_operator_call(0, &out_val, param_rdx, param_r9_val);
+    TESObjectREFR_lambda_95acb38f_operator_call(0, &out_val, arEntry, param_r9_val);
 }
 }   // namespace ns_TESObjectREFR_lambda_95acb38f_helper_func_cdecl
 
@@ -3701,10 +3703,10 @@ uint32_t TESObjectREFR_lambda_6ec201c2_operator_call(Context* context, Form* for
 namespace ns_TESObjectREFR_lambda_c68653e8_operator_call {
 uint64_t BGSInventoryItem_GetInventoryValue(uint64_t, uint8_t);
 
-uint32_t TESObjectREFR_lambda_c68653e8_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESObjectREFR_lambda_c68653e8_operator_call(uint64_t self, uint64_t arItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult1 = BGSInventoryItem_GetInventoryValue(arg2, 1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t callResult1 = BGSInventoryItem_GetInventoryValue(arItem, 1);
     *reinterpret_cast<uint32_t*>(value1) = (*reinterpret_cast<const uint32_t*>(value1) + static_cast<uint32_t>(callResult1));
     return 1;
 }
@@ -3761,7 +3763,7 @@ uint8_t* ExtraDataList_GetInstanceData(uint8_t*);
 void BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_ba60dd45(uint64_t, uint8_t*);
 void BSScrapArrayAllocator_Deallocate(uint8_t*);
 
-uint32_t TESObjectREFR_lambda_aac15f3f_operator_call(uint64_t a0, uint8_t* a1)
+uint32_t TESObjectREFR_lambda_aac15f3f_operator_call(uint64_t self, uint8_t* arStack)
 {
     uint64_t l28[4];
     uint8_t h8;
@@ -3782,13 +3784,13 @@ uint32_t TESObjectREFR_lambda_aac15f3f_operator_call(uint64_t a0, uint8_t* a1)
     uint8_t* v14;
     uint8_t* v15;
     uint64_t t0;
-    uint8_t* r1;
+    uint8_t* instanceData;
     uint64_t t2;
     uint64_t t3;
     uint64_t t4;
     uint64_t r5;
     uint64_t t6;
-    bool r7;
+    bool hasQuestObjectAlias;
     uint64_t t8;
     uint64_t t9;
     uint64_t t10;
@@ -3798,7 +3800,7 @@ uint32_t TESObjectREFR_lambda_aac15f3f_operator_call(uint64_t a0, uint8_t* a1)
     uint64_t t14;
     uint64_t t15;
     uint64_t t16;
-    int32_t r17;
+    int32_t inventoryValue;
     uint64_t t18;
     uint64_t t19;
     uint64_t t20;
@@ -3806,7 +3808,7 @@ uint32_t TESObjectREFR_lambda_aac15f3f_operator_call(uint64_t a0, uint8_t* a1)
     uint64_t t22;
     uint64_t t23;
     uint64_t t24;
-    int32_t r25;
+    int32_t inventoryValue2;
     uint64_t t26;
     uint64_t t27;
     uint64_t t28;
@@ -3814,193 +3816,193 @@ uint32_t TESObjectREFR_lambda_aac15f3f_operator_call(uint64_t a0, uint8_t* a1)
     uint64_t t30;
     uint64_t t31;
     uint64_t t32;
-    int32_t r33;
+    int32_t inventoryValue3;
     uint64_t t34;
     uint64_t t35;
     uint64_t t36;
     uint64_t t37;
-    t0 = *(uint64_t*)(a1 + 0x18);
-    r1 = ExtraDataList_GetInstanceData((uint8_t*)t0);
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
+    t0 = *(uint64_t*)(arStack + 0x18);
+    instanceData = ExtraDataList_GetInstanceData((uint8_t*)t0);
+    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
     t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
     t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-    r5 = ((uint64_t (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0xe8))(t3, r1);
+    r5 = ((uint64_t (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0xe8))(t3, instanceData);
     if (((uint8_t)r5 != (uint8_t)0x0)) {
-        t6 = *(uint64_t*)(a1 + 0x18);
-        r7 = ExtraDataList_HasQuestObjectAlias((uint8_t*)t6);
-        if (((uint8_t)r7 == (uint8_t)0x0)) {
-            t8 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x8);
+        t6 = *(uint64_t*)(arStack + 0x18);
+        hasQuestObjectAlias = ExtraDataList_HasQuestObjectAlias((uint8_t*)t6);
+        if (((uint8_t)hasQuestObjectAlias == (uint8_t)0x0)) {
+            t8 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8);
             t9 = *(uint64_t*)((uint8_t*)(uint8_t*)t8);
             if ((t9 != (uint64_t)0)) {
-                t10 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x10);
+                t10 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x10);
                 t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t10);
                 if ((t11 != (uint64_t)0)) {
                     t12 = *(uint64_t*)((uint8_t*)(uint8_t*)t11 + 0x8);
-                    r13 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t12 + 0x8))((t11 + (uint64_t)8), t9, r1);
+                    r13 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t12 + 0x8))((t11 + (uint64_t)8), t9, instanceData);
                     if (((uint8_t)r13 == (uint8_t)0x0)) {
-                        t14 = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-                        t15 = *(uint64_t*)(a1 + 0x18);
+                        t14 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                        t15 = *(uint64_t*)(arStack + 0x18);
                         t16 = *(uint64_t*)((uint8_t*)(uint8_t*)t14);
-                        r17 = BGSInventoryItemUtils_GetInventoryValue((uint8_t*)t16, (uint8_t*)t15);
-                        if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) != (uint64_t)0)) {
-                            if (((int32_t)r17 <= (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)))) {
-                                if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) == *(uint64_t*)((uint8_t*)(uint8_t*)a0))) {
-                                    if (((uint32_t)r17 == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)))) {
-                                        t18 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28);
-                                        *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
+                        inventoryValue = BGSInventoryItemUtils_GetInventoryValue((uint8_t*)t16, (uint8_t*)t15);
+                        if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) != (uint64_t)0)) {
+                            if (((int32_t)inventoryValue <= (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)))) {
+                                if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) == *(uint64_t*)((uint8_t*)(uint8_t*)self))) {
+                                    if (((uint32_t)inventoryValue == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)))) {
+                                        t18 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
+                                        *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
                                         *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
                                         h8 = (uint8_t)0x1;
-                                        *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)a1;
+                                        *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)arStack;
                                         BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_ba60dd45(t18, ((uint8_t*)l28));
                                         if ((h8 != (uint8_t)0x0)) {
-                                            BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30));
+                                            BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30));
                                         }
                                     }
                                 }
-                                v0 = a1;
+                                v0 = arStack;
                             } else {
-                                t19 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28);
+                                t19 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
                                 if ((*(uint64_t*)((uint8_t*)(uint8_t*)t19 + 0x8) != (uint64_t)0)) {
                                     BSScrapArrayAllocator_Deallocate((uint8_t*)t19);
                                     *(uint32_t*)((uint8_t*)(uint8_t*)t19 + 0x18) = 0;
                                 }
-                                *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-                                BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30));
-                                *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)) = (uint32_t)r17;
+                                *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                                BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30));
+                                *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)) = (uint32_t)inventoryValue;
                                 v0 = (uint8_t*)t19;
                             }
                             v1 = v0;
                         } else {
-                            t20 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28);
+                            t20 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
                             t21 = *(uint64_t*)((uint8_t*)(uint8_t*)t20 + 0x8);
                             if ((t21 != (uint64_t)0)) {
                                 BSScrapArrayAllocator_Deallocate((uint8_t*)t20);
                                 *(uint32_t*)((uint8_t*)(uint8_t*)t20 + 0x18) = 0;
                             }
-                            *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-                            BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30));
-                            *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)) = (uint32_t)r17;
+                            *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                            BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30));
+                            *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)) = (uint32_t)inventoryValue;
                             v1 = (uint8_t*)t20;
                         }
-                        v2 = (uint8_t*)r17;
+                        v2 = (uint8_t*)inventoryValue;
                         v3 = v1;
                     } else {
-                        v2 = r1;
-                        v3 = a1;
+                        v2 = instanceData;
+                        v3 = arStack;
                     }
                     v6 = v2;
                     v7 = v3;
                 } else {
-                    t22 = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-                    t23 = *(uint64_t*)(a1 + 0x18);
+                    t22 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                    t23 = *(uint64_t*)(arStack + 0x18);
                     t24 = *(uint64_t*)((uint8_t*)(uint8_t*)t22);
-                    r25 = BGSInventoryItemUtils_GetInventoryValue((uint8_t*)t24, (uint8_t*)t23);
-                    if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) != (uint64_t)0)) {
-                        if (((int32_t)r25 <= (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)))) {
-                            if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) == *(uint64_t*)((uint8_t*)(uint8_t*)a0))) {
-                                if (((uint32_t)r25 == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)))) {
-                                    t26 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28);
-                                    *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
+                    inventoryValue2 = BGSInventoryItemUtils_GetInventoryValue((uint8_t*)t24, (uint8_t*)t23);
+                    if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) != (uint64_t)0)) {
+                        if (((int32_t)inventoryValue2 <= (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)))) {
+                            if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) == *(uint64_t*)((uint8_t*)(uint8_t*)self))) {
+                                if (((uint32_t)inventoryValue2 == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)))) {
+                                    t26 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
+                                    *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
                                     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
                                     h8 = (uint8_t)0x1;
-                                    *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)a1;
+                                    *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)arStack;
                                     BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_ba60dd45(t26, ((uint8_t*)l28));
                                     if ((h8 != (uint8_t)0x0)) {
-                                        BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30));
+                                        BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30));
                                     }
                                 }
                             }
-                            v4 = a1;
+                            v4 = arStack;
                         } else {
-                            t27 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28);
+                            t27 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
                             if ((*(uint64_t*)((uint8_t*)(uint8_t*)t27 + 0x8) != (uint64_t)0)) {
                                 BSScrapArrayAllocator_Deallocate((uint8_t*)t27);
                                 *(uint32_t*)((uint8_t*)(uint8_t*)t27 + 0x18) = 0;
                             }
-                            *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-                            BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30));
-                            *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)) = (uint32_t)r25;
+                            *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                            BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30));
+                            *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)) = (uint32_t)inventoryValue2;
                             v4 = (uint8_t*)t27;
                         }
                         v5 = v4;
                     } else {
-                        t28 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28);
+                        t28 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
                         t29 = *(uint64_t*)((uint8_t*)(uint8_t*)t28 + 0x8);
                         if ((t29 != (uint64_t)0)) {
                             BSScrapArrayAllocator_Deallocate((uint8_t*)t28);
                             *(uint32_t*)((uint8_t*)(uint8_t*)t28 + 0x18) = 0;
                         }
-                        *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-                        BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30));
-                        *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)) = (uint32_t)r25;
+                        *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                        BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30));
+                        *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)) = (uint32_t)inventoryValue2;
                         v5 = (uint8_t*)t28;
                     }
-                    v6 = (uint8_t*)r25;
+                    v6 = (uint8_t*)inventoryValue2;
                     v7 = v5;
                 }
                 v10 = v6;
                 v11 = v7;
             } else {
-                t30 = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-                t31 = *(uint64_t*)(a1 + 0x18);
+                t30 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                t31 = *(uint64_t*)(arStack + 0x18);
                 t32 = *(uint64_t*)((uint8_t*)(uint8_t*)t30);
-                r33 = BGSInventoryItemUtils_GetInventoryValue((uint8_t*)t32, (uint8_t*)t31);
-                if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) != (uint64_t)0)) {
-                    if (((int32_t)r33 <= (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)))) {
-                        if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) == *(uint64_t*)((uint8_t*)(uint8_t*)a0))) {
-                            if (((uint32_t)r33 == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)))) {
-                                t34 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28);
-                                *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
+                inventoryValue3 = BGSInventoryItemUtils_GetInventoryValue((uint8_t*)t32, (uint8_t*)t31);
+                if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) != (uint64_t)0)) {
+                    if (((int32_t)inventoryValue3 <= (int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)))) {
+                        if ((*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) == *(uint64_t*)((uint8_t*)(uint8_t*)self))) {
+                            if (((uint32_t)inventoryValue3 == *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)))) {
+                                t34 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
+                                *(uint64_t*)((uint8_t*)l28) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
                                 *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
                                 h8 = (uint8_t)0x1;
-                                *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)a1;
+                                *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)arStack;
                                 BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_ba60dd45(t34, ((uint8_t*)l28));
                                 if ((h8 != (uint8_t)0x0)) {
-                                    BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30));
+                                    BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30));
                                 }
                             }
                         }
-                        v8 = a1;
+                        v8 = arStack;
                     } else {
-                        t35 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28);
+                        t35 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
                         if ((*(uint64_t*)((uint8_t*)(uint8_t*)t35 + 0x8) != (uint64_t)0)) {
                             BSScrapArrayAllocator_Deallocate((uint8_t*)t35);
                             *(uint32_t*)((uint8_t*)(uint8_t*)t35 + 0x18) = 0;
                         }
-                        *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-                        BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30));
-                        *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)) = (uint32_t)r33;
+                        *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                        BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30));
+                        *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)) = (uint32_t)inventoryValue3;
                         v8 = (uint8_t*)t35;
                     }
                     v9 = v8;
                 } else {
-                    t36 = *(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28);
+                    t36 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28);
                     t37 = *(uint64_t*)((uint8_t*)(uint8_t*)t36 + 0x8);
                     if ((t37 != (uint64_t)0)) {
                         BSScrapArrayAllocator_Deallocate((uint8_t*)t36);
                         *(uint32_t*)((uint8_t*)(uint8_t*)t36 + 0x18) = 0;
                     }
-                    *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)a0);
-                    BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30));
-                    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x20)) = (uint32_t)r33;
+                    *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18)) = *(uint64_t*)((uint8_t*)(uint8_t*)self);
+                    BSTArray_unsigned_int_BSScrapArrayAllocator_Add((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x28), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30));
+                    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x20)) = (uint32_t)inventoryValue3;
                     v9 = (uint8_t*)t36;
                 }
-                v10 = (uint8_t*)r33;
+                v10 = (uint8_t*)inventoryValue3;
                 v11 = v9;
             }
             v12 = v10;
             v13 = v11;
         } else {
-            v12 = r1;
-            v13 = a1;
+            v12 = instanceData;
+            v13 = arStack;
         }
         v14 = v12;
         v15 = v13;
     } else {
-        v14 = r1;
-        v15 = a1;
+        v14 = instanceData;
+        v15 = arStack;
     }
-    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30)) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)a0 + 0x30)) + 1);
+    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30)) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x30)) + 1);
     return 1;
 }
 }   // namespace ns_TESObjectREFR_lambda_aac15f3f_operator_call
@@ -4279,14 +4281,14 @@ __int64 BGSEquipSlot_GetBaseSlot(__int64, int);
 __int64 AIProcess_GetEquippedItem(__int64, __int64, __int64);
 void AIProcess_SetEquippedItem(__int64, __int64, __int64, __int64);
 
-int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* a0, unsigned int a1)
+int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* self, unsigned int aSlotIndex)
 {
     struct { __int64 q[2]; } lframe;
     Lambda* v1006;
     __int64 v1007;
     BGSEquipIndex v_lh0;
     __int64 v1008;
-    __int64 v1013;
+    __int64 uint;
     __int64 v1022;
     unsigned int v1023;
     __int64 v1024;
@@ -4295,7 +4297,7 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* a0, unsigned int a1)
     __int64 v1040;
     unsigned int v1041;
     __int64 v1042;
-    __int64 v1047;
+    __int64 baseSlot;
     unsigned int v1056;
     unsigned int v1057;
     __int64 v1058;
@@ -4318,7 +4320,7 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* a0, unsigned int a1)
     __int64 v1004;
     __int64 v1087;
     __int64 v1088;
-    __int64 v1093;
+    __int64 equippedItem;
     __int64 v1102;
     __int64 v1103;
     unsigned char v1104;
@@ -4331,25 +4333,25 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* a0, unsigned int a1)
     unsigned char t24;
     __int64 t27;
     int t29;
-    v1006 = a0;
+    v1006 = self;
     v1007 = 0;
     v_lh0.iIndex = 0;
-    v1008 = a0->m0;
-    v1013 = BGSEquipType_GetEquipSlot_uint(v1008, a1);
+    v1008 = self->m0;
+    uint = BGSEquipType_GetEquipSlot_uint(v1008, aSlotIndex);
     v1022 = v1006->m8;
     v1023 = *(int*)BGSEquipIndex_DEFAULT;
     v1024 = *(__int64*)v1022;
-    v1025 = v1013;
-    if (v1013 != 0) {
+    v1025 = uint;
+    if (uint != 0) {
         v1031 = ((vc0*)v1024)->s145();
         v1040 = v1031;
         if (v1031 != 0) {
             v1041 = 0;
             v1042 = v1025;
-            v1047 = BGSEquipSlot_GetBaseSlot(v1042, v1041);
+            baseSlot = BGSEquipSlot_GetBaseSlot(v1042, v1041);
             v1056 = *(int*)((char*)v1040 + 1512);
             v1057 = (unsigned int)-1;
-            v1058 = v1047;
+            v1058 = baseSlot;
             v1059 = (unsigned int)v1007;
             if (v1056 != 0) {
                 v1060 = (unsigned int)v1007;
@@ -4391,10 +4393,10 @@ int TESObjectREFR_lambda_ea0d1a46_operator_call(Lambda* a0, unsigned int a1)
             v1087 = (__int64)&lframe;
             v1088 = v1025;
             v1007 = 1;
-            v1093 = AIProcess_GetEquippedItem(v1086, v1087, v1088);
-            v1102 = *(__int64*)v1093;
+            equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
+            v1102 = *(__int64*)equippedItem;
             if (*(__int64*)v1004 == v1102) {
-                v1103 = *(__int64*)((char*)v1093 + 8);
+                v1103 = *(__int64*)((char*)equippedItem + 8);
                 if (*(__int64*)((char*)v1004 + 8) == v1103) goto LCopy;
             }
             v1104 = (unsigned char)v1007;
@@ -4598,14 +4600,14 @@ __int64 BGSEquipSlot_GetBaseSlot(__int64, int);
 __int64 AIProcess_GetEquippedItem(__int64, __int64, __int64);
 void AIProcess_SetEquippedItem(__int64, __int64, __int64, __int64);
 
-int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* a0, unsigned int a1)
+int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* self, unsigned int aSlotIndex)
 {
     struct { __int64 q[2]; } lframe;
     Lambda* v1006;
     __int64 v1007;
     BGSEquipIndex v_lh0;
     __int64 v1008;
-    __int64 v1013;
+    __int64 uint;
     __int64 v1022;
     unsigned int v1023;
     __int64 v1024;
@@ -4614,7 +4616,7 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* a0, unsigned int a1)
     __int64 v1040;
     unsigned int v1041;
     __int64 v1042;
-    __int64 v1047;
+    __int64 baseSlot;
     unsigned int v1056;
     unsigned int v1057;
     __int64 v1058;
@@ -4637,7 +4639,7 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* a0, unsigned int a1)
     __int64 v1004;
     __int64 v1087;
     __int64 v1088;
-    __int64 v1093;
+    __int64 equippedItem;
     __int64 v1102;
     __int64 v1103;
     unsigned char v1104;
@@ -4650,25 +4652,25 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* a0, unsigned int a1)
     unsigned char t24;
     __int64 t27;
     int t29;
-    v1006 = a0;
+    v1006 = self;
     v1007 = 0;
     v_lh0.iIndex = 0;
-    v1008 = a0->m0;
-    v1013 = BGSEquipType_GetEquipSlot_uint(v1008, a1);
+    v1008 = self->m0;
+    uint = BGSEquipType_GetEquipSlot_uint(v1008, aSlotIndex);
     v1022 = v1006->m8;
     v1023 = *(int*)BGSEquipIndex_DEFAULT;
     v1024 = *(__int64*)v1022;
-    v1025 = v1013;
-    if (v1013 != 0) {
+    v1025 = uint;
+    if (uint != 0) {
         v1031 = ((vc0*)v1024)->s145();
         v1040 = v1031;
         if (v1031 != 0) {
             v1041 = 0;
             v1042 = v1025;
-            v1047 = BGSEquipSlot_GetBaseSlot(v1042, v1041);
+            baseSlot = BGSEquipSlot_GetBaseSlot(v1042, v1041);
             v1056 = *(int*)((char*)v1040 + 1512);
             v1057 = (unsigned int)-1;
-            v1058 = v1047;
+            v1058 = baseSlot;
             v1059 = (unsigned int)v1007;
             if (v1056 != 0) {
                 v1060 = (unsigned int)v1007;
@@ -4710,10 +4712,10 @@ int TESObjectREFR_lambda_cd15dccd_operator_call(Lambda* a0, unsigned int a1)
             v1087 = (__int64)&lframe;
             v1088 = v1025;
             v1007 = 1;
-            v1093 = AIProcess_GetEquippedItem(v1086, v1087, v1088);
-            v1102 = *(__int64*)v1093;
+            equippedItem = AIProcess_GetEquippedItem(v1086, v1087, v1088);
+            v1102 = *(__int64*)equippedItem;
             if (*(__int64*)v1004 == v1102) {
-                v1103 = *(__int64*)((char*)v1093 + 8);
+                v1103 = *(__int64*)((char*)equippedItem + 8);
                 if (*(__int64*)((char*)v1004 + 8) == v1103) goto LCopy;
             }
             v1104 = (unsigned char)v1007;
@@ -6098,21 +6100,21 @@ static inline void Help_1(uint64_t * slot, uint64_t form, uint32_t count, uint32
         }
 }
 
-uint32_t TESObjectREFR_lambda_78193e8b_operator_call(int64_t *a1, int *a2)
+uint32_t TESObjectREFR_lambda_78193e8b_operator_call(int64_t *self, int *apContObj)
 {
     uint32_t result = 1;
-    if (a2 != (int *)0x0) {
+    if (apContObj != (int *)0x0) {
         {
-          uint64_t form = *(uint64_t *)(a2 + 2);
-          uint64_t *slot = (uint64_t *)*a1;
+          uint64_t form = *(uint64_t *)(apContObj + 2);
+          uint64_t *slot = (uint64_t *)*self;
           {
-            uint32_t count = (uint32_t)*a2;
+            uint32_t count = (uint32_t)*apContObj;
 
             Help_1(slot, form, count, result);
           }
         }
-        int64_t *item = (int64_t *)*a1;
-        int64_t owner = a1[1];
+        int64_t *item = (int64_t *)*self;
+        int64_t owner = self[1];
         if (*((int64_t *)((int64_t *)(owner + 8))) == 0 || *((int64_t *)((int64_t *)(owner + 8))) == *item) {
             BGSInventoryItem_ForEachExtraList_FindOutfitFunctor((int64_t)item, (((int64_t *)owner)));
         }
@@ -6403,9 +6405,9 @@ uint32_t TESObjectREFR_lambda_ee2581b6_operator_call(ItemVisitor* visitor, const
 namespace ns_TESObjectREFR_lambda_1c5ee9a3_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int BGSInventoryList_CanUnequipObjectFunctor_operator_call(void*, void*);
-int TESObjectREFR_lambda_1c5ee9a3_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return BGSInventoryList_CanUnequipObjectFunctor_operator_call(*self, arg2);
+int TESObjectREFR_lambda_1c5ee9a3_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return BGSInventoryList_CanUnequipObjectFunctor_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -6914,10 +6916,10 @@ unsigned int TESObjectREFR_lambda_674b5da7_operator_call(Object* apThis, Arg1* a
 	v3 = v1 < 1 ? 1 : v1;
 	}
 	Type4_8* v4 = apThis->p8;
-	unsigned char r0 = BGSInventoryItem_HasExtra(apThis->p0, 0x88, v0, v3);
+	unsigned char hasExtra = BGSInventoryItem_HasExtra(apThis->p0, 0x88, v0, v3);
 	unsigned int v5;
 	v5 = 1;
-	if ((unsigned char)r0)
+	if ((unsigned char)hasExtra)
 	{
 	v4->u0 = 1;
 	v5 = 0;
@@ -12481,7 +12483,7 @@ int NiNode_ForEachChild_lambda_d3abe230(void* node)
     uint32_t i = 0;
     while (HasNext(node, i))
     {
-        void** children = *(void***)((uint8_t*)node + 0x128);
+        void** children = *(void** *)&((fields::NiNode *)node)->m_kChildren_m_pBase;
         void* child = children[i];
         if (child != 0)
         {
@@ -15712,9 +15714,9 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList(TESObjectREFR::Han
 namespace ns_BGSInventoryItem_ForEachExtraList_HasQuestObjectFunctor {
 uint64_t ExtraDataList_HasQuestObjectAlias(uint64_t);
 
-uint32_t BGSInventoryItem_ForEachExtraList_HasQuestObjectFunctor(uint64_t arg1, uint64_t arg2)
+uint32_t BGSInventoryItem_ForEachExtraList_HasQuestObjectFunctor(uint64_t self, uint64_t arFunctor)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     uint64_t loopValue9_1 = value151;
     uint32_t loopValue9_2 = 1;
     while (!(loopValue9_1 == 0)) {
@@ -15722,7 +15724,7 @@ uint32_t BGSInventoryItem_ForEachExtraList_HasQuestObjectFunctor(uint64_t arg1, 
         loopValue9_2 = 1;
         const uint64_t callResult461 = ExtraDataList_HasQuestObjectAlias(value371);
         if (!(static_cast<uint8_t>(callResult461) == 0)) {
-            *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(loopValue9_2);
+            *reinterpret_cast<uint8_t*>(arFunctor) = static_cast<uint8_t>(loopValue9_2);
             loopValue9_2 = 0;
         }
         const uint64_t value601 = *reinterpret_cast<const uint64_t*>(loopValue9_1 + 0x10);
@@ -18761,12 +18763,12 @@ unsigned int BGSSaveGameBuffer_SaveSimpleData_NiQuaternion(Object* apThis, Arg1*
 	{
 	BGSSaveGameBuffer_ExpandBuffer(apThis, v0);
 	}
-	Blob2* v1 = (Blob2*)((char*)apThis->u8 + (unsigned __int64)apThis->u14);
+	Blob2* u142 = (Blob2*)((char*)apThis->u8 + (unsigned __int64)apThis->u14);
 	(*(Blob2*)((char*)apThis->u8 + (unsigned __int64)apThis->u14)).u0 = apArg1->u0;
-	v1->u4 = apArg1->u4;
-	v1->u8 = apArg1->u8;
+	u142->u4 = apArg1->u4;
+	u142->u8 = apArg1->u8;
 	unsigned int v2 = apArg1->uc;
-	v1->uc = v2;
+	u142->uc = v2;
 	apThis->u14 = v0;
 	return v2;
 }
@@ -20230,7 +20232,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_caabe569(Object* object, Visito
 {
     int result = 0;
     if (object) {
-        Object* owner = *(Object**)((uint8_t*)object + 0x100);
+        Object* owner = *(Object* *)&((fields::NiAVObject *)object)->m_spCollisionObject_m_pObject;
         if (owner) {
             if (owner->unkc8()) {
                 TESObjectREFR_lambda_4d9bb533_operator_call(visitor->unk00, owner);
@@ -20256,7 +20258,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_caabe569(Object* object, Visito
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_a848c772 {
 int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64, __int64);
 
-int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 a0, __int64 a1)
+int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __int64 visitor)
 {
     uint32_t v1005;
     __int64 v1006;
@@ -20284,18 +20286,18 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 a0, __int64 a1
     __int64 v1063;
     __int64 v1064;
     v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(a0));
+    v1006 = (__int64)((__int64)(apAVObject));
     v1007 = (int)(v1005);
     __int64 v1015;
-    if ((__int64)(a0) != (__int64)0) {
+    if ((__int64)(apAVObject) != (__int64)0) {
         __int64 v1025;
-        v1008 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 256));
+        v1008 = (__int64)(*(__int64*)((char*)((__int64)(apAVObject)) + 256));
         if (v1008 != (__int64)0) {
             v1009 = (__int64)(*(__int64*)((char*)(v1008)));
             v1010 = (__int64)(v1008);
             v1015 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))((__int64)(v1010));
             if (v1015 != (__int64)0) {
-                v1024 = (__int64)((__int64)(a1));
+                v1024 = (__int64)((__int64)(visitor));
                 v1025 = (__int64)(*(__int64*)((char*)(v1024)));
                 if ((__int64)*(__int64*)((char*)(v1025)) == (__int64)(v1007)) {
                     *(__int64*)((char*)(v1025)) = (__int64)(v1008);
@@ -20317,7 +20319,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 a0, __int64 a1
             v1059 = (unsigned int)(*(unsigned short*)((char*)(v1050) + 306));
             v_lh0 = (int)(v1059);
             if (v1059 != (unsigned int)0) {
-                v1060 = (__int64)((__int64)(a1));
+                v1060 = (__int64)((__int64)(visitor));
                 v1061 = (__int64)(v1005);
                 LocalL:;
                 if (v1007 != (int)1) {
@@ -22069,16 +22071,16 @@ namespace ns_BSTextureExtra_ctor {
 extern uint8_t BSTextureExtra_vftable[];
 void NiExtraData_ctor();
 
-uint64_t * BSTextureExtra_ctor(uint64_t *argument1,int64_t argument2)
+uint64_t * BSTextureExtra_ctor(uint64_t *self,int64_t apTexture)
 
 {
   NiExtraData_ctor();
-  *argument1 = (uint64_t)BSTextureExtra_vftable;
-  argument1[3] = argument2;
-  if (argument2 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument2 + 8)));
+  *self = (uint64_t)BSTextureExtra_vftable;
+  self[3] = apTexture;
+  if (apTexture != 0) {
+        _InterlockedIncrement((long *)((int *)(apTexture + 8)));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_BSTextureExtra_ctor
 
@@ -22103,10 +22105,10 @@ struct Self
 
 // Initialises the object and marks it ready.
 // src: reasoned name
-Self* BGSInventoryList_CanUnequipObjectFunctor_ctor(Self* self, void* a2, IntRef a3)
+Self* BGSInventoryList_CanUnequipObjectFunctor_ctor(Self* self, void* arObject, IntRef aSlotIndex)
 {
-    BGSObjectInstance_ctor(self, a2);
-    self->m_i10 = a3.m_iValue;
+    BGSObjectInstance_ctor(self, arObject);
+    self->m_i10 = aSlotIndex.m_iValue;
     self->m_uc14 = 1;
     return self;
 }
@@ -22515,11 +22517,11 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 
 extern unsigned char TESObjectREFRFactory_vftable[];
 
-uint64_t TESObjectREFRFactory_ctor(uint64_t arg1)
+uint64_t TESObjectREFRFactory_ctor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectREFRFactory_vftable);
-    IFormFactory_RegisterFormFactory(0x40, arg1);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectREFRFactory_vftable);
+    IFormFactory_RegisterFormFactory(0x40, self);
+    return self;
 }
 }   // namespace ns_TESObjectREFRFactory_ctor
 

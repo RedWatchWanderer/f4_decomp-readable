@@ -15,6 +15,8 @@
 #include "shared/ShaderMacro.h"
 #include "shared/BSShader.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "fields/BSImagespaceShaderCopyScaleBias.h"
+#include "fields/BSImagespaceShaderCopyVisAlpha.h"
 
 // @f4 0x142803280
 namespace ns_BSImagespaceShaderHUDGlassCopy_GetImagespaceFXMacros {
@@ -1445,14 +1447,14 @@ Result1* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void*, unsigned
 {
 	Localm18 kLocalm18;
 	BSGraphics_CheckCurrentThread();
-	Result1* r1 = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
-	unsigned __int64 v0 = r1->u0;
+	Result1* vertexShader = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	unsigned __int64 v0 = vertexShader->u0;
 	if (v0)
 	{
 	BSGraphics_pContext->V14(v0, 0, 4, 0, &kLocalm18);
-	r1->u8 = kLocalm18.u0;
+	vertexShader->u8 = kLocalm18.u0;
 	}
-	return r1;
+	return vertexShader;
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_VertexShader
 
@@ -1659,7 +1661,7 @@ namespace ns_BSImagespaceShaderCopyScaleBias_PreRender {
 extern "C" void ImageSpaceTexture_SetClampMode(void* rcx, uint32_t edx);
 
 void BSImagespaceShaderCopyScaleBias_PreRender(void* rcx) {
-    void* ptr_160 = *(void**)((uint8_t*)rcx + 0x160);
+    void* ptr_160 = *(void* *)&((fields::BSImagespaceShaderCopyScaleBias *)rcx)->pTextures_m_pBase;
     void* ptr_8 = *(void**)((uint8_t*)ptr_160 + 0x8);
     uint32_t edx = 3;
 
@@ -1672,7 +1674,7 @@ namespace ns_BSImagespaceShaderCopyVisAlpha_PreRender {
 extern "C" void ImageSpaceTexture_SetClampMode(void* rcx, uint32_t edx);
 
 void BSImagespaceShaderCopyVisAlpha_PreRender(void* rcx) {
-    void* ptr_160 = *(void**)((uint8_t*)rcx + 0x160);
+    void* ptr_160 = *(void* *)&((fields::BSImagespaceShaderCopyVisAlpha *)rcx)->pTextures_m_pBase;
     void* ptr_8 = *(void**)((uint8_t*)ptr_160 + 0x8);
     uint32_t edx = 3;
 
@@ -2754,7 +2756,7 @@ void BSGraphics_RenderTargetManager_SetCurrentViewportDefault(uint8_t*);
 void BSRenderPass_ctor_BSShader(uint8_t*, uint8_t*, uint8_t*, uint8_t*, uint32_t, uint8_t, uint8_t*);
 void BSRenderPass_dtor(uint8_t*);
 
-void BSImagespaceShaderVLSSliceScatterInterp_Render(uint8_t* self, uint8_t* a1, uint8_t* a2)
+void BSImagespaceShaderVLSSliceScatterInterp_Render(uint8_t* self, uint8_t* apGeometry, uint8_t* a2)
 {
     uint64_t l68[12];
     uint64_t v0;
@@ -2789,7 +2791,7 @@ void BSImagespaceShaderVLSSliceScatterInterp_Render(uint8_t* self, uint8_t* a1, 
         *(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xac) = 0;
         ((uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xb4))[0] = 0xff;
     }
-    BSRenderPass_ctor_BSShader(((uint8_t*)l68), (self - 0x118), 0, a1, 0, (uint8_t)0x0, 0);
+    BSRenderPass_ctor_BSShader(((uint8_t*)l68), (self - 0x118), 0, apGeometry, 0, (uint8_t)0x0, 0);
     BSBatchRenderer_RenderPassImmediately(((uint8_t*)l68), 0, false);
     BSRenderPass_dtor(((uint8_t*)l68));
 }

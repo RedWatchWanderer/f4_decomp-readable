@@ -104,8 +104,8 @@ void Umbra_Tome_getBounds(Object* apThis, Arg1* apArg1, Arg2* apArg2)
 	apArg1->u8 = apThis->u1c;
 	apArg2->u0 = apThis->u20;
 	apArg2->u4 = apThis->u24;
-	unsigned int v0 = apThis->u28;
-	apArg2->u8 = v0;
+	unsigned int u282 = apThis->u28;
+	apArg2->u8 = u282;
 }
 }   // namespace ns_Umbra_Tome_getBounds
 

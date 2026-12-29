@@ -39,7 +39,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-uint64_t * hknpMaskedShape_ctor_hknpShape(uint64_t * __restrict a1)
+uint64_t * hknpMaskedShape_ctor_hknpShape(uint64_t * __restrict self)
 {
 
   int64_t l2;
@@ -47,20 +47,20 @@ uint64_t * hknpMaskedShape_ctor_hknpShape(uint64_t * __restrict a1)
 
 
   hknpDecoratorShape_ctor_hknpShape();
-  *a1 = (uint64_t)(&PTR_hknpMaskedShape_vftable);
-  hknpMaskedShape_MaskWrapper_ctor(a1 + 9);
-  a1[0xb] = 0;
-  *(0xc + a1) = 0;
-  l2 = a1[6];
+  *self = (uint64_t)(&PTR_hknpMaskedShape_vftable);
+  hknpMaskedShape_MaskWrapper_ctor(self + 9);
+  self[0xb] = 0;
+  *(0xc + self) = 0;
+  l2 = self[6];
   HkAddReference((void *)l2);
-  *(uint8_t *)(0x12 + (int64_t)a1) = 0;
-  auto t1 = *(a1 + 6);
-  u3 = (**(code_t **)(*(int64_t *)a1[6] + 0x98))(t1);
-  *(a1 + 10) = (uint64_t)(a1);
-  *(uint32_t *)(a1 + 7) = 0;
-  *(a1 + 8) = u3;
-  *(uint32_t *)(0xd + a1) = 0;
-  return a1;
+  *(uint8_t *)(0x12 + (int64_t)self) = 0;
+  auto t1 = *(self + 6);
+  u3 = (**(code_t **)(*(int64_t *)self[6] + 0x98))(t1);
+  *(self + 10) = (uint64_t)(self);
+  *(uint32_t *)(self + 7) = 0;
+  *(self + 8) = u3;
+  *(uint32_t *)(0xd + self) = 0;
+  return self;
 }
 }   // namespace ns_hknpMaskedShape_ctor_hknpShape
 

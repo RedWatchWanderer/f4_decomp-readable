@@ -50,8 +50,8 @@ void NiPSysPlanarCollider_CopyMembers(Object* apThis, Arg1* apArg1)
 	apArg1->u58 = apThis->u58;
 	apArg1->u5c = apThis->u5c;
 	apArg1->u60 = apThis->u60;
-	unsigned int v0 = apThis->u64;
-	apArg1->u64 = v0;
+	unsigned int u642 = apThis->u64;
+	apArg1->u64 = u642;
 }
 }   // namespace ns_NiPSysPlanarCollider_CopyMembers
 

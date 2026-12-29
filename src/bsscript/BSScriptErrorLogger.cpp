@@ -133,12 +133,12 @@ uint64_t BSTEventSource_BSScript_LogEvent_dtor(uint64_t);
 
 extern unsigned char BSScript_ErrorLogger_vftable[];
 
-uint64_t BSScript_ErrorLogger_dtor(uint64_t arg1)
+uint64_t BSScript_ErrorLogger_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x78) - 0x78) = reinterpret_cast<uintptr_t>(BSScript_ErrorLogger_vftable);
-    BSTScatterTableBase_dtor_PerThreadErrorCounts((arg1 + 0x78));
-    BSFixedString_dtor(arg1 + 0x60);
-    return BSTEventSource_BSScript_LogEvent_dtor(arg1 + 0x8);
+    *reinterpret_cast<uint64_t*>((self + 0x78) - 0x78) = reinterpret_cast<uintptr_t>(BSScript_ErrorLogger_vftable);
+    BSTScatterTableBase_dtor_PerThreadErrorCounts((self + 0x78));
+    BSFixedString_dtor(self + 0x60);
+    return BSTEventSource_BSScript_LogEvent_dtor(self + 0x8);
 }
 }   // namespace ns_BSScript_ErrorLogger_dtor
 
@@ -955,13 +955,13 @@ void BSFixedString_dtor(void* dst);
 
 // Prepares the cached-error-message wrapper for this entry, hands it to the message
 // dispatcher together with the argument record's payload, and tears the queue member down.
-void BSScript_CacheMessageAndCall_lambda_c7936a9e_lambda_fc1d8fe8(void* self, Args* arg2) {
+void BSScript_CacheMessageAndCall_lambda_c7936a9e_lambda_fc1d8fe8(void* self, Args* aFunctionToCall) {
     CachedErrorMessageImpl cemi;
     cemi.vfptr = &BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_vftable;
     cemi.owner = self;
     Local2 local2;
     BSFixedString_ctor(&local2);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arg2->field08, &cemi, arg2->field00);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(aFunctionToCall->field08, &cemi, aFunctionToCall->field00);
     BSFixedString_dtor(&local2);
 }
 }   // namespace ns_BSScript_CacheMessageAndCall_lambda_c7936a9e_lambda_fc1d8fe8
@@ -2003,10 +2003,10 @@ void BSFixedString_dtor(char*);
 extern char BSScript_ICachedErrorMessage_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_dtor(char* arg0)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_dtor(char* self)
 {
-    BSFixedString_dtor((arg0 + 0x10));
-    *reinterpret_cast<char**>(arg0) = BSScript_ICachedErrorMessage_vftable;
+    BSFixedString_dtor((self + 0x10));
+    *reinterpret_cast<char**>(self) = BSScript_ICachedErrorMessage_vftable;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_96ccd348_dtor
 
@@ -2016,10 +2016,10 @@ void BSFixedString_dtor(char*);
 extern char BSScript_ICachedErrorMessage_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_dtor(char* arg0)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_dtor(char* self)
 {
-    BSFixedString_dtor((arg0 + 0x10));
-    *reinterpret_cast<char**>(arg0) = BSScript_ICachedErrorMessage_vftable;
+    BSFixedString_dtor((self + 0x10));
+    *reinterpret_cast<char**>(self) = BSScript_ICachedErrorMessage_vftable;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_dtor
 

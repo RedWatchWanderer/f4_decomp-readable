@@ -1213,18 +1213,18 @@ void dumpAttributes(int64_t argument1,uint64_t argument2)
 {
   uint64_t value1;
   uint64_t value2;
-  int64_t value3;
-  int value4;
+  int64_t index2;
+  int index;
   uint8_t buffer8 [8];
   uint64_t frame28[2];
 
   value1 = hkXmlStreamParser_getBlockName((uint64_t)(argument1), (uint64_t)(frame28));
   operator_shl((uint64_t)(argument2), (uint64_t)(value1));
-  value4 = 0;
+  index = 0;
   if (0 < *(int *)(argument1 + 0x30)) {
-    value3 = 0;
+    index2 = 0;
     do {
-      value1 = *(uint64_t *)(value3 + *(int64_t *)(argument1 + 0x28));
+      value1 = *(uint64_t *)(index2 + *(int64_t *)(argument1 + 0x28));
       value2 = hkOstream_operator_shl_char_2((uint64_t)(argument2), (uint64_t)(str_empty_11));
       value2 = hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(value1));
       hkOstream_operator_shl_char_2((uint64_t)(value2), (uint64_t)(str_empty_8));
@@ -1232,9 +1232,9 @@ void dumpAttributes(int64_t argument1,uint64_t argument2)
       frame28[1] = 0;
       hkXmlStreamParser_getValue((uint64_t)(argument1), (uint64_t)(buffer8), (uint64_t)(value1), (uint64_t)(frame28));
       operator_shl((uint64_t)(argument2), (uint64_t)(frame28));
-      value4 = value4 + 1;
-      value3 = value3 + 8;
-    } while (value4 < *(int *)(argument1 + 0x30));
+      index = index + 1;
+      index2 = index2 + 8;
+    } while (index < *(int *)(argument1 + 0x30));
   }
   return;
 }

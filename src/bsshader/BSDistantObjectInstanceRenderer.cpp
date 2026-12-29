@@ -1265,7 +1265,7 @@ void BSTArrayBase_dtor(uint8_t*);
 void BSTArrayHeapAllocator_Deallocate(uint8_t*);
 void BSTArrayHeapAllocator_dtor(uint8_t*);
 
-void BSTArray_dtor_InstancedGeom(uint8_t* a0)
+void BSTArray_dtor_InstancedGeom(uint8_t* self)
 {
     uint64_t v0;
     uint64_t v1;
@@ -1273,12 +1273,12 @@ void BSTArray_dtor_InstancedGeom(uint8_t* a0)
     uint64_t v3;
     uint64_t t0;
     uint64_t t1;
-    int32_t r2;
-    t0 = *(uint64_t*)(a0);
+    int32_t interlockedDecrement;
+    t0 = *(uint64_t*)(self);
     if ((t0 != (uint64_t)0)) {
-        if ((*(uint32_t*)(a0 + 0x10) != 0)) {
+        if ((*(uint32_t*)(self + 0x10) != 0)) {
             v0 = (t0 + (uint64_t)0x10);
-            v1 = (uint64_t)*(uint32_t*)(a0 + 0x10);
+            v1 = (uint64_t)*(uint32_t*)(self + 0x10);
             do {
                 if ((*(uint64_t*)((uint8_t*)(uint8_t*)v0) != (uint64_t)0)) {
                     BSTArrayHeapAllocator_Deallocate((uint8_t*)v0);
@@ -1288,8 +1288,8 @@ void BSTArray_dtor_InstancedGeom(uint8_t* a0)
                 BSTArrayHeapAllocator_dtor((uint8_t*)v0);
                 t1 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 - 0x8);
                 if ((t1 != (uint64_t)0)) {
-                    r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-                    if ((r2 == 0)) {
+                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+                    if ((interlockedDecrement == 0)) {
                         ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
                     }
                 }
@@ -1300,14 +1300,14 @@ void BSTArray_dtor_InstancedGeom(uint8_t* a0)
         } else {
             v2 = t0;
         }
-        BSTArrayHeapAllocator_Deallocate(a0);
-        *(uint32_t*)(a0 + 0x10) = 0;
+        BSTArrayHeapAllocator_Deallocate(self);
+        *(uint32_t*)(self + 0x10) = 0;
         v3 = v2;
     } else {
         v3 = (uint64_t)0;
     }
-    BSTArrayBase_dtor((a0 + 0x10));
-    BSTArrayHeapAllocator_dtor(a0);
+    BSTArrayBase_dtor((self + 0x10));
+    BSTArrayHeapAllocator_dtor(self);
 }
 }   // namespace ns_BSTArray_dtor_InstancedGeom
 

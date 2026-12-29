@@ -161,15 +161,15 @@ public:
     virtual uint64_t Invoke(float) = 0;
 };
 
-uint64_t MovementMessageWarpToLocation_Write(uint64_t arg1, uint64_t arg2)
+uint64_t MovementMessageWarpToLocation_Write(uint64_t self, uint64_t arStream)
 {
-    BSPathingLocation_Write((arg1 + 16));
-    const float value3 = *reinterpret_cast<const float*>(arg1 + 0x40);
-    reinterpret_cast<DispatchInterface_24*>(arg2)->Invoke(value3);
-    const float value6 = *reinterpret_cast<const float*>(arg1 + 0x44);
-    reinterpret_cast<DispatchInterface_32*>(arg2)->Invoke(value6);
-    const float value9 = *reinterpret_cast<const float*>(arg1 + 0x48);
-    return reinterpret_cast<DispatchInterface_4a*>(arg2)->Invoke(value9);
+    BSPathingLocation_Write((self + 16));
+    const float value3 = *reinterpret_cast<const float*>(self + 0x40);
+    reinterpret_cast<DispatchInterface_24*>(arStream)->Invoke(value3);
+    const float value6 = *reinterpret_cast<const float*>(self + 0x44);
+    reinterpret_cast<DispatchInterface_32*>(arStream)->Invoke(value6);
+    const float value9 = *reinterpret_cast<const float*>(self + 0x48);
+    return reinterpret_cast<DispatchInterface_4a*>(arStream)->Invoke(value9);
 }
 }   // namespace ns_MovementMessageWarpToLocation_Write
 
@@ -192,12 +192,12 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t MovementMessageWarpToLocation_Read(uint64_t arg1, uint64_t arg2)
+uint64_t MovementMessageWarpToLocation_Read(uint64_t self, uint64_t arStream)
 {
-    BSPathingLocation_Read((arg1 + 16));
-    reinterpret_cast<DispatchInterface_23*>(arg2)->Invoke(arg1 + 0x40);
-    reinterpret_cast<DispatchInterface_30*>(arg2)->Invoke(arg1 + 0x44);
-    return reinterpret_cast<DispatchInterface_47*>(arg2)->Invoke(arg1 + 0x48);
+    BSPathingLocation_Read((self + 16));
+    reinterpret_cast<DispatchInterface_23*>(arStream)->Invoke(self + 0x40);
+    reinterpret_cast<DispatchInterface_30*>(arStream)->Invoke(self + 0x44);
+    return reinterpret_cast<DispatchInterface_47*>(arStream)->Invoke(self + 0x48);
 }
 }   // namespace ns_MovementMessageWarpToLocation_Read
 

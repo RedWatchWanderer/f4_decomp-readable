@@ -44,17 +44,17 @@ bool BGSGameScriptArgumentHelpers_lambda_4b841932_operator_call(void* context, M
 // @f4 0x1412c5840
 namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(char* arg0, char* arg1, char* arg2)
+char* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(char* self, char* apArg, char* arVM)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(arg0) = value1;
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(apArg);
+    *reinterpret_cast<char**>(self) = value1;
+    char* value2 = *reinterpret_cast<char**>(apArg);
     if (value2 != 0) {
-        long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
     }
-    *reinterpret_cast<char**>(arg0) = value2;
-    *reinterpret_cast<char**>((arg0 + 0x8)) = arg2;
-    return arg0;
+    *reinterpret_cast<char**>(self) = value2;
+    *reinterpret_cast<char**>((self + 0x8)) = arVM;
+    return self;
 }
 }   // namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer
 
@@ -196,35 +196,35 @@ bool GameScript_SingleObjectRefrHandleArgument_operator_call(GameScript::SingleO
 // @f4 0x1412c5950
 namespace ns_GameScript_SingleActorArgument_ctor_NiPointer {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_SingleActorArgument_ctor_NiPointer(char* arg0, char* arg1, char* arg2)
+char* GameScript_SingleActorArgument_ctor_NiPointer(char* self, char* apArg, char* arVM)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(arg0) = value1;
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(apArg);
+    *reinterpret_cast<char**>(self) = value1;
+    char* value2 = *reinterpret_cast<char**>(apArg);
     if (value2 != 0) {
-        long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
     }
-    *reinterpret_cast<char**>(arg0) = value2;
-    *reinterpret_cast<char**>((arg0 + 0x8)) = arg2;
-    return arg0;
+    *reinterpret_cast<char**>(self) = value2;
+    *reinterpret_cast<char**>((self + 0x8)) = arVM;
+    return self;
 }
 }   // namespace ns_GameScript_SingleActorArgument_ctor_NiPointer
 
 // @f4 0x1412c5980
 namespace ns_GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(char* arg0, char* arg1)
+char* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(char* self, char* aOther)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    *reinterpret_cast<char**>(arg0) = value1;
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(aOther);
+    *reinterpret_cast<char**>(self) = value1;
+    char* value2 = *reinterpret_cast<char**>(aOther);
     if (value2 != 0) {
-        long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x28)));
     }
-    *reinterpret_cast<char**>(arg0) = value2;
-    char* value4 = *reinterpret_cast<char**>((arg1 + 0x8));
-    *reinterpret_cast<char**>((arg0 + 0x8)) = value4;
-    return arg0;
+    *reinterpret_cast<char**>(self) = value2;
+    char* value4 = *reinterpret_cast<char**>((aOther + 0x8));
+    *reinterpret_cast<char**>((self + 0x8)) = value4;
+    return self;
 }
 }   // namespace ns_GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers
 

@@ -413,14 +413,14 @@ struct BGSSaveLoadFileEntry_SetLocation_Struct
     void* unk18;
 };
 
-extern "C" void BGSSaveLoadFileEntry_SetLocation(BGSSaveLoadFileEntry_SetLocation_Struct* self, void* param_rdx)
+extern "C" void BGSSaveLoadFileEntry_SetLocation(BGSSaveLoadFileEntry_SetLocation_Struct* self, void* apString)
 {
     void* old = self->unk18;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
-    self->unk18 = param_rdx;
+    self->unk18 = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetLocation
 
@@ -432,15 +432,15 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_SetPlayTime(char* arg0, char* arg1)
+void BGSSaveLoadFileEntry_SetPlayTime(char* self, char* apString)
 {
     uint32_t value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x20));
+    char* value2 = *reinterpret_cast<char**>((self + 0x20));
     if (value1 != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    *reinterpret_cast<char**>((arg0 + 0x20)) = arg1;
+    *reinterpret_cast<char**>((self + 0x20)) = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayTime
 
@@ -452,15 +452,15 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_SetPlayerName(char* arg0, char* arg1)
+void BGSSaveLoadFileEntry_SetPlayerName(char* self, char* apString)
 {
     uint32_t value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
+    char* value2 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    *reinterpret_cast<char**>((arg0 + 0x8)) = arg1;
+    *reinterpret_cast<char**>((self + 0x8)) = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayerName
 
@@ -472,15 +472,15 @@ extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadFileEntry_SetRaceName(char* arg0, char* arg1)
+void BGSSaveLoadFileEntry_SetRaceName(char* self, char* apString)
 {
     uint32_t value1 = MemoryManager_Instance_uiinitFence;
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x28));
+    char* value2 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    *reinterpret_cast<char**>((arg0 + 0x28)) = arg1;
+    *reinterpret_cast<char**>((self + 0x28)) = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetRaceName
 

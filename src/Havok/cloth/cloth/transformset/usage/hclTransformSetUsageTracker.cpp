@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "shared/hkBitFieldStorage.h"
 #include "havok_base.h"
+#include "fields/hclTransformSetUsageTracker.h"
 
 // @f4 0x141fb1540
 namespace ns_hclTransformSetUsageTracker_flagAllTransformsRead {
@@ -119,15 +120,15 @@ void BitTableHolder::hclTransformSetUsageTracker_flagTransformRead(int x, int bi
 
 // @f4 0x141fb1680
 namespace ns_hclTransformSetUsageTracker_flagTransformWritten {
-void hclTransformSetUsageTracker_flagTransformWritten(int64_t argument1,int argument2,int argument3,int argument4)
+void hclTransformSetUsageTracker_flagTransformWritten(int64_t self,int transformSetIndex,int transformIndex,int component)
 {
   uint32_t *value1;
 
   value1 = (uint32_t *)(*(int64_t *)
-                      (*(int64_t *)(argument1 + 8) + 0x30 +
-                       ((int64_t)argument4 + (int64_t)argument2 * 2) * 0x48) +
-                      ((int64_t)argument3 >> 5) * 4);
-  *value1 = *value1 | 1 << (argument3 & 0x1f);
+                      (*(int64_t *)&((fields::hclTransformSetUsageTracker *)self)->m_transformSetTransformUsage_m_data + 0x30 +
+                       ((int64_t)component + (int64_t)transformSetIndex * 2) * 0x48) +
+                      ((int64_t)transformIndex >> 5) * 4);
+  *value1 = *value1 | 1 << (transformIndex & 0x1f);
   return;
 }
 }   // namespace ns_hclTransformSetUsageTracker_flagTransformWritten

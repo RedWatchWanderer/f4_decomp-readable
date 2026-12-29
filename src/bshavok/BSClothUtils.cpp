@@ -136,8 +136,8 @@ void BSClothUtils_CacheCurrentAVObjectName(Object* apThis)
 	unsigned __int64 v0;
 	if (r1)
 	{
-	unsigned __int64 r2 = NiStringExtraData_ctor(r1, &apThis->k10);
-	v0 = r2;
+	unsigned __int64 k102 = NiStringExtraData_ctor(r1, &apThis->k10);
+	v0 = k102;
 	}
 	else
 	{
@@ -205,11 +205,11 @@ struct BSClothUtils_BSInstantiationInput_ctor_Struct {
     uint32_t unk5c;
 };
 
-extern "C" BSClothUtils_BSInstantiationInput_ctor_Struct* BSClothUtils_BSInstantiationInput_ctor(BSClothUtils_BSInstantiationInput_ctor_Struct* self, uint64_t a2, uint64_t a3, uint64_t a4, const uint8_t* src)
+extern "C" BSClothUtils_BSInstantiationInput_ctor_Struct* BSClothUtils_BSInstantiationInput_ctor(BSClothUtils_BSInstantiationInput_ctor_Struct* self, uint64_t apRoot3d, uint64_t arSkeletonSet, uint64_t apClothInstance, const uint8_t* src)
 {
     self->unk00 = 0;
-    self->unk08 = a2;
-    self->unk10 = a3;
+    self->unk08 = apRoot3d;
+    self->unk10 = arSkeletonSet;
     __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(src));
     _mm_store_ps(reinterpret_cast<float*>(self->unk20), v0);
     __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(src + 0x10));
@@ -218,7 +218,7 @@ extern "C" BSClothUtils_BSInstantiationInput_ctor_Struct* BSClothUtils_BSInstant
     _mm_store_ps(reinterpret_cast<float*>(self->unk20 + 0x20), v2);
     self->unk5c = 0x3F800000U;
     __m128 v3 = _mm_load_ps(reinterpret_cast<const float*>(src + 0x30));
-    self->unk00 = a4;
+    self->unk00 = apClothInstance;
     _mm_store_ps(reinterpret_cast<float*>(self->unk50), v3);
     return self;
 }
@@ -343,7 +343,7 @@ void BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(__int64, __int64);
 __int64 BSClothUtils_BSTriShapeBuffer_ctor(__int64, __int64, __int64);
 __int64 BSTObjectArena_Reserve_BSClothUtils(__int64);
 
-__int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 a0, __int64 a1)
+__int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 self, __int64 apBufferDefinition)
 {
     struct { __int64 q[4]; } lframe;
     __int64 v1005;
@@ -365,7 +365,7 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 a0,
     __int64 v1031;
     __int64 v1045;
     __int64 v1046;
-    __int64 v1051;
+    __int64 bSClothUtils;
     __int64 v1060;
     __int64 v1061;
     __int64 v1075;
@@ -385,15 +385,15 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 a0,
     __int64 v1130;
     __int64 v1135;
     __int64 v1144;
-    v1005 = (__int64)((__int64)(a0) + (__int64)40);
-    v1006 = (__int64)((__int64)(a1));
+    v1005 = (__int64)((__int64)(self) + (__int64)40);
+    v1006 = (__int64)((__int64)(apBufferDefinition));
     v1007 = (__int64)((__int64)&v_lh0);
-    v1008 = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(self));
     v1009 = (__int64)((__int64)&lframe);
     v1010 = (unsigned int)((unsigned int)0);
     v1011 = (__int64)(v1005);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1007);
-    (&lframe.q[1])[0] = (__int64)((__int64)(a1));
+    (&lframe.q[1])[0] = (__int64)((__int64)(apBufferDefinition));
     v_lh0 = (__int64)(v1010);
     BSTObjectArena_ForEach_BSClothUtils((__int64)(v1011), (__int64)(v1009));
     v1025 = (__int64)(v_lh0);
@@ -413,13 +413,13 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 a0,
             v1045 = (__int64)(v_lh1);
             if (v1045 != (__int64)0) {
                 v1046 = (__int64)(v1005);
-                v1051 = (__int64)BSTObjectArena_Reserve_BSClothUtils((__int64)(v1046));
-                v1060 = (__int64)(v1051);
-                if (v1051 != (__int64)0) {
-                    v1061 = (__int64)(v1051 + (__int64)32);
-                    *(__int64*)((char*)(v1051) + 8) = (__int64)(v1010);
-                    *(__int64*)((char*)(v1051) + 16) = (__int64)(v1010);
-                    *(int*)((char*)(v1051) + 24) = (int)((unsigned int)(v1010));
+                bSClothUtils = (__int64)BSTObjectArena_Reserve_BSClothUtils((__int64)(v1046));
+                v1060 = (__int64)(bSClothUtils);
+                if (bSClothUtils != (__int64)0) {
+                    v1061 = (__int64)(bSClothUtils + (__int64)32);
+                    *(__int64*)((char*)(bSClothUtils) + 8) = (__int64)(v1010);
+                    *(__int64*)((char*)(bSClothUtils) + 16) = (__int64)(v1010);
+                    *(int*)((char*)(bSClothUtils) + 24) = (int)((unsigned int)(v1010));
                     BSTArrayBase_ctor((__int64)(v1061));
                 } else {
                     v1060 = (__int64)(v1010);
@@ -2275,8 +2275,8 @@ extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, s
 unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apArg1->u10 & 0xfffffffffffffffe;
-	unsigned int r0 = hkStringPtr_getLength(&apArg1->u10);
-	unsigned int r1 = (unsigned int)strncmp((const char*)apThis->u8, (const char*)v0, (int)((unsigned int)r0));
+	unsigned int u102 = hkStringPtr_getLength(&apArg1->u10);
+	unsigned int r1 = (unsigned int)strncmp((const char*)apThis->u8, (const char*)v0, (int)((unsigned int)u102));
 	Type2_0* v2;
 	v2 = (Type2_0*)r1;
 	if (!(unsigned int)r1)
@@ -2324,8 +2324,8 @@ extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, s
 unsigned int BSClothUtils_lambda_0e919126_operator_call(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apThis->p8->u10 & 0xfffffffffffffffe;
-	unsigned int r0 = hkStringPtr_getLength(&apThis->p8->u10);
-	unsigned int r1 = (unsigned int)strncmp((const char*)apArg1->u0, (const char*)v0, (int)((unsigned int)r0));
+	unsigned int u102 = hkStringPtr_getLength(&apThis->p8->u10);
+	unsigned int r1 = (unsigned int)strncmp((const char*)apArg1->u0, (const char*)v0, (int)((unsigned int)u102));
 	Type3_0* v2;
 	v2 = (Type3_0*)r1;
 	if (!(unsigned int)r1)
@@ -5529,14 +5529,12 @@ public:
 // src: PC_PDB_2019 0x141db3e60
 hkResult BSTriShapeBuffer::notifyBeginAccess(const hclBufferUsage&)
 {
-#if defined(__clang__) && defined(_WIN32)
-    static_assert(__builtin_offsetof(hclBuffer, ptr10) == 0x10, "positions");
-    static_assert(__builtin_offsetof(hclBuffer, ptr38) == 0x38, "normals");
-    static_assert(__builtin_offsetof(hclBuffer, ptr50) == 0x50, "tangents");
-    static_assert(__builtin_offsetof(hclBuffer, ptr68) == 0x68, "binormals");
-    static_assert(__builtin_offsetof(hclBuffer, m80) == 0x80, "transform");
-    static_assert(__builtin_offsetof(BSTriShapeBuffer, spTriShape) == 0x110, "shape");
-#endif
+    static_assert(offsetof(hclBuffer, ptr10) == 0x10, "positions");
+    static_assert(offsetof(hclBuffer, ptr38) == 0x38, "normals");
+    static_assert(offsetof(hclBuffer, ptr50) == 0x50, "tangents");
+    static_assert(offsetof(hclBuffer, ptr68) == 0x68, "binormals");
+    static_assert(offsetof(hclBuffer, m80) == 0x80, "transform");
+    static_assert(offsetof(BSTriShapeBuffer, spTriShape) == 0x110, "shape");
     ptr10 = pPositionBuffer;
     ptr38 = pNormalBuffer;
     ptr68 = pBiNormalBuffer;

@@ -55,11 +55,11 @@ extern char* nsStartMenu_InputMapping_RemappingHandler_G_strRemapEventName;
 extern char* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_StartRemapMode(char* arg0, char* arg1, char* arg2)
+void StartMenuBase_StartRemapMode(char* self, char* astrRemapEventName, char* arEntryList)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
     BSInputEventQueue_RestartTimeCount(value1, nsStartMenu_InputMapping_RemappingHandler_G);
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x40));
+    char* value3 = *reinterpret_cast<char**>((self + 0x40));
     if (value3 != 0) {
         Scaleform_RefCountImpl_AddRef(value3);
     }
@@ -68,9 +68,9 @@ void StartMenuBase_StartRemapMode(char* arg0, char* arg1, char* arg2)
         Scaleform_GFx_Movie_Release(value6);
     }
     nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject = value3;
-    nsStartMenu_InputMapping_RemappingHandler_G_strRemapEventName = arg1;
-    Scaleform_GFx_Value_operator_assign(nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterface, arg2);
-    Scaleform_GFx_Value_operator_assign(nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface, (arg0 + 0x20));
+    nsStartMenu_InputMapping_RemappingHandler_G_strRemapEventName = astrRemapEventName;
+    Scaleform_GFx_Value_operator_assign(nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterface, arEntryList);
+    Scaleform_GFx_Value_operator_assign(nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface, (self + 0x20));
 }
 }   // namespace ns_StartMenuBase_StartRemapMode
 
@@ -144,7 +144,7 @@ extern uint32_t UserEvents_QMove_local_static_guard;
 extern uint8_t bInvertMovementThumbstick_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_ResetControlsToDefaults(char* arg0)
+void StartMenuBase_ResetControlsToDefaults(char* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
     ControlMap_ClearRemappings(value1);
@@ -161,7 +161,7 @@ void StartMenuBase_ResetControlsToDefaults(char* arg0)
         uint32_t value10 = 0xC - 0xa;
         ControlMap_RemapButton(value9, UserEvents_QMove_MoveStr, value10, 0xC);
     }
-    *reinterpret_cast<uint8_t*>((arg0 + 0x221)) = 1;
+    *reinterpret_cast<uint8_t*>((self + 0x221)) = 1;
 }
 }   // namespace ns_StartMenuBase_ResetControlsToDefaults
 

@@ -431,16 +431,16 @@ struct Array {
 extern uint32_t BSTArrayBase_AddUninitialized(void* a1, Functor* a2, uint32_t a3, uint32_t a4);
 extern void BSPathingNode_ctor_2(void* a1, const void* a2);
 
-uint32_t BSTArray_BSPathingNode_BSScrapArrayAllocator_Add(Array* a1, const void* a2) {
+uint32_t BSTArray_BSPathingNode_BSScrapArrayAllocator_Add(Array* self, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.m_o08 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a1->m_o18, &functor, a1->m_o10, 0x48);
+    functor.m_o08 = self;
+    uint32_t idx = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x48);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFF) {
-        Elem* dst = a1->m_o08 + idx;
+        Elem* dst = self->m_o08 + idx;
         if (dst) {
-            BSPathingNode_ctor_2(dst, a2);
+            BSPathingNode_ctor_2(dst, aValue);
         }
     }
     return idx;
@@ -480,9 +480,9 @@ struct Type3_0
 
 unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
+	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
 	unsigned int v1 = (unsigned int)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
@@ -842,8 +842,8 @@ unsigned char BSPathManager_CheckUpdateTime(Object* apThis)
 {
 	if (apThis->u10)
 	{
-	unsigned __int64 r0 = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = r0 - apThis->u8;
+	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
+	unsigned __int64 v0 = timer - apThis->u8;
 	if ((__int64)(v0) > (__int64)apThis->u10)
 	{
 	return 1;

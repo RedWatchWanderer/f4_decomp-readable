@@ -6,6 +6,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "Setting.h"
+#include "fields/TESGrass.h"
 
 // @f4 0x14031a7b0
 namespace ns_TESGrass_ctor {
@@ -846,7 +847,7 @@ namespace ns_TESGrass_GetDensity {
 
 unsigned char TESGrass_GetDensity(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x98);
+    return ((fields::TESGrass *)self)->Data_cDensity;
 }
 }   // namespace ns_TESGrass_GetDensity
 
@@ -955,7 +956,7 @@ namespace ns_TESGrass_GetMaxSlopeDegrees {
 
 unsigned char TESGrass_GetMaxSlopeDegrees(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x9a);
+    return ((fields::TESGrass *)self)->Data_cMaxSlopeDegrees;
 }
 }   // namespace ns_TESGrass_GetMaxSlopeDegrees
 
@@ -1005,7 +1006,7 @@ namespace ns_TESGrass_GetMinSlopeDegrees {
 
 unsigned char TESGrass_GetMinSlopeDegrees(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x99);
+    return ((fields::TESGrass *)self)->Data_cMinSlopeDegrees;
 }
 }   // namespace ns_TESGrass_GetMinSlopeDegrees
 

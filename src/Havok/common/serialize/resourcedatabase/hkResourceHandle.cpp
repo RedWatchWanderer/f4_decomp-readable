@@ -16,6 +16,8 @@
 #include "shared/hkObj.h"
 #include "shared/hkRefObj.h"
 #include "shared/hkStringMapOperations.h"
+#include "fields/hkMemoryResourceHandle.h"
+#include "fields/hkMemoryResourceContainer.h"
 
 // @f4 0x141ef7940
 namespace ns_hkResourceContainer_findAllResourceRecursively {
@@ -265,16 +267,16 @@ namespace ns_hkMemoryResourceHandle_ctor_hkResourceHandle {
 extern uint8_t hkMemoryResourceHandle_vftable[];
 extern void hkStringPtr_ctor(uint64_t);
 
-uint64_t * hkMemoryResourceHandle_ctor_hkResourceHandle(uint64_t *argument1)
+uint64_t * hkMemoryResourceHandle_ctor_hkResourceHandle(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(hkMemoryResourceHandle_vftable);
-  argument1[2] = 0;
-  hkStringPtr_ctor((uint64_t)(argument1 + 3));
-  argument1[4] = 0;
-  *(uint32_t *)(argument1 + 5) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x2c) = 0x80000000;
-  return argument1;
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *self = reinterpret_cast<uint64_t>(hkMemoryResourceHandle_vftable);
+  self[2] = 0;
+  hkStringPtr_ctor((uint64_t)(self + 3));
+  self[4] = 0;
+  *(uint32_t *)(self + 5) = 0;
+  *(uint32_t *)&((fields::hkMemoryResourceHandle *)self)->m_references_m_capacityAndFlags = 0x80000000;
+  return self;
 }
 }   // namespace ns_hkMemoryResourceHandle_ctor_hkResourceHandle
 
@@ -420,19 +422,19 @@ namespace ns_hkMemoryResourceContainer_ctor_char {
 extern uint8_t hkMemoryResourceContainer_vftable[];
 extern void hkStringPtr_ctor_char(uint64_t);
 
-uint64_t * hkMemoryResourceContainer_ctor_char(uint64_t *argument1)
+uint64_t * hkMemoryResourceContainer_ctor_char(uint64_t *self)
 {
-  *(uint32_t *)(argument1 + 1) = 0xffff0001;
-  *argument1 = reinterpret_cast<uint64_t>(hkMemoryResourceContainer_vftable);
-  hkStringPtr_ctor_char((uint64_t)(argument1 + 2));
-  argument1[3] = 0;
-  argument1[4] = 0;
-  *(uint32_t *)(argument1 + 5) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x2c) = 0x80000000;
-  argument1[6] = 0;
-  *(uint32_t *)(argument1 + 7) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x3c) = 0x80000000;
-  return argument1;
+  *(uint32_t *)(self + 1) = 0xffff0001;
+  *self = reinterpret_cast<uint64_t>(hkMemoryResourceContainer_vftable);
+  hkStringPtr_ctor_char((uint64_t)(self + 2));
+  self[3] = 0;
+  self[4] = 0;
+  *(uint32_t *)(self + 5) = 0;
+  *(uint32_t *)&((fields::hkMemoryResourceContainer *)self)->m_resourceHandles_m_capacityAndFlags = 0x80000000;
+  self[6] = 0;
+  *(uint32_t *)(self + 7) = 0;
+  *(uint32_t *)&((fields::hkMemoryResourceContainer *)self)->m_children_m_capacityAndFlags = 0x80000000;
+  return self;
 }
 }   // namespace ns_hkMemoryResourceContainer_ctor_char
 
@@ -633,18 +635,18 @@ void* hkContainerResourceMap_findObjectByName(Source* source, void* arg, void** 
 namespace ns_hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink {
 extern void hkStringPtr_ctor(uint64_t);
 
-void hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink(int64_t argument1,uint32_t argument2)
+void hkArrayUtil_construct_hkMemoryResourceHandle_ExternalLink(int64_t t,uint32_t n)
 {
   uint64_t value1;
 
-  if (0 < (int)argument2) {
-    value1 = (uint64_t)argument2;
+  if (0 < (int)n) {
+    value1 = (uint64_t)n;
     do {
-      if (argument1 != 0) {
-        hkStringPtr_ctor((uint64_t)(argument1));
-        hkStringPtr_ctor((uint64_t)(argument1 + 8));
+      if (t != 0) {
+        hkStringPtr_ctor((uint64_t)(t));
+        hkStringPtr_ctor((uint64_t)(t + 8));
       }
-      argument1 = argument1 + 0x10;
+      t = t + 0x10;
       value1 = value1 - 1;
     } while (value1 != 0);
   }
@@ -1088,10 +1090,10 @@ namespace ns_hkContainerResourceMap_dtor {
 extern uint8_t hkResourceMap_vftable[];
 extern void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(uint64_t);
 
-void hkContainerResourceMap_dtor(uint64_t *argument1)
+void hkContainerResourceMap_dtor(uint64_t *self)
 {
-  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((uint64_t)(argument1 + 1));
-  *argument1 = reinterpret_cast<uint64_t>(hkResourceMap_vftable);
+  hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor((uint64_t)(self + 1));
+  *self = reinterpret_cast<uint64_t>(hkResourceMap_vftable);
   return;
 }
 }   // namespace ns_hkContainerResourceMap_dtor

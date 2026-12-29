@@ -49,17 +49,17 @@ uint64_t NiMalloc_uint64(uint32_t);
 
 extern unsigned char NiMemStream_vftable[];
 
-uint64_t NiMemStream_ctor(uint64_t arg1)
+uint64_t NiMemStream_ctor(uint64_t self)
 {
     NiBinaryStream_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = 0x400;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiMemStream_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = 0x400;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiMemStream_vftable);
     const uint64_t callResult2 = NiMalloc_uint64(0x400);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = callResult2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint16_t*>(arg1 + 0x30) = static_cast<uint16_t>(0);
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = callResult2;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint16_t*>(self + 0x30) = static_cast<uint16_t>(0);
+    return self;
 }
 }   // namespace ns_NiMemStream_ctor
 
@@ -130,8 +130,8 @@ void NiMemStream_GetBufferInfo(Object* apThis, Arg1* apArg1)
 	apArg1->u10 = apThis->u20;
 	apArg1->u18 = apThis->u20;
 	apArg1->u20 = apThis->u18;
-	unsigned __int64 v0 = apThis->u18;
-	apArg1->u28 = v0;
+	unsigned __int64 u182 = apThis->u18;
+	apArg1->u28 = u182;
 }
 }   // namespace ns_NiMemStream_GetBufferInfo
 

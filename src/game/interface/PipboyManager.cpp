@@ -31,6 +31,7 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/BSTPointDefaultOps.h"
 #include "TESObjectREFR.h"
+#include "fields/PipboyManager.h"
 
 // @f4 0x140c1ecc0
 namespace ns_PipboyManager_lambda_3917b636_operator_call {
@@ -467,7 +468,7 @@ extern char* TaskQueueInterface_pInstance;
 extern uint32_t S3_PipboyManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyManager_PlayPipboyOpenAnim(char* arg0, char* arg1)
+void PipboyManager_PlayPipboyOpenAnim(char* self, char* arMenuToOpen)
 {
     uint32_t value1 = S3_PipboyManager;
     if ((value1 & 1) == 0) {
@@ -476,14 +477,14 @@ void PipboyManager_PlayPipboyOpenAnim(char* arg0, char* arg1)
         BSFixedString_ctor_char(strpipboyOpened, "pipboyOpened");
         atexit_atonexit(atexit_PipboyManager_PlayPipboyOpenAnim_strpipboyOpened);
     }
-    uint8_t value6 = *reinterpret_cast<uint8_t*>((arg0 + 0x1C6));
+    uint8_t value6 = *reinterpret_cast<uint8_t*>((self + 0x1C6));
     if (value6 == 0) {
-        *reinterpret_cast<uint8_t*>((arg0 + 0x1C6)) = 1;
-        BSFixedString_operator_assign((arg0 + 0x190), arg1);
+        *reinterpret_cast<uint8_t*>((self + 0x1C6)) = 1;
+        BSFixedString_operator_assign((self + 0x190), arMenuToOpen);
         char* value8 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         PlayerCamera_StartPipboyMode(value8, 0);
-        BSFixedString_operator_assign((arg0 + 0x198), strpipboyOpened);
-        PipboyManager_StartAnimationGraphListening(arg0);
+        BSFixedString_operator_assign((self + 0x198), strpipboyOpened);
+        PipboyManager_StartAnimationGraphListening(self);
         char* value12 = TaskQueueInterface_pInstance;
         TaskQueueInterface_QueueShowPipboy(value12, 0x7B);
     }
@@ -503,7 +504,7 @@ void* PipboyManager_PlayPipboyOpenAnim(OwnerType* owner, void* value);
 
 // Store the argument in the owner's slot, then chain through the two helpers.
 void* PipboyManager_PlayPipboyOpenTerminalAnim(OwnerType* owner, void* arg) {
-    *(void**)((char*)owner + 0x188) = arg;
+    *(void* *)&((fields::PipboyManager *)owner)->pTerminalToLoad = arg;
     void* value = InterfaceStrings_QTerminalMenu(owner, arg);
     return PipboyManager_PlayPipboyOpenAnim(owner, value);
 }
@@ -1339,9 +1340,9 @@ void PipboyManager_LowerPipboy(PipboyManager* apThis, int aeReason)
                     pParams = 0;
                 }
                 InventoryInterface_Handle_operator_assign(&pParams->m8, &apThis->hInspectRequestItem);
-                unsigned int value13 = apThis->InspectRequestStack;
+                unsigned int inspectRequestStack = apThis->InspectRequestStack;
                 pParams->m1c = 1;
-                pParams->m18 = value13;
+                pParams->m18 = inspectRequestStack;
                 BSUIMessageData_SendUIPtrMessage(InterfaceStrings_QExamineMenu(), 1, pParams);
             }
             else
@@ -1698,20 +1699,20 @@ extern char* StimpakObject_pForm;
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyManager_PlayItemAnimOnClose(char* arg0)
+void PipboyManager_PlayItemAnimOnClose(char* self)
 {
     struct Local60 {
         uint64_t f0;
         char* f8;
     };
     Local60 out1;
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x1B0));
+    char* value1 = *reinterpret_cast<char**>((self + 0x1B0));
     if (value1 != 0) {
         char* value2 = pPlayer_2;
         char* value3 = *reinterpret_cast<char**>((value2 + 0x300));
         uint8_t result4 = AIProcess_FindSpecialIdletoPlay(value3, value2, 0x2B, value1, 0x0);
         if (result4 == 0) {
-            char* value5 = *reinterpret_cast<char**>((arg0 + 0x1B0));
+            char* value5 = *reinterpret_cast<char**>((self + 0x1B0));
             char* value6 = StimpakObject_pForm;
             if (value5 != value6) {
                 BGSObjectInstance_ctor_TESForm(&out1, value5, 0);
@@ -1720,14 +1721,14 @@ void PipboyManager_PlayItemAnimOnClose(char* arg0)
                 ActorEquipManager_EquipObject(value9, value8, &out1, 0, 0x1, 0x0, 0x0, 0x1, 0x1, 0x0, 0x0);
                 char* value11 = out1.f8;
                 if (value11 != 0) {
-                    long value12 = _InterlockedDecrement(reinterpret_cast<long*>((value11 + 0x8)));
-                    if (value12 == 0) {
+                    long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value11 + 0x8)));
+                    if (interlockedDecrement == 0) {
                         char* value13 = *reinterpret_cast<char**>(value11);
                         (*reinterpret_cast<void (***)(char*, uint32_t)>(value11))[0](value11, 1);
                     }
                 }
             }
-            *reinterpret_cast<char**>((arg0 + 0x1B0)) = 0;
+            *reinterpret_cast<char**>((self + 0x1B0)) = 0;
         }
     }
 }
@@ -1876,17 +1877,17 @@ namespace ns_PipboyManager_HandleEvent_ButtonEvent {
 typedef uint64_t (*MemberCallback_1d)(uint64_t);
 typedef uint64_t (*MemberCallback_3e)(uint64_t, uint64_t);
 
-uint64_t PipboyManager_HandleEvent(uint64_t arg1, uint64_t arg2)
+uint64_t PipboyManager_HandleEvent(uint64_t self, uint64_t apEvent)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    const uint64_t callResult291 = (*reinterpret_cast<const MemberCallback_1d*>(value151 + 0x8))((arg1 + 0x38));
+    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint64_t callResult291 = (*reinterpret_cast<const MemberCallback_1d*>(value151 + 0x8))((self + 0x38));
     if (!(static_cast<uint8_t>(callResult291) == 0)) {
-        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-        return (*reinterpret_cast<const MemberCallback_3e*>(value361 + 0x40))(arg1 + 0x38, arg2);
+        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+        return (*reinterpret_cast<const MemberCallback_3e*>(value361 + 0x40))(self + 0x38, apEvent);
     } else {
-        const uint8_t value661 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1bc);
+        const uint8_t value661 = *reinterpret_cast<const uint8_t*>(self + 0x1bc);
         if (!(value661 == 0)) {
-            *reinterpret_cast<uint32_t*>(arg2 + 0x24) = 2;
+            *reinterpret_cast<uint32_t*>(apEvent + 0x24) = 2;
         }
         return callResult291;
     }
@@ -2420,11 +2421,11 @@ namespace ns_PipboyManager_GetLoadMenuImmediate {
 char* InterfaceStrings_QPipboyMenu();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool PipboyManager_GetLoadMenuImmediate(char* arg0, char* arg1)
+bool PipboyManager_GetLoadMenuImmediate(char* self, char* arMenuName)
 {
     char* result1 = InterfaceStrings_QPipboyMenu();
     char* value2 = *reinterpret_cast<char**>(result1);
-    char* value3 = *reinterpret_cast<char**>(arg1);
+    char* value3 = *reinterpret_cast<char**>(arMenuName);
     bool value4 = value3 == value2;
     return value4;
 }
@@ -2603,7 +2604,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PipboyManager_DisablePipboyShader(char* arg0)
+void PipboyManager_DisablePipboyShader(char* self)
 {
     char* result1 = InterfaceStrings_QPipboyMenu();
     char* result2 = Interface3D_Renderer_GetByName(result1);
@@ -2618,7 +2619,7 @@ void PipboyManager_DisablePipboyShader(char* arg0)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign((arg0 + 0x100), BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign((self + 0x100), BSFixedString_QEmptyString_empty);
     char* value12 = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
     if (value12 != 0) {
         PowerArmorGeometry_HidePipboyPAGeometry(value12);
@@ -2695,13 +2696,13 @@ void PipboyManager_UpdateCursorConstraint(void*, unsigned char auiArg1)
 {
 	if ((unsigned char)auiArg1)
 	{
-	unsigned char r0 = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
-	if ((unsigned char)r0)
+	unsigned char usingGamepad = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
+	if ((unsigned char)usingGamepad)
 	{
-	unsigned __int64 v0 = r0;
-	unsigned char r1 = PowerArmor_QActorInPowerArmor(pPlayer_2);
+	unsigned __int64 v0 = usingGamepad;
+	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer_2);
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-	if ((unsigned char)r1)
+	if ((unsigned char)actorInPowerArmor)
 	{
 	unsigned int v2 = uPipboyConstraintHeight_PowerArmor_uValue_str;
 	MenuCursor_SetCursorConstraintsRaw(v1, uPipboyConstraintTLX_PowerArmor_uValue_str, uPipboyConstraintTLY_PowerArmor_uValue_str, uPipboyConstraintWidth_PowerArmor_uValue_str, uPipboyConstraintHeight_PowerArmor_uValue_str);
@@ -2733,8 +2734,8 @@ unsigned char PipboyManager_ShouldAnimateLowering(Object* apThis)
 {
 	if (apThis->u1a8 != 2)
 	{
-	unsigned char r0 = PowerArmor_QActorInPowerArmor(pPlayer_2);
-	unsigned __int64 v0 = r0;
+	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer_2);
+	unsigned __int64 v0 = actorInPowerArmor;
 	if (!(unsigned char)v0)
 	{
 	return 1;

@@ -79,6 +79,7 @@
 #include "IMovementInterface.h"
 #include "BSExtraData.h"
 #include "shared/BSIntToType.h"
+#include "fields/PlayerCharacter.h"
 
 // @f4 0x140e958a0
 namespace ns_time_PlayerCharacter {
@@ -399,10 +400,10 @@ namespace ns_ChestLooted_NotifyOfChestLooted {
 uint64_t ChestLooted_QEventSource();
 uint64_t BSTEventSource_ChestLooted_Event_Notify(uint64_t, uint64_t);
 
-uint64_t ChestLooted_NotifyOfChestLooted(uint64_t arg1)
+uint64_t ChestLooted_NotifyOfChestLooted(uint64_t ahChest)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahChest);
     outputValue1 = value1;
     const uint64_t callResult1 = ChestLooted_QEventSource();
     const uint64_t callResult2 = BSTEventSource_ChestLooted_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
@@ -680,8 +681,8 @@ namespace ns_FusionCoreEjected_UnregisterSink {
 void* FusionCoreEjected_QEventSource(void* a1);
 void* BSTEventSource_FusionCoreEjected_Event_UnregisterSink(void* a1, void* a2);
 
-void* FusionCoreEjected_UnregisterSink(void* a1) {
-    return BSTEventSource_FusionCoreEjected_Event_UnregisterSink(FusionCoreEjected_QEventSource(a1), a1);
+void* FusionCoreEjected_UnregisterSink(void* apSink) {
+    return BSTEventSource_FusionCoreEjected_Event_UnregisterSink(FusionCoreEjected_QEventSource(apSink), apSink);
 }
 }   // namespace ns_FusionCoreEjected_UnregisterSink
 
@@ -820,15 +821,15 @@ char* ItemCrafted_QEventSource();
 void BSTEventSource_ItemCrafted_Event_Notify(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ItemCrafted_NotifyOfItemCrafted(char* arg0, char* arg1)
+void ItemCrafted_NotifyOfItemCrafted(char* apWorkbench, char* apRecipe)
 {
     struct Local20 {
         char* f0;
         char* f8;
     };
     Local20 out1;
-    out1.f0 = arg0;
-    out1.f8 = arg1;
+    out1.f0 = apWorkbench;
+    out1.f8 = apRecipe;
     char* result1 = ItemCrafted_QEventSource();
     BSTEventSource_ItemCrafted_Event_Notify(result1, &out1);
 }
@@ -868,7 +869,7 @@ char* ItemPickpocketed_QEventSource();
 void BSTEventSource_ItemPickpocketed_Event_Notify(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ItemPickpocketed_NotifyOfItemPickpocketed(char* arg0, char* arg1, uint8_t arg2)
+void ItemPickpocketed_NotifyOfItemPickpocketed(char* apPickpocket, char* apVictim, uint8_t aFirstItemTaken)
 {
     struct Local20 {
         char* f0;
@@ -876,9 +877,9 @@ void ItemPickpocketed_NotifyOfItemPickpocketed(char* arg0, char* arg1, uint8_t a
         uint8_t f10;
     };
     Local20 out1;
-    out1.f0 = arg0;
-    out1.f8 = arg1;
-    out1.f10 = arg2;
+    out1.f0 = apPickpocket;
+    out1.f8 = apVictim;
+    out1.f10 = aFirstItemTaken;
     char* result1 = ItemPickpocketed_QEventSource();
     BSTEventSource_ItemPickpocketed_Event_Notify(result1, &out1);
 }
@@ -1729,7 +1730,7 @@ namespace ns_TravelMarkerStateChange_NotifyOfChange {
 uint64_t TravelMarkerStateChange_QEventSource();
 uint64_t BSTEventSource_TravelMarkerStateChange_Event_Notify(uint64_t, uint64_t);
 
-uint64_t TravelMarkerStateChange_NotifyOfChange(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t TravelMarkerStateChange_NotifyOfChange(uint64_t ahMarkerRef, uint64_t apData, uint64_t aSelectedMarkerIndex, uint64_t Discovered)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -1738,11 +1739,11 @@ uint64_t TravelMarkerStateChange_NotifyOfChange(uint64_t arg1, uint64_t arg2, ui
         uint8_t value4;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
-    localState1.value2 = arg2;
-    localState1.value3 = static_cast<uint32_t>(arg3);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahMarkerRef);
+    localState1.value2 = apData;
+    localState1.value3 = static_cast<uint32_t>(aSelectedMarkerIndex);
     localState1.value1 = value1;
-    localState1.value4 = static_cast<uint8_t>(arg4);
+    localState1.value4 = static_cast<uint8_t>(Discovered);
     const uint64_t callResult1 = TravelMarkerStateChange_QEventSource();
     const uint64_t callResult2 = BSTEventSource_TravelMarkerStateChange_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&localState1));
     return callResult2;
@@ -3258,10 +3259,10 @@ extern "C" {
 float TESObjectREFR_GetWeightInContainer(TESObjectREFR* a);
 }
 
-void PlayerCharacter_GetInventoryEncumbrance(TESObjectREFR* a1, float* currentWeightOut, float* carryWeightOut)
+void PlayerCharacter_GetInventoryEncumbrance(TESObjectREFR* self, float* currentWeightOut, float* carryWeightOut)
 {
-    *carryWeightOut = a1->GetCarryWeight();
-    *currentWeightOut = TESObjectREFR_GetWeightInContainer(a1);
+    *carryWeightOut = self->GetCarryWeight();
+    *currentWeightOut = TESObjectREFR_GetWeightInContainer(self);
 }
 }   // namespace ns_PlayerCharacter_GetInventoryEncumbrance
 
@@ -3914,7 +3915,7 @@ namespace ns_PlayerCharacter_HasRequestedPositionPlayer {
 // src: reasoned - read byte at offset 0x940
 unsigned char PlayerCharacter_HasRequestedPositionPlayer(void* self)
 {
-    return *(unsigned char*)((char*)self + 0x940);
+    return *(unsigned char *)&((fields::PlayerCharacter *)self)->kQueuedTargetLoc_bIsValid;
 }
 }   // namespace ns_PlayerCharacter_HasRequestedPositionPlayer
 
@@ -4916,16 +4917,16 @@ struct MismatchInfo
     int   actual;    // +0x0c
 };
 
-void PlayerCharacter_CheckedAddRelationshipRankChangeEvent(void* a1, void* a2, unsigned int expected)
+void PlayerCharacter_CheckedAddRelationshipRankChangeEvent(void* self, void* apActor, unsigned int expected)
 {
-    void* gotA = Actor_GetNPC(a2);
-    void* gotB = Actor_GetNPC(a1);
+    void* gotA = Actor_GetNPC(apActor);
+    void* gotB = Actor_GetNPC(self);
     unsigned int actual = BGSRelationship_GetRelationshipLevel_TESNPC(gotB, gotA);
     if (actual == expected)
         return;
 
     MismatchInfo info;
-    BGSRelationshipChangeRankEvent_ctor(&info, a1, a2, BGSRelationship_iNumericValueForRelationShip[expected], BGSRelationship_iNumericValueForRelationShip[actual]);
+    BGSRelationshipChangeRankEvent_ctor(&info, self, apActor, BGSRelationship_iNumericValueForRelationShip[expected], BGSRelationship_iNumericValueForRelationShip[actual]);
     void* sink = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
     BGSStoryEventManager_AddEvent(sink, BGSRelationshipChangeRankEvent_uiIndex, &info);
 
@@ -6536,8 +6537,8 @@ unsigned char Actor_IsEquipReady();
 
 unsigned char PlayerCharacter_ShouldHandleEquipNow()
 {
-	unsigned char r0 = Actor_IsEquipReady();
-	if ((unsigned char)r0)
+	unsigned char equipReady = Actor_IsEquipReady();
+	if ((unsigned char)equipReady)
 	{
 	Type_1458d0898* v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->u1e0 <= 0)
@@ -7294,14 +7295,14 @@ struct Object {
 
 void Actor_PutActorInChairBedQuick(Object* object, void* arg2, uint32_t arg3);
 
-void PlayerCharacter_PutActorInChairBedQuick(Object* object, void* arg2, uint32_t arg3)
+void PlayerCharacter_PutActorInChairBedQuick(Object* object, void* apFurniture, uint32_t aiIndex)
 {
     object->field2d0 &= 0xfffeffff;
     uint8_t* pFlags = &object->fieldDfe;
     uint8_t flags = *pFlags;
     object->fieldDfd |= 0x80;
     object->unk640(!(flags & 1) && !(object->fieldDfd & 0x80) && !(flags & 2));
-    return Actor_PutActorInChairBedQuick(object, arg2, arg3);
+    return Actor_PutActorInChairBedQuick(object, apFurniture, aiIndex);
 }
 }   // namespace ns_PlayerCharacter_PutActorInChairBedQuick
 
@@ -7549,32 +7550,32 @@ void PlayerCharacter::FinishLevelUp()
     uint64_t v1;
     int64_t v2;
     uint64_t v3;
-    uint8_t *v4;
+    uint8_t *instance;
     float v5;
     uint64_t home_8;
 
     ((TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->UpdateAutoCalcNPCs();
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->InitActorLeveledItems();
     ProcessLists_ForAllActors_CheckGetMatchesPCLevelVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists,(uint8_t *)(&home_8));
-    v4 = BSTSingletonImplicit_ActorValue_QInstance();
-    v1 = *(uint64_t *)(v4 + 0xd8);
-    v4 = BSTSingletonImplicit_ActorValue_QInstance();
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
+    v1 = *(uint64_t *)(instance + 0xd8);
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
     v2 = *(int64_t *)(self + 0x58);
-    v3 = *(uint64_t *)(v4 + 0xd8);
+    v3 = *(uint64_t *)(instance + 0xd8);
     v5 = (*(float (**)(uint8_t *, uint64_t, uint64_t))(v2 + 0x38))(self + 0x58,2,v1);
     (*(void (**)(uint8_t *, uint64_t, float))(v2 + 0x40))(self + 0x58,v3,-v5);
-    v4 = BSTSingletonImplicit_ActorValue_QInstance();
-    v1 = *(uint64_t *)(v4 + 8);
-    v4 = BSTSingletonImplicit_ActorValue_QInstance();
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
+    v1 = *(uint64_t *)(instance + 8);
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
     v2 = *(int64_t *)(self + 0x58);
-    v3 = *(uint64_t *)(v4 + 8);
+    v3 = *(uint64_t *)(instance + 8);
     v5 = (*(float (**)(uint8_t *, uint64_t, uint64_t))(v2 + 0x38))(self + 0x58,2,v1);
     (*(void (**)(uint8_t *, uint64_t, float))(v2 + 0x40))(self + 0x58,v3,-v5);
-    v4 = BSTSingletonImplicit_ActorValue_QInstance();
-    v1 = *(uint64_t *)(v4 + 0x240);
-    v4 = BSTSingletonImplicit_ActorValue_QInstance();
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
+    v1 = *(uint64_t *)(instance + 0x240);
+    instance = BSTSingletonImplicit_ActorValue_QInstance();
     v2 = *(int64_t *)(self + 0x58);
-    v3 = *(uint64_t *)(v4 + 0x240);
+    v3 = *(uint64_t *)(instance + 0x240);
     v5 = (*(float (**)(uint8_t *, uint64_t, uint64_t))(v2 + 0x38))(self + 0x58,2,v1);
     (*(void (**)(uint8_t *, uint64_t, float))(v2 + 0x40))(self + 0x58,v3,-v5);
     *(uint32_t *)(self + 0xbd0) = 0;
@@ -10021,11 +10022,9 @@ class NiNode : public NiAVObject {
 public:
   NiTObjectArray<NiPointer<NiAVObject>> m_children;
   NiAVObject *GetAt(unsigned i) const {
-#if defined(__clang__) && defined(_WIN32)
-    static_assert(__builtin_offsetof(NiAVObject, m_kLocal) == 0x30, "local transform");
-    static_assert(__builtin_offsetof(NiNode, m_children.m_pBase) == 0x128, "children");
-    static_assert(__builtin_offsetof(NiNode, m_children.m_usSize) == 0x132, "child count");
-#endif
+    static_assert(offsetof(NiAVObject, m_kLocal) == 0x30, "local transform");
+    static_assert(offsetof(NiNode, m_children.m_pBase) == 0x128, "children");
+    static_assert(offsetof(NiNode, m_children.m_usSize) == 0x132, "child count");
     return m_children.m_usSize > i ? m_children.m_pBase[i].m_pObject : 0;
   }
 };
@@ -10317,10 +10316,10 @@ bool FilePathUtilities_Join(char *, char *, uint8_t *);
 bool FilePathUtilities_SplitPath(char *, uint8_t *, uint8_t *);
 bool FilePathUtilities_NormPath(char *, uint8_t *, bool);
 
-bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *a1)
+bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *arSkeletonModelName)
 {
     bool v1;
-    int v2;
+    int stricmp;
     char *v3;
     uint64_t v4;
     uint8_t *v5;
@@ -10372,8 +10371,8 @@ bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *a1)
                     v6 = m_s268.f1;
                 }
                 if (v3 != (char *)0x0) {
-                    v2 = _stricmp(v6,v3);
-                    if (v2 == 0) {
+                    stricmp = _stricmp(v6,v3);
+                    if (stricmp == 0) {
 LAB:
                         if (v1 != false) {
                             v3 = "";
@@ -10400,7 +10399,7 @@ LAB:
                                 v3 = m_s4a8.f1;
                             }
                             v5 = (uint8_t *)BSFixedString_ctor_char((uint8_t *)(&home_18),v3);
-                            BSFixedString_operator_assign_2(a1,v5);
+                            BSFixedString_operator_assign_2(arSkeletonModelName,v5);
                             BSFixedString_dtor((uint8_t *)(&home_18));
                             v7 = true;
                         }
@@ -10485,19 +10484,19 @@ void PlayerCharacter_ResetPlayerGreetFlag(Object* apThis)
 namespace ns_PlayerCharacter_CheckPlayerGreetFlag {
 extern float real_40a00000;
 
-void PlayerCharacter_CheckPlayerGreetFlag(uint64_t arg1)
+void PlayerCharacter_CheckPlayerGreetFlag(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0xdfd);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xdfd);
     if ((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 16) == 0) {
         return;
     }
     const float value2 = real_40a00000;
-    const float value3 = *reinterpret_cast<const float*>(arg1 + 0xb94);
+    const float value3 = *reinterpret_cast<const float*>(self + 0xb94);
     if (value2 >= value3) {
         return;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb94) = 0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0xdfd) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0xef);
+    *reinterpret_cast<uint32_t*>(self + 0xb94) = 0;
+    *reinterpret_cast<uint8_t*>(self + 0xdfd) = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0xef);
     return;
 }
 }   // namespace ns_PlayerCharacter_CheckPlayerGreetFlag
@@ -10506,13 +10505,13 @@ void PlayerCharacter_CheckPlayerGreetFlag(uint64_t arg1)
 namespace ns_PlayerCharacter_ModPlayerGreetTimer {
 extern float appTimer_fDelta;
 
-void PlayerCharacter_ModPlayerGreetTimer(uint64_t arg1)
+void PlayerCharacter_ModPlayerGreetTimer(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0xdfd);
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xdfd);
     if (!((value1 & 16) == 0)) {
         const float value2 = appTimer_fDelta;
-        const float value3 = *reinterpret_cast<const float*>(arg1 + 0xb94);
-        *reinterpret_cast<float*>(arg1 + 0xb94) = (value2 + value3);
+        const float value3 = *reinterpret_cast<const float*>(self + 0xb94);
+        *reinterpret_cast<float*>(self + 0xb94) = (value2 + value3);
     }
 }
 }   // namespace ns_PlayerCharacter_ModPlayerGreetTimer
@@ -11214,15 +11213,15 @@ void PlayerCharacter::EnablePowerArmorInteriorSounds()
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t *v1;
-    int64_t v2;
+    int64_t interiorHumSound;
 
     v1 = ((uint8_t *)(PowerArmor::GetInteriorSoundCategorySnapshot()));
     if (v1 != (uint8_t *)0x0) {
         TESAudio::PushCategorySnapshot((BGSSoundCategorySnapshot const *)(v1), 2.0f);
     }
-    v2 = PowerArmor_GetInteriorHumSound();
-    if (v2 != 0) {
-        BSAudioManager_GetSoundHandle(((uint8_t *)BSAudioManager_QInstance()),(uint8_t *)(self + 0xda8),(uint8_t *)(v2 + 0x20),0.0f, 0x10,(uint8_t *)0x0);
+    interiorHumSound = PowerArmor_GetInteriorHumSound();
+    if (interiorHumSound != 0) {
+        BSAudioManager_GetSoundHandle(((uint8_t *)BSAudioManager_QInstance()),(uint8_t *)(self + 0xda8),(uint8_t *)(interiorHumSound + 0x20),0.0f, 0x10,(uint8_t *)0x0);
         ((BSSoundHandle *)((uint8_t *)(self + 0xda8)))->Play();
     }
     return;
@@ -11250,8 +11249,8 @@ void BSSoundHandle_Stop(void*);
 
 void PlayerCharacter_DisablePowerArmorInteriorSounds(Object* apThis)
 {
-	unsigned __int64 r0 = PowerArmor_GetInteriorSoundCategorySnapshot();
-	unsigned __int64 v0 = r0;
+	unsigned __int64 interiorSoundCategorySnapshot = PowerArmor_GetInteriorSoundCategorySnapshot();
+	unsigned __int64 v0 = interiorSoundCategorySnapshot;
 	if (v0)
 	{
 	TESAudio_RemoveCategorySnapshot(v0);
@@ -14406,13 +14405,13 @@ void PlayerCharacter_YieldRequest(Object* apThis, unsigned char auiArg1)
 	}
 	if ((apThis->udff & 4))
 	{
-	Type1_cf8* v0 = apThis->pcf8;
-	if (v0)
+	Type1_cf8* pcf82 = apThis->pcf8;
+	if (pcf82)
 	{
-	unsigned __int64 v1 = v0->u60;
-	if (v1)
+	unsigned __int64 u602 = pcf82->u60;
+	if (u602)
 	{
-	TESFaction_SetUpResistArrestTimeStamp(v1);
+	TESFaction_SetUpResistArrestTimeStamp(u602);
 	}
 	}
 	}
@@ -15923,8 +15922,8 @@ Result0* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void*)
 void PlayerCharacter_SetLightTarget(Object* apThis)
 {
 	Local8 kLocal8;
-	Result0* r0 = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&kLocal8);
-	apThis->ubb8 = r0->u0;
+	Result0* createHandle = BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&kLocal8);
+	apThis->ubb8 = createHandle->u0;
 }
 }   // namespace ns_PlayerCharacter_SetLightTarget
 
@@ -20892,57 +20891,57 @@ extern uint64_t pSaveLoadGame;
 bool HandleShowTutorialMenu(uint8_t*, float, float, int32_t);
 uint8_t* BSTSingletonImplicit_ActorValue_QInstance();
 
-void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* a1, float a2)
+void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, float afPercentage)
 {
     uint8_t* v0;
     uint8_t* v1;
     uint8_t* v2;
     uint8_t* v3;
-    uint8_t* r0;
+    uint8_t* instance;
     bool r1;
-    uint8_t* r2;
+    uint8_t* instance2;
     bool r3;
-    uint8_t* r4;
+    uint8_t* instance3;
     bool r5;
     if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)pSaveLoadGame + 0x360) >> (uint8_t)0x1) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        r0 = BSTSingletonImplicit_ActorValue_QInstance();
-        if (((uint64_t)a1 == *(uint64_t*)(r0 + 0xd8))) {
+        instance = BSTSingletonImplicit_ActorValue_QInstance();
+        if (((uint64_t)arInfo == *(uint64_t*)(instance + 0xd8))) {
             if (((uint8_t)(*(uint8_t*)(self + 0xdff) & (uint8_t)0x40) == (uint8_t)0x0)) {
-                r1 = HandleShowTutorialMenu(a1, a2, fLowHealthTutorialPercentage_uValue_str, 0x127);
+                r1 = HandleShowTutorialMenu(arInfo, afPercentage, fLowHealthTutorialPercentage_uValue_str, 0x127);
                 *(uint8_t*)(self + 0xdff) = (uint8_t)(*(uint8_t*)(self + 0xdff) & (uint8_t)0xbf);
                 *(uint8_t*)(self + 0xdff) = (uint8_t)(*(uint8_t*)(self + 0xdff) | (uint8_t)((uint8_t)((uint8_t)r1 & (uint8_t)0x1) << (uint8_t)0x6));
                 return;
             } else {
-                r2 = BSTSingletonImplicit_ActorValue_QInstance();
-                if (((uint64_t)a1 == *(uint64_t*)(r2 + 0x240))) {
+                instance2 = BSTSingletonImplicit_ActorValue_QInstance();
+                if (((uint64_t)arInfo == *(uint64_t*)(instance2 + 0x240))) {
                     if (((uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0)) {
-                        r3 = HandleShowTutorialMenu(a1, a2, fLowStaminaTutorialPercentage_uValue_str, 0x129);
+                        r3 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, 0x129);
                         *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0xfe);
                         *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) | (uint8_t)((uint8_t)r3 & (uint8_t)0x1));
                         v0 = (uint8_t*)(uint8_t)((uint8_t)r3 & (uint8_t)0x1);
                     } else {
-                        v0 = r2;
+                        v0 = instance2;
                     }
                     v1 = v0;
                 } else {
-                    v1 = r2;
+                    v1 = instance2;
                 }
                 return;
             }
         } else {
-            r4 = BSTSingletonImplicit_ActorValue_QInstance();
-            if (((uint64_t)a1 == *(uint64_t*)(r4 + 0x240))) {
+            instance3 = BSTSingletonImplicit_ActorValue_QInstance();
+            if (((uint64_t)arInfo == *(uint64_t*)(instance3 + 0x240))) {
                 if (((uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0)) {
-                    r5 = HandleShowTutorialMenu(a1, a2, fLowStaminaTutorialPercentage_uValue_str, 0x129);
+                    r5 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, 0x129);
                     *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0xfe);
                     *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) | (uint8_t)((uint8_t)r5 & (uint8_t)0x1));
                     v2 = (uint8_t*)(uint8_t)((uint8_t)r5 & (uint8_t)0x1);
                 } else {
-                    v2 = r4;
+                    v2 = instance3;
                 }
                 v3 = v2;
             } else {
-                v3 = r4;
+                v3 = instance3;
             }
             return;
         }
@@ -22703,9 +22702,9 @@ void PlayerCharacter_SetChallengeTestInfo(Object* apThis, Arg1* apArg1)
 {
 	if (apArg1)
 	{
-	unsigned int v0 = apArg1->u14;
+	unsigned int u142 = apArg1->u14;
 	apThis->ue01 = apThis->ue01 & 0xef;
-	apThis->u9f0 = v0;
+	apThis->u9f0 = u142;
 	return;
 	}
 	apThis->ue01 = apThis->ue01 & 0xef;
@@ -23239,17 +23238,17 @@ void AIProcess_SetEndAlarm(unsigned __int64, unsigned int);
 
 void PlayerCharacter_ClearPrison(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->ua28;
-	if (v0)
+	unsigned __int64 ua282 = apThis->ua28;
+	if (ua282)
 	{
-	TESFaction_SetPCAnEnemy(v0, 0, 0);
-	unsigned __int64 v1 = apThis->ua28;
+	TESFaction_SetPCAnEnemy(ua282, 0, 0);
+	unsigned __int64 ua283 = apThis->ua28;
 	apThis->ua30 = 0;
-	unsigned __int64 r1 = apThis->V310(v1);
-	unsigned __int64 v2 = apThis->u300;
+	unsigned __int64 r1 = apThis->V310(ua283);
+	unsigned __int64 u3002 = apThis->u300;
 	apThis->ua28 = 0;
 	unsigned __int64 v3 = r1;
-	AIProcess_SetEndAlarm(v2, 0);
+	AIProcess_SetEndAlarm(u3002, 0);
 	}
 	apThis->ue00 = apThis->ue00 & 0xfd;
 }
@@ -23268,10 +23267,10 @@ bool PlayerCharacter_GetAllowPromoteToPersistent(PlayerCharacter* object)
 
 // @f4 0x140eb9000
 namespace ns_PlayerCharacter_ToggleControllerSprint {
-void PlayerCharacter_ToggleControllerSprint(uint64_t arg1)
+void PlayerCharacter_ToggleControllerSprint(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0xe00);
-    *reinterpret_cast<uint8_t*>(arg1 + 0xe00) = (((((~(static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1)))) >> 3)) << 3) ^ static_cast<uint8_t>(static_cast<uint32_t>(value1))) & 8) ^ static_cast<uint8_t>(static_cast<uint32_t>(value1)));
+    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0xe00);
+    *reinterpret_cast<uint8_t*>(self + 0xe00) = (((((~(static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1)))) >> 3)) << 3) ^ static_cast<uint8_t>(static_cast<uint32_t>(value1))) & 8) ^ static_cast<uint8_t>(static_cast<uint32_t>(value1)));
 }
 }   // namespace ns_PlayerCharacter_ToggleControllerSprint
 
@@ -23400,13 +23399,13 @@ extern unsigned char str_UIPipBoyLightOff[];
 extern unsigned char str_UIPipBoyLightOn[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
-uint64_t PlayerCharacter_TogglePipboyLight(uint64_t arg1)
+uint64_t PlayerCharacter_TogglePipboyLight(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc38);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
     UIUtils_PlayMenuSound_char((value1 != 0) ? reinterpret_cast<uintptr_t>(str_UIPipBoyLightOff) : reinterpret_cast<uintptr_t>(str_UIPipBoyLightOn));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc38);
-    PlayerCharacter_ShowPipboyLight(arg1, value3 == 0, 0);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0xc38);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
+    PlayerCharacter_ShowPipboyLight(self, value3 == 0, 0);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0xc38);
     const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
     return BSInputDeviceManager_SetInputDeviceLightState(value6, 2, value5 != 0);
 }
@@ -25288,10 +25287,8 @@ public:
 // of the first-person body, at the height of that node over the player's location; otherwise as for any actor.
 NiPoint3 PlayerCharacter::CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) const
 {
-#if defined(__clang__) && defined(_WIN32)
-    static_assert(__builtin_offsetof(TESObjectREFR, data) == 0xc0, "reference data");
-    static_assert(__builtin_offsetof(PlayerCharacter, p1stPersonEye) == 0xb88, "eye node");
-#endif
+    static_assert(offsetof(TESObjectREFR, data) == 0xc0, "reference data");
+    static_assert(offsetof(PlayerCharacter, p1stPersonEye) == 0xb88, "eye node");
     NiPoint3 location = NiPoint3_ZERO;
     switch (aeLocation)
     {
@@ -26139,17 +26136,17 @@ extern "C" int32_t PlayerCharacter_ProcessEvent_MenuModeChangeEvent(void* self, 
 namespace ns_PlayerCharacter_ProcessEvent_OtherEventEnabledEvent {
 uint64_t Actor_ForceUpdateCachedMovementType(uint64_t);
 
-uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t arg1, uint64_t arg2)
+uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
     if ((static_cast<uint8_t>((value1 >> 8)) & 1) == 0) {
         return 0;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
     if ((static_cast<uint8_t>((value2 >> 8)) & 1) != 0) {
         return 0;
     }
-    Actor_ForceUpdateCachedMovementType((arg1 + 0xfffffffffffffb58ULL));
+    Actor_ForceUpdateCachedMovementType((self + 0xfffffffffffffb58ULL));
     return 0;
 }
 }   // namespace ns_PlayerCharacter_ProcessEvent_OtherEventEnabledEvent

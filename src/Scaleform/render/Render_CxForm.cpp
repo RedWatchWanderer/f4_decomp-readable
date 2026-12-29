@@ -274,11 +274,11 @@ int Scaleform_Render_Cxform_GetAsFloat2x4Aligned_NonOpt(Object* __restrict apArg
 namespace ns_Scaleform_Render_Cxform_IsIdentity {
 extern float real_3f800000;
 
-uint8_t Scaleform_Render_Cxform_IsIdentity(float *argument1)
+uint8_t Scaleform_Render_Cxform_IsIdentity(float *self)
 {
-  if (((((*argument1 == real_3f800000) && (argument1[1] == real_3f800000)) &&
-       (argument1[2] == real_3f800000)) && ((argument1[3] == real_3f800000 && (argument1[4] == 0.0)))) &&
-     ((argument1[5] == 0.0 && ((argument1[6] == 0.0 && (argument1[7] == 0.0)))))) {
+  if (((((*self == real_3f800000) && (self[1] == real_3f800000)) &&
+       (self[2] == real_3f800000)) && ((self[3] == real_3f800000 && (self[4] == 0.0)))) &&
+     ((self[5] == 0.0 && ((self[6] == 0.0 && (self[7] == 0.0)))))) {
     return 1;
   }
   return 0;
@@ -464,16 +464,16 @@ void Scaleform_Render_Cxform_SetToAppend(Matrix4* result, const Matrix4* a, cons
 
 // @f4 0x1421adda0
 namespace ns_Scaleform_Render_Cxform_SetToAppend_NonOpt {
-void Scaleform_Render_Cxform_SetToAppend_NonOpt(float *argument1,float *argument2,float *argument3)
+void Scaleform_Render_Cxform_SetToAppend_NonOpt(float *self,float *c0,float *c1)
 {
-  argument1[4] = argument2[4] * *argument3 + argument3[4];
-  argument1[5] = argument2[5] * argument3[1] + argument3[5];
-  argument1[6] = argument2[6] * argument3[2] + argument3[6];
-  argument1[7] = argument2[7] * argument3[3] + argument3[7];
-  *argument1 = *argument2 * *argument3;
-  argument1[1] = argument2[1] * argument3[1];
-  argument1[2] = argument2[2] * argument3[2];
-  argument1[3] = argument2[3] * argument3[3];
+  self[4] = c0[4] * *c1 + c1[4];
+  self[5] = c0[5] * c1[1] + c1[5];
+  self[6] = c0[6] * c1[2] + c1[6];
+  self[7] = c0[7] * c1[3] + c1[7];
+  *self = *c0 * *c1;
+  self[1] = c0[1] * c1[1];
+  self[2] = c0[2] * c1[2];
+  self[3] = c0[3] * c1[3];
   return;
 }
 }   // namespace ns_Scaleform_Render_Cxform_SetToAppend_NonOpt

@@ -461,9 +461,9 @@ Object* CombatBehaviorTree_TreeBuilder_ctor(Object* apThis, unsigned __int64 aui
 {
 	BSTArrayHeapAllocator_ctor();
 	BSTArrayBase_ctor(&apThis->k10);
-	unsigned int v0 = apThis->k0.capacity;
+	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r2 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
+	unsigned int r2 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
 	if ((unsigned int)r2 != 0xffffffff)
 	{
 	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r2)];

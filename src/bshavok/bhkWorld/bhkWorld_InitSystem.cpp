@@ -43,18 +43,18 @@ public:
     virtual ~hkMemorySystem();
     virtual hkMemoryRouter* mainInit(const FrameInfo& arInfo, Flags aFlags = FLAG_ALL);
     virtual void Unk_10();
-    virtual void threadInit();
+    virtual void Unk_18();
     virtual void Unk_20();
     virtual void Unk_28();
     virtual void Unk_30();
-    virtual void solverCanAllocSingleBlock();
-    virtual void heapCanAllocTotal();
-    virtual void printStatistics();
-    virtual void getMemoryStatistics();
-    virtual void getUncachedLockedHeapAllocator();
-    virtual void garbageCollectThread();
-    virtual void garbageCollectShared();
-    virtual void garbageCollect();
+    virtual void Unk_38();
+    virtual void Unk_40();
+    virtual void Unk_48();
+    virtual void Unk_50();
+    virtual void Unk_58();
+    virtual void Unk_60();
+    virtual void Unk_68();
+    virtual void Unk_70();
 };
 
 void hkMemorySystem_replaceInstance(hkMemorySystem* apSystem);
@@ -123,7 +123,7 @@ public:
 
 class hknpBackfaceCollisionModifier : public hknpModifier {
 public:
-    virtual void getEnabledFunctions();
+    virtual void Unk_08();
 };
 
 template <int N>
@@ -230,7 +230,7 @@ void bhkWorld::InitSystem()
 
     bhkWorld_pFilter = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
     if (pmemSysS && hkMemoryRouter::getInstancePtr())
-        pmemSysS->garbageCollect();
+        pmemSysS->Unk_70();
 
     bhkWorld_uiactionPoolSize = 10;
     bhkWorld_WindActionPoolA.SetSize(bhkWorld_uiactionPoolSize);

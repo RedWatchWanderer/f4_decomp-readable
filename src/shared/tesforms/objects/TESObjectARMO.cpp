@@ -309,16 +309,16 @@ uint64_t TBO_InstanceData_dtor(uint64_t);
 
 extern unsigned char TESObjectARMO_InstanceData_vftable[];
 
-uint64_t TESObjectARMO_InstanceData_dtor(uint64_t arg1)
+uint64_t TESObjectARMO_InstanceData_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectARMO_InstanceData_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectARMO_InstanceData_vftable);
     TESObjectARMO_dtor_data();
-    reinterpret_cast<DispatchInterface_1f*>(arg1)->Invoke();
-    reinterpret_cast<DispatchInterface_28*>(arg1)->Invoke();
-    reinterpret_cast<DispatchInterface_31*>(arg1)->Invoke();
-    BGSTypedFormValuePair_Clear(arg1 + 0x30);
-    BGSTypedFormValuePair_Clear(arg1 + 0x38);
-    return TBO_InstanceData_dtor(arg1);
+    reinterpret_cast<DispatchInterface_1f*>(self)->Invoke();
+    reinterpret_cast<DispatchInterface_28*>(self)->Invoke();
+    reinterpret_cast<DispatchInterface_31*>(self)->Invoke();
+    BGSTypedFormValuePair_Clear(self + 0x30);
+    BGSTypedFormValuePair_Clear(self + 0x38);
+    return TBO_InstanceData_dtor(self);
 }
 }   // namespace ns_TESObjectARMO_InstanceData_dtor
 
@@ -1450,15 +1450,15 @@ namespace ns_TESObjectARMO_Copy {
 uint64_t TESForm_CopyAllComponents();
 uint64_t TESObjectARMO_CopyHelper(uint64_t, uint64_t);
 
-void TESObjectARMO_Copy(uint64_t arg1, uint64_t arg2)
+void TESObjectARMO_Copy(uint64_t self, uint64_t apCopy)
 {
-    if (!(arg2 == 0)) {
-        const uint8_t value151 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1a);
+    if (!(apCopy == 0)) {
+        const uint8_t value151 = *reinterpret_cast<const uint8_t*>(apCopy + 0x1a);
         if (!(value151 != 0x1d)) {
             TESForm_CopyAllComponents();
-            TESObjectARMO_CopyHelper(arg1, arg2);
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg2 + 0x2c0);
-            *reinterpret_cast<uint64_t*>(arg1 + 0x2c0) = value431;
+            TESObjectARMO_CopyHelper(self, apCopy);
+            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(apCopy + 0x2c0);
+            *reinterpret_cast<uint64_t*>(self + 0x2c0) = value431;
         }
     }
 }
@@ -3291,24 +3291,24 @@ typedef uint64_t (*StoredCallback1)(uint64_t);
 typedef uint64_t (*StoredCallback2)(uint64_t);
 uint64_t BGSMod_Property_Mod_StepValue_int(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void ModusIndex(int64_t argument1,uint64_t argument2,int64_t *argument3,uint8_t argument4)
+void ModusIndex(int64_t arData,uint64_t arMod,int64_t *apObj,uint8_t acRank)
 
 {
   uint16_t value1;
   int64_t value2;
 
-  if (argument3 != (int64_t *)0x0) {
-    value2 = (*reinterpret_cast<const StoredCallback1*>((*argument3 + 0x2b8)))((uint64_t)(argument3));
+  if (apObj != (int64_t *)0x0) {
+    value2 = (*reinterpret_cast<const StoredCallback1*>((*apObj + 0x2b8)))((uint64_t)(apObj));
     if (value2 != 0) {
-      value2 = (*reinterpret_cast<const StoredCallback2*>((*argument3 + 0x2b8)))((uint64_t)(argument3));
+      value2 = (*reinterpret_cast<const StoredCallback2*>((*apObj + 0x2b8)))((uint64_t)(apObj));
       value1 = *(uint16_t *)(value2 + 0x56);
       goto finish;
     }
   }
   value1 = 0;
 finish:
-  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(argument2),(uint64_t)(*(uint16_t *)(argument1 + 0x56)),(uint64_t)(value1),(uint64_t)(argument4)));
-  *(uint16_t *)(argument1 + 0x56) = value1;
+  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(*(uint16_t *)(arData + 0x56)),(uint64_t)(value1),(uint64_t)(acRank)));
+  *(uint16_t *)(arData + 0x56) = value1;
   return;
 }
 }   // namespace ns_ModusIndex
@@ -3823,20 +3823,20 @@ struct TESObjectARMO_lambda_f59740d4_operator_call_Struct
     void* unk20;
 };
 
-extern "C" int32_t TESObjectARMO_lambda_f59740d4_operator_call(TESObjectARMO_lambda_f59740d4_operator_call_Struct* self, uint8_t* param_rdx, void* param_r8, uint8_t param_r9b)
+extern "C" int32_t TESObjectARMO_lambda_f59740d4_operator_call(TESObjectARMO_lambda_f59740d4_operator_call_Struct* self, uint8_t* arMod, void* param_r8, uint8_t acRank)
 {
     if (*self->unk00 != 0)
     {
         uint8_t val = *self->unk08;
-        if (param_rdx[0xc5] != val)
+        if (arMod[0xc5] != val)
         {
             return 1;
         }
     }
 
-    *self->unk10 = param_rdx;
-    *self->unk18 = param_r9b;
-    BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(param_rdx + 0x88, self->unk20);
+    *self->unk10 = arMod;
+    *self->unk18 = acRank;
+    BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(arMod + 0x88, self->unk20);
     *self->unk10 = nullptr;
     *self->unk18 = 1;
     return 1;
@@ -4030,12 +4030,12 @@ void BGSMod_Property_Mod_Apply_int(unsigned __int64 auiArg0, Arg1* apArg1, Arg2*
 namespace ns_BGSMod_Property_Mod_Apply_float {
 float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float);
 
-float BGSMod_Property_Mod_Apply_float(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+float BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData)
 {
-    const float value1 = *reinterpret_cast<const float*>(arg3);
-    const float value2 = *reinterpret_cast<const float*>(arg2);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float(arg1, value2, value1);
-    *reinterpret_cast<float*>(arg2) = callResult1;
+    const float value1 = *reinterpret_cast<const float*>(arBaseData);
+    const float value2 = *reinterpret_cast<const float*>(arData);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1);
+    *reinterpret_cast<float*>(arData) = callResult1;
     return callResult1;
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_float
@@ -4650,14 +4650,14 @@ uint64_t IFormFactory_RegisterFormFactory(uint8_t, uint64_t);
 extern unsigned char ConcreteFormFactory_TESObjectARMO_29_vftable[];
 extern unsigned char ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_vftable[];
 
-uint64_t ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_ctor(uint64_t self, uint64_t apName, uint64_t apBridge)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_TESObjectARMO_29_vftable);
-    IFormFactory_RegisterFormFactory(0x1d, arg1);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = arg3;
-    return arg1;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apName;
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteFormFactory_TESObjectARMO_29_vftable);
+    IFormFactory_RegisterFormFactory(0x1d, self);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_vftable);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = apBridge;
+    return self;
 }
 }   // namespace ns_ConcreteBoundObjectFormFactory_TESObjectARMO_29_1_1_ctor
 
@@ -5668,39 +5668,39 @@ uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyHigherIsBad
 namespace ns_BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex {
 extern uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName[];
 
-uint32_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex(uint64_t argument1,int64_t argument2)
+uint32_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
 
 {
 
-  int value1;
+  int stricmp;
 
-  uint32_t value2;
+  uint32_t index;
 
   int64_t *value3;
 
-  value2 = 0;
+  index = 0;
 
   value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName);
 
   do {
 
-    if ((*value3 != 0) && (argument2 != 0)) {
+    if ((*value3 != 0) && (apProperty != 0)) {
 
-      value1 = _stricmp((const char*)(*value3), (const char*)(argument2));
+      stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
 
-      if (value1 == 0) {
+      if (stricmp == 0) {
 
-        return value2;
+        return index;
 
       }
 
     }
 
-    value2 = value2 + 1;
+    index = index + 1;
 
     value3 = value3 + 6;
 
-  } while (value2 < 0xe);
+  } while (index < 0xe);
 
   return 0xffffffff;
 

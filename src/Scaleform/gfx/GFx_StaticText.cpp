@@ -1579,9 +1579,9 @@ unsigned char Scaleform_GFx_StaticTextDef_DefPointTestLocal(Object* apThis, Arg1
 	{
 	if (v0 >= apThis->f20)
 	{
-	float v1 = apThis->f2c;
+	float f2c2 = apThis->f2c;
 	float v2 = apArg1->f4;
-	if (v1 >= v2)
+	if (f2c2 >= v2)
 	{
 	if (v2 >= apThis->f24)
 	{
@@ -2564,10 +2564,10 @@ struct Context {
 
 extern "C" void* Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntityDef(void* a1, void* a2, void* a3, uint8_t a4, void* a5);
 
-uint32_t Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity(Context* a1, void* a2, Request* a3)
+uint32_t Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity(Context* self, void* pt, Request* pdescr)
 {
-    void* found = Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntityDef(a1, a1->source, a2, a3->filter, a3->handle);
-    a3->result = found;
+    void* found = Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntityDef(self, self->source, pt, pdescr->filter, pdescr->handle);
+    pdescr->result = found;
     return found ? 1 : 2;
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity
@@ -2639,10 +2639,10 @@ public:
     virtual uint64_t Invoke(uint64_t, uint8_t, uint64_t) = 0;
 };
 
-uint64_t Scaleform_GFx_StaticTextCharacter_PointTestLocal(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t Scaleform_GFx_StaticTextCharacter_PointTestLocal(uint64_t self, uint64_t pt, uint64_t hitTestMask)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x90);
-    return reinterpret_cast<DispatchInterface_14*>(value1)->Invoke(arg2, (static_cast<uint8_t>(arg3) & 1), arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x90);
+    return reinterpret_cast<DispatchInterface_14*>(value1)->Invoke(pt, (static_cast<uint8_t>(hitTestMask) & 1), self);
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_PointTestLocal
 
@@ -3398,25 +3398,25 @@ namespace ns_Scaleform_GFx_StaticTextSnapshotData_SetSelectColor {
 
 extern void Scaleform_Render_Text_Highlighter_SetSelectColor(uint64_t, uint64_t);
 
-void Scaleform_GFx_StaticTextSnapshotData_SetSelectColor(int64_t *argument1,uint32_t *argument2)
+void Scaleform_GFx_StaticTextSnapshotData_SetSelectColor(int64_t *self,uint32_t *color)
 {
   int64_t value1;
   int64_t value3;
-  uint64_t value2;
+  uint64_t index;
 
-  value2 = 0;
-  *(uint32_t *)(argument1 + 4) = *argument2;
-  if ((uint64_t)argument1[1] > 0) {
+  index = 0;
+  *(uint32_t *)(self + 4) = *color;
+  if ((uint64_t)self[1] > 0) {
     value3 = 0;
     do {
-      int64_t * __restrict ptr = (int64_t *)(*argument1 + value3);
+      int64_t * __restrict ptr = (int64_t *)(*self + value3);
       value1 = *(int64_t *)(*ptr + 0x170);
       if (value1 != 0) {
-        Scaleform_Render_Text_Highlighter_SetSelectColor((uint64_t)(value1), (uint64_t)(argument1 + 4));
+        Scaleform_Render_Text_Highlighter_SetSelectColor((uint64_t)(value1), (uint64_t)(self + 4));
       }
-      value2 = value2 + 1;
+      index = index + 1;
       value3 = 0x10 + value3;
-    } while (value2 < (uint64_t)argument1[1]);
+    } while (index < (uint64_t)self[1]);
   }
   return;
 }
@@ -3606,9 +3606,9 @@ void Scaleform_GFx_StaticTextCharacter_SetTextFilters(void* dst, void* src)
     d->f24 = s->f24;
     d->f28 = s->f28;
     uint32_t v2c = s->f2c;
-    __m128 v30 = _mm_load_ss(&s->f30);
+    __m128 f302 = _mm_load_ss(&s->f30);
     d->f2c = v2c;
-    _mm_store_ss(&d->f30, v30);
+    _mm_store_ss(&d->f30, f302);
     d->f34 = s->f34;
     d->f38 = s->f38;
     d->f3c = s->f3c;

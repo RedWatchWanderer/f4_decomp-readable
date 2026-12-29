@@ -174,17 +174,17 @@ public:
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unkA0;
-    uint32_t Restrictions_AreaRestrictions_Center_z;
+    uint32_t unkA8;
     uint8_t unkAC;
     bool bUnkAD;                       // 0xad
     uint16_t unkAE;
     uint64_t unkB0;
     uint64_t unkB8;
     float fActorRadius;                // 0xc0
-    uint32_t ActorAttributes_fHeight;
+    uint32_t unkC4;
     uint64_t unkC8;
-    uint64_t ActorAttributes_spLockData_pPtr;
-    uint32_t ActorAttributes_uiData;
+    uint64_t unkD0;
+    uint32_t unkD8;
     unsigned char ucTraversalFlags;    // 0xdc
 };
 

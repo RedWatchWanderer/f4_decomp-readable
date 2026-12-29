@@ -24,6 +24,7 @@
 #include "Actor.h"
 #include "NiAVObject.h"
 #include "shared/FixedString.h"
+#include "fields/DialogueCameraState.h"
 
 // @f4 0x140838f30
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
@@ -74,40 +75,40 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 uint8_t ThirdPersonState_ctor(uint8_t *, uint8_t *, uint32_t);
 
-uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *a1,uint32_t a2)
+uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *arCamera,uint32_t auiID)
 {
     uint8_t DVar1;
 
-    ThirdPersonState_ctor((uint8_t *)self,a1,a2);
+    ThirdPersonState_ctor((uint8_t *)self,arCamera,auiID);
     *(uint8_t ***)self = (uint8_t **)(&DialogueCameraState_vftable);
     *(uint64_t *)(self + 0x138) = 0;
-    *(uint64_t *)(self + 0x140) = 0;
-    *(uint64_t *)(self + 0x148) = 0;
-    *(uint64_t *)(self + 0x170) = 0;
-    *(uint64_t *)(self + 0x178) = 0;
-    *(uint64_t *)(self + 0x180) = 0;
-    *(uint64_t *)(self + 0x188) = 0;
-    *(uint64_t *)(self + 400) = 0;
-    *(uint64_t *)(self + 0x198) = 0;
-    *(uint64_t *)(self + 0x1a0) = 0;
-    *(uint64_t *)(self + 0x1a8) = 0;
-    *(uint64_t *)(self + 0x1b0) = 0;
-    *(uint64_t *)(self + 0x1b8) = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->pCameraList = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->pCamera = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->pImagespaceMod = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->spDialoguePlayer_m_pObject = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->spDialogueTarget_m_pObject = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->spDialogueSpeaker_m_pObject = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->spDialogueListener_m_pObject = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->spDialoguePrimary_m_pObject = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->spDialogueEventCamRef_m_pObject = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->spDialogueEventCamTargetRef_m_pObject = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->spDialogueMidLookAt_m_pObject = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->spDialogueMidGround_m_pObject = 0;
     *(uint64_t *)(self + 0x1c0) = 0;
-    *(uint64_t *)(self + 0x1c8) = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->pCameraPath = 0;
     *(uint64_t *)(self + 0x1d0) = 0;
-    *(uint32_t *)(self + 0x1d8) = 0;
-    *(uint64_t *)(self + 0x1e0) = 0;
+    *(uint32_t *)&((fields::DialogueCameraState *)self)->fDialoguePathMaxTime = 0;
+    *(uint64_t *)&((fields::DialogueCameraState *)self)->pForceCameraPath = 0;
     *(uint64_t *)(self + 0x1ec) = 0;
-    *(float *)(self + 500) = NiPoint3_ZERO;
-    *(float *)(self + 0x1f8) = NiPoint3_ZERO_y;
-    *(float *)(self + 0x1fc) = NiPoint3_ZERO_z;
-    *(float *)(self + 0x200) = NiPoint3_ZERO;
-    *(float *)(self + 0x204) = NiPoint3_ZERO_y;
-    *(float *)(self + 0x208) = NiPoint3_ZERO_z;
-    *(float *)(self + 0x20c) = NiPoint3_ZERO;
-    *(float *)(self + 0x210) = NiPoint3_ZERO_y;
-    *(float *)(self + 0x214) = NiPoint3_ZERO_z;
+    ((fields::DialogueCameraState *)self)->CamRotation_x = NiPoint3_ZERO;
+    ((fields::DialogueCameraState *)self)->CamRotation_y = NiPoint3_ZERO_y;
+    ((fields::DialogueCameraState *)self)->CamRotation_z = NiPoint3_ZERO_z;
+    ((fields::DialogueCameraState *)self)->CamTranslation_x = NiPoint3_ZERO;
+    ((fields::DialogueCameraState *)self)->CamTranslation_y = NiPoint3_ZERO_y;
+    ((fields::DialogueCameraState *)self)->CamTranslation_z = NiPoint3_ZERO_z;
+    ((fields::DialogueCameraState *)self)->PlayerStartingPos_x = NiPoint3_ZERO;
+    ((fields::DialogueCameraState *)self)->PlayerStartingPos_y = NiPoint3_ZERO_y;
+    ((fields::DialogueCameraState *)self)->PlayerStartingPos_z = NiPoint3_ZERO_z;
     self[0x218] = (uint8_t)0x0;
     DVar1 = bDialgoueCameraPlayShootCameras_uValue_str;
     *(uint32_t *)(self + 0x21a) = 0x10000;

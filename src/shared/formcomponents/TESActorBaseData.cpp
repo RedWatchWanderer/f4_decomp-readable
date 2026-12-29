@@ -235,9 +235,9 @@ struct Elem16 {
     uint8_t m_o09[7];
 };
 
-void FactionUtil_CopyFactionArray(void* a1, void* a2) {
-    char* dst = (char*)a1;
-    char* src = (char*)a2;
+void FactionUtil_CopyFactionArray(void* arDest, void* arFactionsA) {
+    char* dst = (char*)arDest;
+    char* src = (char*)arFactionsA;
     uint32_t count = *(uint32_t*)(src + 0x10);
     Elem16* end = nullptr;
     Elem16* begin = nullptr;
@@ -700,16 +700,16 @@ struct Self
     void** m_p38;
 };
 
-void* TESActorBaseData_GetTemplateForm(Self* self, int a2)
+void* TESActorBaseData_GetTemplateForm(Self* self, int aeFlag)
 {
     void* p = NULL;
     bool ok = true;
-    if (a2 >= 0)
-        ok = (self->m_w16 & (uint16_t)(1 << a2)) != 0;
+    if (aeFlag >= 0)
+        ok = (self->m_w16 & (uint16_t)(1 << aeFlag)) != 0;
     if (ok)
     {
         if (self->m_p38)
-            p = self->m_p38[a2];
+            p = self->m_p38[aeFlag];
         if (!p)
             p = self->m_p30;
     }
@@ -2257,19 +2257,19 @@ void TESActorBaseData_lambda_8357fd8f_operator_call(FormQuery* query, TESForm* f
 namespace ns_TESActorBaseData_lambda_94e5e77e_operator_call {
 uint64_t TESActorBaseData_IsActorBaseInTemplateHierarchy(uint64_t);
 
-void TESActorBaseData_lambda_94e5e77e_operator_call(uint64_t arg1, uint64_t arg2)
+void TESActorBaseData_lambda_94e5e77e_operator_call(uint64_t self, uint64_t apTemplate)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1);
+    if (!(apTemplate == 0)) {
+        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value101);
-        if (!(arg2 != value161)) {
-            const uint64_t value241 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        if (!(apTemplate != value161)) {
+            const uint64_t value241 = *reinterpret_cast<const uint64_t*>(self + 0x8);
             *reinterpret_cast<uint8_t*>(value241) = 1;
         } else {
-            const uint8_t value371 = *reinterpret_cast<const uint8_t*>(arg2 + 0x1a);
+            const uint8_t value371 = *reinterpret_cast<const uint8_t*>(apTemplate + 0x1a);
             if (!(value371 != 0x2d)) {
                 const uint64_t callResult431 = TESActorBaseData_IsActorBaseInTemplateHierarchy(value161);
-                const uint64_t value481 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+                const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x8);
                 *reinterpret_cast<uint8_t*>(value481) = static_cast<uint8_t>(callResult431);
             }
         }
@@ -3340,11 +3340,11 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable[];
 
-uint64_t NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_dtor(uint64_t arg1)
+uint64_t NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_vftable);
     NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     return NiFree_NiMemoryDefines(value3);
 }
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_dtor

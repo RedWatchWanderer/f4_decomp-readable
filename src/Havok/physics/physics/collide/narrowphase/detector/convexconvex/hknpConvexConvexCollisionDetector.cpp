@@ -115,28 +115,28 @@ void hknpConvexConvexCollisionDetector::destructAndKillJacobian(
 
 // @f4 0x1417872c0
 namespace ns_hknpConvexConvexCollisionDetector_destructCollisionCache {
-void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint8_t *a1, uint8_t *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5, uint8_t *a6,uint8_t *a7,uint32_t a8)
+void hknpConvexConvexCollisionDetector_destructCollisionCache(uint8_t *self,uint8_t *tl, uint8_t *sharedData,uint8_t *cacheToDestruct, uint8_t *childCdCacheStream,uint8_t *childCdCacheStreamPpu, uint8_t *cdBodyA,uint8_t *cdBodyB,uint32_t reason)
 {
     struct { uint32_t v; } w_v1;
     uint32_t *v2;
     int64_t *v3;
     uint32_t *v4;
-    int v5;
+    int index;
 
-    if (2 < (uint8_t)a3[9]) {
-        w_v1.v = *(uint32_t *)(a3 + 0x24);
-        v2 = *(uint32_t **)(a1 + 0x30);
+    if (2 < (uint8_t)cacheToDestruct[9]) {
+        w_v1.v = *(uint32_t *)(cacheToDestruct + 0x24);
+        v2 = *(uint32_t **)(tl + 0x30);
         if ((*v2 & w_v1.v) != 0) {
-            v5 = 0;
+            index = 0;
             v4 = v2;
             do {
                 if ((v4[2] & w_v1.v) != 0) {
                     v3 = *(int64_t **)(v4 + 4);
-                    (*(void (**)(int64_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t))(*v3 + 0x20))(v3,a1,a2,a6,a7,a3,a8);
+                    (*(void (**)(int64_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t))(*v3 + 0x20))(v3,tl,sharedData,cdBodyA,cdBodyB,cacheToDestruct,reason);
                 }
-                v5 = v5 + 1;
+                index = index + 1;
                 v4 = v4 + 4;
-            } while (v5 < (int)v2[1]);
+            } while (index < (int)v2[1]);
         }
     }
     return;
@@ -167,21 +167,21 @@ void hknpManifoldCollisionCache::_fireManifoldDestroyed(hknpSimulationThreadCont
     uint32_t *v2;
     int64_t *v3;
     uint32_t *v4;
-    int v5;
+    int index;
 
     v2 = *(uint32_t **)(a1 + 0x30);
     w_v1.v = *(uint32_t *)(self + 0x24);
     if ((*v2 & w_v1.v) != 0) {
-        v5 = 0;
+        index = 0;
         v4 = v2;
         do {
             if ((v4[2] & w_v1.v) != 0) {
                 v3 = *(int64_t **)(v4 + 4);
                 (*(void (**)(int64_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t))(*v3 + 0x20))(v3,a1,a2,a3,a4,self,a5);
             }
-            v5 = v5 + 1;
+            index = index + 1;
             v4 = v4 + 4;
-        } while (v5 < (int)v2[1]);
+        } while (index < (int)v2[1]);
     }
     return;
 }

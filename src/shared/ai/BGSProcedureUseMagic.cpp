@@ -34,6 +34,7 @@
 #include "shared/IBSTCreator.h"
 #include "shared/BSPathingStreamRead.h"
 #include "AITimeStamp.h"
+#include "fields/BGSProcedureUseMagicExecState.h"
 
 // @f4 0x14070b820
 namespace ns_BGSProcedureUseMagic_lambda_3763db3e_ctor {
@@ -309,12 +310,12 @@ public:
 
 void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* context, CheckTarget* target);
 
-void BGSProcedureUseMagic_InitActorLocation(Source* source, Arg2* arg2, void* context)
+void BGSProcedureUseMagic_InitActorLocation(Source* source, Arg2* arContext, void* context)
 {
-    Holder* holder = arg2->holder;
+    Holder* holder = arContext->holder;
     if (holder->target == 0 || !holder->target->unk98())
     {
-        source->unk48(arg2);
+        source->unk48(arContext);
         if (holder->target == 0 || !holder->target->unk98())
             return;
     }
@@ -857,7 +858,7 @@ uint64_t BSTFactoryManager_GetFactory_IAIWorldLocation(uint64_t, uint64_t);
 uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
-void BGSProcedureUseMagicExecState_RecycleChildren(int64_t argument1)
+void BGSProcedureUseMagicExecState_RecycleChildren(int64_t self)
 
 {
 
@@ -869,7 +870,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t argument1)
 
   int64_t *value4;
 
-  value1 = *(int64_t **)(argument1 + 0x20);
+  value1 = *(int64_t * *)&((fields::BGSProcedureUseMagicExecState *)self)->pLocation;
 
   if (value1 != (int64_t *)0x0) {
 
@@ -887,9 +888,9 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t argument1)
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x28);
+  value1 = *(int64_t * *)&((fields::BGSProcedureUseMagicExecState *)self)->pTargetLocation;
 
-  *(uint64_t *)(argument1 + 0x20) = 0;
+  *(uint64_t *)&((fields::BGSProcedureUseMagicExecState *)self)->pLocation = 0;
 
   if (value1 != (int64_t *)0x0) {
 
@@ -907,9 +908,9 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t argument1)
 
   }
 
-  value1 = *(int64_t **)(argument1 + 0x30);
+  value1 = *(int64_t * *)&((fields::BGSProcedureUseMagicExecState *)self)->pTravelExecState;
 
-  *(uint64_t *)(argument1 + 0x28) = 0;
+  *(uint64_t *)&((fields::BGSProcedureUseMagicExecState *)self)->pTargetLocation = 0;
 
   if (value1 != (int64_t *)0x0) {
 
@@ -927,7 +928,7 @@ void BGSProcedureUseMagicExecState_RecycleChildren(int64_t argument1)
 
   }
 
-  *(uint64_t *)(argument1 + 0x30) = 0;
+  *(uint64_t *)&((fields::BGSProcedureUseMagicExecState *)self)->pTravelExecState = 0;
 
   return;
 
@@ -2722,12 +2723,12 @@ namespace ns_Actor_GetMagicCaster_BGSEquipSlot {
 uint64_t Actor_GetMagicCastingSource_BGSEquipSlot();
 typedef uint64_t (*HelperCallback_2b)(uint64_t, uint32_t);
 
-void Actor_GetMagicCaster(uint64_t arg1)
+void Actor_GetMagicCaster(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t callResult1 = Actor_GetMagicCastingSource_BGSEquipSlot();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x3e0);
-    reinterpret_cast<HelperCallback_2b>(value3)(arg1, static_cast<uint32_t>(callResult1));
+    reinterpret_cast<HelperCallback_2b>(value3)(self, static_cast<uint32_t>(callResult1));
     return;
 }
 }   // namespace ns_Actor_GetMagicCaster_BGSEquipSlot

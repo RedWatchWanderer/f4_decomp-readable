@@ -97,16 +97,16 @@ public:
     virtual uint64_t Invoke(uint64_t) = 0;
 };
 
-uint64_t BSNavmeshTriangleEdgePortal_Read(uint64_t arg1, uint64_t arg2)
+uint64_t BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
 {
-    reinterpret_cast<DispatchInterface_19*>(arg2)->Invoke(arg1);
-    reinterpret_cast<DispatchInterface_26*>(arg2)->Invoke(arg1 + 0x4);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_2f*>(arg2)->Invoke();
+    reinterpret_cast<DispatchInterface_19*>(arStream)->Invoke(self);
+    reinterpret_cast<DispatchInterface_26*>(arStream)->Invoke(self + 0x4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_2f*>(arStream)->Invoke();
     if (!(static_cast<uint32_t>(callResult3) < 0x80)) {
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2);
-        return reinterpret_cast<DispatchInterface_50*>(arg2)->Invoke(arg1 + 0x6);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream);
+        return reinterpret_cast<DispatchInterface_50*>(arStream)->Invoke(self + 0x6);
     }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x6) = 3;
+    *reinterpret_cast<uint8_t*>(self + 0x6) = 3;
     return callResult3;
 }
 }   // namespace ns_BSNavmeshTriangleEdgePortal_Read

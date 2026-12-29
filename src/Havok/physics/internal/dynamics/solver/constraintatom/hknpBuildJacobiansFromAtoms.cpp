@@ -398,7 +398,7 @@ struct CallData {
 
 void hk1dLinearBilateralConstraintUserTauBuildJacobian(CallData* data, void* arg2, void* arg5, const Vec4Array* transforms);
 
-void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const Control* control, void* arg2, const Vec4Array* source, const Vec4Array* transforms, void* arg5)
+void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const Control* control, void* in, const Vec4Array* source, const Vec4Array* transforms, void* out)
 {
     CallData data;
     data.first = source->entries[3];
@@ -406,7 +406,7 @@ void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const Control* control, void
     data.third = transforms->entries[control->index];
     data.unk30 = control->unk04;
     data.unk34 = control->unk08;
-    hk1dLinearBilateralConstraintUserTauBuildJacobian(&data, arg2, arg5, transforms);
+    hk1dLinearBilateralConstraintUserTauBuildJacobian(&data, in, out, transforms);
 }
 }   // namespace ns_NpJacobianBuilder_buildJacobianFromLinSoftAtom
 

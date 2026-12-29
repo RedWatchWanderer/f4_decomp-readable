@@ -30,6 +30,7 @@
 #include "shared/Alloc.h"
 #include "hknpCollisionTypes.h"
 #include "shared/hkArr.h"
+#include "fields/hkgpMesh.h"
 
 // @f4 0x141947120
 namespace ns_hkMath_quadSinCos_hkgpMesh {
@@ -1641,13 +1642,13 @@ int hkgpMesh::removeUnusedVertices() {
 
 // @f4 0x14194d880
 namespace ns_hkgpMesh_setVerticesTag {
-void hkgpMesh_setVerticesTag(int64_t argument1,uint32_t argument2)
+void hkgpMesh_setVerticesTag(int64_t self,uint32_t tag)
 {
   uint64_t *value1;
 
-  for (value1 = *(uint64_t **)(argument1 + 0x18); value1 != (uint64_t *)0x0;
+  for (value1 = *(uint64_t * *)&((fields::hkgpMesh *)self)->m_vertices_m_used; value1 != (uint64_t *)0x0;
       value1 = (uint64_t *)*value1) {
-    *(uint32_t *)((int64_t)value1 + 0x54) = argument2;
+    *(uint32_t *)((int64_t)value1 + 0x54) = tag;
   }
   return;
 }
@@ -3162,16 +3163,16 @@ void hkgpMesh_removePlaneTriangles(hkgpMesh* object, int32_t plane)
 
 // @f4 0x141953f80
 namespace ns_hkgpMesh_remapPlaneIndex {
-void hkgpMesh_remapPlaneIndex(int64_t argument1,int argument2,uint32_t argument3)
+void hkgpMesh_remapPlaneIndex(int64_t self,int from_id,uint32_t to_id)
 {
   uint64_t *value1;
-  uint64_t *value2;
+  uint64_t *triangles_m_used;
 
-  value2 = *(uint64_t **)(argument1 + 0x30);
-  while (value1 = value2, value1 != (uint64_t *)0x0) {
-    value2 = (uint64_t *)*value1;
-    if (*(int *)((int64_t)value1 + 0x54) == argument2) {
-      *(uint32_t *)((int64_t)value1 + 0x54) = argument3;
+  triangles_m_used = *(uint64_t * *)&((fields::hkgpMesh *)self)->m_triangles_m_used;
+  while (value1 = triangles_m_used, value1 != (uint64_t *)0x0) {
+    triangles_m_used = (uint64_t *)*value1;
+    if (*(int *)((int64_t)value1 + 0x54) == from_id) {
+      *(uint32_t *)((int64_t)value1 + 0x54) = to_id;
     }
   }
   return;
@@ -3874,7 +3875,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkgpJobQueue_push(uint64_t, uint64_t);
 
-void hkgpJobQueue_appendJob_hkgpMeshInternals_ConcaveEdgeJob_Handle(uint64_t argument1,uint64_t *argument2,uint32_t argument3)
+void hkgpJobQueue_appendJob_hkgpMeshInternals_ConcaveEdgeJob_Handle(uint64_t self,uint64_t *job,uint32_t multiplicity)
 {
   int64_t value1;
   uint64_t *value2;
@@ -3884,14 +3885,14 @@ void hkgpJobQueue_appendJob_hkgpMeshInternals_ConcaveEdgeJob_Handle(uint64_t arg
            ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0x48));
   if (value2 != (uint64_t *)0x0) {
     *(uint32_t *)(value2 + 1) = 0xffffffff;
-    *(uint32_t *)((int64_t)value2 + 0xc) = argument3;
+    *(uint32_t *)((int64_t)value2 + 0xc) = multiplicity;
     *(uint32_t *)(value2 + 3) = 0;
     *(uint32_t *)((int64_t)value2 + 0x1c) = 0x80000008;
     value2[2] = (uint64_t)(value2 + 4);
     *value2 = reinterpret_cast<uint64_t>(hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_vftable);
-    value2[8] = *argument2;
+    value2[8] = *job;
   }
-  hkgpJobQueue_push((uint64_t)(argument1), (uint64_t)(value2));
+  hkgpJobQueue_push((uint64_t)(self), (uint64_t)(value2));
   return;
 }
 }   // namespace ns_hkgpJobQueue_appendJob_hkgpMeshInternals_ConcaveEdgeJob_Handle
@@ -6045,19 +6046,19 @@ namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4,uint64_t * argument5,int64_t argument6,int64_t argument7)
+void hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree(uint64_t self,uint64_t treeA,uint64_t treeB,uint64_t argument4,uint64_t * query,int64_t contextA,int64_t contextB)
 {
   int64_t *value1;
   uint64_t *value2;
 
-  value1 = *(int64_t **)*argument5;
+  value1 = *(int64_t **)*query;
   if (*(uint32_t *)(value1 + 1) == (*(uint32_t *)((int64_t)value1 + 0xc) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1), (uint64_t)(0x10));
   }
   value2 = (uint64_t *)((int64_t)(int)value1[1] * 0x10 + *value1);
   *(int *)(value1 + 1) = (int)value1[1] + 1;
-  *value2 = *(uint64_t *)(*(int64_t *)(argument6 + 0x20) + 0x30);
-  value2[1] = *(uint64_t *)(*(int64_t *)(argument7 + 0x20) + 0x30);
+  *value2 = *(uint64_t *)(*(int64_t *)(contextA + 0x20) + 0x30);
+  value2[1] = *(uint64_t *)(*(int64_t *)(contextB + 0x20) + 0x30);
   return;
 }
 }   // namespace ns_hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdDynamicTree
@@ -6067,19 +6068,19 @@ namespace ns_hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector(uint64_t *argument1,int64_t argument2,int64_t argument3)
+void hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector(uint64_t *self,int64_t leafA,int64_t leafB)
 {
   int64_t *value1;
   uint64_t *value2;
 
-  value1 = *(int64_t **)*argument1;
+  value1 = *(int64_t **)*self;
   if (*(uint32_t *)(value1 + 1) == (*(uint32_t *)((int64_t)value1 + 0xc) & 0x3fffffff)) {
     hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1), (uint64_t)(0x10));
   }
   value2 = (uint64_t *)((int64_t)(int)value1[1] * 0x10 + *value1);
   *(int *)(value1 + 1) = (int)value1[1] + 1;
-  *value2 = *(uint64_t *)(*(int64_t *)(argument2 + 0x20) + 0x30);
-  value2[1] = *(uint64_t *)(*(int64_t *)(argument3 + 0x20) + 0x30);
+  *value2 = *(uint64_t *)(*(int64_t *)(leafA + 0x20) + 0x30);
+  value2[1] = *(uint64_t *)(*(int64_t *)(leafB + 0x20) + 0x30);
   return;
 }
 }   // namespace ns_hkcdTreeQueries_AllPairsWrapper_processLeaves_TrianglePairCollector
@@ -8060,7 +8061,7 @@ extern uint8_t hkgpAbstractMesh_vftable_hkgpTriangulatorType[];
 extern uint8_t hkgpTriangulatorType_vftable[];
 void hkgpTriangulatorType_setDomain(uint8_t*, uint8_t*, uint8_t*, float, bool);
 
-uint64_t hkgpTriangulatorType_ctor(uint8_t* a0)
+uint64_t hkgpTriangulatorType_ctor(uint8_t* self)
 {
     __m128 l28;
     __m128 l18;
@@ -8068,26 +8069,26 @@ uint64_t hkgpTriangulatorType_ctor(uint8_t* a0)
     __m128 t1;
     t0 = xmm_0000000000000000bf800000bf800000;
     t1 = xmm_00000000000000003f8000003f800000;
-    *(uint32_t*)(a0 + 0x8) = 0xffff0001u;
-    *(uint64_t*)(a0) = (uint64_t)hkgpTriangulatorType_vftable;
-    ((uint32_t*)(a0 + 0x18))[0] = 0xffff0001u;
+    *(uint32_t*)(self + 0x8) = 0xffff0001u;
+    *(uint64_t*)(self) = (uint64_t)hkgpTriangulatorType_vftable;
+    ((uint32_t*)(self + 0x18))[0] = 0xffff0001u;
     l18 = t0;
     l28 = t1;
-    *(uint64_t*)(a0 + 0x10) = (uint64_t)hkgpAbstractMesh_vftable_hkgpTriangulatorType;
-    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x28) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x30) = 0;
-    *(uint64_t*)(a0 + 0x38) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x40) = (uint64_t)0;
-    *(uint32_t*)(a0 + 0x48) = 0;
-    *(uint32_t*)(a0 + 0x58) = 0;
-    ((uint64_t*)(a0 + 0x50))[0] = (uint64_t)(a0 + 0x60);
-    ((uint32_t*)(a0 + 0x5c))[0] = 0x80000040u;
-    *(uint64_t*)(a0 + 0x460) = (uint64_t)0;
-    *(uint64_t*)(a0 + 0x468) = (uint64_t)0;
-    *(uint8_t*)(a0 + 0xc74) = (uint8_t)0x0;
-    hkgpTriangulatorType_setDomain(a0, (uint8_t*)&l18, (uint8_t*)&l28, 0.0f, true);
-    return (uint64_t)a0;
+    *(uint64_t*)(self + 0x10) = (uint64_t)hkgpAbstractMesh_vftable_hkgpTriangulatorType;
+    *(uint64_t*)(self + 0x20) = (uint64_t)0;
+    *(uint64_t*)(self + 0x28) = (uint64_t)0;
+    *(uint32_t*)(self + 0x30) = 0;
+    *(uint64_t*)(self + 0x38) = (uint64_t)0;
+    *(uint64_t*)(self + 0x40) = (uint64_t)0;
+    *(uint32_t*)(self + 0x48) = 0;
+    *(uint32_t*)(self + 0x58) = 0;
+    ((uint64_t*)(self + 0x50))[0] = (uint64_t)(self + 0x60);
+    ((uint32_t*)(self + 0x5c))[0] = 0x80000040u;
+    *(uint64_t*)(self + 0x460) = (uint64_t)0;
+    *(uint64_t*)(self + 0x468) = (uint64_t)0;
+    *(uint8_t*)(self + 0xc74) = (uint8_t)0x0;
+    hkgpTriangulatorType_setDomain(self, (uint8_t*)&l18, (uint8_t*)&l28, 0.0f, true);
+    return (uint64_t)self;
 }
 }   // namespace ns_hkgpTriangulatorType_ctor
 
@@ -8548,14 +8549,14 @@ extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkGeometryProcessing_PoolAllocator_dtor_hkgpTriangulatorBase_DefaultEdgeData(uint64_t);
 extern void hkGeometryProcessing_HashTable_scalar_deleting_dtor(uint64_t, uint64_t);
 
-void hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor(int64_t *argument1)
+void hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor(int64_t *self)
 {
-  if (*argument1 != 0) {
-    hkGeometryProcessing_HashTable_scalar_deleting_dtor((uint64_t)(*argument1), (uint64_t)(0));
-    ((Callback3V)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 0x10)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(*argument1), (uint64_t)(0x18));
-    *argument1 = 0;
+  if (*self != 0) {
+    hkGeometryProcessing_HashTable_scalar_deleting_dtor((uint64_t)(*self), (uint64_t)(0));
+    ((Callback3V)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 0x10)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(*self), (uint64_t)(0x18));
+    *self = 0;
   }
-  hkGeometryProcessing_PoolAllocator_dtor_hkgpTriangulatorBase_DefaultEdgeData((uint64_t)(argument1 + 1));
+  hkGeometryProcessing_PoolAllocator_dtor_hkgpTriangulatorBase_DefaultEdgeData((uint64_t)(self + 1));
   return;
 }
 }   // namespace ns_hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor
@@ -9918,13 +9919,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_delete(int64_t argument1)
+void hkgpJobQueue_Box_hkgpMeshInternals_ConcaveEdgeJob_Handle_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x48));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x48));
   }
   return;
 }
@@ -9936,13 +9937,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkgpTriangulatorBase_DefaultEdgeData_operator_delete(int64_t argument1)
+void hkgpTriangulatorBase_DefaultEdgeData_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }
@@ -12573,18 +12574,18 @@ struct hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct
     uint32_t unk0c;
 };
 
-extern "C" void hkArrayBase_pushBack_hkgpTriangulatorType(hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct* self, void* param_rdx, uint64_t* param_r8)
+extern "C" void hkArrayBase_pushBack_hkgpTriangulatorType(hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct* self, void* alloc, uint64_t* t)
 {
     uint32_t capacity = self->unk0c & 0x3FFFFFFF;
     if (self->size == capacity) {
-        hkArrayUtil_reserveMore(param_rdx, self, 0x10);
+        hkArrayUtil_reserveMore(alloc, self, 0x10);
     }
     int64_t index = static_cast<int64_t>(static_cast<int32_t>(self->size));
     uint64_t* slot = reinterpret_cast<uint64_t*>(
         reinterpret_cast<uint8_t*>(self->data) + index * 16);
     if (slot != nullptr) {
-        slot[0] = param_r8[0];
-        slot[1] = param_r8[1];
+        slot[0] = t[0];
+        slot[1] = t[1];
     }
     ++self->size;
 }
@@ -12601,18 +12602,18 @@ struct hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct
     uint32_t unk0c;
 };
 
-extern "C" void hkArrayBase_hkgpMeshBase_Edge_pushBack(hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct* self, void* param_rdx, uint64_t* param_r8)
+extern "C" void hkArrayBase_hkgpMeshBase_Edge_pushBack(hkArrayBase_hkbUtils_NodeBehaviorPair_pushBack_Struct* self, void* alloc, uint64_t* t)
 {
     uint32_t capacity = self->unk0c & 0x3FFFFFFF;
     if (self->size == capacity) {
-        hkArrayUtil_reserveMore(param_rdx, self, 0x10);
+        hkArrayUtil_reserveMore(alloc, self, 0x10);
     }
     int64_t index = static_cast<int64_t>(static_cast<int32_t>(self->size));
     uint64_t* slot = reinterpret_cast<uint64_t*>(
         reinterpret_cast<uint8_t*>(self->data) + index * 16);
     if (slot != nullptr) {
-        slot[0] = param_r8[0];
-        slot[1] = param_r8[1];
+        slot[0] = t[0];
+        slot[1] = t[1];
     }
     ++self->size;
 }
@@ -13818,7 +13819,7 @@ PooledNode* hkgpAbstractMeshDefinitions_List_allocate_hkgpMeshBase_BaseVertex_hk
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData {
 uint64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpTriangulatorBase_DefaultEdgeData();
 
-int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData(int64_t *argument1)
+int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_DefaultEdgeData(int64_t *self)
 
 {
 
@@ -13826,7 +13827,7 @@ int64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpTriangulatorBase_Defau
 
   int64_t value2;
 
-  value2 = *argument1;
+  value2 = *self;
 
   if ((value2 == 0) || (*(int64_t *)(value2 + 0x600) == 0)) {
 
@@ -14175,7 +14176,7 @@ Entry* hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh(
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh_2 {
 uint64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
 
-uint64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh_2(int64_t *argument1)
+uint64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpMesh_2(int64_t *self)
 
 {
 
@@ -14183,7 +14184,7 @@ uint64_t * hkGeometryProcessing_PoolAllocator_allocate_hkgpMeshBase_Vertex_hkgpM
 
   int64_t value2;
 
-  value2 = *argument1;
+  value2 = *self;
 
   if ((value2 == 0) || (*(int64_t *)(value2 + 0xe00) == 0)) {
 
@@ -14399,7 +14400,7 @@ PoolElement* BlockPool::Allocate()
 namespace ns_hkGeometryProcessing_PoolAllocator_allocateItem_hkgpMeshBase_Vertex {
 uint64_t hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpMeshBase_Vertex();
 
-uint64_t * hkGeometryProcessing_PoolAllocator_allocateItem_hkgpMeshBase_Vertex(int64_t *argument1)
+uint64_t * hkGeometryProcessing_PoolAllocator_allocateItem_hkgpMeshBase_Vertex(int64_t *self)
 
 {
 
@@ -14407,7 +14408,7 @@ uint64_t * hkGeometryProcessing_PoolAllocator_allocateItem_hkgpMeshBase_Vertex(i
 
   int64_t value2;
 
-  value2 = *argument1;
+  value2 = *self;
 
   if ((value2 == 0) || (*(int64_t *)(value2 + 0xe00) == 0)) {
 
@@ -18487,27 +18488,27 @@ namespace ns_TrianglePairCollector_processLeaves {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-uint32_t TrianglePairCollector_processLeaves(int64_t *argument1,int64_t argument2,int64_t argument3)
+uint32_t TrianglePairCollector_processLeaves(int64_t *self,int64_t a,int64_t b)
 
 {
 
   uint64_t *destination1;
 
-  argument1 = (int64_t *)*argument1;
+  self = (int64_t *)*self;
 
-  if (*(uint32_t *)(argument1 + 1) == (*(uint32_t *)((int64_t)argument1 + 0xc) & 0x3fffffff)) {
+  if (*(uint32_t *)(self + 1) == (*(uint32_t *)((int64_t)self + 0xc) & 0x3fffffff)) {
 
-    hkArrayUtil_reserveMore((uint64_t)(reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc)),(uint64_t)(argument1),(uint64_t)(0x10));
+    hkArrayUtil_reserveMore((uint64_t)(reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc)),(uint64_t)(self),(uint64_t)(0x10));
 
   }
 
-  destination1 = (uint64_t *)((int64_t)(int)argument1[1] * 0x10 + *argument1);
+  destination1 = (uint64_t *)((int64_t)(int)self[1] * 0x10 + *self);
 
-  *(int *)(argument1 + 1) = (int)argument1[1] + 1;
+  *(int *)(self + 1) = (int)self[1] + 1;
 
-  *destination1 = *(uint64_t *)(*(int64_t *)(argument2 + 0x20) + 0x30);
+  *destination1 = *(uint64_t *)(*(int64_t *)(a + 0x20) + 0x30);
 
-  destination1[1] = *(uint64_t *)(*(int64_t *)(argument3 + 0x20) + 0x30);
+  destination1[1] = *(uint64_t *)(*(int64_t *)(b + 0x20) + 0x30);
 
   return static_cast<uint32_t>(1);
 

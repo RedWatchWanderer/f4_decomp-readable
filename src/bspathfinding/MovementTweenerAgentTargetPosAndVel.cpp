@@ -101,25 +101,25 @@ extern unsigned char MovementTweenerAgentTargetPosAndVel_vftable_IMovementQueryT
 extern unsigned char IMovementSetCorrectionData_TypeString[];
 extern unsigned char IMovementQueryTweenerState_TypeString[];
 
-uint64_t MovementTweenerAgentTargetPosAndVel_dtor(uint64_t arg1)
+uint64_t MovementTweenerAgentTargetPosAndVel_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MovementTweenerAgentTargetPosAndVel_vftable_MovementAgent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = reinterpret_cast<uintptr_t>(MovementTweenerAgentTargetPosAndVel_vftable_IMovementTweenerAgent);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(MovementTweenerAgentTargetPosAndVel_vftable_IMovementSetCorrectionData);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = reinterpret_cast<uintptr_t>(MovementTweenerAgentTargetPosAndVel_vftable_IMovementQueryTweenerState);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MovementTweenerAgentTargetPosAndVel_vftable_MovementAgent);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(MovementTweenerAgentTargetPosAndVel_vftable_IMovementTweenerAgent);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(MovementTweenerAgentTargetPosAndVel_vftable_IMovementSetCorrectionData);
+    *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(MovementTweenerAgentTargetPosAndVel_vftable_IMovementQueryTweenerState);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     if (value5 == 0) {
-        const uint64_t callResult1 = IMovementQueryTweenerState_dtor(arg1 + 0x28);
-        const uint64_t callResult2 = IMovementSetCorrectionData_dtor(arg1 + 0x20);
-        return MovementTweenerAgent_dtor(arg1);
+        const uint64_t callResult1 = IMovementQueryTweenerState_dtor(self + 0x28);
+        const uint64_t callResult2 = IMovementSetCorrectionData_dtor(self + 0x20);
+        return MovementTweenerAgent_dtor(self);
     }
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_53*>(value5)->Invoke(reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_TypeString));
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
+    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_67*>(value8)->Invoke(reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_TypeString));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x98) = 0;
-    IMovementQueryTweenerState_dtor(arg1 + 0x28);
-    IMovementSetCorrectionData_dtor(arg1 + 0x20);
-    return MovementTweenerAgent_dtor(arg1);
+    *reinterpret_cast<uint64_t*>(self + 0x98) = 0;
+    IMovementQueryTweenerState_dtor(self + 0x28);
+    IMovementSetCorrectionData_dtor(self + 0x20);
+    return MovementTweenerAgent_dtor(self);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_dtor
 

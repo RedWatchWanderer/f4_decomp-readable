@@ -1394,13 +1394,13 @@ static inline Allocator* GlobalAllocator()
     return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-void hkgpIndexedMesh_deleteSetTriangles(void* object, void* arg2)
+void hkgpIndexedMesh_deleteSetTriangles(void* object, void* set)
 {
     ItemList list;
     list.data = 0;
     list.size = 0;
     list.capacity = 0x80000000;
-    hkgpIndexedMesh_getSetTriangles(object, arg2, &list);
+    hkgpIndexedMesh_getSetTriangles(object, set, &list);
 
     for (int i = 0; i < (int)list.size; ++i)
         hkgpIndexedMesh_removeTriangle(object, list.data[i], 0);
@@ -2841,22 +2841,22 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions_Tr
     uint8_t* v1;
     uint64_t v2;
     uint64_t t0;
-    uint8_t* r1;
-    uint8_t* r2;
+    uint8_t* triangle;
+    uint8_t* triangle2;
     uint64_t t3;
     uint64_t t4;
     t0 = *(uint64_t*)(self);
     if ((t0 != (uint64_t)0)) {
         if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0xe00) == (uint64_t)0)) {
-            r1 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(self);
-            v0 = r1;
+            triangle = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(self);
+            v0 = triangle;
         } else {
             v0 = (uint8_t*)t0;
         }
         v1 = v0;
     } else {
-        r2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(self);
-        v1 = r2;
+        triangle2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Triangle(self);
+        v1 = triangle2;
     }
     if (((uint64_t)v1 != (uint64_t)0)) {
         t3 = *(uint64_t*)(v1 + 0xe00);
@@ -2893,22 +2893,22 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpIndexedMeshDefinitions(ui
     uint8_t* v1;
     uint64_t v2;
     uint64_t t0;
-    uint8_t* r1;
-    uint8_t* r2;
+    uint8_t* vertex;
+    uint8_t* vertex2;
     uint64_t t3;
     uint64_t t4;
     t0 = *(uint64_t*)(self);
     if ((t0 != (uint64_t)0)) {
         if ((*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x600) == (uint64_t)0)) {
-            r1 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(self);
-            v0 = r1;
+            vertex = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(self);
+            v0 = vertex;
         } else {
             v0 = (uint8_t*)t0;
         }
         v1 = v0;
     } else {
-        r2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(self);
-        v1 = r2;
+        vertex2 = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpIndexedMeshDefinitions_Vertex(self);
+        v1 = vertex2;
     }
     if (((uint64_t)v1 != (uint64_t)0)) {
         t3 = *(uint64_t*)(v1 + 0x600);

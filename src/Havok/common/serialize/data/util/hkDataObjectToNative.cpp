@@ -161,10 +161,10 @@ struct vc0 {
 };
 
 
-void hkMemoryAllocator_blockAlloc_char(__int64 a0)
+void hkMemoryAllocator_blockAlloc_char(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_char
@@ -469,12 +469,12 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkMemHeapBlockAlloc_char(uint32_t argument1)
+void hkMemHeapBlockAlloc_char(uint32_t n)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1));
+                     ((Callback2V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(n));
   return;
 }
 }   // namespace ns_hkMemHeapBlockAlloc_char

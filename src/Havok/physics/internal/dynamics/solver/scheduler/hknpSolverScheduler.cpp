@@ -12,6 +12,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
 #include "shared/HeapAllocator.h"
+#include "fields/hknpSolverSchedulerTask.h"
 
 // @f4 0x1419e0750
 namespace ns_hknpSolverSchedulerTask_process {
@@ -49,16 +50,16 @@ __int64 hknpSolverSchedulerTask_process(__int64 obj)
             *(__int64*)((char*)ptr2 + 8) = ptr4 + 16;
         }
     }
-    __int64 ptr5 = *(__int64*)((char*)obj + 0x10);
-    hknpSolverScheduler_executeTask((__int64)(int)value3 * 992 + (*(__int64*)((char*)ptr5 + 0x10) + 16), ptr5, (unsigned int)*(unsigned char*)((char*)obj + 0x20), (unsigned int)*(unsigned char*)((char*)obj + 0x21), (int)value3, obj + 24);
-    __int64 ptr6 = *(__int64*)((char*)obj + 0x10);
-    unsigned int value4 = *(unsigned char*)((char*)obj + 0x21);
+    __int64 ptr5 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
+    hknpSolverScheduler_executeTask((__int64)(int)value3 * 992 + (*(__int64*)((char*)ptr5 + 0x10) + 16), ptr5, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_subStep, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_microStep, (int)value3, obj + 24);
+    __int64 ptr6 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
+    unsigned int value4 = ((fields::hknpSolverSchedulerTask *)obj)->m_microStep;
     __int64 result = (unsigned int)*(int*)((char*)*(__int64*)((char*)ptr6 + 0x28) + 0xbc) - 1;
     if (value4 == (unsigned int)result) {
-        *(unsigned char*)((char*)obj + 0x20) += (unsigned char)1;
-        *(unsigned char*)((char*)obj + 0x21) = 0;
+        ((fields::hknpSolverSchedulerTask *)obj)->m_subStep += (unsigned char)1;
+        ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = 0;
     } else {
-        *(unsigned char*)((char*)obj + 0x21) = (unsigned char)((unsigned char)value4 + 1);
+        ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = (unsigned char)((unsigned char)value4 + 1);
     }
     if ((int)(unsigned int)value3 > 0) {
         ptr7 = *(__int64*)((char*)ptr2 + 8);

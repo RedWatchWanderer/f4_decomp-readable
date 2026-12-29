@@ -17,17 +17,17 @@ extern uint8_t hkBsdSocket_vftable[];
 extern void hkSocket_ctor(void);
 extern void hkBsdSocket_createSocket(uint64_t, uint64_t);
 
-uint64_t * hkBsdSocket_ctor(uint64_t *argument1,int64_t argument2)
+uint64_t * hkBsdSocket_ctor(uint64_t *self,int64_t s)
 {
   uint8_t buffer8 [8];
 
   hkSocket_ctor();
-  argument1[8] = argument2;
-  *argument1 = reinterpret_cast<uint64_t>(hkBsdSocket_vftable);
-  if (argument2 == -1) {
-    hkBsdSocket_createSocket((uint64_t)(argument1), (uint64_t)(buffer8));
+  self[8] = s;
+  *self = reinterpret_cast<uint64_t>(hkBsdSocket_vftable);
+  if (s == -1) {
+    hkBsdSocket_createSocket((uint64_t)(self), (uint64_t)(buffer8));
   }
-  return argument1;
+  return self;
 }
 }   // namespace ns_hkBsdSocket_ctor
 

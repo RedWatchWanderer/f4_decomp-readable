@@ -13,6 +13,9 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "shared/hkBitFieldStorage.h"
 #include "shared/hkStringMapOperations.h"
+#include "fields/hkbBehaviorGraph.h"
+#include "fields/hkbNode.h"
+#include "fields/hkbGeneratorPartitionInfo.h"
 
 // @f4 0x14173c7f0
 namespace ns_hkbBehaviorGraph_setRootGenerator {
@@ -902,12 +905,12 @@ void hkbBehaviorGraph::deleteNodeClone(hkbNode* nodeTemplate) const
 
 // @f4 0x14173dbe0
 namespace ns_hkbBehaviorGraph_getNodeTemplate {
-int64_t hkbBehaviorGraph_getNodeTemplate(int64_t argument1,int64_t argument2)
+int64_t hkbBehaviorGraph_getNodeTemplate(int64_t self,int64_t nodeClone)
 {
-  if ((*(int64_t *)(argument1 + 0x118) == 0) || (*(char *)(argument2 + 0x42) == '\x01')) {
-    return argument2;
+  if ((*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_nodeTemplateToCloneMap == 0) || (*(char *)&((fields::hkbNode *)nodeClone)->m_cloneState_m_storage == '\x01')) {
+    return nodeClone;
   }
-  return **(int64_t **)(argument2 + 0x48);
+  return **(int64_t * *)&((fields::hkbNode *)nodeClone)->m_nodeInfo;
 }
 }   // namespace ns_hkbBehaviorGraph_getNodeTemplate
 
@@ -1780,7 +1783,7 @@ struct Record
 
 bool hkbGeneratorPartitionInfo_isAllPartitions(Record* record)
 {
-    uint16_t expected = *(uint16_t*)((uint8_t*)record + 0x26);
+    uint16_t expected = *(uint16_t *)&((fields::hkbGeneratorPartitionInfo *)record)->m_numMaxPartitions;
     if ((int16_t)expected > 0)
     {
         if (hkBitFieldBase_countOnes(record->data, 0x20) != expected)

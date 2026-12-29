@@ -527,9 +527,9 @@ extern "C" void* BSFixedString_operator_assign_2(void* dest, void* src)
 namespace ns_BSFixedString_QString {
 uint64_t BSStringPool_Entry_GetStringC(uint64_t);
 
-uint64_t BSFixedString_QString(uint64_t arg1)
+uint64_t BSFixedString_QString(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value1 == 0)) {
         const uint32_t value81 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
         if (!((static_cast<uint8_t>((value81 >> 14)) & 1) == 0)) {
@@ -2073,30 +2073,30 @@ extern "C" __declspec(dllimport) uint64_t tolower(...);
 
 extern uint8_t usCRCTable;
 
-int GenerateCaseInsensitiveCRC_char(uint16_t *a1,char *a2)
+int GenerateCaseInsensitiveCRC_char(uint16_t *ausCRC,char *apString)
 {
     char v1;
     int v2;
     uint32_t v3;
-    int v4;
+    int index;
 
-    v1 = *a2;
+    v1 = *apString;
     v3 = 0;
-    v4 = 0;
+    index = 0;
     if (v1 != '\0') {
         do {
-            a2 = a2 + 1;
+            apString = apString + 1;
             v2 = (int)(tolower((int)v1));
             v3 = (uint32_t)*(uint16_t *)(&usCRCTable + (uint64_t)(((int)(char)v2 ^ v3) & 0xff) * 2) ^ v3 >> 8;
-            v4 = v4 + 1;
-            v1 = *a2;
+            index = index + 1;
+            v1 = *apString;
         } while (v1 != '\0');
-        *a1 = (short)v3;
+        *ausCRC = (short)v3;
     }
     else {
-        *a1 = 0;
+        *ausCRC = 0;
     }
-    return v4;
+    return index;
 }
 }   // namespace ns_GenerateCaseInsensitiveCRC_char
 

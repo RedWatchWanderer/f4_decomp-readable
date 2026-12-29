@@ -43,6 +43,7 @@
 #include "shared/TargetStruct.h"
 #include "shared/hkbEventBase.h"
 #include "shared/hkbEventProperty.h"
+#include "fields/TESObjectLAND.h"
 
 // @f4 0x14039c3b0
 namespace ns_TESLand_lambda_3917b636_operator_call {
@@ -802,10 +803,10 @@ struct Record
 
 // Reads the record and marks the object as updated.
 // src: reasoned name
-void TESObjectLAND_AssignTexture(Self* self, void* a2)
+void TESObjectLAND_AssignTexture(Self* self, void* aCoord)
 {
     Record record;
-    if (TESObjectLAND_GetCoordData(self, &record, a2, 8))
+    if (TESObjectLAND_GetCoordData(self, &record, aCoord, 8))
         self->m_uFlags28 |= 4;
 }
 }   // namespace ns_TESObjectLAND_AssignTexture
@@ -919,33 +920,33 @@ void* WeightTable::TESObjectLAND_GetMainTexture_uchar(uint8_t group, uint16_t en
 
 // @f4 0x14039d910
 namespace ns_TESObjectLAND_GetTextureIndex {
-uint32_t TESObjectLAND_GetTextureIndex(int64_t argument1,uint8_t argument2,int64_t argument3)
+uint32_t TESObjectLAND_GetTextureIndex(int64_t self,uint8_t acBlock,int64_t apTexture)
 
 {
 
-  uint32_t value1;
+  uint32_t index;
 
   int64_t *destination2;
 
-  if (((argument3 != 0) && (argument2 < 4)) && (*(int64_t *)(argument1 + 0x40) != 0)) {
+  if (((apTexture != 0) && (acBlock < 4)) && (*(int64_t *)&((fields::TESObjectLAND *)self)->pLoadedData != 0)) {
 
-    value1 = 0;
+    index = 0;
 
-    destination2 = (int64_t *)(*(int64_t *)(argument1 + 0x40) + 0x63e0 + (uint64_t)argument2 * 0x60);
+    destination2 = (int64_t *)(*(int64_t *)&((fields::TESObjectLAND *)self)->pLoadedData + 0x63e0 + (uint64_t)acBlock * 0x60);
 
     do {
 
-      if (*destination2 == argument3) {
+      if (*destination2 == apTexture) {
 
-        return value1;
+        return index;
 
       }
 
-      value1 = value1 + 1;
+      index = index + 1;
 
       destination2 = destination2 + 1;
 
-    } while (value1 < 0xc);
+    } while (index < 0xc);
 
   }
 
@@ -1730,26 +1731,26 @@ namespace ns_TESObjectLAND_SetCell {
 extern void TESObjectCELL_GetDataXandY(uint64_t, uint64_t, uint64_t);
 extern uint64_t TESWorldSpace_GetParentWorld(uint64_t, uint64_t);
 
-void TESObjectLAND_SetCell(int64_t argument1,int64_t argument2)
+void TESObjectLAND_SetCell(int64_t self,int64_t apCell)
 {
   int64_t value1;
 
-  *(int64_t *)(argument1 + 0x30) = argument2;
-  if (argument2 == 0) {
+  *(int64_t *)&((fields::TESObjectLAND *)self)->pParentCell = apCell;
+  if (apCell == 0) {
     return;
   }
-  if ((((*(uint8_t *)(argument2 + 0x40) & 1) == 0) && (*(int64_t *)(argument2 + 200) != 0)) &&
-     (value1 = TESWorldSpace_GetParentWorld((uint64_t)(*(int64_t *)(argument2 + 200)), (uint64_t)(0)), value1 != 0)) {
-    *(uint32_t *)(argument1 + 0x28) = *(uint32_t *)(argument1 + 0x28) | 0x400;
+  if ((((*(uint8_t *)(apCell + 0x40) & 1) == 0) && (*(int64_t *)(apCell + 200) != 0)) &&
+     (value1 = TESWorldSpace_GetParentWorld((uint64_t)(*(int64_t *)(apCell + 200)), (uint64_t)(0)), value1 != 0)) {
+    ((fields::TESObjectLAND *)self)->Data_iFlags = ((fields::TESObjectLAND *)self)->Data_iFlags | 0x400;
   }
   else {
-    *(uint32_t *)(argument1 + 0x28) = *(uint32_t *)(argument1 + 0x28) & 0xfffffbff;
+    ((fields::TESObjectLAND *)self)->Data_iFlags = ((fields::TESObjectLAND *)self)->Data_iFlags & 0xfffffbff;
   }
-  value1 = *(int64_t *)(argument1 + 0x40);
+  value1 = *(int64_t *)&((fields::TESObjectLAND *)self)->pLoadedData;
   if (value1 == 0) {
     return;
   }
-  TESObjectCELL_GetDataXandY((uint64_t)(*(uint64_t *)(argument1 + 0x30)), (uint64_t)(value1 + 0x6560), (uint64_t)(value1 + 0x6564));
+  TESObjectCELL_GetDataXandY((uint64_t)(*(uint64_t *)&((fields::TESObjectLAND *)self)->pParentCell), (uint64_t)(value1 + 0x6560), (uint64_t)(value1 + 0x6564));
   return;
 }
 }   // namespace ns_TESObjectLAND_SetCell
@@ -2803,10 +2804,10 @@ struct Cls_sub {
     uint16_t count132;
 };
 
-extern "C" void* TESObjectLAND_GetGeometry_NiPoint3(Cls* self, void* a2)
+extern "C" void* TESObjectLAND_GetGeometry_NiPoint3(Cls* self, void* arPoint)
 {
     uint8_t buf[0x50];
-    if (TESObjectLAND_GetCoordData(self, buf, a2, 8)) {
+    if (TESObjectLAND_GetCoordData(self, buf, arPoint, 8)) {
         void** table = self->table;
         if (table != nullptr) {
             uint32_t idx = *reinterpret_cast<uint32_t*>(buf + 0x18);
@@ -2824,11 +2825,11 @@ extern "C" void* TESObjectLAND_GetGeometry_NiPoint3(Cls* self, void* a2)
 
 // @f4 0x1403a4710
 namespace ns_TESObjectLAND_GetGeometry_uint {
-uint64_t TESObjectLAND_GetGeometry_uint(uint64_t arg1, uint64_t arg2)
+uint64_t TESObjectLAND_GetGeometry_uint(uint64_t self, uint64_t auiBlock)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(auiBlock)) * 8));
         if (!(value2 == 0)) {
             const uint16_t value3 = *reinterpret_cast<const uint16_t*>(value2 + 0x132);
             if (!(value3 <= 0)) {
@@ -3497,18 +3498,18 @@ extern "C" void TESObjectLAND_SetVertex(void* self, int32_t x, int32_t y, void* 
 
 // @f4 0x1403a7000
 namespace ns_TESObjectLAND_SetNormal_CHAR_NORM {
-void TESObjectLAND_SetNormal_CHAR_NORM(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void TESObjectLAND_SetNormal_CHAR_NORM(uint64_t self, uint64_t aiBlock, uint64_t index, uint64_t arNorm)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (!(value1 == 0)) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg4);
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) + value1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-        const uint8_t value5 = *reinterpret_cast<const uint8_t*>(arg4 + 0x1);
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) * 2) + value4 + 0x55ed) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-        const uint8_t value8 = *reinterpret_cast<const uint8_t*>(arg4 + 0x2);
-        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) * 2) + value7 + 0x55ee) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
+        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arNorm);
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + value1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x40);
+        const uint8_t value5 = *reinterpret_cast<const uint8_t*>(arNorm + 0x1);
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + value4 + 0x55ed) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x40);
+        const uint8_t value8 = *reinterpret_cast<const uint8_t*>(arNorm + 0x2);
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBlock)))) * 0x121)) * 2) + value7 + 0x55ee) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
     }
 }
 }   // namespace ns_TESObjectLAND_SetNormal_CHAR_NORM
@@ -4698,18 +4699,18 @@ extern MemManager hkContainerHeapAllocator_s_alloc;
 
 // Runs each element's destructor from the last one down to the first, releases the element
 // block when the capacity word says one was allocated, and resets the array to empty.
-void hkArray_hknpBSMaterial_hkContainerHeapAllocator_dtor(Container* a1) {
-    Element* elements = a1->elements;
-    for (int i = a1->size - 1; i >= 0; i--) {
+void hkArray_hknpBSMaterial_hkContainerHeapAllocator_dtor(Container* self) {
+    Element* elements = self->elements;
+    for (int i = self->size - 1; i >= 0; i--) {
         elements[i].~Element();
     }
-    int capacity = a1->capacity;
-    a1->size = 0;
+    int capacity = self->capacity;
+    self->size = 0;
     if (capacity >= 0) {
-        hkContainerHeapAllocator_s_alloc.vfptr->Free(&hkContainerHeapAllocator_s_alloc, a1->elements, (capacity & 0x3FFFFFFF) * 24);
+        hkContainerHeapAllocator_s_alloc.vfptr->Free(&hkContainerHeapAllocator_s_alloc, self->elements, (capacity & 0x3FFFFFFF) * 24);
     }
-    a1->elements = 0;
-    a1->capacity = 0x80000000;
+    self->elements = 0;
+    self->capacity = 0x80000000;
 }
 }   // namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_dtor
 

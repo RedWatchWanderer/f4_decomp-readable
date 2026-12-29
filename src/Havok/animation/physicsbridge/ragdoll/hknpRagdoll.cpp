@@ -18,22 +18,23 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
+#include "fields/hknpRagdollData.h"
 
 // @f4 0x1418db200
 namespace ns_hknpRagdollData_ctor {
 extern uint8_t hknpRagdollData_vftable[];
 void hknpPhysicsSystemData_ctor_CellHfCollision();
 
-uint64_t * hknpRagdollData_ctor(uint64_t *argument1)
+uint64_t * hknpRagdollData_ctor(uint64_t *self)
 
 {
   hknpPhysicsSystemData_ctor_CellHfCollision();
-  *argument1 = (uint64_t)hknpRagdollData_vftable;
-  argument1[0xf] = 0;
-  argument1[0x10] = 0;
-  *(uint32_t *)(argument1 + 0x11) = 0;
-  *(uint32_t *)((int64_t)argument1 + 0x8c) = 0x80000000;
-  return argument1;
+  *self = (uint64_t)hknpRagdollData_vftable;
+  self[0xf] = 0;
+  self[0x10] = 0;
+  *(uint32_t *)(self + 0x11) = 0;
+  *(uint32_t *)&((fields::hknpRagdollData *)self)->m_boneToBodyMap_m_capacityAndFlags = 0x80000000;
+  return self;
 }
 }   // namespace ns_hknpRagdollData_ctor
 

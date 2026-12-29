@@ -26,6 +26,7 @@
 #include "shared/EffectSetting.h"
 #include "shared/Hazard.h"
 #include "NiAVObject.h"
+#include "fields/Projectile.h"
 
 // @f4 0x140fcc3b0
 namespace ns_Projectile_Update {
@@ -441,16 +442,16 @@ extern "C" float TESObjectREFR_SetAngleOnReferenceX(void* aSelf, float aValue);
 
 // Clamps the value to the symmetric limit.
 // src: reasoned name
-float Projectile_SetLooking(void* self, float a1)
+float Projectile_SetLooking(void* self, float afAngle)
 {
     float limit = real_42b20000 * DEG_1_Projectile;
-    if (a1 < -limit)
+    if (afAngle < -limit)
         return TESObjectREFR_SetAngleOnReferenceX(self, -limit);
 
-    if (a1 > limit)
+    if (afAngle > limit)
         return TESObjectREFR_SetAngleOnReferenceX(self, limit);
 
-    return TESObjectREFR_SetAngleOnReferenceX(self, a1);
+    return TESObjectREFR_SetAngleOnReferenceX(self, afAngle);
 }
 }   // namespace ns_Projectile_SetLooking
 
@@ -821,11 +822,11 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, __int64 
     float f2;
     float f3;
     float f4;
-    BShkbAnimationGraph_SetVariableImpl_int(*(__int64*)obj2, (__int64)ProjectilePowerStr, (int)*(float*)((char*)obj + 0x1d0));
-    ptr = *(__int64*)((char*)obj + 0x1f0);
+    BShkbAnimationGraph_SetVariableImpl_int(*(__int64*)obj2, (__int64)ProjectilePowerStr, (int)*(float *)&((fields::Projectile *)obj)->eCastingSource);
+    ptr = *(__int64 *)&((fields::Projectile *)obj)->spMuzzleFlashArt_m_pObject;
     if (ptr != 0) {
-        ptr2 = *(__int64*)((char*)obj + 0x1f8);
-        f = *(float*)((char*)obj + 0x1d0);
+        ptr2 = *(__int64 *)&((fields::Projectile *)obj)->pParticles;
+        f = *(float *)&((fields::Projectile *)obj)->eCastingSource;
         if (ptr2 != 0) {
             f2 = *(float*)((char*)ptr2 + 0xfc);
         } else {
@@ -842,7 +843,7 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, __int64 
         f3 = f4;
         goto done2;
     }
-    f3 = *(float*)((char*)obj + 0x1d0);
+    f3 = *(float *)&((fields::Projectile *)obj)->eCastingSource;
     done2:
     BShkbAnimationGraph_SetVariableImpl_float(*(__int64*)obj2, (__int64)ProjectilePowerStrFloat, f3);
     return 1;

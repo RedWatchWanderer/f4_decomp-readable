@@ -8,6 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "hkPlanarPrelude.h"
+#include "fields/hkbEventDrivenModifier.h"
 
 // @f4 0x141ed36e0
 namespace ns_hkbEventDrivenModifier_ctor {
@@ -44,16 +45,16 @@ namespace ns_hkbEventDrivenModifier_ctor_2 {
 extern uint8_t hkbEventDrivenModifier_vftable[];
 extern void hkbModifierWrapper_ctor(void);
 
-uint64_t * hkbEventDrivenModifier_ctor_2(uint64_t *argument1,int64_t argument2)
+uint64_t * hkbEventDrivenModifier_ctor_2(uint64_t *self,int64_t mod)
 {
   hkbModifierWrapper_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(hkbEventDrivenModifier_vftable);
-  *(uint32_t *)(argument1 + 0xc) = *(uint32_t *)(argument2 + 0x60);
-  *(uint32_t *)((int64_t)argument1 + 100) = *(uint32_t *)(argument2 + 100);
-  *(uint8_t *)(argument1 + 0xd) = *(uint8_t *)(argument2 + 0x68);
-  *(uint8_t *)((int64_t)argument1 + 0x69) = 0;
-  argument1[6] = argument1[6] | 1;
-  return argument1;
+  *self = reinterpret_cast<uint64_t>(hkbEventDrivenModifier_vftable);
+  *(uint32_t *)(self + 0xc) = *(uint32_t *)(mod + 0x60);
+  *(uint32_t *)&((fields::hkbEventDrivenModifier *)self)->m_deactivateEventId = *(uint32_t *)(mod + 100);
+  *(uint8_t *)(self + 0xd) = *(uint8_t *)(mod + 0x68);
+  *(uint8_t *)&((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool = 0;
+  self[6] = self[6] | 1;
+  return self;
 }
 }   // namespace ns_hkbEventDrivenModifier_ctor_2
 
@@ -166,34 +167,34 @@ namespace ns_hkbEventDrivenModifier_handleEvent {
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;
 extern void hkbBehaviorGraph_requestUpdateActiveNodes(uint64_t, uint64_t, uint64_t, uint8_t);
 
-void hkbEventDrivenModifier_handleEvent(int64_t argument1,int64_t *argument2,int *argument3)
+void hkbEventDrivenModifier_handleEvent(int64_t self,int64_t *context,int *e)
 {
   int64_t value1;
 
-  if ((*(char *)(argument1 + 0x69) == '\0') || (*(int64_t *)(argument1 + 0x58) == 0)) {
-    if (*(int *)(argument1 + 0x60) == -1) {
+  if ((((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool == '\0') || (*(int64_t *)&((fields::hkbEventDrivenModifier *)self)->m_modifier_m_pntr == 0)) {
+    if (((fields::hkbEventDrivenModifier *)self)->m_activateEventId == -1) {
       return;
     }
-    if (*(int *)(argument1 + 0x60) != *argument3) {
+    if (((fields::hkbEventDrivenModifier *)self)->m_activateEventId != *e) {
       return;
     }
-    *(uint8_t *)(argument1 + 0x69) = 1;
+    *(uint8_t *)&((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool = 1;
   }
   else {
-    if (*(int *)(argument1 + 100) == -1) {
+    if (((fields::hkbEventDrivenModifier *)self)->m_deactivateEventId == -1) {
       return;
     }
-    if (*(int *)(argument1 + 100) != *argument3) {
+    if (((fields::hkbEventDrivenModifier *)self)->m_deactivateEventId != *e) {
       return;
     }
-    *(uint8_t *)(argument1 + 0x69) = 0;
+    *(uint8_t *)&((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool = 0;
   }
-  value1 = argument2[1];
+  value1 = context[1];
   if (value1 == 0) {
-    value1 = *(int64_t *)(*argument2 + 0x80);
+    value1 = *(int64_t *)(*context + 0x80);
   }
-  hkbBehaviorGraph_requestUpdateActiveNodes((uint64_t)(value1), (uint64_t)(argument2), (uint64_t)(argument1), (uint8_t)(1));
-  *(uint8_t *)(argument2 + 8) = *(uint8_t *)(argument2 + 8) | hkbContextConstants_cEventChangedNodeStateFlagC;
+  hkbBehaviorGraph_requestUpdateActiveNodes((uint64_t)(value1), (uint64_t)(context), (uint64_t)(self), (uint8_t)(1));
+  *(uint8_t *)(context + 8) = *(uint8_t *)(context + 8) | hkbContextConstants_cEventChangedNodeStateFlagC;
   return;
 }
 }   // namespace ns_hkbEventDrivenModifier_handleEvent
@@ -205,7 +206,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbEventDrivenModifier_ctor_2(uint64_t, uint64_t);
 
-void hkbEventDrivenModifier_cloneNode(uint64_t argument1)
+void hkbEventDrivenModifier_cloneNode(uint64_t self)
 {
   int64_t value1;
 
@@ -214,7 +215,7 @@ void hkbEventDrivenModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbEventDrivenModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
+  hkbEventDrivenModifier_ctor_2((uint64_t)(value1), (uint64_t)(self));
   return;
 }
 }   // namespace ns_hkbEventDrivenModifier_cloneNode
@@ -282,12 +283,12 @@ void hkbEventDrivenModifier::modify(const hkbContext& context, hkbGeneratorOutpu
 namespace ns_hkbEventDrivenModifier_predictiveModify {
 extern void hkbModifierUtils_modify(uint64_t, uint64_t);
 
-void hkbEventDrivenModifier_predictiveModify(int64_t argument1,uint64_t argument2)
+void hkbEventDrivenModifier_predictiveModify(int64_t self,uint64_t context)
 {
-  if (*(char *)(argument1 + 0x69) == '\0') {
+  if (((fields::hkbEventDrivenModifier *)self)->m_isActive_m_bool == '\0') {
     return;
   }
-  hkbModifierUtils_modify((uint64_t)(argument2), (uint64_t)(*(uint64_t *)(argument1 + 0x58)));
+  hkbModifierUtils_modify((uint64_t)(context), (uint64_t)(*(uint64_t *)&((fields::hkbEventDrivenModifier *)self)->m_modifier_m_pntr));
   return;
 }
 }   // namespace ns_hkbEventDrivenModifier_predictiveModify

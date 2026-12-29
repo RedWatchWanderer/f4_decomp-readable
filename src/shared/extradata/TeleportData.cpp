@@ -561,16 +561,16 @@ TESWorldSpace* DoorTeleportData::GetTeleportWorldSpace()
 namespace ns_DoorTeleportData_GetTeleportWorldLocation {
 uint64_t DoorTeleportData_GetTeleportSpace();
 
-uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t arg1, uint64_t arg2)
+uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, uint64_t arOutTeleportWorld)
 {
     const uint64_t callResult1 = DoorTeleportData_GetTeleportSpace();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x10) = callResult1;
-    *reinterpret_cast<uint32_t*>(arg2) = value2;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x4) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value7;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xc);
+    *reinterpret_cast<uint64_t*>(arOutTeleportWorld + 0x10) = callResult1;
+    *reinterpret_cast<uint32_t*>(arOutTeleportWorld) = value2;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    *reinterpret_cast<uint32_t*>(arOutTeleportWorld + 0x4) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x14);
+    *reinterpret_cast<uint32_t*>(arOutTeleportWorld + 0x8) = value7;
     return callResult1;
 }
 }   // namespace ns_DoorTeleportData_GetTeleportWorldLocation
@@ -703,22 +703,22 @@ uint64_t TESObjectCELL_GetOwner(uint64_t);
 uint64_t TESObjectCELL_SetTempPublic(uint64_t, uint32_t);
 uint64_t TESObjectCELL_SetWarnToLeave(uint64_t, uint32_t);
 
-void DoorTeleportData_SetConnectedCellsPublic(uint64_t arg1, uint64_t arg2, uint8_t arg3)
+void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef, uint8_t abIsPublic)
 {
-    if (!(arg2 == 0)) {
+    if (!(apDoorRef == 0)) {
         const uint64_t callResult311 = DoorTeleportData_GetTeleportCell();
         if (!(callResult311 == 0)) {
             const uint64_t callResult471 = TESObjectCELL_GetOwner(callResult311);
             if (!(callResult471 == 0)) {
-                TESObjectCELL_SetTempPublic(callResult311, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg3))));
+                TESObjectCELL_SetTempPublic(callResult311, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abIsPublic))));
                 TESObjectCELL_SetWarnToLeave(callResult311, 0);
             }
         }
-        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(arg2 + 0xb8);
+        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(apDoorRef + 0xb8);
         if (!(value791 == 0)) {
             const uint64_t callResult941 = TESObjectCELL_GetOwner(value791);
             if (!(callResult941 == 0)) {
-                TESObjectCELL_SetTempPublic(value791, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(arg3))));
+                TESObjectCELL_SetTempPublic(value791, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abIsPublic))));
                 TESObjectCELL_SetWarnToLeave(value791, 0);
             }
         }
@@ -1030,8 +1030,8 @@ void DoorTeleportData_Copy(Object* apThis, Arg1* apArg1)
 	apThis->u18 = apArg1->u18;
 	apThis->u1c = apArg1->u1c;
 	apThis->u20 = apArg1->u20;
-	unsigned char v0 = apArg1->u24;
-	apThis->u24 = (unsigned char)v0;
+	unsigned char u242 = apArg1->u24;
+	apThis->u24 = (unsigned char)u242;
 }
 }   // namespace ns_DoorTeleportData_Copy
 

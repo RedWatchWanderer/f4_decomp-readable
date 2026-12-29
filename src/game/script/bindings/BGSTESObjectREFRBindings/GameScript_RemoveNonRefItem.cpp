@@ -389,9 +389,9 @@ public:
     virtual void vf05();
     virtual void vf06();
     virtual void vf07();
-    virtual void GetFormComponentType();
+    virtual void vf08();
     virtual void vf09();
-    virtual void InitializeDataComponent();
+    virtual void vf10();
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
@@ -399,9 +399,9 @@ public:
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual void ClearDataComponent();
+    virtual void vf18();
     virtual void vf19();
-    virtual void InitComponent();
+    virtual void vf20();
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
@@ -419,9 +419,9 @@ public:
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
-    virtual void InitializeData();
+    virtual void vf38();
     virtual void vf39();
-    virtual void ClearData();
+    virtual void vf40();
     virtual void vf41();
     virtual void vf42();
     virtual void vf43();
@@ -535,9 +535,9 @@ public:
     };
 
     virtual void vf47();
-    virtual void Load();
+    virtual void vf48();
     virtual void vf49();
-    virtual void LoadPartial();
+    virtual void vf50();
     virtual void vf51();
     virtual void vf52();
     virtual void vf53();
@@ -545,9 +545,9 @@ public:
     virtual void vf55();
     virtual void vf56();
     virtual void vf57();
-    virtual void LoadEdit();
+    virtual void vf58();
     virtual void vf59();
-    virtual void CreateDuplicateForm();
+    virtual void vf60();
     virtual void vf61();
     virtual void vf62();
     virtual void vf63();
@@ -555,9 +555,9 @@ public:
     virtual void vf65();
     virtual void vf66();
     virtual void vf67();
-    virtual void AddChange();
+    virtual void vf68();
     virtual void vf69();
-    virtual void RemoveChange();
+    virtual void vf70();
     virtual void vf71();
     virtual void vf72();
     virtual void vf73();
@@ -565,9 +565,9 @@ public:
     virtual void vf75();
     virtual void vf76();
     virtual void vf77();
-    virtual void FindInFileFast();
+    virtual void vf78();
     virtual void vf79();
-    virtual void CheckSaveGame();
+    virtual void vf80();
     virtual void vf81();
     virtual void vf82();
     virtual void vf83();
@@ -575,9 +575,9 @@ public:
     virtual void vf85();
     virtual void vf86();
     virtual void vf87();
-    virtual void SaveGame();
+    virtual void vf88();
     virtual void vf89();
-    virtual void LoadGame();
+    virtual void vf90();
     virtual void vf91();
     virtual void vf92();
     virtual void vf93();
@@ -585,9 +585,9 @@ public:
     virtual void vf95();
     virtual void vf96();
     virtual void vf97();
-    virtual void InitLoadGame();
+    virtual void vf98();
     virtual void vf99();
-    virtual void GetDangerous();
+    virtual void vf100();
     virtual void vf101();
     virtual void vf102();
     virtual void vf103();
@@ -595,9 +595,9 @@ public:
     virtual void vf105();
     virtual void vf106();
     virtual void vf107();
-    virtual void QHasCurrents();
+    virtual void vf108();
     virtual ObjectRefHandle RemoveItem(RemoveItemData& arData); // slot 109 (+0x368)
-    virtual void GetObstacle();
+    virtual void vf110();
     virtual void vf111();
     virtual void vf112();
     virtual void vf113();
@@ -605,9 +605,9 @@ public:
     virtual void vf115();
     virtual void vf116();
     virtual void vf117();
-    virtual void QIsLODLandObject();
+    virtual void vf118();
     virtual void vf119();
-    virtual void GetOnLocalMap();
+    virtual void vf120();
     virtual void vf121();
     virtual void vf122();
     virtual void vf123();
@@ -615,9 +615,9 @@ public:
     virtual void vf125();
     virtual void vf126();
     virtual void vf127();
-    virtual void GetMustUpdate();
+    virtual void vf128();
     virtual void vf129();
-    virtual void SetOnLocalMap();
+    virtual void vf130();
     virtual void vf131();
     virtual void vf132();
     virtual void vf133();
@@ -625,7 +625,7 @@ public:
     virtual void vf135();
     virtual void vf136();
     virtual void vf137();
-    virtual void GetIgnoredBySandbox();
+    virtual void vf138();
     virtual void vf139();
     virtual void* Get3D(); // slot 140 (+0x460)
 

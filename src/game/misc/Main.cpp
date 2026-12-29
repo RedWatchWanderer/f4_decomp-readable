@@ -28,6 +28,7 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSTMessageQueue.h"
+#include "fields/IOManager.h"
 
 // @f4 0x140d4aed0
 namespace ns_BSTArray_AddUninitialized_MainStatus {
@@ -596,17 +597,17 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern uint32_t BSInputEnableLayer_DecRef(uint64_t);
 
-void BSTArray_Clear_BSInputEnableLayer(int64_t *argument1,char argument2)
+void BSTArray_Clear_BSInputEnableLayer(int64_t *self,char abFreeMemory)
 {
   int64_t value1;
   int value2;
   int64_t *value3;
   uint64_t value4;
 
-  value3 = (int64_t *)*argument1;
+  value3 = (int64_t *)*self;
   if (value3 != (int64_t *)0x0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value4 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value4 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         value1 = *value3;
         if ((value1 != 0) && (value2 = BSInputEnableLayer_DecRef((uint64_t)(value1)), value2 == 0)) {
@@ -619,10 +620,10 @@ void BSTArray_Clear_BSInputEnableLayer(int64_t *argument1,char argument2)
         value4 = value4 - 1;
       } while (value4 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -717,16 +718,16 @@ namespace ns_BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear {
 void BSFixedString_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  if (*argument1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value1 = *argument1 + 0x10;
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+  if (*self != 0) {
+    if (*(uint32_t *)(self + 2) != 0) {
+      value1 = *self + 0x10;
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
@@ -735,10 +736,10 @@ void BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_Clear(int64_t *argum
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -1428,10 +1429,10 @@ void BSTScatterTableBase_dtor_RangeLeaderInfo(char*);
 extern char* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Destroy(char* arg0)
+void BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Destroy(char* apPtr)
 {
-    BSTScatterTableBase_dtor_RangeLeaderInfo((arg0 + 0x48));
-    BSTScatterTableBase_dtor_RangeFollowerInfo((arg0 + 0x18));
+    BSTScatterTableBase_dtor_RangeLeaderInfo((apPtr + 0x48));
+    BSTScatterTableBase_dtor_RangeFollowerInfo((apPtr + 0x18));
     BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSRangeFormationsSingleton_Destroy
@@ -2180,17 +2181,17 @@ namespace ns_IOManager_GetPaused {
 
 unsigned char IOManager_GetPaused(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x1438);
+    return *(unsigned char *)&((fields::IOManager *)self)->bTasksPaused;
 }
 }   // namespace ns_IOManager_GetPaused
 
 // @f4 0x140d4d200
 namespace ns_MenuCursor_GetShouldForceOSCursor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t MenuCursor_GetShouldForceOSCursor(char* arg0)
+uint32_t MenuCursor_GetShouldForceOSCursor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x54));
-    *reinterpret_cast<uint8_t*>((arg0 + 0x54)) = 0x0;
+    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x54));
+    *reinterpret_cast<uint8_t*>((self + 0x54)) = 0x0;
     return value1;
 }
 }   // namespace ns_MenuCursor_GetShouldForceOSCursor
@@ -4383,12 +4384,12 @@ void BSTSingletonSDMBase_InitSDM_VATS()
 // @f4 0x140d4ecc0
 namespace ns_BSAwardsSystemUtility_Initialize {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BSAwardsSystemUtility_Initialize(char* arg0)
+void BSAwardsSystemUtility_Initialize(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    (*reinterpret_cast<void (***)(char*)>(arg0))[3](arg0);
-    char* value3 = *reinterpret_cast<char**>(arg0);
-    (*reinterpret_cast<void (***)(char*)>(arg0))[1](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    (*reinterpret_cast<void (***)(char*)>(self))[3](self);
+    char* value3 = *reinterpret_cast<char**>(self);
+    (*reinterpret_cast<void (***)(char*)>(self))[1](self);
 }
 }   // namespace ns_BSAwardsSystemUtility_Initialize
 

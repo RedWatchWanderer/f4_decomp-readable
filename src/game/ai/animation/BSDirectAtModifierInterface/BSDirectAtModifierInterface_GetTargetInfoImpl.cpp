@@ -104,7 +104,7 @@ struct ActorMovementData
     ActorMovementData();
 
     char unk00[0x18];
-    float HandlerData_RotationSpeed_z;
+    float unk18;
     char unk1C[0x2c];
 };
 
@@ -279,7 +279,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
                         ActorMovementData moveData;
                         if (pPlayer_2->currentProcess != 0) {
                             pPlayer_2->currentProcess->GetMovementOutputData(moveData);
-                            angles.z += BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult() * (GetFrameDelta() * moveData.HandlerData_RotationSpeed_z);
+                            angles.z += BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult() * (GetFrameDelta() * moveData.unk18);
                         }
                     }
                     MovementUtils::ComputeDirectionFromEulerAngles(angles, dir);

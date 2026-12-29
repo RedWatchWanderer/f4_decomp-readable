@@ -22,38 +22,38 @@ extern void BSShader_dtor(uint64_t);
 extern void BSShader_DeleteShaders(void);
 extern void ImageSpaceEffect_dtor(uint64_t);
 
-void BSImagespaceShader_dtor(uint64_t *argument1)
+void BSImagespaceShader_dtor(uint64_t *self)
 {
-  *argument1 = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable_NiRefObject);
-  argument1[2] = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable_BSReloadShaderI);
-  argument1[0x23] = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable);
+  *self = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable_NiRefObject);
+  self[2] = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable_BSReloadShaderI);
+  self[0x23] = reinterpret_cast<uint64_t>(BSImagespaceShader_vftable);
   BSShader_DeleteShaders();
-  if (argument1[0x45] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0x45));
-    *(uint32_t *)(argument1 + 0x47) = 0;
+  if (self[0x45] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x45));
+    *(uint32_t *)(self + 0x47) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x47));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0x45));
-  if (argument1[0x42] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0x42));
-    *(uint32_t *)(argument1 + 0x44) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 0x47));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x45));
+  if (self[0x42] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x42));
+    *(uint32_t *)(self + 0x44) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x44));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0x42));
-  if (argument1[0x3f] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0x3f));
-    *(uint32_t *)(argument1 + 0x41) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 0x44));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x42));
+  if (self[0x3f] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x3f));
+    *(uint32_t *)(self + 0x41) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x41));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0x3f));
-  if (argument1[0x3c] != 0) {
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1 + 0x3c));
-    *(uint32_t *)(argument1 + 0x3e) = 0;
+  BSTArrayBase_dtor((uint64_t)(self + 0x41));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x3f));
+  if (self[0x3c] != 0) {
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 0x3c));
+    *(uint32_t *)(self + 0x3e) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 0x3e));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1 + 0x3c));
-  ImageSpaceEffect_dtor((uint64_t)(argument1 + 0x23));
-  BSShader_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 0x3e));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self + 0x3c));
+  ImageSpaceEffect_dtor((uint64_t)(self + 0x23));
+  BSShader_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSImagespaceShader_dtor
@@ -1029,14 +1029,14 @@ Result1* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, unsigne
 {
 	Localm18 kLocalm18;
 	BSGraphics_CheckCurrentThread();
-	Result1* r1 = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
-	unsigned __int64 v0 = r1->u0;
+	Result1* computeShader = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, auiArg1, (unsigned int)auiArg2);
+	unsigned __int64 v0 = computeShader->u0;
 	if (v0)
 	{
 	BSGraphics_pContext->V14(v0, 0, 4, 0, &kLocalm18);
-	r1->u8 = kLocalm18.u0;
+	computeShader->u8 = kLocalm18.u0;
 	}
-	return r1;
+	return computeShader;
 }
 }   // namespace ns_BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader
 

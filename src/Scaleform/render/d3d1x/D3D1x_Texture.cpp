@@ -1257,18 +1257,18 @@ void Texture::ApplyTexture(unsigned int stageIndex, const ImageFillMode& fm)
 namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t argument1)
+void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
 {
   uint64_t frame48[8];
 
-  *(uint64_t *)(argument1 + 0x1e8) = 0;
-  *(uint64_t *)(argument1 + 0x1f0) = 0;
-  *(uint64_t *)(argument1 + 0x1f8) = 0;
-  *(uint64_t *)(argument1 + 0x200) = 0;
-  *(uint64_t *)(argument1 + 0x208) = 0;
-  *(uint64_t *)(argument1 + 0x210) = 0;
-  *(uint64_t *)(argument1 + 0x218) = 0;
-  *(uint64_t *)(argument1 + 0x220) = 0;
+  *(uint64_t *)(self + 0x1e8) = 0;
+  *(uint64_t *)(self + 0x1f0) = 0;
+  *(uint64_t *)(self + 0x1f8) = 0;
+  *(uint64_t *)(self + 0x200) = 0;
+  *(uint64_t *)(self + 0x208) = 0;
+  *(uint64_t *)(self + 0x210) = 0;
+  *(uint64_t *)(self + 0x218) = 0;
+  *(uint64_t *)(self + 0x220) = 0;
   frame48[4] = 0;
   frame48[5] = 0;
   frame48[6] = 0;
@@ -1277,8 +1277,8 @@ void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t argument1)
   frame48[1] = 0;
   frame48[2] = 0;
   frame48[3] = 0;
-  ((Callback4V)(*(uint64_t *)(**(int64_t **)(argument1 + 0xb8) + 0x50)))((uint64_t)(*(int64_t **)(argument1 + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(frame48));
-  ((Callback4V)(*(uint64_t *)(**(int64_t **)(argument1 + 0xb8) + 0x40)))((uint64_t)(*(int64_t **)(argument1 + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(&frame48[4]));
+  ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0xb8) + 0x50)))((uint64_t)(*(int64_t **)(self + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(frame48));
+  ((Callback4V)(*(uint64_t *)(**(int64_t **)(self + 0xb8) + 0x40)))((uint64_t)(*(int64_t **)(self + 0xb8)), (uint64_t)(0), (uint64_t)(4), (uint64_t)(&frame48[4]));
   return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene
@@ -1904,10 +1904,10 @@ struct vc0 {
 };
 
 
-void Scaleform_Render_D3D1x_Texture_GetFormat(__int64 a0)
+void Scaleform_Render_D3D1x_Texture_GetFormat(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s5();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s5();
     return;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_GetFormat
@@ -2053,19 +2053,19 @@ namespace ns_Scaleform_Render_Texture_GetPlaneCount {
 typedef uint64_t (*Callback0R)(void);
 extern uint64_t Scaleform_Render_ImageData_GetFormatPlaneCount(uint64_t);
 
-int Scaleform_Render_Texture_GetPlaneCount(int64_t *argument1)
+int Scaleform_Render_Texture_GetPlaneCount(int64_t *self)
 {
   uint32_t value1;
-  int value2;
+  int formatPlaneCount;
   uint32_t value3;
 
   value3 = 1;
-  if ((*(uint8_t *)((int64_t)argument1 + 0x3e) & 2) == 0) {
-    value3 = (uint32_t)*(uint8_t *)((int64_t)argument1 + 0x3c);
+  if ((*(uint8_t *)((int64_t)self + 0x3e) & 2) == 0) {
+    value3 = (uint32_t)*(uint8_t *)((int64_t)self + 0x3c);
   }
-  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*argument1 + 0x20)))());
-  value2 = (int)Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(value1));
-  return value2 * value3;
+  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*self + 0x20)))());
+  formatPlaneCount = (int)Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(value1));
+  return formatPlaneCount * value3;
 }
 }   // namespace ns_Scaleform_Render_Texture_GetPlaneCount
 
@@ -2074,11 +2074,11 @@ namespace ns_Scaleform_Render_TextureFormat_GetPlaneCount {
 typedef uint64_t (*Callback0R)(void);
 extern void Scaleform_Render_ImageData_GetFormatPlaneCount(uint64_t);
 
-void Scaleform_Render_TextureFormat_GetPlaneCount(int64_t *argument1)
+void Scaleform_Render_TextureFormat_GetPlaneCount(int64_t *self)
 {
   uint32_t value1;
 
-  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*argument1 + 8)))());
+  value1 = (uint32_t)(((Callback0R)(*(uint64_t *)(*self + 8)))());
   Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(value1));
   return;
 }
@@ -2433,13 +2433,13 @@ namespace ns_Scaleform_Render_Texture_ImageLost {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
 
-void Scaleform_Render_Texture_ImageLost(int64_t argument1)
+void Scaleform_Render_Texture_ImageLost(int64_t self)
 {
   int64_t value1;
 
-  value1 = *(int64_t *)(argument1 + 0x20);
+  value1 = *(int64_t *)(self + 0x20);
   EnterCriticalSection((void *)(value1 + 0x18));
-  *(uint64_t *)(argument1 + 0x28) = 0;
+  *(uint64_t *)(self + 0x28) = 0;
                      LeaveCriticalSection((void *)(value1 + 0x18));
   return;
 }

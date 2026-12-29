@@ -34,7 +34,7 @@ class BSNavmeshInfo;
 class BSPathingSpace : public BSIntrusiveRefCounted
 {
 public:
-    virtual void GetType();
+    virtual void Unk00();
     virtual void Unk08();
     virtual bool GetMinHeight(const NiPoint3& arPos, float afRadius, float& arfMinHeight) const;
     virtual ~BSPathingSpace();
@@ -45,9 +45,9 @@ class BSPathingCell : public BSIntrusiveRefCounted
 public:
     virtual ~BSPathingCell();
     virtual void Unk08();
-    virtual void Write();
-    virtual void Read();
-    virtual void FixupNumericID();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual void Unk20();
     virtual void Unk28();
     virtual void GetSpace(BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount>& arspSpace) const;
 };
@@ -121,7 +121,7 @@ class BSPathingNode
 public:
     BSPathingLocation Location;
     NiPoint3 Tangent;
-    float Tangent_y;
+    float unk3c;
     uint64_t unk40;
 };
 
@@ -333,8 +333,8 @@ public:
     float GetZAngle(const NiPoint3& arFrom, float afDefault) const;
 
     float fTargetAngle;
-    float TargetPoint_y;
-    float TargetPoint_z;
+    float unk04;
+    float unk08;
     float fTargetAngleTolerance;
     BSPathingLocation Location;
     float fZDelta;
@@ -385,7 +385,7 @@ public:
     uint64_t unk108;
     uint64_t unk110;
     uint64_t unk118;
-    uint64_t OptionalStartArray_pBuffer;
+    uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;

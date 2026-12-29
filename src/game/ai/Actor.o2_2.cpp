@@ -64,6 +64,8 @@
 #include "BSHandleRefObject.h"
 #include "shared/Visitor.h"
 #include "shared/Part.h"
+#include "fields/Actor.h"
+#include "stddef.h"
 
 // @f4 0x140dc9270
 namespace ns_Actor_lambda_0b9c2137_operator_call {
@@ -131,12 +133,12 @@ void TaskQueueInterface_QueueReparentWeapon(char*, char*, char*, uint32_t, uint8
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_18c83139_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_18c83139_operator_call(char* self, char* arEquippedWeapon)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(arEquippedWeapon);
     if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
-        char* value3 = *reinterpret_cast<char**>(arg0);
+        uint32_t value2 = *reinterpret_cast<uint32_t*>((arEquippedWeapon + 0x18));
+        char* value3 = *reinterpret_cast<char**>(self);
         char* value4 = TaskQueueInterface_pInstance;
         TaskQueueInterface_QueueReparentWeapon(value4, value3, value1, value2, 0x0);
     }
@@ -631,25 +633,25 @@ char* BSSkin_Instance_MakeClone(char*, char*);
 void BSGeometry_SetSkinInstance(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_dd887424_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_dd887424_operator_call(char* self, char* apGeom)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* result3 = BSClothUtils_CreateClothFor3d(arg1, 0, (value1 + 0x70), value2);
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value2 = *reinterpret_cast<char**>((self + 0x10));
+    char* result3 = BSClothUtils_CreateClothFor3d(apGeom, 0, (value1 + 0x70), value2);
     if (result3 != 0) {
-        char* value4 = *reinterpret_cast<char**>(arg0);
+        char* value4 = *reinterpret_cast<char**>(self);
         if (value4 != 0) {
             char* value5 = *reinterpret_cast<char**>((value4 + 0x148));
             BSClothExtraData_SetWorld(result3, value5);
-            char* value7 = *reinterpret_cast<char**>((arg0 + 0x20));
+            char* value7 = *reinterpret_cast<char**>((self + 0x20));
             *reinterpret_cast<uint8_t*>(value7) = 1;
         }
     }
-    char* value10 = *reinterpret_cast<char**>((arg1 + 0x140));
+    char* value10 = *reinterpret_cast<char**>((apGeom + 0x140));
     if (value10 != 0) {
-        char* value11 = *reinterpret_cast<char**>((arg0 + 0x18));
+        char* value11 = *reinterpret_cast<char**>((self + 0x18));
         char* result12 = BSSkin_Instance_MakeClone(value10, value11);
-        BSGeometry_SetSkinInstance(arg1, result12);
+        BSGeometry_SetSkinInstance(apGeom, result12);
     }
     return 0;
 }
@@ -782,9 +784,9 @@ struct TargetStruct {
     uint32_t unk18;
 };
 
-int32_t Actor_lambda_95afeccb_operator_call(TargetStruct* self, TargetStruct* param_rdx)
+int32_t Actor_lambda_95afeccb_operator_call(TargetStruct* self, TargetStruct* arEquippedWeapon)
 {
-    uint32_t val = param_rdx->unk18;
+    uint32_t val = arEquippedWeapon->unk18;
     void* target = *(void**)((uint8_t*)self);
     Actor_GetFireNode(target, val);
     return 1;
@@ -794,9 +796,9 @@ int32_t Actor_lambda_95afeccb_operator_call(TargetStruct* self, TargetStruct* pa
 // @f4 0x140dcad90
 namespace ns_Actor_lambda_5e633b69_operator_call {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_5e633b69_operator_call(char* arg0)
+uint32_t Actor_lambda_5e633b69_operator_call(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>((value1 + 0x58));
     (*reinterpret_cast<void (***)(char*)>((value1 + 0x58)))[1]((value1 + 0x58));
     return 1;
@@ -820,13 +822,13 @@ int Actor_lambda_d9bb3bad_operator_call(void** pointer, void* source)
 // @f4 0x140dcae00
 namespace ns_Actor_lambda_df9493e8_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_df9493e8_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_df9493e8_operator_call(char* self, char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(aspGraph);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         (*reinterpret_cast<void (***)(char*)>(value1))[20](value1);
-        char* value4 = *reinterpret_cast<char**>(arg1);
+        char* value4 = *reinterpret_cast<char**>(aspGraph);
         char* value5 = *reinterpret_cast<char**>(value4);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[5](value4, 0);
     }
@@ -837,13 +839,13 @@ uint32_t Actor_lambda_df9493e8_operator_call(char* arg0, char* arg1)
 // @f4 0x140dcae40
 namespace ns_Actor_lambda_df9493e8_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_df9493e8_helper_func_cdecl(char* arg0)
+uint32_t Actor_lambda_df9493e8_helper_func_cdecl(char* aspGraph)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(aspGraph);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(value1);
         (*reinterpret_cast<void (***)(char*)>(value1))[20](value1);
-        char* value4 = *reinterpret_cast<char**>(arg0);
+        char* value4 = *reinterpret_cast<char**>(aspGraph);
         char* value5 = *reinterpret_cast<char**>(value4);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value4))[5](value4, 0);
     }
@@ -937,9 +939,9 @@ void BSClothExtraData_ReleaseInstances(char*);
 extern char BSClothExtraData_ExtraDataStr[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_7144bcd0_helper_func_cdecl(char* arg0)
+uint32_t Actor_lambda_7144bcd0_helper_func_cdecl(char* apObj)
 {
-    char* result1 = NiObjectNET_GetExtraData(arg0, BSClothExtraData_ExtraDataStr);
+    char* result1 = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
     if (result1 != 0) {
         BSClothExtraData_ReleaseInstances(result1);
     }
@@ -954,11 +956,11 @@ void BSClothExtraData_SetWorld(char*, char*);
 extern char BSClothExtraData_ExtraDataStr[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_ff58aef5_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_ff58aef5_operator_call(char* self, char* apObj)
 {
-    char* result1 = NiObjectNET_GetExtraData(arg1, BSClothExtraData_ExtraDataStr);
+    char* result1 = NiObjectNET_GetExtraData(apObj, BSClothExtraData_ExtraDataStr);
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
+        char* value2 = *reinterpret_cast<char**>(self);
         BSClothExtraData_SetWorld(result1, value2);
     }
     return 0;
@@ -1054,16 +1056,16 @@ namespace ns_Actor_lambda_4f954974_operator_call {
 char* bhkNPCollisionObject_GetCollisionFilterInfo(char*, uint64_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_4f954974_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_4f954974_operator_call(char* self, char* apColObj)
 {
     uint64_t out1;
-    char* result1 = bhkNPCollisionObject_GetCollisionFilterInfo(arg1, &out1);
+    char* result1 = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &out1);
     uint32_t value2 = *reinterpret_cast<uint32_t*>(result1);
     uint32_t value3 = value2 & 0x1f00;
     if (value3 != 0x1400) {
-        char* value4 = *reinterpret_cast<char**>(arg1);
-        char* value5 = *reinterpret_cast<char**>(arg0);
-        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>(arg1))[46](arg1, value5, value3);
+        char* value4 = *reinterpret_cast<char**>(apColObj);
+        char* value5 = *reinterpret_cast<char**>(self);
+        (*reinterpret_cast<void (***)(char*, char*, uint32_t)>(apColObj))[46](apColObj, value5, value3);
     }
     return 0;
 }
@@ -1304,18 +1306,18 @@ void TESObjectREFR_InitModHavok(char*, char*, char*, uint32_t);
 void BipedAnim_InitHavok(char*, uint32_t, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool Actor_lambda_c3bf1d01_operator_call(char* arg0, char* arg1, char* arg2)
+bool Actor_lambda_c3bf1d01_operator_call(char* self, char* areBipedObject, char* arBipedObj)
 {
-    char* value1 = *reinterpret_cast<char**>((arg2 + 0x10));
+    char* value1 = *reinterpret_cast<char**>((arBipedObj + 0x10));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((arg0 + 0x8));
-        char* value3 = *reinterpret_cast<char**>((arg2 + 0x30));
+        char* value2 = *reinterpret_cast<char**>((self + 0x8));
+        char* value3 = *reinterpret_cast<char**>((arBipedObj + 0x30));
         char* value4 = *reinterpret_cast<char**>(value2);
         TESObjectREFR_InitModHavok(value4, value3, value1, 0);
     }
-    char* value6 = *reinterpret_cast<char**>((arg2 + 0x30));
-    uint32_t value7 = *reinterpret_cast<uint32_t*>(arg1);
-    char* value8 = *reinterpret_cast<char**>((arg0 + 0x10));
+    char* value6 = *reinterpret_cast<char**>((arBipedObj + 0x30));
+    uint32_t value7 = *reinterpret_cast<uint32_t*>(areBipedObject);
+    char* value8 = *reinterpret_cast<char**>((self + 0x10));
     BipedAnim_InitHavok(value8, value7, value6);
     return true;
 }
@@ -1365,7 +1367,7 @@ static __forceinline void Help_1(int64_t *& saved)
     }
 }
 
-uint64_t Actor_lambda_9a100de1_helper_func_cdecl(int64_t *a1)
+uint64_t Actor_lambda_9a100de1_helper_func_cdecl(int64_t *aspInteraction)
 {
 
   {
@@ -1376,8 +1378,8 @@ uint64_t Actor_lambda_9a100de1_helper_func_cdecl(int64_t *a1)
       int64_t *saved;
       int64_t *first;
       uint64_t *second;
-      first = (int64_t *)*a1;
-      saved = (int64_t *)*a1;
+      first = (int64_t *)*aspInteraction;
+      saved = (int64_t *)*aspInteraction;
       if (first != (int64_t *)0x0)
       {
         _InterlockedIncrement((long *)(first + 1));
@@ -1392,7 +1394,7 @@ uint64_t Actor_lambda_9a100de1_helper_func_cdecl(int64_t *a1)
           }
       }
 
-      second = (uint64_t *)*a1;
+      second = (uint64_t *)*aspInteraction;
       if (second != (uint64_t *)0x0)
       {
         int *secondCountAddr;
@@ -1818,13 +1820,13 @@ namespace ns_Actor_lambda_23c36457_operator_call {
 void AIProcess_RemoveQueuedItem(char*, char*, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_23c36457_operator_call(char* arg0, uint32_t arg1)
+uint32_t Actor_lambda_23c36457_operator_call(char* self, uint32_t auiStackID)
 {
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
-    char* value2 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>((self + 0x8));
+    char* value2 = *reinterpret_cast<char**>(self);
     char* value3 = *reinterpret_cast<char**>((value2 + 0x300));
     char* value4 = *reinterpret_cast<char**>((value1 + 0x20));
-    AIProcess_RemoveQueuedItem(value3, value4, arg1);
+    AIProcess_RemoveQueuedItem(value3, value4, auiStackID);
     return 1;
 }
 }   // namespace ns_Actor_lambda_23c36457_operator_call
@@ -2982,15 +2984,15 @@ namespace ns_Actor_lambda_800ab743_operator_call {
 void Actor_RemoveTorch(char*, uint32_t, uint8_t, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_800ab743_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_800ab743_operator_call(char* self, char* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* value2 = *reinterpret_cast<char**>(arEquippedItem);
     uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
     uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
     if (value4 == value3) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
+        uint32_t value6 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
         char* value7 = *reinterpret_cast<char**>(value5);
         Actor_RemoveTorch(value7, value6, value3, value2);
     }
@@ -3004,15 +3006,15 @@ void TaskQueueInterface_QueueAttachTorch(char*, char*, char*, uint32_t);
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_ff10f3e6_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_ff10f3e6_operator_call(char* self, char* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* value2 = *reinterpret_cast<char**>(arEquippedItem);
     uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
     uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
     if (value4 == value3) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
+        uint32_t value6 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
         char* value7 = TaskQueueInterface_pInstance;
         char* value8 = *reinterpret_cast<char**>(value5);
         TaskQueueInterface_QueueAttachTorch(value7, value8, value2, value6);
@@ -3027,9 +3029,9 @@ void AimModel_Update(char*, float);
 extern float appTimer_fDelta;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_377511b3_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_377511b3_operator_call(char* self, char* arEquippedWeapon)
 {
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x20));
+    char* value1 = *reinterpret_cast<char**>((arEquippedWeapon + 0x20));
     char* value2 = *reinterpret_cast<char**>((value1 + 0x20));
     if (value2 != 0) {
         float value3 = appTimer_fDelta;
@@ -3336,7 +3338,7 @@ static __forceinline bool Cond_1(__int64 v1008)
 }
 
 
-int Actor_lambda_36dd7852_operator_call(__int64 a0, __int64 a1)
+int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
 {
     unsigned int v1004;
     __int64 v1005;
@@ -3352,22 +3354,22 @@ int Actor_lambda_36dd7852_operator_call(__int64 a0, __int64 a1)
     __int64 v1041;
     unsigned int v1044;
     v1004 = (unsigned int)((int)1);
-    if ((__int64)(a1) == (__int64)0) goto LType;
-    Help_3(v1005, a0, v1006, a1);
+    if ((__int64)(apContObj) == (__int64)0) goto LType;
+    Help_3(v1005, self, v1006, apContObj);
     unsigned int v1007;
-    v1007 = (unsigned int)(*(int*)((char*)((__int64)(a1))));
+    v1007 = (unsigned int)(*(int*)((char*)((__int64)(apContObj))));
     *(__int64*)((char*)(v1005)) = (__int64)(v1006);
     v1008 = (__int64)(*(__int64*)((char*)(v1005) + 8));
     if (v1008 == (__int64)0) goto LocalL;
     v1007 = (unsigned int)((v1007 < v1004) ? v1004 : v1007);
     *(int*)((char*)(v1008) + 32) = (int)(v1007);
     LocalL:;
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-    v1010 = (__int64)((*(__int64*)((char*)((__int64)(a0)) + 8)));
+    v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1010 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 8)));
     v1011 = (__int64)(*(__int64*)((char*)(v1009)));
     if (v1011 == (__int64)0) goto LCopy;
     (*(__int64*)((char*)(v1011)));
-    v1017 = (unsigned char)((vc0*)(v1011))->s48((__int64)((__int64)(a1)), (__int64)(v1005), (int)((int)(v1007)));
+    v1017 = (unsigned char)((vc0*)(v1011))->s48((__int64)((__int64)(apContObj)), (__int64)(v1005), (int)((int)(v1007)));
     if (v1017 == (unsigned char)0) goto LCopy;
     v1026 = (__int64)(*(__int64*)((char*)(v1009)));
     (*(__int64*)((char*)(v1026)));
@@ -3389,17 +3391,17 @@ namespace ns_Actor_lambda_f6a63d52_operator_call {
 void Actor_AdjustArrowsInQuiver(char*, char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_f6a63d52_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_f6a63d52_operator_call(char* self, char* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = *reinterpret_cast<char**>((arg1 + 0x20));
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* value2 = *reinterpret_cast<char**>((arEquippedItem + 0x20));
     char* value3 = *reinterpret_cast<char**>(value1);
     char* value4 = *reinterpret_cast<char**>(value3);
     char* value5 = *reinterpret_cast<char**>((value4 + 0xE0));
     char* value6 = *reinterpret_cast<char**>((value2 + 0x10));
     if (value6 == value5) {
         char* value7 = *reinterpret_cast<char**>((value1 + 0x8));
-        uint32_t value8 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
+        uint32_t value8 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
         char* value9 = *reinterpret_cast<char**>(value7);
         char* result10 = (*reinterpret_cast<char* (***)(char*)>(value7))[162](value7);
         char* value11 = *reinterpret_cast<char**>((value1 + 0x8));
@@ -3413,9 +3415,9 @@ uint32_t Actor_lambda_f6a63d52_operator_call(char* arg0, char* arg1)
 namespace ns_Actor_lambda_01f7d51f_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(void*, void*);
-int Actor_lambda_01f7d51f_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(*self, arg2);
+int Actor_lambda_01f7d51f_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -3641,16 +3643,16 @@ void Actor_AdjustArrowsInQuiver(Type6_10*, unsigned __int64, unsigned int, unsig
 
 unsigned int Actor_lambda_89d643fa_operator_call(Object* apThis, Arg1* apArg1)
 {
-	Type3_20* v0 = apArg1->p20;
+	Type3_20* p202 = apArg1->p20;
 	Type1_0* v1 = apThis->p0;
-	if (v0->u10 == v1->p0->u0)
+	if (p202->u10 == v1->p0->u0)
 	{
-	unsigned int v2 = v0->u18 < v1->p8->u0 ? v0->u18 : v1->p8->u0;
-	v0->u18 = v2;
+	unsigned int v2 = p202->u18 < v1->p8->u0 ? p202->u18 : v1->p8->u0;
+	p202->u18 = v2;
 	v1->p8->u0 = v1->p8->u0 - v2;
-	unsigned int v3 = apArg1->u18;
-	unsigned __int64 r0 = v1->p10->V162(apArg1, v2, v0);
-	Actor_AdjustArrowsInQuiver(v1->p10, r0, v3, 0);
+	unsigned int u182 = apArg1->u18;
+	unsigned __int64 r0 = v1->p10->V162(apArg1, v2, p202);
+	Actor_AdjustArrowsInQuiver(v1->p10, r0, u182, 0);
 	}
 	return 1;
 }
@@ -3662,9 +3664,9 @@ extern "C" {
     void EquippedWeaponData_ReleaseSounds(void* param_rcx, uint32_t param_edx);
 }
 
-int32_t Actor_lambda_db9b5a7e_operator_call(void* param_rcx, void* param_rdx)
+int32_t Actor_lambda_db9b5a7e_operator_call(void* self, void* arEquippedItem)
 {
-    void* param_rcx_ptr = *(void**)((uint8_t*)param_rdx + 0x20);
+    void* param_rcx_ptr = *(void**)((uint8_t*)arEquippedItem + 0x20);
     EquippedWeaponData_ReleaseSounds(param_rcx_ptr, 0);
     return 1;
 }
@@ -3674,9 +3676,9 @@ int32_t Actor_lambda_db9b5a7e_operator_call(void* param_rcx, void* param_rdx)
 namespace ns_Actor_lambda_346f0c03_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int CalcEquippedWeightFunctor_operator_call(void*, void*);
-int Actor_lambda_346f0c03_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return CalcEquippedWeightFunctor_operator_call(*self, arg2);
+int Actor_lambda_346f0c03_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return CalcEquippedWeightFunctor_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -3771,13 +3773,13 @@ void TaskQueueInterface_QueueReparentWeapon(char*, char*, char*, uint32_t, uint8
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_3560a192_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_3560a192_operator_call(char* self, char* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(arEquippedItem);
+    char* value2 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
         char* value3 = *reinterpret_cast<char**>((value2 + 0x8));
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
+        uint32_t value4 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
         char* value5 = *reinterpret_cast<char**>(value2);
         uint8_t value6 = *reinterpret_cast<uint8_t*>(value3);
         char* value7 = TaskQueueInterface_pInstance;
@@ -4039,12 +4041,12 @@ uint8_t Projectile_Manager_IsProjectileCellAttached(char*);
 uint32_t Actor_lambda_efdc1428_operator_call(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_f0df1c2c_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_f0df1c2c_operator_call(char* self, char* aspProjectile)
 {
-    uint8_t result1 = Projectile_Manager_IsProjectileCellAttached(arg1);
+    uint8_t result1 = Projectile_Manager_IsProjectileCellAttached(aspProjectile);
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
-        return Actor_lambda_efdc1428_operator_call(value2, arg1);
+        char* value2 = *reinterpret_cast<char**>(self);
+        return Actor_lambda_efdc1428_operator_call(value2, aspProjectile);
     }
     return 1;
 }
@@ -4118,13 +4120,13 @@ uint8_t BGSInventoryItem_IsEquipped_uint(char*, uint32_t);
 uint32_t ActorUtils_ArmorRatingVisitorBase_operator_call(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_3d1c463c_operator_call(char* arg0, char* arg1, uint32_t arg2)
+uint32_t Actor_lambda_3d1c463c_operator_call(char* self, char* arItem, uint32_t arg2)
 {
-    uint8_t result1 = BGSInventoryItem_IsEquipped_uint(arg1, 0);
+    uint8_t result1 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
     if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg0);
+        char* value2 = *reinterpret_cast<char**>(self);
         uint32_t value3 = arg2 | 0xffffffff;
-        return ActorUtils_ArmorRatingVisitorBase_operator_call(value2, arg1, value3);
+        return ActorUtils_ArmorRatingVisitorBase_operator_call(value2, arItem, value3);
     }
     return 1;
 }
@@ -4134,9 +4136,9 @@ uint32_t Actor_lambda_3d1c463c_operator_call(char* arg0, char* arg1, uint32_t ar
 namespace ns_Actor_lambda_982407ef_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int GetClothingValueVisitor_operator_call(void*, void*);
-int Actor_lambda_982407ef_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return GetClothingValueVisitor_operator_call(*self, arg2);
+int Actor_lambda_982407ef_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return GetClothingValueVisitor_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -4146,9 +4148,9 @@ int Actor_lambda_982407ef_operator_call(void** self, void* arg2) {
 namespace ns_Actor_lambda_47a53347_operator_call {
 extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
 extern "C" int Actor_lambda_ce679d6a_operator_call(void*, void*);
-int Actor_lambda_47a53347_operator_call(void** self, void* arg2) {
-    if (BGSInventoryItem_IsEquipped_uint(arg2, 0)) {
-        return Actor_lambda_ce679d6a_operator_call(*self, arg2);
+int Actor_lambda_47a53347_operator_call(void** self, void* arItem) {
+    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+        return Actor_lambda_ce679d6a_operator_call(*self, arItem);
     }
     return 1;
 }
@@ -4182,13 +4184,13 @@ uint32_t Actor_lambda_3b108852_operator_call(Functor* self, Form** form)
 namespace ns_Actor_lambda_a1711b5a_operator_call {
 void EquippedWeaponData_ReleaseSounds(uint64_t, uint64_t);
 
-uint64_t Actor_lambda_a1711b5a_operator_call(uint64_t *argument1,int64_t *argument2)
+uint64_t Actor_lambda_a1711b5a_operator_call(uint64_t *self,int64_t *arEquippedItem)
 
 {
 
-  if (*(char *)(*argument2 + 0x1a) == *(char *)*argument1) {
+  if (*(char *)(*arEquippedItem + 0x1a) == *(char *)*self) {
 
-    EquippedWeaponData_ReleaseSounds((uint64_t)(argument2[4]),(uint64_t)(*(uint8_t *)**(uint64_t **)argument1[1]));
+    EquippedWeaponData_ReleaseSounds((uint64_t)(arEquippedItem[4]),(uint64_t)(*(uint8_t *)**(uint64_t **)self[1]));
 
   }
 
@@ -4201,17 +4203,17 @@ uint64_t Actor_lambda_a1711b5a_operator_call(uint64_t *argument1,int64_t *argume
 namespace ns_Actor_lambda_a8ca9de1_operator_call {
 uint64_t EquippedWeaponData_StopLoopingFireSounds(uint64_t, uint64_t, uint64_t);
 
-uint32_t Actor_lambda_a8ca9de1_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t Actor_lambda_a8ca9de1_operator_call(uint64_t self, uint64_t arEquippedItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEquippedItem);
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
     if (value4 != static_cast<uint8_t>(static_cast<uint32_t>(value3))) {
         return 1;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
-    EquippedWeaponData_StopLoopingFireSounds(value5, arg2, value2);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x20);
+    EquippedWeaponData_StopLoopingFireSounds(value5, arEquippedItem, value2);
     return 1;
 }
 }   // namespace ns_Actor_lambda_a8ca9de1_operator_call
@@ -4220,11 +4222,11 @@ uint32_t Actor_lambda_a8ca9de1_operator_call(uint64_t arg1, uint64_t arg2)
 namespace ns_Actor_lambda_518907a6_operator_call {
 void EquippedWeaponData_ReleaseSounds(uint64_t, uint8_t);
 
-uint64_t Actor_lambda_518907a6_operator_call(uint64_t *argument1,int64_t *argument2)
+uint64_t Actor_lambda_518907a6_operator_call(uint64_t *self,int64_t *arEquippedItem)
 
 {
-  if (*(char *)(*argument2 + 0x1a) == *(char *)*argument1) {
-    EquippedWeaponData_ReleaseSounds((uint64_t)(argument2[4]),(uint8_t)(1));
+  if (*(char *)(*arEquippedItem + 0x1a) == *(char *)*self) {
+    EquippedWeaponData_ReleaseSounds((uint64_t)(arEquippedItem[4]),(uint8_t)(1));
   }
   return 1;
 }
@@ -4236,9 +4238,9 @@ void AimModel_Update(char*, float);
 extern float appTimer_fDelta;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_6c638dbb_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_6c638dbb_operator_call(char* self, char* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>((arg1 + 0x20));
+    char* value1 = *reinterpret_cast<char**>((arEquippedItem + 0x20));
     char* value2 = *reinterpret_cast<char**>((value1 + 0x20));
     if (value2 != 0) {
         float value3 = appTimer_fDelta;
@@ -4289,15 +4291,15 @@ namespace ns_Actor_lambda_1bb1f159_operator_call {
 void Actor_AdjustArrowsInQuiver(char*, char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_1bb1f159_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_1bb1f159_operator_call(char* self, char* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* value2 = *reinterpret_cast<char**>(arEquippedItem);
     uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
     uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
     if (value4 == value3) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
-        char* value6 = *reinterpret_cast<char**>((arg1 + 0x20));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
+        char* value6 = *reinterpret_cast<char**>((arEquippedItem + 0x20));
         char* value7 = *reinterpret_cast<char**>(value5);
         char* value8 = *reinterpret_cast<char**>(value7);
         char* value9 = *reinterpret_cast<char**>(value8);
@@ -4305,9 +4307,9 @@ uint32_t Actor_lambda_1bb1f159_operator_call(char* arg0, char* arg1)
         char* value11 = *reinterpret_cast<char**>((value6 + 0x10));
         if (value11 == value10) {
             char* value12 = *reinterpret_cast<char**>((value7 + 0x8));
-            uint32_t value13 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
+            uint32_t value13 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
             char* value14 = *reinterpret_cast<char**>(value12);
-            char* result15 = (*reinterpret_cast<char* (***)(char*, char*, uint8_t, char*)>(value12))[162](value12, arg1, value3, value2);
+            char* result15 = (*reinterpret_cast<char* (***)(char*, char*, uint8_t, char*)>(value12))[162](value12, arEquippedItem, value3, value2);
             char* value16 = *reinterpret_cast<char**>((value7 + 0x8));
             Actor_AdjustArrowsInQuiver(value16, result15, value13, 0);
             return 1;
@@ -4468,15 +4470,15 @@ namespace ns_Actor_lambda_5231fff4_operator_call {
 void Actor_GetFireNode(char*, uint32_t, uint8_t, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_lambda_5231fff4_operator_call(char* arg0, char* arg1)
+uint32_t Actor_lambda_5231fff4_operator_call(char* self, char* arEquippedItem)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = *reinterpret_cast<char**>(arg1);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* value2 = *reinterpret_cast<char**>(arEquippedItem);
     uint8_t value3 = *reinterpret_cast<uint8_t*>(value1);
     uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x1A));
     if (value4 == value3) {
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x8));
-        uint32_t value6 = *reinterpret_cast<uint32_t*>((arg1 + 0x18));
+        char* value5 = *reinterpret_cast<char**>((self + 0x8));
+        uint32_t value6 = *reinterpret_cast<uint32_t*>((arEquippedItem + 0x18));
         char* value7 = *reinterpret_cast<char**>(value5);
         char* value8 = *reinterpret_cast<char**>(value7);
         Actor_GetFireNode(value8, value6, value3, value2);
@@ -4491,16 +4493,16 @@ uint64_t AimModel_Update(uint64_t, float, uint64_t);
 
 extern float appTimer_fDelta;
 
-uint32_t Actor_lambda_3b553644_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t Actor_lambda_3b553644_operator_call(uint64_t self, uint64_t arEquippedItem)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEquippedItem);
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value2 + 0x1a);
     if (value4 != static_cast<uint8_t>(static_cast<uint32_t>(value3))) {
         return 1;
     }
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2 + 0x20);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arEquippedItem + 0x20);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x20);
     if (value6 == 0) {
         return 1;
@@ -5265,21 +5267,21 @@ uint64_t BSTArrayBase_SetAllocSize(uint64_t, uint64_t, uint32_t, uint32_t, uint3
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 
-void AllocateSufficient_SpellItem_BSTSmallArrayHeapAllocator_8(uint64_t arg1, uint64_t arg2)
+void AllocateSufficient_SpellItem_BSTSmallArrayHeapAllocator_8(uint64_t arArray, uint64_t auiNumToAdd)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
-    if ((value1 + static_cast<uint32_t>(arg2)) <= (value2 & ~(1u << 31))) {
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arArray + 0x10);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arArray);
+    if ((value1 + static_cast<uint32_t>(auiNumToAdd)) <= (value2 & ~(1u << 31))) {
         return;
     }
-    localState1.value2 = arg1;
+    localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable);
-    BSTArrayBase_SetAllocSize((arg1 + 16), reinterpret_cast<uintptr_t>(&localState1), (value2 & ~(1u << 31)), (value1 + static_cast<uint32_t>(arg2)), 8);
+    BSTArrayBase_SetAllocSize((arArray + 16), reinterpret_cast<uintptr_t>(&localState1), (value2 & ~(1u << 31)), (value1 + static_cast<uint32_t>(auiNumToAdd)), 8);
     return;
 }
 }   // namespace ns_AllocateSufficient_SpellItem_BSTSmallArrayHeapAllocator_8
@@ -8465,7 +8467,7 @@ struct vc0 {
 
 __declspec(noalias) void Actor_AdjustArrowsInQuiver(__int64, __int64, int, int);
 
-struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int size; E* begin() { return size == 0 ? 0 : data; } E* end() { return size == 0 ? 0 : data + size; } }; int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6952106a(__int64 a0, __int64 a1)
+struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int size; E* begin() { return size == 0 ? 0 : data; } E* end() { return size == 0 ? 0 : data + size; } }; int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6952106a(__int64 self, __int64 functor)
 {
     __int64 v1006;
     __int64 v1007;
@@ -8475,7 +8477,7 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
 
 
     __int64 v1013;
-    __int64 v1014;
+    __int64 rz_v2;
     unsigned int v1015;
     __int64 v1016;
     __int64 v1017;
@@ -8493,16 +8495,16 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     __int64 v1041;
 
     __int64 v1043;
-    unsigned int v1044;
+    unsigned int rz_v3;
     unsigned int v1062;
 
 
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(a0)) + 16));
+    v1006 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 16));
     ;
-    v1008 = (__int64)((__int64)(a1));
-    v1009 = (__int64)((__int64)(a0));
+    v1008 = (__int64)((__int64)(functor));
+    v1009 = (__int64)((__int64)(self));
     ;
-    v1010.rz_v = (__int64)(((BA_167e*)((__int64)(a0)))->begin()); v1007 = (__int64)(((BA_167e*)((__int64)(a0)))->end());
+    v1010.rz_v = (__int64)(((BA_167e*)((__int64)(self)))->begin()); v1007 = (__int64)(((BA_167e*)((__int64)(self)))->end());
     ;
     ;
     ;
@@ -8513,9 +8515,9 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     if (v1010.rz_v != v1007) {
         do {
             v1013 = (__int64)(*(__int64*)((char*)(v1008)));
-            v1014 = (__int64)(*(__int64*)((char*)(v1010.rz_v)));
+            rz_v2 = (__int64)(*(__int64*)((char*)(v1010.rz_v)));
             v1015 = (unsigned int)(*(unsigned char*)((char*)(v1013)));
-            if ((unsigned char)*(unsigned char*)((char*)(v1014) + 26) == (unsigned char)(v1015)) {
+            if ((unsigned char)*(unsigned char*)((char*)(rz_v2) + 26) == (unsigned char)(v1015)) {
                 v1016 = (__int64)(*(__int64*)((char*)(v1008) + 8));
                 v1017 = (__int64)(*(__int64*)((char*)(v1010.rz_v) + 32));
                 v1018 = (__int64)(*(__int64*)((char*)(v1016)));
@@ -8535,8 +8537,8 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
                     v1041 = (__int64)(*(__int64*)((char*)(v1018) + 16));
 
                     v1043 = (__int64)(v1032);
-                    v1044 = (unsigned int)(v1026.rz_v);
-                    Actor_AdjustArrowsInQuiver((__int64)(v1041), (__int64)(v1043), (int)((int)(v1044)), (int)((int)(((unsigned int)((unsigned int)0)))));
+                    rz_v3 = (unsigned int)(v1026.rz_v);
+                    Actor_AdjustArrowsInQuiver((__int64)(v1041), (__int64)(v1043), (int)((int)(rz_v3)), (int)((int)(((unsigned int)((unsigned int)0)))));
                 }
             }
             v1010.rz_v = (__int64)(v1010.rz_v + (__int64)40);
@@ -10709,13 +10711,13 @@ namespace ns_MagicTarget_ForEachActiveEffect_lambda_1f3cc53e {
 void BSTArray_ForEach_lambda_1f3cc53e(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicTarget_ForEachActiveEffect_lambda_1f3cc53e(char* arg0, char* arg1)
+void MagicTarget_ForEachActiveEffect_lambda_1f3cc53e(char* self, char* arFunc)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[7](arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
+    char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
     if (result2 != 0) {
         *reinterpret_cast<uint8_t*>((result2 + 0x18)) += 1;
-        BSTArray_ForEach_lambda_1f3cc53e(result2, arg1);
+        BSTArray_ForEach_lambda_1f3cc53e(result2, arFunc);
         *reinterpret_cast<uint8_t*>((result2 + 0x18)) -= 1;
     }
 }
@@ -11612,7 +11614,7 @@ extern uint32_t BGSEquipIndex_DEFAULT;
 uint64_t AIProcess_ForEachEquippedItem_lambda_b8a506a9(uint64_t, uint8_t, uint8_t*);
 void BGSObjectInstance_ctor_TESForm(uint8_t*, uint8_t*, uint8_t*);
 
-uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* a0, uint64_t a1)
+uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* self, uint64_t arFunctor)
 {
     uint64_t l28[2];
     uint64_t l18[2];
@@ -11624,20 +11626,20 @@ uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* a0, uint64_t a1)
     uint64_t t3;
     uint64_t r4;
     uint64_t t5;
-    t0 = *(uint64_t*)(a0 + 0x300);
+    t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
     *(uint64_t*)((uint8_t*)l28) = (uint64_t)(uint8_t*)&h8;
-    *(uint64_t*)((uint8_t*)l28 + 0x8) = a1;
+    *(uint64_t*)((uint8_t*)l28 + 0x8) = arFunctor;
     h10 = (uint64_t)((uint8_t*)l28);
     h8 = (uint8_t)0x0;
     result = (uint32_t)AIProcess_ForEachEquippedItem_lambda_b8a506a9(t0, (uint8_t)0x2b, (uint8_t*)&h10);
-    if (result == 1 && h8 == 0 && (*(uint32_t*)(a0 + 0x130) & 0xe000000) != 0) {
+    if (result == 1 && h8 == 0 && (*(uint32_t*)(self + 0x130) & 0xe000000) != 0) {
         BGSObjectInstance_ctor_TESForm(((uint8_t*)l18), 0, 0);
-        uint32_t state = (*(uint32_t*)(a0 + 0x130) >> 25) & 7;
+        uint32_t state = (*(uint32_t*)(self + 0x130) >> 25) & 7;
         if (state >= 9 && state <= 11) {
-            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)a1);
+            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)arFunctor);
             t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
             r4 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x510))(t2);
-            ((void (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x768))(*(uint64_t*)((uint8_t*)(uint8_t*)a1), r4, BGSEquipIndex_DEFAULT);
+            ((void (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x768))(*(uint64_t*)((uint8_t*)(uint8_t*)arFunctor), r4, BGSEquipIndex_DEFAULT);
         }
         t5 = *(uint64_t*)((uint8_t*)l18 + 0x8);
         if ((t5 != (uint64_t)0)) {
@@ -11947,12 +11949,10 @@ public:
     NiTObjectArray m_kChildren;   // 0x120
 };
 
-#if defined(__clang__) && defined(_WIN32)
-static_assert(__builtin_offsetof(NiAVObject, m_kName) == 0x10, "child name");
-static_assert(__builtin_offsetof(NiAVObject, m_pkParent) == 0x28, "parent");
-static_assert(__builtin_offsetof(NiAVObject, m_kLocal) == 0x30, "local transform");
-static_assert(__builtin_offsetof(NiNode, m_kChildren) == 0x120, "child array");
-#endif
+static_assert(offsetof(NiAVObject, m_kName) == 0x10, "child name");
+static_assert(offsetof(NiAVObject, m_pkParent) == 0x28, "parent");
+static_assert(offsetof(NiAVObject, m_kLocal) == 0x30, "local transform");
+static_assert(offsetof(NiNode, m_kChildren) == 0x120, "child array");
 
 struct ChildIterator
 {
@@ -14550,9 +14550,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_333b013a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_299ca26b(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_299ca26b(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -14621,9 +14621,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1bb1f159(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_3c1d99f4(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_3c1d99f4(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -14679,9 +14679,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_7207c04f(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_5f10216f(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_5f10216f(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -14750,9 +14750,9 @@ extern void BSSpinLock_Lock(void*, int);
 extern void* AIProcess_GetEquippedItemArray(void*);
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6952106a(void*, void**);
 
-int AIProcess_ForEachEquippedWeapon_lambda_765c7404(Rel* self, void* p2)
+int AIProcess_ForEachEquippedWeapon_lambda_765c7404(Rel* self, void* arFunctor)
 {
-    void* q = p2;
+    void* q = arFunctor;
     char c = '+';
     Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
     if (obj) {
@@ -15830,14 +15830,14 @@ void BGSTypedFormValuePair_ForEachPair_lambda_f97533fe(const Lambda& arFunc, con
 namespace ns_BGSBodyPartData_ForEachPart_lambda_af75cfe1 {
 uint64_t BGSBodyPart_RemoveOnCrippleArtObject(uint64_t, uint64_t);
 
-void BGSBodyPartData_ForEachPart_lambda_af75cfe1(uint64_t arg1, uint64_t arg2)
+void BGSBodyPartData_ForEachPart_lambda_af75cfe1(uint64_t self, uint64_t arFunctor)
 {
-    uint64_t loopValue1 = arg1 + 0x58;
+    uint64_t loopValue1 = self + 0x58;
     uint64_t loopValue2 = static_cast<uint64_t>(0x1a);
     for (;;) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(loopValue1);
         if (!(value321 == 0)) {
-            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arg2);
+            const uint64_t value401 = *reinterpret_cast<const uint64_t*>(arFunctor);
             BGSBodyPart_RemoveOnCrippleArtObject(value321, value401);
         }
         loopValue1 = (loopValue1 + 8);

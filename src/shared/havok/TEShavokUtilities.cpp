@@ -89,11 +89,11 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(void* a1, 
 
 // Reads the value and returns it.
 // src: reasoned name
-float TESHavokUtilities_GetSceneGraphMass(void* a1)
+float TESHavokUtilities_GetSceneGraphMass(void* apObject)
 {
     float value = 0.0f;
     void* record = &value;
-    BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(a1, &record);
+    BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(apObject, &record);
     return value;
 }
 }   // namespace ns_TESHavokUtilities_GetSceneGraphMass
@@ -283,8 +283,8 @@ Result0* BGSMaterialType_GetMaterialFromID();
 
 float TESHavokUtilities_GetMaterialBuoyancy()
 {
-	Result0* r0 = BGSMaterialType_GetMaterialFromID();
-	Result0* v0 = r0;
+	Result0* materialFromID = BGSMaterialType_GetMaterialFromID();
+	Result0* v0 = materialFromID;
 	if (v0)
 	{
 	return v0->f78;
@@ -1519,7 +1519,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;
@@ -1544,7 +1544,7 @@ void hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities(Walker* walker, c
             walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
-        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
     }
 }
 }   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities
@@ -2340,10 +2340,10 @@ namespace ns_TEShavokUtilities_lambda_b390bd1b_operator_call {
 uint64_t bhkNPCollisionObject_GetShape(uint64_t);
 uint64_t bhkUtilFunctions_GetTriangleCountOfShape(uint64_t);
 
-uint32_t TEShavokUtilities_lambda_b390bd1b_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TEShavokUtilities_lambda_b390bd1b_operator_call(uint64_t self, uint64_t apColObj)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult1 = bhkNPCollisionObject_GetShape(arg2);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t callResult1 = bhkNPCollisionObject_GetShape(apColObj);
     const uint64_t callResult2 = bhkUtilFunctions_GetTriangleCountOfShape(callResult1);
     *reinterpret_cast<uint32_t*>(value1) = (*reinterpret_cast<const uint32_t*>(value1) + static_cast<uint32_t>(callResult2));
     return 0;
@@ -2398,15 +2398,15 @@ int Holder::TEShavokUtilities_lambda_622235e1_operator_call(Obj* obj)
 namespace ns_TEShavokUtilities_lambda_499c6ed8_operator_call {
 float bhkNPCollisionObject_GetMass(uint64_t);
 
-uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(uint64_t self, uint64_t apColObj)
 {
-    if (!(arg2 == 0)) {
-        const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+    if (!(apColObj == 0)) {
+        const uint64_t value91 = *reinterpret_cast<const uint64_t*>(apColObj + 0x10);
         if (!(value91 == 0)) {
             const uint8_t value181 = *reinterpret_cast<const uint8_t*>(value91 + 0x108);
             if (!((value181 & 1) != 0)) {
-                const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg1);
-                const float callResult381 = bhkNPCollisionObject_GetMass(arg2);
+                const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self);
+                const float callResult381 = bhkNPCollisionObject_GetMass(apColObj);
                 const float value431 = *reinterpret_cast<const float*>(value321);
                 *reinterpret_cast<float*>(value321) = (callResult381 + value431);
             }

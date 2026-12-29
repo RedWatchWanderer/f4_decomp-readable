@@ -261,8 +261,8 @@ void BSGrabIKNote_CopyMembers(Object* apThis, Arg1* apArg1)
 	BSAnimNote_CopyMembers();
 	apArg1->u18 = apThis->u18;
 	apArg1->u1c = apThis->u1c;
-	unsigned int v0 = apThis->u20;
-	apArg1->u20 = v0;
+	unsigned int u202 = apThis->u20;
+	apArg1->u20 = u202;
 }
 }   // namespace ns_BSGrabIKNote_CopyMembers
 

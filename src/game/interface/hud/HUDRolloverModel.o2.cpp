@@ -192,17 +192,17 @@ Object* BSTCachedCalculation_lambda_983ee647_operator_call(Object* apThis)
 {
 	if (!apThis->u8)
 	{
-	Type1_10* v0 = (Type1_10*)apThis->p10;
-	if (!v0->u8)
+	Type1_10* p102 = (Type1_10*)apThis->p10;
+	if (!p102->u8)
 	{
-	Result0* r0 = BSTCachedCalculation_lambda_074410dc_operator_call(v0->u10);
-	v0->p0 = (Type4_0*)r0->p0->ue0;
-	if (!v0->u8)
+	Result0* u102 = BSTCachedCalculation_lambda_074410dc_operator_call(p102->u10);
+	p102->p0 = (Type4_0*)u102->p0->ue0;
+	if (!p102->u8)
 	{
-	v0->u8 = 1;
+	p102->u8 = 1;
 	}
 	}
-	Type4_0* v1 = (Type4_0*)v0->p0;
+	Type4_0* v1 = (Type4_0*)p102->p0;
 	Type4_0* v2;
 	v2 = (Type4_0*)v1;
 	if (!v1 || v1->u1a != 0x29)
@@ -1272,11 +1272,11 @@ uint64_t BSInputEnableManager_UserEventEnabled(uint64_t, uint32_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
-uint64_t BSTCachedCalculation_lambda_cde4dfa0_operator_call(uint64_t arg1)
+uint64_t BSTCachedCalculation_lambda_cde4dfa0_operator_call(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
+    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (!(value61 != 0)) {
-        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x1);
         if (!(value241 != 0)) {
             const uint64_t value301 = BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -1287,14 +1287,14 @@ uint64_t BSTCachedCalculation_lambda_cde4dfa0_operator_call(uint64_t arg1)
                 *reinterpret_cast<uint8_t*>(value201 + 0x1) = 1;
             }
         }
-        const uint8_t value591 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1);
+        const uint8_t value591 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         const uint8_t value631 = *reinterpret_cast<const uint8_t*>(value201);
-        *reinterpret_cast<uint8_t*>(arg1) = static_cast<uint8_t>(static_cast<uint32_t>(value631));
+        *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(static_cast<uint32_t>(value631));
         if (!(value591 != 0)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x1) = 1;
+            *reinterpret_cast<uint8_t*>(self + 0x1) = 1;
         }
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_cde4dfa0_operator_call
 
@@ -1564,36 +1564,36 @@ public:
 };
 uint64_t BGSObjectInstance_operator_assign(uint64_t, uint64_t);
 
-uint64_t BSTCachedCalculation_lambda_d824e8ea_operator_call(uint64_t arg1)
+uint64_t BSTCachedCalculation_lambda_d824e8ea_operator_call(uint64_t self)
 {
     struct LocalRecord1 {
         uint8_t unusedData0[8];
         uint64_t value8;
     };
     LocalRecord1 localRecord1;
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(arg1 + 0x10);
+    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x10);
     if (!(value61 != 0)) {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         const uint64_t callResult191 = BSTCachedCalculation_lambda_074410dc_operator_call(value151);
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(callResult191);
         BGSObjectInstance_ctor_TESForm(reinterpret_cast<uintptr_t>(&localRecord1), value321, 0);
-        const uint8_t value401 = *reinterpret_cast<const uint8_t*>(arg1 + 0x10);
+        const uint8_t value401 = *reinterpret_cast<const uint8_t*>(self + 0x10);
         if (!(value401 == 0)) {
-            BGSObjectInstance_operator_assign(arg1, reinterpret_cast<uintptr_t>(&localRecord1));
+            BGSObjectInstance_operator_assign(self, reinterpret_cast<uintptr_t>(&localRecord1));
         } else {
-            BGSObjectInstance_ctor(arg1, reinterpret_cast<uintptr_t>(&localRecord1));
-            *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
+            BGSObjectInstance_ctor(self, reinterpret_cast<uintptr_t>(&localRecord1));
+            *reinterpret_cast<uint8_t*>(self + 0x10) = 1;
         }
-        const uint64_t value701 = localRecord1.value8;
-        if (!(value701 == 0)) {
-            const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
+        const uint64_t value82 = localRecord1.value8;
+        if (!(value82 == 0)) {
+            const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
             if (!(atomicValue801 != 0)) {
-                const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value701);
-                reinterpret_cast<DispatchInterface_5e*>(value701)->Invoke(1);
+                const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value82);
+                reinterpret_cast<DispatchInterface_5e*>(value82)->Invoke(1);
             }
         }
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_d824e8ea_operator_call
 
@@ -12531,12 +12531,12 @@ struct ObservedLayout1 {
     uint8_t field10;
 };
 
-void BSTOptional_BSTOptional_BGSLocalizedString_SetValue(ObservedLayout1* typed1, uint64_t arg2)
+void BSTOptional_BSTOptional_BGSLocalizedString_SetValue(ObservedLayout1* typed1, uint64_t arValue)
 {
     const uint8_t value61 = typed1->field10;
     if (!(value61 == 0)) {
-        if (!(arg2 == reinterpret_cast<uintptr_t>(typed1))) {
-            const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
+        if (!(arValue == reinterpret_cast<uintptr_t>(typed1))) {
+            const uint8_t value201 = *reinterpret_cast<const uint8_t*>(arValue + 0x8);
             if (!(value201 == 0)) {
                 const uint8_t value261 = typed1->field8;
                 if (!(value261 == 0)) {
@@ -12555,7 +12555,7 @@ void BSTOptional_BSTOptional_BGSLocalizedString_SetValue(ObservedLayout1* typed1
         }
     } else {
         typed1->field8 = 0;
-        const uint8_t value821 = *reinterpret_cast<const uint8_t*>(arg2 + 0x8);
+        const uint8_t value821 = *reinterpret_cast<const uint8_t*>(arValue + 0x8);
         if (!(value821 == 0)) {
             BSFixedStringCS_ctor_2();
             typed1->field8 = 1;

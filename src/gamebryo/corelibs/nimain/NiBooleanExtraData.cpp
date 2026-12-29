@@ -31,8 +31,8 @@ void NiExtraData_CopyMembers();
 void NiBooleanExtraData_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiExtraData_CopyMembers();
-	unsigned char v0 = apThis->u18;
-	apArg1->u18 = (unsigned char)v0;
+	unsigned char u182 = apThis->u18;
+	apArg1->u18 = (unsigned char)u182;
 }
 }   // namespace ns_NiBooleanExtraData_CopyMembers
 

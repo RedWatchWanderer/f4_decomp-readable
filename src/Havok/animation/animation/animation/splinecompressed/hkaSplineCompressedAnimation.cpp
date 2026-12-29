@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "fields/hkaSplineCompressedAnimation.h"
 
 // @f4 0x141ec3ce0
 namespace ns_hkMath_quadReciprocal_hkaSplineCompressedAnimation {
@@ -1240,11 +1241,11 @@ void hkaSplineCompressedAnimation::samplePartialWithDataChunks(
 
 // @f4 0x141ec5450
 namespace ns_hkaSplineCompressedAnimation_getSizeInBytes {
-int64_t hkaSplineCompressedAnimation_getSizeInBytes(int64_t argument1)
+int64_t hkaSplineCompressedAnimation_getSizeInBytes(int64_t self)
 {
-  return (uint64_t)*(uint32_t *)(argument1 + 0xa0) +
+  return (uint64_t)*(uint32_t *)&((fields::hkaSplineCompressedAnimation *)self)->m_data_m_size +
          (uint64_t)
-         (uint32_t)(*(int *)(argument1 + 0x90) + *(int *)(argument1 + 0x80) + *(int *)(argument1 + 0x60)) * 4
+         (uint32_t)(((fields::hkaSplineCompressedAnimation *)self)->m_floatOffsets_m_size + ((fields::hkaSplineCompressedAnimation *)self)->m_transformOffsets_m_size + ((fields::hkaSplineCompressedAnimation *)self)->m_blockOffsets_m_size) * 4
          + 0xb0;
 }
 }   // namespace ns_hkaSplineCompressedAnimation_getSizeInBytes
@@ -2350,18 +2351,18 @@ namespace ns_hkaSplineCompressedAnimation_sampleTranslation_1 {
 
 void hkaSplineCompressedAnimation_readNURBSCurve_1(uint8_t*, uint8_t*, uint8_t, float, float, uint8_t, uint8_t*, uint8_t*);
 
-void hkaSplineCompressedAnimation_sampleTranslation_1(uint8_t* self, float a1, uint8_t a2, uint8_t a3, uint8_t* a4, uint8_t* a5)
+void hkaSplineCompressedAnimation_sampleTranslation_1(uint8_t* self, float time, uint8_t quantizedTime, uint8_t mask, uint8_t* dataInOut, uint8_t* out)
 {
     __m128 l18;
     float t0;
-    if ((a3 == (uint8_t)0x0)) {
-        *(__m128*)((uint8_t*)(uint8_t*)a5) = _mm_setzero_ps();
+    if ((mask == (uint8_t)0x0)) {
+        *(__m128*)((uint8_t*)(uint8_t*)out) = _mm_setzero_ps();
     } else {
-        t0 = *(float*)(self + 0x50);
+        t0 = ((fields::hkaSplineCompressedAnimation *)self)->m_frameDuration;
         l18 = _mm_setzero_ps();
-        hkaSplineCompressedAnimation_readNURBSCurve_1(self, (uint8_t*)a4, a2, t0, a1, a3, (uint8_t*)(uint8_t*)&l18, (uint8_t*)a5);
+        hkaSplineCompressedAnimation_readNURBSCurve_1(self, (uint8_t*)dataInOut, quantizedTime, t0, time, mask, (uint8_t*)(uint8_t*)&l18, (uint8_t*)out);
     }
-    *(uint64_t*)((uint8_t*)(uint8_t*)a4) = ((*(uint64_t*)((uint8_t*)(uint8_t*)a4) + (uint64_t)3) & 0xfffffffffffffffcull);
+    *(uint64_t*)((uint8_t*)(uint8_t*)dataInOut) = ((*(uint64_t*)((uint8_t*)(uint8_t*)dataInOut) + (uint64_t)3) & 0xfffffffffffffffcull);
 }
 }   // namespace ns_hkaSplineCompressedAnimation_sampleTranslation_1
 

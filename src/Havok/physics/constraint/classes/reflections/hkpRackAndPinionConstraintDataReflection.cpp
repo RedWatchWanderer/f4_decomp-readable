@@ -25,11 +25,11 @@ namespace ns_finishLoadedObjecthkpRackAndPinionConstraintData {
 extern uint8_t hkpRackAndPinionConstraintData_vftable[];
 extern void hkpConstraintData_ctor(void);
 
-void finishLoadedObjecthkpRackAndPinionConstraintData(uint64_t *argument1)
+void finishLoadedObjecthkpRackAndPinionConstraintData(uint64_t *p)
 {
-  if (argument1 != (uint64_t *)0x0) {
+  if (p != (uint64_t *)0x0) {
     hkpConstraintData_ctor();
-    *argument1 = reinterpret_cast<uint64_t>(hkpRackAndPinionConstraintData_vftable);
+    *p = reinterpret_cast<uint64_t>(hkpRackAndPinionConstraintData_vftable);
   }
   return;
 }

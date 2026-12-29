@@ -16,6 +16,7 @@
 #include "shared/HashEntry.h"
 #include "shared/BSTDerivedCreator.h"
 #include "BSScrapArray.h"
+#include "fields/BGSAutoWeaponSoundDef.h"
 
 // @f4 0x1402cb2f0
 namespace ns_BGSAutoWeaponSoundDef_ctor {
@@ -188,19 +189,19 @@ extern uint64_t TESForm_GetFile(uint64_t, uint32_t);
 extern void TESForm_AddCompileIndex(uint64_t, uint64_t);
 extern void BGSSoundDescriptor_InitItem(void);
 
-void BGSAutoWeaponSoundDef_InitItem(int64_t argument1,int64_t argument2)
+void BGSAutoWeaponSoundDef_InitItem(int64_t self,int64_t apOwner)
 {
   uint64_t value1;
   int buffer8 [2];
 
   BGSSoundDescriptor_InitItem();
-  if (((*(int64_t *)(argument1 + 0x18) != 0) &&
-      (buffer8[0] = *(int *)(argument1 + 0x18), buffer8[0] != 0)) && (argument2 != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(argument2), (uint32_t)(0xffffffff));
+  if (((*(int64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor != 0) &&
+      (buffer8[0] = *(int *)(self + 0x18), buffer8[0] != 0)) && (apOwner != 0)) {
+    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
     TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
     value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundDescriptorForm_RTTI_Type_Descriptor), (int)(0));
-    *(uint64_t *)(argument1 + 0x18) = value1;
+    *(uint64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor = value1;
   }
   return;
 }
@@ -257,11 +258,11 @@ unsigned char BGSSoundDescriptorForm_GetIsLoop(unsigned __int64);
 
 unsigned char BGSAutoWeaponSoundDef_DoGetIsLoop(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u18;
-	if (v0)
+	unsigned __int64 u182 = apThis->u18;
+	if (u182)
 	{
-	unsigned char r0 = BGSSoundDescriptorForm_GetIsLoop(v0);
-	unsigned __int64 v1 = r0;
+	unsigned char isLoop = BGSSoundDescriptorForm_GetIsLoop(u182);
+	unsigned __int64 v1 = isLoop;
 	if ((unsigned char)v1)
 	{
 	return 1;
@@ -437,12 +438,12 @@ struct SoundDef {
 };
 
 // Resets the argument and starts the sound.  src: reasoned name
-bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* a3)
+bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* apData)
 {
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arg, 1);
 
     void* field8 = arg->m_pField8;
-    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, a3);
+    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, apData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_DoMultiResolve
 
@@ -490,7 +491,7 @@ extern "C" bool BGSAutoWeaponSoundDef_DoGetMultiResolves(const BGSAutoWeaponSoun
 
 // @f4 0x1402cbb40
 namespace ns_BSTArray_ConstructItems_BGSAutoWeaponSoundDef {
-void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(int64_t *argument1,uint64_t argument2,uint32_t argument3,uint32_t *argument4)
+void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(int64_t *self,uint64_t aiStartIndex,uint32_t aiCount,uint32_t *aP0)
 
 {
 
@@ -500,25 +501,25 @@ void BSTArray_ConstructItems_BGSAutoWeaponSoundDef(int64_t *argument1,uint64_t a
 
   uint64_t value3;
 
-  destination1 = (uint32_t *)((argument2 & 0xffffffff) * 0x10 + *argument1);
+  destination1 = (uint32_t *)((aiStartIndex & 0xffffffff) * 0x10 + *self);
 
-  if (argument3 != 0) {
+  if (aiCount != 0) {
 
     destination2 = destination1 + 3;
 
-    value3 = (uint64_t)argument3;
+    value3 = (uint64_t)aiCount;
 
     do {
 
       if (destination1 != (uint32_t *)0x0) {
 
-        *destination1 = *argument4;
+        *destination1 = *aP0;
 
-        destination2[-2] = argument4[1];
+        destination2[-2] = aP0[1];
 
-        destination2[-1] = argument4[2];
+        destination2[-1] = aP0[2];
 
-        *destination2 = argument4[3];
+        *destination2 = aP0[3];
 
       }
 

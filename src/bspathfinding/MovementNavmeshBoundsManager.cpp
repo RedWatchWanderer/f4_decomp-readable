@@ -233,12 +233,12 @@ void BSPathingLocation_dtor(char*);
 void BSTArray_dtor_VelocityObstacle(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSmartPointer_dtor_NavmeshBoundsBuildObstacleOperation(char* arg0)
+void BSTSmartPointer_dtor_NavmeshBoundsBuildObstacleOperation(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(arg0);
+    char* value1 = *reinterpret_cast<char**>(self);
     if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>(value1));
-        if (value2 == 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+        if (interlockedDecrement == 0) {
             BSPathingLocation_dtor((value1 + 0x2c0));
             BSTArray_dtor_VelocityObstacle((value1 + 0x8));
             int value5 = MemoryManager_Instance_uiinitFence;

@@ -794,13 +794,13 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-void NiObjectNET_RemoveAllControllers(uint64_t arg1)
+void NiObjectNET_RemoveAllControllers(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value1 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = 0;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = 0;
     const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue3 != 0) {
         return;

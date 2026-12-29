@@ -1131,7 +1131,7 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
     __int64 v1123;
     __int64 v1136;
     unsigned int v1137;
-    unsigned int v1139;
+    unsigned int interlockedDecrement;
     __int64 v1140;
     __int64 v1154;
     __int64 v1172;
@@ -1198,8 +1198,8 @@ __int64 HUDRolloverModel_lambda_708fe2cb_operator_call(__int64 a0, __int64 a1)
             v1136 = (__int64)(v1079 + (__int64)32);
             v1137 = (unsigned int)((int)(-1));
             t30 = (__int64)((__int64)&*(int*)((char*)(v1136) + 8));
-            v1139 = (int)_InterlockedDecrement((long*)(t30));
-            t32 = (unsigned int)(v1139 & (unsigned int)1023);
+            interlockedDecrement = (int)_InterlockedDecrement((long*)(t30));
+            t32 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
             if (t32 == (unsigned int)0) {
                 v1140 = (__int64)(*(__int64*)((char*)(v1136)));
                 ((vc0*)(v1136))->s1();

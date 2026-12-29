@@ -8,6 +8,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkbGetUpModifier.h"
 
 // @f4 0x141fcbe60
 namespace ns_hkbGetUpModifier_createInternalState {
@@ -61,22 +62,22 @@ hkReferencedObject* hkbGetUpModifier::createInternalState()
 
 // @f4 0x141fcbeb0
 namespace ns_hkbGetUpModifier_getInternalState {
-void hkbGetUpModifier_getInternalState(int64_t argument1,int64_t argument2)
+void hkbGetUpModifier_getInternalState(int64_t self,int64_t internalStateOut)
 {
-  *(uint32_t *)(argument2 + 0x10) = *(uint32_t *)(argument1 + 0x80);
-  *(uint32_t *)(argument2 + 0x14) = *(uint32_t *)(argument1 + 0x84);
-  *(uint8_t *)(argument2 + 0x18) = *(uint8_t *)(argument1 + 0x88);
+  *(uint32_t *)(internalStateOut + 0x10) = *(uint32_t *)&((fields::hkbGetUpModifier *)self)->m_timeSinceBegin;
+  *(uint32_t *)(internalStateOut + 0x14) = *(uint32_t *)&((fields::hkbGetUpModifier *)self)->m_timeStep;
+  *(uint8_t *)(internalStateOut + 0x18) = *(uint8_t *)&((fields::hkbGetUpModifier *)self)->m_initNextModify_m_bool;
   return;
 }
 }   // namespace ns_hkbGetUpModifier_getInternalState
 
 // @f4 0x141fcbee0
 namespace ns_hkbGetUpModifier_setInternalState {
-void hkbGetUpModifier_setInternalState(int64_t argument1,int64_t argument2)
+void hkbGetUpModifier_setInternalState(int64_t self,int64_t internalStateIn)
 {
-  *(uint32_t *)(argument1 + 0x80) = *(uint32_t *)(argument2 + 0x10);
-  *(uint32_t *)(argument1 + 0x84) = *(uint32_t *)(argument2 + 0x14);
-  *(uint8_t *)(argument1 + 0x88) = *(uint8_t *)(argument2 + 0x18);
+  *(uint32_t *)&((fields::hkbGetUpModifier *)self)->m_timeSinceBegin = *(uint32_t *)(internalStateIn + 0x10);
+  *(uint32_t *)&((fields::hkbGetUpModifier *)self)->m_timeStep = *(uint32_t *)(internalStateIn + 0x14);
+  *(uint8_t *)&((fields::hkbGetUpModifier *)self)->m_initNextModify_m_bool = *(uint8_t *)(internalStateIn + 0x18);
   return;
 }
 }   // namespace ns_hkbGetUpModifier_setInternalState

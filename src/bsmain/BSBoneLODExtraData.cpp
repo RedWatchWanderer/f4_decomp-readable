@@ -641,12 +641,12 @@ void* BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ctor(void* array)
 namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSBoneLODTuple_ctor_BSBoneLODExtraData(uint64_t arg1, uint64_t arg2)
+uint64_t BSBoneLODTuple_ctor_BSBoneLODExtraData(uint64_t self, uint64_t aBoneLOD)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    BSFixedString_ctor_2((arg1 + 8), (arg2 + 8));
-    return arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aBoneLOD);
+    *reinterpret_cast<uint32_t*>(self) = value1;
+    BSFixedString_ctor_2((self + 8), (aBoneLOD + 8));
+    return self;
 }
 }   // namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData
 
@@ -674,11 +674,11 @@ uint64_t BSFixedString_ctor_char(uint64_t, uint64_t);
 
 extern unsigned char str_empty[];
 
-uint64_t BSBoneLODTuple_ctor_BSBoneLODExtraData_2(uint64_t arg1)
+uint64_t BSBoneLODTuple_ctor_BSBoneLODExtraData_2(uint64_t self)
 {
-    *reinterpret_cast<uint32_t*>(arg1) = 0;
-    BSFixedString_ctor_char((arg1 + 8), reinterpret_cast<uintptr_t>(str_empty));
-    return arg1;
+    *reinterpret_cast<uint32_t*>(self) = 0;
+    BSFixedString_ctor_char((self + 8), reinterpret_cast<uintptr_t>(str_empty));
+    return self;
 }
 }   // namespace ns_BSBoneLODTuple_ctor_BSBoneLODExtraData_2
 

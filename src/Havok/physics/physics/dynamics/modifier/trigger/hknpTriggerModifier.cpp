@@ -692,18 +692,18 @@ void hknpTriggerModifier::manifoldDestroyedCallback(const hknpSimulationThreadCo
 namespace ns_hknpTriggerModifier_postContactJacobianSetup {
 extern uint64_t hknpContactJacobianUtil_accessPointEffectiveMass(uint32_t, uint64_t, uint32_t);
 
-void hknpTriggerModifier_postContactJacobianSetup(uint64_t argument1,int64_t argument2,uint64_t argument3,uint64_t argument4,uint64_t argument5,uint64_t argument6,int * argument7,uint64_t argument8)
+void hknpTriggerModifier_postContactJacobianSetup(uint64_t self,int64_t tl,uint64_t solverInfo,uint64_t cdBodyA,uint64_t cdBodyB,uint64_t cache,int * manifold,uint64_t jac)
 {
   uint32_t *value1;
-  int value2;
+  int index;
 
-  value2 = 0;
-  if (0 < *argument7) {
+  index = 0;
+  if (0 < *manifold) {
     do {
-      value1 = (uint32_t *)hknpContactJacobianUtil_accessPointEffectiveMass((uint32_t)(*(uint32_t *)(argument2 + 0x40)), (uint64_t)(argument8), (uint32_t)(value2));
-      value2 = value2 + 1;
+      value1 = (uint32_t *)hknpContactJacobianUtil_accessPointEffectiveMass((uint32_t)(*(uint32_t *)(tl + 0x40)), (uint64_t)(jac), (uint32_t)(index));
+      index = index + 1;
       *value1 = 0x3f800000;
-    } while (value2 < *argument7);
+    } while (index < *manifold);
   }
   return;
 }

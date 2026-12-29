@@ -26,12 +26,12 @@ uint32_t GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, ui
 uint32_t BGSListForm_GetItemIndex(char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t GameScript_mem_FormList_Find(char* arg0, uint32_t arg1, char* arg2, char* arg3)
+uint32_t GameScript_mem_FormList_Find(char* apVM, uint32_t auiStackID, char* apSelf, char* arg3)
 {
     if (arg3 != 0) {
-        return BGSListForm_GetItemIndex(arg2, arg3);
+        return BGSListForm_GetItemIndex(apSelf, arg3);
     }
-    uint32_t result1 = GameScript_LogFormError_TESForm(arg2, "Cannot find a None form", arg0, arg1, 0x2);
+    uint32_t result1 = GameScript_LogFormError_TESForm(apSelf, "Cannot find a None form", apVM, auiStackID, 0x2);
     uint32_t value2 = result1 | 0xffffffff;
     return value2;
 }

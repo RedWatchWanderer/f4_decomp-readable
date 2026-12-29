@@ -1297,10 +1297,10 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_Render_ImageData_dtor(uint64_t arg1)
+uint64_t Scaleform_Render_ImageData_dtor(uint64_t self)
 {
     const uint64_t callResult1 = Scaleform_Render_ImageData_freePlanes();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     if (value2 == 0) {
         return callResult1;
     }
@@ -2024,13 +2024,13 @@ uint32_t BSTArray_AddUninitialized_SFRendererInitializedEvent(BhkNPCollisionObje
 namespace ns_Scaleform_Render_TextureManager_CanCreateTextureCurrentThread {
 extern uint64_t Scaleform_GetCurrentThreadId(void);
 
-uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t argument1)
+uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t self)
 {
-  int64_t value1;
+  int64_t currentThreadId;
 
-  if (*(int64_t *)(argument1 + 0x30) != 0) {
-    value1 = Scaleform_GetCurrentThreadId();
-    if (value1 != *(int64_t *)(argument1 + 0x30)) {
+  if (*(int64_t *)(self + 0x30) != 0) {
+    currentThreadId = Scaleform_GetCurrentThreadId();
+    if (currentThreadId != *(int64_t *)(self + 0x30)) {
       return 0;
     }
   }
@@ -2082,12 +2082,12 @@ namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl {
 extern uint64_t Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry(uint64_t);
 extern void Scaleform_Render_Renderer2D_Display(uint64_t, uint64_t);
 
-void Scaleform_Render_Renderer2D_Display_ContextImpl(uint64_t argument1,uint64_t argument2)
+void Scaleform_Render_Renderer2D_Display_ContextImpl(uint64_t self,uint64_t hroot)
 {
-  uint64_t value1;
+  uint64_t renderEntry;
 
-  value1 = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry((uint64_t)(argument2));
-  Scaleform_Render_Renderer2D_Display((uint64_t)(argument1), (uint64_t)(value1));
+  renderEntry = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry((uint64_t)(hroot));
+  Scaleform_Render_Renderer2D_Display((uint64_t)(self), (uint64_t)(renderEntry));
   return;
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl
@@ -2588,14 +2588,14 @@ extern void BSGraphics_Renderer_Lock(uint64_t);
 extern void BSGraphics_Renderer_Unlock(uint64_t);
 extern uint64_t Scaleform_Render_TextureManager_mapTexture_uint(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t BSScaleformTextureManager_mapTexture(uint64_t argument1,uint64_t argument2,uint32_t argument3,uint32_t argument4)
+uint64_t BSScaleformTextureManager_mapTexture(uint64_t self,uint64_t p,uint32_t mipLevel,uint32_t levelCount)
 {
-  uint64_t value1;
+  uint64_t uint;
 
   BSGraphics_Renderer_Lock((uint64_t)(BSGraphics_gRenderer));
-  value1 = Scaleform_Render_TextureManager_mapTexture_uint((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
+  uint = Scaleform_Render_TextureManager_mapTexture_uint((uint64_t)(self), (uint64_t)(p), (uint64_t)(mipLevel), (uint64_t)(levelCount));
   BSGraphics_Renderer_Unlock((uint64_t)(BSGraphics_gRenderer));
-  return value1;
+  return uint;
 }
 }   // namespace ns_BSScaleformTextureManager_mapTexture
 

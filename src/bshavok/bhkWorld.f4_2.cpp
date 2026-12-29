@@ -103,12 +103,8 @@ bhkWorld::bhkWorld(const hknpWorldCinfo &arhknpWInfo)
     spClothWorld.setAndDontIncrementRefCount(new hclBSWorld(options));
     pClothStepBuffer = 0;
     iClothStepBufferSize = 0;
-#ifdef __clang__
     // The partial vtable omits slots before Init. Match the direct ctor call.
     bhkWorld::Init(arhknpWInfo);
-#else
-    Init(arhknpWInfo);
-#endif
     fOriginalTau = spWorldNP->tau;
     fOriginalDamping = spWorldNP->damping.getReal();
 }

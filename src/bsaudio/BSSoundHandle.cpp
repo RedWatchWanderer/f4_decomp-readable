@@ -131,8 +131,8 @@ unsigned char BSSoundHandle_IsPlaying(Object* apThis)
 	return apThis->u5 == 1;
 	}
 	unsigned int v0 = apThis->u0;
-	unsigned __int64 r0 = BSAudioManager_QInstance();
-	return BSAudioManager_IsPlaying(r0, v0);
+	unsigned __int64 instance = BSAudioManager_QInstance();
+	return BSAudioManager_IsPlaying(instance, v0);
 
 	}
 	return 0;
@@ -213,9 +213,9 @@ unsigned int BSSoundHandle_GetSoundType(Object* apThis)
 	unsigned int v0 = apThis->u0;
 	if (v0 != 0xffffffff)
 	{
-	unsigned __int64 r0 = BSAudioManager_QInstance();
-	unsigned __int64 v1 = r0;
-	return BSAudioManager_GetSoundType(r0, v0);
+	unsigned __int64 instance = BSAudioManager_QInstance();
+	unsigned __int64 v1 = instance;
+	return BSAudioManager_GetSoundType(instance, v0);
 
 	}
 	return 0;
@@ -281,14 +281,14 @@ namespace ns_BSSoundHandle_SetSoundCategory {
 extern "C" void* BSAudioManager_QInstance(void* self);
 extern "C" void BSAudioManager_SetSoundCategory(void* a, uint32_t b, void* c, uint16_t d);
 
-extern "C" void BSSoundHandle_SetSoundCategory(void* self, void* arg2, uint16_t arg3)
+extern "C" void BSSoundHandle_SetSoundCategory(void* self, void* apCategory, uint16_t ausTransitionOver)
 {
     uint32_t id = *reinterpret_cast<uint32_t*>(self);
-    if (id == 0xFFFFFFFFU || arg2 == nullptr) {
+    if (id == 0xFFFFFFFFU || apCategory == nullptr) {
         return;
     }
     void* p = BSAudioManager_QInstance(self);
-    BSAudioManager_SetSoundCategory(p, id, arg2, arg3);
+    BSAudioManager_SetSoundCategory(p, id, apCategory, ausTransitionOver);
 }
 }   // namespace ns_BSSoundHandle_SetSoundCategory
 
@@ -822,9 +822,9 @@ unsigned char BSSoundHandle_Release(Object* apThis, unsigned char auiArg1)
 	unsigned int v0 = apThis->u0;
 	if (v0 != 0xffffffff)
 	{
-	unsigned __int64 r0 = BSAudioManager_QInstance();
-	unsigned __int64 r1 = BSAudioManager_Release(r0, v0, (unsigned char)((unsigned char)auiArg1));
-	unsigned __int64 v1 = r1;
+	unsigned __int64 instance = BSAudioManager_QInstance();
+	unsigned __int64 release = BSAudioManager_Release(instance, v0, (unsigned char)((unsigned char)auiArg1));
+	unsigned __int64 v1 = release;
 	apThis->u0 = 0xffffffff;
 	return 1;
 	}
@@ -849,9 +849,9 @@ unsigned char BSSoundHandle_NonForwardingRelease(Object* apThis, unsigned char a
 	unsigned int v0 = apThis->u0;
 	if (v0 != 0xffffffff)
 	{
-	unsigned __int64 r0 = BSAudioManager_QInstance();
-	unsigned __int64 r1 = BSAudioManager_NonForwardingRelease(r0, v0, (unsigned char)((unsigned char)auiArg1));
-	unsigned __int64 v1 = r1;
+	unsigned __int64 instance = BSAudioManager_QInstance();
+	unsigned __int64 nonForwardingRelease = BSAudioManager_NonForwardingRelease(instance, v0, (unsigned char)((unsigned char)auiArg1));
+	unsigned __int64 v1 = nonForwardingRelease;
 	apThis->u0 = 0xffffffff;
 	return 1;
 	}
@@ -905,8 +905,8 @@ unsigned char BSSoundHandle_FadeInPlay(Object* apThis, unsigned short auiArg1)
 	if (v0 != 0xffffffff)
 	{
 	apThis->u5 = 1;
-	unsigned __int64 r0 = BSAudioManager_QInstance();
-	unsigned __int64 v1 = r0;
+	unsigned __int64 instance = BSAudioManager_QInstance();
+	unsigned __int64 v1 = instance;
 	if (!(unsigned short)((unsigned short)auiArg1))
 	{
 	BSAudioManager_Play(v1, v0);

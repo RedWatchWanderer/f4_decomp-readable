@@ -12,6 +12,7 @@
 #include "shared/ManagedObject.h"
 #include "MemoryManager.h"
 #include "TESFileContainer.h"
+#include "fields/BGSLocation.h"
 
 // @f4 0x1403726a0
 namespace ns_BGSEncounterZone_lambda_3763db3e_ctor {
@@ -506,14 +507,14 @@ void BGSEncounterZone_SetAttachTime(DisplayState* display, uint32_t value)
 namespace ns_BGSEncounterZone_ShouldCellRecalc {
 uint64_t TESObjectCELL_GetDetachTime(uint64_t);
 
-bool BGSEncounterZone_ShouldCellRecalc(uint64_t arg1, uint64_t arg2)
+bool BGSEncounterZone_ShouldCellRecalc(uint64_t self, uint64_t apCell)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x40);
     if (!(value1 != 0)) {
         return static_cast<bool>(0);
     }
-    const uint64_t callResult1 = TESObjectCELL_GetDetachTime(arg2);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
+    const uint64_t callResult1 = TESObjectCELL_GetDetachTime(apCell);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x40);
     return static_cast<uint32_t>(callResult1) < value3;
 }
 }   // namespace ns_BGSEncounterZone_ShouldCellRecalc
@@ -1331,7 +1332,7 @@ namespace ns_BGSLocation_QLocationCleared {
 
 unsigned char BGSLocation_QLocationCleared(void* self, void* a2)
 {
-    return *(unsigned char*)((char*)self + 0x134);
+    return *(unsigned char *)&((fields::BGSLocation *)self)->bCleared;
 }
 }   // namespace ns_BGSLocation_QLocationCleared
 

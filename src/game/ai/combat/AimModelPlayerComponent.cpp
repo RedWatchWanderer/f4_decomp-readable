@@ -198,31 +198,31 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-uint64_t AimModelPlayerComponent_ActorTargetCollector_ctor(uint64_t arg1)
+uint64_t AimModelPlayerComponent_ActorTargetCollector_ctor(uint64_t self)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    *reinterpret_cast<uint32_t*>(arg1) = 0x80000000u;
-    BSTArrayBase_ctor((arg1 + 0x68));
+    *reinterpret_cast<uint32_t*>(self) = 0x80000000u;
+    BSTArrayBase_ctor((self + 0x68));
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable);
-    localState1.value2 = arg1;
-    BSTArrayBase_InitialReserve(arg1 + 0x68, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0x18) - 0x14), 0x18);
+    localState1.value2 = self;
+    BSTArrayBase_InitialReserve(self + 0x68, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0x18) - 0x14), 0x18);
     const float value6 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arg1 + 0x70) = value6;
+    *reinterpret_cast<float*>(self + 0x70) = value6;
     const float value8 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>(arg1 + 0x74) = value8;
+    *reinterpret_cast<float*>(self + 0x74) = value8;
     const float value10 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>(arg1 + 0x78) = value10;
+    *reinterpret_cast<float*>(self + 0x78) = value10;
     const float value12 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arg1 + 0x80) = value12;
+    *reinterpret_cast<float*>(self + 0x80) = value12;
     const float value14 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>(arg1 + 0x84) = value14;
+    *reinterpret_cast<float*>(self + 0x84) = value14;
     const float value16 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>(arg1 + 0x88) = value16;
-    return arg1;
+    *reinterpret_cast<float*>(self + 0x88) = value16;
+    return self;
 }
 }   // namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor
 

@@ -387,7 +387,7 @@ static __forceinline void Help_2(float& v1068, float v1066, __int64 v1006, float
     v1069 = (float)(v1065 - (float)*(float*)((char*)(v1006) + 24));
 }
 
-bool NavMeshSearchLOS_IsGoalNode(__int64 a0, __int64 a1)
+bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
 {
     __int64 v1004;
     __int64 v1005;
@@ -430,9 +430,9 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 a0, __int64 a1)
     float v1075;
     bool v1078;
     char vGet;
-    v1004 = (__int64)((__int64)(a0));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a1)) + 8));
-    v1006 = (__int64)((__int64)(a1));
+    v1004 = (__int64)((__int64)(self));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(apNode)) + 8));
+    v1006 = (__int64)((__int64)(apNode));
     v1007 = (__int64)(*(__int64*)((char*)(v1005)));
     v1008 = (__int64)(*(__int64*)((char*)(v1004) + 400));
     v1013 = (int)((vc0*)(v1005))->s1();

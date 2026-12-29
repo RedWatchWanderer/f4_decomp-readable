@@ -409,18 +409,18 @@ void eatComment(char* buf, int bufSize, int bufCapacity, hkBufferedStreamReader*
 namespace ns_hkArrayUtil_constructWithCopy_hkXmlParser_Attribute {
 extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 
-void hkArrayUtil_constructWithCopy_hkXmlParser_Attribute(int64_t argument1,uint32_t argument2,int64_t argument3)
+void hkArrayUtil_constructWithCopy_hkXmlParser_Attribute(int64_t t,uint32_t n,int64_t tcopy)
 {
   uint64_t value1;
 
-  if (0 < (int)argument2) {
-    value1 = (uint64_t)argument2;
+  if (0 < (int)n) {
+    value1 = (uint64_t)n;
     do {
-      if (argument1 != 0) {
-        hkStringPtr_ctor_2((uint64_t)(argument1), (uint64_t)(argument3));
-        hkStringPtr_ctor_2((uint64_t)(argument1 + 8), (uint64_t)(argument3 + 8));
+      if (t != 0) {
+        hkStringPtr_ctor_2((uint64_t)(t), (uint64_t)(tcopy));
+        hkStringPtr_ctor_2((uint64_t)(t + 8), (uint64_t)(tcopy + 8));
       }
-      argument1 = argument1 + 0x10;
+      t = t + 0x10;
       value1 = value1 - 1;
     } while (value1 != 0);
   }
@@ -1025,13 +1025,13 @@ typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
-void hkTree_Node_operator_delete(int64_t argument1)
+void hkTree_Node_operator_delete(int64_t p)
 {
   int64_t value1;
 
-  if (argument1 != 0) {
+  if (p != 0) {
     value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(p), (uint64_t)(0x20));
   }
   return;
 }
@@ -1802,20 +1802,20 @@ void hkTree::remove(Node* iter)
 
 // @f4 0x141946520
 namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap {
-void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(uint64_t *argument1,uint64_t *argument2)
+void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(uint64_t *self,uint64_t *a)
 {
   uint32_t value1;
   uint64_t value2;
 
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
+  value2 = *self;
+  *self = *a;
+  *a = value2;
+  value1 = *(uint32_t *)(self + 1);
+  *(uint32_t *)(self + 1) = *(uint32_t *)(a + 1);
+  *(uint32_t *)(a + 1) = value1;
+  value1 = *(uint32_t *)((int64_t)self + 0xc);
+  *(uint32_t *)((int64_t)self + 0xc) = *(uint32_t *)((int64_t)a + 0xc);
+  *(uint32_t *)((int64_t)a + 0xc) = value1;
   return;
 }
 }   // namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap

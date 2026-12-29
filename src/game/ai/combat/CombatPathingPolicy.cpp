@@ -422,18 +422,18 @@ void State::CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(Source* 
 namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest {
 uint64_t BSPathingRequest_GetLargeCreature(uint64_t);
 
-void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(uint64_t arg1, uint64_t arg2)
+void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(uint64_t self, uint64_t apRequest)
 {
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    const uint64_t callResult1 = BSPathingRequest_GetLargeCreature(arg2);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x11) = static_cast<uint8_t>(callResult1);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = apRequest;
+    const uint64_t callResult1 = BSPathingRequest_GetLargeCreature(apRequest);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    *reinterpret_cast<uint8_t*>(self + 0x11) = static_cast<uint8_t>(callResult1);
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value3 + 0xdc);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x12) = (static_cast<uint8_t>(static_cast<uint32_t>(value5)) & 1);
+    *reinterpret_cast<uint8_t*>(self + 0x12) = (static_cast<uint8_t>(static_cast<uint32_t>(value5)) & 1);
     const uint8_t value7 = *reinterpret_cast<const uint8_t*>(value3 + 0xdc);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x13) = ((static_cast<uint8_t>(static_cast<uint32_t>(value7)) >> 1) & 1);
+    *reinterpret_cast<uint8_t*>(self + 0x13) = ((static_cast<uint8_t>(static_cast<uint32_t>(value7)) >> 1) & 1);
     const uint8_t value9 = *reinterpret_cast<const uint8_t*>(value3 + 0xdc);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x14) = ((static_cast<uint8_t>(static_cast<uint32_t>(value9)) >> 3) & 1);
+    *reinterpret_cast<uint8_t*>(self + 0x14) = ((static_cast<uint8_t>(static_cast<uint32_t>(value9)) >> 3) & 1);
 }
 }   // namespace ns_CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest
 
@@ -712,9 +712,9 @@ struct FormStub
 };
 
 // src: reasoned name - tests a form's flag bits and, for two of them, records the form in the shared table
-bool RecordFormInFlagRange(void *a1, FormStub **a2)
+bool RecordFormInFlagRange(void *self, FormStub **aHandle)
 {
-    FormStub *form = *a2;
+    FormStub *form = *aHandle;
     char *table = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     unsigned int bits = form->flags & 0x70000000;
 

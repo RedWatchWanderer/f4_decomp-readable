@@ -182,29 +182,29 @@ void* PathingRequestFlyAction_operator_assign(void* apOut, Virtual3* apObject)
 namespace ns_PathingRequestFlyAction_CopyTo {
 uint64_t PathingRequestFly_CopyTo(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t PathingRequestFlyAction_CopyTo(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x160);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x160) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x164);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x164) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x168);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x168) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x16c);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x16c) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg1 + 0x170);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x170) = value9;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arg1 + 0x178);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x178) = value11;
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(arg1 + 0x180);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x180) = value13;
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(arg1 + 0x188);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x188) = value15;
-    const uint8_t value17 = *reinterpret_cast<const uint8_t*>(arg1 + 0x190);
-    *reinterpret_cast<uint8_t*>(arg2 + 0x190) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arg1 + 0x194);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x194) = value19;
-    return PathingRequestFly_CopyTo(arg1, arg2, arg3, arg4);
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x160);
+    *reinterpret_cast<uint32_t*>(apDest + 0x160) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x164);
+    *reinterpret_cast<uint32_t*>(apDest + 0x164) = value3;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x168);
+    *reinterpret_cast<uint32_t*>(apDest + 0x168) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x16c);
+    *reinterpret_cast<uint32_t*>(apDest + 0x16c) = value7;
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0x170);
+    *reinterpret_cast<uint32_t*>(apDest + 0x170) = value9;
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self + 0x178);
+    *reinterpret_cast<uint64_t*>(apDest + 0x178) = value11;
+    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x180);
+    *reinterpret_cast<uint64_t*>(apDest + 0x180) = value13;
+    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x188);
+    *reinterpret_cast<uint64_t*>(apDest + 0x188) = value15;
+    const uint8_t value17 = *reinterpret_cast<const uint8_t*>(self + 0x190);
+    *reinterpret_cast<uint8_t*>(apDest + 0x190) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
+    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(self + 0x194);
+    *reinterpret_cast<uint32_t*>(apDest + 0x194) = value19;
+    return PathingRequestFly_CopyTo(self, apDest, arg3, arg4);
 }
 }   // namespace ns_PathingRequestFlyAction_CopyTo
 

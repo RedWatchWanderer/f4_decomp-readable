@@ -401,13 +401,13 @@ void hkpHingeLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, Object* apArg
 
 // @f4 0x14192d060
 namespace ns_hkpHingeLimitsData_Atoms_ctor {
-uint16_t * hkpHingeLimitsData_Atoms_ctor(uint16_t *argument1)
+uint16_t * hkpHingeLimitsData_Atoms_ctor(uint16_t *self)
 {
-  *argument1 = 4;
-  argument1[0x38] = 0xe;
-  *(uint8_t *)(argument1 + 0x39) = 1;
-  argument1[0x40] = 0xc;
-  return argument1;
+  *self = 4;
+  self[0x38] = 0xe;
+  *(uint8_t *)(self + 0x39) = 1;
+  self[0x40] = 0xc;
+  return self;
 }
 }   // namespace ns_hkpHingeLimitsData_Atoms_ctor
 

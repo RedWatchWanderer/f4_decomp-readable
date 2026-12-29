@@ -59,16 +59,16 @@ uint64_t TESQuest_RemoveBranch(uint64_t, uint32_t, uint64_t);
 
 extern unsigned char BGSDialogueBranch_vftable[];
 
-uint64_t BGSDialogueBranch_dtor(uint64_t arg1)
+uint64_t BGSDialogueBranch_dtor(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BGSDialogueBranch_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSDialogueBranch_vftable);
+    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x28);
     if (!(value191 == 0)) {
-        const uint32_t value281 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
-        TESQuest_RemoveBranch(value191, value281, arg1);
+        const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x38);
+        TESQuest_RemoveBranch(value191, value281, self);
     }
-    reinterpret_cast<DispatchInterface_2d*>(arg1)->Invoke();
-    return TESForm_dtor(arg1);
+    reinterpret_cast<DispatchInterface_2d*>(self)->Invoke();
+    return TESForm_dtor(self);
 }
 }   // namespace ns_BGSDialogueBranch_dtor
 
@@ -117,10 +117,10 @@ struct vc0 {
 };
 
 
-void BGSDialogueBranch_ClearData(__int64 a0)
+void BGSDialogueBranch_ClearData(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s7();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s7();
     return;
 }
 }   // namespace ns_BGSDialogueBranch_ClearData
@@ -719,15 +719,15 @@ void BGSDialogueBranch_SetQuest(Object* apThis, unsigned __int64 auiArg1)
 {
 	if (!((unsigned char)(apThis->u10 >> 0xe) & 1))
 	{
-	unsigned __int64 v0 = apThis->u28;
-	if (v0)
+	unsigned __int64 u282 = apThis->u28;
+	if (u282)
 	{
-	TESQuest_RemoveBranch(v0, apThis->u38, apThis);
+	TESQuest_RemoveBranch(u282, apThis->u38, apThis);
 	}
 	}
-	unsigned int v1 = apThis->u10;
+	unsigned int u102 = apThis->u10;
 	apThis->u28 = auiArg1;
-	if (!((unsigned char)(v1 >> 0xe) & 1))
+	if (!((unsigned char)(u102 >> 0xe) & 1))
 	{
 	if (auiArg1)
 	{

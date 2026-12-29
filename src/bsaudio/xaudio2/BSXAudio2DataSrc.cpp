@@ -211,10 +211,10 @@ extern "C" unsigned int BSXAudio2DataSrc_GetDecayMS(BSXAudio2DataSrc* self)
         {
             unsigned int idx = (unsigned int)self->f84 - 1;
             unsigned int* arr = (unsigned int*)self->table;
-            unsigned int r8 = self->f2e;
+            unsigned int f2e2 = self->f2e;
             unsigned int v = arr[idx] << 3;
             unsigned int c = self->f22;
-            result = v / (r8 * c);
+            result = v / (f2e2 * c);
             break;
         }
         case 0x166:
@@ -785,8 +785,8 @@ struct ScaleOwner {
     int64_t BSXAudio2DataSrc_MillisecondsToSamples(uint32_t a2);
 };
 
-int64_t ScaleOwner::BSXAudio2DataSrc_MillisecondsToSamples(uint32_t a2) {
-    return (int64_t)(unk24 * fSecondsPerMillisecondC_BSXAudio2DataSrc * a2);
+int64_t ScaleOwner::BSXAudio2DataSrc_MillisecondsToSamples(uint32_t self) {
+    return (int64_t)(unk24 * fSecondsPerMillisecondC_BSXAudio2DataSrc * self);
 }
 }   // namespace ns_BSXAudio2DataSrc_MillisecondsToSamples
 
@@ -929,7 +929,7 @@ bool BSXAudio2DataSrc::StartReadFromStream(StreamPacket& arPacket)
 {
     Marker marker(0x30);
 
-    unsigned int v6 = this->RiffData.uiDataIndex + arPacket.uiDataOffset;
+    unsigned int uiDataOffset2 = this->RiffData.uiDataIndex + arPacket.uiDataOffset;
     unsigned __int64 v8 = arPacket.AlignedReadBuffer.uiBufferSize - 2 * this->spAsyncStream->uiMinPacketSize;
     v8 -= v8 % this->XA2Format.Format.nBlockAlign;
     unsigned __int64 v7 = this->RiffData.uiDataSize - arPacket.uiDataOffset;
@@ -947,7 +947,7 @@ bool BSXAudio2DataSrc::StartReadFromStream(StreamPacket& arPacket)
     if (err == 0)
     {
         BSResource::AsyncStream* pPtr = this->spAsyncStream;
-        if ((pPtr->uiFlags & 1) == 0 && pPtr->DoStartPacketAlignedBufferedRead(&arPacket.AlignedReadBuffer, v7, v6) == 0)
+        if ((pPtr->uiFlags & 1) == 0 && pPtr->DoStartPacketAlignedBufferedRead(&arPacket.AlignedReadBuffer, v7, uiDataOffset2) == 0)
         {
             etMemContextS = marker.saved;
             return true;
@@ -3776,18 +3776,18 @@ uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-uint64_t BSTArray_InsertUninitialized_BSXAudio2DataSrc(uint64_t arg1, uint64_t arg2)
+uint64_t BSTArray_InsertUninitialized_BSXAudio2DataSrc(uint64_t self, uint64_t aiIndex)
 {
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    localState1.value2 = arg1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((arg1 + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(arg2), 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
     return callResult1;
 }
 }   // namespace ns_BSTArray_InsertUninitialized_BSXAudio2DataSrc

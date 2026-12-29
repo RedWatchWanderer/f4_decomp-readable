@@ -430,9 +430,9 @@ bool TESParameters::Compare(const FUNCTION_DATA& arFuncData, const FUNCTION_DATA
 namespace ns_TESParameters_GetParamCount {
 extern unsigned char scriptFunctions_0_sParamCount[];
 
-uint32_t TESParameters_GetParamCount(uint64_t arg1)
+uint32_t TESParameters_GetParamCount(uint64_t arFuncData)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg1);
+    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arFuncData);
     const uint16_t value2 = *reinterpret_cast<const uint16_t*>(reinterpret_cast<uintptr_t>(scriptFunctions_0_sParamCount) + ((static_cast<uint64_t>(static_cast<uint32_t>(value1)) + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4) + static_cast<uint64_t>(static_cast<uint32_t>(value1)) + (static_cast<uint64_t>(static_cast<uint32_t>(value1)) * 4)) * 8));
     return static_cast<uint32_t>(value2);
 }
@@ -608,13 +608,13 @@ struct Self
 
 // Tests whether the index maps to an allowed value.
 // src: reasoned name
-bool TESParameters_GetParamIsReference(Self* self, unsigned int a2)
+bool TESParameters_GetParamIsReference(Self* self, unsigned int aiParam)
 {
     unsigned long long i = (unsigned long long)self->m_w0 * 10;
     char* base = scriptFunctions_2;
-    if (a2 < *(unsigned short*)(base + i * 8 + 0x22))
+    if (aiParam < *(unsigned short*)(base + i * 8 + 0x22))
     {
-        unsigned int v = (unsigned int)((Elem*)*(int**)(base + i * 8 + 0x28))[a2].m_i8;
+        unsigned int v = (unsigned int)((Elem*)*(int**)(base + i * 8 + 0x28))[aiParam].m_i8;
         if (v <= 0x1a)
         {
             if (v == 4 || v == 6 || v == 24 || v == 26)

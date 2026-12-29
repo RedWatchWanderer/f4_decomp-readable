@@ -49,22 +49,22 @@ extern uint32_t NiRefObject_ms_uiObjects;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void BSTableCurve_dtor(uint64_t *argument1)
+void BSTableCurve_dtor(uint64_t *self)
 
 {
   int64_t value1;
 
-  value1 = argument1[2];
-  *argument1 = (uint64_t)BSTableCurve_vftable;
+  value1 = self[2];
+  *self = (uint64_t)BSTableCurve_vftable;
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
   }
-  argument1[2] = 0;
-  *(uint32_t *)(argument1 + 3) = 0;
-  *argument1 = (uint64_t)NiRefObject_vftable;
+  self[2] = 0;
+  *(uint32_t *)(self + 3) = 0;
+  *self = (uint64_t)NiRefObject_vftable;
   _InterlockedDecrement((long *)(&NiRefObject_ms_uiObjects));
   return;
 }

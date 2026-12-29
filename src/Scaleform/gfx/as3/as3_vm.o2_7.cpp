@@ -1387,9 +1387,9 @@ void IntervalTimer::SetArguments(unsigned int num, const Value* argArr)
 namespace ns_Scaleform_GFx_Value_ObjectInterface_SetArraySize {
 extern void Scaleform_GFx_AS3_Impl_SparseArray_Resize(uint64_t, uint64_t);
 
-uint8_t Scaleform_GFx_Value_ObjectInterface_SetArraySize(uint64_t argument1,int64_t argument2,uint32_t argument3)
+uint8_t Scaleform_GFx_Value_ObjectInterface_SetArraySize(uint64_t self,int64_t pdata,uint32_t sz)
 {
-  Scaleform_GFx_AS3_Impl_SparseArray_Resize((uint64_t)(argument2 + 0x40), (uint64_t)(argument3));
+  Scaleform_GFx_AS3_Impl_SparseArray_Resize((uint64_t)(pdata + 0x40), (uint64_t)(sz));
   return 1;
 }
 }   // namespace ns_Scaleform_GFx_Value_ObjectInterface_SetArraySize
@@ -3962,25 +3962,25 @@ void Scaleform_GFx_Value_DisplayInfo_SetProjectionMatrix3D(Object* apArg1, Objec
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All
 
@@ -3988,25 +3988,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr
 
@@ -4014,25 +4014,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(uint64_t* arg1,
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_ClassTraits_Traits_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_ClassTraits_Traits_SetPtr(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_ClassTraits_Traits_SetPtr(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_ClassTraits_Traits_SetPtr
 
@@ -4077,25 +4077,25 @@ LocalRefCounted** Scaleform_GFx_AS3_SPtr_Scaleform_GFx_ASStringNode_SetPtr(Local
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array_SetPtr(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array_SetPtr(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array_SetPtr
 
@@ -4103,25 +4103,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array_SetPtr(uin
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData
 
@@ -4129,25 +4129,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_BitmapData(uint64_t* arg1, uint64_t arg2
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr
 
@@ -4205,25 +4205,25 @@ template SPtr<DisplayObject>& SPtr<DisplayObject>::SetPtr(DisplayObject*);
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject
 
@@ -4231,25 +4231,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t* arg1, uint64_t a
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr
 
@@ -4257,25 +4257,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr(uint64
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_Loader {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_Loader(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_Loader(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_Loader
 
@@ -4283,25 +4283,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_Loader(uint64_t* arg1, uint64_t arg2)
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2 {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2
 
@@ -4309,25 +4309,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Object_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Object_SetPtr(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Object_SetPtr(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Object_SetPtr
 
@@ -4335,25 +4335,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Object_SetPtr(uint64_t* arg1,
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr
 
@@ -4361,25 +4361,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(ui
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_utils_Timer_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_utils_Timer_SetPtr(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_utils_Timer_SetPtr(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_utils_Timer_SetPtr
 
@@ -4387,25 +4387,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_utils_Timer_SetP
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_URLLoader {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_URLLoader(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_URLLoader(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_URLLoader
 
@@ -4413,25 +4413,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_URLLoader(uint64_t* arg1, uint64_t arg2)
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_URLRequest {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_URLRequest(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_URLRequest(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_URLRequest
 
@@ -4439,25 +4439,25 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_URLRequest(uint64_t* arg1, uint64_t arg2
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_SetPtr {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_SetPtr(uint64_t* arg1, uint64_t arg2)
+uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_SetPtr(uint64_t* self, uint64_t p)
 {
     uint64_t value1;
-    if (arg2 != *arg1) {
-        if (arg2 != 0) {
-            *(uint32_t*)(arg2 + 0x20) = *(int*)(arg2 + 0x20) + 1U & 0x8fbfffff;
+    if (p != *self) {
+        if (p != 0) {
+            *(uint32_t*)(p + 0x20) = *(int*)(p + 0x20) + 1U & 0x8fbfffff;
         }
-        value1 = *arg1;
+        value1 = *self;
         if (value1 != 0) {
             if ((value1 & 1) != 0) {
-                *arg1 = value1 - 1;
+                *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
-        *arg1 = arg2;
+        *self = p;
     }
-    return arg1;
+    return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_SetPtr
 
@@ -4465,10 +4465,10 @@ uint64_t* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_VMAbcFile_SetPtr(uint64_t* ar
 namespace ns_Scaleform_GFx_AS3_Multiname_SetRTNamespace {
 extern void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr(uint64_t);
 
-void Scaleform_GFx_AS3_Multiname_SetRTNamespace(uint32_t *argument1)
+void Scaleform_GFx_AS3_Multiname_SetRTNamespace(uint32_t *self)
 {
-  Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr((uint64_t)(argument1 + 2));
-  *argument1 = *argument1 & 0xfffffffc;
+  Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_GASRefCountBase_SetPtr((uint64_t)(self + 2));
+  *self = *self & 0xfffffffc;
   return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Multiname_SetRTNamespace
@@ -4831,22 +4831,22 @@ typedef void (*Callback1V)(uint64_t);
 extern void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(uint64_t);
 extern uint64_t Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
 
-void Scaleform_Render_TreeShape_SetShape(int64_t argument1,int64_t argument2)
+void Scaleform_Render_TreeShape_SetShape(int64_t self,int64_t pshape)
 {
   int64_t value1;
-  int64_t value2;
+  int64_t writableData;
 
-  value2 = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(argument1), (uint64_t)(0x400));
-  if (argument2 != 0) {
-    ((Callback1V)(*(uint64_t *)(*(int64_t *)(argument2 + 0x10) + 8)))((uint64_t)(argument2 + 0x10));
+  writableData = Scaleform_Render_ContextImpl_Entry_getWritableData((uint64_t)(self), (uint64_t)(0x400));
+  if (pshape != 0) {
+    ((Callback1V)(*(uint64_t *)(*(int64_t *)(pshape + 0x10) + 8)))((uint64_t)(pshape + 0x10));
   }
-  value1 = *(int64_t *)(value2 + 0x90);
+  value1 = *(int64_t *)(writableData + 0x90);
   if (value1 != 0) {
     ((Callback1V)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 0x10)))((uint64_t)(value1 + 0x10));
   }
-  *(int64_t *)(value2 + 0x90) = argument2;
-  if (*(int64_t *)(argument1 + 0x28) == 0) {
-    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl((uint64_t)(argument1));
+  *(int64_t *)(writableData + 0x90) = pshape;
+  if (*(int64_t *)(self + 0x28) == 0) {
+    Scaleform_Render_ContextImpl_Entry_addToPropagateImpl((uint64_t)(self));
   }
   return;
 }
@@ -5037,10 +5037,10 @@ void Scaleform_GFx_DisplayObjectBase_SetStateChangeFlags() {
 
 // @f4 0x1420d33a0
 namespace ns_Scaleform_GFx_InteractiveObject_SetStateChangeFlags {
-void Scaleform_GFx_InteractiveObject_SetStateChangeFlags(int64_t argument1,uint8_t argument2)
+void Scaleform_GFx_InteractiveObject_SetStateChangeFlags(int64_t self,uint8_t flags)
 {
-  *(uint32_t *)(argument1 + 0xb8) = *(uint32_t *)(argument1 + 0xb8) & 0xfff0ffff;
-  *(uint32_t *)(argument1 + 0xb8) = *(uint32_t *)(argument1 + 0xb8) | ((argument2 & 0xf) << 0x10);
+  *(uint32_t *)(self + 0xb8) = *(uint32_t *)(self + 0xb8) & 0xfff0ffff;
+  *(uint32_t *)(self + 0xb8) = *(uint32_t *)(self + 0xb8) | ((flags & 0xf) << 0x10);
   return;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_SetStateChangeFlags
@@ -6374,16 +6374,16 @@ void MovieRoot::Shutdown()
 namespace ns_Scaleform_GFx_AS3_Tracer_SkipOrigOpCode {
 extern void Scaleform_ArrayBase_PushBack_uint64(uint64_t);
 
-void Scaleform_GFx_AS3_Tracer_SkipOrigOpCode(int64_t argument1,uint64_t *argument2,uint64_t argument3)
+void Scaleform_GFx_AS3_Tracer_SkipOrigOpCode(int64_t self,uint64_t *opcode_cp,uint64_t new_cp)
 {
-  if (*argument2 < *(uint64_t *)(argument1 + 0x50)) {
-    Scaleform_ArrayBase_PushBack_uint64((uint64_t)(argument1 + 0x68));
-    *(uint64_t *)(*(int64_t *)(argument1 + 200) + *argument2 * 8) =
-         *(uint64_t *)(*(int64_t *)(argument1 + 0x28) + 0x10);
-    *argument2 = argument3;
+  if (*opcode_cp < *(uint64_t *)(self + 0x50)) {
+    Scaleform_ArrayBase_PushBack_uint64((uint64_t)(self + 0x68));
+    *(uint64_t *)(*(int64_t *)(self + 200) + *opcode_cp * 8) =
+         *(uint64_t *)(*(int64_t *)(self + 0x28) + 0x10);
+    *opcode_cp = new_cp;
     return;
   }
-  *argument2 = argument3;
+  *opcode_cp = new_cp;
   return;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_SkipOrigOpCode
@@ -7659,11 +7659,11 @@ extern uint64_t Scaleform_GFx_ASConstString_SubstringNode(uint64_t, uint64_t, ui
 
 int64_t * Scaleform_GFx_ASString_Substring(uint64_t argument1,int64_t *argument2,uint32_t argument3,uint32_t argument4)
 {
-  int64_t value1;
+  int64_t substringNode;
 
-  value1 = Scaleform_GFx_ASConstString_SubstringNode((uint64_t)(argument1), (uint64_t)(argument3), (uint64_t)(argument4));
-  *argument2 = value1;
-  *(int *)(value1 + 0x18) = *(int *)(value1 + 0x18) + 1;
+  substringNode = Scaleform_GFx_ASConstString_SubstringNode((uint64_t)(argument1), (uint64_t)(argument3), (uint64_t)(argument4));
+  *argument2 = substringNode;
+  *(int *)(substringNode + 0x18) = *(int *)(substringNode + 0x18) + 1;
   return argument2;
 }
 }   // namespace ns_Scaleform_GFx_ASString_Substring
@@ -12418,8 +12418,8 @@ Result0* Scaleform_Render_Text_TextFormat_GetFontHandle(unsigned __int64);
 
 unsigned char Scaleform_GFx_AS3_MovieRoot_UnloadMovie_TextFormatVisitor_Visit(Object* apThis, unsigned __int64 auiArg1)
 {
-	Result0* r0 = Scaleform_Render_Text_TextFormat_GetFontHandle(auiArg1);
-	Result0* v0 = r0;
+	Result0* fontHandle = Scaleform_Render_Text_TextFormat_GetFontHandle(auiArg1);
+	Result0* v0 = fontHandle;
 	if (v0)
 	{
 	if (v0->u38 == apThis->u8)
@@ -14080,9 +14080,9 @@ void Scaleform_GFx_AS3_Value_SetBool(unsigned __int64, unsigned int);
 
 void Scaleform_GFx_AS3_VM_exec_convert_b(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u40;
-	unsigned char r0 = Scaleform_GFx_AS3_Value_Convert2Boolean(v0);
-	Scaleform_GFx_AS3_Value_SetBool(v0, (unsigned char)r0);
+	unsigned __int64 u402 = apThis->u40;
+	unsigned char convert2Boolean = Scaleform_GFx_AS3_Value_Convert2Boolean(u402);
+	Scaleform_GFx_AS3_Value_SetBool(u402, (unsigned char)convert2Boolean);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_convert_b
 
@@ -14091,11 +14091,11 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_convert_d {
 uint64_t Scaleform_GFx_AS3_Value_Convert2NumberInline(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetNumber(uint64_t, double);
 
-uint64_t Scaleform_GFx_AS3_VM_exec_convert_d(uint64_t arg1)
+uint64_t Scaleform_GFx_AS3_VM_exec_convert_d(uint64_t self)
 {
     uint8_t outputValue1;
     double outputValue2;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Convert2NumberInline(value1, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
     const uint8_t value3 = outputValue1;
     if (value3 == 0) {
@@ -14112,16 +14112,16 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_convert_i {
 extern uint64_t Scaleform_GFx_AS3_Value_Convert2Int32(uint64_t, uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Value_SetSInt32(uint64_t, uint64_t);
 
-void Scaleform_GFx_AS3_VM_exec_convert_i(int64_t argument1)
+void Scaleform_GFx_AS3_VM_exec_convert_i(int64_t self)
 {
   uint64_t value1;
-  char *value2;
+  char *convert2Int;
   uint8_t buffer8 [4];
   uint32_t buffer10 [2];
 
-  value1 = *(uint64_t *)(argument1 + 0x40);
-  value2 = (char *)Scaleform_GFx_AS3_Value_Convert2Int32((uint64_t)(value1), (uint64_t)(buffer8), (uint64_t)(buffer10));
-  if (*value2 != '\0') {
+  value1 = *(uint64_t *)(self + 0x40);
+  convert2Int = (char *)Scaleform_GFx_AS3_Value_Convert2Int32((uint64_t)(value1), (uint64_t)(buffer8), (uint64_t)(buffer10));
+  if (*convert2Int != '\0') {
     Scaleform_GFx_AS3_Value_SetSInt32((uint64_t)(value1), (uint64_t)(buffer10[0]));
   }
   return;
@@ -14344,7 +14344,7 @@ void Scaleform_GFx_AS3_TR_State_RefineOpCodeReg1(Object*, unsigned int, unsigned
 
 void Scaleform_GFx_AS3_TR_State_exec_declocal_i(Object* apThis, unsigned int auiArg1)
 {
-	Type3_28* v0 = apThis->p0->p20->p28;
+	Type3_28* p282 = apThis->p0->p20->p28;
 	Scaleform_GFx_AS3_TR_State_RefineOpCodeReg1(apThis, 0xc3, apThis->p0->p20->p28->p28->p200->uc8, 0xb, (unsigned int)auiArg1);
 }
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_exec_declocal_i
@@ -18194,14 +18194,14 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_iffalse {
 uint64_t Scaleform_GFx_AS3_Value_Convert2Boolean(uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetBool(uint64_t, uint32_t);
 
-uint32_t Scaleform_GFx_AS3_VM_exec_iffalse(uint64_t arg1, uint32_t arg2)
+uint32_t Scaleform_GFx_AS3_VM_exec_iffalse(uint64_t self, uint32_t v)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Convert2Boolean(value1);
     Scaleform_GFx_AS3_Value_SetBool(value1, static_cast<uint32_t>(static_cast<uint8_t>(callResult1)));
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x40) + 0xffffffffffffffe0ULL);
-    return (static_cast<uint8_t>(static_cast<uint32_t>(value4)) == 0) ? arg2 : 0;
+    *reinterpret_cast<uint64_t*>(self + 0x40) = (*reinterpret_cast<const uint64_t*>(self + 0x40) + 0xffffffffffffffe0ULL);
+    return (static_cast<uint8_t>(static_cast<uint32_t>(value4)) == 0) ? v : 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_iffalse
 
@@ -19248,14 +19248,14 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_iftrue {
 uint64_t Scaleform_GFx_AS3_Value_Convert2Boolean(uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetBool(uint64_t, uint32_t);
 
-uint32_t Scaleform_GFx_AS3_VM_exec_iftrue(uint64_t arg1, uint32_t arg2)
+uint32_t Scaleform_GFx_AS3_VM_exec_iftrue(uint64_t self, uint32_t v)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Convert2Boolean(value1);
     Scaleform_GFx_AS3_Value_SetBool(value1, static_cast<uint32_t>(static_cast<uint8_t>(callResult1)));
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x40) + 0xffffffffffffffe0ULL);
-    return (static_cast<uint8_t>(static_cast<uint32_t>(value4)) == 1) ? arg2 : 0;
+    *reinterpret_cast<uint64_t*>(self + 0x40) = (*reinterpret_cast<const uint64_t*>(self + 0x40) + 0xffffffffffffffe0ULL);
+    return (static_cast<uint8_t>(static_cast<uint32_t>(value4)) == 1) ? v : 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_iftrue
 
@@ -19401,7 +19401,7 @@ void Scaleform_GFx_AS3_TR_State_RefineOpCodeReg1(Object*, unsigned int, unsigned
 
 void Scaleform_GFx_AS3_TR_State_exec_inclocal_i(Object* apThis, unsigned int auiArg1)
 {
-	Type3_28* v0 = apThis->p0->p20->p28;
+	Type3_28* p282 = apThis->p0->p20->p28;
 	Scaleform_GFx_AS3_TR_State_RefineOpCodeReg1(apThis, 0xc2, apThis->p0->p20->p28->p28->p200->uc8, 0xa, (unsigned int)auiArg1);
 }
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_exec_inclocal_i
@@ -19439,11 +19439,11 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_increment {
 uint64_t Scaleform_GFx_AS3_Value_Convert2NumberInline(uint64_t, uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetNumber(uint64_t, double);
 
-uint64_t Scaleform_GFx_AS3_VM_exec_increment(uint64_t arg1)
+uint64_t Scaleform_GFx_AS3_VM_exec_increment(uint64_t self)
 {
     uint8_t outputValue1;
     double outputValue2;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     const uint64_t callResult231 = Scaleform_GFx_AS3_Value_Convert2NumberInline(value61, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
     const uint8_t value281 = outputValue1;
     if (value281 == 0) {
@@ -19554,16 +19554,16 @@ uint64_t Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(uint64_t, uint64_t);
 uint64_t Scaleform_GFx_AS3_Tracer_StoreOffset(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t Scaleform_GFx_AS3_Tracer_AddBlock(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
 
-void Scaleform_GFx_AS3_TR_State_exec_jump(uint64_t arg1, uint64_t arg2)
+void Scaleform_GFx_AS3_TR_State_exec_jump(uint64_t self, uint64_t bcp)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(value1, 16);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x48);
-    const uint64_t callResult2 = Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(value3, arg2);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
-    Scaleform_GFx_AS3_Tracer_StoreOffset(value1, value5, arg1, static_cast<uint32_t>(callResult2), 0xffffffffu);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg2);
-    Scaleform_GFx_AS3_Tracer_AddBlock(value1, arg1, value7, 1, 1);
+    const uint64_t callResult2 = Scaleform_GFx_AS3_Abc_ReadS24_unsigned_char_uint64(value3, bcp);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(bcp);
+    Scaleform_GFx_AS3_Tracer_StoreOffset(value1, value5, self, static_cast<uint32_t>(callResult2), 0xffffffffu);
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(bcp);
+    Scaleform_GFx_AS3_Tracer_AddBlock(value1, self, value7, 1, 1);
 }
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_exec_jump
 
@@ -21822,9 +21822,9 @@ namespace ns_Scaleform_GFx_AS3_VM_exec_not {
 uint64_t Scaleform_GFx_AS3_Value_Convert2Boolean(uint64_t);
 uint64_t Scaleform_GFx_AS3_Value_SetBool(uint64_t, uint32_t);
 
-void Scaleform_GFx_AS3_VM_exec_not(uint64_t arg1)
+void Scaleform_GFx_AS3_VM_exec_not(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Convert2Boolean(value1);
     Scaleform_GFx_AS3_Value_SetBool(value1, static_cast<uint32_t>(static_cast<uint8_t>(callResult1)));
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(value1 + 0x10);
@@ -24406,13 +24406,13 @@ struct Obj {
     Array array38;
 };
 
-void Scaleform_GFx_AS3_TR_State_exec_setglobalslot(Obj *obj, uint32_t arg1)
+void Scaleform_GFx_AS3_TR_State_exec_setglobalslot(Obj *obj, uint32_t slot_index)
 {
     Array *arr;
     uint64_t oldSize;
     uint64_t newSize;
 
-    Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(obj->field00, 0x6f, arg1);
+    Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(obj->field00, 0x6f, slot_index);
     arr = &obj->array38;
     oldSize = arr->size;
     newSize = oldSize - 1;
@@ -24975,8 +24975,8 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 
 void Scaleform_GFx_AS3_VM_exec_setlocal1(Object* apThis)
 {
-	unsigned __int64 r0 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&apThis->p68->k20, apThis->u40);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&apThis->p68->k20, apThis->u40);
+	unsigned __int64 v0 = u402;
 	apThis->u40 = apThis->u40 + 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal1
@@ -25087,8 +25087,8 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 
 void Scaleform_GFx_AS3_VM_exec_setlocal2(Object* apThis)
 {
-	unsigned __int64 r0 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&apThis->p68->k40, apThis->u40);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&apThis->p68->k40, apThis->u40);
+	unsigned __int64 v0 = u402;
 	apThis->u40 = apThis->u40 + 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal2
@@ -25177,8 +25177,8 @@ unsigned __int64 Scaleform_GFx_AS3_Value_Pick_AS3_All(void*, unsigned __int64);
 
 void Scaleform_GFx_AS3_VM_exec_setlocal3(Object* apThis)
 {
-	unsigned __int64 r0 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&apThis->p68->k60, apThis->u40);
-	unsigned __int64 v0 = r0;
+	unsigned __int64 u402 = Scaleform_GFx_AS3_Value_Pick_AS3_All(&apThis->p68->k60, apThis->u40);
+	unsigned __int64 v0 = u402;
 	apThis->u40 = apThis->u40 + 0xffffffffffffffe0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal3
@@ -25396,12 +25396,12 @@ namespace Scaleform
 namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal {
 uint64_t Scaleform_GFx_AS3_Value_Pick_AS3_All(uint64_t, uint64_t);
 
-uint64_t Scaleform_GFx_AS3_VM_exec_setlocal(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_VM_exec_setlocal(uint64_t self, uint64_t v)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
-    const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Pick_AS3_All(((static_cast<uint64_t>(static_cast<uint32_t>(arg2)) << 5) + value2), value1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x40) + 0xffffffffffffffe0ULL);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x40);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x68);
+    const uint64_t callResult1 = Scaleform_GFx_AS3_Value_Pick_AS3_All(((static_cast<uint64_t>(static_cast<uint32_t>(v)) << 5) + value2), value1);
+    *reinterpret_cast<uint64_t*>(self + 0x40) = (*reinterpret_cast<const uint64_t*>(self + 0x40) + 0xffffffffffffffe0ULL);
     return callResult1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_exec_setlocal

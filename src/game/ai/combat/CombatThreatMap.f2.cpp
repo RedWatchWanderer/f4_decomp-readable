@@ -343,17 +343,17 @@ struct Obj
 
 // Reports whether the object qualifies.
 // src: reasoned name
-bool CombatThreatMelee_CheckValid(Self* self, Obj* a2)
+bool CombatThreatMelee_CheckValid(Self* self, Obj* apThreat)
 {
-    if (a2 != NULL)
+    if (apThreat != NULL)
     {
-        Sub* sub = (Sub*)a2->m_pB8;
+        Sub* sub = (Sub*)apThreat->m_pB8;
         if (sub != NULL)
         {
             if (sub->m_b44 == 8)
             {
                 if (AITimer_fTimer < self->m_f4c)
-                    return Actor_IsStartingMeleeAttack(a2->m_b1a == 0x41 ? a2 : NULL);
+                    return Actor_IsStartingMeleeAttack(apThreat->m_b1a == 0x41 ? apThreat : NULL);
             }
         }
     }

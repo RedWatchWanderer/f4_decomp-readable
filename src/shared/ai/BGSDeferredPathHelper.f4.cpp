@@ -152,7 +152,7 @@ bool BGSDeferredPathHelper::BuildDeferredPath(Actor& arActor, const BSTSmartPoin
             bPathBuilt = true;
             spRequest = aspRequest.pObject;
             bResult = true;
-            goto done;
+            return bResult;
         }
     }
     {
@@ -162,7 +162,6 @@ bool BGSDeferredPathHelper::BuildDeferredPath(Actor& arActor, const BSTSmartPoin
         pRequest->Start.Location.uiClientData = uiClientData;
         bResult = arActor.SetPathfindingGoal(aspRequest);
     }
-done:
     return bResult;
 }
 }   // namespace ns_BGSDeferredPathHelper_BuildDeferredPath

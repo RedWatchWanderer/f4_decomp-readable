@@ -10,6 +10,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
+#include "fields/BGSExplosion.h"
 
 // @f4 0x1402eca60
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -156,19 +157,19 @@ extern float NiPoint3_ZERO_z;
 
 void BGSExplosion_InitializeData(uint8_t* self)
 {
-    *(uint32_t*)(self + 0x138) = 1;
-    *(uint64_t*)(self + 0xd8) = (uint64_t)0;
-    *(uint64_t*)(self + 0xe0) = (uint64_t)0;
-    *(uint64_t*)(self + 0xe8) = (uint64_t)0;
-    *(uint64_t*)(self + 0xf0) = (uint64_t)0;
-    *(uint64_t*)(self + 0xf8) = (uint64_t)0;
+    *(uint32_t *)&((fields::BGSExplosion *)self)->Data_eSoundLevel = 1;
+    *(uint64_t *)&((fields::BGSExplosion *)self)->Data_pLight = (uint64_t)0;
+    *(uint64_t *)&((fields::BGSExplosion *)self)->Data_pSound1 = (uint64_t)0;
+    *(uint64_t *)&((fields::BGSExplosion *)self)->Data_pSound2 = (uint64_t)0;
+    *(uint64_t *)&((fields::BGSExplosion *)self)->Data_pImpactDataSet = (uint64_t)0;
+    *(uint64_t *)&((fields::BGSExplosion *)self)->Data_pImpactPlacedObject = (uint64_t)0;
     *(uint64_t*)(self + 0x11c) = (uint64_t)0;
     *(uint64_t*)(self + 0x124) = (uint64_t)0;
     *(uint64_t*)(self + 0x12c) = (uint64_t)0;
-    *(uint32_t*)(self + 0x134) = 0;
-    *(uint64_t*)(self + 0x100) = (uint64_t)0;
-    *(float*)(self + 0x108) = NiPoint3_ZERO;
-    *(float*)(self + 0x10c) = NiPoint3_ZERO_y;
+    ((fields::BGSExplosion *)self)->Data_uiFlags = 0;
+    *(uint64_t *)&((fields::BGSExplosion *)self)->Data_pSpawnProjectile = (uint64_t)0;
+    ((fields::BGSExplosion *)self)->Data_ProjectileVector_x = NiPoint3_ZERO;
+    ((fields::BGSExplosion *)self)->Data_ProjectileVector_y = NiPoint3_ZERO_y;
     ((float*)(self + 0x110))[0] = NiPoint3_ZERO_z;
     *(uint64_t*)(self + 0x114) = (uint64_t)0;
     *(uint64_t*)(self + 0x13c) = (uint64_t)0;
@@ -654,9 +655,9 @@ void Flags::BGSExplosion_SetFlag(uint32_t mask, bool on)
 namespace ns_BGSExplosion_GetDecalTextureSet {
 uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
 
-uint64_t BGSExplosion_GetDecalTextureSet(uint64_t arg1)
+uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0xf0);
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xf0);
     if (!(value1 == 0)) {
         const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1);
         if (!(callResult1 == 0)) {

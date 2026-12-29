@@ -60,11 +60,11 @@ void CombatBlackboard_Set_AITimer(unsigned __int64, void*, void*);
 void CombatMagicCasterReanimate_NotifyStopCast(void*, Arg1* apArg1)
 {
 	Local10 kLocal10;
-	unsigned __int64 v0 = apArg1->u58;
+	unsigned __int64 u582 = apArg1->u58;
 	float v1 = AITimer_fTimer;
 	kLocal10.f0 = v1;
 	kLocal10.f4 = 30.0f;
-	CombatBlackboard_Set_AITimer(v0, MagicReanimateRestrictionTimerKey, &kLocal10);
+	CombatBlackboard_Set_AITimer(u582, MagicReanimateRestrictionTimerKey, &kLocal10);
 }
 }   // namespace ns_CombatMagicCasterReanimate_NotifyStopCast
 
@@ -807,28 +807,28 @@ public:
     virtual float Invoke(uint64_t, uint64_t, uint32_t) = 0;
 };
 
-float GetEffectScoreStandard(uint64_t arg1, uint64_t arg2, uint64_t arg3, float arg4)
+float GetEffectScoreStandard(uint64_t apMagicItem, uint64_t apEffect, uint64_t arg3, float afMagnitude)
 {
-    const uint64_t callResult271 = EffectItem_IsHostile(arg2);
+    const uint64_t callResult271 = EffectItem_IsHostile(apEffect);
     if (!(static_cast<uint8_t>(callResult271) == 0)) {
-        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
+        const uint64_t value361 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x28);
         if (!(value361 == 0)) {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
+            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(apEffect + 0x10);
             const uint64_t callResult471 = EffectSetting_GetResistanceVariable(value431);
             if (!(callResult471 == 0)) {
-                const uint64_t value571 = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-                const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+                const uint64_t value571 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x28);
+                const uint64_t value611 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x10);
                 const uint64_t value781 = *reinterpret_cast<const uint64_t*>((value571 + 0x110));
-                const float callResult811 = reinterpret_cast<DispatchInterface141059d70_51*>((value571 + 0x110))->Invoke(value611, arg2, 0);
-                return (callResult811 * arg4);
+                const float callResult811 = reinterpret_cast<DispatchInterface141059d70_51*>((value571 + 0x110))->Invoke(value611, apEffect, 0);
+                return (callResult811 * afMagnitude);
             } else {
-                return arg4;
+                return afMagnitude;
             }
         } else {
-            return arg4;
+            return afMagnitude;
         }
     } else {
-        return arg4;
+        return afMagnitude;
     }
 }
 }   // namespace ns_GetEffectScoreStandard
@@ -948,9 +948,9 @@ extern "C" bool CombatUtilities_IsActorUsingMelee(Target_141059e00* target);
 
 extern "C" float real_3e4ccccd;
 
-float GetEffectScoreDamageStaminaMagicka(Context_141059e00* context, void* arg2, Request_141059e00* request)
+float GetEffectScoreDamageStaminaMagicka(Context_141059e00* context, void* apEffect, Request_141059e00* request)
 {
-    float value = GetEffectScoreStandard(context, arg2, request);
+    float value = GetEffectScoreStandard(context, apEffect, request);
     if (value > 0.0f)
     {
         uint32_t id = request->id;
@@ -1163,10 +1163,10 @@ extern "C" uint8_t Actor_IsCasting(void* actor, void* magic);
 extern "C" float CombatUtilities_GetAttackerTargetExtents_TESObjectREFR(void* a, void* b);
 extern "C" float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* a, void* b);
 
-bool CombatMagicCaster_lambda_f3c0c492_operator_call(void* a1, void* a2, void* a3)
+bool CombatMagicCaster_lambda_f3c0c492_operator_call(void* self, void* arAttacker, void* arTarget)
 {
-    void* attacker = a3;
-    void* target = a2;
+    void* attacker = arTarget;
+    void* target = arAttacker;
     float radius;
     float measured;
     float distance;
@@ -2868,16 +2868,16 @@ uint64_t BSTArray_ForEach_lambda_ac43a502(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-uint64_t ProcessLists_ForEachLoadedActor_lambda_046db60e(uint64_t arg1, uint64_t arg2)
+uint64_t ProcessLists_ForEachLoadedActor_lambda_046db60e(uint64_t self, uint64_t arFunctor)
 {
     uint64_t outputValue1;
     const uint64_t value1 = pPlayer_2;
-    const uint64_t callResult1 = CombatMagicCaster_lambda_046db60e_operator_call(arg2, value1);
+    const uint64_t callResult1 = CombatMagicCaster_lambda_046db60e_operator_call(arFunctor, value1);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }
-    outputValue1 = arg2;
-    const uint64_t callResult2 = BSTArray_ForEach_lambda_ac43a502(arg1 + 0x40, reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = arFunctor;
+    const uint64_t callResult2 = BSTArray_ForEach_lambda_ac43a502(self + 0x40, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
 }
 }   // namespace ns_ProcessLists_ForEachLoadedActor_lambda_046db60e
@@ -2889,16 +2889,16 @@ uint64_t BSTArray_ForEach_lambda_edb3efbe(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-uint64_t ProcessLists_ForEachLoadedActor_lambda_3e443665(uint64_t arg1, uint64_t arg2)
+uint64_t ProcessLists_ForEachLoadedActor_lambda_3e443665(uint64_t self, uint64_t arFunctor)
 {
     uint64_t outputValue1;
     const uint64_t value1 = pPlayer_2;
-    const uint64_t callResult1 = CombatMagicCaster_lambda_3e443665_operator_call(arg2, value1);
+    const uint64_t callResult1 = CombatMagicCaster_lambda_3e443665_operator_call(arFunctor, value1);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }
-    outputValue1 = arg2;
-    const uint64_t callResult2 = BSTArray_ForEach_lambda_edb3efbe(arg1 + 0x40, reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = arFunctor;
+    const uint64_t callResult2 = BSTArray_ForEach_lambda_edb3efbe(self + 0x40, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
 }
 }   // namespace ns_ProcessLists_ForEachLoadedActor_lambda_3e443665
@@ -10978,12 +10978,12 @@ public:
 extern void* BSTSingletonImplicit_QInstance_CombatObjectBase(Owner*);
 extern void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void*, void*, Owner**);
 
-Owner* AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(Owner* self, void* a2)
+Owner* AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(Owner* self, void* arIdentifier)
 {
     self->vtbl = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
     Owner* tmp = self;
     void* r = BSTSingletonImplicit_QInstance_CombatObjectBase(self);
-    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((char*)r + 8, a2, &tmp);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((char*)r + 8, arIdentifier, &tmp);
     self->vtbl = &AutoRegisterCreator_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
     return self;
 }

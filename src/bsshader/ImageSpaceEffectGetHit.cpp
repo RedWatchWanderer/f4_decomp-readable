@@ -379,32 +379,32 @@ void ImageSpaceEffectGetHit_BorrowTextures(Object* apArg1)
 
 // @f4 0x142899bd0
 namespace ns_ImageSpaceEffectGetHit_ReturnTextures {
-uint64_t ImageSpaceEffectGetHit_ReturnTextures(uint64_t arg1)
+uint64_t ImageSpaceEffectGetHit_ReturnTextures(uint64_t self)
 {
     uint64_t result;
-    const uint16_t value151 = *reinterpret_cast<const uint16_t*>(arg1 + 0x52);
+    const uint16_t value151 = *reinterpret_cast<const uint16_t*>(self + 0x52);
     if (!(static_cast<uint16_t>(2) < value151)) {
-        *reinterpret_cast<uint16_t*>(arg1 + 0x52) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1));
+        *reinterpret_cast<uint16_t*>(self + 0x52) = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1));
     } else {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x48);
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value281 + 0x10);
         if (!(value321 == 0)) {
-            *reinterpret_cast<uint16_t*>(arg1 + 0x54) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x54) + static_cast<uint16_t>(0xffff));
+            *reinterpret_cast<uint16_t*>(self + 0x54) = (*reinterpret_cast<const uint16_t*>(self + 0x54) + static_cast<uint16_t>(0xffff));
         }
     }
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     *reinterpret_cast<uint64_t*>(value441 + 0x10) = static_cast<uint64_t>(0);
-    const uint16_t value541 = *reinterpret_cast<const uint16_t*>(arg1 + 0x52);
+    const uint16_t value541 = *reinterpret_cast<const uint16_t*>(self + 0x52);
     if (!(static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1)) < value541)) {
-        *reinterpret_cast<uint16_t*>(arg1 + 0x52) = static_cast<uint16_t>(4);
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+        *reinterpret_cast<uint16_t*>(self + 0x52) = static_cast<uint16_t>(4);
+        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0x48);
         *reinterpret_cast<uint64_t*>(value701 + 0x18) = static_cast<uint64_t>(0);
         result = value701;
     } else {
-        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
+        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(self + 0x48);
         const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value791 + 0x18);
         if (!(value831 == static_cast<uint64_t>(0))) {
-            *reinterpret_cast<uint16_t*>(arg1 + 0x54) = (*reinterpret_cast<const uint16_t*>(arg1 + 0x54) + static_cast<uint16_t>(0xffff));
+            *reinterpret_cast<uint16_t*>(self + 0x54) = (*reinterpret_cast<const uint16_t*>(self + 0x54) + static_cast<uint16_t>(0xffff));
         }
         *reinterpret_cast<uint64_t*>(value791 + 0x18) = static_cast<uint64_t>(0);
         result = value791;

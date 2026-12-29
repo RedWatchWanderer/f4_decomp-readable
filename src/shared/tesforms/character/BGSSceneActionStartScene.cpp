@@ -169,8 +169,8 @@ extern "C" {
     void ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(void* param_rcx, uint8_t param_rdx);
 }
 
-void BGSSceneActionStartScene_ClearData(void* param_rcx) {
-    void* rbx = param_rcx;
+void BGSSceneActionStartScene_ClearData(void* self) {
+    void* rbx = self;
 
     BGSSceneAction_ClearData(rbx);
 

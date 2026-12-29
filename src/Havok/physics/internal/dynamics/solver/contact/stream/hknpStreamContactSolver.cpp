@@ -13,6 +13,7 @@
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
 #include "shared/Stats.h"
+#include "fields/hknpCsContactJacWriter.h"
 
 // @f4 0x1416b2a20
 namespace ns_hknpStreamContactJacobianUtil_getJacModHdr {
@@ -748,12 +749,12 @@ void hknpStreamContactJacobianUtil::setDistances(const hknpSolverInfo& si, const
 
 // @f4 0x1416b35e0
 namespace ns_hknpStreamContactJacobianUtil_getCellIndexA {
-uint32_t hknpStreamContactJacobianUtil_getCellIndexA(uint64_t arg1, uint64_t arg2)
+uint32_t hknpStreamContactJacobianUtil_getCellIndexA(uint64_t world, uint64_t jh)
 {
-    const int32_t value1 = *reinterpret_cast<const int32_t*>(arg2 + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const int32_t value1 = *reinterpret_cast<const int32_t*>(jh + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(world + 0x20);
     const int32_t value3 = *reinterpret_cast<const int32_t*>(value2 + ((static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8)) * 8) + 0x68);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(world + 0xe0);
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + value4 + 0x3e);
     return static_cast<uint32_t>(value5);
 }
@@ -761,12 +762,12 @@ uint32_t hknpStreamContactJacobianUtil_getCellIndexA(uint64_t arg1, uint64_t arg
 
 // @f4 0x1416b3610
 namespace ns_hknpStreamContactJacobianUtil_getCellIndexB {
-uint32_t hknpStreamContactJacobianUtil_getCellIndexB(uint64_t arg1, uint64_t arg2)
+uint32_t hknpStreamContactJacobianUtil_getCellIndexB(uint64_t world, uint64_t jh)
 {
-    const int32_t value1 = *reinterpret_cast<const int32_t*>(arg2 + 0xc);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const int32_t value1 = *reinterpret_cast<const int32_t*>(jh + 0xc);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(world + 0x20);
     const int32_t value3 = *reinterpret_cast<const int32_t*>(value2 + ((static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8) + static_cast<uint64_t>(static_cast<int64_t>(value1)) + (static_cast<uint64_t>(static_cast<int64_t>(value1)) * 8)) * 8) + 0x68);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0xe0);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(world + 0xe0);
     const uint8_t value5 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(value3)) << 7) + value4 + 0x3e);
     return static_cast<uint32_t>(value5);
 }
@@ -1130,12 +1131,12 @@ void hknpStreamContactSolver_buildJacobian(void* object, Source* source, void* c
 namespace ns_hknpStreamContactSolver_buildJacobianV {
 extern void hknpStreamContactSolver_buildJacobian(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpStreamContactSolver_buildJacobianV(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6,uint64_t argument7,uint64_t argument8)
+void hknpStreamContactSolver_buildJacobianV(uint64_t self,uint64_t solverInfo,uint64_t manifold,uint64_t buildCfg, uint64_t constraintState,uint64_t cdBodyA,uint64_t cdBodyB,uint64_t writer)
 {
   uint8_t buffer48 [64];
 
   buffer48[0] = 0;
-  hknpStreamContactSolver_buildJacobian((uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(buffer48), (uint64_t)(argument5), (uint64_t)(argument6), (uint64_t)(argument7), (uint64_t)(argument8));
+  hknpStreamContactSolver_buildJacobian((uint64_t)(solverInfo), (uint64_t)(manifold), (uint64_t)(buildCfg), (uint64_t)(buffer48), (uint64_t)(constraintState), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB), (uint64_t)(writer));
   return;
 }
 }   // namespace ns_hknpStreamContactSolver_buildJacobianV
@@ -13466,11 +13467,11 @@ extern void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock();
 
 void StreamContactSolver_WriterHelperContig_begin(void* apArg1, int apArg2, void*& apArg3)
 {
-    int size = *(int*)((uint8_t*)apArg1 + 0x10);
+    int size = ((fields::hknpCsContactJacWriter *)apArg1)->m_currentByteLocation;
     int offset = size + apArg2;
     if (offset <= 0xfe0)
     {
-        void* block = *(void**)((uint8_t*)apArg1 + 0x8);
+        void* block = *(void* *)&((fields::hknpCsContactJacWriter *)apArg1)->m_currentBlock;
         block = (uint8_t*)block + 0x20 + size;
         apArg3 = block;
     }

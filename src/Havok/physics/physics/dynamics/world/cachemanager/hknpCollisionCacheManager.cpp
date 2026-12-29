@@ -7,6 +7,7 @@
 #include <windows.h>
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "fields/hknpWorld.h"
 
 // @f4 0x14176e300
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -365,13 +366,13 @@ extern void hkBlockStreamBase_Writer_setToEndOfStream(uint64_t, uint64_t, uint64
 extern void hkBlockStreamBase_Writer_finalize(uint64_t);
 extern void hknpCollisionDispatcher_dispatchBodyPairs(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hknpCollisionCacheManager_dispatchBodyPairs(int64_t argument1,int64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5)
+void hknpCollisionCacheManager_dispatchBodyPairs(int64_t self,int64_t world,uint64_t threadBlockAllocator,uint64_t newBodyPairsRange, uint64_t cacheRangesOut)
 {
   uint64_t buffer38 [6];
 
   buffer38[0] = 0;
-  hkBlockStreamBase_Writer_setToEndOfStream((uint64_t)(buffer38), (uint64_t)(argument3), (uint64_t)(argument1 + 0x400));
-  hknpCollisionDispatcher_dispatchBodyPairs((uint64_t)(*(uint64_t *)(argument2 + 0x1f8)), (uint64_t)(argument2), (uint64_t)(argument4), (uint64_t)(buffer38), (uint64_t)(argument5));
+  hkBlockStreamBase_Writer_setToEndOfStream((uint64_t)(buffer38), (uint64_t)(threadBlockAllocator), (uint64_t)(self + 0x400));
+  hknpCollisionDispatcher_dispatchBodyPairs((uint64_t)(*(uint64_t *)&((fields::hknpWorld *)world)->m_collisionDispatcher), (uint64_t)(world), (uint64_t)(newBodyPairsRange), (uint64_t)(buffer38), (uint64_t)(cacheRangesOut));
   hkBlockStreamBase_Writer_finalize((uint64_t)(buffer38));
   return;
 }

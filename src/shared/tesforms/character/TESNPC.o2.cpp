@@ -1042,33 +1042,33 @@ void BSTBTreePolicy_ClearImpl_BGSCharacterMorph(void* self, bool freeNodes)
 
 // @f4 0x1405cef50
 namespace ns_BSTScatterTableKernel_ConstructEntry_Transform {
-void BSTScatterTableKernel_ConstructEntry_Transform(uint32_t *argument1,uint64_t argument2,uint32_t *argument3,uint32_t *argument4)
+void BSTScatterTableKernel_ConstructEntry_Transform(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
 
 {
 
-  if (argument1 != (uint32_t *)0x0) {
+  if (apEntry != (uint32_t *)0x0) {
 
-    *argument1 = *argument3;
+    *apEntry = *aKey;
 
-    argument1[1] = *argument4;
+    apEntry[1] = *aValue;
 
-    argument1[2] = argument4[1];
+    apEntry[2] = aValue[1];
 
-    argument1[3] = argument4[2];
+    apEntry[3] = aValue[2];
 
-    argument1[4] = argument4[3];
+    apEntry[4] = aValue[3];
 
-    argument1[5] = argument4[4];
+    apEntry[5] = aValue[4];
 
-    argument1[6] = argument4[5];
+    apEntry[6] = aValue[5];
 
-    argument1[7] = argument4[6];
+    apEntry[7] = aValue[6];
 
-    argument1[8] = argument4[7];
+    apEntry[8] = aValue[7];
 
-    argument1[9] = argument4[8];
+    apEntry[9] = aValue[8];
 
-    *(uint64_t *)(argument1 + 10) = argument2;
+    *(uint64_t *)(apEntry + 10) = apNext;
 
   }
 
@@ -1143,14 +1143,14 @@ struct BSFixedString {
     void* unk10;
 };
 
-extern "C" void BSTScatterTableKernel_ConstructEntry_BODY_MORPH_REGION(BSFixedString* self, void* a2, const void* a3, uint32_t* a4)
+extern "C" void BSTScatterTableKernel_ConstructEntry_BODY_MORPH_REGION(BSFixedString* self, void* apNext, const void* aKey, uint32_t* aValue)
 {
     if (self == nullptr) {
         return;
     }
-    BSFixedString_ctor_2(self, a3);
-    uint32_t value = *a4;
-    self->unk10 = a2;
+    BSFixedString_ctor_2(self, aKey);
+    uint32_t value = *aValue;
+    self->unk10 = apNext;
     self->unk08 = value;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BODY_MORPH_REGION
@@ -2231,10 +2231,10 @@ struct vc0 {
 };
 
 
-void TESActorBase_GetBaseActorValue(__int64 a0)
+void TESActorBase_GetBaseActorValue(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_TESActorBase_GetBaseActorValue
@@ -2866,10 +2866,10 @@ struct vc0 {
 };
 
 
-void TESActorBase_GetPermanentActorValue(__int64 a0)
+void TESActorBase_GetPermanentActorValue(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    (*(__int64*)((char*)((__int64)(self))));
+    ((vc0*)((__int64)(self)))->s1();
     return;
 }
 }   // namespace ns_TESActorBase_GetPermanentActorValue
@@ -3017,39 +3017,39 @@ uint8_t BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyHigherIsBad(void* 
 namespace ns_BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyIndex {
 extern uint8_t BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName[];
 
-uint32_t BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyIndex(uint64_t argument1,int64_t argument2)
+uint32_t BGSMod_Property_Bridge_TESNPC_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
 
 {
 
-  int value1;
+  int stricmp;
 
-  uint32_t value2;
+  uint32_t index;
 
   int64_t *value3;
 
-  value2 = 0;
+  index = 0;
 
   value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESNPC_InstanceData_PropertyA_0_pName);
 
   do {
 
-    if ((*value3 != 0) && (argument2 != 0)) {
+    if ((*value3 != 0) && (apProperty != 0)) {
 
-      value1 = _stricmp((const char*)(*value3), (const char*)(argument2));
+      stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
 
-      if (value1 == 0) {
+      if (stricmp == 0) {
 
-        return value2;
+        return index;
 
       }
 
     }
 
-    value2 = value2 + 1;
+    index = index + 1;
 
     value3 = value3 + 6;
 
-  } while (value2 < 6);
+  } while (index < 6);
 
   return 0xffffffff;
 
@@ -3350,18 +3350,18 @@ extern "C" {
     void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
 }
 
-void BSTArray_BGSHeadPart_BSScrapArrayAllocator_MoveItems(BSTArrayBase* param_rcx, uint32_t param_rdx, uint32_t param_r8, uint32_t param_r9)
+void BSTArray_BGSHeadPart_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)param_rcx;
+    void* param_rax = (void*)self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;
-    uint32_t stack_20 = param_r9;
-    uint32_t arg_r8 = param_r8;
-    uint32_t arg_rdx = param_rdx;
+    uint32_t stack_20 = aiCount;
+    uint32_t arg_r8 = aiSrcIndex;
+    uint32_t arg_rdx = aiDestIndex;
 
     BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)param_rcx + 0x18),
+        (BSTArrayBase*)((uint8_t*)self + 0x18),
         param_rdx_deref,
         arg_rdx,
         arg_r8,
@@ -5793,13 +5793,13 @@ struct Self
 
 // Copies the argument's value into the object.
 // src: reasoned name
-void PlayerCharacter_SetHelloActor(Self* self, void* a2)
+void PlayerCharacter_SetHelloActor(Self* self, void* apActor)
 {
-    if (a2 == NULL)
+    if (apActor == NULL)
         return;
 
     int value;
-    int* result = (int*)Actor_GetActorHandle(a2, &value);
+    int* result = (int*)Actor_GetActorHandle(apActor, &value);
     self->m_iD78 = *result;
 }
 }   // namespace ns_PlayerCharacter_SetHelloActor
@@ -5817,8 +5817,8 @@ unsigned short BGSKeyword_GetIndexForTypedKeyword(unsigned __int64, unsigned int
 
 void BGSTypedKeywordValue_2_SetKeyword(Object* apThis, unsigned __int64 auiArg1)
 {
-	unsigned short r0 = BGSKeyword_GetIndexForTypedKeyword(auiArg1, 2);
-	unsigned __int64 v0 = r0;
+	unsigned short indexForTypedKeyword = BGSKeyword_GetIndexForTypedKeyword(auiArg1, 2);
+	unsigned __int64 v0 = indexForTypedKeyword;
 	apThis->u0 = (unsigned short)v0;
 }
 }   // namespace ns_BGSTypedKeywordValue_2_SetKeyword

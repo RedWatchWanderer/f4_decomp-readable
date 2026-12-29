@@ -31,17 +31,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-void BSStringT_wchar_t_1_DynamicMemoryManagementPol_dtor(int64_t *argument1)
+void BSStringT_wchar_t_1_DynamicMemoryManagementPol_dtor(int64_t *self)
 {
   int64_t value1;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
     }
     MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
-    *argument1 = 0;
+    *self = 0;
   }
   return;
 }

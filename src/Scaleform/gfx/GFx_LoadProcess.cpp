@@ -3536,25 +3536,25 @@ ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(MainObjec
 namespace ns_Scaleform_GFx_LoadProcess_CreateFrameBindData {
 extern uint64_t Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass(uint64_t);
 
-int64_t Scaleform_GFx_LoadProcess_CreateFrameBindData(int64_t argument1)
+int64_t Scaleform_GFx_LoadProcess_CreateFrameBindData(int64_t self)
 {
-  int64_t value1;
+  int64_t allocMovieDefClass;
 
-  value1 = Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass((uint64_t)(*(uint64_t *)(argument1 + 0x38)));
-  if (value1 != 0) {
-    *(uint32_t *)(value1 + 0xc) = *(uint32_t *)(argument1 + 0x378);
-    *(uint64_t *)(value1 + 0x18) = *(uint64_t *)(argument1 + 0x390);
-    *(uint32_t *)(value1 + 8) = *(uint32_t *)(argument1 + 0x380);
-    *(uint64_t *)(value1 + 0x20) = *(uint64_t *)(argument1 + 0x3a8);
-    *(uint32_t *)(value1 + 0x10) = *(uint32_t *)(argument1 + 0x37c);
-    *(uint64_t *)(value1 + 0x28) = *(uint64_t *)(argument1 + 0x398);
-    *(uint64_t *)(argument1 + 0x378) = 0;
-    *(uint32_t *)(argument1 + 0x380) = 0;
-    *(uint64_t *)(argument1 + 0x390) = 0;
-    *(uint64_t *)(argument1 + 0x398) = 0;
-    *(uint64_t *)(argument1 + 0x3a8) = 0;
+  allocMovieDefClass = Scaleform_GFx_MovieDataDef_LoadTaskData_AllocMovieDefClass((uint64_t)(*(uint64_t *)(self + 0x38)));
+  if (allocMovieDefClass != 0) {
+    *(uint32_t *)(allocMovieDefClass + 0xc) = *(uint32_t *)(self + 0x378);
+    *(uint64_t *)(allocMovieDefClass + 0x18) = *(uint64_t *)(self + 0x390);
+    *(uint32_t *)(allocMovieDefClass + 8) = *(uint32_t *)(self + 0x380);
+    *(uint64_t *)(allocMovieDefClass + 0x20) = *(uint64_t *)(self + 0x3a8);
+    *(uint32_t *)(allocMovieDefClass + 0x10) = *(uint32_t *)(self + 0x37c);
+    *(uint64_t *)(allocMovieDefClass + 0x28) = *(uint64_t *)(self + 0x398);
+    *(uint64_t *)(self + 0x378) = 0;
+    *(uint32_t *)(self + 0x380) = 0;
+    *(uint64_t *)(self + 0x390) = 0;
+    *(uint64_t *)(self + 0x398) = 0;
+    *(uint64_t *)(self + 0x3a8) = 0;
   }
-  return value1;
+  return allocMovieDefClass;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_CreateFrameBindData
 
@@ -4090,15 +4090,15 @@ namespace ns_Scaleform_GFx_LoadProcess_OnAbandon {
 extern void Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(uint64_t);
 extern void Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState(uint64_t, uint64_t);
 
-void Scaleform_GFx_LoadProcess_OnAbandon(int64_t argument1,char argument2)
+void Scaleform_GFx_LoadProcess_OnAbandon(int64_t self,char started)
 {
   int64_t value1;
 
-  if (argument2 != '\0') {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease((uint64_t)(*(uint64_t *)(argument1 + 0x38)));
+  if (started != '\0') {
+    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease((uint64_t)(*(uint64_t *)(self + 0x38)));
   }
-  if (((*(int64_t *)(argument1 + 0x30) != 0) && (argument2 == '\0')) &&
-     (value1 = *(int64_t *)(*(int64_t *)(argument1 + 0x30) + 0x38), value1 != 0)) {
+  if (((*(int64_t *)(self + 0x30) != 0) && (started == '\0')) &&
+     (value1 = *(int64_t *)(*(int64_t *)(self + 0x30) + 0x38), value1 != 0)) {
     Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState((uint64_t)(value1), (uint64_t)(3));
   }
   return;
@@ -4424,16 +4424,16 @@ extern uint64_t Scaleform_GFx_URLBuilder_ExtractFilePath(uint64_t);
 extern void Scaleform_String_operator_assign_char(uint64_t, uint64_t);
 extern void Scaleform_String_Clear(uint64_t);
 
-void Scaleform_GFx_LoadStates_SetRelativePathForDataDef(int64_t argument1,int64_t argument2)
+void Scaleform_GFx_LoadStates_SetRelativePathForDataDef(int64_t self,int64_t pdef)
 {
-  char value1;
+  char extractFilePath;
 
-  argument1 = argument1 + 0x68;
-  Scaleform_String_operator_assign_char((uint64_t)(argument1), (uint64_t)((*(uint64_t *)(*(int64_t *)(argument2 + 0x40) + 0x48) & 0xfffffffffffffffc)
+  self = self + 0x68;
+  Scaleform_String_operator_assign_char((uint64_t)(self), (uint64_t)((*(uint64_t *)(*(int64_t *)(pdef + 0x40) + 0x48) & 0xfffffffffffffffc)
                         + 0xc));
-  value1 = (char)Scaleform_GFx_URLBuilder_ExtractFilePath((uint64_t)(argument1));
-  if (value1 == '\0') {
-    Scaleform_String_Clear((uint64_t)(argument1));
+  extractFilePath = (char)Scaleform_GFx_URLBuilder_ExtractFilePath((uint64_t)(self));
+  if (extractFilePath == '\0') {
+    Scaleform_String_Clear((uint64_t)(self));
     return;
   }
   return;

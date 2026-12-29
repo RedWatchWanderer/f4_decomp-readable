@@ -10,6 +10,7 @@
 #include "shared/hkRefObj.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "fields/hkbCharacterSetup.h"
 
 // @f4 0x141879250
 namespace ns_hkbCharacterSetup_setData {
@@ -245,25 +246,25 @@ void hkbCharacterSetup::setMirroredSkeleton(hkaMirroredSkeleton* mirroredSkeleto
 namespace ns_hkbCharacterSetup_getRetargetingSkeletonMapper {
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
-int64_t hkbCharacterSetup_getRetargetingSkeletonMapper(int64_t argument1,uint64_t argument2)
+int64_t hkbCharacterSetup_getRetargetingSkeletonMapper(int64_t self,uint64_t sourceSkeletonName)
 {
-  int64_t value1;
-  int value2;
-  int value3;
-  int64_t value4;
+  int64_t retargetingSkeletonMappers_m_data;
+  int strCmp;
+  int index;
+  int64_t index2;
 
-  value3 = 0;
-  if (0 < *(int *)(argument1 + 0x18)) {
-    value4 = 0;
+  index = 0;
+  if (0 < ((fields::hkbCharacterSetup *)self)->m_retargetingSkeletonMappers_m_size) {
+    index2 = 0;
     do {
-      value1 = *(int64_t *)(value4 + *(int64_t *)(argument1 + 0x10));
-      value2 = (int)hkString_strCmp((uint64_t)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + 0x10) & 0xfffffffffffffffe), (uint64_t)(argument2));
-      if (value2 == 0) {
-        return value1;
+      retargetingSkeletonMappers_m_data = *(int64_t *)(index2 + *(int64_t *)&((fields::hkbCharacterSetup *)self)->m_retargetingSkeletonMappers_m_data);
+      strCmp = (int)hkString_strCmp((uint64_t)(*(uint64_t *)(*(int64_t *)(retargetingSkeletonMappers_m_data + 0x10) + 0x10) & 0xfffffffffffffffe), (uint64_t)(sourceSkeletonName));
+      if (strCmp == 0) {
+        return retargetingSkeletonMappers_m_data;
       }
-      value3 = value3 + 1;
-      value4 = value4 + 8;
-    } while (value3 < *(int *)(argument1 + 0x18));
+      index = index + 1;
+      index2 = index2 + 8;
+    } while (index < ((fields::hkbCharacterSetup *)self)->m_retargetingSkeletonMappers_m_size);
   }
   return 0;
 }

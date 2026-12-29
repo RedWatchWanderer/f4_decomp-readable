@@ -895,12 +895,12 @@ bool BSNavmeshMath_Find2DIntersection_NiPoint2(const NavPoint2& a, const NavPoin
 
 // @f4 0x1424c70c0
 namespace ns_BSNavmeshMath_LineSegment2DIntersection {
-bool BSNavmeshMath_LineSegment2DIntersection(float *argument1,float *argument2,float *argument3,float *argument4)
+bool BSNavmeshMath_LineSegment2DIntersection(float *aSegmentStart,float *aSegmentEnd,float *aLineStart,float *aLineEnd)
 {
-  return ((*argument3 - *argument1) * (argument4[1] - argument1[1]) -
-         (*argument4 - *argument1) * (argument3[1] - argument1[1])) *
-         ((*argument3 - *argument2) * (argument4[1] - argument2[1]) -
-         (*argument4 - *argument2) * (argument3[1] - argument2[1])) <= 0.0;
+  return ((*aLineStart - *aSegmentStart) * (aLineEnd[1] - aSegmentStart[1]) -
+         (*aLineEnd - *aSegmentStart) * (aLineStart[1] - aSegmentStart[1])) *
+         ((*aLineStart - *aSegmentEnd) * (aLineEnd[1] - aSegmentEnd[1]) -
+         (*aLineEnd - *aSegmentEnd) * (aLineStart[1] - aSegmentEnd[1])) <= 0.0;
 }
 }   // namespace ns_BSNavmeshMath_LineSegment2DIntersection
 
@@ -1525,22 +1525,22 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aSphereA, const Sphere& aSp
                                          SphereTangents& aTangents)
 {
     int sumSquared = 0;
-    NiPoint3 r1 = aSphereB.Center - aSphereA.Center;
+    NiPoint3 center = aSphereB.Center - aSphereA.Center;
     float delta = aSphereA.fRadius;
     float count = aSphereB.fRadius;
     if (aSphereB.fRadius != 0.0)
     {
         count = 1.0f;
         delta = aSphereA.fRadius / aSphereB.fRadius;
-        r1.ScaleByInverse(aSphereB.fRadius);
+        center.ScaleByInverse(aSphereB.fRadius);
     }
     else if (aSphereA.fRadius != 0.0)
     {
         delta = 1.0f;
         count = aSphereB.fRadius / aSphereA.fRadius;
-        r1.ScaleByInverse(aSphereA.fRadius);
+        center.ScaleByInverse(aSphereA.fRadius);
     }
-    float r2 = r1.GetSquaredXYLength();
+    float r2 = center.GetSquaredXYLength();
     if (r2 == 0.0)
     {
         aTangents.count = 0;
@@ -1555,14 +1555,14 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aSphereA, const Sphere& aSp
         if (direction == 0)
         {
             aTangents.tangents[sumSquared].direction = CLOCKWISE;
-            aTangents.tangents[sumSquared].start.fCos = (difference * r1.x + r1.y * inverse) * tangent;
-            aTangents.tangents[sumSquared].start.fSin = (difference * r1.y - r1.x * inverse) * tangent;
+            aTangents.tangents[sumSquared].start.fCos = (difference * center.x + center.y * inverse) * tangent;
+            aTangents.tangents[sumSquared].start.fSin = (difference * center.y - center.x * inverse) * tangent;
         }
         else
         {
             aTangents.tangents[sumSquared].direction = COUNTERCLOCKWISE;
-            aTangents.tangents[sumSquared].start.fCos = (difference * r1.x - r1.y * inverse) * tangent;
-            aTangents.tangents[sumSquared].start.fSin = (difference * r1.y + r1.x * inverse) * tangent;
+            aTangents.tangents[sumSquared].start.fCos = (difference * center.x - center.y * inverse) * tangent;
+            aTangents.tangents[sumSquared].start.fSin = (difference * center.y + center.x * inverse) * tangent;
         }
         aTangents.tangents[sumSquared].end.fCos = aTangents.tangents[sumSquared].start.fCos;
         aTangents.tangents[sumSquared].end.fSin = aTangents.tangents[sumSquared].start.fSin;
@@ -1577,14 +1577,14 @@ int BSNavmeshMath_ComputeTangentPoints(const Sphere& aSphereA, const Sphere& aSp
         if (direction == 0)
         {
             aTangents.tangents[sumSquared].direction = COUNTERCLOCKWISE;
-            aTangents.tangents[sumSquared].start.fCos = (sum * r1.x + r1.y * tangent2) * inverse2;
-            aTangents.tangents[sumSquared].start.fSin = (sum * r1.y - r1.x * tangent2) * inverse2;
+            aTangents.tangents[sumSquared].start.fCos = (sum * center.x + center.y * tangent2) * inverse2;
+            aTangents.tangents[sumSquared].start.fSin = (sum * center.y - center.x * tangent2) * inverse2;
         }
         else
         {
             aTangents.tangents[sumSquared].direction = CLOCKWISE;
-            aTangents.tangents[sumSquared].start.fCos = (sum * r1.x - r1.y * tangent2) * inverse2;
-            aTangents.tangents[sumSquared].start.fSin = (sum * r1.y + r1.x * tangent2) * inverse2;
+            aTangents.tangents[sumSquared].start.fCos = (sum * center.x - center.y * tangent2) * inverse2;
+            aTangents.tangents[sumSquared].start.fSin = (sum * center.y + center.x * tangent2) * inverse2;
         }
         aTangents.tangents[sumSquared].end.fCos = -aTangents.tangents[sumSquared].start.fCos;
         aTangents.tangents[sumSquared].end.fSin = -aTangents.tangents[sumSquared].start.fSin;

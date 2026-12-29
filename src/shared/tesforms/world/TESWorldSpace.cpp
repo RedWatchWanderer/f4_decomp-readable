@@ -2037,7 +2037,7 @@ void* TESWorldSpace_GetCellFromWorldCoord(void* a1, const float* pos)
     __asm__("?TESWorldSpace_GetCellFromWorldCoord@ns_TESWorldSpace_GetCellFromWorldCoord@@YAHPEAXPEBM@Z");
 void* TESWorldSpace_GetCellFromWorldCoord(void* a1, const float* pos)
 #else
-int TESWorldSpace_GetCellFromWorldCoord(void* a1, const float* pos)
+int TESWorldSpace_GetCellFromWorldCoord(void* self, const float* pos)
 #endif
 {
     float x = pos[0];
@@ -2058,7 +2058,7 @@ int TESWorldSpace_GetCellFromWorldCoord(void* a1, const float* pos)
         return 0;
 
     int packed = ((short)cellX << 16) | (unsigned short)cellZ;
-    return TESWorldSpace_GetCellFromKey(a1, packed);
+    return TESWorldSpace_GetCellFromKey(self, packed);
 }
 }   // namespace ns_TESWorldSpace_GetCellFromWorldCoord
 
@@ -2413,14 +2413,14 @@ namespace ns_TESWorldSpace_UpdateLargeRefData {
 uint64_t BGSLargeRefData_ClearAllOverlapData(uint64_t);
 uint64_t TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(uint64_t, uint64_t, uint32_t);
 
-uint64_t TESWorldSpace_UpdateLargeRefData(uint64_t arg1)
+uint64_t TESWorldSpace_UpdateLargeRefData(uint64_t self)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
-    BGSLargeRefData_ClearAllOverlapData(arg1 + 0x258);
+    BGSLargeRefData_ClearAllOverlapData(self + 0x258);
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
-    outputValue1 = arg1 + 0x258;
-    const uint64_t callResult2 = TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(arg1, reinterpret_cast<uintptr_t>(&outputValue2), 0);
+    outputValue1 = self + 0x258;
+    const uint64_t callResult2 = TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, reinterpret_cast<uintptr_t>(&outputValue2), 0);
     return callResult2;
 }
 }   // namespace ns_TESWorldSpace_UpdateLargeRefData
@@ -3003,8 +3003,8 @@ void TESWorldSpace_FindClosestLandingZones(void*, Arg1* apArg1, Arg2* apArg2, Ar
 	kLocalm38.f8 = v2;
 	TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(v2, &kLocalm38);
 	apArg2->u0 = kLocalm38.u10;
-	unsigned __int64 v3 = kLocalm38.u20;
-	apArg3->u0 = v3;
+	unsigned __int64 u202 = kLocalm38.u20;
+	apArg3->u0 = u202;
 }
 }   // namespace ns_TESWorldSpace_FindClosestLandingZones
 
@@ -4668,18 +4668,18 @@ void BSSimpleList_TESObjectREFR_dtor(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t argument1,uint64_t argument2,uint64_t *argument3)
+uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t self,uint64_t parameter0,uint64_t *apList)
 
 {
   int64_t value1;
   int64_t value2;
 
-  if (argument3 != (uint64_t *)0x0) {
-    value1 = argument3[1];
+  if (apList != (uint64_t *)0x0) {
+    value1 = apList[1];
     while (value1 != 0) {
-      value1 = *(int64_t *)(argument3[1] + 8);
-      *(uint64_t *)(argument3[1] + 8) = 0;
-      value2 = argument3[1];
+      value1 = *(int64_t *)(apList[1] + 8);
+      *(uint64_t *)(apList[1] + 8) = 0;
+      value2 = apList[1];
       if (value2 != 0) {
         BSSimpleList_TESObjectREFR_dtor((uint64_t)(value2));
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4687,14 +4687,14 @@ uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t argument1,uint64_t
         }
         MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
       }
-      argument3[1] = value1;
+      apList[1] = value1;
     }
-    *argument3 = 0;
-    BSSimpleList_TESObjectREFR_dtor((uint64_t)(argument3));
+    *apList = 0;
+    BSSimpleList_TESObjectREFR_dtor((uint64_t)(apList));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(argument3),(uint64_t)(0));
+    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(apList),(uint64_t)(0));
   }
   return 1;
 }
@@ -5993,12 +5993,12 @@ extern "C" {
     void TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(void* param_rcx, void* param_rdx, uint32_t param_r8);
 }
 
-void TESWorldSpace_ForEachReference_LargeRefDataUpdateFunc(void* param_rcx, void* param_rdx)
+void TESWorldSpace_ForEachReference_LargeRefDataUpdateFunc(void* self, void* arFunc)
 {
-    void* param_rdx_ptr = param_rdx;
+    void* param_rdx_ptr = arFunc;
     uint32_t param_r8_zero = 0;
 
-    TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(param_rcx, &param_rdx_ptr, param_r8_zero);
+    TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, &param_rdx_ptr, param_r8_zero);
 }
 }   // namespace ns_TESWorldSpace_ForEachReference_LargeRefDataUpdateFunc
 
@@ -6940,13 +6940,13 @@ struct Obj {
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_InitialSetup(Obj* self, int a2, int a3);
 // Zero-initializes the object, constructs its array base, and configures it.
-Obj* BSScrapArray_WorldSkyCellSaveData_ctor_uint(Obj* self, int a2, int a3)
+Obj* BSScrapArray_WorldSkyCellSaveData_ctor_uint(Obj* self, int auiReserveSize, int auiInitialSize)
 {
     self->f0 = 0;
     self->f8 = 0;
     self->f10 = 0;
     BSTArrayBase_ctor(&self->base);
-    BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_InitialSetup(self, a2, a3);
+    BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_InitialSetup(self, auiReserveSize, auiInitialSize);
     return self;
 }
 }   // namespace ns_BSScrapArray_WorldSkyCellSaveData_ctor_uint
@@ -7688,11 +7688,11 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 extern unsigned char NiTMapBase_vftable_TESWorldSpace[];
 
-uint64_t NiTMapBase_dtor_TESWorldSpace(uint64_t arg1)
+uint64_t NiTMapBase_dtor_TESWorldSpace(uint64_t self)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_TESWorldSpace);
+    *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_TESWorldSpace);
     NiTMapBase_RemoveAll_TESWorldSpace();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     return NiFree_NiMemoryDefines(value3);
 }
 }   // namespace ns_NiTMapBase_dtor_TESWorldSpace

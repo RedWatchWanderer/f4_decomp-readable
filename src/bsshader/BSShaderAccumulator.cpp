@@ -12,6 +12,7 @@
 #include "shared/RenderTargetManager.h"
 #include "NiTransform.h"
 #include "shared/NiColorA.h"
+#include "fields/BSShaderAccumulator.h"
 
 // @f4 0x14282cdd0
 namespace ns_BSShaderAccumulator_dtor {
@@ -742,21 +743,21 @@ bool BSShaderAccumulator::RegisterObject_Standard(BSShaderAccumulator* apAccumul
 namespace ns_BSShaderAccumulator_RegisterObject_Interface {
 uint64_t BSPointerAllocator_Allocate(uint64_t);
 
-uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t arg1, uint64_t arg2)
+uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uint64_t apGeometry)
 {
-    const uint64_t callResult251 = BSPointerAllocator_Allocate((arg1 + 0x28));
-    *reinterpret_cast<uint64_t*>(callResult251 + 0x10) = arg2;
+    const uint64_t callResult251 = BSPointerAllocator_Allocate((apAccumulator + 0x28));
+    *reinterpret_cast<uint64_t*>(callResult251 + 0x10) = apGeometry;
     *reinterpret_cast<uint64_t*>(callResult251) = 0;
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
     *reinterpret_cast<uint64_t*>(callResult251 + 0x8) = value411;
-    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
     if (!(value491 == 0)) {
         *reinterpret_cast<uint64_t*>(value491) = callResult251;
     } else {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = callResult251;
+        *reinterpret_cast<uint64_t*>(apAccumulator + 0x18) = callResult251;
     }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x28) + 1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = callResult251;
+    *reinterpret_cast<uint32_t*>(apAccumulator + 0x28) = (*reinterpret_cast<const uint32_t*>(apAccumulator + 0x28) + 1);
+    *reinterpret_cast<uint64_t*>(apAccumulator + 0x20) = callResult251;
     return 1;
 }
 }   // namespace ns_BSShaderAccumulator_RegisterObject_Interface
@@ -776,19 +777,19 @@ namespace ns_BSShaderAccumulator_RegisterObject_ScreenSplatter {
 extern uint32_t BSShaderManager_St_uiFrameCount;
 void BSBatchRenderer_RegisterPassGeometryGroup(uint64_t, uint64_t, uint32_t, uint64_t);
 
-bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t arg1,uint64_t arg2,int64_t *arg3)
+bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uint64_t apGeometry,int64_t *apShaderProp)
 {
   int64_t value1;
   int64_t *value2;
 
   value2 = (int64_t *)
-           (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*arg3 + 0x158))((uint64_t)(arg3), (uint64_t)(arg2), (uint64_t)(*(uint32_t *)(arg1 + 0x560)), (uint64_t)(arg1))
+           (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*apShaderProp + 0x158))((uint64_t)(apShaderProp), (uint64_t)(apGeometry), (uint64_t)(*(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode), (uint64_t)(apAccumulator))
   ;
   if ((value2 != (int64_t *)0x0) && (*value2 != 0)) {
-    *(uint32_t *)(arg3 + 0xc) = BSShaderManager_St_uiFrameCount;
+    *(uint32_t *)(apShaderProp + 0xc) = BSShaderManager_St_uiFrameCount;
     for (value1 = *value2; value1 != 0; value1 = *(int64_t *)(value1 + 0x38)) {
       if (*(int *)(value1 + 0x48) != -1) {
-        BSBatchRenderer_RegisterPassGeometryGroup((uint64_t)(arg1 + 200), (uint64_t)(value1), (uint32_t)(0xffffffff), (uint64_t)(0));
+        BSBatchRenderer_RegisterPassGeometryGroup((uint64_t)(apAccumulator + 200), (uint64_t)(value1), (uint32_t)(0xffffffff), (uint64_t)(0));
       }
     }
   }

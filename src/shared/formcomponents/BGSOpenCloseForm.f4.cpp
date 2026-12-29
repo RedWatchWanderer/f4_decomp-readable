@@ -307,7 +307,7 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
     uint8_t *self;
     uint8_t *v5;
     uint8_t *v6;
-    uint8_t *v7;
+    uint8_t *handle;
     int64_t *v8;
     uint64_t v9;
     bool v10;
@@ -325,8 +325,8 @@ void BGSOpenCloseForm::AutoCloseRef(TESObjectREFR * apRef)
             }
             v6 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x50, 0, false)));
             if (v6 != (uint8_t *)0x0) {
-                v7 = TESObjectREFR_GetHandle(a1,(uint8_t *)(&home_8));
-                v8 = (int64_t *)BSAutoCloseController_ctor(v6,v7);
+                handle = TESObjectREFR_GetHandle(a1,(uint8_t *)(&home_8));
+                v8 = (int64_t *)BSAutoCloseController_ctor(v6,handle);
             }
             else {
                 v8 = (int64_t *)0x0;

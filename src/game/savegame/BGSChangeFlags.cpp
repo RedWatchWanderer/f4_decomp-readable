@@ -315,9 +315,9 @@ QueryFlags BGSChangeFlags_GetUnrevertibleChanges(uint32_t flags, uint32_t mask, 
 namespace ns_BGSChangeFlags_lambda_bc4bdd05_ctor {
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
-void* BGSChangeFlags_lambda_bc4bdd05_ctor(void* self, void* a2, void* a3, void* a4)
+void* BGSChangeFlags_lambda_bc4bdd05_ctor(void* self, void* _AeNewPriority, void* a3, void* a4)
 {
-    *(int*)((char*)self + 0) = *(int*)((char*)a2 + 0);
+    *(int*)((char*)self + 0) = *(int*)((char*)_AeNewPriority + 0);
     return self;
 }
 }   // namespace ns_BGSChangeFlags_lambda_bc4bdd05_ctor

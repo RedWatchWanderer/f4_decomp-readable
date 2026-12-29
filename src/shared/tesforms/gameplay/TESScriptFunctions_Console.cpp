@@ -57,6 +57,7 @@
 #include "BSTEventSource.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "SEX.h"
+#include "fields/TESObjectREFR.h"
 
 // @f4 0x1405179d0
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
@@ -711,11 +712,11 @@ extern unsigned char str_Off[];
 extern unsigned char str_On[];
 extern unsigned char str_Collision_s[];
 
-uint8_t Script_ToggleCollisionFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject)
 {
-    if (!(arg3 == 0)) {
-        const uint64_t callResult171 = TESObjectREFR_GetNoCollision(arg3);
-        TESObjectREFR_SetNoCollision(arg3, static_cast<uint8_t>(callResult171) == 0);
+    if (!(apRefObject == 0)) {
+        const uint64_t callResult171 = TESObjectREFR_GetNoCollision(apRefObject);
+        TESObjectREFR_SetNoCollision(apRefObject, static_cast<uint8_t>(callResult171) == 0);
     } else {
         const uint64_t value431 = tes_2;
         TES_ToggleCollision(value431);
@@ -1090,7 +1091,7 @@ bool Script::ToggleLODLandFunction(SCRIPT_PARAMETER const* apParameters, char co
             {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Re-enabling LOD.");
                 BGSTerrainManager_RestoreCullState(pManager);
-                goto finished;
+                return true;
             }
             bToggleWater = false;
         }
@@ -1155,7 +1156,6 @@ bool Script::ToggleLODLandFunction(SCRIPT_PARAMETER const* apParameters, char co
             }
         }
     }
-finished:
     return true;
 }
 }   // namespace ns_Script_ToggleLODLandFunction
@@ -2783,7 +2783,7 @@ extern "C" uint8_t ImageSpaceEffectSunbeams_bEnabled;
 
 bool Script_ParseParameters(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, void* a6, char* b4, char* b2, char* b1, char* b3);
 
-bool Script_ToggleSunbeams(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8) {
+bool Script_ToggleSunbeams(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset) {
     char buf1[512];
     char buf2[512];
     char buf3[512];
@@ -2792,7 +2792,7 @@ bool Script_ToggleSunbeams(void* a1, void* a2, void* a3, void* a4, void* a5, voi
     buf1[0] = 0;
     buf2[0] = 0;
     buf4[0] = 0;
-    if (!a1 || Script_ParseParameters(a1, a2, a8, a3, a4, a5, a6, buf4, buf2, buf1, buf3)) {
+    if (!apParameters || Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, buf4, buf2, buf1, buf3)) {
         ImageSpaceEffectSunbeams_bEnabled = (ImageSpaceEffectSunbeams_bEnabled == 0);
         return true;
     }
@@ -8350,30 +8350,30 @@ extern uint8_t * pSaveLoadManager;
 uint8_t BSFixedString_ctor(uint8_t *);
 void BSFixedString_dtor(uint8_t *);
 
-bool Script_SetDisplayPlayerID(uint8_t *a1,char *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uint8_t *a6,float *a7, uint32_t *a8)
+bool Script_SetDisplayPlayerID(uint8_t *apParameters,char *apCompiledParams,uint8_t *apRefObject, uint8_t *apContainer,uint8_t *apScript,uint8_t *apScriptLocals,float *afReturnValue, uint32_t *auiOffset)
 {
     bool v1;
-    uint32_t v2;
+    uint32_t strtoui;
     char *v3;
     uint64_t home_8;
     char *s218 [2];
     char s208 [512];
 
     s208[0] = '\0';
-    if (a1 != (uint8_t *)0x0) {
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(a1), (char const *)(a2), *(unsigned int *)(a8), (TESObjectREFR *)(a3), (TESObjectREFR *)(a4), (Script *)(a5), (ScriptLocals *)(a6), s208);
+    if (apParameters != (uint8_t *)0x0) {
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), s208);
         if (!v1) {
             return false;
         }
     }
     s218[0] = (char *)0x0;
-    v2 = (uint32_t)(_strtoui64(s208,s218,0x10));
-    ((BGSSaveLoadManager *)(pSaveLoadManager))->ChangeDisplayPlayerID(v2 & 0xffffffff);
-    if ((int)v2 != 0) {
+    strtoui = (uint32_t)(_strtoui64(s208,s218,0x10));
+    ((BGSSaveLoadManager *)(pSaveLoadManager))->ChangeDisplayPlayerID(strtoui & 0xffffffff);
+    if ((int)strtoui != 0) {
         BSFixedString_ctor((uint8_t *)(&home_8));
-        ((BGSSaveLoadManager *)(pSaveLoadManager))->GetDisplayPlayerName(v2 & 0xffffffff, *(BSFixedString *)((uint8_t *)(&home_8)));
+        ((BGSSaveLoadManager *)(pSaveLoadManager))->GetDisplayPlayerName(strtoui & 0xffffffff, *(BSFixedString *)((uint8_t *)(&home_8)));
         v3 = ((char *)(((BSFixedString *)((uint8_t *)(&home_8)))->QString()));
-        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("SaveGame list filtered for player ID %08X ('%s')"), v2 & 0xffffffff, v3);
+        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("SaveGame list filtered for player ID %08X ('%s')"), strtoui & 0xffffffff, v3);
         BSFixedString_dtor((uint8_t *)(&home_8));
     }
     else {
@@ -9972,17 +9972,17 @@ uint8_t Script_ReloadCurrentWeather(void)
 {
   int64_t *value1;
   int64_t value2;
-  uint64_t value3;
+  uint64_t threadSafeFile;
 
   value2 = Sky_GetInstance();
   value1 = *(int64_t **)(value2 + 0x48);
   value2 = TESForm_GetFile((uint64_t)(value1),(uint32_t)(0xffffffff));
   if (value2 != 0) {
-    value3 = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
-    TESFile_OpenTES((uint64_t)(value3),(uint64_t)(0),(uint64_t)(0));
-    TESFile_FindForm((uint64_t)(value3),(uint64_t)(value1));
+    threadSafeFile = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
+    TESFile_OpenTES((uint64_t)(threadSafeFile),(uint64_t)(0),(uint64_t)(0));
+    TESFile_FindForm((uint64_t)(threadSafeFile),(uint64_t)(value1));
     (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x40)))((uint64_t)(value1));
-    (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(value3));
+    (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x48)))((uint64_t)(value1), (uint64_t)(threadSafeFile));
   }
   return 1;
 }
@@ -11736,7 +11736,7 @@ process:
         ConsoleData* data = pdata.p;
         data->m30 = stream;
         int handleBits;
-        if (apRefObject != 0 && (*(uint32_t*)((uint8_t*)apRefObject + 0x28) & 0x3ff) == 0)
+        if (apRefObject != 0 && (((fields::TESObjectREFR *)apRefObject)->m_uiRefCount & 0x3ff) == 0)
         {
             handleBits = BSUntypedPointerHandle_21_5_hNull;
         }
@@ -12577,11 +12577,11 @@ bool Script_ParseParameters(void* context, void* source, void* data, void* tag,
 void BSResource_RegisterPrefix(char* destination, const char* suffix, uint32_t flags);
 
 bool Script_RegisterPrefix(void* context, void* source, void* data, void* tag,
-                   void* arg5, void* arg6, void* unused, void* data8)
+                   void* apScript, void* apScriptLocals, void* unused, void* data8)
 {
     char path[0x200] = {0};
 
-    bool succeeded = Script_ParseParameters(context, source, data8, data, tag, arg5, arg6, path);
+    bool succeeded = Script_ParseParameters(context, source, data8, data, tag, apScript, apScriptLocals, path);
     if (succeeded == true) {
         size_t length = strlen(path);
         if (length != 0 && length < 260) {
@@ -16315,21 +16315,21 @@ unsigned char Script_SwitchSkeletonFunction(unsigned __int64 auiArg0, unsigned _
 {
 	Localm18 kLocalm18;
 	kLocalm18.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, apArg2, auiArg3, auiArg4, auiArg5, &kLocalm18);
+	unsigned char parseParameters = Script_ParseParameters(auiArg0, auiArg1, auiArg7, apArg2, auiArg3, auiArg4, auiArg5, &kLocalm18);
 	unsigned __int64 v2;
-	v2 = r0;
-	if ((unsigned char)r0)
+	v2 = parseParameters;
+	if ((unsigned char)parseParameters)
 	{
 	unsigned __int64 v1;
-	v1 = r0;
+	v1 = parseParameters;
 	if (apArg2)
 	{
 	unsigned __int64 v0;
-	v0 = r0;
+	v0 = parseParameters;
 	if ((apArg2->u1a == 0x41 ? apArg2 : 0))
 	{
-	unsigned __int64 r1 = Actor_SetHasChargenSkeleton(apArg2, kLocalm18.u0 > 0, 1);
-	v0 = r1;
+	unsigned __int64 setHasChargenSkeleton = Actor_SetHasChargenSkeleton(apArg2, kLocalm18.u0 > 0, 1);
+	v0 = setHasChargenSkeleton;
 	}
 	v1 = v0;
 	}
@@ -16347,14 +16347,14 @@ uint64_t Workshop_DumpPowerGrids(uint64_t);
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern unsigned char str_No_Workshop_or_workshop_item_provided[];
 
-uint8_t Script_DumpPowerGridsFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint8_t Script_DumpPowerGridsFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject)
 {
-    if (arg3 == 0) {
+    if (apRefObject == 0) {
         const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         const uint64_t callResult1 = ConsoleLog_PrintLine(value1, reinterpret_cast<uintptr_t>(str_No_Workshop_or_workshop_item_provided));
         return 1;
     }
-    const uint64_t callResult1 = Workshop_DumpPowerGrids(arg3);
+    const uint64_t callResult1 = Workshop_DumpPowerGrids(apRefObject);
     if (static_cast<uint8_t>(callResult1) != 0) {
         return 1;
     }
@@ -16395,7 +16395,7 @@ public:
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) char Script_m_bSystemOutput;
 
-bool Script_SetBoneTintRegionFunction(uint8_t *a1,char *a2,uint8_t *a3,uint8_t *a4, uint8_t *a5,uint8_t *a6,float *a7,uint32_t *a8)
+bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,char *apCompiledParams,uint8_t *apRefObject,uint8_t *apContainer, uint8_t *apScript,uint8_t *apScriptLocals,float *afReturnValue,uint32_t *auiOffset)
 {
     bool v1;
     uint32_t SVar2;
@@ -16404,14 +16404,14 @@ bool Script_SetBoneTintRegionFunction(uint8_t *a1,char *a2,uint8_t *a3,uint8_t *
     uint8_t *this_00;
     uint32_t home_18;
 
-    if (a3 != (uint8_t *)0x0) {
+    if (apRefObject != (uint8_t *)0x0) {
         home_18 = 0x7fffffff;
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(a1), (char const *)(a2), *(unsigned int *)(a8), (TESObjectREFR *)(a3), (TESObjectREFR *)(a4), (Script *)(a5), (ScriptLocals *)(a6), &home_18);
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &home_18);
         if (!v1) {
             return false;
         }
-        self = (uint8_t *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)a3 + 0x488))(a3);
-        this_00 = *(uint8_t **)(a3 + 0xe0);
+        self = (uint8_t *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)apRefObject + 0x488))(apRefObject);
+        this_00 = *(uint8_t * *)&((fields::TESObjectREFR *)apRefObject)->data_pObjectReference;
         if ((this_00 == (uint8_t *)0x0) || (this_00[0x1a] != (uint8_t)0x2d)) {
             this_00 = (uint8_t *)0x0;
         }
@@ -16419,7 +16419,7 @@ bool Script_SetBoneTintRegionFunction(uint8_t *a1,char *a2,uint8_t *a3,uint8_t *
             SVar2 = ((uint32_t)(((TESActorBase *)(this_00))->GetSex()));
             v3 = ((uint8_t *)(((TESRace *)(self))->GetFacialBoneRegionByIndex((SEX)(SVar2), home_18)));
             if (v3 != (uint8_t *)0x0) {
-                BSFaceGenUtils::AddBoneTint((TESObjectREFR *)(a3), *(int *)(v3 + 0x88));
+                BSFaceGenUtils::AddBoneTint((TESObjectREFR *)(apRefObject), *(int *)(v3 + 0x88));
                 return true;
             }
         }
@@ -16587,13 +16587,13 @@ uint64_t PlayerCamera_PlayDialogueCameraEventCam(uint64_t, uint64_t, uint64_t, u
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
-uint8_t Script_PlayEventCamera(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6, uint64_t arg7, uint64_t arg8)
+uint8_t Script_PlayEventCamera(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
     outputValue1 = static_cast<uint64_t>(0);
     outputValue2 = static_cast<uint64_t>(0);
-    const uint64_t callResult1 = Script_ParseParameters(arg1, arg2, arg8, arg3, arg4, arg5, arg6, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t callResult1 = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(&outputValue2));
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
         const uint64_t value4 = outputValue1;
         if (!(value4 == 0)) {
@@ -16637,12 +16637,12 @@ unsigned char Script_HasSharedPowerGridFunction(unsigned __int64 auiArg0, unsign
 {
 	Localm88 kLocalm88;
 	kLocalm88.u0 = 0;
-	unsigned char r0 = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
-	if ((unsigned char)r0)
+	unsigned char parseParameters = Script_ParseParameters(auiArg0, auiArg1, auiArg7, auiArg2, auiArg3, auiArg4, auiArg5, &kLocalm88);
+	if ((unsigned char)parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&kLocalm88.k10, auiArg2);
-	unsigned char r2 = Script_HasSharedPowerGridConditionFunction(&kLocalm88.k10, kLocalm88.u0, 0, auiArg6);
-	return (unsigned char)r2;
+	unsigned char hasSharedPowerGridConditionFunction = Script_HasSharedPowerGridConditionFunction(&kLocalm88.k10, kLocalm88.u0, 0, auiArg6);
+	return (unsigned char)hasSharedPowerGridConditionFunction;
 	}
 	return 1;
 }
@@ -17820,7 +17820,7 @@ uint64_t TaskQueueInterface_QueueGetWorkshopBudgetCounts(uint64_t, uint32_t, uin
 
 extern uint64_t TaskQueueInterface_pInstance;
 
-uint8_t Script_CalculateWorkshopBudgetFunction(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint8_t Script_CalculateWorkshopBudgetFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer)
 {
     uint32_t outputValue1;
     uint32_t outputValue2;
@@ -17828,7 +17828,7 @@ uint8_t Script_CalculateWorkshopBudgetFunction(uint64_t arg1, uint64_t arg2, uin
     uint32_t outputValue4;
     outputValue4 = 0;
     outputValue3 = 0;
-    Workshop_GetLoadedCounts(reinterpret_cast<uintptr_t>(&outputValue4), reinterpret_cast<uintptr_t>(&outputValue3), arg3, arg4);
+    Workshop_GetLoadedCounts(reinterpret_cast<uintptr_t>(&outputValue4), reinterpret_cast<uintptr_t>(&outputValue3), apRefObject, apContainer);
     outputValue2 = 0;
     outputValue1 = 0;
     Workshop_ScrapAll(reinterpret_cast<uintptr_t>(&outputValue2), reinterpret_cast<uintptr_t>(&outputValue1));

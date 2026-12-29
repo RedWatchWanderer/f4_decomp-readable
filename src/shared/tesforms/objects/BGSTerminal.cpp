@@ -1182,21 +1182,21 @@ uint64_t TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTermina
 void TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote(uint64_t, uint64_t, uint64_t);
 void TESCondition_InitItem(uint64_t, uint64_t);
 
-uint64_t BGSTerminal_lambda_9ea1470d_operator_call(uint64_t *argument1,int64_t argument2)
+uint64_t BGSTerminal_lambda_9ea1470d_operator_call(uint64_t *self,int64_t arItem)
 
 {
-  char value1;
+  char bGSTerminal;
 
-  if ((*(uint8_t *)(argument2 + 0x22) & 4) != 0) {
-    value1 = (char)(TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal((uint64_t)(argument2 + 0x10),(uint64_t)(argument1[1]),(uint64_t)(*argument1)));
-    if (value1 == '\0') goto finish;
+  if ((*(uint8_t *)(arItem + 0x22) & 4) != 0) {
+    bGSTerminal = (char)(TESForm_InitItemTT_BGSTerminal_TESForm_DefaultFormIDResolver_BGSTerminal((uint64_t)(arItem + 0x10),(uint64_t)(self[1]),(uint64_t)(*self)));
+    if (bGSTerminal == '\0') goto finish;
   }
-  if ((*(uint8_t *)(argument2 + 0x22) & 0x20) != 0) {
-    TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote((uint64_t)(argument2 + 0x10),(uint64_t)(argument1[1]),(uint64_t)(*argument1));
+  if ((*(uint8_t *)(arItem + 0x22) & 0x20) != 0) {
+    TESForm_InitItemTT_BGSNote_TESForm_DefaultFormIDResolver_BGSNote((uint64_t)(arItem + 0x10),(uint64_t)(self[1]),(uint64_t)(*self));
   }
 finish:
-  TESCondition_InitItem((uint64_t)(argument2 + 0x18),(uint64_t)(*argument1));
-  *(int *)argument1[2] = *(int *)argument1[2] + 1;
+  TESCondition_InitItem((uint64_t)(arItem + 0x18),(uint64_t)(*self));
+  *(int *)self[2] = *(int *)self[2] + 1;
   return 1;
 }
 }   // namespace ns_BGSTerminal_lambda_9ea1470d_operator_call
@@ -1627,16 +1627,16 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(int64_t *self)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -1644,11 +1644,11 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(int64_t *argum
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    *(uint32_t *)(argument1 + 2) = 0;
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
+    *(uint32_t *)(self + 2) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
-  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  BSTArrayBase_dtor((uint64_t)(self + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(self));
   return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor
@@ -2016,14 +2016,14 @@ extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 extern void BGSLocalizedString_ctor(void*);
 extern void TESCondition_ctor(void*);
 
-uint32_t BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Add(LocalS1* a1) {
+uint32_t BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Add(LocalS1* self) {
     BSTArrayAllocatorFunctor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.m_o8 = a1;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&a1->m_o10, &functor, a1->m_o8, 0x10);
+    functor.m_o8 = self;
+    uint32_t idx = BSTArrayBase_AddUninitialized(&self->m_o10, &functor, self->m_o8, 0x10);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != (uint32_t)-1) {
-        Elem* e = &a1->m_o0[idx];
+        Elem* e = &self->m_o0[idx];
         if (e) {
             BGSLocalizedString_ctor(e);
             TESCondition_ctor(e->m_o8);
@@ -2137,16 +2137,16 @@ void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
@@ -2154,10 +2154,10 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(int64_t *argu
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }
@@ -2170,16 +2170,16 @@ void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(int64_t *self,char abFreeMemory)
 
 {
   int64_t value1;
   uint64_t value2;
 
-  value1 = *argument1;
+  value1 = *self;
   if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+    if (*(uint32_t *)(self + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(self + 2);
       do {
         BGSTerminal_MenuItem_ClearExistingResult((uint64_t)(value1));
         TESCondition_dtor((uint64_t)(value1 + 0x18));
@@ -2189,10 +2189,10 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(int64_t *argument
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    if (abFreeMemory != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
     }
-    *(uint32_t *)(argument1 + 2) = 0;
+    *(uint32_t *)(self + 2) = 0;
   }
   return;
 }

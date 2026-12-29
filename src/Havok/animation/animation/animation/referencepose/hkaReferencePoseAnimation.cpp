@@ -70,14 +70,14 @@ struct Context_1419ae5c0 {
 void hkaReferencePoseAnimation_samplePartialWithDataChunks(uint32_t arg1, uint32_t arg2, void* arg3, void* arg4,
                    Context_1419ae5c0* context, uint32_t arg6, void* arg7, void* arg8);
 
-void hkaReferencePoseAnimation_samplePartialTracks(MainObject_1419ae5c0* object, void* arg2, uint32_t arg3,
-                   void* arg4, uint32_t arg5, void* arg6)
+void hkaReferencePoseAnimation_samplePartialTracks(MainObject_1419ae5c0* object, void* time, uint32_t maxNumTransformTracks,
+                   void* transformTracksOut, uint32_t maxNumFloatTracks, void* floatTracksOut)
 {
     SubObject_1419ae5c0* __restrict sub = object->unk38;
     Context_1419ae5c0 context;
     context.object = object;
     context.size = 0x40;
-    hkaReferencePoseAnimation_samplePartialWithDataChunks(arg3, arg5, sub->unk38, sub->unk48, &context, 1, arg4, arg6);
+    hkaReferencePoseAnimation_samplePartialWithDataChunks(maxNumTransformTracks, maxNumFloatTracks, sub->unk38, sub->unk48, &context, 1, transformTracksOut, floatTracksOut);
 }
 }   // namespace ns_hkaReferencePoseAnimation_samplePartialTracks
 
