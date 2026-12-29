@@ -724,7 +724,6 @@ uint32_t CombatAreaShape_GetObjectType()
 namespace ns_CombatAreaReference_SaveGame {
 struct BGSSaveGameBuffer;
 struct TESObjectREFR;
-struct AITimer;
 struct CombatMathUtilitiesShape;
 
 struct BSPointerHandle_TESObjectREFR

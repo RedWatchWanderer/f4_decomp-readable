@@ -1,6 +1,5 @@
 // Functions of bspathfinding/BSVirtualPathingNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -137,6 +136,14 @@ public:
     T* pPtr;
 };
 
+class BSPathingLocation
+{
+public:
+    uint8_t pad00[40];
+    uint16_t usTriangle;
+    uint8_t uiFlags;
+    uint8_t uiClientData;
+};
 
 class MovementMessage;
 

@@ -12666,6 +12666,19 @@ public:
     virtual void Exit(CombatBehaviorThread* apThread) const = 0;
 };
 
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis() throw();
+    long refCount;
+    long DecRefCount()
+    {
+        long remaining = _InterlockedDecrement(&refCount);
+        if (!remaining)
+            DeleteThis();
+        return remaining;
+    }
+};
 
 class CombatCoverReference {
 public:
@@ -12762,6 +12775,21 @@ void Buffer_Seek(void* unused, Buffer* buffer)
 
 // @f4 0x1410ece00
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Exit {
+// The base of reference-counted engine objects.  src: RTTI
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&refCount) == 0) {
+            DeleteThis();
+        }
+    }
+
+    long refCount;
+};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 template <class T>

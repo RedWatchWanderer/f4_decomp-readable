@@ -1,9 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiParticleSystem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiRefObject.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
-#include "NiTransform.h"
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
@@ -429,6 +427,21 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteSelf(); // inferred name
+    long uiRefCount;
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    long DecRefCount()
+    {
+        long count = _InterlockedDecrement(&uiRefCount);
+        if (!count)
+            DeleteSelf();
+        return count;
+    }
+};
 template <class T>
 class NiPointer
 {
@@ -471,6 +484,12 @@ public:
 };
 
 
+struct NiTransform
+{
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
 class NiAVObject : public NiObjectNET
 {
 public:

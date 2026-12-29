@@ -1,5 +1,6 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -36,15 +37,6 @@ struct BSSpinCount {
     }
 
     uint32_t uiCount;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 class BSAutoWriteLock {

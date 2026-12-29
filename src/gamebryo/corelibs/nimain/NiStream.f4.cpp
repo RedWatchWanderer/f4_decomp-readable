@@ -20,6 +20,17 @@
 
 // @f4 0x141bb92f0
 namespace ns_NiStream_InsertObject {
+class NiObject {
+public:
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    long m_uiRefCount;
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount() {
+        uint32_t newRefCount = _InterlockedDecrement(&m_uiRefCount);
+        if (newRefCount == 0) DeleteThis();
+    }
+};
 template<class T> class NiPointer {
 public:
     T* m_pObject;
@@ -80,6 +91,12 @@ void NiStream::InsertObject(NiObject* pkObject) {
 
 // @f4 0x141bb93c0
 namespace ns_NiStream_RemoveObject {
+// src: PDB 1.10.155 (class, member, method and parameter names, bases, layouts and virtual slots of the stand-in types)
+class NiObject : public NiRefObject
+{
+public:
+    virtual ~NiObject();
+};
 
 // src: PDB 1.10.155 (the class template and its members; template parameter name ours)
 template <class T>
@@ -626,6 +643,17 @@ void NiStream::LoadCStringAsFixedString(BSFixedString& kString)
 
 // @f4 0x141bb9d40
 namespace ns_NiStream_RegisterSaveObject {
+class NiObject {
+public:
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount() {
+        unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
+        if (newRefCount == 0) DeleteThis();
+    }
+};
 
 template<class T> class NiPointer {
 public:
@@ -721,6 +749,12 @@ namespace ns_NiStream_ChangeObject {
 // src: PC_PDB_2019 0x141bb9e80
 // src: New Vegas twin NiStream::ChangeObject (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
 
+class NiObject : public NiRefObject
+{
+public:
+	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
+	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
+};
 
 template <class T>
 class NiPointer

@@ -1,6 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiSkinData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiMatrix3.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <cmath>
@@ -10,6 +9,10 @@
 namespace ns_NiSkinData_IsEqual {
 // src: PC_PDB_2019 0x141bcccb0
 
+class NiMatrix3 {
+public:
+    float m_pEntry[3][4];
+};
 
 class NiTransform {
 public:

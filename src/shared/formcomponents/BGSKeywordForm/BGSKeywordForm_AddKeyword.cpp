@@ -1,5 +1,4 @@
 #include "f4_common.h"
-#include "IKeywordFormBase.h"
 #include "BaseFormComponent.h"
 #include "Setting.h"
 
@@ -8,7 +7,11 @@
 
 class BGSKeyword;
 
-
+class IKeywordFormBase
+{
+public:
+    void* pVftable; // 0x08
+};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

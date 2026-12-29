@@ -1,6 +1,5 @@
 // Functions of game/script/bindings/BGSTESQuestBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -1464,6 +1463,15 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(Variable_14144bf
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int {
 // src: PC_PDB_2019 0x14144c460
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1913,6 +1921,15 @@ template bool NativeFunction1<TESQuest, bool, int>::StubHandler<bool, int, false
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings_2 {
 // src: PC_PDB_2019 0x14144c530
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

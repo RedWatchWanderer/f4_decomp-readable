@@ -1,6 +1,5 @@
 // Functions of bsmenu/DebugText in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stdarg.h>
@@ -593,6 +592,11 @@ extern "C" void DebugText_ClearFloatingText_NiAVObject(Cls* self, uint32_t value
 namespace ns_DebugText_ClearFloatingText_NiNode {
 // src: PC_PDB_2019 0x14211bc70
 
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

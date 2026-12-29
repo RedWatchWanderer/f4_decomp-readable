@@ -1,5 +1,6 @@
 // Functions of game/interface/menus/StatsMenuUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "ActorValue.h"
 #include <intrin.h>
 
 // @f4 0x140bc4c60
@@ -52,11 +53,6 @@ public:
 };
 class PlayerCharacter : public Actor {};
 extern PlayerCharacter *pPlayer_2;
-class ActorValue {
-public:
-  char values[464];
-  void *pRADS;
-};
 extern float EffectItem_GetMagnitude(const EffectItem *);
 extern int EffectItem_GetDuration(const EffectItem *);
 extern bool BGSEntryPoint_HandleEntryPoint(int, Actor *, ...);

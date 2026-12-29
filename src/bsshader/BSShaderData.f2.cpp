@@ -1,6 +1,5 @@
 // Functions of bsshader/BSShaderData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiPoint2.h"
 #include "BSTArray.h"
 
 // @f4 0x1427be6f0
@@ -11,6 +10,12 @@ namespace ns_BSShaderData_SetupDataLightingShader {
 // lighting material type on the stack, hands it to the property, then copies the
 // shared material settings (alpha, colours, texture offsets and scales).
 
+
+struct NiPoint2
+{
+    float x;
+    float y;
+};
 
 struct NiColor
 {

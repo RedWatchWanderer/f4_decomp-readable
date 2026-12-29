@@ -1,6 +1,5 @@
 // Functions of shared/formulas/GamePlayFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "IKeywordFormBase.h"
 #include "Setting.h"
 #include <intrin.h>
 
@@ -49,6 +48,11 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* instanceData) const;
+};
 
 class ActorValueOwner {
 public:

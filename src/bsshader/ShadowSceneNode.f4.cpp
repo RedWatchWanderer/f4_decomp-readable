@@ -1604,6 +1604,14 @@ class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
+// src: PDB 1.10.155 (virtual slots 0 to 39, the reference count)
+class NiTransform
+{
+public:
+    uint8_t unknown000[0x30];
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
 
 class NiFrustum
 {

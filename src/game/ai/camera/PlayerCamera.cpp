@@ -1,7 +1,5 @@
 // Functions of game/ai/camera/PlayerCamera in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiMatrix3.h"
-#include "NiPoint2.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
@@ -1311,6 +1309,11 @@ extern "C" void PlayerCamera_Get3rdPersonRootOffset(Obj* self, float* out)
 namespace ns_PlayerCamera_ModFreeRotation {
 // src: PC_PDB_2019 0x14124a730
 
+struct NiPoint2
+{
+	float x;
+	float y;
+};
 
 class TESCameraState
 {
@@ -3494,6 +3497,13 @@ void ForwardToTarget(ForwardingHolder* self, void* arg2, void* arg3, void* arg4)
 namespace ns_PlayerCamera_ApplyCameraShake {
 // src: PC_PDB_2019 0x14124c100
 
+class NiMatrix3
+{
+public:
+    float m_afEntry[3][3];
+
+    bool ToEulerAnglesXYZ(float& afX, float& afY, float& afZ) const;
+};
 
 class NiQuaternion
 {

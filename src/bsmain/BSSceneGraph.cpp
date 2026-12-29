@@ -1,7 +1,6 @@
 // Functions of bsmain/BSSceneGraph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "NiTransform.h"
 #include <stdint.h>
@@ -138,7 +137,6 @@ public:
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
 };
-struct NiPoint4 { float x, y, z, w; };
 template<class T, class Owner> struct NiTFlags { T Flags; };
 class NiAVObject : public NiObjectNET {
 public:

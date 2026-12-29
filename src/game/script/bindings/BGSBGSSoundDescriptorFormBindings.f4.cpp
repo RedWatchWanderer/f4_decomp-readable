@@ -1,6 +1,5 @@
 // Functions of game/script/bindings/BGSBGSSoundDescriptorFormBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -559,6 +558,15 @@ ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSo
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0 {
 // src: PC_PDB_2019 0x14144e400
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

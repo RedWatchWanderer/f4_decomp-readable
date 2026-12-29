@@ -6,6 +6,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValue.h"
 #include "MagicTarget.h"
 #include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
@@ -431,13 +432,6 @@ public:
     operator __m128() const { return _mm_load_ps(&x); }
 
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
-};
-
-// src: PDB 1.10.155 (member)
-class NiPoint4
-{
-public:
-    float m_pt[4];
 };
 
 
@@ -7650,15 +7644,6 @@ struct BSTEnumSet
     {
         return (bits >> flag) & 1;
     }
-};
-
-// src: PDB 1.10.155
-struct ActorValue
-{
-    unsigned char pad_0000[0x210];
-    ActorValueInfo* pROTATION_SPEED_CONDITION;
-    unsigned char pad_0218[0x20];
-    ActorValueInfo* pSPEED_MULT;
 };
 
 // src: PDB 1.10.155

@@ -247,6 +247,19 @@ void NiParticles_LoadBinary(Object_141bb6ac0* object, SaveData_141bb6ac0* data)
 namespace ns_NiParticles_LinkObject {
 // src: PC_PDB_2019 0x141bb6c50
 
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
+    void DecRefCount() {
+        long lCount = _InterlockedDecrement((long*)&m_uiRefCount);
+        if (lCount == 0) {
+            DeleteThis();
+        }
+    }
+    unsigned int m_uiRefCount;
+};
 
 template <class T> class NiPointer {
 public:

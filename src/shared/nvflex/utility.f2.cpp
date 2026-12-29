@@ -36,16 +36,6 @@ namespace ns_NVFlex_RandomRotation {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiPoint4: four floats, one padded matrix row)
-class NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
 
 namespace BSRandom
 {
@@ -110,6 +100,12 @@ Quaternion RandomQRotation() {
 namespace ns_ArrayPartitionRecursive_NVFlex {
 // src: PC_PDB_2019 0x14027d1e0
 
+class NiPoint3 {
+public:
+	float x;
+	float y;
+	float z;
+};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -165,6 +161,13 @@ template unsigned int ArrayPartitionRecursive<NiPoint3, NVFlex::ArrayQuickSortFu
 namespace ns_BSTScatterTableKernel_GetAt_NiPoint3_BSTScatterTableHeapAllocator {
 // src: PC_PDB_2019 0x14027d5e0
 
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy

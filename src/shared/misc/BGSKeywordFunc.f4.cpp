@@ -1,5 +1,6 @@
 // Functions of shared/misc/BGSKeywordFunc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -314,14 +315,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 
 class NiNode : public NiObject
 {
-};
-
-class NiExtraData : public NiObject
-{
-public:
-    virtual ~NiExtraData();
-
-    const char* m_kName;
 };
 
 namespace BSConnectPoint

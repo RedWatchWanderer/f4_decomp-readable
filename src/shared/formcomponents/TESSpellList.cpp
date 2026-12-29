@@ -1,6 +1,5 @@
 // Functions of shared/formcomponents/TESSpellList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -163,6 +162,12 @@ extern "C" void TESSpellList_FreeSpellList(Cls* self)
 
 // @f4 0x140167830
 namespace ns_TESSpellList_AddSpell_TESForm {
+// src: PC_PDB_2019 (form component hierarchy)
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
 
 class TESForm : public BaseFormComponent
 {
@@ -225,6 +230,11 @@ class SpellItem;
 class TESLevSpell;
 class TESShout;
 
+class BaseFormComponent
+{
+public:
+	const void* const* vtable;
+};
 
 class TESSpellList : public BaseFormComponent
 {
@@ -512,6 +522,12 @@ public:
     TESForm* pForm;                 // 28
 };
 
+// src: RTTI (BaseFormComponent)
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
 
 // src: PC_PDB_2019 (TESSpellList)
 class TESSpellList : public BaseFormComponent

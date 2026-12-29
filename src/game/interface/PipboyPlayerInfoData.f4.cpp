@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValue.h"
 #include "BSReadWriteLock.h"
 #include <new>
 #include "Actor.h"
@@ -42,13 +43,6 @@ extern char Calendar_GetDay(const Calendar *self);               // Calendar day
 extern unsigned int Calendar_GetYear(const Calendar *self);       // Calendar::GetYear
 extern float Calendar_GetHour(const Calendar *self);              // Calendar::GetHour
 
-class ActorValue {
-public:
-    char beforeActionPoints[8];
-    ActorValueInfo *pACTION_POINTS;   // 0x8
-    char beforeHealth[0xd8 - 0x10];
-    ActorValueInfo *pHEALTH;          // 0xd8
-};
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();   // BSTSingletonImplicit<ActorValue>::QInstance
 
 class TBO_InstanceData {

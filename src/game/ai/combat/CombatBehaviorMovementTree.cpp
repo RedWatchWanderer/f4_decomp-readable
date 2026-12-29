@@ -1,6 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMovementTree in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MagicTarget.h"
 #include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "TESObjectREFR.h"
@@ -401,6 +400,7 @@ public:
     virtual ~ActorState();
 };
 
+class MagicTarget { public: virtual ~MagicTarget(); };
 class __multiple_inheritance Actor : public TESObjectREFR, public MagicTarget, public ActorState {};
 
 enum FLY_STATE
@@ -2781,6 +2781,13 @@ class TESObjectREFR : public TESForm
     uint64_t unknown100, unknown108;
 };
 
+// src: RTTI. Partial base declarations for the Actor adjustment.
+class MagicTarget
+{
+protected:
+    virtual ~MagicTarget();
+    uint64_t unknown08, unknown10;
+};
 
 class ActorState
 {

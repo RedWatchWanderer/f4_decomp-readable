@@ -4,7 +4,6 @@
 #include "MagicTarget.h"
 #include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
-#include "BSIntrusiveRefCounted.h"
 #include "AITimeStamp.h"
 #include "Setting.h"
 #include "NiRefObject.h"
@@ -1302,6 +1301,9 @@ public:
 };
 
 // src: RTTI (intrusive reference count and instance data types)
+struct BSIntrusiveRefCounted {
+    unsigned int refCount;
+};
 
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:

@@ -2,7 +2,6 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "NiTransform.h"
 #include "NiPoint2.h"
@@ -1423,6 +1422,10 @@ namespace ns_NiCamera_UpdateWorldBound {
 
 // Private stand-ins until include/ has the types.
 
+struct NiMatrix3
+{
+    float entry[3][4];
+};
 
 struct NiTransform
 {

@@ -1,6 +1,5 @@
 // Functions of game/ai/combat/CombatThreatMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiRefObject.h"
 #include "AITimer.h"
 #include "AITimeStamp.h"
 #include "BSReadWriteLock.h"
@@ -172,6 +171,18 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 
+
+// A reference-counted object.  src: PC_PDB_2019 NiRefObject
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+
+protected:
+    virtual void DeleteThis();
+
+public:
+    uint32_t uiRefCount;
+};
 
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;

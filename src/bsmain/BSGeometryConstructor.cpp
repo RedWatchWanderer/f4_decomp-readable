@@ -714,15 +714,6 @@ namespace ns_BSGeometryConstructor_AddQuad {
 // src: PDB 1.10.155
 class NiNode;
 
-// src: PDB 1.10.155
-struct NiPoint4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
 
 // src: PDB 1.10.155
 struct NiColorA
@@ -860,7 +851,6 @@ void BSGeometryConstructor::AddWireQuad(const NiPoint3* apVerts, const NiColorA&
 
 // @f4 0x141ce3620
 namespace ns_BSGeometryConstructor_AddLine {
-class NiMatrix3;
 
 class BSNiLinesConstructor {
 public:

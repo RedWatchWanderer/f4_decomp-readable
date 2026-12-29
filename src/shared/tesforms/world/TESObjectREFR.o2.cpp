@@ -15896,7 +15896,6 @@ class TESObject;
 class BGSKeyword;
 class BGSComponent;
 class TESBoundObject;
-class BaseFormComponent;
 
 template <class T>
 class BSScrapArray;

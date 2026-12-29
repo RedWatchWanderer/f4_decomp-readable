@@ -2,7 +2,6 @@
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
-#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
@@ -30,6 +29,7 @@ public:
 };
 
 
+struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class NiAVObject : public NiObjectNET
 {
 public:

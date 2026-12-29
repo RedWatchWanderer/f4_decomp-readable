@@ -1314,7 +1314,6 @@ public:
 };
 
 class NiAVObject;
-class NiTransform;
 class ExtraDataList;
 class BSAnimationGraphManager;
 class RefrInteraction;

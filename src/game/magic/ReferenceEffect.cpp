@@ -1,6 +1,5 @@
 // Functions of game/magic/ReferenceEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
@@ -780,6 +779,12 @@ bool ReferenceEffect_GetAttached(const ReferenceEffect*)
 // @f4 0x140c7c710
 namespace ns_ReferenceEffect_GetAimVectorEndpoint {
 // src: PC_PDB_2019 0x140c7c710
+class NiPoint3
+{
+public:
+    float x, y, z;
+    NiPoint3& operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; return *this; }
+};
 
 extern const float real_3f000000; // 0.5f
 

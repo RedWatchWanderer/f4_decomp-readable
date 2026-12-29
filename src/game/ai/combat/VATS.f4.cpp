@@ -2566,6 +2566,14 @@ class TESIdleForm;
 class VATSCameraContext;
 class VATSCommand;
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteSelf();   // name is a guess
+
+    long uiRefCount;   // +0x08
+};
 
 class BSHandleRefObject : public NiRefObject
 {

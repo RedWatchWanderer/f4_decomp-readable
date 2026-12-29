@@ -1,3 +1,4 @@
+#include "hkbContext.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
@@ -6,12 +7,6 @@ inline void hkArray<char, hkContainerTempAllocator>::clearAndDeallocate() {
   _clearAndDeallocate(hkContainerTempAllocator_s_alloc);
 }
 class hkbBehaviorGraph;
-class hkbContext {
-public:
-  void *m_character;
-  hkbBehaviorGraph *m_rootBehavior;
-  hkbBehaviorGraph *m_behavior;
-};
 template <class T, class A> class hkStringMap {
 public:
   hkResult hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_get(hkUlong key, hkUlong *out) const;

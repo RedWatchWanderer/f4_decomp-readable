@@ -2235,41 +2235,6 @@ class hkIntSpaceUtil
     hkVector4 bitScaleInv;   // 0x30
     hkAabb aabb;             // 0x40
 };
-class hknpSolverInfo
-{
-  public:
-    // members
-    float tau;                                  // 0x000
-    float frictionTau;                          // 0x004
-    hkSimdFloat32 damping;                      // 0x010
-    hkSimdFloat32 deltaTime;                    // 0x020
-    hkSimdFloat32 invDeltaTime;                 // 0x030
-    hkSimdFloat32 subStepDeltaTime;             // 0x040
-    hkSimdFloat32 subStepInvDeltaTime;          // 0x050
-    hkSimdFloat32 distanceToLinearTim;          // 0x060
-    hkSimdFloat32 linearTimToDistance;          // 0x070
-    hkSimdFloat32 collisionTolerance;           // 0x080
-    hkSimdFloat32 unitScale;                    // 0x090
-    hkSimdFloat32 collisionAccuracy;            // 0x0A0
-    float maxApproachSpeedForHighQualitySolver; // 0x0B0
-    int numSteps;                               // 0x0B4
-    float invNumSteps;                          // 0x0B8
-    int numMicroSteps;                          // 0x0BC
-    float invNumMicroSteps;                     // 0x0C0
-    float nominalGravityLength;                 // 0x0C4
-    float expectedDeltaTime;                    // 0x0C8
-    unsigned int stepSolveCount;                // 0x0CC
-    hkVector4 globalAccelerationPerSubStep;     // 0x0D0
-    hkVector4 globalAccelerationPerStep;        // 0x0E0
-    hkVector4 integrateVelocityFactor;          // 0x0F0
-    hkVector4 invIntegrateVelocityFactor;       // 0x100
-    hkSimdFloat32 rhsFactor;                    // 0x110
-    hkSimdFloat32 frictionRhsFactor;            // 0x120
-    float dampDivTau;                           // 0x130
-    float tauDivDamp;                           // 0x134
-    float dampDivFrictionTau;                   // 0x138
-    float frictionTauDivDamp;                   // 0x13C
-};
 class hknpBodyManager
 {
   public:
@@ -7741,7 +7706,6 @@ class hknpSimulationContext;
 class hknpSimulationThreadContext;
 class hknpSolverData;
 struct hknpSolverIdDiscriminant;
-struct hknpSolverInfo;
 struct hknpSolverStep;
 class hknpSolverStepInfo;
 class hknpSolverSumVelocity;
@@ -7874,39 +7838,6 @@ public:
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
 	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
 	hkBool m_isAnyShapeMutated;
-};
-struct hknpSolverInfo
-{
-	float m_tau;
-	float m_frictionTau;
-	hkSimdFloat32 m_damping;
-	hkSimdFloat32 m_deltaTime;
-	hkSimdFloat32 m_invDeltaTime;
-	hkSimdFloat32 m_subStepDeltaTime;
-	hkSimdFloat32 m_subStepInvDeltaTime;
-	hkSimdFloat32 m_distanceToLinearTim;
-	hkSimdFloat32 m_linearTimToDistance;
-	hkSimdFloat32 m_collisionTolerance;
-	hkSimdFloat32 m_unitScale;
-	hkSimdFloat32 m_collisionAccuracy;
-	float m_maxApproachSpeedForHighQualitySolver;
-	int m_numSteps;
-	float m_invNumSteps;
-	int m_numMicroSteps;
-	float m_invNumMicroSteps;
-	float m_nominalGravityLength;
-	float m_expectedDeltaTime;
-	unsigned int m_stepSolveCount;
-	hkVector4f m_globalAccelerationPerSubStep;
-	hkVector4f m_globalAccelerationPerStep;
-	hkVector4f m_integrateVelocityFactor;
-	hkVector4f m_invIntegrateVelocityFactor;
-	hkSimdFloat32 m_rhsFactor;
-	hkSimdFloat32 m_frictionRhsFactor;
-	float m_dampDivTau;
-	float m_tauDivDamp;
-	float m_dampDivFrictionTau;
-	float m_frictionTauDivDamp;
 };
 struct _RTL_CRITICAL_SECTION
 {

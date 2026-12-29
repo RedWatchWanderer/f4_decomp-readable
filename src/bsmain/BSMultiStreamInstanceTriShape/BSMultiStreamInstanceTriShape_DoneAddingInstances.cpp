@@ -116,7 +116,6 @@ class BSTArrayHeapAllocator;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
-class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;

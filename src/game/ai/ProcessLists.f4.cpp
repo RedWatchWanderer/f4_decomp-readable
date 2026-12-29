@@ -6394,6 +6394,10 @@ private:
     std::aligned_storage<264, 8>::type referenceState;
 };
 
+// src: PC_PDB_2019 (base layouts preceding the fields used here)
+class MagicTarget {
+    std::aligned_storage<24, 8>::type magicTargetState;
+};
 
 class ActorState {
     std::aligned_storage<16, 8>::type actorState;
@@ -15885,7 +15889,6 @@ public:
     }
 };
 
-class NiPoint4 { public: float x, y, z, w; };
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:

@@ -56,6 +56,16 @@ namespace ns_BGSInventoryList_Clear {
 // void BGSInventoryList::Clear() (Shared/misc/BGSInventoryList.cpp): under the write lock, destroys every item stack,
 // frees the array, drops the owner's inventory agents and tells the listeners the list was cleared.
 
+// src: PC_PDB_2019 (BSReadWriteLock, reduced to what this function uses)
+class BSReadWriteLock
+{
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+    uint32_t uiWriterThread;   // 00
+    uint32_t uiLockCount;      // 04
+};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -196,6 +206,15 @@ void BGSInventoryList::Clear()
 namespace ns_BGSInventoryList_GetQuestItemCount {
 class TESObjectREFR;
 
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    uint32_t uiWriterThread;
+    volatile int32_t iLock;
+};
 
 class BSAutoReadLock
 {
@@ -322,6 +341,17 @@ public:
     Handle m_handle;
 };
 
+// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
+// src: modding-community layout (the writing thread, then the lock count)
+class BSReadWriteLock
+{
+public:
+    void LockForRead();   // src: PC_PDB_2019 0x141b10930
+    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
+
+    uint32_t uiWriterThread;    // 00
+    uint32_t uiLock;            // 04
+};
 
 // src: PC_PDB_2019 (BGSEquipIndex; 4 bytes)
 class BGSEquipIndex

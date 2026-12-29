@@ -17,6 +17,11 @@
 // @f4 0x1412523e0
 namespace ns_ThirdPersonState_HandleEvent {
 // Private layouts: include/ does not define these classes yet.
+struct NiPoint2
+{
+    float x;
+    float y;
+};
 
 struct NiQuaternion
 {

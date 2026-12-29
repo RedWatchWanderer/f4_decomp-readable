@@ -74,6 +74,14 @@ namespace ns_CombatTargetLocation_CheckAngle {
 // src: PC_PDB_2019 0x141092220
 // CombatTargetLocation::CheckAngle
 
+class NiPoint3 {
+public:
+    float x;
+    float y;
+    float z;
+
+    float GetZAngleFromVector() const;
+};
 
 float GetAngleDelta(float afAngle1, float afAngle2);
 

@@ -6296,6 +6296,18 @@ namespace ns_BGSTESObjectREFRBindings_lambda_f0f57a00_operator_call {
 // Collector body of the reference-binding pass: appends every bound object whose form
 // the pass visits to the caller's array, and always continues the walk.
 
+// Element vtable slots of the form hierarchy up to IsBoundObject (slot 0x2E, first at the
+// base component's destructor).  src: PDB 1.10.155
+class BaseFormComponent {
+public:
+    virtual void Destroy(bool a_delete);      // 00
+    virtual uint32_t GetFormComponentType();  // 01
+    virtual void InitializeDataComponent();   // 02
+    virtual void ClearDataComponent();        // 03
+    virtual void InitComponent();             // 04
+    virtual void CopyComponent();             // 05
+    virtual void CopyComponentTo();           // 06
+};
 
 class TESForm : public BaseFormComponent {
 public:

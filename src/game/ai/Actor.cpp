@@ -19719,6 +19719,14 @@ private:
     uint64_t unidentified108;
 };
 
+// src: PC_PDB_2019 (Actor base class).
+class MagicTarget {
+protected:
+    virtual ~MagicTarget();
+
+    uint64_t unidentified008;
+    uint64_t unidentified010;
+};
 
 // src: reasoned names for the movement states.
 enum ActorLifeState {
@@ -20084,6 +20092,14 @@ namespace ns_Actor_IsDead {
 
 // Private stand-ins until include/ has the types.
 
+// src: RTTI (MagicTarget)
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+
+    unsigned char unknown008[0x10];
+};
 
 // src: RTTI (IMovementState)
 class IMovementState

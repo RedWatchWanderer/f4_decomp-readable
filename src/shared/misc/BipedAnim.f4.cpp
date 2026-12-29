@@ -3299,6 +3299,11 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority,
 
 // @f4 0x1401bfdb0
 namespace ns_BipedAnim_LoadBipedAnimationGraphs {
+class BSIntrusiveRefCounted
+{
+public:
+    long iRefCount;
+};
 
 class NiNode;
 

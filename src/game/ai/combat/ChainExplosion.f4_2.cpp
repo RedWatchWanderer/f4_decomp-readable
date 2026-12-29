@@ -2,7 +2,6 @@
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
-#include "NiMatrix3.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -276,6 +275,12 @@ public:
     float x;
     float y;
     float z;
+};
+
+// A rotation.  src: PC_PDB_2019 (class name)
+class NiMatrix3 {
+public:
+    float entry[3][4];
 };
 
 // The magic system's types.  src: PC_PDB_2019 (namespace name)

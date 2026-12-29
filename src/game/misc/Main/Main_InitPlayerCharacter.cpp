@@ -56,7 +56,6 @@ class BSReadWriteLock;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
 class BShkbAnimationGraph;
-class BaseFormComponent;
 class BipedAnim;
 enum CHUNK_ID;
 class CombatGroup;

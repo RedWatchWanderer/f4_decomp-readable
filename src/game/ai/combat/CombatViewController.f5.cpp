@@ -65,8 +65,6 @@ public:
 
 
 
-class ActorValueInfo;
-
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

@@ -1,5 +1,6 @@
 // Functions of Havok/physics/physics/collide/modifier/manifoldeventcreator/hknpManifoldEventCreator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
 
@@ -465,7 +466,6 @@ class hknpMotion;
 struct hknpMaterial;
 struct hknpMotionProperties;
 struct hknpIdxRange;
-struct hknpSolverInfo;
 struct hknpStreamContactJacobian;
 template <class T> class hknpGrid;
 

@@ -1191,8 +1191,6 @@ public:
     uint32_t uiFlags;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class TESObjectREFR;
 
 
@@ -3268,7 +3266,6 @@ class HandleManager;
 class AIProcess;
 class TESPackage;
 class TESObjectCELL;
-class ActorValueInfo;
 class CombatController;
 class DetectionListener;
 class CombatController;
@@ -5061,6 +5058,10 @@ namespace ns_CombatBlackboard_HasData_Actor {
 // (BSAutoReadLock), lock callees after F4SE 0.6.23 GameTypes.h. The types are private stand-ins until include/ has
 // them, with offset names for the ranges this function does not touch.
 
+struct BSReadWriteLock
+{
+    uint8_t unknown000[8];
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)

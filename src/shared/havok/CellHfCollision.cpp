@@ -3764,6 +3764,22 @@ void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(Object*
 namespace ns_BSTArray_DestructItems_CellHfCollision {
 // src: PC_PDB_2019 0x14005f400
 
+// The reference-counted base of every engine object. The second vtable slot
+// frees the object once its last reference is gone.
+class NiRefObject
+{
+public:
+    virtual void Unused();     // vtable slot 0
+    virtual void DeleteThis(); // vtable slot 1
+
+    long refCount;             // 0x08
+
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&refCount) == 0)
+            DeleteThis();
+    }
+};
 
 class bhkNPCollisionObject;
 

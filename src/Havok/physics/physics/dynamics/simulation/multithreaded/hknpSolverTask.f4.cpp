@@ -1,5 +1,6 @@
 // Functions of Havok/physics/physics/dynamics/simulation/multithreaded/hknpSolverTask in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -214,16 +215,6 @@ class hknpSpaceSplitter
 public:
     hkUint8 m_data[0x1c];
     int m_numCells;
-};
-
-class hknpSolverInfo
-{
-public:
-    hkUint8 m_data0[0xb4];
-    int m_numSteps;
-    hkUint8 m_data1[0xbc - 0xb8];
-    int m_numMicroSteps;
-    hkUint8 m_data2[0x140 - 0xc0];
 };
 
 class hknpThreadSafetyCheck

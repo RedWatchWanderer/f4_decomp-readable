@@ -43,7 +43,6 @@ struct hknpMotionPropertiesId;
 struct hknpMotionPropertiesIdBaseDiscriminant;
 class hknpShape;
 struct hknpSolverIdDiscriminant;
-struct hknpSolverInfo;
 class hknpSurfaceVelocity;
 class hknpCollisionDetector
 {
@@ -59,39 +58,6 @@ class hknpConvexCompositeCollisionDetector : public hknpCompositeCollisionDetect
 {
 public:
 	static unsigned short getMaximumLinearTim(hknpSolverInfo const * solverInfo, hknpCdBody const * cdBodyA, hknpCdBody const * cdBodyB);
-};
-struct hknpSolverInfo
-{
-	float m_tau;
-	float m_frictionTau;
-	hkSimdFloat32 m_damping;
-	hkSimdFloat32 m_deltaTime;
-	hkSimdFloat32 m_invDeltaTime;
-	hkSimdFloat32 m_subStepDeltaTime;
-	hkSimdFloat32 m_subStepInvDeltaTime;
-	hkSimdFloat32 m_distanceToLinearTim;
-	hkSimdFloat32 m_linearTimToDistance;
-	hkSimdFloat32 m_collisionTolerance;
-	hkSimdFloat32 m_unitScale;
-	hkSimdFloat32 m_collisionAccuracy;
-	float m_maxApproachSpeedForHighQualitySolver;
-	int m_numSteps;
-	float m_invNumSteps;
-	int m_numMicroSteps;
-	float m_invNumMicroSteps;
-	float m_nominalGravityLength;
-	float m_expectedDeltaTime;
-	unsigned int m_stepSolveCount;
-	hkVector4f m_globalAccelerationPerSubStep;
-	hkVector4f m_globalAccelerationPerStep;
-	hkVector4f m_integrateVelocityFactor;
-	hkVector4f m_invIntegrateVelocityFactor;
-	hkSimdFloat32 m_rhsFactor;
-	hkSimdFloat32 m_frictionRhsFactor;
-	float m_dampDivTau;
-	float m_tauDivDamp;
-	float m_dampDivFrictionTau;
-	float m_frictionTauDivDamp;
 };
 struct hknpCdBodyBase
 {
@@ -1779,7 +1745,6 @@ struct hknpCollisionCache
 	hkFlags<hknpBodyQuality::FlagsEnum, unsigned short> m_qualityFlagsOrTriggerFlags;
 };
 
-struct hknpSolverInfo;
 struct hknpBody;
 struct hknpMaterial;
 struct hknpShape;
@@ -1794,14 +1759,6 @@ struct hknpGskCollisionCache : hknpCollisionCache
 	unsigned int m_separatingNormal;
 
 	void setQuality(hknpSolverInfo const& solverInfo, hknpBody const& bodyA, hknpBodyQuality const* qualityA, hknpMaterial const& materialA, hknpShape const& shapeA, hknpBody const& bodyB, hknpBodyQuality const* qualityB, hknpMaterial const& materialB, hknpShape const& shapeB);
-};
-
-// src: PDB 1.10.155
-struct hknpSolverInfo
-{
-	unsigned char m_padding[96];
-	hkSimdFloat32 m_distanceToLinearTim;
-	unsigned char m_padding2[208];
 };
 
 // src: PDB 1.10.155

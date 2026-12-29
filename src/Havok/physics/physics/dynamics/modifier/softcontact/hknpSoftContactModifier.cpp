@@ -1,6 +1,7 @@
 // Functions of Havok/physics/physics/dynamics/modifier/softcontact/hknpSoftContactModifier in the original source (src: PDB 1.10.155).
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
 #include "shared/hkBitFieldBase.h"
@@ -1335,7 +1336,6 @@ struct hknpSimulationThreadContext
     hknpContactSolverType::Enum m_contactSolverType;
     char padRest[992 - 68];
 };
-struct hknpSolverInfo { char pad[320]; };
 struct hknpCdBodyBase { char pad[48]; };
 struct hknpManifold { char pad[256]; };
 

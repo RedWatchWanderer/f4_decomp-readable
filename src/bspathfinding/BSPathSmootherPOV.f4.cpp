@@ -284,8 +284,6 @@ struct BSPathingActorAttributes {
     uint8_t ucTraversalFlags;
 };
 
-class BSPathingCell;
-
 
 // Where a path starts.  src: PC_PDB_2019 BSPathingStart
 struct BSPathingStart {

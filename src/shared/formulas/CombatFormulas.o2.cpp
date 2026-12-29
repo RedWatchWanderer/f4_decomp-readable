@@ -896,7 +896,6 @@ extern float fActionPointsAttackWeaponMult_uValue_str;
 extern float fPowerAttackActionPointsPenalty_uValue_str;
 
 class Actor;
-class ActorValueOwner;
 class BGSEquipSlot;
 class BGSKeyword;
 class SpellItem;

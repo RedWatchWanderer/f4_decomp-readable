@@ -4830,7 +4830,6 @@ bool TESNPC_GetFaceCustomizationTextureFileName(FaceTemplate* face, char* output
 // @f4 0x1405b5bb0
 namespace ns_TESNPC_GetBodyTextureSet {
 class BGSTextureSet;
-class TESForm;
 enum SEX : int;
 enum BIPED_OBJECT : int;
 
@@ -9573,6 +9572,11 @@ public:
     uint8_t ucFormType;
 };
 
+// src: PC_PDB_2019 component layouts.
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+};
 
 namespace BGSMod {
 namespace Template {

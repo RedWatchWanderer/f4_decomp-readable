@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/utilities/modifier/alignbone/hkbAlignBoneModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkbContext.h"
 #include <intrin.h>
 
 // @f4 0x141f42c70
@@ -10,8 +11,6 @@ extern "C" {
 extern const float real_3f800000;
 extern const float real_3b8efa35;
 }
-
-class hkbContext {};
 
 class __declspec(align(16)) hkSimdFloat32 {
 public:

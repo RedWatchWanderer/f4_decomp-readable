@@ -1147,7 +1147,6 @@ class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class IAnimationStanceData;
-class NiPoint3;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>
@@ -1275,7 +1274,6 @@ class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class IAnimationStanceData;
-class NiPoint3;
 
 // The interface of a factory that creates objects of type T.  src: RTTI
 template <class T>

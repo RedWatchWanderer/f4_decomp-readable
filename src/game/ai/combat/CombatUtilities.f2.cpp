@@ -349,6 +349,12 @@ public:
     float fGravity;    // 0x04
 };
 
+// Base classes from the pdb layout; only their sizes matter here.
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
 
 class TESForm : public BaseFormComponent
 {

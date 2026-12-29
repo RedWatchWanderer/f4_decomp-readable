@@ -248,7 +248,6 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class ActorValueInfo;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0x58 - 0x30];

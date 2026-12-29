@@ -1,5 +1,6 @@
 // Functions of bsmain/BSBoneMap in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "shared/BSTScatterTableBase.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 
@@ -57,14 +58,6 @@ public:
     BoneEntry* pSentinel;
     BSTScatterTableHeapAllocator<BoneEntry> Allocator;
 
-};
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    void* pName;
-    uint64_t uiPad10;
 };
 
 class BSBoneMap : public NiExtraData

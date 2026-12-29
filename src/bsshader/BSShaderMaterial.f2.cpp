@@ -1,12 +1,17 @@
 // Functions of bsshader/BSShaderMaterial in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-#include "NiPoint2.h"
 #include <math.h>
 
 // @f4 0x14283abc0
 namespace ns_BSShaderMaterial_IsCopy {
 // src: PC_PDB_2019 0x14283abc0
+class NiPoint2
+{
+public:
+    float x;
+    float y;
+};
 
 
 class BSShaderMaterial : public BSIntrusiveRefCounted

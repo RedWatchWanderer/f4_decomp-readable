@@ -401,6 +401,13 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; __int64 CombatCoveredPath_Calcu
 namespace ns_CombatPathingSearchPolicyCovered_CalculateCost {
 // src: PC_PDB_2019 0x1408af220
 
+struct NiPoint3 {
+    float x;
+    float y;
+    float z;
+
+    float GetZAngleFromVector() const;
+};
 
 struct BSFastNavmeshTriHandle {
     char reserved[16];

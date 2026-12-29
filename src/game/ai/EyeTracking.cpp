@@ -37,12 +37,6 @@ public:
     float x, y, z;
 };
 
-class NiPoint4
-{
-public:
-    float x, y, z, w;
-};
-
 
 class NiTransform
 {

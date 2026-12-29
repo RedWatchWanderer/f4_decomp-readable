@@ -76,8 +76,6 @@ public:
 struct Settings;
 void ResetSettingsDefaults(Settings* settings);
 
-struct NiBound;
-
 class BSFadeNode : public NiNode
 {
 public:

@@ -316,13 +316,6 @@ public:
     BSTOptional<HUDModeType> MenuHUDMode;
 };
 
-struct NiPoint4 {
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
 
 
 struct LockModelHandle {

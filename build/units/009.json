@@ -21782,7 +21782,7 @@
 },
 {
 "address":"0x141eefbb0",
-"symbol":"?generate@hkbModifierGenerator@ns_hkbModifierGenerator_generate@@UEBAXAEBVhkbContext@2@PEAPEBVhkbGeneratorOutput@2@AEAV42@M@Z",
+"symbol":"?generate@hkbModifierGenerator@ns_hkbModifierGenerator_generate@@UEBAXAEBVhkbContext@@PEAPEBVhkbGeneratorOutput@2@AEAV42@M@Z",
 "size":431
 },
 {
@@ -32650,7 +32650,7 @@
 },
 {
 "address":"0x141ee6290",
-"symbol":"?modify@hkbJigglerModifier@ns_hkbJigglerModifier_modify@@UEAAXAEBUhkbContext@2@AEAUhkbGeneratorOutput@2@@Z",
+"symbol":"?modify@hkbJigglerModifier@ns_hkbJigglerModifier_modify@@UEAAXAEBVhkbContext@@AEAUhkbGeneratorOutput@2@@Z",
 "size":13
 },
 {
@@ -33158,7 +33158,7 @@
 },
 {
 "address":"0x141eec880",
-"symbol":"?activate@hkbLookAtModifier@ns_hkbLookAtModifier_activate@@UEAAXAEBVhkbContext@2@@Z",
+"symbol":"?activate@hkbLookAtModifier@ns_hkbLookAtModifier_activate@@UEAAXAEBVhkbContext@@@Z",
 "size":28
 },
 {
@@ -68205,17 +68205,17 @@
 "functions":[
 {
 "address":"0x141fd3b10",
-"symbol":"?activate@hkbScriptGenerator@ns_hkbScriptGenerator_activate@@UEAAXAEBVhkbContext@2@@Z",
+"symbol":"?activate@hkbScriptGenerator@ns_hkbScriptGenerator_activate@@UEAAXAEBVhkbContext@@@Z",
 "size":344
 },
 {
 "address":"0x141fd3c70",
-"symbol":"?deactivate@hkbScriptGenerator@ns_hkbScriptGenerator_deactivate@@UEAAXAEBVhkbContext@2@@Z",
+"symbol":"?deactivate@hkbScriptGenerator@ns_hkbScriptGenerator_deactivate@@UEAAXAEBVhkbContext@@@Z",
 "size":583
 },
 {
 "address":"0x141fd3ec0",
-"symbol":"?handleEvent@hkbScriptGenerator@ns_hkbScriptGenerator_handleEvent@@UEAAXAEBVhkbContext@2@VhkbEvent@2@@Z",
+"symbol":"?handleEvent@hkbScriptGenerator@ns_hkbScriptGenerator_handleEvent@@UEAAXAEBVhkbContext@@VhkbEvent@2@@Z",
 "size":359
 },
 {
@@ -68235,7 +68235,7 @@
 }
 ],
 "symbols":{
-"??0LuaOptions@hkbLuaBase@ns_hkbScriptGenerator_deactivate@@QEAA@PEBVhkbContext@2@@Z":"0x1419f82c0",
+"??0LuaOptions@hkbLuaBase@ns_hkbScriptGenerator_deactivate@@QEAA@PEBVhkbContext@@@Z":"0x1419f82c0",
 "??_7hkbMoveCharacterModifierInternalState@ns_hkbMoveCharacterModifier_createInternalState@@6B@":"0x142e596c0",
 "??_7hkbRotateCharacterModifierInternalState@ns_hkbRotateCharacterModifier_createInternalState@@6B@":"0x142e5a970",
 "??_7hkbTimerModifierInternalState@ns_hkbTimerModifier_createInternalState@@6B@":"0x142e5e750",
@@ -68246,9 +68246,9 @@
 "??_C@_0BP@KIPJKCIJ@TthkbScriptGenerator?3?3generate?$AA@":"0x142eab918",
 "??_C@_0CA@ILJHBBHI@TthkbScriptGenerator?3?3preUpdate?$AA@":"0x142eab8f8",
 "??_C@_0CB@GDPOMFGG@TthkbScriptGenerator?3?3deactivate@":"0x142eab8d0",
-"?callLua@ns_hkbScriptGenerator_deactivate@@YAHPEBDAEBVhkStringPtr@@HAEBVhkbContext@1@PEAVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z":"0x141fd4340",
+"?callLua@ns_hkbScriptGenerator_deactivate@@YAHPEBDAEBVhkStringPtr@@HAEBVhkbContext@@PEAVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z":"0x141fd4340",
 "?callLua@ns_hkbScriptGenerator_generate@@YAHPEBDAEB_KHAEBVhkbContext@1@PEBVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z":"0x141fd4340",
-"?callLua@ns_hkbScriptGenerator_handleEvent@@YAHPEBDAEBVhkStringPtr@@HAEBVhkbContext@1@PEAVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z":"0x141fd4340",
+"?callLua@ns_hkbScriptGenerator_handleEvent@@YAHPEBDAEBVhkStringPtr@@HAEBVhkbContext@@PEAVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z":"0x141fd4340",
 "?callLua@ns_hkbScriptGenerator_preUpdate@@YAHPEBDAEBVhkStringPtr@@HAEBVhkbContext@1@PEAVhkbGeneratorOutput@1@PEBVhkbEvent@1@M@Z":"0x141fd4340",
 "?copyGeneratorOutput@hkbGeneratorOutputUtils@ns_hkbScriptGenerator_generate@@SAXAEBVhkbGeneratorOutput@2@AEAV32@@Z":"0x14188b200",
 "?forceDensePose@hkbGeneratorOutputUtils@ns_hkbTwistModifierUtils_modifyInternal@@SAXAEAVhkbGeneratorOutput@2@PEBVhkQsTransformf@@@Z":"0x14188bad0",
@@ -102478,7 +102478,7 @@
 "functions":[
 {
 "address":"0x141f42c70",
-"symbol":"?modify@hkbAlignBoneModifier@ns_hkbAlignBoneModifier_modify@@UEAAXAEBVhkbContext@2@AEAVhkbGeneratorOutput@2@@Z",
+"symbol":"?modify@hkbAlignBoneModifier@ns_hkbAlignBoneModifier_modify@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@2@@Z",
 "size":262
 }
 ],

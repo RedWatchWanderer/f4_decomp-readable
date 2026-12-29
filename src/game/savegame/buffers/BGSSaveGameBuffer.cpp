@@ -523,13 +523,6 @@ void ByteBuffer::BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t c
 
 // @f4 0x140d09f30
 namespace ns_BGSSaveGameBuffer_SaveData_NiMatrix3 {
-class NiPoint4 {
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 
 class NiQuaternion {

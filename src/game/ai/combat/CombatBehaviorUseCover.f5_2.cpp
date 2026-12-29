@@ -1,7 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorUseCover in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MagicTarget.h"
-#include "NiRefObject.h"
 #include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "Actor.h"
@@ -25,6 +24,33 @@ namespace ns_CombatBehaviorAttackFromCover_Enter {
 // time (the shorter failed-attack setting once an attack from cover has failed) and ask the cover
 // context to start the attack; a context that refuses fails the behaviour thread.
 
+
+// gamebryo/corelibs/nimain/nirefobject.h
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount()
+    {
+        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
+    }
+
+    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
+    unsigned int DecRefCount()
+    {
+        const unsigned int uiCount = static_cast<unsigned int>(
+            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
+
+        if (uiCount == 0)
+            DeleteThis();
+
+        return uiCount;
+    }
+
+    unsigned int m_uiRefCount;
+};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>

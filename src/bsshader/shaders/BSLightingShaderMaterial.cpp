@@ -1,6 +1,5 @@
 // Functions of bsshader/shaders/BSLightingShaderMaterial in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <float.h>
@@ -314,6 +313,23 @@ namespace ns_BSLightingShaderMaterialBase_CopyMembers {
 
 // Private stand-ins until include/ has the types.
 // Gamebryo's reference-counted base (after CommonLibF4 NiRefObject.h).
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
+    // src: CommonLibF4 NiRefObject.h
+    void DecRefCount()
+    {
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
+        if (newRefCount == 0)
+            DeleteThis();
+    }
+
+    uint32_t refCount;
+};
 
 // Gamebryo's reference-counting pointer (after CommonLibF4 NiSmartPointer.h).
 template <class T>

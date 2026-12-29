@@ -133,6 +133,12 @@ struct NiMatrix3
 {
     float entries[3][4];
 };
+struct NiTransform
+{
+    NiMatrix3 rotation;
+    NiPoint3 translation;
+    float scale;
+};
 
 class NiObject : public NiRefObject
 {

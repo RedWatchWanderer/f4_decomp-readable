@@ -3820,8 +3820,17 @@ namespace ns_Projectile_FindBlastNodes {
 // src: PC_PDB_2019 0x140fcf5a0
 
 
-struct NiMatrix3 {
-	float m_pEntry[3][3];
+struct NiPoint3 {
+	float x, y, z;
+	NiPoint3() {}
+	NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
+	NiPoint3& operator=(const NiPoint3& o)
+	{
+		x = o.x;
+		y = o.y;
+		z = o.z;
+		return *this;
+	}
 };
 
 

@@ -5,7 +5,6 @@
 class BSAudio;
 class BSAudioManager;
 class BSISoundDescriptor;
-class BSSoundHandle;
 class MemoryManager;
 class NiPoint3;
 class NiPoint3A;

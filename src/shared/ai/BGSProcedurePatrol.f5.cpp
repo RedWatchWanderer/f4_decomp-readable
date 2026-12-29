@@ -32,8 +32,6 @@ class BGSPackageDataList;
 class BGSPackageFlagOverrides;
 class BGSProcedureSitSleepExecState;
 class BGSProcedureUseIdleMarkerExecState;
-class BSNavmeshInfo;
-class BSPathingCell;
 class ActorPackage;
 class HandleManager;
 class IAIWorldLocation;

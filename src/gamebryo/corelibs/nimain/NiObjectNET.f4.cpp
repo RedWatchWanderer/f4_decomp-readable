@@ -262,6 +262,21 @@ namespace ns_NiObjectNET_RemoveController {
 // NiObjectNET::RemoveController: unlinks a controller from the object's controller list.
 // src: symbol map (?RemoveController@NiObjectNET@@QEAAXPEAVNiTimeController@@@Z)
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;
+};
 
 template <class T>
 class NiPointer

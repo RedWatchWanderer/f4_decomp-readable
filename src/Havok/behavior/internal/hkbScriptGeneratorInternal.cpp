@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/internal/hkbScriptGeneratorInternal in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkbContext.h"
 #include <new>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
@@ -13,8 +14,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern unsigned long hkMonitorStream_m_instance;
 extern const char str_Ot[];
 extern const char str_Et[];
-
-class hkbContext {};
 
 extern "C" int callLua(uint64_t generatorState, void* data, unsigned int state,
                              const hkbContext& context, uint64_t a, uint64_t b, float c);
@@ -137,7 +136,6 @@ public:
 
 
 extern const char str_Ot[];
-class hkbContext;
 class hkbEvent;
 class hkbGeneratorOutput;
 class hkbLuaBase {
@@ -243,7 +241,6 @@ public:
 
 
 extern const char str_Ot[];
-class hkbContext;
 class hkbEvent {
 public:
   int m_id;

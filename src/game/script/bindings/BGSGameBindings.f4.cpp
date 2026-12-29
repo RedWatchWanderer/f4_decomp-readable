@@ -5096,6 +5096,15 @@ template struct NativeFunction0<StaticFunctionTag, float>::StubHandler<float, 1,
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString {
 // src: PC_PDB_2019 0x1413cabc0
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

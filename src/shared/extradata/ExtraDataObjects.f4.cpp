@@ -7,7 +7,6 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
-#include "BSSoundHandle.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -1955,6 +1954,15 @@ namespace BSResource
     };
 }
 
+// Handle of a playing sound. The type and its 8-byte size are from PC_PDB_2019 (ExtraSayToTopicInfo::SoundHandle);
+// the field names are reasoned.
+class BSSoundHandle
+{
+public:
+    uint32_t uiSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
+};
 
 // Base of every piece of extra data attached to a reference. // src: RTTI (??_7BSExtraData@@6B@)
 // Its 0x18-byte size follows from ExtraSayToTopicInfo's first field; the field names are reasoned.

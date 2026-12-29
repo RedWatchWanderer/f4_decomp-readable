@@ -1,6 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorMovementTree in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MagicTarget.h"
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
@@ -169,6 +168,20 @@ public:
 
 };
 
+// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
+// src: modding-community layout (IsInvulnerable in virtual slot 4)
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+    virtual void Virtual01();
+    virtual void Virtual02();
+    virtual void Virtual03();
+    virtual bool IsInvulnerable() const;
+
+    uint64_t unk08;                         // 08
+    uint64_t unk10;                         // 10
+};
 
 
 // src: RTTI (ActorState: Actor base sub-object at 128, 0x10 bytes)

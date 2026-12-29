@@ -1644,6 +1644,12 @@ public:
 };
 
 struct NiMatrix3 { float m_pEntry[3][4]; };  // three four-float rows
+struct NiTransform
+{
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
 
 class NiAVObject : public NiObjectNET
 {

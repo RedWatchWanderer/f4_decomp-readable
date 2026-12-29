@@ -6142,6 +6142,7 @@ public:
     hkVector4f col[4];
     void set(const hkQsTransformf& t);
 };
+class NiTransform { public: float data[13]; };
 
 hkQsTransformf& NI2HKNS(hkQsTransformf& out, const NiTransform& in);
 namespace __hkMatrix4UtilAlgo { hkResult invert(hkMatrix4f& m, const hkSimdFloat32& tol); }

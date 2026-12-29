@@ -171,8 +171,6 @@ template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestStan
 
 // @f4 0x14120a070
 namespace ns_CombatPathT_ctor_CombatPathUtilities_9 {
-extern "C" long NiRefObject_ms_uiObjects;
-
 struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;
@@ -2559,8 +2557,6 @@ CombatSharedPath* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathReques
 
 // @f4 0x14120b410
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef_CombatPathUtilities {
-extern "C" long NiRefObject_ms_uiObjects;
-
 struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;

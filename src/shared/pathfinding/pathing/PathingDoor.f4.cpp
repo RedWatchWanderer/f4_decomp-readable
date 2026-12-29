@@ -1,6 +1,5 @@
 // Functions of shared/pathfinding/pathing/PathingDoor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -1401,6 +1400,15 @@ class BSNavmeshInfo;
 class BSPathingCell;
 class BSTArrayHeapAllocator;
 template<class T, class Allocator> class BSTArray;
+class BSPathingLocation {
+public:
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;
+    BSTSmartPointer<BSPathingCell> spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags, uiClientData;
+};
 
 class PathingDoor : public BSPathingDoor {
 public:
@@ -1591,6 +1599,14 @@ public:
     uint32_t uiRefCount;
 };
 
+struct BSPathingLocation {
+    void* pUnknown00;
+    void* pUnknown08;
+    void* pUnknown10;
+    void* pUnknown18;
+    void* pUnknown20;
+    void* pUnknown28;
+};
 
 class PathingDoor : public BSPathingDoor {
 public:

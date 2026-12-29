@@ -3293,6 +3293,15 @@ template NativeFunction2<BGSLocation, bool, BGSLocation*, BGSKeyword*>::NativeFu
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSLocationRefType_0 {
 // src: PC_PDB_2019 0x1413ad430
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -3742,6 +3751,15 @@ template bool NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType *>::
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword {
 // src: PC_PDB_2019 0x1413ad4f0
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -4191,6 +4209,15 @@ template bool NativeFunction1<BGSLocation, float, BGSKeyword *>::StubHandler<flo
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_ArrayWrapper {
 // src: PC_PDB_2019 0x1413ad5c0
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

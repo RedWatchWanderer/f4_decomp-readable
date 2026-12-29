@@ -1963,7 +1963,6 @@ void BSTArray_dtor_AnimationSpeedContour(ObjectArray* array)
 
 // @f4 0x1416f1dd0
 namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_dtor {
-struct NiPoint2;  // NiPoint2
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)

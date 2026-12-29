@@ -5,7 +5,6 @@
 #include "NiMatrix3.h"
 #include "BaseFormComponent.h"
 #include "NiBound.h"
-#include "NiTransform.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <intrin.h>
@@ -803,6 +802,12 @@ public:
 };
 
 
+struct NiTransform
+{
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
 class NiAVObject : public NiObjectNET
 {
 public:

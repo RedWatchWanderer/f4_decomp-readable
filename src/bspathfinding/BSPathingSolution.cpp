@@ -3478,8 +3478,6 @@ class BSTSmartPointer {
     T* pPtr;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class MovementMessage;
 class BSVirtualPathingNode {
     // The copy constructor at 0x1424fb530 copies the location, then retains the message.

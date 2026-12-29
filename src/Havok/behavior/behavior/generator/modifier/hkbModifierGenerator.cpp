@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/behavior/generator/modifier/hkbModifierGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkbContext.h"
 #include <cstdint>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -320,10 +321,6 @@ struct TraceOwner
     TraceEntry* current;
     uint8_t pad10[0x8];
     TraceEntry* end;
-};
-
-class hkbContext
-{
 };
 
 class hkbGeneratorOutput

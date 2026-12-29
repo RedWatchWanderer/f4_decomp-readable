@@ -2,7 +2,6 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MagicTarget.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -1627,6 +1626,31 @@ private:
     unsigned char ucIterating;                                                                               // 18
 };
 
+class MagicTarget
+{
+public:
+    struct AddTargetData;
+
+    virtual ~MagicTarget();
+    virtual bool AddTarget(AddTargetData& arData);
+    virtual TESObjectREFR* GetTargetStatsObject();
+    virtual bool MagicTargetIsActor();
+    virtual bool IsInvulnerable() const;
+    virtual void InvalidateCommandedActorEffect(ActiveEffect*);
+    virtual bool CanAddActiveEffect() const = 0;
+    virtual ActiveEffectList* GetActiveEffectList() = 0;
+
+    template <class TCallback>
+    void ForEachActiveEffect(TCallback& arFunc)
+    {
+        ActiveEffectList* pList = GetActiveEffectList();
+        if (pList)
+            pList->ForEach(arFunc);
+    }
+
+private:
+    uint8_t unknown08[0x10];
+};
 
 class TESObjectREFR : public TESForm
 {

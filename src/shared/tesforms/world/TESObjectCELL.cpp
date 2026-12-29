@@ -5,7 +5,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSExtraData.h"
 #include "NiBound.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -1538,6 +1537,15 @@ public:
     virtual void UpdateCellState();
 };
 
+
+// src: RTTI for the base and reasoned name for the count-bearing extra data
+class BSExtraData {
+public:
+    virtual ~BSExtraData();
+
+    BSExtraData* next;
+    uint64_t unknown10;
+};
 
 struct CellLoadExtra : BSExtraData {
     uint32_t loadCount;
@@ -20476,6 +20484,7 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
+struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class NiRTTI;
 class NiSwitchNode;
 class BSFadeNode;

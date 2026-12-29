@@ -35,19 +35,6 @@ public:
     float y;
 };
 
-class NiPoint4 {
-public:
-    union {
-        struct {
-            float x;
-            float y;
-            float z;
-            float w;
-        };
-        __m128 m_kQuad;
-    };
-};
-
 
 // src: reasoned (NiMatrix3::IDENTITY, not bound by name in the symbol map)
 extern const NiMatrix3 NiMatrix3_IDENTITY;

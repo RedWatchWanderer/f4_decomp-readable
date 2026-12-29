@@ -1,7 +1,6 @@
 // Functions of game/interface/PipboyManager in the original source (src: PDB 1.10.155).
 #define NIPOINT2_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSSoundHandle.h"
 #include "NiPoint2.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
@@ -103,6 +102,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c20210 for the member type. The handle fields are reasoned.
+struct BSSoundHandle
+{
+    unsigned int soundID;
+    unsigned int state;
+};
 
 // src: PC_PDB_2019 0x140c20210 for the controller and handle member types.
 class PipboyRadioController

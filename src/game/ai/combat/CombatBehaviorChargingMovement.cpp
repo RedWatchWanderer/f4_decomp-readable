@@ -2616,6 +2616,12 @@ public:
 
 // Partial layouts for the fields used by this movement action.
 
+class AITimer
+{
+public:
+    float fStartTime;  // +00
+    float fDuration;   // +04
+};
 
 class CombatState
 {

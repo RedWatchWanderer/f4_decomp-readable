@@ -200,6 +200,12 @@ TESForm::TESForm() : SourceFiles(0)
 namespace ns_TESForm_InitializeDataAllComponents {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
+class BaseFormComponent
+{
+public:
+    virtual void unknown000();
+    virtual unsigned int unknown008() const;
+};
 
 class TESForm : public BaseFormComponent
 {

@@ -381,8 +381,6 @@ struct BSReadLocker {
     BSReadWriteLock* lock;
 };
 
-class BSExtraData;
-
 struct ExtraDataList {
     void* unk00;
     void* data;           // 08

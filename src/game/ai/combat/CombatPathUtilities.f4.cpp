@@ -4651,6 +4651,13 @@ struct BSTDerivedCreator {
 extern long volatile NiRefObject_ms_uiObjects;
 
 // An object with a reference count.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class NiRefObject {
+public:
+    NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
+    virtual ~NiRefObject();
+
+    uint32_t refCount;
+};
 
 // The base of the combat AI objects.  src: modding community (Buffout 4 PDB, name)
 class CombatObjectBase : public NiRefObject {

@@ -2,7 +2,6 @@
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
-#include "NiTransform.h"
 #include "NiPoint2.h"
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
@@ -3854,6 +3853,11 @@ int Owner::Interface3DRenderer_lambda_e1396b87_helper_func_cdecl()
 
 // @f4 0x140aea9b0
 namespace ns_Interface3DRenderer_lambda_a877013e_operator_call {
+struct BSReadWriteLock {
+    void UnlockWrite();
+    uint32_t threadId;
+    volatile uint32_t lockCount;
+};
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -4266,6 +4270,11 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* query, uint8_t s
 // @f4 0x140aeafc0
 namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932 {
 // src: PC_PDB_2019 0x140aeafc0
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+};
 
 class Interface3DEnumHelper;
 
@@ -4680,6 +4689,7 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
+struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class NiRTTI;
 class NiSwitchNode;
 class BSFadeNode;

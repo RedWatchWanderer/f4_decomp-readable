@@ -703,7 +703,6 @@ void NavMeshObstacleManager::OnDoorClose(TESObjectREFR* apDoorRef)
 // @f4 0x140757d30
 namespace ns_NavMeshObstacleManager_Update {
 class BSPathManager;
-class BSReadWriteLock;
 class NavMeshObstacleManager;
 class BSPathManager {
 public:
@@ -711,11 +710,6 @@ public:
     void RequestPause();
     bool QPaused();
     void Resume();
-};
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 };
 class NavMeshObstacleManager {
 public:

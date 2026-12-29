@@ -13,6 +13,18 @@
 namespace ns_BSXAudio2DataSrc_ReleaseStreamPacket {
 // src: PC_PDB_2019 0x141af5810 (the function name and its parameter)
 
+// src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
+// and template arguments of the stand-in types in this file)
+// src: PDB 1.10.155 (constructors, destructor, copy assignment, member uiRefCount, the size, 0x4)
+struct BSIntrusiveRefCounted
+{
+    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
+    BSIntrusiveRefCounted();
+    ~BSIntrusiveRefCounted();
+    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
+
+    unsigned int uiRefCount;
+};
 
 // src: PDB 1.10.155 (the intrusive ref-count policy struct)
 struct BSTSmartPointerIntrusiveRefCount

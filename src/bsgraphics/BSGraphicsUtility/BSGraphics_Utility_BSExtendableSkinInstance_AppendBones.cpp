@@ -24,11 +24,9 @@ inline void* operator new(size_t aSize)
 class NiPoint3A;
 class BSFixedString;
 class NiAVObject;
-class NiBound;
 class NiUpdateData;
 class PerformOpFunc;
 class NiAlphaProperty;
-class NiTransform;
 class NiRTTI;
 class NiNode;
 class NiSwitchNode;

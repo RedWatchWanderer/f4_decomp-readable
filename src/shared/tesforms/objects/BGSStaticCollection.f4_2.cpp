@@ -1,6 +1,5 @@
 // Functions of shared/tesforms/objects/BGSStaticCollection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -328,6 +327,22 @@ extern hknpCompressedMeshShape* bhkUtilFunctions_GenerateCombinedShape_hkLocalAr
 // ---------------------------------------------------------------------------------------------------------------
 // Scene graph
 
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    inline void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    inline void DecRefCount()
+    {
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+        if (newRefCount == 0)
+            DeleteThis();
+    }
+
+    uint32_t m_uiRefCount;
+};
 
 class NiObjectNET : public NiObject {
 public:

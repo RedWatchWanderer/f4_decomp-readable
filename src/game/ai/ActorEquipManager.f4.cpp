@@ -819,6 +819,22 @@ void TESObjectREFR_ForEachInventoryItem_lambda_cc268e97(Holder* holder, void* va
 namespace ns_ActorEquipManager_Unequip_SpellItem_MagicEquipParams {
 #define BSTARRAY_SPECIAL_MEMBERS
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteSelf();   // name is a guess
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    long DecRefCount()
+    {
+        long lCount = _InterlockedDecrement(&uiRefCount);
+        if (lCount == 0)
+            DeleteSelf();
+        return lCount;
+    }
+    long uiRefCount;
+};
+
 
 template <class T>
 class NiPointer

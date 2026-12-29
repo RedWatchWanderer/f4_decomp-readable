@@ -1,6 +1,5 @@
 // Functions of shared/misc/BGSPrimitive in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiRefObject.h"
 #include "NiMatrix3.h"
 #include "NiPoint2.h"
 #include <stdint.h>
@@ -610,6 +609,20 @@ namespace ns_BSPortal_ctor_NiPoint3 {
 // src: RTTI (BSPortal). Constructor: base part (BSOcclusionPlane_ctor_NiPoint3), then the portal's fields cleared, the flag at +0x54
 // set and its node pointer reset.
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount() throw()
+    {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
+            DeleteThis();
+    }
+
+    volatile long m_uiRefCount;   // 08
+};
 
 template <class T>
 class NiPointer

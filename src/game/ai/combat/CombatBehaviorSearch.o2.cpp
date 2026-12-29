@@ -13758,8 +13758,6 @@ public:
 
 
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;

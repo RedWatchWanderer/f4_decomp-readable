@@ -6963,15 +6963,6 @@ public:
     NiTimeController* GetControllers() const { return m_spControllers; }   // src: reasoned (reads m_spControllers, disasm 0x1403f59c0)
 };
 
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
-
-
-
-
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -21202,7 +21193,6 @@ enum SEX
     SEX_FEMALE = 1
 };
 
-class BSExtraData;
 class ExtraDataList;
 
 // src: PC_PDB_2019 (BSSoundHandle, reduced)
@@ -21853,7 +21843,6 @@ uint32_t TESObjectREFR_GetCauseofDeath(uint64_t arg1)
 
 // @f4 0x140409ae0
 namespace ns_TESObjectREFR_GetDeathObject {
-class BSExtraData;
 class ExtraDataList;
 class DismemberedLimbData;
 

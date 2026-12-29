@@ -2605,6 +2605,11 @@ void Update()
 // @f4 0x140cc57a0
 namespace ns_UpdateInteriorReception {
 // src: PC_PDB_2019 0x140cc57a0
+class BSReadWriteLock {
+public:
+    void LockForWrite();
+    void UnlockWrite();
+};
 
 class TESObjectREFR;
 

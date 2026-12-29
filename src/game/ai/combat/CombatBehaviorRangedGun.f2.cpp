@@ -24,6 +24,20 @@ namespace ns_CombatBehaviorContextGun_Update {
 // controller has no alternate target of its own a new one is looked for and taken when the
 // attacker can aim at it.
 
+// gamebryo/corelibs/nimain/nirefobject.h
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount()
+    {
+        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
+    }
+
+    unsigned int m_uiRefCount;
+};
 
 // The handled objects keep the free-list bits of their handle in the low bits of the count.
 class BSHandleRefObject : public NiRefObject

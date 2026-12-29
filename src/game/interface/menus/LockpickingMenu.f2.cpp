@@ -790,6 +790,9 @@ class BSInputEventUser {
 public:
   virtual ~BSInputEventUser();
 };
+class BSFixedString {
+  const char *value;
+};
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
   Value menuObj;
@@ -807,9 +810,6 @@ protected:
   ShaderTargets shaderTargets;
   BSGFxShaderFXTarget *shaderTarget;
   char effects[80];
-};
-struct NiPoint4 {
-  __declspec(align(16)) float q[4];
 };
 
 extern float fPickMaxAngle_uValue_str, LockpickingMenu_fPickHealth_S;

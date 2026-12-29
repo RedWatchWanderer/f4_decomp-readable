@@ -720,6 +720,15 @@ public:
   T *begin() const { return !size ? 0 : static_cast<T *>(data); }
   T *end() const { return !size ? 0 : static_cast<T *>(data) + size; }
 };
+struct NiPoint3 {
+  float x, y, z;
+  NiPoint3 &operator=(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+    return *this;
+  }
+};
 struct NiPoint4 {
   float x, y, z, w;
   void Set(float a, float b, float c, float d) {

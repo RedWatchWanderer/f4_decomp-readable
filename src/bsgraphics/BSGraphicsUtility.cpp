@@ -7,7 +7,6 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
-#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -510,6 +509,7 @@ BSDynamicTriShape* CreateDynamicTriShape(unsigned int auiDynamicFlags, unsigned 
 
 // @f4 0x141d27060
 namespace ns_BSGraphics_Utility_CreateSubIndexTriShape {
+class NiPoint2 { public: float x, y; };
 class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
@@ -581,6 +581,7 @@ BSSubIndexTriShape* CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigne
 
 // @f4 0x141d27340
 namespace ns_BSGraphics_Utility_CreateLineShape {
+class NiPoint2 { public: float x, y; };
 class NiColorA { public: float r, g, b, a; };
 class ScrapHeap {
 public:
@@ -5387,6 +5388,10 @@ namespace ns_NiObjectNET_ForEachExtraData_lambda_4d91f0af {
 // as include/BSTArray.h, the lock at +0x18) and the visitor are private stand-ins; the lock scope after CommonLibF4
 // BSLock.h (BSAutoReadLock).
 
+struct BSReadWriteLock
+{
+    uint8_t unknown000[8];
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)

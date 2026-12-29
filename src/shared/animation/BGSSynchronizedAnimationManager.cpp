@@ -1362,6 +1362,10 @@ bool LinkedIDSource::BGSSynchronizedAnimationManager_AreReferencesInSameScene(co
 
 // @f4 0x140812330
 namespace ns_BGSSynchronizedAnimationManager_Revert {
+struct BSReadWriteLock {
+    uint64_t unk00;
+    uint64_t unk08;
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();

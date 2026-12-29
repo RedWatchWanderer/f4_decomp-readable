@@ -662,6 +662,12 @@ public:
   bool SetMarkerReserved(unsigned int aiMarkerIndex, Actor *apActor, bool abVal, bool abAllowOverwriting) throw();
 };
 
+class BSReadWriteLock {
+public:
+  unsigned state[2];
+  void LockForWrite() throw();
+  void UnlockWrite() throw();
+};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -926,6 +932,14 @@ public:
     bool bInBorderRegion;
 };
 
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
+};
 
 struct ExitBlockedFunctor
 {
@@ -1525,6 +1539,10 @@ struct RemoveItemData {
       : object(apObject), count(aiCount), reason(aeReason), otherContainer(apOther), dropLoc(0), rotate(0) {}
 };
 
+class BSReadWriteLock {
+public:
+  unsigned state[2];
+};
 class BaseExtraList {
 public:
   void *entries[3];

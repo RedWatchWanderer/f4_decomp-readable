@@ -1753,6 +1753,10 @@ int32_t SortedRecords::FindFirstGreaterEqualSorted_BSXAudio2DataSrc(SortedRecord
 // @f4 0x141af7da0
 namespace ns_FindFirstGreaterEqualSorted_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_lambda_a15649cd_bool {
 // src: PC_PDB_2019 0x141af7da0
+struct BSIntrusiveRefCounted
+{
+    unsigned int uiRefCount; // src: reasoned name for the intrusive reference count
+};
 
 // src: PC_PDB_2019 0x141af7da0
 class BSXAudio2DataSrc

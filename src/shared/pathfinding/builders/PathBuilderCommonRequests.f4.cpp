@@ -46,13 +46,6 @@ public:
     T* pPtr;   // 0x0
 };
 
-// A pathing cell (the smart pointer inside a location holds it; its count is at +8 behind the vtable).
-class BSPathingCell : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingCell();
-};
-
 
 class BSPathingRequest : public BSIntrusiveRefCounted
 {

@@ -1,6 +1,5 @@
 // Functions of bspathfinding/BSNavmeshCoverEdge in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -238,6 +237,16 @@ namespace ns_BSNavmeshCoverUtilities_FindConnectedCoverEdge {
 // src: PC_PDB_2019 0x1424fa130 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and layout names of the stand-in types)
 
+// src: PDB 1.10.155 (the member at its offset, the size, 0x4)
+struct BSIntrusiveRefCounted
+{
+    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
+    BSIntrusiveRefCounted();
+    ~BSIntrusiveRefCounted();
+    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
+
+    unsigned int uiRefCount;
+};
 
 // src: PDB 1.10.155 (static members, the size, 0x1)
 class BSNavmeshCoverEdgeBase

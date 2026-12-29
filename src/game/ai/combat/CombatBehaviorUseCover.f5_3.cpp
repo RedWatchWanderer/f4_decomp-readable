@@ -1,7 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorUseCover in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MagicTarget.h"
-#include "NiRefObject.h"
 #include "AITimer.h"
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
@@ -23,6 +22,33 @@ namespace ns_CombatBehaviorContextCover_RequestSuppressiveFire {
 // tactical utilities, storing the behaviour it returns.  The attacker's own suppressive fire bit is
 // cleared across the request and put back afterwards.  The call reports whether a behaviour is held.
 
+
+// gamebryo/corelibs/nimain/nirefobject.h
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount()
+    {
+        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
+    }
+
+    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
+    unsigned int DecRefCount()
+    {
+        const unsigned int uiCount = static_cast<unsigned int>(
+            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
+
+        if (uiCount == 0)
+            DeleteThis();
+
+        return uiCount;
+    }
+
+    unsigned int m_uiRefCount;
+};
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
 template <class T>
