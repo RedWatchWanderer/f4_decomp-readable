@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -138,9 +139,6 @@ class CombatRange {
 public:
   float fMinRange, fMaxRange;
   CombatRange(float afMinRange, float afMaxRange) : fMinRange(afMinRange), fMaxRange(afMaxRange) {}
-};
-struct AITimer {
-  float fStartTime, fTargetTime;
 };
 extern float DAT_145ac7a08;
 class CombatController;

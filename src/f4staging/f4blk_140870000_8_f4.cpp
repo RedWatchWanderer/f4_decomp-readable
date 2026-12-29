@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140870000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -70,11 +71,6 @@ public:
   BGSLoadGameBuffer *pBuffer;
 };
 
-class AITimer {
-public:
-  float fStart;
-  float fEnd;
-};
 template <class T> class CombatFlagsT {
 public:
   T iFlags;
@@ -214,11 +210,6 @@ public:
   BGSLoadGameBuffer *pBuffer;
 };
 
-class AITimer {
-public:
-  float fStart;
-  float fEnd;
-};
 template <class T> class CombatFlagsT {
 public:
   T iFlags;

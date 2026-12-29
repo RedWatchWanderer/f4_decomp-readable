@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -317,13 +318,6 @@ private:
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {

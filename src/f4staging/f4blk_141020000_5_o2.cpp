@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141020000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <stdint.h>
 #include <float.h>
 #include <intrin.h>
@@ -272,12 +273,6 @@ struct BSAutoWriteLock
         if (pLock)
             FUN_141b10c00(pLock);
     }
-};
-
-struct AITimer                                // src: PDB 1.10.155
-{
-    float fStartTime;
-    float fTargetTime;
 };
 
 struct CombatTarget                           // src: PDB 1.10.155

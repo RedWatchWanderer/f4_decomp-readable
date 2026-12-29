@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411b0000_c_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
@@ -107,20 +108,6 @@ public:
 // AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its
 // address is not in the shared symbol map, so it keeps its placeholder name.
 extern float DAT_145ac7a08;
-
-class AITimer
-{
-public:
-    void Reset(float afTargetTime)
-    {
-        const float fCurrentTime = DAT_145ac7a08;
-        fTargetTime = afTargetTime;
-        fStartTime = fCurrentTime;
-    }
-
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
 class AITimeStamp

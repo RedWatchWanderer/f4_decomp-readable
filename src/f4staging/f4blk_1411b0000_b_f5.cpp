@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411b0000_b_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -294,14 +295,6 @@ public:
 
 // src: reasoned name (the time the AI timers compare against)
 extern float DAT_142c4b1f4;
-
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
-};
 
 // src: PC_PDB_2019 (AITimeStamp; 4 bytes)
 class AITimeStamp

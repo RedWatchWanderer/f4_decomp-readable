@@ -245,10 +245,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {

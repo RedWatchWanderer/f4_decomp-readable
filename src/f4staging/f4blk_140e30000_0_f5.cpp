@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e30000_0_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -206,15 +207,6 @@ public:
     float fLastUpdate3DTime;        // 24
     float fLastUpdateTime;          // 28
     uint32_t uiFlags;               // 2c
-};
-
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-// src: reasoned name (the members: the time the timer was started and the time it runs out)
-class AITimer
-{
-public:
-    float fStartTime;               // 00
-    float fTargetTime;              // 04
 };
 
 class AIProcess;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411b0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -52,13 +53,6 @@ class CombatSuppressiveFireBehavior : public NiRefObject {};
 
 extern const float DAT_142c4b1f4;
 extern float DAT_145ac7a08;
-
-class AITimer
-{
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class AITimeStamp
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fe0000_f_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -267,12 +268,6 @@ class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
-
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 class CombatEventSource
 {

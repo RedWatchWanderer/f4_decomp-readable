@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411b0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 
@@ -265,7 +266,6 @@ public:
     T* m_pObject;
 };
 
-struct AITimer { uint8_t data[8]; };
 struct AITimeStamp { float fTime; };
 
 class CombatBehaviorContextCover {

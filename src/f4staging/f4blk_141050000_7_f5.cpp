@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141050000_7_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -233,13 +234,6 @@ class CombatEventSource
 };
 
 enum COMBAT_STANCE : int;
-
-class AITimer
-{
-public:
-    float fStartTime;  // name inferred
-    float fDuration;   // name inferred
-};
 
 class Actor;
 class CombatController;

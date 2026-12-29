@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411d0000_b_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -59,32 +60,6 @@ public:
     T* getPtr() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-// src: PDB 1.10.155 (members, the start and target times, the timer statics, QTimer, Check, Reset and IsSet
-// with their bodies as the game's own copies have them); a private stand-in because the shared header
-// declares data members only
-class AITimer
-{
-public:
-    static float QTimer() { return fTimer; }
-
-    bool Check() const { return QTimer() - fStartTime >= fTargetTime; }
-    bool IsSet() const { return -FLT_MAX < fTargetTime; }
-    bool IsStarted() const { return -FLT_MAX < fStartTime; }
-
-    void Reset(float afTargetTime)
-    {
-        fTargetTime = afTargetTime;
-        fStartTime = QTimer();
-    }
-    void Restart() { fStartTime = QTimer(); }
-
-    float fStartTime;  // 00
-    float fTargetTime; // 04
-
-    static float fTimer;
-    static float fLastTime;
 };
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
@@ -46,14 +47,6 @@ public:
 
 private:
     NiPointer(NiPointer&);
-};
-
-// src: PC_PDB_2019 AITimer
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // src: RTTI TESObjectREFR

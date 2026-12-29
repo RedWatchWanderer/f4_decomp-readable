@@ -13,6 +13,7 @@
 // and ascends.
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
@@ -89,14 +90,6 @@ public:
     CombatFlagsT(T aFlags) : Flags(aFlags) { }
 
     T Flags;
-};
-
-// src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)

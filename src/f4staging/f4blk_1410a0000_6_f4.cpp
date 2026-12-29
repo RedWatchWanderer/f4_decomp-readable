@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410a0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -189,13 +190,6 @@ public:
     virtual unsigned int GetObjectType() const = 0;
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-};
-
-// A timer of AI time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // A set of combat flags.  src: PC_PDB_2019 CombatFlagsT
