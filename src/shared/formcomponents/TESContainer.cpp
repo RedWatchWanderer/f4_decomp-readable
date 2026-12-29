@@ -1,6 +1,5 @@
 // Functions of shared/formcomponents/TESContainer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include <stdint.h>
 #include "BaseFormComponent.h"
@@ -819,6 +818,11 @@ class BGSPropertySheet : public BaseFormComponent {
 class BGSOpenCloseForm : public BaseFormComponent {};
 class BGSKeyword;
 class TBO_InstanceData;
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
+};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     BGSKeyword** pKeywordsA;
     uint32_t uiNumKeywords;

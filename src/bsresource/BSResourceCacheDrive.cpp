@@ -4012,6 +4012,12 @@ public:
     void* pThreadParam;                // 0x48
 };
 
+// The engine's intrusive reference count, a base of Impl at +0x50.
+class BSIntrusiveRefCounted
+{
+public:
+    volatile unsigned int uiRefCount;  // 0x00
+};
 
 namespace BSResource
 {
@@ -4377,6 +4383,10 @@ public:
     char pad08[0x48];
 };
 
+class BSIntrusiveRefCounted {
+public:
+    volatile unsigned int uiRefCount;
+};
 
 namespace BSResource {
 

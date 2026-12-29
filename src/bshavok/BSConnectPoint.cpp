@@ -602,6 +602,10 @@ namespace ns_BSConnectPoint_Children_ctor_uint {
 // of referenced NiExtraData children and copy-assigns each supplied element
 // with the engine's refcounting store.
 // NiExtraData-like referenced object: refcount at +8 (src: BSFixedString_ctor_2).
+struct NiRefObject {
+    void* vftable;
+    uint32_t refCount;
+};
 
 extern "C" {
 extern char BSConnectPoint_Children_TagS;                 // src: data reference at +0x18

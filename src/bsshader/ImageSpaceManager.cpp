@@ -1,7 +1,6 @@
 // Functions of bsshader/ImageSpaceManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -1685,6 +1684,11 @@ void ImageSpaceManager_InitEffects(ImageSpaceManager *manager) {
 // @f4 0x1427e0e70
 namespace ns_ImageSpaceManager_InitGeometry {
 // Geometry helper types of the renderer front end.
+struct NiPoint2
+{
+    float x;
+    float y;
+};
 
 struct NiColorA
 {

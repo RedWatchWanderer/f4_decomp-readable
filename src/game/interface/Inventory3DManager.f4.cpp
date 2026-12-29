@@ -875,6 +875,8 @@ struct LoadedInventoryModel : public BaseLoadedInventoryModel
 };
 
 
+struct NiMatrix3 { float entry[3][4]; };
+
 class BSInputEventUser
 {
 public:

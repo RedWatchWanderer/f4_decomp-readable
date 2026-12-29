@@ -428,15 +428,6 @@ public:
     uint32_t previous;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 class BSAutoWriteLock {
 public:
     BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
@@ -700,17 +691,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
-
 template <class T>
 struct BSAutoLockWriteLockPolicy
 {
@@ -857,13 +837,7 @@ public:
     BGSFormChanges() : pUnloadedFormBuffer(nullptr) {}
 };
 
-class BSReadWriteLock {
-    unsigned writerThread;
-    unsigned lockCount;
-};
-
 class BGSFormChanges;
-class BSReadWriteLock;
 class MemoryManager;
 class TESDataHandler;
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);

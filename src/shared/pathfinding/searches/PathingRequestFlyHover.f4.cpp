@@ -26,8 +26,6 @@ public:
     BSTArrayBase base;
     RequestArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
 };
-class BSNavmeshInfo;
-class BSPathingCell;
 struct BSPathingStart { BSPathingLocation Location; float Tangent; };
 struct BSPathingGoal {
     NiPoint3 TargetPoint;

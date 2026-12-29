@@ -1,6 +1,5 @@
 // Functions of shared/tesforms/character/TESQuest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -2778,6 +2777,11 @@ struct Entry {
     uint32_t unk14;
 };
 
+struct BSReadWriteLock {
+    uint8_t data[0x20];
+    void LockForRead();
+    void UnlockRead();
+};
 
 struct TESQuest {
     uint8_t pad0[0xb8];

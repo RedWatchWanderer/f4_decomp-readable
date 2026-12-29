@@ -14,7 +14,6 @@
 // attacker does not have to turn away from the target to reach, becomes the path's goal; when none of
 // them does, the object is remembered as a problematic one and the behaviour fails.
 #include "f4_common.h"
-#include "IKeywordFormBase.h"
 #include "AITimer.h"
 #include "hkPlanarPrelude.h"
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -366,6 +365,15 @@ public:
 class BGSKeyword;
 class TBO_InstanceData;
 
+
+// src: PC_PDB_2019 IKeywordFormBase  (shared/formcomponents/ikeywordformbase.h)
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword* apKeyword,
+                            const TBO_InstanceData* apInstanceData) const;
+};
 
 // The event sinks and the animation graph holder the reference carries between its handle base and
 // its keyword base.

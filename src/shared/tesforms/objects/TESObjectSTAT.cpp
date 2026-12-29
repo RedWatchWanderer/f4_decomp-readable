@@ -1,6 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectSTAT in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BaseFormComponent.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/DispatchSink.h"
@@ -655,6 +654,9 @@ extern "C" void TESObjectSTAT_Clone3D(Cls* self, void* a2, void** a3)
 namespace ns_GetComponentsTESObjectSTAT {
 // GetComponentsTESObjectSTAT  // src: PDB 1.10.155
 
+struct BaseFormComponent {
+    void* vtable;
+};
 
 struct TESForm : BaseFormComponent {
     void* sourceFiles;  // 0x08

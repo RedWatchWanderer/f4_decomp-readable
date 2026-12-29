@@ -189,13 +189,6 @@ namespace ns_BSOcclusionShape_ctor_NiPoint3 {
 extern "C" const unsigned char BSOcclusionShape_vftable[];
 extern "C" void NiObject_ctor(void* object);
 
-struct __declspec(align(4)) NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 struct __declspec(align(8)) NiPoint3A : NiPoint3
 {
 };

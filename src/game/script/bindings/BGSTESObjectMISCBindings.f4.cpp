@@ -1,6 +1,5 @@
 // Functions of game/script/bindings/BGSTESObjectMISCBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include <string.h>
@@ -422,6 +421,15 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESObject
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectMISC {
 // src: PC_PDB_2019 0x1413fb0b0
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

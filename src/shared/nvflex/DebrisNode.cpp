@@ -1,6 +1,5 @@
 // Functions of shared/nvflex/DebrisNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "NiTransform.h"
 #include "MemoryManager.h"
@@ -312,8 +311,6 @@ public:
     NiPointer<class NiTimeController> m_spControllers;
     class NiExtraDataContainer* pExtra;
 };
-
-struct NiPoint4 { float x, y, z, w; };
 
 class NiAVObject : public NiObjectNET {
 public:

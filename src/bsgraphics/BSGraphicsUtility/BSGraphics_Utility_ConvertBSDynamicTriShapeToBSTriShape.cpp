@@ -31,7 +31,6 @@ class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
 class NiCollisionObject;
-class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;

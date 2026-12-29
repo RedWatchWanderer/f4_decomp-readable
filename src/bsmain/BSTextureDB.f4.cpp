@@ -73,6 +73,21 @@ private:
 };
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> TextureStreamPtr;
 
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
+            DeleteThis();
+    }
+
+private:
+    volatile long m_uiRefCount;
+};
 
 class NiTexture : public NiRefObject {
 public:
@@ -175,6 +190,25 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
+// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named
+// local; a private stand-in until include/ has it
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void DecRefCount()
+    {
+        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+        if (newRefCount == 0)
+            DeleteThis();
+    }
+
+protected:
+    unsigned int m_uiRefCount;
+};
 
 class NiTexture : public NiRefObject
 {

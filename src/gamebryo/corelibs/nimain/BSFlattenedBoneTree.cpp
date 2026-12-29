@@ -1967,6 +1967,22 @@ namespace ns_BSFlattenedBoneTree_FlattenedBone_operator_assign {
 // One bone of a flattened skeleton: local and world transforms, the tree links, the scene graph node and the
 // bone name. Copying it copies every member in order.
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
+    void DecRefCount()
+    {
+        unsigned int uiNewRefCount = _InterlockedDecrement((long*)&m_uiRefCount);
+        if (uiNewRefCount == 0)
+            DeleteThis();
+    }
+
+    unsigned int m_uiRefCount;
+};
 
 class NiNode : public NiRefObject
 {

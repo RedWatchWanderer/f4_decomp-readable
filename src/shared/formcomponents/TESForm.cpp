@@ -2096,7 +2096,6 @@ struct SavedContext {
     uint32_t context;
 };
 
-class BSReadWriteLock;
 extern BSReadWriteLock TESForm_AllFormsMapLock;
 extern BSReadWriteLock TESForm_AllFormsEditorIDMapLock;
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);

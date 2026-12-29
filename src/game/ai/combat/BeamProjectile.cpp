@@ -3,7 +3,6 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
-#include "NiTransform.h"
 #include "BSTArray.h"
 #include "NiAVObject.h"
 #include <stdint.h>
@@ -937,7 +936,14 @@ namespace ns_ScaleBeamUtil_UpdateBound {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-
+// src: PC_PDB_2019 (NiTransform, 0x40 bytes)
+class NiTransform
+{
+public:
+    NiMatrix3 m_Rotate;      // 0x00
+    NiPoint3 m_Translate;    // 0x30
+    float m_fScale;          // 0x3c
+};
 
 // src: reasoned layout (NiBound, 0x10 bytes: center and radius; the radius slot also has an int view, as the game
 // copies it with an integer load and store)

@@ -3573,6 +3573,13 @@ public:
     uint8_t ucFormType;
 };
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+
+    volatile long lRefCount;
+};
 
 class BSHandleRefObject : public NiRefObject
 {
@@ -10416,7 +10423,6 @@ void Actor::InitiateLeaveWorkstationPackage(TESObjectREFR* workstation)
 namespace ns_Actor_AttackAlarm {
 class AIProcess;
 class Actor;
-class ActorValueInfo;
 class BGSLocation;
 class BGSScene;
 class BGSObjectInstance;
@@ -17316,6 +17322,15 @@ public:
 };
 
 
+
+// src: PDB 1.10.155 (class IKeywordFormBase: the virtual slots)
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const = 0;
+    virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arKeywords, const TBO_InstanceData* apInstanceData) const = 0;
+};
 
 // src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)
 class IPostAnimationChannelUpdateFunctor
@@ -29538,6 +29553,14 @@ public:
     BSFixedString& operator=(const BSFixedString& arString);
 
     BSStringPool::Entry* pData;
+};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+
+    long uiRefCount;
 };
 
 

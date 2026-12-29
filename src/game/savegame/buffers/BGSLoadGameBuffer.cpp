@@ -421,10 +421,6 @@ void BGSLoadGameBuffer::LoadDataHalf(float* apData, unsigned int auiSize)
 
 // @f4 0x140d06f80
 namespace ns_BGSLoadGameBuffer_LoadDataHalf_NiMatrix3 {
-class NiPoint4 {
-public:
-    float x, y, z, w;
-};
 
 
 class NiQuaternion {

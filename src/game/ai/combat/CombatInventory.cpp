@@ -9353,6 +9353,22 @@ void NiCamera::BSTArray_Clear_CombatInventoryResourceManager(bool enable)
 
 // @f4 0x14104b1c0
 namespace ns_BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Clear {
+// The base of reference-counted engine objects.  src: RTTI
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        long count = _InterlockedDecrement(&refCount);
+        if (count == 0) {
+            DeleteThis();
+        }
+    }
+
+    long refCount;
+};
 
 // src: RTTI (class key)
 class CombatInventoryItem : public NiRefObject {
@@ -9767,6 +9783,20 @@ namespace ns_BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems {
 // pointer lets go of its reference. NiRefObject and NiPointer are private stand-ins with CommonLibF4's names
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&refCount) == 0)
+            DeleteThis();
+    }
+
+    long refCount;
+};
 
 template <class T>
 class NiPointer

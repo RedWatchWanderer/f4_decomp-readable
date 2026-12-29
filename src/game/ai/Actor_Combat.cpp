@@ -2,7 +2,6 @@
 #include "f4_common.h"
 #include "ActorValueOwner.h"
 #include "NiTransform.h"
-#include "NiPoint2.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -5321,6 +5320,12 @@ namespace ns_Actor_GetCurrentFireLocation {
 // and finally added to the actor's world position.
 
 // Private stand-ins until include/ has these types (Q5).
+class NiPoint2
+{
+public:
+    float x; // 0x00
+    float y; // 0x04
+};
 
 class NiPoint3
 {

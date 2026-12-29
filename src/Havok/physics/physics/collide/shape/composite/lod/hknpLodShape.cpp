@@ -1,5 +1,6 @@
 // Functions of Havok/physics/physics/collide/shape/composite/lod/hknpLodShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hknpSolverInfo.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
@@ -177,10 +178,6 @@ int hknpLodShape::calcSize() const
 namespace ns_hknpLodShape_selectLevelOfDetail {
 // src: PC_PDB_2019 0x141f92be0
 extern const __m128 g_vectorfConstants_18_m128_f32_0;
-
-struct hknpSolverInfo {
-    char pad[320];
-};
 
 struct hknpBody {
     char pad[0x76];

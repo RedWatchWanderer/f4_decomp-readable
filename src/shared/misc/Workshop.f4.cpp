@@ -11563,6 +11563,10 @@ namespace ns_ExtraDataList_ForEachPowerLink_lambda_086cbaef {
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
 
+struct BSReadWriteLock
+{
+    uint8_t unknown000[0x8];
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);   // takes the lock for reading
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);   // gives the read lock back
@@ -11680,6 +11684,18 @@ class TESObjectREFR;
 // src: reasoned name (the handle that stands for no reference, kept by the game as a data object of its own)
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
+
+// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
+// src: modding-community layout (the writing thread, then the lock count)
+class BSReadWriteLock
+{
+public:
+    void LockForRead();   // src: PC_PDB_2019 0x141b10930
+    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
+
+    uint32_t uiWriterThread;    // 00
+    uint32_t uiLock;            // 04
+};
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
 class BSAutoReadLock
@@ -11971,6 +11987,10 @@ namespace ns_ExtraDataList_ForEachPowerLink_lambda_37f697e8 {
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
 
+struct BSReadWriteLock
+{
+    uint8_t unknown000[0x8];
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);   // takes the lock for reading
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);   // gives the read lock back
@@ -12091,6 +12111,12 @@ public:
 class TESObjectREFR : public TESForm {
 public:
     BSPointerHandle<TESObjectREFR> GetHandle();
+};
+
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
 };
 
 

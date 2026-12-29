@@ -1,16 +1,12 @@
 // Functions of shared/misc/BSBipNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <float.h>
 
 // @f4 0x1401c9860
 namespace ns_BSTransCon_UpdateTarget {
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
 
 class NiQuaternion
 {
@@ -198,14 +194,10 @@ struct NiPoint3 {
     z = p.z;
   }
 };
-struct NiMatrix3;
 struct NiQuaternion {
   void ToRotation(NiMatrix3 &result) const;
   float w, x, y, z;
   NiQuaternion(const NiQuaternion &q) : w(q.w), x(q.x), y(q.y), z(q.z) {}
-};
-struct NiMatrix3 {
-  __declspec(align(16)) float rows[3][4];
 };
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;

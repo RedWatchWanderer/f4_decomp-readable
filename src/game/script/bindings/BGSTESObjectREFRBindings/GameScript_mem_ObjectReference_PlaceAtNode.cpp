@@ -41,7 +41,6 @@ public:
 }
 class BSFixedString;
 class NiAVObject;
-class NiMatrix3;
 class NiPoint3;
 class TESForm;
 class TESObjectCELL;

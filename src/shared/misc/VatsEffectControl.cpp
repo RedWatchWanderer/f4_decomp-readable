@@ -4928,6 +4928,20 @@ void BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedString(void*, void* blo
 
 // @f4 0x1401ed100
 namespace ns_BSTArray_DestructItems_GeometrySegmentState {
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis() throw();
+    long refCount;
+
+    long DecRefCount()
+    {
+        long remaining = _InterlockedDecrement(&refCount);
+        if (remaining == 0)
+            DeleteThis();
+        return remaining;
+    }
+};
 
 template <class T>
 struct NiPointer {

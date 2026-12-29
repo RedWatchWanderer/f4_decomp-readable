@@ -701,6 +701,10 @@ namespace ns_TESObjectREFR_HasQuestObject {
 
 
 // Private stand-ins until include/ has the types; members after CommonLibF4 TESObjectREFRs.h and BSLock.h.
+struct BSReadWriteLock
+{
+    uint8_t unknown000[0x8];
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // BSReadWriteLock::lock_read (src: CommonLibF4 BSLock.h, id 1573164)
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)
@@ -820,6 +824,16 @@ enum EXTRA_DATA_TYPE {
     EXTRA_ALIAS_INSTANCE_ARRAY = 0x88   // src: reasoned (the extra this function looks for: an aliased object)
 };
 
+// BSReadWriteLock.h layout, plus its members (Q5 debt: flag-only; the PDB marks uiLock volatile, the shared header leaves it out)
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    unsigned int uiWriterThread;   // 0x0
+    unsigned int uiLock;   // 0x4
+};
 
 class BSAutoReadLock   // src: reasoned (scoped read lock: LockForRead in the constructor, null-tested UnlockRead at the end)
 {
@@ -14199,6 +14213,7 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const Unknown_Vi
 // @f4 0x140421290
 namespace ns_ExtraDataList_ForEachLinkedRef_lambda_9109c88b {
 // src: PC_PDB_2019 0x140421290
+class BSReadWriteLock { public: void LockForRead(); void UnlockRead(); };
 struct ReadGuard {
     BSReadWriteLock* lock;
     explicit ReadGuard(BSReadWriteLock& l) : lock(&l) { l.LockForRead(); }
@@ -14953,6 +14968,15 @@ NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& arKey)
 
 // @f4 0x140421e40
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_be24b7a4 {
+class BSReadWriteLock
+{
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+    uint32_t threadID;      // 00
+    volatile int32_t lockCount; // 04
+};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 

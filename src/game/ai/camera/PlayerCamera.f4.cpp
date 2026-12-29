@@ -531,13 +531,6 @@ public:
     NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(*this, pt)); }
 };
 
-// src: PDB 1.10.155 (member)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
-
 
 // src: PDB 1.10.155 (members)
 class NiTransform

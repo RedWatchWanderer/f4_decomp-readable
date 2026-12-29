@@ -2728,6 +2728,10 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
 namespace ns_TESObjectREFR_ForEachLocRefType_lambda_05377137 {
 // src: PC_PDB_2019 0x140385570
 
+struct BSReadWriteLock {
+    void LockForRead();
+    void UnlockRead();
+};
 
 template <class T>
 struct BSAutoReadLockPolicy {

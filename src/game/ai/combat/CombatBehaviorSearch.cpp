@@ -11615,8 +11615,6 @@ PathObject* CombatPathT_ctor_CombatBehaviorSearch_9(PathObject* path, void* sour
 
 // @f4 0x1411a2d50
 namespace ns_CombatPathT_ctor_CombatBehaviorSearch_14 {
-extern "C" long NiRefObject_ms_uiObjects;
-
 struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;

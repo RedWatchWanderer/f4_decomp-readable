@@ -9229,8 +9229,6 @@ public:
 
 
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;
@@ -9606,8 +9604,6 @@ public:
 
 
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLockData;
 class BSPathingAvoidNodeArray;
 class IMovementParameters;

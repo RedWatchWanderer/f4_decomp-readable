@@ -5,7 +5,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -2154,6 +2153,10 @@ BSContainer::ForEachResult Unknown_Lambda::operator()(Unknown_Decal& arDecal) co
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d2df51ce {
 // src: PC_PDB_2019 0x1402b92d0
 
+struct BSReadWriteLock {
+    void LockForWrite();
+    void UnlockWrite();
+};
 
 template <class T>
 struct BSAutoWriteLockPolicy {
@@ -2238,6 +2241,14 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
+class BSReadWriteLock
+{
+public:
+	void UnlockWrite();
+
+	volatile long writerThread;
+	volatile long lockCount;
+};
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* a_lock);
 

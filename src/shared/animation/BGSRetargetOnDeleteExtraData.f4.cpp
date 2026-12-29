@@ -1,5 +1,6 @@
 // Functions of shared/animation/BGSRetargetOnDeleteExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "NiObject.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
@@ -174,15 +175,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != nullptr;
 }
-
-// src: PC_PDB_2019 NiObject
-// Named data attached to an Ni object.  src: PC_PDB_2019 NiExtraData
-class NiExtraData : public NiObject {
-public:
-    virtual ~NiExtraData();
-
-    BSFixedString m_kName;
-};
 
 // Retargets an object's animation when the extra data is deleted.  src: PC_PDB_2019 BGSRetargetOnDeleteExtraData (layout)
 class BGSRetargetOnDeleteExtraData : public NiExtraData {

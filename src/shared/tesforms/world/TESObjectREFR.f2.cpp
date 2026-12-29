@@ -6,7 +6,6 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "NiPoint2.h"
-#include "BSReadWriteLock.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "NiObject.h"
@@ -981,7 +980,6 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
 
 // @f4 0x1403f8480
 namespace ns_TESObjectREFR_PauseCurrentDialogue {
-class BSExtraData;
 class ExtraDataList;
 
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
@@ -3857,6 +3855,13 @@ namespace ns_TESObjectREFR_CheckActorValueStorage {
 // src: PC_PDB_2019 0x140412400
 
 // Minimal declarations of the engine types this function touches.
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void LockForWrite();
+    void UnlockRead();
+    void UnlockWrite();
+};
 
 
 class BaseExtraList {

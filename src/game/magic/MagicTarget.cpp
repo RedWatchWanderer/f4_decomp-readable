@@ -1951,6 +1951,13 @@ public:
     EnchantmentItem* GetEnchantment() const;
 };
 
+// src: reasoned from the sound handle, effect controller and caster used by ActiveEffect
+struct BSSoundHandle
+{
+    unsigned int soundID;
+    bool assumeSuccess;
+    unsigned int state;
+};
 
 class ActiveEffectReferenceEffectController
 {

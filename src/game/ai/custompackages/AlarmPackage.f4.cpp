@@ -1,7 +1,6 @@
 // Functions of game/ai/custompackages/AlarmPackage in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "AITimeStamp.h"
-#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -10,6 +9,10 @@
 namespace ns_Crime_AddtoActorKnowList {
 // src: PC_PDB_2019 0x140f50410
 
+struct BSReadWriteLock {
+    void LockForWrite();
+    void UnlockWrite();
+};
 
 struct BSWriteLocker {
     BSWriteLocker(BSReadWriteLock* lock) : lock(lock) { lock->LockForWrite(); }
@@ -67,6 +70,17 @@ void AddtoActorKnowList(Registry* registry, const ActorHandle& handle)
 namespace ns_Crime_RemoveActorKnowList {
 // Removes an actor from the list of actors that know about a crime.
 
+// src: PC_PDB_2019 (class name)
+class BSReadWriteLock {
+public:
+    // src: PC_PDB_2019 0x141b109b0
+    void LockForWrite();
+    // src: PC_PDB_2019 0x141b10c00
+    void UnlockWrite();
+
+    uint32_t unk00;
+    uint32_t unk04;
+};
 
 // src: PC_PDB_2019 (class name)
 template <class T>
@@ -294,6 +308,10 @@ public:
     }
 };
 
+struct BSReadWriteLock {
+    volatile long lockState;
+    uint32_t ownerThread;
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);

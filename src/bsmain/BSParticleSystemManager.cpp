@@ -215,7 +215,6 @@ namespace ns_BSParticleSystemManager_DetachChild_NiPointer {
 class NiAVObject;
 class NiNode;
 class BSParticleSystemManager;
-class BSReadWriteLock;
 
 extern BSReadWriteLock ParticleSystemManagerLock;
 

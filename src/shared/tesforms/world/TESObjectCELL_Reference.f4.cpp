@@ -1516,15 +1516,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
-
 class BSAutoWriteLock {
 public:
     BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
@@ -1612,13 +1603,7 @@ void TESObjectCELL::AddWaterRef(ObjectRefHandle ahRef)
 namespace ns_TESObjectCELL_RemoveWaterRef {
 typedef uint64_t vfunc_t(...);
 
-class BSReadWriteLock;
 void TESObjectCELL_RemoveWaterRef(uint8_t *self, uint8_t *a2);
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern __declspec(thread) uint32_t etMemContextS;
 void BSSimpleList_Remove(uint8_t *, uint8_t *, vfunc_t *, uint8_t *);
@@ -2263,10 +2248,6 @@ private:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
-};
-
-class NiPoint4 {
-    float m_pt[4];
 };
 
 

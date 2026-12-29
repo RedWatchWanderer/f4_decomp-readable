@@ -2252,6 +2252,13 @@ public:
     unsigned int bInSyncAnim : 1;
 };
 
+class MagicTarget {
+public:
+    virtual void unkvf000() = 0;
+
+    uint64_t unk008;
+    uint64_t unk010;
+};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 public:

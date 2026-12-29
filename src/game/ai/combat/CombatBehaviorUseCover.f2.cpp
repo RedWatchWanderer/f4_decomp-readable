@@ -1189,6 +1189,31 @@ namespace ns_CombatBehaviorFindCover_Update {
 // or a target that has moved out of the angle the cover was chosen for, fails the action.
 
 
+// gamebryo/corelibs/nimain/nirefobject.h
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount()
+    {
+        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
+    }
+
+    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
+    unsigned int DecRefCount()
+    {
+        const unsigned int uiCount =
+            static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
+        if (uiCount == 0)
+            DeleteThis();
+        return uiCount;
+    }
+
+    unsigned int m_uiRefCount;
+};
+
 // The handled objects keep the free-list bits of their handle in the low bits of the count.
 class BSHandleRefObject : public NiRefObject
 {
@@ -1957,6 +1982,29 @@ namespace ns_CombatBehaviorAttackFromCover_Update {
 // timer armed the behaviour ends when the wait timer is up, and arms the attack timer once the last
 // attack is no older than the wait.
 
+
+// gamebryo/corelibs/nimain/nirefobject.h
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount()
+    {
+        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
+    }
+
+    // src: PC_PDB_2019 0x1400118f0
+    __forceinline void DecRefCount()
+    {
+        if (static_cast<unsigned int>(
+                _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))) == 0)
+            DeleteThis();
+    }
+
+    unsigned int m_uiRefCount;
+};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.
@@ -2831,6 +2879,33 @@ namespace ns_CombatBehaviorAttackFromCover_ProcessEvent_CombatActorHitEvent {
 // time, it may decide to stop attacking.  If it does, it either blind fires once more (and pushes
 // the attack out by a random time) or lets whichever timer is still running expire now.
 
+
+// gamebryo/corelibs/nimain/nirefobject.h
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount()
+    {
+        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
+    }
+
+    // src: PC_PDB_2019 0x1400118f0 (NiRefObject::DecRefCount returns the new count)
+    unsigned int DecRefCount()
+    {
+        const unsigned int uiCount = static_cast<unsigned int>(
+            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
+
+        if (uiCount == 0)
+            DeleteThis();
+
+        return uiCount;
+    }
+
+    unsigned int m_uiRefCount;
+};
 
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.

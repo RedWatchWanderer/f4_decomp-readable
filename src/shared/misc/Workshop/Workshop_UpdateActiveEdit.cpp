@@ -155,7 +155,6 @@ struct NavMesh;
 struct NavMeshArray;
 struct NavMeshObstacleManager;
 struct NiAVObject;
-struct NiBound;
 struct NiCollisionObject;
 struct NiExtraDataContainer;
 struct NiNPShortPoint3;

@@ -1,7 +1,6 @@
 // Functions of game/magic/ShaderReferenceEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BaseFormComponent.h"
-#include "BSSoundHandle.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -1958,6 +1957,12 @@ public:
   bool bEnabled;
   char particleState2[0x20 - 0x11];
   void Remove() throw();
+};
+class BSSoundHandle {
+public:
+  unsigned uiID;
+  bool bAssumeSuccess;
+  int iState;
 };
 extern void *BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData *self, unsigned int) throw();
 extern bool BSSoundHandle_IsValid(const BSSoundHandle *) throw();

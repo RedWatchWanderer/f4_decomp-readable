@@ -2007,7 +2007,6 @@ uint32_t BSTArrayNVFlex_DebrisTemplateBSTArrayHeapAllocatorArray::AddUninitializ
 
 // @f4 0x140261a00
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPoint3;  // NiPoint3
 
 // BSTArray<NiPoint3, BSTArrayHeapAllocator>
 struct NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {

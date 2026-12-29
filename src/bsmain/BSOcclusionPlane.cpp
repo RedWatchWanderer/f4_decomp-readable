@@ -614,13 +614,6 @@ const NiRTTI* BSOcclusionPlane::GetRTTI() const
 
 // @f4 0x141ccb010
 namespace ns_NiMatrix3_GetRow_BSOcclusionPlane {
-struct NiPoint4
-{
-    struct
-    {
-        float x, y, z, w;
-    } v;
-};
 
 
 // NiMatrix3::GetRow  // src: PDB 1.10.155

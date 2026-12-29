@@ -1,7 +1,6 @@
 // Functions of game/interface/menus/HUDMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -2005,6 +2004,13 @@ private:
     T* pointer;
 };
 
+// src: PC_PDB_2019 0x141b41d40
+class BSFixedString {
+public:
+private:
+    const void* data;
+};
+
 // src: PC_PDB_2019 0x140ae59b0
 enum UI_DEPTH_PRIORITY {
     kPowerArmorDepth = 6  // src: renderer creation for the power armor HUD
@@ -2059,6 +2065,9 @@ class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
 };
 
 // src: PC_PDB_2019 0x14127aca0
+class BSIntrusiveRefCounted {
+    unsigned int refCount;
+};
 
 struct BSTSingletonSDMOpStaticBuffer;
 template <class T, class Allocator>

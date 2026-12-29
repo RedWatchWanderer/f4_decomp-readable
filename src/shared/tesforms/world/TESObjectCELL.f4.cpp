@@ -1473,6 +1473,13 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteSelf();   // name is a guess
+    long uiRefCount;
+};
 
 template <class T>
 class NiPointer
@@ -13527,6 +13534,14 @@ namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_30bdec80 {
 // src: PC_PDB_2019 0x1403cf570
 // TESObjectCELL::ForEachCombinedRef<lambda> (lambda template -> FUN_ name, functor struct).
 
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLockCount;
+};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -13680,6 +13695,14 @@ namespace ns_TESObjectCELL_ForEachCombinedRef_lambda_b622a7c2 {
 // src: PC_PDB_2019 0x1403cf660
 // TESObjectCELL::ForEachCombinedRef<lambda> (lambda template -> FUN_ name, functor struct).
 
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLockCount;
+};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

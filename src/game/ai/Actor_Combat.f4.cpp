@@ -4934,7 +4934,6 @@ enum ForEachResult
 };
 }
 
-class BSExtraData;
 class TESBoundObject;
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* apThis);  // BSReadWriteLock::LockForRead

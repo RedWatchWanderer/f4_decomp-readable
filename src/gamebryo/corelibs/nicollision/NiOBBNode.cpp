@@ -4,7 +4,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
-#include "NiMatrix3.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -179,8 +178,6 @@ bool OBBNode::CompareTreeRecursive(OBBNode* other, SceneData* apThisData, SceneD
 // @f4 0x141c038c0
 namespace ns_NiOBBNode_FindCollisions {
 class NiNode;
-
-
 
 class NiAVObject
 {

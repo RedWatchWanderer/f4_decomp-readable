@@ -886,6 +886,12 @@ public:
     void SetCaptureThreadID();
 };
 
+struct BSReadWriteLock
+{
+    void LockForRead();
+    void UnlockRead();
+    uint32_t m_state[2];
+};
 
 struct MenuMapEntry
 {
@@ -1034,6 +1040,13 @@ namespace ns_UI_IsMenuRegistered {
 // bool UI::IsMenuRegistered(const BSFixedString& aMenuName) (BSMenu/UI.cpp): looks the name up in the menu map
 // under the map's read lock.
 
+// src: PC_PDB_2019 (BSReadWriteLock)
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -1221,6 +1234,10 @@ void UI::UpdateControllerType()
 
 // @f4 0x142043f30
 namespace ns_UI_CloseAllMenus {
+struct BSReadWriteLock {
+    uint32_t writerThread;
+    uint32_t lockCount;
+};
 
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern BSReadWriteLock MenuStackRWLock;
@@ -2773,6 +2790,10 @@ void Dispatcher::UI_EnumerateMenuStack_lambda_5be6560c(void* context)
 namespace ns_UI_EnumerateMenuStack_lambda_98c18928 {
 // src: reasoned name (UI::EnumerateMenuStack<lambda> from the PC PDB; the lambda type cannot be spelled, so the placeholder is kept)
 
+struct BSReadWriteLock {
+    void LockForRead();
+    void UnlockRead();
+};
 extern "C" {
     extern unsigned char Scaleform_System_HasMemoryLeaks[];
 }

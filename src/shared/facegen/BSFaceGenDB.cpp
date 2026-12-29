@@ -5872,6 +5872,10 @@ struct FanFgFileDataS {
     unsigned int egtKey;
 };
 
+// Object with an intrusive reference count. // src: PDB 1.10.155
+struct BSIntrusiveRefCounted {
+    unsigned int uiRefCount;
+};
 
 namespace BSFaceGenDB {
     // Common header of the facegen database entries. // src: PDB 1.10.155

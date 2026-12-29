@@ -84,11 +84,7 @@ public:
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 
-class BSIntrusiveRefCounted;
-
 class BaseExtraList;
-
-class BSReadWriteLock;
 
 class ExtraDataList;
 

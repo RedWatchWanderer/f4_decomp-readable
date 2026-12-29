@@ -7133,6 +7133,11 @@ public:
 };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
+};
 template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 template<class T> class BSTEventSource {
 public:
@@ -12982,6 +12987,12 @@ public:
     unsigned char unknown050[0xC0];
 };
 
+class MagicTarget
+{
+public:
+    virtual void unknown000();
+    unsigned char unknown008[0x10];
+};
 
 class IMovementState
 {

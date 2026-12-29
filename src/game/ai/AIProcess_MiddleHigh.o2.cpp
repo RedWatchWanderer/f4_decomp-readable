@@ -1,7 +1,6 @@
 // Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiBound.h"
-#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BaseFormComponent.h"
@@ -177,6 +176,12 @@ public:
 };
 
 // src: Gamebryo transform and bound layouts
+struct NiTransform
+{
+    float m_kRotate[3][4];
+    NiPoint3 m_kTranslate;
+    float m_fScale;
+};
 
 
 // src: PC_PDB_2019 NiAVObject layout

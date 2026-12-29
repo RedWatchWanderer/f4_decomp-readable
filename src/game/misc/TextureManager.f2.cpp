@@ -4,7 +4,6 @@
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
-#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <math.h>
@@ -19,6 +18,7 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
+struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 class NiRTTI;
 class BSGeometry;
 class NiSwitchNode;
@@ -588,6 +588,7 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
+struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiRTTI;

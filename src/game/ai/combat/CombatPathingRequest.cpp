@@ -6420,8 +6420,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class IMovementParameters;
 class BSPathingAvoidNodeArray;
 class BSPathingStart;

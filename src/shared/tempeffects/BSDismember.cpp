@@ -2999,10 +2999,6 @@ public:
     NiExtraData** m_ppkExtra;
 };
 
-// src: modding community
-
-
-
 // src: RTTI and modding community
 template <class T>
 class NiPointer
@@ -3069,7 +3065,6 @@ public:
     uint32_t DirtyState;
     float fMeshLODFadeAmount;
 };
-
 
 // src: PC_PDB_2019 0x1402b25d0
 class bhkWorld : public NiObject
@@ -13437,6 +13432,12 @@ public:
 };
 
 
+struct NiTransform
+{
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
 class NiAVObject : public NiObjectNET
 {
 public:

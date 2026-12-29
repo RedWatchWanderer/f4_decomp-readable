@@ -1276,6 +1276,17 @@ class BGSLoadGameBuffer;
 // Pathing request types (layouts from the PC_PDB_2019 types in other packs; only the members up to the goal).
 class BSNavmeshInfo;
 class BSPathingCell;
+class BSPathingLocation
+{
+public:
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
+    BSPathingCell* spCell;  // BSTSmartPointer<BSPathingCell>
+    unsigned short usTriangle;
+    unsigned char uiFlags;
+    unsigned char uiClientData;
+};
 
 class BSPathingStart
 {
@@ -1733,6 +1744,17 @@ class BGSLoadGameBuffer;
 // Pathing request types (layouts from the PC_PDB_2019 types in other packs; only the members up to the goal).
 class BSNavmeshInfo;
 class BSPathingCell;
+class BSPathingLocation
+{
+public:
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
+    BSPathingCell* spCell;  // BSTSmartPointer<BSPathingCell>
+    unsigned short usTriangle;
+    unsigned char uiFlags;
+    unsigned char uiClientData;
+};
 
 class BSPathingStart
 {

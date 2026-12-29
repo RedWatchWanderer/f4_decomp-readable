@@ -4,7 +4,6 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSPathingLocation.h"
 #include "BSReadWriteLock.h"
 #include "NiObject.h"
 #include "TESForm.h"
@@ -664,6 +663,23 @@ public:
 class BSNavmeshInfo;
 class BSTArrayHeapAllocator;
 
+
+// src: PDB 1.10.155 (members, GetCell, the size, 0x30)
+class BSPathingLocation
+{
+public:
+    const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& GetCell() const;
+
+    NiPoint3 Location;                                                                                     // 00
+    uint8_t unknown00c[0x4];
+    const BSNavmeshInfo* pNavMesh;                                                                         // 10
+    const BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator>* pNavMeshes;                               // 18
+    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;                               // 20
+    unsigned short usTriangle;                                                                             // 28
+    unsigned char uiFlags;                                                                                 // 2a
+    unsigned char uiClientData;                                                                            // 2b
+    uint8_t unknown02c[0x4];
+};
 
 // src: PDB 1.10.155 (members, the size, 0x48)
 class BSPathingNode

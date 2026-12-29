@@ -42892,6 +42892,10 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(const R
 
 // @f4 0x14092c360
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2 {
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:
@@ -43061,6 +43065,10 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092c560
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3 {
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:
@@ -43230,6 +43238,10 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092c740
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3 {
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:
@@ -43399,6 +43411,10 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092c920
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3 {
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:
@@ -43568,6 +43584,10 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092cb00
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3 {
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:
@@ -43737,6 +43757,10 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14092cce0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3 {
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:
@@ -44478,6 +44502,10 @@ Point CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere_2(const S
 
 // @f4 0x140937160
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere_2 {
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:

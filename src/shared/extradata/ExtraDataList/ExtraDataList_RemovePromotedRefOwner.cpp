@@ -3,7 +3,6 @@
 typedef uint64_t vfunc_t(...);
 
 class BSExtraData;
-class BSReadWriteLock;
 class BaseExtraList;
 class ExtraDataList;
 class ExtraPromotedRef;

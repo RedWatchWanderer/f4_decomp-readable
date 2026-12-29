@@ -1603,7 +1603,6 @@ struct NiPoint3 {
         return *this;
     }
 };
-struct NiPoint4 { float x, y, z, w; };
 struct NiTransform
 {
     NiMatrix3 m_Rotate;

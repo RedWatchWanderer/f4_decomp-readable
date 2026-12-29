@@ -917,6 +917,15 @@ class MovementMessage;
 class ScrapHeap;
 class MovementLog;
 template<class T> class BSTArray;
+class BSPathingLocation {
+public:
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
+    BSPathingCell* spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags, uiClientData;
+};
 class BSVirtualPathingNode {
 public:
     BSPathingLocation Location;
@@ -996,6 +1005,13 @@ tryCurrent:
 
 // @f4 0x1425253f0
 namespace ns_BSPathBuilder_GetEndLocation {
+class BSPathingLocation {
+public:
+  NiPoint3 Location;
+  void *pNavMesh, *pNavMeshes, *spCell;
+  unsigned short usTriangle;
+  unsigned char uiFlags, uiClientData;
+};
 class BSVirtualPathingNode {
 public:
   BSPathingLocation Location;

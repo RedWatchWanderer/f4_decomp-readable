@@ -694,6 +694,11 @@ namespace ns_TESWorldSpace_ClearSharableData {
 // src: PC_PDB_2019 0x1404937f0
 // Shared/TESForms/World/TESWorldSpace.cpp
 
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
 
 class BSFixedString
 {
@@ -3360,15 +3365,6 @@ public:
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
-};
-
-class NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
 };
 
 

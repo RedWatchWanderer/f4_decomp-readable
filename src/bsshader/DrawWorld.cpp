@@ -4829,7 +4829,6 @@ namespace ns_BSGeometryListCullingProcess_ctor {
 
 class NiVisibleArray;
 class NiAVObject;
-class NiBound;
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void BSTArrayBase_ctor(BSTArrayBase* apBase) throw();                 // BSTArrayBase::BSTArrayBase
@@ -4943,7 +4942,6 @@ void AllocatorArray::BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dt
 
 // @f4 0x142858c20
 namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_dtor {
-struct NiBound;  // NiBound
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
 // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)

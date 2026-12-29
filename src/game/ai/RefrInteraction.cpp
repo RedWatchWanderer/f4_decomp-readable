@@ -1,6 +1,5 @@
 // Functions of game/ai/RefrInteraction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -2401,6 +2400,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
+// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
+struct BSIntrusiveRefCounted {
+public:
+    uint32_t refCount;  // 00
+};
 
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {
@@ -2436,6 +2440,11 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
+// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
+struct BSIntrusiveRefCounted {
+public:
+    uint32_t refCount;  // 00
+};
 
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {

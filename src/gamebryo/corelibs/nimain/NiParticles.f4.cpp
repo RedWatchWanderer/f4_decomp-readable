@@ -1,7 +1,6 @@
 // Functions of gamebryo/corelibs/nimain/NiParticles in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "NiTransform.h"
 #include "NiPoint3.h"
@@ -70,15 +69,6 @@ public:
     uint64_t uiUnknown18;   // meaning unknown
     uint64_t uiUnknown20;   // meaning unknown
 };
-
-
-class NiPoint4
-{
-public:
-    float x, y, z, w;   // field names are guesses
-};
-
-
 
 
 template <class T>

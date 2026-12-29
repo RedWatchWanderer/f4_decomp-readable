@@ -539,6 +539,13 @@ public:
     T* pointer;
 };
 
+class BSPathingLocation
+{
+public:
+    bool ResolveNavMeshInfo();
+    bool GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& spmesh,
+        unsigned short& itriangle) const;
+};
 
 class BSPathing
 {

@@ -1,6 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/BSSkinInstance in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiMatrix3.h"
 #include "NiTransform.h"
 #include <new>
 #include "NiPoint3.h"
@@ -303,7 +302,32 @@ public:
     float m_pt[4];
 };
 
+// src: PDB 1.10.155 (class NiMatrix3: its member, the static members, the size, 0x30)
+class NiMatrix3
+{
+public:
+    static const NiMatrix3 ZERO;
+    static const NiMatrix3 IDENTITY;
 
+    NiPoint4 m_pEntry[3];
+};
+
+// src: PDB 1.10.155 (class NiTransform: its constructors, the static members, its members at their offsets, the size, 0x40)
+class NiTransform
+{
+public:
+    NiTransform(const NiTransform&);
+    NiTransform(const NiMatrix3& arRotate, NiPoint3 aTranslate, float afScale);
+    NiTransform();
+
+    static NiPoint3A PlayerAdjust;
+    static const NiTransform ZERO;
+    static const NiTransform IDENTITY;
+
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
 
 template <class T> class NiPointer;
 

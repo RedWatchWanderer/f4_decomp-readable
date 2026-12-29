@@ -1,6 +1,5 @@
 // Functions of shared/tesforms/world/TESWorldSpace in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <float.h>
@@ -203,6 +202,10 @@ namespace ns_TESWorldSpace_AdjustMapMarkerCoord {
 // Applies world-map offset and scale to a map marker coordinate.
 
 // Q5: private types the shared headers lack; layouts from the PDB.
+struct NiPoint2 {
+	float x;
+	float y;
+};
 
 struct WORLD_MAP_OFFSET_DATA {
 	float fMapScale;

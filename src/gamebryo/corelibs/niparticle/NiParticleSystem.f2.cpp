@@ -1,7 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiParticleSystem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiMatrix3.h"
-#include "NiTransform.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -316,6 +315,12 @@ public:
     NiExtraDataContainer* m_pkExtraData;
 };
 
+struct NiTransform
+{
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
 struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiAVObject : public NiObjectNET

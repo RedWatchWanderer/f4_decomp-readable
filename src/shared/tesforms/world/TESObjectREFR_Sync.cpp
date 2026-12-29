@@ -264,7 +264,6 @@ void Owner::TESObjectREFRSync_Add_BSPointerHandle(void* handle, Named* named)
 // @f4 0x140487410
 namespace ns_TESObjectREFRSync_Add_NiTransform {
 class NiAVObject;
-class NiTransform;
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -879,12 +878,6 @@ public:
     NiExtraData** m_ppkExtra;
 };
 
-class NiMatrix3
-{
-public:
-    float m_aafEntry[3][4];
-};
-
 
 
 class NiAVObject : public NiObjectNET
@@ -967,21 +960,6 @@ namespace BSVisit
 
 // @f4 0x1404881c0
 namespace ns_TESObjectREFRSync_REFRSyncController_ctor_TESObjectREFR_Sync {
-struct NiMatrix3
-{
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
-    float m20;
-    float m21;
-    float m22;
-    float m23;
-};
 
 
 struct REFRSyncController

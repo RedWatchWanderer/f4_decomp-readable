@@ -1,5 +1,4 @@
 #include "f4_common.h"
-#include "BSSoundHandle.h"
 
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -163,6 +162,15 @@ public:
     }
 
     T* m_pObject;   // 0x0
+};
+
+// A sound the game plays through a handle.  src: PC_PDB_2019
+class BSSoundHandle
+{
+public:
+    int iSoundID;                  // 0x0
+    bool bAssumeSuccess;           // 0x4
+    unsigned char eState;          // 0x5
 };
 
 

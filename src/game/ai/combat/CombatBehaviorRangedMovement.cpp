@@ -1561,6 +1561,15 @@ uint32_t PointerArray::BSTArray_Add_CombatBehaviorContextRangedMovement(void* it
 namespace ns_BSTArray_Add_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190770
 
+class NiPoint3
+{
+public:
+    NiPoint3(const NiPoint3& aSrc) : x(aSrc.x), y(aSrc.y), z(aSrc.z) {}
+
+    float x;    // 0x00
+    float y;    // 0x04
+    float z;    // 0x08
+};
 
 template <class T, class U>
 struct BSTTuple
@@ -2203,6 +2212,12 @@ Iter Arr::CombatBehaviorStack_Allocate_CombatBehaviorStrafe() {
 namespace ns_ArrayPartitionRecursive_NiPoint3_80 {
 // src: PC_PDB_2019 0x141190fa0
 
+class NiPoint3 {
+public:
+	float x;
+	float y;
+	float z;
+};
 
 template <class T1, class T2>
 struct BSTTuple {

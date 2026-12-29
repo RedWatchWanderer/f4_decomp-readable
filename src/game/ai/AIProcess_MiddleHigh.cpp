@@ -12886,6 +12886,13 @@ extern "C" void AIProcess_ClearNodes(Cls* self)
 namespace ns_AIProcess_LoadCharController {
 // src: PC_PDB_2019 0x140e7a360  AIProcess::LoadCharController (Game/AI/AIProcess_MiddleHigh.cpp)
 
+class NiPoint3 {
+public:
+    float x, y, z;
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
+};
 class CCVec4 {  // src: reasoned (stand-in for hkVector4f)
 public:
     __m128 m_quad;
@@ -15302,6 +15309,14 @@ struct MiddleHighProcessData
     ObjectRefHandle hCurrentFurniture;
 };
 
+// src: PC_PDB_2019, Actor base names and positions.
+class MagicTarget
+{
+protected:
+    virtual ~MagicTarget();
+    uint64_t : 64;
+    uint64_t : 64;
+};
 
 class ActorState
 {

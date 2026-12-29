@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/behavior/modifier/jiggler/hkbJigglerModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkbContext.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <cstdint>
@@ -296,22 +297,6 @@ void hkbJigglerModifier_cloneNode(uint64_t argument1)
 
 // @f4 0x141ee6290
 namespace ns_hkbJigglerModifier_modify {
-struct hkbContext
-{
-    void* m_character;      // 0x00
-    void* m_rootBehavior;   // 0x08
-    void* m_behavior;       // 0x10
-    void* m_nodeToIndexMap; // 0x18
-    void* m_eventQueue;     // 0x20
-    void* m_sharedEventQueue; // 0x28
-    void* m_generatorOutputListener; // 0x30
-    void* m_syncVariableSetup; // 0x38
-    bool  m_eventTriggeredTransition; // 0x40
-    char  pad41[7];
-    void* m_nodeIdToInternalState; // 0x48
-    void* m_physicsInterface; // 0x50
-    void* m_attachmentManager; // 0x58
-};
 
 struct hkbGeneratorOutput
 {

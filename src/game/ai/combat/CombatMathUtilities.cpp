@@ -9602,6 +9602,10 @@ Vector3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_3(Vecto
 
 // @f4 0x140928580
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point {
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:
@@ -10049,6 +10053,10 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(
 
 // @f4 0x140928fe0
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace {
+class __declspec(align(16)) NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:
@@ -16478,6 +16486,10 @@ Vec3 ComputeSupportDiff(const ShapeA& a, const ShapeB& b, const Vec3& dir) {
 
 // @f4 0x140936670
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_4 {
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
 
 class NiPoint3 {
 public:

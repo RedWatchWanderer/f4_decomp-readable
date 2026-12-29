@@ -1,6 +1,5 @@
 // Functions of bsshader/BSFadeNode in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "NiTransform.h"
 #include "BSTArray.h"
@@ -752,7 +751,6 @@ namespace BSStringPool { struct Entry; }
 class BSFixedString { BSStringPool::Entry* entry; };
 template <class T> class NiPointer { T* object; };
 struct NiBound { NiPoint3 center; float radius; };
-class NiPoint3A;
 
 class NiObject : public NiRefObject {
 public:

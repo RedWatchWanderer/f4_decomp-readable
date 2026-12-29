@@ -3,7 +3,6 @@
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "NiMatrix3.h"
-#include "BaseFormComponent.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "TESForm.h"
@@ -32,6 +31,13 @@ namespace ns_BarrierProjectile_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();                 // BSTArrayBase::BSTArrayBase
 
+
+// src: RTTI (base classes and their subobject offsets in TESObjectREFR)
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
 
 class TESForm : public BaseFormComponent
 {
@@ -198,13 +204,6 @@ BarrierProjectile* BarrierProjectile::BarrierProjectile_ctor(void* data, int32_t
 
 // @f4 0x140fa3310
 namespace ns_BarrierProjectile_InitHavok {
-struct NiPoint4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
 
 struct NiTransform

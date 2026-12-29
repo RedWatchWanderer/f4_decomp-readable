@@ -1,6 +1,5 @@
 // Functions of bspathfinding/MovementPathManagerArbiter in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -1436,6 +1435,11 @@ void MovementPathManagerArbiter_LoadGame(Object2* apArg1, Object* apArg2)
 namespace ns_MovementPathManagerArbiter_DidPathingFail {
 class MovementPathManagerArbiter;
 
+// src: modding community (BSReadWriteLock)
+struct BSReadWriteLock {
+    uint32_t threadID;
+    volatile long lock;
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1467,6 +1471,11 @@ bool MovementPathManagerArbiter_DidPathingFail(MovementPathManagerArbiter* objec
 namespace ns_MovementPathManagerArbiter_IsPathingComplete {
 class MovementPathManagerArbiter;
 
+// src: modding community (BSReadWriteLock)
+struct BSReadWriteLock {
+    uint32_t threadID;
+    volatile long lock;
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
@@ -1497,6 +1506,11 @@ bool MovementPathManagerArbiter_IsPathingComplete(MovementPathManagerArbiter* ob
 // @f4 0x142500230
 namespace ns_MovementPathManagerArbiter_IsPathing {
 // src: PC_PDB_2019 0x142500230
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+};
 
 // src: reasoned
 struct AutoReadLock {
@@ -1574,6 +1588,11 @@ bool MovementPathManagerArbiter_IsPathValid(MovementPathManagerArbiter* self)
 namespace ns_MovementPathManagerArbiter_IsWaitingOnPath {
 class MovementPathManagerArbiter;
 
+// src: modding community (BSReadWriteLock)
+struct BSReadWriteLock {
+    uint32_t threadID;
+    volatile long lock;
+};
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead

@@ -2253,7 +2253,6 @@ bool BSTScatterTableBase_RemoveImpl_NiNode_BSSoundHandle(HashMap* a_map, void** 
 
 // @f4 0x1407d62e0
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_SetAllocSize {
-struct NiPoint3;  // NiPoint3
 
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
 template <uint32_t LocalSize>

@@ -42,7 +42,6 @@ public:
   virtual ~BSISoundDescriptor();
 };
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
-class BSSoundHandle;
 class NiAVObject;
 class PipboyManager;
 class TESContainer;

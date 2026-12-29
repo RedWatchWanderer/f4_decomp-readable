@@ -465,6 +465,23 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 class NiLight;
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteSelf(); // inferred name
+    long uiRefCount;
+
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    long DecRefCount()
+    {
+        long count = _InterlockedDecrement(&uiRefCount);
+        if (!count)
+            DeleteSelf();
+        return count;
+    }
+};
+
 
 template<class T>
 class NiPointer
@@ -499,7 +516,6 @@ public:
     }
 };
 
-struct NiPoint4 { float x, y, z, w; };
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4X4A { float m[4][4]; }; // projection matrix

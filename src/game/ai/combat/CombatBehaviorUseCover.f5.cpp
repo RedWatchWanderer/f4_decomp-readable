@@ -1931,6 +1931,21 @@ namespace ns_CombatBehaviorCoverPairedRush_Update {
 // attacker has come inside its optimal range of the target's last suspected location.
 
 
+// gamebryo/corelibs/nimain/nirefobject.h
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount()
+    {
+        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
+    }
+
+    unsigned int m_uiRefCount;
+};
+
 // The reference counted object behind a pointer handle: the low bits of the count are the count,
 // the rest belongs to the handle manager.
 class BSHandleRefObject : public NiRefObject
@@ -2304,9 +2319,6 @@ public:
     virtual void Update();
     virtual void Queue();
 };
-
-class BSNavmeshInfo;
-class BSPathingCell;
 
 
 class CombatPathController;

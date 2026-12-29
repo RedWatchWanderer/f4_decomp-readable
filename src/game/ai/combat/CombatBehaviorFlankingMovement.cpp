@@ -9734,8 +9734,6 @@ Obj::Obj(void* a1, void* a2, const SrcBase* a3, void* a4)
 
 // @f4 0x141122ea0
 namespace ns_CombatPathT_ctor_CombatBehaviorFlankingMovement_8 {
-extern "C" long NiRefObject_ms_uiObjects;
-
 struct NiPoint3 { float x, y, z; NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {} };
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float CombatPath_DEFAULT_RADIUS;

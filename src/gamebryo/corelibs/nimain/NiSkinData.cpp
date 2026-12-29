@@ -3,7 +3,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "NiTransform.h"
 #include <type_traits>
@@ -725,16 +724,6 @@ namespace ns_NiSkinData_ComputeBoneBounds {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-class NiPoint4 {
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
 
 class NiBound {
 public:

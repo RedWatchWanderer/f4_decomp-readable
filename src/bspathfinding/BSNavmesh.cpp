@@ -4429,6 +4429,9 @@ private:
 };
 
 // src: PC_PDB_2019 0x1424b7a90
+class BSIntrusiveRefCounted {
+    uint32_t refCount;
+};
 
 // src: reasoned from the grid's bounding extents and triangle data
 struct BSNavmeshGrid {

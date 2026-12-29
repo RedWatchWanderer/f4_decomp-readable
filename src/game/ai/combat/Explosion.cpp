@@ -1763,6 +1763,12 @@ struct NiAVObject {
 struct BGSSoundDescriptorForm;
 struct BSISoundDescriptor;
 
+// A sound handle: id, assumed-success flag and state.  src: PDB 1.10.155
+struct BSSoundHandle {
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+};
 
 struct TESObjectREFR {
     char vftable[8];

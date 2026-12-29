@@ -1,6 +1,5 @@
 // Functions of game/interface/UI3DSceneManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -279,6 +278,27 @@ void UI3DSceneManager::AttachChild(NiAVObject* apNewChild, INTERFACE_LIGHT_SCHEM
 namespace ns_UI3DSceneManager_SetVatsEffectCamera {
 // src: PC_PDB_2019 0x1412b7170
 
+// The reference-counted head of every engine object: its virtual table, the
+// destroy slot the counts reach through it, and the count itself.
+class NiRefObject
+{
+public:
+	virtual void Unk_00();
+	virtual void DeleteThis();
+
+	void IncRefCount()
+	{
+		_InterlockedIncrement(&m_uiRefCount);
+	}
+
+	void DecRefCount()
+	{
+		if (_InterlockedDecrement(&m_uiRefCount) == 0)
+			DeleteThis();
+	}
+
+	volatile long m_uiRefCount;   // +0x8
+};
 
 class NiCamera : public NiRefObject
 {

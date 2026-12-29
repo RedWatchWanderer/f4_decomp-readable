@@ -152540,8 +152540,8 @@
 "?AnimationFileManagerSingleton_lambda_1cc7119b_operator_call@lambda_1cc7119b1d08ea4692e995411f8301ce@ns_BSTArray_ConditionalRemove_LoadingIdleAnimData@@QEBA?AW4ForEachResult@BSContainer@2@AEBULoadingIdleAnimData@2@AEA_N@Z":"0x1416a7770",
 "?AnimationFileManagerSingleton_lambda_1cc7119b_operator_call@lambda_1cc7119b1d08ea4692e995411f8301ce@ns_LoadingHandleQueue_AddLoadedIdles@@QEBA?AW4ForEachResult@BSContainer@2@AEAULoadingIdleAnimData@2@AEA_N@Z":"0x1416a7770",
 "?AnimationFileManagerSingleton_lambda_577a9ac9_operator_call@ns_BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9@@YAXPEAXPEA_K@Z":"0x1416a8670",
-"?BSReadWriteLock_LockForWrite@ns_AnimationFileManagerSingleton_Update@@YAXPEAVBSReadWriteLock@1@@Z":"0x141b109b0",
-"?BSReadWriteLock_UnlockWrite@ns_AnimationFileManagerSingleton_Update@@YAXPEAVBSReadWriteLock@1@@Z":"0x141b10c00",
+"?BSReadWriteLock_LockForWrite@ns_AnimationFileManagerSingleton_Update@@YAXPEAVBSReadWriteLock@@@Z":"0x141b109b0",
+"?BSReadWriteLock_UnlockWrite@ns_AnimationFileManagerSingleton_Update@@YAXPEAVBSReadWriteLock@@@Z":"0x141b10c00",
 "?BSResource_EntryDBBaseUtil_ReleaseEntryAction@ns_BSTArray_ConstructItems_LoadingIdleAnimData@@YA_NPEAUEntry@1@@Z":"0x141b6e100",
 "?BSResource_EntryQueue_Push_BSAnimationDBData@ns_BSTArray_ConstructItems_LoadingIdleAnimData@@YAXPEAUQueue@1@PEAUEntry@1@@Z":"0x140005280",
 "?BSSpinLock_Lock@ns_BSAnimationGraphManager_VisitActiveGraph_lambda_577a9ac9@@YAXPEAUBSSpinLock@@I@Z":"0x1400244d0",
@@ -152557,7 +152557,7 @@
 "?LoadedHandleAndBindingA@ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e@@3V?$RemovalArray@ULoadedIdleAnimData@ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e@@VBSTArrayHeapAllocator@@@Private@1@A":"0x145b02f38",
 "?LoadedHandleAndBindingA@ns_GetBindingWithTriggersAtIndex@@3V?$BSTArray@ULoadedIdleAnimData@ns_GetBindingWithTriggersAtIndex@@VBSTArrayHeapAllocator@@@1@A":"0x145b02f38",
 "?LoadedIdleLock@ns_AddLoadedIdle@@3VBSReadWriteLock@@A":"0x145b02f50",
-"?LoadedIdleLock@ns_AnimationFileManagerSingleton_Update@@3VBSReadWriteLock@1@A":"0x145b02f50",
+"?LoadedIdleLock@ns_AnimationFileManagerSingleton_Update@@3VBSReadWriteLock@@A":"0x145b02f50",
 "?LoadedIdleLock@ns_AnimationFileManagerSingleton_UpdateForManager@@3VBSReadWriteLock@@A":"0x145b02f50",
 "?LoadedIdleLock@ns_AnimationFileManagerSingleton_lambda_577a9ac9_operator_call@@3VBSReadWriteLock@@A":"0x145b02f50",
 "?LoadedIdleLock@ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e@@3VBSReadWriteLock@@A":"0x145b02f50",
@@ -157571,7 +157571,7 @@
 },
 {
 "address":"0x1416af8d0",
-"symbol":"??0?$AutoRegisterCreator@V?$AnimationStanceData@VNiPoint3@ns_AutoRegisterCreator_ctor_NiPoint3@@@ns_AutoRegisterCreator_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterCreator_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterCreator_ctor_NiPoint3@@QEAA@AEAVBSFixedString@1@@Z",
+"symbol":"??0?$AutoRegisterCreator@V?$AnimationStanceData@VNiPoint3@@@ns_AutoRegisterCreator_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterCreator_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterCreator_ctor_NiPoint3@@QEAA@AEAVBSFixedString@1@@Z",
 "size":77
 },
 {
@@ -157581,7 +157581,7 @@
 },
 {
 "address":"0x1416af970",
-"symbol":"??0?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$AnimationStanceData@VNiPoint3@ns_AutoRegisterFactory_ctor_NiPoint3@@@ns_AutoRegisterFactory_ctor_NiPoint3@@VIAnimationStanceData@2@@ns_AutoRegisterFactory_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterFactory_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterFactory_ctor_NiPoint3@@QEAA@AEAVBSFixedString@1@@Z",
+"symbol":"??0?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$AnimationStanceData@VNiPoint3@@@ns_AutoRegisterFactory_ctor_NiPoint3@@VIAnimationStanceData@2@@ns_AutoRegisterFactory_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterFactory_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterFactory_ctor_NiPoint3@@QEAA@AEAVBSFixedString@1@@Z",
 "size":67
 },
 {
@@ -157969,10 +157969,10 @@
 "??0SubgraphIdentifier@ns_AnimationStanceDataSingletonDBData_LoadImpl@@QEAA@_K@Z":"0x1414a5bf0",
 "??_7?$AnimationStanceData@UAnimationBoneTransform@ns_AnimationStanceData_AnimationBoneTransform_ctor@@@ns_AnimationStanceData_AnimationBoneTransform_ctor@@6B@":"0x142dc0b38",
 "??_7?$AnimationStanceData@VNiPoint3@@@ns_AnimationStanceData_NiPoint3_ctor@@6B@":"0x142dc0ae8",
-"??_7?$AutoRegisterCreator@V?$AnimationStanceData@VNiPoint3@ns_AutoRegisterCreator_ctor_NiPoint3@@@ns_AutoRegisterCreator_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterCreator_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterCreator_ctor_NiPoint3@@6B@":"0x142dc0be0",
+"??_7?$AutoRegisterCreator@V?$AnimationStanceData@VNiPoint3@@@ns_AutoRegisterCreator_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterCreator_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterCreator_ctor_NiPoint3@@6B@":"0x142dc0be0",
 "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$AnimationStanceData@UAnimationBoneTransform@ns_AutoRegisterFactory_ctor_AnimationBoneTransform@@@ns_AutoRegisterFactory_ctor_AnimationBoneTransform@@VIAnimationStanceData@2@@ns_AutoRegisterFactory_ctor_AnimationBoneTransform@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterFactory_ctor_AnimationBoneTransform@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterFactory_ctor_AnimationBoneTransform@@6B@":"0x142dc0c20",
-"??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$AnimationStanceData@VNiPoint3@ns_AutoRegisterCreator_ctor_NiPoint3@@@ns_AutoRegisterCreator_ctor_NiPoint3@@VIAnimationStanceData@2@@ns_AutoRegisterCreator_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterCreator_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterCreator_ctor_NiPoint3@@6B@":"0x142dc0bc0",
-"??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$AnimationStanceData@VNiPoint3@ns_AutoRegisterFactory_ctor_NiPoint3@@@ns_AutoRegisterFactory_ctor_NiPoint3@@VIAnimationStanceData@2@@ns_AutoRegisterFactory_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterFactory_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterFactory_ctor_NiPoint3@@6B@":"0x142dc0bc0",
+"??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$AnimationStanceData@VNiPoint3@@@ns_AutoRegisterCreator_ctor_NiPoint3@@VIAnimationStanceData@2@@ns_AutoRegisterCreator_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterCreator_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterCreator_ctor_NiPoint3@@6B@":"0x142dc0bc0",
+"??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$AnimationStanceData@VNiPoint3@@@ns_AutoRegisterFactory_ctor_NiPoint3@@VIAnimationStanceData@2@@ns_AutoRegisterFactory_ctor_NiPoint3@@V?$BSTCreateFactoryManager@VBSFixedString@ns_AutoRegisterFactory_ctor_NiPoint3@@VIAnimationStanceData@2@$03@2@@ns_AutoRegisterFactory_ctor_NiPoint3@@6B@":"0x142dc0bc0",
 "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
 "??_7?$IBSTCreator@VIAnimationStanceData@ns_AutoRegisterCreator_scalar_deleting_dtor_NiPoint3@@@ns_AutoRegisterCreator_scalar_deleting_dtor_NiPoint3@@6B@":"0x142dc0b80",
 "??_7?$IBSTCreator@VIAnimationStanceData@ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationBoneTransform@@@ns_AutoRegisterFactory_scalar_deleting_dtor_AnimationBoneTransform@@6B@":"0x142dc0b80",

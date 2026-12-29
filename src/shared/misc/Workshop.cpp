@@ -3,7 +3,6 @@
 #include "NiBound.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiTransform.h"
-#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
@@ -4894,6 +4893,12 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_74f91fcb(Visitor* visitor)
 namespace ns_BGSInventoryList_ForEach_lambda_77471199 {
 // src: PC_PDB_2019 0x140222660
 
+struct BSReadWriteLock {
+    void LockForRead();
+    void UnlockRead();
+    uint32_t threadId;
+    uint32_t lockCount;
+};
 
 struct BSAutoReadLock {
     BSReadWriteLock* pLock;

@@ -94,6 +94,11 @@ public:
     virtual void DummyAnimGraph();
 };
 
+class IKeywordFormBase {
+public:
+    virtual void DummyKeyword();
+};
+
 
 
 class Projectile
@@ -191,6 +196,12 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
+};
+
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
 };
 
 

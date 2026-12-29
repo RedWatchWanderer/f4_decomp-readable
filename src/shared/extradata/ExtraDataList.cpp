@@ -909,8 +909,6 @@ struct ContextSave {
     uint32_t old;
 };
 
-struct BSExtraData;
-
 class ExtraDataList {
 public:
     BSExtraData* GetByType(uint8_t type);
@@ -1064,8 +1062,6 @@ class MemoryManager
 public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
-
-struct BSExtraData;
 
 class ExtraDataList
 {
@@ -11787,7 +11783,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 
 class TESForm;
-struct BSExtraData;
 class ExtraStartingWorldOrCell;
 
 extern bool ExtraDataList_RemoveExtra_uchar(void* list, uint8_t type) throw();
@@ -11801,10 +11796,6 @@ struct ScopedMemoryContext {
     ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
     ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
-};
-
-struct BSExtraData {
-    uint8_t pad08[0x18];
 };
 
 class ExtraStartingWorldOrCell : public BSExtraData {
@@ -12175,15 +12166,6 @@ class BSTArray : public A, public BSTArrayBase
 {
 };
 
-struct BSExtraData
-{
-    void* vtable;
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-    uint8_t pad13[5];
-};
-
 struct FACTION_RANK
 {
     void* faction;
@@ -12240,7 +12222,6 @@ void ExtraDataList::AddFactionChangesExtra(const ExtraFactionChanges& arCopyFrom
 // @f4 0x140096db0
 namespace ns_ExtraDataList_GetFactionChangesExtra {
 class ExtraDataList;
-class BSExtraData;
 
 BSExtraData* ExtraDataList_GetExtraData(const ExtraDataList* list, unsigned char type);
 

@@ -876,6 +876,24 @@ LocalExtraLight* LocalExtraLight::ExtraLight_ctor(const LightData& lightData)
 
 // @f4 0x1400b7c80
 namespace ns_ExtraLight_dtor {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
 
 template <class T>
 class NiPointer
@@ -9539,6 +9557,15 @@ struct SpectatorOverrideMap {
 
 extern SpectatorOverrideMap BGSRefAlias_AllOverridePacksMap;
 
+class BSExtraData {
+public:
+    void* vtable;
+    BSExtraData* next;
+    uint8_t type;
+    uint8_t unk11;
+    uint16_t unk12;
+    uint32_t unk14;
+};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:

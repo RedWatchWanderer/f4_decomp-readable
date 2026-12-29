@@ -1,7 +1,6 @@
 // Functions of shared/havok/FOIslandActivationListener in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiBound.h"
-#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <atomic>
@@ -931,6 +930,12 @@ public:
 };
 
 // src: Reasoned names for the scene graph transform and bound.
+class NiTransform {
+public:
+    float m_Rotate[3][4];
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
 
 
 // src: PC_PDB_2019 (scene graph pointer types).

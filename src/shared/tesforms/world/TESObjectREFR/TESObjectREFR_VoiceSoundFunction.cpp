@@ -17,7 +17,6 @@ class BSFixedStringCS;
 class BSISoundCategory;
 class BSISoundDescriptor;
 class BSISoundOutputModel;
-class BSReadWriteLock;
 class BSSoundHandle;
 class BaseExtraList;
 class DialogueItem;

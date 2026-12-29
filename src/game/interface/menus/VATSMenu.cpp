@@ -1,7 +1,6 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BaseFormComponent.h"
-#include "BSIntrusiveRefCounted.h"
 #include <string.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -1723,6 +1722,10 @@ private:
 };
 
 // src: PC_PDB_2019 0x140bd5bf0
+
+struct BSIntrusiveRefCounted {
+    unsigned int refCount;
+};
 
 class VATSCommand : public BSIntrusiveRefCounted {
 public:

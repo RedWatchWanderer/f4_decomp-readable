@@ -4,7 +4,6 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
-#include "NiRefObject.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "ActorState.h"
@@ -215,6 +214,29 @@ class BipedAnim : public BSIntrusiveRefCounted
 {
 public:
     ~BipedAnim();
+};
+
+// src: PDB 1.10.155 (the virtual destructor and DeleteThis in slot 1, the reference count at +8, DecRefCount)
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    unsigned int IncRefCount() { return _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    unsigned int DecRefCount()
+    {
+        unsigned int uiCount = _InterlockedExchangeAdd(reinterpret_cast<long*>(&m_uiRefCount), -1) - 1;
+        if (!uiCount)
+            DeleteThis();
+        return uiCount;
+    }
+
+protected:
+    unsigned int m_uiRefCount;
+
+public:
+    unsigned char unknown00C[0x4];
 };
 
 

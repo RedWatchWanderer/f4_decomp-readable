@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "hkbContext.h"
 #include "BSScrapArray.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -19,15 +20,7 @@ struct SubgraphIdentifier {
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* identifier) throw();
 
-class hkbCharacter;
 class hkbBehaviorGraph;
-
-class hkbContext {
-public:
-    hkbCharacter* m_character;
-    hkbBehaviorGraph* m_rootBehavior;
-    hkbBehaviorGraph* m_behavior;
-};
 
 struct hkbNodeInfo {
     unsigned char m_nodeState[16];

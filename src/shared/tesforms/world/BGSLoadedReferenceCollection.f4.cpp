@@ -80,6 +80,16 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
+// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
+class BSReadWriteLock
+{
+public:
+	void LockForWrite();
+	void UnlockWrite();
+
+	uint32_t uiWriterThread;
+	volatile uint32_t uiLockCount;
+};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -206,6 +216,13 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 void BSReadWriteLock_UnlockWrite(void*);
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void*, size_t, const void*, size_t);
 
+struct BSReadWriteLock
+{
+    uint32_t writerThread;
+    uint32_t locks;
+    void LockForWrite() { BSReadWriteLock_LockForWrite(this); }
+    void UnlockWrite() { BSReadWriteLock_UnlockWrite(this); }
+};
 
 template <class T>
 struct BSAutoWriteLockPolicy

@@ -5637,6 +5637,26 @@ namespace ns_AIProcess_GetLightingShaderProperty {
 
 class BSLightingShaderProperty;
 
+// Intrusive reference-counted base: the count sits just past the vtable pointer,
+// and the virtual DeleteThis is the vtable slot at +0x08.
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject() {}
+    virtual void DeleteThis() {}
+    void IncRefCount() { _InterlockedIncrement(&referenceCount); }
+    void IncRefCountFast() { ++referenceCount; }
+    void DecRefCount()
+    {
+        long r = _InterlockedDecrement(&referenceCount);
+        if (r == 0) {
+            DeleteThis();
+        }
+    }
+
+protected:
+    long referenceCount;   // +0x08
+};
 
 class BSLightingShaderProperty : public NiRefObject
 {
@@ -8263,6 +8283,29 @@ public:
     uint8_t unknown0f0[0x20];
 };
 
+// src: PDB 1.10.155 (class, virtual slots, the size, 0x18)
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+
+private:
+    void* pPostUpdateDispelList;
+    unsigned char ucFlags;
+    uint8_t unknown011[0x7];
+};
 
 // src: PDB 1.10.155 (the flag word)
 template <class T, class TOwner>

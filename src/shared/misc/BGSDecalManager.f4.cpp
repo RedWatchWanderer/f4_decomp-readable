@@ -1995,7 +1995,6 @@ public:
     }
 };
 
-class NiPoint4 { public: float x, y, z, w; };
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:
@@ -2599,7 +2598,6 @@ public:
     }
 };
 
-class NiPoint4 { public: float x, y, z, w; };
 class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect {
 public:

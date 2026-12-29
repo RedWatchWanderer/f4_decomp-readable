@@ -11202,6 +11202,16 @@ template void BSTArray<KnowledgeEntry, BSTArrayHeapAllocator>::ConditionalRemove
 
 // @f4 0x140e679c0
 namespace ns_ClipGeneratorData_ForEachEvent_lambda_2b9d4475 {
+class BSFixedString
+{
+public:
+    const char* QString() const;
+    uint32_t QLength() const;
+
+    void* data;  // 00
+};
+
+
 class BSAnimationGraphManager
 {
 public:
@@ -11245,6 +11255,13 @@ public:
     }
 };
 
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+
+    uint32_t refCount;  // 08
+};
 
 class BSHandleRefObject : public NiRefObject
 {

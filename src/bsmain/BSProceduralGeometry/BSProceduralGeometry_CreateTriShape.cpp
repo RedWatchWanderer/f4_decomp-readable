@@ -9,9 +9,7 @@
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
 // member names are gaps named by their offset)
 class BSTriShape;
-class NiBound;
 class NiColorA;
-class NiPoint2;
 class NiPoint3;
 namespace BSProceduralGeometry
 {

@@ -182,7 +182,6 @@ template <class T> struct IdleArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
   }
 };
-class BSReadWriteLock;
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *);
 extern void LoadingHandleQueue_AddLoadedIdles(void *, void *);

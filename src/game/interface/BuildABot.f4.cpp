@@ -1109,6 +1109,16 @@ class TESObjectCELL;
 struct LOADED_REF_DATA;
 
 // src: PC_PDB_2019, with layout inferred from the extra-data lookup.
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+private:
+    uint32_t owningThread;
+    uint32_t lockCount;
+};
 
 // src: PC_PDB_2019, with layout inferred from the extra-data lookup.
 class BaseExtraList
@@ -1170,8 +1180,6 @@ class IAnimationGraphManagerHolder
 protected:
     virtual ~IAnimationGraphManagerHolder();
 };
-
-
 
 // src: reasoned from the event source size and its listener lists.
 template <class Event>

@@ -2,10 +2,8 @@
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
-#include "NiMatrix3.h"
 #include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
-#include "NiTransform.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
@@ -3155,6 +3153,13 @@ public:
     uint32_t count;
 };
 
+class BSReadWriteLock {
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+    BSSpinLock lock;
+};
 
 template <>
 struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
@@ -3162,6 +3167,10 @@ struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
     static void Unlock(BSReadWriteLock& lock) { lock.UnlockWrite(); }
 };
 
+class BSIntrusiveRefCounted {
+public:
+    uint32_t refCount;
+};
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -3236,6 +3245,13 @@ public:
     BSTArrayBase base;           // +0x28
 };
 
+class BSReadWriteLock {
+public:
+    void LockForWrite() throw();
+    void UnlockWrite() throw();
+    uint32_t threadID;
+    uint32_t lockCount;
+};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {
@@ -3243,6 +3259,10 @@ struct BSAutoLockWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
+class BSIntrusiveRefCounted {
+public:
+    uint32_t refCount;
+};
 
 class BaseExtraList {
 public:
@@ -3315,6 +3335,17 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
+// src: PC_PDB_2019 (class and member names)
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+    void LockForWrite();
+    void UnlockWrite();
+
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
+};
 
 template <class T>
 struct BSAutoWriteLockPolicy {
@@ -3411,8 +3442,21 @@ namespace ns_ExtraDataList_RemoveKeywordOverride {
 class BGSKeyword; // src: PC_PDB_2019 0x140089b00
 
 // src: PC_PDB_2019 0x140089b00
+class BSIntrusiveRefCounted {
+protected:
+    uint32_t refCount; // src: reasoned name
+};
 
 // src: PC_PDB_2019 0x140089b00
+class BSReadWriteLock {
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+private:
+    uint32_t writerThread; // src: reasoned name
+    uint32_t lockCount; // src: reasoned name
+};
 
 // src: PC_PDB_2019 (write-lock policy symbols)
 template <class T>
@@ -3507,6 +3551,15 @@ void ExtraDataList::RemoveKeywordOverride(const BGSKeyword& arKeyword) {
 
 // @f4 0x140089bc0
 namespace ns_ExtraDataList_GetKeywordOverride {
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLockCount;
+};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -3569,6 +3622,11 @@ public:
     PresenceBitfield* pPresence;  // +0x10
 };
 
+class BSIntrusiveRefCounted
+{
+public:
+    volatile uint32_t uiRefCount;
+};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {
@@ -3593,6 +3651,16 @@ bool ExtraDataList::GetKeywordOverride(const BGSKeyword& arKeyword, bool& arKeyw
 namespace ns_ExtraDataList_ApplyKeywordOverrides_bool {
 class BGSKeyword;
 
+// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
+class BSReadWriteLock
+{
+public:
+	void LockForRead();
+	void UnlockRead();
+
+	uint32_t uiWriterThread;
+	volatile uint32_t uiLockCount;
+};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>: the read-lock policy of the scoped guard).
 template <class T>
@@ -3602,6 +3670,12 @@ struct BSAutoLockReadLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
+// src: PC_PDB_2019 (class BSIntrusiveRefCounted, 4 bytes: the reference count).
+class BSIntrusiveRefCounted
+{
+public:
+	volatile uint32_t uiRefCount;
+};
 
 // One entry of an extra data list: a singly linked list node with a type byte.
 class BSExtraData
@@ -4221,15 +4295,9 @@ namespace ns_ExtraDataList_RemoveEnableStateChild {
 typedef uint64_t vfunc_t(...);
 
 class BSExtraData;
-class BSReadWriteLock;
 class BaseExtraList;
 class ExtraDataList;
 void ExtraDataList_RemoveEnableStateChild(uint8_t *self,uint8_t *a2);
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 class BaseExtraList {
 public:
     BSExtraData * UnlinkExtra(unsigned char);
@@ -4510,6 +4578,10 @@ namespace ns_ExtraDataList_RemoveDroppedItem {
 extern __declspec(thread) uint32_t etMemContextS;
 
 
+struct BSIntrusiveRefCounted {
+    uint64_t refCount;
+};
+
 struct BSHandleRefObject {
     void** vtable;
     volatile long refCount;
@@ -4586,14 +4658,6 @@ public:
     BSExtraData* UnlinkExtra(uint8_t aeType) throw();
     BSExtraData* pData;
     char pad[0x10];
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t threadID;
-    uint32_t lockCount;
 };
 
 template <class T>
@@ -9535,6 +9599,14 @@ class NiNode;
 class NiCollisionObject;
 
 // Only the parts of the scene graph classes this function reads.
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteSelf();                  // name is a guess
+
+    unsigned int uiRefCount;
+};
 
 class NiObject : public NiRefObject
 {
@@ -9553,6 +9625,8 @@ public:
 };
 
 struct NiPoint4 { float x, y, z, w; };   // field names are guesses
+struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
+struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 template <class T>
 class NiPointer
@@ -10103,7 +10177,6 @@ RoomRefData* GetOrCreateRoomRefData(ExtraDataList* list) {
 // @f4 0x1400a2db0
 namespace ns_ExtraDataList_lambda_64c9473d_operator_call {
 class BGSKeyword;
-class BSExtraData;
 class ExtraDataList;
 class ExtraLinkedRef;
 struct SmartPtr;

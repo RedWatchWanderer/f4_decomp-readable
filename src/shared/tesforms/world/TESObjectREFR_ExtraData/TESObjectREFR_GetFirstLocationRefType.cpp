@@ -6,7 +6,6 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
-#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "ActorValueOwner.h"
@@ -34,6 +33,15 @@ namespace BGSInventoryListEvent {
 
 // src: PC_PDB_2019 TESBoundObject (a TESForm)
 class TESBoundObject : public TESForm {
+};
+
+// BSReadWriteLock.h layout plus the members this function calls (Q5 debt: flag-only).
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+    unsigned int uiWriterThread;   // 0x0
+    unsigned int uiLock;   // 0x4
 };
 
 

@@ -2689,7 +2689,6 @@ void BGSLocation::GetLinkedLocations(const BGSKeyword& arKey, LinkedLocationArra
 
 // @f4 0x140381960
 namespace ns_BGSLocation_SaveGameStaticData {
-class BSReadWriteLock;
 extern BSReadWriteLock MetaMapLock;
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);

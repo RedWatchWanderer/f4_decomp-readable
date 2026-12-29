@@ -1,9 +1,15 @@
 #include "f4_common.h"
-#include "NiPoint3.h"
 
 // Fallout 4 animation stance types. The shared headers do not declare them.
 // src: PC_PDB_2019 0x1416b1850
 
+
+struct NiPoint3
+{
+    float x;
+    float y;
+    float z;
+};
 
 struct AnimationBoneTransform
 {

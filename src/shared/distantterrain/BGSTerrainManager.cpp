@@ -1115,6 +1115,17 @@ public:
     unsigned int uiFlags;
     NiUpdateData() : fTime(0.0f), pCamera(0), pReserved(0), uiFlags(0) {}
 };
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount() {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
+            DeleteThis();
+    }
+};
 template <class T>
 class NiPointer {
 public:

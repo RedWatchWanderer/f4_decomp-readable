@@ -448,7 +448,6 @@ struct DISMEMBERMENT_CREATION_DATA
     unsigned char unknown098[0x8];
 };
 
-class BaseFormComponent;
 class TESForm;
 
 

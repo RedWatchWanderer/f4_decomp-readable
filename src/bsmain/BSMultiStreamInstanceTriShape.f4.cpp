@@ -147,7 +147,6 @@ struct CloneTableStorage {
         sentinel(stop), entries(0) {}
 };
 
-class NiObject;
 template <class K, class V> struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;
 template <class K, class V, template <class, class> class Storage> struct BSTScatterTableEntry;
@@ -193,12 +192,6 @@ public:
 
 class BSGeometry;
 extern "C" void BSGeometry_SetVertexDesc(BSGeometry*, uint64_t);
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
-};
 
 struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
@@ -506,12 +499,6 @@ public:
     }
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
-};
-
 class BSMultiBoundShape : public NiObject {
 public:
     unsigned int cullResult;
@@ -672,12 +659,6 @@ public:
             new (&(*this)[index]) T(value);
         return index;
     }
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
 };
 
 class BSIOStreamTraits {
@@ -841,12 +822,6 @@ public:
         if (index != ~0u)
             new (&(*this)[index]) T(first, second, third);
     }
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
 };
 
 class BSMultiBoundShape : public NiObject {

@@ -1,6 +1,5 @@
 // Functions of bsshader/BSShaderProperty in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "NiMatrix3.h"
 #include "NiBound.h"
 #include "NiTransform.h"
 #include <intrin.h>
@@ -1109,8 +1108,6 @@ class NiObjectNET : public NiObject {
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* m_pExtraData;
 };
-
-struct NiPoint4 { float x, y, z, w; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;

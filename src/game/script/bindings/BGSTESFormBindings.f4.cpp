@@ -1,6 +1,5 @@
 // Functions of game/script/bindings/BGSTESFormBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -844,6 +843,15 @@ ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESForm_b
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_int {
 // src: PC_PDB_2019 0x1413ef600
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -1293,6 +1301,15 @@ template bool NativeFunction0<TESForm, int>::StubHandler<int, false, NativeFunct
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESForm_0_BGSTESFormBindings {
 // src: PC_PDB_2019 0x1413ef6c0
 
+class BSFixedString {
+public:
+    const char* data;
+    ~BSFixedString();
+};
+
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

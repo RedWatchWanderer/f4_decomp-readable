@@ -1,6 +1,5 @@
 // Functions of shared/tesforms/objects/BGSTerminal in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
 #include <intrin.h>
@@ -220,7 +219,7 @@ void BGSTerminal::MenuItem::SetDisplayResult(const TESTexture* apTexture)
 namespace ns_BGSTerminal_dtor {
 // Reference: FNV tesobjectclot.cpp and local task-0981 component adapters. src: this target RTTI/vtables identify TESActorBase and each component.
 // Inline constructor adapters invoke the separately verified original component constructors; novtable avoids duplicating their vptr initialization.
-struct TESForm;struct BGSKeyword;struct TBO_InstanceData;template<class T>struct BSScrapArray;
+struct BGSKeyword;struct TBO_InstanceData;template<class T>struct BSScrapArray;
 struct __declspec(novtable) TESFurniture:BaseFormComponent {virtual ~TESFurniture();unsigned __int64 field8,field10;unsigned short field18;unsigned char formType,field1b;unsigned int field1c;
 unsigned __int64 field20;
 unsigned __int64 field28;
@@ -262,6 +261,7 @@ unsigned __int64 field8;
 void BGSEquipType_ctor();BGSEquipType(){BGSEquipType_ctor();}};
 struct BGSPropertySheet:BaseFormComponent {virtual ~BGSPropertySheet();void* field8;BGSPropertySheet():field8(0){}};
 struct BGSOpenCloseForm:BaseFormComponent {virtual ~BGSOpenCloseForm();BGSOpenCloseForm(){}};
+struct __declspec(novtable) IKeywordFormBase {virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const;virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>&,const TBO_InstanceData*)const;};
 // BGSKeywordForm is a vptr-prefix view, not a complete class-size declaration.
 // KeywordComponent holds the complete verified 0x20-byte layout and invokes its original constructor.
 struct __declspec(novtable) BGSKeywordForm {virtual ~BGSKeywordForm();};

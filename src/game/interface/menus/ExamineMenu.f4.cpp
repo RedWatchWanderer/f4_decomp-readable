@@ -10926,6 +10926,11 @@ namespace ns_ExamineMenu_lambda_10867f62_operator_call {
 // src: PC_PDB_2019 0x140b259a0
 
 
+struct BSReadWriteLock {
+    void LockForRead();
+    void UnlockRead();
+};
+
 template <class T>
 struct BSAutoReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

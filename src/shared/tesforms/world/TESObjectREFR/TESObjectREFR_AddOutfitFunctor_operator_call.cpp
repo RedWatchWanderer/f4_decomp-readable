@@ -33,7 +33,6 @@ class TESLeveledList;
 class TESGlobal;
 class TESObjectREFR;
 class TBO_InstanceData;
-class BSExtraData;
 struct FORM;
 struct FORM_GROUP;
 struct INSTANCE_FILTER;

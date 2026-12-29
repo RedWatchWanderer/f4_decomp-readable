@@ -379,12 +379,6 @@ public:
   T *m_pObject;
 };
 
-class NiExtraData : public NiObject {
-public:
-  virtual ~NiExtraData();
-  const char *m_name;
-};
-
 class BSBound : public NiExtraData {
 public:
   float center[3];

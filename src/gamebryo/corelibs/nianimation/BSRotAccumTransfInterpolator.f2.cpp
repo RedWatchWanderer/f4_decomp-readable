@@ -24,12 +24,6 @@ public:
     T* m_pObject;
 };
 
-class NiPoint4
-{
-public:
-    float x, y, z, w;
-};
-
 
 class NiTransform
 {

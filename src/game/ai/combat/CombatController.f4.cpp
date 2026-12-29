@@ -5879,6 +5879,12 @@ struct ActorRef {
   }
 };
 
+class NiRefObject {
+public:
+  virtual ~NiRefObject();
+  virtual void DeleteThis();
+  volatile long refCount;
+};
 
 class CombatViewController : public NiRefObject {
 public:

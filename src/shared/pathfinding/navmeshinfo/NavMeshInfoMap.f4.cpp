@@ -135,16 +135,6 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
-
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
@@ -304,15 +294,6 @@ public:
     ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 class BSAutoWriteLock {
@@ -622,9 +603,6 @@ void NavMeshInfoMap::AddNavMeshInfo(NavMeshInfo* apNavMeshInfo)
 
 // @f4 0x14074f610
 namespace ns_NavMeshInfoMap_RemoveNavMeshInfo {
-class BSReadWriteLock {
-  unsigned state[2];
-};
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *self);
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData,
@@ -737,7 +715,6 @@ void NavMeshInfoMap::RemoveNavMeshInfo(unsigned auiNavMeshID) {
 // @f4 0x14074f7d0
 namespace ns_NavMeshInfoMap_DeleteNavMeshInfo {
 class BSNavmeshInfo;
-class BSReadWriteLock;
 class MemoryManager;
 class NavMeshInfoMap;
 class TESFile;
@@ -849,9 +826,6 @@ struct InfoTable {
 struct MapMethods {
   void (*methods[0x148 / 8])();
   void (*SetAltered)(NavMeshInfoMap *, bool);
-};
-class BSReadWriteLock {
-  unsigned state[2];
 };
 class NavMeshInfoMap {
   MapMethods *vtable;

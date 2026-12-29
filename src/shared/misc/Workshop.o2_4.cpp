@@ -2878,6 +2878,12 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
+class BSExtraData {
+public:
+    virtual ~BSExtraData();
+    BSExtraData* pNext;
+    unsigned char type;
+};
 
 namespace Workshop {
 class ExtraData : public BSExtraData {
@@ -2929,6 +2935,12 @@ public:
     iterator end() { return iterator(!size ? 0 : (T*)this->data + size); }
 };
 
+class BSExtraData {
+public:
+    virtual ~BSExtraData();
+    BSExtraData* pNext;
+    unsigned char type;
+};
 
 namespace Workshop {
 class ExtraData : public BSExtraData {
@@ -3292,6 +3304,18 @@ class Actor;
 
 class BGSSaveFormBuffer;
 
+// src: PDB 1.10.155 (class and members)
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();
+    virtual bool CompareImpl(const BSExtraData& arOther) const;
+    virtual bool CompareForUI(const BSExtraData* apOther) const;
+
+    BSExtraData* pNext;
+    unsigned short usFlags;
+    unsigned char cEtype;
+};
 
 class BGSSaveGameBuffer
 {

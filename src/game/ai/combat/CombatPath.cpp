@@ -6418,6 +6418,7 @@ CombatPath::STATE CombatPathManager::UpdatePath(const CombatPath* apPath)
 // @f4 0x1411df200
 namespace ns_CombatPathManager_SetPathData {
 // src: PC_PDB_2019 0x1411df200
+class BSReadWriteLock {};
 
 extern "C" {
     void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);

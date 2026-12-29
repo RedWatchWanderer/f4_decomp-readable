@@ -1,6 +1,5 @@
 // Functions of game/script/bindings/BGSTESWeatherBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -745,6 +744,9 @@ template bool NativeFunction0<TESWeather, int>::StubHandler<int, false, NativeFu
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESWeather {
 // src: PC_PDB_2019 0x1414513d0
 
+struct BSIntrusiveRefCounted {
+    volatile long uiRefCount;
+};
 
 template <class T1, class T2>
 struct BSTTuple {

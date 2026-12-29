@@ -3,7 +3,6 @@
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "ActorValueOwner.h"
-#include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -823,6 +822,7 @@ public:
 };
 class NiAVObject : public NiObject {};
 class NiNode : public NiAVObject {};
+class BSPathingLocation { public: NiPoint3 Location; };
 class BSPathingGoal {
 public:
     NiPoint3 TargetPoint;

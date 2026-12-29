@@ -1,5 +1,6 @@
 // Functions of Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkbContext.h"
 #include <cstdint>
 #include <stdint.h>
 #include <intrin.h>
@@ -405,10 +406,6 @@ public:
     }
 
     char m_bool; // 0x00
-};
-
-class hkbContext
-{
 };
 
 class hkbModifier

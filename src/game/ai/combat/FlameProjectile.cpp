@@ -1,6 +1,5 @@
 // Functions of game/ai/combat/FlameProjectile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -136,7 +135,11 @@ public:
     virtual void HolderSlot0() = 0;
 };
 
-
+class IKeywordFormBase
+{
+public:
+    virtual void KeywordSlot0() = 0;
+};
 
 class Projectile_ctor_ProjectileLaunchData_ : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,

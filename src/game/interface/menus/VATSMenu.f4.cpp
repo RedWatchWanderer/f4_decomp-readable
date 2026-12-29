@@ -1,6 +1,5 @@
 // Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
@@ -592,6 +591,12 @@ public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
 
+// Partial declarations. Field names below describe inferred roles.
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
 
 class TESForm : public BaseFormComponent
 {
@@ -3258,6 +3263,22 @@ namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_
 // void BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168> >::Clear(bool abFreeMemory)
 // (Game/Interface/Menus/VATSMenu.cpp): releases each action's references and, when asked, frees the storage.
 
+// src: modding community (NiRefObject)
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        long count = _InterlockedDecrement(&m_uiRefCount);
+        if (count == 0)
+            DeleteThis();
+    }
+
+    volatile long m_uiRefCount;   // 08
+};
 
 // src: modding community (NiPointer<T>)
 template <class T>
