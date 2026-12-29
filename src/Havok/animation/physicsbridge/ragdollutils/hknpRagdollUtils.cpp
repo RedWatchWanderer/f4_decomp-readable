@@ -261,7 +261,7 @@ public:
     hknpBodyId getBodyOfBone(int boneIndex) const
     {
         int bodyIndex = m_boneToBodyMap[boneIndex];
-        return (bodyIndex != -1) ? m_bodyIds[bodyIndex] : hknpBodyId::invalid();
+        return (bodyIndex != -1) ? m_bodyIds[bodyIndex] : hknpBodyId(hknpBodyId::invalid());
     }
 
     const hkaSkeleton* m_skeleton;  // 40

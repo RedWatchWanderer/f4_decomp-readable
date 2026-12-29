@@ -1124,6 +1124,13 @@ public:
     NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
     virtual ~NiRefObject();
     virtual void DeleteThis();
+    long DecRefCount()
+    {
+        long count = _InterlockedDecrement(&refCount);
+        if (count == 0)
+            DeleteThis();
+        return count;
+    }
     long refCount;
     // The count of live objects (ms_uiObjects).  src: modding community (Gamebryo)
     static long NiRefObject_ms_uiObjects;

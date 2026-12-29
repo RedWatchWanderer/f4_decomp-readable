@@ -306,7 +306,7 @@ private:
     hknpBodyId getBodyIdOfBone(int boneIndex) const
     {
         const int bodyIndex = m_boneToBodyMap[boneIndex];
-        return bodyIndex != -1 ? m_bodyIds[bodyIndex] : hknpBodyId::invalid();
+        return bodyIndex != -1 ? m_bodyIds[bodyIndex] : hknpBodyId(hknpBodyId::invalid());
     }
 
     hkRefPtr<const hkaSkeleton> m_skeleton;

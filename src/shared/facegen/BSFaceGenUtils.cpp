@@ -4427,7 +4427,7 @@ public:
     {
         Iterator first = begin();
         const Iterator last = end();
-        for (; first != last; first++) {
+        for (; first != last; ++first) {
             if (visit(*first) == BSContainer::ForEachResult::Stop)
                 return BSContainer::ForEachResult::Stop;
         }

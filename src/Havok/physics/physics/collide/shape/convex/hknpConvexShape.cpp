@@ -902,11 +902,11 @@ static __forceinline void addAabbHit(const hknpAabbQuery& query, const hknpShape
     hit.m_fraction = 3.40282e+38f;
     hit.m_queryBodyInfo.m_shapeKey = 0xffffffff;
     hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
-    hit.m_queryBodyInfo.m_bodyId = queryShapeInfo.m_body ? queryShapeInfo.m_body->m_id : hknpBodyId::invalid();
+    hit.m_queryBodyInfo.m_bodyId = queryShapeInfo.m_body ? queryShapeInfo.m_body->m_id : hknpBodyId(hknpBodyId::invalid());
     hit.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
     hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
     hit.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
-    hit.m_hitBodyInfo.m_bodyId = targetBody ? targetBody->m_id : hknpBodyId::invalid();
+    hit.m_hitBodyInfo.m_bodyId = targetBody ? targetBody->m_id : hknpBodyId(hknpBodyId::invalid());
     hit.m_hitBodyInfo.m_shapeKey = targetShapeKey;
     hit.m_hitBodyInfo.m_shapeMaterialId = targetShapeFilterData.m_materialId;
     hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;

@@ -7,4 +7,4 @@
 // every derived class keeps the same folded code there as in slot 15. Flag-only under Q5 (flag_only_headers.json).
 #pragma once
 
-enum ENUM_FORM_ID {};
+enum ENUM_FORM_ID : int {};

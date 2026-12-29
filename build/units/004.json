@@ -34221,7 +34221,7 @@
 },
 {
 "address":"0x140ffea50",
-"symbol":"??$GetData@V?$BSTSet@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@ns_CombatBlackboard_GetData_TESObjectREFR@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_TESObjectREFR@@@ns_CombatBlackboard_GetData_TESObjectREFR@@@CombatBlackboard@ns_CombatBlackboard_GetData_TESObjectREFR@@QEAAAEAV?$BSTSet@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@ns_CombatBlackboard_GetData_TESObjectREFR@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_TESObjectREFR@@@1@AEBV?$CombatBlackboardKey@V?$BSTSet@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@ns_CombatBlackboard_GetData_TESObjectREFR@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_TESObjectREFR@@@ns_CombatBlackboard_GetData_TESObjectREFR@@@1@@Z",
+"symbol":"??$GetData@V?$BSTSet@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_TESObjectREFR@@@ns_CombatBlackboard_GetData_TESObjectREFR@@@CombatBlackboard@ns_CombatBlackboard_GetData_TESObjectREFR@@QEAAAEAV?$BSTSet@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_TESObjectREFR@@@1@AEBV?$CombatBlackboardKey@V?$BSTSet@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_TESObjectREFR@@@ns_CombatBlackboard_GetData_TESObjectREFR@@@1@@Z",
 "size":523
 },
 {
@@ -172135,12 +172135,12 @@
 },
 {
 "address":"0x1410369d0",
-"symbol":"??$Get@V?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@ns_CombatBlackboard_Get_Actor@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_Get_Actor@@@ns_CombatBlackboard_Get_Actor@@@CombatBlackboard@ns_CombatBlackboard_Get_Actor@@QEBAPEAV?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@ns_CombatBlackboard_Get_Actor@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_Get_Actor@@@1@AEBV?$CombatBlackboardKey@V?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@ns_CombatBlackboard_Get_Actor@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_Get_Actor@@@ns_CombatBlackboard_Get_Actor@@@1@@Z",
+"symbol":"??$Get@V?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_Get_Actor@@@ns_CombatBlackboard_Get_Actor@@@CombatBlackboard@ns_CombatBlackboard_Get_Actor@@QEBAPEAV?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_Get_Actor@@@1@AEBV?$CombatBlackboardKey@V?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_Get_Actor@@@ns_CombatBlackboard_Get_Actor@@@1@@Z",
 "size":186
 },
 {
 "address":"0x141036af0",
-"symbol":"??$GetData@V?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@ns_CombatBlackboard_GetData_Actor@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_Actor@@@ns_CombatBlackboard_GetData_Actor@@@CombatBlackboard@ns_CombatBlackboard_GetData_Actor@@QEAAAEAV?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@ns_CombatBlackboard_GetData_Actor@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_Actor@@@1@AEBV?$CombatBlackboardKey@V?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@ns_CombatBlackboard_GetData_Actor@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_Actor@@@ns_CombatBlackboard_GetData_Actor@@@1@@Z",
+"symbol":"??$GetData@V?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_Actor@@@ns_CombatBlackboard_GetData_Actor@@@CombatBlackboard@ns_CombatBlackboard_GetData_Actor@@QEAAAEAV?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_Actor@@@1@AEBV?$CombatBlackboardKey@V?$BSTSet@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@UBSTScatterTableDefaultHashPolicy@ns_CombatBlackboard_GetData_Actor@@@ns_CombatBlackboard_GetData_Actor@@@1@@Z",
 "size":523
 },
 {

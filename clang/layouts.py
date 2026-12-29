@@ -114,7 +114,7 @@ def one(u):
                 ''.join(
                     build.part(
                         build.BLOCK.split(
-                            build.adapt(build.based(src.read_bytes().decode('latin-1'), FACTS.get(u['source'], [])))
+                            build.adapt(build.based(build.text_of(src), FACTS.get(u['source'], [])))
                         )
                     )
                 )
@@ -164,13 +164,13 @@ def main():
         [found.update(json.loads(Path(p).read_text())) for p in a.parts]
         heads = collections.defaultdict(set)
         texts = {
-            p.relative_to(ROOT).as_posix(): p.read_bytes().decode('latin-1') for p in (ROOT / 'include').rglob('*')
+            p.relative_to(ROOT).as_posix(): build.text_of(p) for p in (ROOT / 'include').rglob('*')
             if p.is_file()
         }
         out = {}
         lost = collections.Counter()
         for s, names in sorted(found.items()):
-            t = (ROOT / s).read_bytes().decode('latin-1')
+            t = build.text_of(ROOT / s)
             names = sorted({build.TEMPLATE.sub('', build.TEMPLATE.sub('', build.TEMPLATE.sub('', n))) for n in names})
             for n in names:
                 if build.based(t, [n]) != t:

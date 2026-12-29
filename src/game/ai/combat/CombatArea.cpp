@@ -2610,12 +2610,6 @@ class CombatBlackboardKey : public CombatBlackboardMemberBase
 };
 
 
-// src: symbol map (BSUntypedPointerHandle<IndexBits, AgeBits>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle;
-
-// src: symbol map (BSPointerHandle<T, Handle>)
-
 // src: symbol map (BSTSet<Key, HashPolicy>)
 template <class Key, template <class> class HashPolicy>
 class BSTSet;
