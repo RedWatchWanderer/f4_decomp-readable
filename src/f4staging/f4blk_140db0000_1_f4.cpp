@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -706,12 +707,6 @@ public:
     BSTArray<BSTEventSink<Event>*> pPendingRegistersA;     // +20
     BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;   // +38
     char cNotifying;                                       // +50
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFile;

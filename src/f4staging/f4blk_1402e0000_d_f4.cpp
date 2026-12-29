@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402e0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 
 // @f4 0x1402ed140
@@ -11,11 +12,6 @@ public:
     float x, y, z;
 };
 extern const NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
 public:

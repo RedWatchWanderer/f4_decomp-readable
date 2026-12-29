@@ -208,11 +208,6 @@ public:
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
 };
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 // A string from the string tables.  src: PC_PDB_2019 (class name)
 class BGSLocalizedString {
 public:

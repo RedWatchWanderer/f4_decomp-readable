@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140150000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
@@ -94,17 +95,6 @@ class TESFile;
 struct TESFileArray;
 struct FormCopyMap;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
-
 class TESForm : public BaseFormComponent {
 public:
     virtual void InitializeData();
@@ -190,17 +180,6 @@ class TESForm;
 class TESFile;
 struct TESFileArray;
 struct FormCopyMap;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 class TESForm : public BaseFormComponent {
 public:

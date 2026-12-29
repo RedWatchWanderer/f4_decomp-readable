@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140320000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 
 
 // @f4 0x140321bf0
@@ -75,18 +76,6 @@ struct NiNode
     virtual void v56() {}
     virtual void v57() {}
     virtual void AttachChild(NiNode* child, bool firstAvail) {}  // slot 58, +0x1d0
-};
-
-// BaseFormComponent  // src: PDB 1.10.155
-struct BaseFormComponent
-{
-    virtual void v00() {}
-    virtual void v01() {}
-    virtual void v02() {}
-    virtual void v03() {}
-    virtual void v04() {}
-    virtual void v05() {}
-    virtual void v06() {}
 };
 
 // TESModel  // src: PDB 1.10.155

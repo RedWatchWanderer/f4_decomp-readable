@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140280000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 
 
 // @f4 0x14028cd30
@@ -99,11 +100,6 @@ public:
     const char* QString() const;
     BSFixedString& operator=(const char* apString);
     void* pData;
-};
-// The base of the parts a form is built from.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 // A texture file name.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class TESTexture : public BaseFormComponent {

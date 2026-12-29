@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140a60000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <new>
 #include <type_traits>
 
@@ -97,19 +98,6 @@ public:
     }
 
     void* pString;
-};
-
-// src: PC_PDB_2019 (class key)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(class TESForm* form);
-    virtual void CopyComponent(BaseFormComponent* copy, class TESForm* form);
-    virtual void CopyComponent(BaseFormComponent* copy);
 };
 
 // src: PC_PDB_2019 (class key)

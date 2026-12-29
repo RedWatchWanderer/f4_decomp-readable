@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141280000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -156,7 +157,6 @@ public:
     float fFadeAmount;
     unsigned char eMultType,cMeshLODFadingLevel,ucCurrentMeshLODLevel,ucPreviousMeshLODLevel;
 };
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 class TESFileContainer { public: const TESFileArray* pArray; };
 class TESForm : public BaseFormComponent

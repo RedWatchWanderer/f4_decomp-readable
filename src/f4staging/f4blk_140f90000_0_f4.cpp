@@ -552,12 +552,6 @@ public:
     bool bNotifying;                                    // +50 guess
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class BSHandleRefObject : public NiRefObject
 {
 };

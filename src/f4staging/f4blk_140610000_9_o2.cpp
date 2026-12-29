@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140610000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -983,17 +984,6 @@ namespace f4m_140619db0 {
 
 struct TESFile; struct TESForm; struct BGSSaveFormBuffer; struct BGSLoadFormBuffer; struct TBO_InstanceData;
 struct TESObjectREFR; struct BSFixedString; struct FORM; struct FORM_GROUP; struct CHUNK_ID;
-
-struct BaseFormComponent
-{
-    virtual ~BaseFormComponent() {}
-    virtual unsigned int GetFormComponentType() { return 0; }
-    virtual void InitializeDataComponent() {}
-    virtual void ClearDataComponent() {}
-    virtual void InitComponent(TESForm*) {}
-    virtual void CopyComponent(BaseFormComponent*) {}
-    virtual void CopyComponent(BaseFormComponent*, TESForm*) {}
-};
 
 struct TESForm : BaseFormComponent
 {

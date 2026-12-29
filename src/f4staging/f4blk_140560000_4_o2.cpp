@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140560000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 
 // @f4 0x1405640f0
@@ -75,10 +76,6 @@ bool BGSEquipSlot::CheckForSlotConflict(const BGSEquipSlot* apCheckSlot) const
 
 // @f4 0x1405641b0
 namespace f4m_1405641b0 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
 class TESForm : public BaseFormComponent {

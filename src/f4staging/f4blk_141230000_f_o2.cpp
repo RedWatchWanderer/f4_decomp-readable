@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141230000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -649,12 +650,6 @@ class BSPointerHandle : public Handle
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };

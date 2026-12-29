@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bd0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "Setting.h"
 
@@ -578,12 +579,6 @@ class IKeywordFormBase {
 public:
     virtual void Unk00();
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData);
-};
-
-// The base form component.  src: PC_PDB_2019 (BaseFormComponent)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 // The keywords of a form.  src: PC_PDB_2019 (BGSKeywordForm)

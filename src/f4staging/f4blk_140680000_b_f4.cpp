@@ -1048,17 +1048,6 @@ namespace BSResource {
 struct ID;
 }
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-};
-
 class TESForm : public BaseFormComponent {
 public:
     struct TESFileContainer {

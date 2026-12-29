@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ba0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -441,12 +442,6 @@ struct ContainerObject // src: PDB 1.10.155
 };
 
 // src: PDB 1.10.155
-struct __declspec(align(8)) BaseFormComponent
-{
-    void* pVtbl; // offset 0
-};
-
-// src: PDB 1.10.155
 struct __declspec(align(8)) TESContainer : BaseFormComponent
 {
     ContainerObject** pContainerObjectsA; // offset 8
@@ -592,12 +587,6 @@ struct ContainerObject // src: PDB 1.10.155
 {
     int i_count; // offset 0
     TESForm* pObj; // offset 8
-};
-
-// src: PDB 1.10.155
-struct __declspec(align(8)) BaseFormComponent
-{
-    void* pVtbl; // offset 0
 };
 
 // src: PDB 1.10.155

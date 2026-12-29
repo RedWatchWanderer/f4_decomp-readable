@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140480000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <algorithm>
 #include <string.h>
@@ -170,15 +171,6 @@ struct WeatherFog {
 };
 
 struct TESForm;
-struct BaseFormComponent {
-    virtual ~BaseFormComponent();
-    virtual unsigned GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 struct TESForm : BaseFormComponent {
     virtual void InitializeData();

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140140000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <stdlib.h>
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -221,7 +222,6 @@ bool FUN_14014f1f0(int32_t kind)
 
 // @f4 0x14014f2a0
 namespace f4m_14014f2a0 {
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
 enum ENUM_FORM_ID { kLIGH = 34, kPROJ = 51 };
@@ -443,12 +443,6 @@ public:
     int32_t i_count;
     TESBoundObject* pObj;
     ContainerItemExtra* pItemExtra;
-};
-
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 // src: PC_PDB_2019 TESContainer

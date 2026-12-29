@@ -815,11 +815,6 @@ public:
     }
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class ContainerObject {
 public:
     unsigned int uiCount;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ce0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
@@ -308,10 +309,6 @@ void TESDataHandler::FUN_140ce7300<RevertGlobalsFunctor>(ENUM_FORM_ID type, Reve
 // @f4 0x140ce7370
 namespace f4m_140ce7370 {
 class TESFile;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 struct TESFileContainer {
     TESFile** files;
 };

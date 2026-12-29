@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140370000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -32,12 +33,6 @@ class TESFile;
 struct TESFileContainer
 {
     TESFile** files;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESForm : public BaseFormComponent

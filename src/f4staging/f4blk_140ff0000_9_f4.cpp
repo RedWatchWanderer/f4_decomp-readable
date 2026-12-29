@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ff0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -183,7 +184,6 @@ CombatAnimation::CombatAnimation(Actor* apActor, BGSAction* apAction, ActionInpu
 
 // @f4 0x140ff9750
 namespace f4m_140ff9750 {
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESForm:public BaseFormComponent {public:void* SourceFiles;unsigned int iFormFlags,iFormID;unsigned short sInGameFormFlags;unsigned char cFormType;};
 class BGSAction:public TESForm {};
 class TESObjectREFR {public:virtual ~TESObjectREFR();};

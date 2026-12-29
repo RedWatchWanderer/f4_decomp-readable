@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402d0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <float.h>
@@ -65,11 +66,6 @@ bool FUN_1402d6070(PointerArray_1402d6070* array, uint32_t count)
 namespace f4m_1402d62f0 {
 class BSFixedString;
 class TESFileArray;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 struct TESFileContainer {
     const TESFileArray* files;
