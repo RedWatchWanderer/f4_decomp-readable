@@ -1655,11 +1655,13 @@ void ShutdownStaticServices() {
         BSTSingletonSDMBase_pinstanceS_HolotapeDataManager = 0;
     }
     if (BSTSingletonSDMBase_pinstanceS_FavoritesManager) {
-        static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_FavoritesManager)->interfacePart.~Service();
+        Service* service = &static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_FavoritesManager)->interfacePart;
+        service->~Service();
         BSTSingletonSDMBase_pinstanceS_FavoritesManager = 0;
     }
     if (BSTSingletonSDMBase_pinstanceS_PlayerControls) {
-        static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_PlayerControls)->interfacePart.~Service();
+        Service* service = &static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_PlayerControls)->interfacePart;
+        service->~Service();
         BSTSingletonSDMBase_pinstanceS_PlayerControls = 0;
     }
     if (BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper) {
@@ -1672,7 +1674,8 @@ void ShutdownStaticServices() {
     }
     Console_KillSDM();
     if (BSTSingletonSDMBase_pinstanceS_MenuCursor) {
-        static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_MenuCursor)->interfacePart.~Service();
+        Service* service = &static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_MenuCursor)->interfacePart;
+        service->~Service();
         BSTSingletonSDMBase_pinstanceS_MenuCursor = 0;
     }
     if (BSTSingletonSDMBase_pinstanceS_FlatScreenModel) {
@@ -1696,7 +1699,8 @@ void ShutdownStaticServices() {
         BSTSingletonSDMBase_pinstanceS_UI3DSceneManager = 0;
     }
     if (BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher) {
-        static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher)->interfacePart.~Service();
+        Service* service = &static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher)->interfacePart;
+        service->~Service();
         BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher = 0;
     }
     if (BSTSingletonSDMBase_pinstanceS_MenuControls) {
@@ -1716,7 +1720,8 @@ void ShutdownStaticServices() {
         BSTSingletonSDMBase_pinstanceS_UIMessageQueue = 0;
     }
     if (BSTSingletonSDMBase_pinstanceS_HelpMessageManager) {
-        static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_HelpMessageManager)->interfacePart.~Service();
+        Service* service = &static_cast<SubobjectService*>(BSTSingletonSDMBase_pinstanceS_HelpMessageManager)->interfacePart;
+        service->~Service();
         BSTSingletonSDMBase_pinstanceS_HelpMessageManager = 0;
     }
     BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer = 0;

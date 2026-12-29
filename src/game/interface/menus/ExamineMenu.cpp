@@ -13455,6 +13455,9 @@ public:
 };
 
 template class TwoValueVisitor<int>;
+#ifdef __clang__   // it writes the destructor out only where something calls it
+void FUN_keep_TwoValueVisitor(TwoValueVisitor<int>* visitor) { visitor->TwoValueVisitor<int>::~TwoValueVisitor(); }
+#endif
 }   // namespace ns_RemoveUsedCountFunc_dtor
 
 // @f4 0x140b2f890

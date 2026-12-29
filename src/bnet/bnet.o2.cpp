@@ -2473,7 +2473,6 @@ public:
     R m_data;                   // 0x18
 };
 
-template class Callback<UniquePtr<CdpKeyResult>, HttpResponseInfo>;
 
 }
 
@@ -2485,6 +2484,10 @@ void* bnet::Callback<R, A>::bnet_CallbackBind_scalar_deleting_dtor_CdpKeyResult(
     if (flags & 1)
         operator delete(this);
     return this;
+}
+
+namespace bnet {
+template class Callback<UniquePtr<CdpKeyResult>, HttpResponseInfo>;
 }
 }   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_CdpKeyResult
 

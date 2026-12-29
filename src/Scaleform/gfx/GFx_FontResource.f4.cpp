@@ -2906,7 +2906,7 @@ struct RangeLess { bool operator()(const Range& r1, const Range& r2) const { ret
 // src: GFx/GFx_FontResource.cpp:839
 // The surviving symbol names the folded GlyphRange array; carried as Scaleform_GFx_BuildStringFromRanges
 // so the call binds to that address.
-static String Scaleform_GFx_BuildStringFromRanges(const Array<Range>& ranges)
+static __declspec(noinline) String Scaleform_GFx_BuildStringFromRanges(const Array<Range>& ranges)
 {
     String ret;
     char buff[512];

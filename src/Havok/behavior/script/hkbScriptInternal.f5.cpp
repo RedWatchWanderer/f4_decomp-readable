@@ -3970,7 +3970,7 @@ extern const Bitmap256 *const predefined_sets[20];
 State *create_repeat(lua_State *, State **, State *, State *, int, State *);
 
 // @f4-second-body 0x141a3fad0
-static State *hkbInternal_hks_rg_new_state(lua_State *s, State **cursor, int op, int value,
+static __declspec(noinline) State *hkbInternal_hks_rg_new_state(lua_State *s, State **cursor, int op, int value,
                             State *limit) {
   State *state = (*cursor)++;
   state->op = op;
@@ -3981,7 +3981,7 @@ static State *hkbInternal_hks_rg_new_state(lua_State *s, State **cursor, int op,
   return state;
 }
 // @f4-second-body 0x141a3fb90
-static int hkbInternal_hks_check_capture(State *state, int capture) {
+static __declspec(noinline) int hkbInternal_hks_check_capture(State *state, int capture) {
   int opened = 0, closed = 0;
   for (; state; state = state->out0) {
     if (state->op == OpenCapture && state->value == capture)
@@ -3994,14 +3994,14 @@ static int hkbInternal_hks_check_capture(State *state, int capture) {
   return opened & closed;
 }
 // @f4-second-body 0x141a3fb00
-static int hkbInternal_hks_parse_predefined_character_set(char code) {
+static __declspec(noinline) int hkbInternal_hks_parse_predefined_character_set(char code) {
   for (int i = 0; i < 20; ++i)
     if (code == s_original[i])
       return s_replace[i];
   return code;
 }
 // @f4-second-body 0x141a3fbe0
-static void hkbInternal_hks_patchout_handling(PendingLinks *links, State *state, State **first,
+static __declspec(noinline) void hkbInternal_hks_patchout_handling(PendingLinks *links, State *state, State **first,
                           State **second) {
   if (links->first)
     *links->first = state;
@@ -4011,17 +4011,17 @@ static void hkbInternal_hks_patchout_handling(PendingLinks *links, State *state,
   links->second = second;
 }
 // @f4-second-body 0x141a3f9a0
-static void hkbInternal_hks_bitmap_clear(Bitmap256 *bitmap) {
+static __declspec(noinline) void hkbInternal_hks_bitmap_clear(Bitmap256 *bitmap) {
   memset(bitmap, 0, sizeof(*bitmap));
 }
 // @f4-second-body 0x141a3fa00
-static void hkbInternal_hks_bitmap_set(Bitmap256 *bitmap, int code) {
+static __declspec(noinline) void hkbInternal_hks_bitmap_set(Bitmap256 *bitmap, int code) {
   int word = int(size_t(code) / 32);
   bitmap->words[word] |= 1u << (code & 31);
 }
 void bitmap_set_range(Bitmap256 *bitmap, int first, int last);
 // @f4-second-body 0x141a3f9c0
-static void hkbInternal_hks_bitmap_union(Bitmap256 *dst, const Bitmap256 *src) {
+static __declspec(noinline) void hkbInternal_hks_bitmap_union(Bitmap256 *dst, const Bitmap256 *src) {
   for (int i = 0; i < 8; ++i)
     dst->words[i] |= src->words[i];
 }

@@ -169,12 +169,12 @@ namespace bnet
         ~IProducerConsumerQueue() {}
     };
 
-    struct JobQueue : IProducerConsumerQueue<UniquePtr<Job> >
+    struct __declspec(novtable) JobQueue : IProducerConsumerQueue<UniquePtr<Job> >
     {
         QueueSlots m_slots;
     };
 
-    struct JobBase : _detail::Composite
+    struct __declspec(novtable) JobBase : _detail::Composite
     {
         JobQueue m_queue;
     };

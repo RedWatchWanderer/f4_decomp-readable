@@ -51,6 +51,17 @@ end:
         self.assertRegex(fixed, r'%(f4v\d+) = call i64 @"f4fit\$split"\(ptr %p\)\n  store i64 %\1, ptr %f4last')
         self.assertRegex(fixed, r"= load i64, ptr %f4last\n  ret i64")
 
+    def test_address_that_the_source_calls_a_bool_is_passed_on_whole(self):
+        unit = {"functions": [{"address": "1", "symbol": "own"}], "symbols": {}}
+        ir = """define void @own(ptr %p) {
+  %r = call noundef zeroext i8 %p(ptr %p, i64 1)
+  %t = icmp ne i8 %r, 0
+  ret void
+}"""
+        for source in (["through"], None):
+            fixed = calls.fix(ir, unit, {"needs": {}, "calls": {}, "results": {"1": ["ret", 8, source]}})
+            self.assertRegex(fixed, r"%(f4v\d+) = call i64 %p\(ptr %p, i64 1\)\n  store i64 %\1, ptr %f4\w+\n  %r = trunc i64 %\1 to i8")
+
     def test_result_of_an_inlined_function_is_not_the_last_calls(self):
         unit = {"functions": [{"address": "1", "symbol": "caller"}], "symbols": {}}
         ir = """define void @caller(ptr %factory) {

@@ -1063,7 +1063,7 @@ void * BSBlendTreadTransfInterpolator_vector_deleting_dtor(void *a1,uint32_t a2)
     }
     return (void *)((int64_t)a1 + -8);
   }
-  BSBlendTreadTransfInterpolator_dtor();
+  BSBlendTreadTransfInterpolator_dtor(static_cast<uint64_t *>(a1));
   if ((a2 & 1) != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);

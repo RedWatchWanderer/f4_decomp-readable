@@ -2003,4 +2003,18 @@ void DestroyBackgroundShadowQuery(BSPrecomputedVisibility::BackgroundShadowQuery
 }
 
 template void DestroyBackgroundShadowQuery<0>(BSPrecomputedVisibility::BackgroundShadowQuery*);
+#ifdef __clang__   // Visual C++ makes this function by itself, for delete[] and delete
+void* BackgroundShadowQuery_vector_deleting_dtor(BSPrecomputedVisibility::BackgroundShadowQuery* query, unsigned int flags) __asm__("??_EBackgroundShadowQuery@BSPrecomputedVisibility@ns_BSPrecomputedVisibility_BackgroundShadowQuery_vector_deleting_dtor@@QEAAPEAXI@Z");
+void* BackgroundShadowQuery_vector_deleting_dtor(BSPrecomputedVisibility::BackgroundShadowQuery* query, unsigned int flags) {
+    void* memory = query;
+    if (flags & 2) {
+        memory = reinterpret_cast<char*>(query) - 8;
+        for (int i = *static_cast<int*>(memory) - 1; i >= 0; --i) query[i].~BackgroundShadowQuery();
+    } else {
+        query->~BackgroundShadowQuery();
+    }
+    if (flags & 1) MemoryManager::GetSingleton()->Deallocate(memory, false);
+    return memory;
+}
+#endif
 }   // namespace ns_BSPrecomputedVisibility_BackgroundShadowQuery_vector_deleting_dtor

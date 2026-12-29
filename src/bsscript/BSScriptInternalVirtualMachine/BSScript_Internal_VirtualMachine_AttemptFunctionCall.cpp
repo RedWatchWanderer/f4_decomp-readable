@@ -302,7 +302,7 @@ struct SignatureError {
 };
 
 // Each formatter reads the captured references in its own order.
-template <class T> class CachedErrorMessageImpl : public ICachedErrorMessage {
+template <class T> class __declspec(novtable) CachedErrorMessageImpl : public ICachedErrorMessage {
     const T &Message;
     BSFixedString sCachedValue;
     // The formatter table replaces the base table before the cached string is constructed.

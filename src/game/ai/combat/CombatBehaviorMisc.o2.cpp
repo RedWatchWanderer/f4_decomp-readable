@@ -7769,16 +7769,16 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPointerHandle_Actor_C
 
 // @f4 0x141183bc0
 namespace ns_CombatState_SetUnreachableTarget {
-struct CombatPath;
-struct PathQuery;
-struct PathResult;
+struct CombatState;
+struct Actor;
+struct BGSWorldLocation;
 
-bool CombatState_ModifyUnreachableTargetDistance(CombatPath* path, const PathQuery* query, PathResult* result,
-                  uint32_t options, bool allowPartial);
+void CombatState_ModifyUnreachableTargetDistance(CombatState* state, Actor* target, const BGSWorldLocation* location,
+                  float distance, bool add);
 
-bool CombatState_SetUnreachableTarget(CombatPath* path, const PathQuery* query, PathResult* result, uint32_t options)
+void CombatState_SetUnreachableTarget(CombatState* state, Actor* target, const BGSWorldLocation* location, float distance)
 {
-    return CombatState_ModifyUnreachableTargetDistance(path, query, result, options, false);
+    CombatState_ModifyUnreachableTargetDistance(state, target, location, distance, false);
 }
 }   // namespace ns_CombatState_SetUnreachableTarget
 

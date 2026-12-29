@@ -44,6 +44,11 @@ def result(t):
     t = ATTRIBUTE.sub('', t).strip(); return t if t[-1:] in '}]>' and ' ' not in t else t.split()[-1] if t else 'void'
 
 
+def whole(returns, b):
+    """Whether a call of a type of b bits can be asked for all of rax: the source may call a bool what is an address, and the original passes that on as it is"""
+    return 0 < b < 64 and not returns.rstrip().endswith(')') and 'cc ' not in returns
+
+
 class Bad(Exception): pass
 
 
@@ -99,6 +104,8 @@ def function(lines, at, facts, names, told, quiet=frozenset(), defined=frozenset
         if v[2] == 8: return r + '.n'
         out.append('  %s = %s %s %s.n to i64' % (r, 'sext' if k == 'sext' else 'zext', t, r)); return r
 
+    pointers = {m.group(1): m.group(2) for m in (re.match(r'\s*(%%%s) = ptrtoint ptr (%%%s) to i(?:8|16|32)$' % (NAME, NAME), x) for x in lines) if m}
+    cut = {m.group(1) for m in (re.match(r'\s*(%%%s) = trunc (?:nuw |nsw )*i64 %%%s to i(?:8|16|32)$' % (NAME, NAME), x) for x in lines) if m}
     def arguments(args, need, row, out):
         """The arguments of a call with what is missing"""
         args = list(args); missing = {}; changed = False
@@ -106,10 +113,12 @@ def function(lines, at, facts, names, told, quiet=frozenset(), defined=frozenset
             k = int(p.rstrip('f')); f = p.endswith('f'); b = bits(args[k].split()[0]) if k < len(args) else 0; v = (row or {}).get(p, None if row is None or p not in row else 'any')
             if k < len(args) and ((b < 0) == f or k > 3):
                 if b < 0 or max(b, 8) >= 8 * n: continue
+                if n == 8 and (q := pointers.get(args[k].split()[-1])): changed = True; r = name(); out.append('  %s = ptrtoint ptr %s to i64' % (r, q)); args[k] = 'i64 ' + r; continue   # an address that the source calls a byte or an int: Visual C++ leaves it whole in the register
                 changed = True; r = name(); v = row and row.get(p)
                 if v and v[0] == 'in' and k < len(params) and kinds[int(v[1].rstrip('f'))if int(v[1].rstrip('f')) < len(params) else 0] == b:
                     try: args[k] = 'i64 ' + incoming(v[1], n); continue
                     except Bad: pass
+                if n == 8 and args[k].split()[-1] in cut: told('cut', at, '%s %d %s' % (args[k], k, v))   # the callee reads more than the source passes, and what the original has there is not known
                 out.append('  %s = %s i%d %s to i64' % (r, 'sext' if ' signext ' in args[k] else 'zext', b, args[k].split()[-1])); args[k] = 'i64 ' + r
             elif k < len(args) and str(k) in need and str(k) + 'f' in need:
                 # Windows x64 uses one argument position for either register bank.
@@ -166,9 +175,9 @@ def function(lines, at, facts, names, told, quiet=frozenset(), defined=frozenset
     for i, line, c, e, to in calls:   # the arguments
         need = next((facts['needs'][t] for t in to if t in facts['needs']), None); out = []; args = pieces(line[c.end():e]); t = next((t for t in to if t in rows), to[0] if to else None); body[i] = [out, line, c, e, args, t, None]
         if '...' in args or c.group(4).rstrip().endswith(')'): continue
-        if same and to and bare(c.group(5)) not in defined:   # an argument passed on as it came keeps its register: the source may take a pointer for a number, and Visual C++ never touched it
+        if same and to and bare(c.group(5)) not in defined:   # an argument passed on as it came, in the same place, keeps its register: the source may take a pointer for a number, and Visual C++ never touched it. In another place it was moved, which clears the upper half
             for k, v in enumerate(args):
-                if v.startswith('i32 ') and (p := same.get(v.split()[-1])) is not None:
+                if v.startswith('i32 ') and (p := same.get(v.split()[-1])) is not None and str(p) == str(k):
                     saved = state()
                     try: args[k] = 'i64 ' + incoming(str(p), 8); body[i][6] = args
                     except Bad: back(saved)
@@ -203,7 +212,8 @@ def function(lines, at, facts, names, told, quiet=frozenset(), defined=frozenset
             if b == 0: start = '  %s = ' % (v := name()); returns = 'double ' if f else 'i64 '; r = returns.strip(); b = -64 if f else 64
             else: v = start.strip().removesuffix(' =') or name(); start = '  %s = ' % v
             if (b < 0) != f or r[:1] in '{[<%': wrong = 'a result it does not return'; out.append(line); continue
-            if b in (-64, 64): after = ['  store %s %s, ptr %s' % (r, v, slots[s, f])]
+            if whole(returns, b): q = name(); start = '  %s = ' % q; returns = 'i64 '; after = ['  store i64 %s, ptr %s' % (q, slots[s, f]), '  %s = trunc i64 %s to %s' % (v, q, r)]
+            elif b in (-64, 64): after = ['  store %s %s, ptr %s' % (r, v, slots[s, f])]
             else:
                 q = name(); after = ['  %s.i = bitcast float %s to i32' % (q, v)] * (b < 0) + ['  %s = zext i%d %s to i64' % (q, abs(b), q + '.i' if b < 0 else v), '  store i64 %s, ptr %s' % (q, slots[s, f])]
         if fixed is None and not keep: out.append(line); continue
@@ -224,6 +234,10 @@ def function(lines, at, facts, names, told, quiet=frozenset(), defined=frozenset
                 v = name(); plain = callee.strip('"')
                 if callee[0] != '%' and not plain.startswith(('f4fit$', 'f4bad$')): callee = '"f4fit$%s"' % plain; declare['f4fit$' + plain] = 'declare void @%s()' % callee
                 x = '  %s = %s%s i64 %s%s(%s' % (v, c.group(2).replace('musttail', 'tail'), c.group(3), '' if callee[0] == '%' else '@', callee, x[c.end():])
+            elif whole(c.group(4), b) and 8 * want[1] > max(b, 8):   # a call of a type that is smaller than what the callers get
+                q = name(); plain = callee.strip('"')
+                if callee[0] != '%' and not plain.startswith(('f4fit$', 'f4bad$')): callee = '"f4fit$%s"' % plain; declare['f4fit$' + plain] = 'declare void @%s()' % callee
+                again += ['  %s = %s%s i64 %s%s(%s' % (q, c.group(2).replace('musttail', 'tail'), c.group(3), '' if callee[0] == '%' else '@', callee, x[c.end():]), '  store i64 %s, ptr %%f4last' % q] + ['  %s = trunc i64 %s to %s' % (v, q, t)] * bool(v); continue
             elif not v: v = name(); x = '  %s = %s' % (v, x.strip())
             again.append(x)
             if t == 'ptr': q = name(); again += ['  %s = ptrtoint ptr %s to i64' % (q, v), '  store i64 %s, ptr %%f4last' % q]

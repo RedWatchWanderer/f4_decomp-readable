@@ -102,5 +102,58 @@ namespace ns_two { float two(A* a) { return a->owner.Get(1) + static_cast<C&>(x)
         self.assertIn("(&(a->owner))->Get(1) + (&(static_cast<C&>(x)))->Get(2)", build.through(text, {"0x2": ["Get"]}))
 
 
+class Processors(unittest.TestCase):
+    CODE = """define void @plain(ptr %p) #0 {
+  ret void
+}
+define internal <16 x i8> @wrapper(<16 x i8> %x) #1 {
+  %r = call <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8> %x, <16 x i8> %x)
+  ret <16 x i8> %r
+}
+define <16 x i8> @asks(<16 x i8> %x) #0 {
+  %r = call <16 x i8> @wrapper(<16 x i8> %x)
+  ret <16 x i8> %r
+}
+define <16 x i8> @calls(<16 x i8> %x) #0 {
+  %r = call <16 x i8> @asks(<16 x i8> %x)
+  ret <16 x i8> %r
+}
+declare <16 x i8> @llvm.x86.ssse3.pshuf.b.128(<16 x i8>, <16 x i8>)
+attributes #0 = { nounwind "target-features"="+cmov,+popcnt,+sse4.1,+ssse3" }
+attributes #1 = { alwaysinline nounwind "target-features"="+cmov,+popcnt,+sse4.1,+ssse3" }
+"""
+
+    def test_newer_instructions_only_where_the_source_asks(self):
+        new = build.processors(self.CODE)
+        self.assertIn('@plain(ptr %p) #0 {', new); self.assertIn('@calls(<16 x i8> %x) #0 {', new)   # calls it, and does not take it in
+        self.assertIn('@wrapper(<16 x i8> %x) #3 {', new); self.assertIn('@asks(<16 x i8> %x) #2 {', new)
+        for n, more in ((0, False), (1, False), (2, True), (3, True)): self.assertEqual('+ssse3' in new.split('attributes #%d = ' % n)[1].split('\n')[0], more)
+        self.assertNotIn('sse4.1', new)   # nothing here is of that kind
+
+    def test_file_without_any(self):
+        new = build.processors('define void @f() #0 {\n  ret void\n}\nattributes #0 = { "target-features"="+sse4.1,+sse2" }\n')
+        self.assertIn(build.PLAIN, new); self.assertNotIn('sse4', new)
+
+
+class NotANumber(unittest.TestCase):
+    def test_intrinsics(self):
+        new = build.compared('  %4 = call i32 @llvm.x86.sse.comilt.ss(<4 x float> %a, <4 x float> %b) #7\n  %5 = call i32 @llvm.x86.sse.comigt.ss(<4 x float> %a, <4 x float> %b)\n')
+        self.assertRegex(new, r'fcmp ult float'); self.assertRegex(new, r'  %4 = zext i1 \S+ to i32\n'); self.assertIn('comigt', new)
+        self.assertRegex(build.compared('  %4 = call i32 @llvm.x86.sse2.ucomineq.sd(<2 x double> %a, <2 x double> %b)\n'), 'fcmp one double')
+
+    def test_returned_and_branched(self):
+        code = 'define zeroext i8 @own(float %a) #0 {\nentry:\n  %c = fcmp olt float %a, 1.0\n  br i1 %c, label %x, label %x\n\nx:\n  %d = fcmp olt float %a, 2.0\n  %e = zext i1 %d to i8\n  ret i8 %e\n}\n'
+        new = build.fast(code, {'own'}); self.assertIn('%c = fcmp ult', new); self.assertIn('%d = fcmp olt', new)
+        self.assertIn('%d = fcmp ult', build.fast(code, set()))   # goes into its callers, which branch
+
+    def test_reference_is_no_promise(self):
+        self.assertEqual(build.PROMISE.sub('', 'define void @f(ptr noundef nonnull align 4 dereferenceable(16) %p)'), 'define void @f(ptr noundef align 4 %p)')
+
+    def test_a_float_that_does_not_fit_leaves_its_lowest_part(self):
+        self.assertEqual(build.WHOLE.sub(build.whole, '  %a = fptoui float %x to i8'), '  %f4i.0 = fptosi float %x to i64\n  %a = trunc i64 %f4i.0 to i8')
+        self.assertEqual(build.WHOLE.sub(build.whole, '  %a = fptosi double %x to i16, !dbg !1'), '  %f4i.0 = fptosi double %x to i32\n  %a = trunc i32 %f4i.0 to i16, !dbg !1')
+        for same in ('  %a = fptosi float %x to i32', '  %a = fptoui float %x to i64'): self.assertEqual(build.WHOLE.sub(build.whole, same), same)
+
+
 if __name__ == '__main__':
     unittest.main()

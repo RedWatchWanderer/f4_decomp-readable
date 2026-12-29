@@ -144,7 +144,12 @@ bhkQuadOrientationController::bhkQuadOrientationController(const bhkCharacterCon
 {
     ClearSupportHeight();
     SupportQueryPosA_BS[0].setAll(FLT_MIN);
+#ifdef __clang__
+    for (uint32_t i = 1; i < 4; ++i)   // the copy below overlaps: Visual C++ copies upwards, so that the first one spreads
+        SupportQueryPosA_BS[i] = SupportQueryPosA_BS[0];
+#else
     memcpy(&SupportQueryPosA_BS[1], &SupportQueryPosA_BS[0], 3 * sizeof(hkVector4));
+#endif
 
     if (ap3D) {
         const BSConnectPoint::Parents* pParents = static_cast<const BSConnectPoint::Parents*>(ap3D->GetExtraData(BSConnectPoint_Parents_TagS));

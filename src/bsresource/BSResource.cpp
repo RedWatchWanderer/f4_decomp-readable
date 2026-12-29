@@ -1637,9 +1637,16 @@ struct FixedScatterTable
 
     ScatterEntry* Allocate() { return storage; }
 
-    // Doubles the capacity (128 when empty), clears the new slots and re-inserts the old entries.
-    void Grow()
+    void BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& key, const uint64_t& value, void* hint);
+};
+
+// Inserts key/value, growing the table and retrying until the insert succeeds.
+void FixedScatterTable::BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& key, const uint64_t& value, void* hint)
+{
+    uint32_t hash = key;
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(entries, hash, key, value, hint))
     {
+        // Doubles the capacity (128 when empty), clears the new slots and re-inserts the old entries.
         uint32_t oldCapacity = capacity;
         ScatterEntry* oldEntries = entries;
         uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 0x80;
@@ -1670,16 +1677,6 @@ struct FixedScatterTable
             }
         }
     }
-
-    void BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& key, const uint64_t& value, void* hint);
-};
-
-// Inserts key/value, growing the table and retrying until the insert succeeds.
-void FixedScatterTable::BSTScatterTableBase_SetAtImpl_IEntryDB(const uint32_t& key, const uint64_t& value, void* hint)
-{
-    uint32_t hash = key;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSResource_IEntryDB_BSResource(entries, hash, key, value, hint))
-        Grow();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_IEntryDB
 

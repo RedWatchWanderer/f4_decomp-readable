@@ -35,6 +35,26 @@ def statics(unit, obj, image):
     return found
 
 
+def bodies(unit, obj, image):
+    """{name: address} of the functions that a file defines for itself and calls, where the game has other code: the body in the source is a guess that nobody compared, and Clang would put it into its callers."""
+    met = collections.defaultdict(set); bad = B.compare(unit, obj, image); own = {f['symbol'] for f in unit['functions']}; out = {}
+    for f in unit['functions']:
+        here = [x for x in obj.by_name.get(f['symbol'], []) if x[1] > 0]
+        if f['address'] in bad or len(here) != 1: continue
+        at = int(f['address'], 16); start, sec = here[0]; mine = obj.sections[sec][0][start:start + f['size']]; game = image.read(at, f['size'])
+        for off, sym, kind in obj.sections[sec][1]:
+            o = off - start; name, _, section, _ = obj.symbols[sym]
+            if 0 <= o < f['size'] and 4 <= kind <= 9 and section > 0 and obj.names[section].startswith('.text') and name not in own and name[:1] not in '$.':
+                met[name].add(at + o + kind + struct.unpack_from('<i', game, o)[0] - struct.unpack_from('<i', mine, o)[0])
+    for name, where in met.items():
+        here = [x for x in obj.by_name.get(name, []) if x[1] > 0]
+        if len(where) != 1 or len(here) != 1: continue
+        at = min(where); start, sec = here[0]; data, rels = obj.sections[sec]; hi = min([v for _, v, s, _ in obj.symbols.values() if s == sec and v > start] + [len(data)])
+        skip = {o - start + i for o, _, k in rels if start <= o < hi for i in range(8 if k == 1 else 4)}; game = image.read(at, hi - start)
+        if len(game) != hi - start or any(a != b for i, (a, b) in enumerate(zip(data[start:hi], game)) if i not in skip): out[name] = at
+    return out
+
+
 def further(unit, obj, image, found):
     """{name: address} of what the small functions refer to that the file has a copy of and the game, too: where both have the same code, it leads to the same places."""
     known = {**{k: int(v, 16) for k, v in unit['symbols'].items() if isinstance(v, str)}, **found}; own = {f['symbol'] for f in unit['functions']}; met = collections.defaultdict(set); done = set(); todo = list(known)
@@ -58,7 +78,7 @@ def further(unit, obj, image, found):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('image'); a.add_argument('--list'); a.add_argument('--jobs', type=int, default=os.cpu_count() or 4); a = a.parse_args(); image = B.Image(a.image)
     units = [u for p in sorted((ROOT / 'build/units').glob('*.json')) for u in json.loads(p.read_text(encoding='utf-8'))['units']]; out = json.loads(OUT.read_text()) if OUT.exists() else {}
-    if a.list: chosen = set(Path(a.list).read_text().split()); units = [u for u in units if u['source'] in chosen]
+    if a.list: chosen = set(Path(a.list).read_text(encoding="utf-8").splitlines()); units = [u for u in units if u['source'] in chosen]
     ready = {}
     for c in sorted({u['compiler'] for u in units}):
         try: ready[c] = msvc.prepare(c)
@@ -67,7 +87,7 @@ def main():
     def one(u):
         o, log = B.compile_unit(u, ROOT, ready[u['compiler']]); found = {}
         if not o: return u['source'], None
-        bad = B.tables(u, o, image, found); found.update(statics(u, o, image)); found = {**further(u, o, image, found), **found}; own = {f['symbol'] for f in u['functions']}
+        bad = B.tables(u, o, image, found); found.update(statics(u, o, image)); found.update(bodies(u, o, image)); found = {**further(u, o, image, found), **found}; own = {f['symbol'] for f in u['functions']}
         return u['source'], {k: hex(v) for k, v in sorted(found.items()) if k not in u['symbols'] and k not in own and image.base + 0x1000 <= v < image.base + 0x7000000}, len(bad)
     failed = 0
     with ThreadPoolExecutor(a.jobs) as pool:

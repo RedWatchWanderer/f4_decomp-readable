@@ -106464,7 +106464,7 @@
 },
 {
 "address":"0x141183bc0",
-"symbol":"?CombatState_SetUnreachableTarget@ns_CombatState_SetUnreachableTarget@@YA_NPEAUCombatPath@1@PEBUPathQuery@1@PEAUPathResult@1@I@Z",
+"symbol":"?CombatState_SetUnreachableTarget@ns_CombatState_SetUnreachableTarget@@YAXPEAUCombatState@1@PEAUActor@1@PEBUBGSWorldLocation@1@M@Z",
 "size":19
 },
 {
@@ -107686,7 +107686,7 @@
 "?CombatSharedPathT_CombatPath_GetClassType@ns_CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea@@YAIXZ":"0x1408720a0",
 "?CombatSharedPathT_CombatPath_GetClassType@ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindValidLocation@@YAXXZ":"0x1408720a0",
 "?CombatSharedPathT_CombatPath_GetClassType@ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyReturnToCombatArea@@YAXXZ":"0x1408720a0",
-"?CombatState_ModifyUnreachableTargetDistance@ns_CombatState_SetUnreachableTarget@@YA_NPEAUCombatPath@1@PEBUPathQuery@1@PEAUPathResult@1@I_N@Z":"0x14108e9c0",
+"?CombatState_ModifyUnreachableTargetDistance@ns_CombatState_SetUnreachableTarget@@YAXPEAUCombatState@1@PEAUActor@1@PEBUBGSWorldLocation@1@M_N@Z":"0x14108e9c0",
 "?CombatStaticBlackboardMember_vftable_CombatBehaviorContextMelee@ns_init_SpecialAttackRestrictionTimer@@3PAEA":"0x142d71788",
 "?DEG_15_CombatBehaviorLowCombat@ns_init_DEG_15_CombatBehaviorLowCombat@@3MA":"0x145ad9894",
 "?DEG_15_CombatBehaviorLowCombat@ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehaviorLowCombat@@3MA":"0x145ad9894",

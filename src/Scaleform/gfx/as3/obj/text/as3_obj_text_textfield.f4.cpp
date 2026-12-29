@@ -8242,7 +8242,7 @@ inline void* FUN_keep_TextSnapshot(void* apMemory)
 {
 	return ::new (apMemory) Scaleform::GFx::AS3::Instances::fl_text::TextSnapshot;
 }
-extern void* (*const keep_TextSnapshot)(void*) = &FUN_keep_TextSnapshot;
+extern __declspec(selectany) void* (*const keep_TextSnapshot)(void*) = &FUN_keep_TextSnapshot;
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_scalar_deleting_dtor
 
 // @f4 0x1423af550

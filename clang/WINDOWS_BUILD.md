@@ -16,7 +16,7 @@ python clang/build.py --target windows --clang clang.exe --jobs 10 --out "$out\o
 if ($LASTEXITCODE) { throw 'Compilation stopped' }
 python clang/test_transform.py "$out\objects"
 if ($LASTEXITCODE) { throw 'Transform test failed' }
-python "$builder\tools\clang_exe.py" --source . --link --jobs 12 --image $image --keep "$builder\tools\clang_keep.json" --work "$out\link" --objects "$out\objects" --out "$out\Fallout4-Clang.exe"
+python "$builder\tools\clang_exe.py" --source . --link --data-only --jobs 12 --image $image --work "$out\link" --objects "$out\objects" --out "$out\Fallout4-Clang.exe"
 if ($LASTEXITCODE) { throw 'Link failed' }
 ```
 

@@ -248,6 +248,7 @@ public:
         pNode = apNode;
     }
     virtual ~BGSQueuedObjectInitialLoad();
+    virtual bool Start();
 
     BtoHandle NewBlock;
 };

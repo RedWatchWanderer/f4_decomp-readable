@@ -32,6 +32,8 @@ LOCAL = re.compile(r'(?m)^(  %.* = alloca )(.*), align (\d+)$')
 COUNT = re.compile(r'(?m)^(  (%[\w.]+) = getelementptr inbounds i8, ptr %[\w.]+, i64 -\d+\n)  %([\w.]+) = load i64, ptr \2, align \d+$(?=\n  %delete\.end)')
 ORDER = re.compile(r'(?m)^(  %\S+ = fcmp )(olt|ole|oeq|une)(?= (?:float|double) )'); UNORDERED = dict(olt='ult', ole='ule', oeq='ueq', une='one')   # what Visual C++'s fast floating point makes of a comparison with something that is not a number: < <= == hold, > >= != do not
 ZERO = re.compile(r'(?m)^  call void @llvm\.memset\.p0\.i64\(ptr (?:align \d+ )?(%[\w.$-]+), i8 0, i64 \d+, i1 false\)[^\n]*\n(?=  (?:%\S+ = )?(?:call|invoke) [^\n]*?@"\?\?0[^"\n]*"\(ptr [^,\n]*? \1[,)])')
+PROMISE = re.compile(r' (?:nonnull|dereferenceable(?:_or_null)?\(\d+\))(?=[ ,)])')   # Clang reads through a reference before it is known to be needed; Visual C++ reads where the source does
+COMPARED = re.compile(r'(?m)^(  )(%\S+) = call (?:noundef )?i32 @llvm\.x86\.(?:sse|sse2)\.u?comi(lt|le|eq|neq)\.s([sd])\(<\d x (?:float|double)> (%[^\s,]+), <\d x (?:float|double)> (%[^\s,)]+)\)[^\n]*$')
 EMPTY = re.compile(r'(~\w+\s*\(\s*(?:void\s*)?\)[^{};()]*(?:\([^{};()]*\)\s*)?\{)\s*(?=\})')
 ARRAY = re.compile(r'\b(?:extern|static)\b[^;(){}=]*\[[^;(){}=]*\]\s*(?=;)')
 LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
@@ -125,6 +127,10 @@ def unaligned(code):
 def FOUND(): p = ROOT / 'clang/names.json'; return json.loads(p.read_text()) if p.exists() else {}   # by names.py
 
 
+@functools.lru_cache(None)
+def IMPORTED(): return set(json.loads((ROOT / 'clang/imports.json').read_text()))   # the functions with C++ names that the game gets from a DLL
+
+
 def mend_code(path, u, facts):
     """Mends a file of intermediate code; returns what calls.py said. This is most of the work here, so it runs in processes of its own."""
     import bools, calls; code = bools.fix(spelled(path.read_bytes().decode('latin-1'), {f['symbol'] for f in u['functions']}, u['symbols'])); said = set()
@@ -132,12 +138,63 @@ def mend_code(path, u, facts):
     code = calls.fix(code, u, facts or dict(needs={}, calls={}, results={}), lambda *x: said.add(x))
     code = COUNT.sub(r'\1  %f4n.\3 = load i32, ptr \2, align 4\n  %\3 = sext i32 %f4n.\3 to i64', code)   # Visual C++ writes and reads the number of elements in front of an array as an int; the rest of its place is not set
     code = unaligned(code)
-    if '/fp:fast' in u.get('flags', ()): code = ORDER.sub(lambda m: m.group(1) + UNORDERED[m.group(2)], code)
+    code = PROMISE.sub('', code)
+    code = WHOLE.sub(whole, code)
+    code = compared(code)
+    if '/fp:fast' in u.get('flags', ()): code = fast(code, {f['symbol'] for f in u['functions']})
     code = ZERO.sub('', code)   # where the source makes an object with (), Visual C++ calls its constructor and nothing else; Clang first sets all of it to 0, also what a base class was just made in
+    code = re.sub(r'(?m)^define available_externally [^\n]*?@("[^"\n]*"|[-\w$.]+)\([^\n]*$', lambda m: re.sub(r' (?=#\d+)', ' noinline ', m.group(), count=1) if calls.bare(m.group(1)) in IMPORTED() else m.group(), code)   # what the game calls in a DLL is not put into its callers: inside there are names that the game does not import
     own = {f['symbol'] for f in u['functions']}
     code = re.sub(r'(?m)^define linkonce_odr (?=[^\n]*?@("[^"\n]*"|[-\w$.]+)\()', lambda m: 'define weak_odr ' if calls.bare(m.group(1)) in own else m.group(), code)   # a function with a place of its own in the game stays, even where every use of it was inlined
     code = re.sub(r'(?m)^define internal (?=[^\n]*?@("[^"\n]*"|[-\w$.]+)\()', lambda m: 'define ' if calls.bare(m.group(1)) in own else m.group(), code)
-    path.write_bytes(LOCAL.sub(locals_, code).encode('latin-1')); return said
+    path.write_bytes(LOCAL.sub(locals_, processors(code)).encode('latin-1')); return said
+
+
+PLAIN = '"target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87"'; MORE = PLAIN[:-1] + ',+popcnt,+sse3,+ssse3"'
+NEWER = re.compile(r'@llvm\.(?:x86\.(?:sse3|ssse3|sse41|sse42)\.|ctpop\.)')
+BODY = re.compile(r'(?m)^define [^\n]*?@("[^"\n]*"|[-\w$.]+)\([^\n]*\n(?:[^}\n][^\n]*\n|\n)*\}')
+
+
+def processors(code):
+    """The game runs on every 64-bit processor: only what it calls after it asked the processor uses the newer instructions, and what they are written for says so by
+    name. Clang has to be told to take them at all, and then uses them everywhere. Here they go again from every function that does not ask for one itself."""
+    code = re.sub(r'"target-features"="[^"]*"', lambda m: PLAIN, code)
+    if not NEWER.search(re.sub(r'(?m)^declare [^\n]*', '', code)): return code
+    group = dict(re.findall(r'(?m)^attributes #(\d+) = (\{[^\n]*\})', code)); found = {m.group(1): m.group() for m in BODY.finditer(code)}; need = {n for n, x in found.items() if NEWER.search(x)}
+    first = {n: x[:x.index('\n')] for n, x in found.items()}; number = {n: m.group(1) for n, x in first.items() if (m := re.search(r' #(\d+)(?= |$)', x))}
+    always = {n for n in found if re.search(r'\balwaysinline\b', first[n] + group.get(number.get(n), ''))}; uses = {n: set(re.findall(r'@("[^"\n]*"|[-\w$.]+)\(', x[len(first[n]):])) & always for n, x in found.items()}
+    while more := {n for n, x in uses.items() if n not in need and x & need}: need |= more   # what goes into its callers whatever they are
+    need &= set(number); top = 1 + max(map(int, group)); code = BODY.sub(lambda m: re.sub(r' #(\d+)(?= |$)', lambda k: ' #%d' % (top + int(k.group(1))), first[m.group(1)], count=1) + m.group()[len(first[m.group(1)]):] if m.group(1) in need else m.group(), code)
+    more = MORE[:-1] + ',+sse4.1"' if '@llvm.x86.sse41.' in code else MORE
+    return code.rstrip('\n') + '\n' + ''.join('attributes #%d = %s\n' % (top + int(n), group[n].replace(PLAIN, more)) for n in sorted({number[n] for n in need}))
+
+
+WHOLE = re.compile(r'(?m)^(\s*)(%(?:"[^"\n]*"|[-\w$.]+)) = fpto(?:ui (float|double) (\S+) to i(8|16|32)|si (float|double) (\S+) to i(8|16))(?=,|$)')
+
+
+def whole(m):
+    """What a small or unsigned number gets of a float that does not fit is up to the compiler. Visual C++ makes an int of it, or 64 bits for an unsigned number, and takes the lowest part."""
+    pad, r = m.group(1, 2); t, v, n = m.group(3, 4, 5) if m.group(3) else m.group(6, 7, 8); w = 'i64' if m.group(3) else 'i32'; q = '%%f4i.%d' % m.start()
+    return '%s%s = fptosi %s %s to %s\n%s%s = trunc %s %s to i%s' % (pad, q, t, v, w, pad, r, w, q, n)
+
+
+def fast(code, own):
+    """/fp:fast: < <= == hold for something that is not a number, where the program branches on them. < and <= that a function returns are turned around and do not."""
+    import calls; given = set()
+    for m in BODY.finditer(code):
+        if calls.bare(m.group(1)) not in own: continue
+        for b in re.finditer(r'(?m)^  (%\S+) = fcmp ol[te] [^\n]*\n((?:  (?!br |switch |%\S+ = fcmp )[^\n]*\n)*?)(?=  ret |  store i8 \S+, ptr %retval\b)([^\n]*)', m.group()):
+            r = b.group(1); z = re.search(r'(?m)^  (%%\S+) = zext i1 %s to i8$' % re.escape(r), b.group(2)); end = z.group(1) if z else r
+            if re.search(r' i[18] %s(?![-\w$.])' % re.escape(end), b.group(3)): given.add(m.start() + b.start())
+    return ORDER.sub(lambda m: m.group() if m.start() in given else m.group(1) + UNORDERED[m.group(2)], code)
+
+
+def compared(code):
+    """_mm_comilt_ss and the others: with something that is not a number, Visual C++'s < <= == hold and != does not. Clang has it the other way around."""
+    def one(m):
+        pad, r, how, kind, a, b = m.groups(); t = 'float' if kind == 's' else 'double'; v = '<4 x float>' if kind == 's' else '<2 x double>'; n = '%f4o.' + str(m.start()); order = dict(lt='ult', le='ule', eq='ueq', neq='one')[how]
+        return '\n'.join(pad + x for x in ('%s.a = extractelement %s %s, i32 0' % (n, v, a), '%s.b = extractelement %s %s, i32 0' % (n, v, b), '%s.c = fcmp %s %s %s.a, %s.b' % (n, order, t, n, n), '%s = zext i1 %s.c to i32' % (r, n)))
+    return COMPARED.sub(one, code)
 
 
 def spelled(code, own, symbols):
@@ -341,7 +398,7 @@ MEND = [(re.compile(a), re.compile(b), c) for a, b, c in [
     (r"no member named '(.*)::(\w+)' in", r'\bthis->(\w+)::\1\(\)', r'new ((void *)this) \1()'),
     (r'case value is not a constant expression', r'\bcase \(\w+\)(0x[0-9a-fA-F]+):', r'case \1:'),
     (r".*'double \(double\)", r'(?<![\w.>])(y[01n]|j[01n])\b(?!\s*\()', r'this->\1'),
-    (r".*member '?(?:named )?'AddRef'", r'\b\w+\.pObject->AddRef\(\)', 'f4_elided()'),   # copying a smart pointer that is only made in place. If it is copied after all, the name cannot be linked
+    (r".*member '?(?:named )?'AddRef'", r'\b(\w+\.pObject)->AddRef\(\)', r'f4_added(\1, 0)'),   # copying a smart pointer that is only made in place. If it is copied after all, the name cannot be linked
     (r'explicit specialization of .* after instantiation', r'^\s*template\s*<>\s*__declspec\(dllimport\)[^{}]*;', ''),
     (r'enumeration previously declared with fixed underlying type', r'\benum (\w+)(?=\s*(?:\{|$))', r'enum \1 : int'),
     (r"expected ';' after expression", r'^(\s*)(?=\w+<[\w, ]+>::\w+ \w+;)', r'\1typename '),
@@ -515,7 +572,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--target', choices=('windows', 'linux'), default='windows'); a.add_argument('--clang', default=CLANG); a.add_argument('--only'); a.add_argument('--sample', type=int); a.add_argument('--list', metavar='FILE', help='only the source files named in this file, one a line'); a.add_argument('--again', metavar='REPORT', help='only the files that had failures in this earlier report')
     a.add_argument('--jobs', type=int, default=os.cpu_count() or 4); a.add_argument('--out'); a.add_argument('--source', default=str(ROOT)); a.add_argument('--report', default='clang.json'); a.add_argument('--errors', metavar='FILE', help='write all that Clang said about each function that does not compile')
-    a.add_argument('--registers', default=str(ROOT / 'clang/registers.json'), help=argparse.SUPPRESS); a.add_argument('--tables', default=str(ROOT / 'clang/tables.json'), help=argparse.SUPPRESS); a = a.parse_args(); import calls; told = {}; facts = json.loads(Path(a.registers).read_text()) if a.target == 'windows' and Path(a.registers).exists() else {}
+    a.add_argument('--registers', default=str(ROOT / 'clang/registers.json'), help=argparse.SUPPRESS); a.add_argument('--tables', default=str(ROOT / 'clang/tables.json'), help=argparse.SUPPRESS); a = a.parse_args(); import bools, calls; told = {}; facts = json.loads(Path(a.registers).read_text()) if a.target == 'windows' and Path(a.registers).exists() else {}
     if a.target == 'windows' and (ROOT / 'clang/wide.json').exists():   # wide.py: functions whose narrow result has to fill the register
         for source, own in json.loads((ROOT / 'clang/wide.json').read_text()).items():
             for x in own: facts.setdefault(source, dict(needs={}, calls={}, results={}))['results'].setdefault(x, ['ret', 4, None])
@@ -600,7 +657,7 @@ def main():
                                 raw = ll.read_bytes(); said = helpers.submit(mend_code, ll, u, facts.get(u['source'])).result(); inside = {x[1] for x in said if x[0] == 'within'}
                                 if not inside: break
                                 # A small function that Visual C++ put into its callers hands on a register that only they know: put it there too, and look again.
-                                kept = ll.read_bytes(); flat = d / 'flat.ll'; ll.write_bytes(inlined(raw.decode('latin-1'), inside).encode('latin-1')); r = subprocess.run([a.clang, '--driver-mode=gcc', '--target=x86_64-pc-windows-msvc', '-O0', '-S', '-emit-llvm', '-fno-discard-value-names', '-Wno-everything', '-o', str(flat), str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
+                                kept = ll.read_bytes(); flat = d / 'flat.ll'; ll.write_bytes(inlined(bools.fix(raw.decode('latin-1')), inside).encode('latin-1')); r = subprocess.run([a.clang, '--driver-mode=gcc', '--target=x86_64-pc-windows-msvc', '-O0', '-S', '-emit-llvm', '-fno-discard-value-names', '-Wno-everything', '-o', str(flat), str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
                                 if r.returncode: ll.write_bytes(kept); break
                                 shutil.copyfile(flat, ll)
                             else: helpers.submit(mend_code, ll, u, facts.get(u['source'])).result()

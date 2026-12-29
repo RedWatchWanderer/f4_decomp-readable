@@ -9422,7 +9422,6 @@ public:
     A m_status;                 // 0x30
 };
 
-template class Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>;
 
 }
 
@@ -9434,6 +9433,10 @@ void* bnet::Callback<R, A>::bnet_Callback_scalar_deleting_dtor_AccountResult(uin
     if (flags & 1)
         operator delete(this);
     return this;
+}
+
+namespace bnet {
+template class Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>;
 }
 }   // namespace ns_bnet_Callback_scalar_deleting_dtor_AccountResult
 
@@ -9679,7 +9682,6 @@ public:
     A m_status;                 // 0x30
 };
 
-template class Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>;
 
 }
 
@@ -9692,6 +9694,10 @@ void* bnet::Callback<R, A>::bnet_CallbackBind_scalar_deleting_dtor_AccountResult
     if (flags & 1)
         operator delete(this);
     return this;
+}
+
+namespace bnet {
+template class Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>;
 }
 }   // namespace ns_bnet_CallbackBind_scalar_deleting_dtor_AccountResult
 

@@ -5101,6 +5101,11 @@ namespace BSTextureStreamer
 
 // src: PC_PDB_2019 0x141cb3a90
 BSTextureStreamer::TextureRequest g_textureRequests[2];
+#ifdef __clang__   // Visual C++ makes this function by itself; it calls the constructor with its default argument
+void TextureRequest_ctor(void* request, bool forceSRGB) __asm__("??0TextureRequest@BSTextureStreamer@ns_BSTextureStreamer_TextureRequest_default_ctor_closure@@QEAA@_N@Z");
+void TextureRequest_default_ctor_closure(void* request) __asm__("??_FTextureRequest@BSTextureStreamer@ns_BSTextureStreamer_TextureRequest_default_ctor_closure@@QEAAXXZ");
+void TextureRequest_default_ctor_closure(void* request) { TextureRequest_ctor(request, true); }
+#endif
 }   // namespace ns_BSTextureStreamer_TextureRequest_default_ctor_closure
 
 // @f4 0x141cb3b40
