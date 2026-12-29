@@ -1,11 +1,11 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "hkPlanarPrelude.h"
 #include "Actor.h"
 
 class NiQuaternion;
-class NiPoint2 { public: float x, y; };
 class NiTransform {
 public:
     float rotate[3][4];

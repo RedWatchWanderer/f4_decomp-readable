@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -22,12 +23,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, const void *__restrict apData, unsigned int aiByteCount, unsigned int aInitialValue);
 void GenerateCRC(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
-
-class NiPoint2 {
-public:
-  float x;
-  float y;
-};
 
 class NiBound {
 public:

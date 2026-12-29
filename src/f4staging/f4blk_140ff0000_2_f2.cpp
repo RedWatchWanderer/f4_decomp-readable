@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ff0000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <float.h>
 #include <math.h>
 
@@ -194,12 +195,6 @@ bool CombatProjectileAimController::CheckExactAim(Actor& arAttacker, TESObjectRE
 
 // @f4 0x140ff2e80
 namespace f4m_140ff2e80 {
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
-
 extern const NiPoint2 DAT_145c08fd8;   // NiPoint2::ZERO
 extern const float DAT_142c48d68;
 

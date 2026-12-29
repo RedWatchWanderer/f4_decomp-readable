@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -151,9 +152,6 @@ public:
     ~BSTArray();
 };
 
-struct NiPoint2 {
-    float x, y;
-};
 struct NiMatrix3 {
     float entry[3][4];
 };

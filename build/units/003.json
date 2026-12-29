@@ -106679,7 +106679,7 @@
 },
 {
 "address":"0x1401bbd40",
-"symbol":"?CreatePlane@BGSPrimitive@f4m_1401bbd40@@SAPEAVBGSPrimitivePlane@2@AEBVNiPoint2@2@AEBVNiColorA@2@@Z",
+"symbol":"?CreatePlane@BGSPrimitive@f4m_1401bbd40@@SAPEAVBGSPrimitivePlane@2@AEBVNiPoint2@@AEBVNiColorA@2@@Z",
 "size":250
 },
 {
@@ -146941,7 +146941,7 @@
 },
 {
 "address":"0x140296c50",
-"symbol":"?FUN_140296c50@f4m_140296c50@@YA_NPEBUNiPoint2@1@000@Z",
+"symbol":"?FUN_140296c50@f4m_140296c50@@YA_NPEBVNiPoint2@@000@Z",
 "size":443
 },
 {

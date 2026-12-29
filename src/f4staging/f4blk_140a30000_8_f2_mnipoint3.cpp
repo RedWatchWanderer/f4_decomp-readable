@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -15,12 +16,6 @@
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace f4m_140a386e0 {
 #define NIPOINT3_SPECIAL_MEMBERS
-
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:

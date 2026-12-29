@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140850000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -14,7 +15,6 @@ public:
     NiPoint3() {}
     NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
 };
-struct NiPoint2 { float x,y; };
 template<class T> struct RequestPointer { T* pObject; };
 void FUN_141b10fd0(BSTArrayHeapAllocator*);
 void FUN_141b10d00(BSTArrayBase*);

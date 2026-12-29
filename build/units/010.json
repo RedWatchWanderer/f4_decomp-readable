@@ -75585,12 +75585,12 @@
 },
 {
 "address":"0x1416f1520",
-"symbol":"?FUN_1416f1520@f4m_1416f1520@@YAIAEBU?$BSTArray@UNiPoint2@f4m_1416f1520@@@1@AEBURequestedSpeed@AnimationSpeedInformationTypes@1@AEBUSpeedCompare@1@@Z",
+"symbol":"?FUN_1416f1520@f4m_1416f1520@@YAIAEBU?$BSTArray@VNiPoint2@@@1@AEBURequestedSpeed@AnimationSpeedInformationTypes@1@AEBUSpeedCompare@1@@Z",
 "size":132
 },
 {
 "address":"0x1416f15b0",
-"symbol":"?FUN_1416f15b0@f4m_1416f15b0@@YAIAEBV?$BSTArray@UNiPoint2@f4m_1416f15b0@@VBSTArrayHeapAllocator@@@1@AEBURequestedSpeed@1@AEBVDirectionalSpeedSorter@1@AEA_N@Z",
+"symbol":"?FUN_1416f15b0@f4m_1416f15b0@@YAIAEBV?$BSTArray@VNiPoint2@@VBSTArrayHeapAllocator@@@1@AEBURequestedSpeed@1@AEBVDirectionalSpeedSorter@1@AEA_N@Z",
 "size":163
 },
 {

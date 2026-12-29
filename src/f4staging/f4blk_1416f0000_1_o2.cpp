@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1416f0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include <new>
@@ -163,8 +164,6 @@ unsigned int FindFirstGreaterEqualSorted(
 
 // @f4 0x1416f1520
 namespace f4m_1416f1520 {
-struct NiPoint2 { float x; float y; };
-
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed { float fRequestedSpeed; };
 }
@@ -210,11 +209,6 @@ unsigned int FUN_1416f1520(const BSTArray<NiPoint2>& arArray, const AnimationSpe
 
 // @f4 0x1416f15b0
 namespace f4m_1416f15b0 {
-struct NiPoint2 {
-    float x;
-    float y;
-};
-
 struct RequestedSpeed {
     float f;
 };
@@ -1009,7 +1003,6 @@ void FUN_1416f1d50(ObjectArray* array)
 
 // @f4 0x1416f1dd0
 namespace f4m_1416f1dd0 {
-struct NiPoint2;  // NiPoint2
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void FUN_141b10fc0(BSTArrayBase* array);
 // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)

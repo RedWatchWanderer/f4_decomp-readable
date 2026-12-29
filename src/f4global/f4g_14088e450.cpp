@@ -12,6 +12,7 @@
 // intelligence.
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
@@ -291,14 +292,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-// src: PC_PDB_2019 NiPoint2  (gamebryo/corelibs/nimain/nipoint2.h)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
 };
 
 // src: PC_PDB_2019 BGSEquipIndex  (shared/tesforms/character/bgsequipindex.h)

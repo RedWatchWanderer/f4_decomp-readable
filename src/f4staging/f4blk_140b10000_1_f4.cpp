@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b10000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -1098,12 +1099,6 @@ public:
     Unknown140b11fb0HeapArray CachedBackgroundFXInfosA;
     BSReadWriteLock CachedQuadsLock;
     Unknown140b11fb0HUDMode MenuHUDMode;
-};
-
-// A 2-float point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
 };
 
 // A 3x3 rotation.  src: PC_PDB_2019 NiMatrix3

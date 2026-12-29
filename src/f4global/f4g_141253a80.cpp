@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "Actor.h"
 #include <cmath>
@@ -22,11 +23,6 @@ class bhkWorld;
 class NiNode;
 class NiCollisionObject;
 class NiObjectNET;
-
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 struct NiQuaternion {
     float w;

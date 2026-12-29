@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142860000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 
 // @f4 0x142862870
@@ -102,13 +103,6 @@ struct ID3D11DeviceContext
     virtual void unknown200();
     virtual void unknown208();
     virtual void DSSetConstantBuffers(unsigned int startSlot, unsigned int bufferCount, ID3D11Buffer* const* buffers);
-};
-
-class NiPoint2
-{
-public:
-    float x;
-    float y;
 };
 
 template <class T>

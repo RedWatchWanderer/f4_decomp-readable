@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141280000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -426,7 +427,6 @@ struct LoadedInventoryModel : public BaseLoadedInventoryModel
     void* pRenderCamera;
 };
 
-struct NiPoint2 { float x, y; };
 struct NiMatrix3 { float entry[3][4]; };
 struct NiQuaternion { float w, x, y, z; };
 

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ae0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "BSTArray.h"
 
@@ -817,13 +818,6 @@ void FUN_140ae6c80(RenderTarget* target, RenderContext* context, const ViewRect*
 
 // @f4 0x140ae6e60
 namespace f4m_140ae6e60 {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
-
 class NiPoint3
 {
 public:
