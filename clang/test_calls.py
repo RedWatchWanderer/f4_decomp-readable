@@ -27,7 +27,10 @@ class ArgumentRepair(unittest.TestCase):
   call void @called(ptr %this, ptr %speed)
   ret void
 }"""
-        facts = {"needs": {"2": {"0": 8, "1f": 16}}, "calls": {"1": {"2": {"0": ["in", "0"], "1f": ["in", "1f"]}}}, "results": {}}
+        facts = {
+            "needs": {"2": {"0": 8, "1f": 16}}, "calls": {"1": {"2": {"0": ["in", "0"], "1f": ["in", "1f"]}}},
+            "results": {}
+        }
         fixed = calls.fix(ir, unit, facts)
         self.assertRegex(fixed, r"define void @caller\(ptr %this, double %f4p1\)")
         self.assertRegex(fixed, r'@"f4fit\$called"\(ptr %this, double %f4v\d+\)')
@@ -60,7 +63,10 @@ end:
 }"""
         for source in (["through"], None):
             fixed = calls.fix(ir, unit, {"needs": {}, "calls": {}, "results": {"1": ["ret", 8, source]}})
-            self.assertRegex(fixed, r"%(f4v\d+) = call i64 %p\(ptr %p, i64 1\)\n  store i64 %\1, ptr %f4\w+\n  %r = trunc i64 %\1 to i8")
+            self.assertRegex(
+                fixed,
+                r"%(f4v\d+) = call i64 %p\(ptr %p, i64 1\)\n  store i64 %\1, ptr %f4\w+\n  %r = trunc i64 %\1 to i8"
+            )
 
     def test_result_of_an_inlined_function_is_not_the_last_calls(self):
         unit = {"functions": [{"address": "1", "symbol": "caller"}], "symbols": {}}
@@ -127,7 +133,10 @@ define i1 @is_actor(ptr %this) {
   %r = call i32 %f(ptr %this)
   ret i32 %r
 }"""
-        facts = {"needs": {}, "calls": {}, "results": {}, "tables": {"1": {"32": {"1": ["load", ["add", ["in", "0"], 96], 4]}}}}
+        facts = {
+            "needs": {}, "calls": {}, "results": {},
+            "tables": {"1": {"32": {"1": ["load", ["add", ["in", "0"], 96], 4]}}}
+        }
         fixed = calls.fix(ir, unit, facts)
         self.assertRegex(fixed, r"call i32 %f\(ptr %this, i64 %f4v\d+\)")
         self.assertIn("load i32, ptr", fixed)
@@ -160,8 +169,15 @@ define void @here(i32 %n) {
   ret void
 }"""
         rows = calls.clear(ir).split("\n")
-        self.assertEqual(rows[1:4], ["  %f4z.1 = zext i32 %n to i64", "  call void @memset_2(ptr %a, i32 0, i64 noundef %f4z.1) #1", "  call void @here(i32 %n)"])
-        self.assertIn("  musttail call void @last(i32 %n)", rows); self.assertIn("  call void (i32, ...) @print(i32 %n, i32 %n)", rows)
+        self.assertEqual(
+            rows[1:4],
+            [
+                "  %f4z.1 = zext i32 %n to i64", "  call void @memset_2(ptr %a, i32 0, i64 noundef %f4z.1) #1",
+                "  call void @here(i32 %n)"
+            ]
+        )
+        self.assertIn("  musttail call void @last(i32 %n)", rows)
+        self.assertIn("  call void (i32, ...) @print(i32 %n, i32 %n)", rows)
         self.assertRegex("\n".join(rows), r"call void %a\(i64 %f4z\.\d+\)")
 
     def test_body_nobody_compared_is_left_out(self):

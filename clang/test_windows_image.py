@@ -95,7 +95,7 @@ class WindowsImage(unittest.TestCase):
 
     def test_rigid_body_move_finish(self):
         body = self.body(0x141dca1a0)
-        self.assertIn(b'\x48\x8d\x4f\x30', body)  # event source in RCX
+        self.assertIn(b'\x48\x8d\x4f\x30', body)   # event source in RCX
         for offset in (0x190, 0x302, 0x470):
             self.assertIn(struct.pack('<I', offset), body)
 
@@ -140,7 +140,7 @@ class WindowsImage(unittest.TestCase):
 
     def test_papyrus_object_returns(self):
         from audit_windows import CS, narrowed_handle
-        self.target(0x1412c8030)  # Naming-rules wrapper must also stay linked.
+        self.target(0x1412c8030)   # Naming-rules wrapper must also stay linked.
         for address in (0x14139fd10, 0x1413fa200, 0x14143b490):
             with self.subTest(address=hex(address)):
                 body = self.body(address)
@@ -243,7 +243,7 @@ class WindowsImage(unittest.TestCase):
 
     def test_compound_collector(self):
         body = self.body(0x141571d30)
-        self.assertIn(b'\x48\x8b\x41\x40', body)  # transform at +0x40
+        self.assertIn(b'\x48\x8b\x41\x40', body)   # transform at +0x40
 
     def test_speed_contour_record(self):
         body = self.body(0x14161c410)

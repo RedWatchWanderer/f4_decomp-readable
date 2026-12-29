@@ -2,7 +2,7 @@
 
 Use the Steam 1.10.163.0 image, Clang and LLD 21.1.8, the VS 2012
 headers and Windows SDK, and the companion f4_decomp_exe checkout
-at 16ed333. Run from this source checkout in PowerShell. Adjust the
+on its clang branch. Run from this source checkout in PowerShell. Adjust the
 paths for your machine and keep the output outside the source tree.
 
 ```powershell

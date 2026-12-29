@@ -1,7 +1,7 @@
 # Windows Clang runtime tests
 
 Tested with Steam 1.10.163.0, LLVM 21.1.8, the VS 2012 headers, and
-the companion executable builder at 16ed333. These builds still require
+the companion executable builder on its clang branch. These builds still require
 the original game image and data. Keep the executables and logs local.
 
 ## Comparing Windows builds before launching
